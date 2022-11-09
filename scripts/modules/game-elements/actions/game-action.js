@@ -90,6 +90,7 @@ defineProperties: {
       // Identificadores
       var gameMatch = m.GameMatch.current,
           gameFlow = gameMatch.flow,
+          isCombatPeriod = gameFlow.period instanceof m.CombatPeriod,
           { committer } = this;
 
       // Para caso ação seja singular
@@ -116,7 +117,7 @@ defineProperties: {
       }
 
       // Para caso ação tenha custo de fluxo e período atual seja o do combate
-      if( this.flowCost && gameFlow.period instanceof m.CombatPeriod ) {
+      if( this.flowCost && isCombatPeriod ) {
         // Remove barra sobre a ação, caso exista
         m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' )?.remove();
 
@@ -130,8 +131,9 @@ defineProperties: {
       // Caso ação não atenda condição acima, conclui-a imediatamente
       else this.complete( 'finish' );
 
-      // Caso não haja mais jogadas abertas do jogador da paridade alvo, avança fluxo
-      if( gameFlow.moves[ gameFlow.parity.parity ].every( move => !move.isOpen ) ) gameFlow.progress();
+      // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso seja o período do combate e o jogador não tenha entes preparados
+      if( gameFlow.moves[ gameFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
+        gameFlow.progress();
 
       // Retorna ação
       return this;
@@ -154,6 +156,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( GameAction.currents.includes( this ) );
+        m.oAssert( this.flowCost > 0 );
         m.oAssert( committer.readiness.status == 'occupied' );
         m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
         m.oAssert( eventData.stage instanceof m.FlowParity );
@@ -164,6 +167,15 @@ defineProperties: {
 
       // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, encerra função
       if( committer.actions.spentFlowCost < this.flowCost ) return;
+
+      // Se revalidada, para caso ação não seja mais válida
+      if( this.revalidate && !this.revalidate() ) {
+        // Notifica usuário sobre ação a ser impedida
+        m.noticeBar.show( m.languages.notices.getNoticeBarText( 'action-no-longer-valid', { action: this } ) );
+
+        // Impede ação
+        return this.complete( 'prevent' );
+      }
 
       // Continua execução da ação, e caso então ela tenha sido encerrada, conclui-a
       if( this.currentExecution.next().done ) return this.complete( 'finish' );

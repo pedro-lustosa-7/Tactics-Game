@@ -55,6 +55,17 @@ defineProperties: {
 
     /// Carta em casa
     slot.card = null;
+
+    /// Retorna zona de engajamento da coluna da casa
+    slot.getColumnEngagementZone = function () {
+      // Identificadores
+      var field = this.environment,
+          slotNumber = this.name.slice( -1 );
+
+      // Retorna zona de engajamento cujo dígito final corresponder com o da casa alvo
+      for( let engagementZone of field.divider.slots )
+        if( engagementZone.name.slice( -1 ) == slotNumber ) return engagementZone;
+    }
   }
 }
 

@@ -584,6 +584,7 @@ export { GameAction } from './modules/game-elements/actions/game-action.js';
 export { ActionAbort } from './modules/game-elements/actions/instances/action-abort.js';
 export { ActionChannel } from './modules/game-elements/actions/instances/action-channel.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
+export { ActionDisengage } from './modules/game-elements/actions/instances/action-disengage.js';
 export { ActionEngage } from './modules/game-elements/actions/instances/action-engage.js';
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
 export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';

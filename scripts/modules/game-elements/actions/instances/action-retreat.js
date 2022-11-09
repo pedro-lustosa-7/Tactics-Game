@@ -111,7 +111,7 @@ defineProperties: {
     // Apenas executa função caso período atual seja o do combate
     if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return;
 
-    // Realiza o controle de ação 'recuar' para as cartas que a podem acionar
+    // Realiza o controle da ação para as cartas que a podem acionar
     for( let card of targetCards ) this.controlAvailability( { eventTarget: card } );
   }
 }

@@ -59,21 +59,59 @@ defineProperties: {
     /// Cartas em casa
     slot.cards = [];
 
+    /// Retorna casa adjacente à zona de engajamento que esteja na grade do jogador cuja paridade é a passada
+    slot.getAdjacentGridSlots = function ( ...parities ) {
+      // Identificadores
+      var field = this.environment,
+          parities = parities.length ? parities : [ 'odd', 'even' ],
+          cardSlots = [];
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( parities.every( parity => [ 'odd', 'even' ].includes( parity ) ) );
+
+      // Itera por paridades
+      for( let parity of parities ) {
+        // Itera por casas da grade da paridade alvo
+        for( let slot of field.grids[ parity ].slots ) {
+          // Captura nome abreviado da casa alvo
+          let slotName = slot.name.slice( -2 );
+
+          // Filtra casas da vanguarda
+          if( slotName[0] != 'A' ) continue;
+
+          // Filtra casas de colunas diferentes da em que zona de engajamento está
+          if( slotName[1] != this.name[1] ) continue;
+
+          // Adiciona casa ao arranjo de casas
+          cardSlots.push( slot );
+
+          // Encerra iteração por casas da grade alvo
+          break;
+        }
+      }
+
+      // Retorna casa do jogador da paridade explicitada
+      return cardSlots.length < 2 ? cardSlots.pop() : cardSlots;
+    }
+
     /// Desloca entes físicos na vanguarda para a zona de engajamento, se ainda não ocupada por nenhum ente de seu jogador
     slot.pullBeings = function () {
-      // Identificadores
-      var adjacentGridSlots = this.getAdjacentSlots().filter( slot => slot instanceof m.FieldGridSlot );
-
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {
         // Filtra jogadores com 1 ou mais entes na zona de engajamento
         if( this.cards[ parity ].length ) continue;
 
-        // Identificadores
-        let targetBeing = adjacentGridSlots.find( slot => slot.owner.parity == parity ).card;
+        // Captura ente na casa da grade da paridade alvo adjacente à zona de engajamento
+        let targetBeing = this.getAdjacentGridSlots( parity ).card;
 
-        // Caso jogador alvo tenha um ente físico adjacente à zona de engajamento, desloca-o para ela
-        if( targetBeing instanceof m.PhysicalBeing ) targetBeing.activate( this.name );
+        // Para caso ente alvo seja um físico
+        if( targetBeing instanceof m.PhysicalBeing ) {
+          // Desloca ente alvo para zona de engajamento
+          targetBeing.activate( this.name );
+
+          // Caso ente alvo esteja com uma ação 'engajar' em andamento, conclui-a
+          m.GameAction.currents.find( action => action.committer == targetBeing && action instanceof m.ActionEngage )?.complete( 'finish' );
+        }
       }
     }
 

@@ -260,6 +260,14 @@ import * as m from '../../../../modules.js';
         return 'O vinculante já alcançou seu limite de magias vinculadas.';
       case 'garment-weight-must-be-distinct':
         return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
+      case 'action-no-longer-valid': {
+        // Identificadores
+        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committerName = config.action.committer.content.designation.title,
+            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
+
+        return `A ação "${ actionName }" de ${ committerName } (Em ${ slotName }) foi impedida, por não ser mais válida.`;
+      }
       case 'deck-building-no-card-to-filter':
         return 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.';
       case 'deck-building-no-active-deck':

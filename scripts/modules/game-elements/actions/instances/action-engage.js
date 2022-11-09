@@ -108,6 +108,28 @@ defineProperties: {
       return this.currentExecution.next( target );
     }
 
+    /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
+    action.revalidate = function () {
+      // Identificadores
+      var { committer, target } = this,
+          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( m.GameAction.currents.some( action => action == this ) );
+        m.oAssert( committer.readiness.status == 'occupied' );
+      }
+
+      // Se acionante estiver em zona de engajamento, invalida ação caso ela não seja mais controlada por seu jogador
+      if( committer.slot instanceof m.EngagementZone && committer.slot.getController() != committerOwner ) return false;
+
+      // Invalida ação caso seu alvo tenha atingido o limite de cartas para jogador do acionante
+      if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards ) return false;
+
+      // Indica que função foi revalidada com sucesso
+      return true;
+    }
+
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
@@ -128,18 +150,13 @@ defineProperties: {
         isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/g, '' )[0] == 'A',
         validSlots = card.slot?.getAdjacentSlots?.().filter(
           slot => slot instanceof m.EngagementZone && slot.cards[ cardOwner.parity ].length < m.EngagementZone.maxCards
-        ),
-        currentEngageAction = m.GameAction.currents.find( action => action.committer == card && action instanceof ActionEngage );
+        );
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.PhysicalBeing );
       m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
-
-    // Caso carta esteja acionando a ação atualmente, impedi-a caso seu alvo não seja mais válido
-    if( currentEngageAction && ( isInEngagementZone && card.slot.getController() != cardOwner || !validSlots?.includes( currentEngageAction.target ) ) )
-      currentEngageAction.complete( 'prevent' );
 
     // Para caso carta esteja ativa e na vanguarda ou em uma zona de engajamento
     if( card.activity == 'active' && ( isInEngagementZone && card.slot.getController() == cardOwner || isInVanguard ) && validSlots?.length ) {
@@ -158,8 +175,7 @@ defineProperties: {
     // Identificadores
     var { eventTarget: slot, eventCategory } = eventData,
         targetCards = slot.cards.concat( slot.getAdjacentSlots().flatMap( slot => slot.card || slot.cards ) ).filter( card =>
-          card?.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == this.controlAvailability ) ||
-          m.GameAction.currents.some( action => action.committer == card && action instanceof ActionEngage )
+          card?.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == this.controlAvailability )
         );
 
     // Validação
@@ -168,7 +184,7 @@ defineProperties: {
       m.oAssert( slot instanceof m.EngagementZone );
     }
 
-    // Realiza o controle de ação 'engajar' para as cartas que a podem acionar
+    // Realiza o controle da ação para as cartas que a podem acionar
     for( let card of targetCards ) this.controlAvailability( { eventTarget: card } );
   }
 }

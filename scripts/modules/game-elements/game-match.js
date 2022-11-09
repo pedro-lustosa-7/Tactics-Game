@@ -417,11 +417,17 @@ defineProperties: {
 
       // Itera por zonas de engajamento
       for( let engagementZone of engagementZones ) {
-        // Adiciona evento para verificar disponibilidade de ação 'engajar' para cartas em ou adjacentes a uma zona de engajamento onde houve um deslocamento
-        m.events.fieldSlotCardChangeEnd.any.add( engagementZone, m.ActionEngage.checkAvailability, { context: m.ActionEngage } );
+        // Identificadores
+        let adjacentGridSlots = engagementZone.getAdjacentGridSlots();
 
-        // Adiciona evento para verificar disponibilidade de ação 'recuar' de cartas que podem a acionar em zonas de engajamento
-        m.events.fieldSlotCardChangeEnd.any.add( engagementZone, m.ActionRetreat.checkAvailability, { context: m.ActionRetreat } );
+        // Adiciona eventos para verificações de disponibilidade de ações em função de mudanças de ocupantes na zona de engajamento alvo
+        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionRetreat ] )
+          m.events.fieldSlotCardChangeEnd.any.add( engagementZone, action.checkAvailability, { context: action } );
+
+        // Para casas da grade do campo adjacentes à zona de engajamento alvo, adiciona verificação para 'Desengajar'
+        adjacentGridSlots.forEach(
+          slot => m.events.fieldSlotCardChangeEnd.any.add( slot, m.ActionDisengage.checkAvailability, { context: m.ActionDisengage } )
+        );
       }
     }
 
@@ -459,11 +465,17 @@ defineProperties: {
 
       // Itera por zonas de engajamento
       for( let engagementZone of engagementZones ) {
-        // Remove evento para verificar disponibilidade de ação 'engajar' para cartas em ou adjacentes a uma zona de engajamento onde houve um deslocamento
-        m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, m.ActionEngage.checkAvailability, { context: m.ActionEngage } );
+        // Identificadores
+        let adjacentGridSlots = engagementZone.getAdjacentGridSlots();
 
-        // Remove evento para verificar disponibilidade de ação 'recuar' de cartas que podem a acionar em zonas de engajamento
-        m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, m.ActionRetreat.checkAvailability, { context: m.ActionRetreat } );
+        // Remove eventos para verificações de disponibilidade de ações em função de mudanças de ocupantes na zona de engajamento alvo
+        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionRetreat ] )
+          m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, action.checkAvailability, { context: action } );
+
+        // Para casas da grade do campo adjacentes à zona de engajamento alvo, remove verificação para 'Desengajar'
+        adjacentGridSlots.forEach(
+          slot => m.events.fieldSlotCardChangeEnd.any.remove( slot, m.ActionDisengage.checkAvailability, { context: m.ActionDisengage } )
+        );
       }
     }
 
@@ -898,7 +910,7 @@ defineProperties: {
         // Remove eventuais eventos atuais de ente
 
         /// De mudança de atividade
-        for( let action of [ m.ActionEngage, m.ActionHandle, m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de equipamento
@@ -906,7 +918,7 @@ defineProperties: {
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
-        for( let action of [ m.ActionEngage, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
       }
 
@@ -937,6 +949,23 @@ defineProperties: {
 
           /// De entrada em casa do campo
           m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionEngage.controlAvailability, { context: m.ActionEngage } );
+        }
+
+        // Controle de 'desengajar'
+        disengageControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break disengageControl;
+
+          // Executa controle de 'Desengajar'
+          m.ActionDisengage.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Desengajar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionDisengage.controlAvailability, { context: m.ActionDisengage } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionDisengage.controlAvailability, { context: m.ActionDisengage } );
         }
 
         // Controle de 'manejar'
@@ -1340,6 +1369,9 @@ defineProperties: {
 
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
+
+      // Não executa função caso haja uma barra sobre ações sendo exibida
+      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
 
       // Não executa suspensão do fluxo caso período atual não seja o do combate
       if( !( flow.period instanceof m.CombatPeriod ) && !flow.isSuspended ) return;

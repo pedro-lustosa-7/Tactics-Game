@@ -260,6 +260,14 @@ import * as m from '../../../../modules.js';
         return 'The attacher has reached their limit of attached spells.';
       case 'garment-weight-must-be-distinct':
         return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
+      case 'action-no-longer-valid': {
+        // Identificadores
+        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committerName = config.action.committer.content.designation.title,
+            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
+
+        return `The "${ actionName }" action of ${ committerName } (In ${ slotName }) was prevented, because it is no longer valid.`;
+      }
       case 'deck-building-no-card-to-filter':
         return 'There are no cards covered by the target filter that are usable with the chosen commander.';
       case 'deck-building-no-active-deck':
