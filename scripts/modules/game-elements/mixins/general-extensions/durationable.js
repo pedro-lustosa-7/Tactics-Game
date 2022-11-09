@@ -41,7 +41,7 @@ export const durationable = function () {
         if( durationSubtype == 'constant' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
 
         // Impede sustentação caso não haja mana suficiente para a realizar
-        if( !m.Spell.validateManaCost( this, this.channeler, 'sustain' ) ) return spellAction.complete( 'prevent' );
+        if( !m.Spell.validateManaCost( this, this.channeler, 'toSustain' ) ) return spellAction.complete( 'prevent' );
       }
 
       // Sinaliza início da sustentação

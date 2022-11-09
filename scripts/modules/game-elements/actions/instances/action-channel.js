@@ -27,14 +27,7 @@ export const ActionChannel = function ( config = {} ) {
   m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionTarget.use() );
 
   /// Para limpar dados de magias cuja execução foi encerrada antes do uso
-  for( let eventName of [ 'interrupt', 'cancel' ] )
-    m.events.actionChangeEnd[ eventName ].add( this, function ( eventData ) {
-      // Limpa dados da magia alvo, se já existente
-      eventData.actionTarget?.clearData();
-
-      // Zera mana atribuído para magia, quando aplicável
-      if( eventData.actionTarget?.channeler ) eventData.actionTarget.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
-    } );
+  for( let eventName of [ 'interrupt', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearSpellData );
 
   /// Para zerar custo de fluxo da ação após seu encerramento
   for( let eventName of [ 'complete', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, () => this.flowCost = 0 );
@@ -295,6 +288,66 @@ defineProperties: {
 
       // Prossegue com execução da ação em função de se alvo da magia foi validado ou não
       return spellTargetValidation ? this.currentExecution.next( target ) : false;
+    }
+
+    /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
+    action.revalidate = function () {
+      // Identificadores
+      var { committer, target: targetSpell } = this,
+          { target: spellTarget } = targetSpell,
+          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner,
+          formerIsVerbose = m.app.isVerbose;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( m.GameAction.currents.some( action => action == this ) );
+        m.oAssert( committer.readiness.status == 'occupied' );
+      }
+
+      // Invalida ação caso magia alvo não esteja ativa
+      if( targetSpell.activity != 'active' ) return false;
+
+      // Invalida ação caso magia alvo já esteja em uso
+      if( targetSpell.isInUse ) return false;
+
+      // Invalida ação caso acionante não possa mais pagar custo de mana atribuído para a canalização da magia
+      if( !m.Spell.validateManaCost( targetSpell, committer, 'assigned' ) ) return false;
+
+      // Invalida ação caso custo de fluxo gasto esteja acima do máximo para canalização
+      if( committer.actions.spentFlowCost > targetSpell.content.stats.current.flowCost.maxChanneling ) return false;
+
+      // Invalida ação caso acionante não atenda mais requisitos definidos pela magia para sua canalização
+      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer ) ) return false;
+
+      // Para magias com alvo
+      if( spellTarget ) {
+        // Força para desativada configuração 'isVerbose'
+        m.app.isVerbose = false;
+
+        // Captura resultado da validação do alvo da magia
+        let isValidSpellTarget = m.Spell.validateTarget( targetSpell, spellTarget );
+
+        // Restaura configuração 'isVerbose' para seu valor original
+        m.app.isVerbose = formerIsVerbose;
+
+        // Invalida ação caso alvo de sua magia não seja mais válido
+        if( !isValidSpellTarget ) return false;
+      }
+
+      // Indica que ação foi revalidada com sucesso
+      return true;
+    }
+
+    /// Limpa dados relativos à magia alvo da ação, para momentos em que sua execução foi encerrada antes do uso
+    action.clearSpellData = function ( eventData ) {
+      // Não executa função caso alvo da ação não tenha sido definido
+      if( !eventData.actionTarget ) return;
+
+      // Limpa dados da magia alvo da ação
+      eventData.actionTarget.clearData();
+
+      // Zera mana atribuído para magia, quando aplicável
+      if( eventData.actionTarget.channeler ) eventData.actionTarget.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
     }
 
     // Atribuição de propriedades de 'commitment'

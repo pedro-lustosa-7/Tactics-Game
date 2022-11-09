@@ -126,7 +126,7 @@ defineProperties: {
       // Invalida ação caso seu alvo tenha atingido o limite de cartas para jogador do acionante
       if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards ) return false;
 
-      // Indica que função foi revalidada com sucesso
+      // Indica que ação foi revalidada com sucesso
       return true;
     }
 

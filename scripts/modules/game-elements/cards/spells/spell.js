@@ -198,7 +198,7 @@ defineProperties: {
       if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-already-in-use' ) );
 
       // Valida custo de mana para canalização, e encerra função caso ele tenha sido invalidado
-      if( !Spell.validateManaCost( this, this.channeler ) ) return false;
+      if( !Spell.validateManaCost( this, this.channeler, 'assigned' ) ) return false;
 
       // Caso magia tenha um alvo, valida-o, e encerra função caso ele tenha sido invalidado
       if( this.target && !Spell.validateTarget( this, this.target ) ) return false;
@@ -499,24 +499,25 @@ defineProperties: {
   }
 
   // Valida custo de mana da magia alvo
-  Spell.validateManaCost = function ( spell, channeler, actionType = 'channel' ) {
+  Spell.validateManaCost = function ( spell, channeler, manaType = 'toChannel' ) {
     // Identificadores
-    var channelerMana = channeler.content.stats.combativeness.channeling.mana.current[ spell.content.typeset.path ],
+    var channelerMana = channeler.content.stats.combativeness.channeling.mana,
+        pathMana = channelerMana.current[ spell.content.typeset.path ],
         spellMana = spell.content.stats.current.manaCost,
-        manaCost = actionType == 'channel' ? spellMana.toChannel.min : spellMana.toSustain,
+        manaCost = manaType == 'toChannel' ? spellMana.toChannel.min : manaType == 'toSustain' ? spellMana.toSustain : channelerMana.assigned,
         adjustedManaCost = spell.applyPolarityBurden( manaCost, channeler );
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( spell instanceof m.Spell );
       m.oAssert( channeler.content.stats.combativeness.channeling );
-      m.oAssert( [ 'channel', 'sustain' ].includes( actionType ) );
-      m.oAssert( actionType != 'sustain' || spell.content.typeset.duration == 'sustained' );
+      m.oAssert( [ 'toChannel', 'toSustain', 'assigned' ].includes( manaType ) );
+      m.oAssert( manaType != 'toSustain' || spell.content.typeset.duration == 'sustained' );
     }
 
     // Validação do custo de mana
-    if( channelerMana < adjustedManaCost )
-      return actionType == 'channel' ?
+    if( pathMana < adjustedManaCost )
+      return manaType == 'toChannel' ?
         m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-mana-cost-must-be-paid', { polarityBurden: manaCost != adjustedManaCost } ) ) : false;
 
     // Indica que custo de mana foi validado com sucesso

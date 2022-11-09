@@ -85,7 +85,7 @@ defineProperties: {
       // Invalida ação caso seu alvo já esteja ocupado
       if( target.card ) return false;
 
-      // Indica que função foi revalidada com sucesso
+      // Indica que ação foi revalidada com sucesso
       return true;
     }
 
