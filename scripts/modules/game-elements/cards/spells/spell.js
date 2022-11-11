@@ -64,8 +64,8 @@ export const Spell = function ( config = {} ) {
 
   /// Para inativar magias que entrem em desuso e cujo dono tenha sido removido
   m.events.cardUseEnd.useOut.add( this, function () {
-    if( [ 'withdrawn', 'ended' ].includes( this.channeler.activity ) ) this.inactivate( this.channeler.activity );
-  }, { context: this } );
+    if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.channeler.activity ) ) this.inactivate( this.channeler.activity );
+  } );
 }
 
 /// Propriedades do construtor
@@ -169,15 +169,6 @@ defineProperties: {
 
       // Altera atividade
       this.activity = newActivity;
-
-      // Atualiza estado de vinculados da magia
-      this.updateAttachments();
-
-      // Para caso se esteja no período do combate
-      if( match.flow.period instanceof m.CombatPeriod ) {
-        // Impede eventuais ações em andamento em que a magia é o alvo
-        m.GameAction.currents.filter( action => action.target == this ).forEach( action => action.complete( 'prevent' ) );
-      }
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );

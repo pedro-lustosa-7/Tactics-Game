@@ -1279,7 +1279,7 @@ defineProperties: {
         if( !being.oCheckCursorOver() ) return;
 
         // Atualiza texto sobre estado de preparo do ente
-        m.Being.updateReadiness( { currentTarget: being } );
+        m.Being.updateReadinessText( { currentTarget: being } );
 
         // Não executa função caso texto suspenso do ente alvo ainda não esteja sendo exibido
         if( !m.GameScreen.current.children.some( child => child.name == 'being-readiness-hover-text' ) ) return;

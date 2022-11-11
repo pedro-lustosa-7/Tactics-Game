@@ -64,6 +64,14 @@ export const Card = function ( config = {} ) {
 
   /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
+
+  /// Para atualizar atividade de vinculados de carta segundo mudanças na atividade dessa carta
+  m.events.cardActivityEnd.any.add( this, this.updateAttachments );
+
+  /// Para, quando carta for inativada ou alheada, impedir eventuais ações em andamento em que ela seja o alvo
+  for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>
+    m.GameAction.currents.filter( action => action.target == this ).forEach( action => action.complete( 'prevent' ) )
+  );
 }
 
 /// Propriedades do construtor
@@ -186,17 +194,8 @@ defineProperties: {
       // Identifica que carta não está mais sendo usada
       this.isInUse = false;
 
-      // Atualiza estado de vinculados da carta
-      this.updateAttachments();
-
-      // Para caso se esteja no período do combate
-      if( match.flow.period instanceof m.CombatPeriod ) {
-        // Caso carta tenha estados de preparo, desprepara-a
-        this.readiness?.change( 'unprepared' );
-
-        // Impede eventuais ações em andamento em que a carta é a acionante ou o alvo
-        m.GameAction.currents.filter( action => [ action.committer, action.target ].includes( this ) ).forEach( action => action.complete( 'prevent' ) );
-      }
+      // Caso se esteja no período do combate, desprepara carta, quando aplicável
+      if( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) this.readiness?.change( 'unprepared' );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );

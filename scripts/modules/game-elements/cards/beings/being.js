@@ -54,17 +54,30 @@ export const Being = function ( config = {} ) {
   // Superconstrutor
   m.Card.call( this, config );
 
-  // Configurações pós-superconstrutor
+  // Eventos
 
-  /// Adiciona evento para definição do texto suspenso a ser exibido sobre o estado de preparo atual do ente
-  this.addListener( 'mouseover', Being.updateReadiness, Being );
+  /// Para definir texto suspenso a ser exibido sobre estado de preparo atual do ente
+  this.addListener( 'mouseover', Being.updateReadinessText, Being );
 
-  /// Adiciona evento para exibição do texto suspenso sobre o estado de preparo atual do ente
+  /// Para exibir texto suspenso sobre estado de preparo atual do ente
   this.addListener( 'mouseover', m.app.showHoverText );
 
   /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
     for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
+
+  /// Para canalizadores, adiciona evento para inativar magias em desuso de entes removidos
+  if( stats.combativeness?.channeling )
+    m.events.cardActivityEnd.removed.add( this, ( eventData ) =>
+      Object.values( this.content.stats.combativeness.channeling.paths ).flatMap( path => path.spells ).filter( spell => !spell.isInUse ).forEach(
+        spell => spell.inactivate( this.activity )
+      )
+    );
+
+  /// Para, quando ente for inativado ou alheado, impedir eventuais ações em andamento em que ele seja o acionante
+  for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>
+    m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) )
+  );
 }
 
 /// Propriedades do construtor
@@ -121,9 +134,6 @@ defineProperties: {
       // Identifica que ente está sendo usado
       this.isInUse = true;
 
-      // Atualiza estado de vinculados do ente
-      this.updateAttachments();
-
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
@@ -138,17 +148,16 @@ defineProperties: {
     being.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ],
-          channeling = this.content.stats?.combativeness?.channeling;
+          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( deck instanceof m.MainDeck );
-        m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
+        m.oAssert( [ 'suspended', 'withdrawn', 'ended', 'unlinked' ].includes( newActivity ) );
       }
 
-      // Caso ente não seja um de baralho, alheia-o
-      if( !this.deck ) return this.unlink();
+      // Caso atividade passada seja a alheia ou ente não seja um de baralho, alheia-o
+      if( newActivity == 'unlinked' || !this.deck ) return this.unlink();
 
       // Encerra função caso ente já esteja com atividade alvo
       if( formerActivity == newActivity ) return this;
@@ -168,21 +177,9 @@ defineProperties: {
       // Identifica que ente não está sendo usado
       this.isInUse = false;
 
-      // Atualiza estado de vinculados do ente
-      this.updateAttachments();
-
-      // Para caso nova atividade seja afastada ou findada e ente a ser inativado seja um canalizador, também inativa suas magias em desuso
-      if( [ 'withdrawn', 'ended' ].includes( newActivity ) && channeling )
-        Object.values( channeling.paths ).flatMap( path => path.spells ).filter( spell => !spell.isInUse ).forEach( spell => spell.inactivate( newActivity ) );
-
-      // Para caso se esteja no período do combate
-      if( match.flow.period instanceof m.CombatPeriod ) {
-        // Caso ente não tenha sido suspenso ou não seja um goblin, desprepara-o
-        if( newActivity != 'suspended' || !( this instanceof m.Goblin ) ) this.readiness.change( 'unprepared' );
-
-        // Impede eventuais ações em andamento em que o ente é o acionante ou o alvo
-        m.GameAction.currents.filter( action => [ action.committer, action.target ].includes( this ) ).forEach( action => action.complete( 'prevent' ) );
-      }
+      // Caso se esteja no período do combate e ente não tenha sido suspenso ou não seja um goblin, desprepara-o
+      if( match.flow.period instanceof m.CombatPeriod && ( newActivity != 'suspended' || !( this instanceof m.Goblin ) ) )
+        this.readiness.change( 'unprepared' );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
@@ -446,7 +443,7 @@ defineProperties: {
   }
 
   // Atualiza texto sobre estado de preparo atual do ente passado
-  Being.updateReadiness = function ( eventData = {} ) {
+  Being.updateReadinessText = function ( eventData = {} ) {
     // Identificadores
     var { currentTarget: being } = eventData;
 

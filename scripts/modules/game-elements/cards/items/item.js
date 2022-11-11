@@ -94,9 +94,6 @@ defineProperties: {
         // Altera atividade
         this.activity = 'active';
 
-        // Atualiza estado de vinculados do equipamento
-        this.updateAttachments();
-
         // Sinaliza fim da mudança de atividade
         m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
       }
@@ -158,16 +155,7 @@ defineProperties: {
 
       // Altera atividade
       this.activity = newActivity;
-
-      // Atualiza estado de vinculados do equipamento
-      this.updateAttachments();
-
-      // Para caso se esteja no período do combate
-      if( match.flow.period instanceof m.CombatPeriod ) {
-        // Impede eventuais ações em andamento em que o equipamento é o alvo
-        m.GameAction.currents.filter( action => action.target == this ).forEach( action => action.complete( 'prevent' ) );
-      }
-
+      
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
