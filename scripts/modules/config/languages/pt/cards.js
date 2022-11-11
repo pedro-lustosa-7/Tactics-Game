@@ -1453,7 +1453,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser um equipamento mundano em uso.\n\n' +
                   'Afasta alvo.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento alvo seja desusado, e seu custo de mana mínimo é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
+                  'O custo de mana mínimo desta magia é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
               };
             case 'withering-slash':
               return {
@@ -1911,8 +1911,7 @@ import * as m from '../../../../modules.js';
                   'Não existe excesso de riqueza para quem pode enriquecer.',
                 effects:
                   'Converte para transitivos teus pontos de destino intransitivos atuais e futuros.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+                  'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.'
               }
             case 'the-idol':
               return {
@@ -1996,8 +1995,7 @@ import * as m from '../../../../modules.js';
                   'Há uma fera no escuro, à espreita. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.',
                 effects:
                   '1 vez por pós-combate, afastas 1 ente suspenso. O oponente pode gastar 1 ponto de destino contestável para negar esse ato.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+                  'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.'
               }
             case 'the-gate':
               return {
@@ -2033,8 +2031,7 @@ import * as m from '../../../../modules.js';
                   'Personagens fictícios seguem os eventos de um narrador; personagens reais, os de um canalizador.',
                 effects:
                   'Quando maior, a potência desta magia substitui a potência de tuas magias permanentes em uso atuais e futuras.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+                  'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.'
               }
             case 'the-vision':
               return {

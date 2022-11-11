@@ -1454,7 +1454,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a mundane item in use.\n\n' +
                   'Withdraws target.\n\n' +
-                  'This spell\'s channeling is prevented if when in progress target is disused, and its minimum mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
+                  'This spell\'s minimum mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
               };
             case 'withering-slash':
               return {
@@ -1912,8 +1912,7 @@ import * as m from '../../../../modules.js';
                   'There is no excess of wealth for those who can get wealthier.',
                 effects:
                   'Converts your current and future intransitive fate points to transitive.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per current fate point of yours, until it equals 4.\n\n' +
-                  'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
+                  'This spell\'s minimum mana cost decreases by 2 per current fate point of yours, until it equals 4.'
               }
             case 'the-idol':
               return {
@@ -1997,8 +1996,7 @@ import * as m from '../../../../modules.js';
                   'There is a beast lurking in the dark. Nobody ever wants to meet it, but optimism is useless: the beast is always hungry.',
                 effects:
                   'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 contestable fate point to negate this act.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per currently suspended being of the opponent, until it equals 2.\n\n' +
-                  'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
+                  'This spell\'s minimum mana cost decreases by 2 per currently suspended being of the opponent, until it equals 2.'
               }
             case 'the-gate':
               return {
@@ -2034,8 +2032,7 @@ import * as m from '../../../../modules.js';
                   'Fictional characters follow the events of a narrator; real characters, those of a channeler.',
                 effects:
                   'When greater, this spell\'s potency replaces the potency of your current and future permanent spells in use.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 5 per permanent spell currently in use by you, until it equals 5.\n\n' +
-                  'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
+                  'This spell\'s minimum mana cost decreases by 5 per permanent spell currently in use by you, until it equals 5.'
               }
             case 'the-vision':
               return {

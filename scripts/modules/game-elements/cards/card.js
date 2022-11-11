@@ -189,6 +189,15 @@ defineProperties: {
       // Atualiza estado de vinculados da carta
       this.updateAttachments();
 
+      // Para caso se esteja no período do combate
+      if( match.flow.period instanceof m.CombatPeriod ) {
+        // Caso carta tenha estados de preparo, desprepara-a
+        this.readiness?.change( 'unprepared' );
+
+        // Impede eventuais ações em andamento em que a carta é a acionante ou o alvo
+        m.GameAction.currents.filter( action => [ action.committer, action.target ].includes( this ) ).forEach( action => action.complete( 'prevent' ) );
+      }
+
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 

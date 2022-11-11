@@ -180,8 +180,8 @@ defineProperties: {
         // Caso ente não tenha sido suspenso ou não seja um goblin, desprepara-o
         if( newActivity != 'suspended' || !( this instanceof m.Goblin ) ) this.readiness.change( 'unprepared' );
 
-        // Impede eventual ação em andamento do ente
-        m.GameAction.currents.find( action => action.committer == this )?.complete( 'prevent' );
+        // Impede eventuais ações em andamento em que o ente é o acionante ou o alvo
+        m.GameAction.currents.filter( action => [ action.committer, action.target ].includes( this ) ).forEach( action => action.complete( 'prevent' ) );
       }
 
       // Sinaliza fim da mudança de uso, se aplicável
@@ -465,7 +465,7 @@ defineProperties: {
     // Caso ente não esteja ocupado, encerra função
     if( being.readiness.status != 'occupied' ) return;
 
-    // Ajusta texto suspenso do ente em função da ação que esteja cometendo
+    // Ajusta texto suspenso do ente em função da ação que esteja acionando
     being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
   }
 }
