@@ -1797,7 +1797,7 @@ import * as m from '../../../../modules.js';
                   'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.',
                 effects:
                   'Dono deve estar projetado.\n\n' +
-                  'Dono inicia a canalização de qualquer magia alheia – a tua escolha – a que atenda os requisitos para tal.'
+                  'Dono inicia a canalização de qualquer magia do jogo – a tua escolha – a que atenda os requisitos para tal.'
               }
             case 'cosmoenergy':
               return {
@@ -2197,7 +2197,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Caminhada Lenta',
             description:
-              'Ogros não podem acionar "interceptar", e o custo de fluxo de suas ações "engajar" e "desengajar" é igual a 4.'
+              'O custo de fluxo das ações "engajar" e "desengajar" de ogros é igual a 4.'
           };
         case 'fighting-readiness':
           return {

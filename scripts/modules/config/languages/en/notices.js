@@ -105,6 +105,8 @@ import * as m from '../../../../modules.js';
         return 'The flow could not be released.';
       case 'flow-suspension-failure':
         return 'The flow could not be suspended.';
+      case 'invalid-target':
+        return 'The chosen target is invalid.';
       case 'target-must-be-player-component':
         return 'The target must be a component of yours.';
       case 'target-must-not-be-opponent-component':
@@ -121,6 +123,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be an engagement zone.';
       case 'target-must-be-adjacent-engagement-zone':
         return 'The target must be an adjacent engagement zone.';
+      case 'target-must-be-empty-engagement-zone':
+        return 'The target must be an empty engagement zone.';
       case 'target-must-be-occupied-engagement-zone':
         return 'The target must be an occupied engagement zone.';
       case 'engagement-zone-target-must-be-occupied':

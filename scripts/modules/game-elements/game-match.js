@@ -910,7 +910,7 @@ defineProperties: {
         // Remove eventuais eventos atuais de ente
 
         /// De mudança de atividade
-        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de equipamento
@@ -918,7 +918,7 @@ defineProperties: {
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
-        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
       }
 
@@ -928,6 +928,8 @@ defineProperties: {
           return controlPreparedActions.call( this );
         case 'occupied':
           return controlOccupiedActions.call( this );
+        case 'exhausted':
+          return controlExhaustedActions.call( this );
         default:
           return;
       }
@@ -949,6 +951,23 @@ defineProperties: {
 
           /// De entrada em casa do campo
           m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionEngage.controlAvailability, { context: m.ActionEngage } );
+        }
+
+        // Controle de 'interceptar'
+        interceptControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break interceptControl;
+
+          // Executa controle de 'Interceptar'
+          m.ActionIntercept.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Interceptar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
         }
 
         // Controle de 'desengajar'
@@ -1039,6 +1058,26 @@ defineProperties: {
 
           // Executa controle de 'Abortar'
           m.ActionAbort.controlAvailability( { eventTarget: being } );
+        }
+      }
+
+      // Controla ações de entes esgotados
+      function controlExhaustedActions() {
+        // Controle de 'interceptar'
+        interceptControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break interceptControl;
+
+          // Executa controle de 'Interceptar'
+          m.ActionIntercept.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Interceptar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
         }
       }
     }

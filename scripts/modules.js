@@ -588,6 +588,7 @@ export { ActionDisengage } from './modules/game-elements/actions/instances/actio
 export { ActionEngage } from './modules/game-elements/actions/instances/action-engage.js';
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
 export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';
+export { ActionIntercept } from './modules/game-elements/actions/instances/action-intercept.js';
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
 export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';

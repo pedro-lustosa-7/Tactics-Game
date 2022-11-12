@@ -15,6 +15,7 @@ export const ActionEngage = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.PhysicalBeing );
     m.oAssert( committer.activity == 'active' );
+    m.oAssert( committer.slot instanceof m.EngagementZone || committer.slot.name.replace( /^.+-/g, '' )[0] == 'A' );
   }
 
   // Superconstrutor
@@ -30,6 +31,9 @@ export const ActionEngage = function ( config = {} ) {
     // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
     eventData.actionTarget.pullBeings();
   } );
+
+  /// Para reverificar disponibilidade de ações 'interceptar' após término desta ação
+  m.events.actionChangeEnd.complete.add( this, ( eventData ) => m.ActionIntercept.checkAvailability( eventData.actionCommitter ) );
 }
 
 /// Propriedades do construtor
@@ -77,6 +81,9 @@ defineProperties: {
         // Interrompe execução da função para seleção de seu alvo
         this.target = yield;
       }
+
+      // Verifica disponibilidade de ações 'interceptar', em resposta a esta ação
+      m.ActionIntercept.checkAvailability( this.committer );
 
       // Aciona ação
       return this.commit();

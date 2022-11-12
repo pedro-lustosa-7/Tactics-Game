@@ -105,6 +105,8 @@ import * as m from '../../../../modules.js';
         return 'O fluxo não pôde ser liberado.';
       case 'flow-suspension-failure':
         return 'O fluxo não pôde ser suspenso.';
+      case 'invalid-target':
+        return 'O alvo escolhido é inválido.';
       case 'target-must-be-player-component':
         return 'O alvo deve ser um componente teu.';
       case 'target-must-not-be-opponent-component':
@@ -121,6 +123,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma zona de engajamento.';
       case 'target-must-be-adjacent-engagement-zone':
         return 'O alvo deve ser uma zona de engajamento adjacente.';
+      case 'target-must-be-empty-engagement-zone':
+        return 'O alvo deve ser uma zona de engajamento vazia.';
       case 'target-must-be-occupied-engagement-zone':
         return 'O alvo deve ser uma zona de engajamento ocupada.';
       case 'engagement-zone-target-must-be-occupied':

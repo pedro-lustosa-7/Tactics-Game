@@ -1798,7 +1798,7 @@ import * as m from '../../../../modules.js';
                   'It\'s said that, in the astral depths, a library has the history of every particle in the universe. On each visit, it\'s possible to see a bit of the past and future, and borrow part of the experiences.',
                 effects:
                   'Owner must be projected.\n\n' +
-                  'Owner starts the channeling of any unlinked spell – chosen by you – that they meet the requirements for.'
+                  'Owner starts the channeling of any spell in the game – chosen by you – that they meet the requirements for.'
               }
             case 'cosmoenergy':
               return {
@@ -2198,7 +2198,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Slow Pace',
             description:
-              'Ogres cannot commit "intercept", and the flow cost of their actions "engage" and "disengage" is equal to 4.'
+              'The flow cost of the "engage" and "disengage" actions of ogres is equal to 4.'
           };
         case 'fighting-readiness':
           return {

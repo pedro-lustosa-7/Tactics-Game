@@ -43,27 +43,39 @@ defineProperties: {
     /// Vinculatividade
     Object.oAssignByCopy( slot, m.attachable.call( slot ) );
 
-    /// Retorna casas adjacentes a esta
-    slot.getAdjacentSlots = function () {
+    /// Retorna casa situada em uma certa fileira e coluna em relação a esta
+    slot.getSlotAt = function ( row, column ) {
       // Identificadores
-      let field = this.environment,
+      var field = this.environment,
           fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ],
           fieldRows = fieldSlots.oChunk( value => value.name.endsWith( '1' ) ),
           slotRowIndex = fieldRows.findIndex( row => row.includes( this ) ),
           slotColumnIndex = fieldRows[ slotRowIndex ].findIndex( slot => slot == this ),
-          adjacentSlots = [];
+          targetSlot;
 
-      // Adiciona ao arranjo de casas adjacentes casas de fileiras adjacentes
-      adjacentSlots = adjacentSlots.concat(
-        [ fieldRows[ slotRowIndex - 1 ]?.[ slotColumnIndex ], fieldRows[ slotRowIndex + 1 ]?.[ slotColumnIndex ] ].filter( slot => slot )
-      );
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ row, column ].every( value => Number.isInteger( value ) ) );
 
-      // Adiciona ao arranjo de casas adjacentes casas de colunas adjacentes
-      adjacentSlots = adjacentSlots.concat(
-        [ fieldRows[ slotRowIndex ][ slotColumnIndex - 1 ], fieldRows[ slotRowIndex ][ slotColumnIndex + 1 ] ].filter( slot => slot )
-      );
+      // Define casa alvo como a que corresponder à fileira e à coluna passada
+      targetSlot = fieldRows[ slotRowIndex + row ]?.[ slotColumnIndex + column ] ?? null;
 
-      // Retorna casas adjacentes
+      // Retorna casa alvo
+      return targetSlot;
+    }
+
+    /// Retorna casas adjacentes a esta
+    slot.getAdjacentSlots = function () {
+      // Identificadores
+      var adjacentSlots = [],
+          slotCoordinates = [ [ 1, 0 ], [ 0, 1 ], [ -1, 0 ], [ 0, -1 ] ];
+
+      // Captura casas adjacentes à alvo
+      for( let coordinate of slotCoordinates ) adjacentSlots.push( this.getSlotAt( ...coordinate ) );
+
+      // Remove do arranjo de casas adjacentes valores nulos
+      adjacentSlots = adjacentSlots.filter( slot => slot );
+
+      // Retorna arranjo de casas adjacentes
       return adjacentSlots;
     }
 
