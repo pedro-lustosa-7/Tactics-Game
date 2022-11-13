@@ -68,6 +68,48 @@ defineProperties: {
       while( true ) yield this.target.sustain( this );
     }
 
+    /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
+    action.revalidate = function () {
+      // Identificadores
+      var { committer, target: targetSpell } = this,
+          { target: spellTarget } = targetSpell,
+          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner,
+          formerIsVerbose = m.app.isVerbose;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( m.GameAction.currents.some( action => action == this ) );
+        m.oAssert( committer.readiness.status == 'occupied' );
+      }
+
+      // Invalida ação caso magia alvo não esteja ativa
+      if( targetSpell.activity != 'active' ) return false;
+
+      // Invalida ação caso acionante não possa pagar custo de mana atribuído para a sustentação da magia
+      if( !m.Spell.validateManaCost( targetSpell, committer, 'toSustain' ) ) return false;
+
+      // Invalida ação caso acionante não atenda mais requisitos definidos pela magia para sua canalização
+      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer ) ) return false;
+
+      // Para magias com alvo
+      if( spellTarget ) {
+        // Força para desativada configuração 'isVerbose'
+        m.app.isVerbose = false;
+
+        // Captura resultado da validação do alvo da magia
+        let isValidSpellTarget = m.Spell.validateTarget( targetSpell, spellTarget );
+
+        // Restaura configuração 'isVerbose' para seu valor original
+        m.app.isVerbose = formerIsVerbose;
+
+        // Invalida ação caso alvo de sua magia não seja mais válido
+        if( !isValidSpellTarget ) return false;
+      }
+
+      // Indica que ação foi revalidada com sucesso
+      return true;
+    }
+
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 

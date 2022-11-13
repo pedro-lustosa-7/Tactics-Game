@@ -76,7 +76,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Produção Engenhosa – Implementado via 'triggerIngeniousCraftsmanship'
+      // Produção Engenhosa – Implementado via função 'triggerIngeniousCraftsmanship'
       ingeniousCraftsmanship: {
         name: 'ingenious-craftsmanship'
       },

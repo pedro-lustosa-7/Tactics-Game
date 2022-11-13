@@ -471,7 +471,7 @@ defineProperties: {
       return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-invalid-range' ) );
 
     // Para magias vinculáveis
-    if( spell.isToAttach ) {
+    if( spell.isToAttach && !Object.values( target.attachments ?? {} ).flat().some( attachment => attachment == spell ) ) {
       // Invalida magia caso seu alvo não possa ser vinculado a magias
       if( !target.maxAttachments?.spell )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-target-must-be-an-attacher' ) );

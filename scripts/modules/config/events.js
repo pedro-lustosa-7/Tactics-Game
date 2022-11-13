@@ -8,14 +8,6 @@ export const events = {};
 
 /// Propriedades iniciais
 defineProperties: {
-  // Para interações entre cadeia de ouvintes de dado evento e seu emissor
-  events.current = {
-    // Indica se evento está impedido de prosseguir
-    isPrevented: false,
-    // Indica se evento prosseguirá, mas com ajustes
-    isAdjusted: false
-  }
-
   // Para início de mudanças de telas
   events.screenChangeStart = {};
 
@@ -128,11 +120,6 @@ defineProperties: {
           m.oAssert( eventData.constructor == Object );
           m.oAssert( offset );
         }
-
-        // Redefine evento atual
-        events.current = {
-          isPrevented: false, isAdjusted: false
-        };
 
         // Adiciona aos dados de evento aquele que engatilhou ativação da cadeia de eventos
         eventData.eventName = eventNames[0];
@@ -2448,6 +2435,18 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-any', target, handler, config )
     };
 
+    // Acionamento da ação
+    actionChangeStart.commit = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-commit', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-commit', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-commit', 'action-change-start-any' );
+      }
+    };
+
     // Término da ação
     actionChangeStart.complete = {
       // Adiciona evento
@@ -2528,6 +2527,18 @@ defineProperties: {
       add: ( target, handler, config ) => events.addEvent( 'action-change-end-any', target, handler, config ),
       // Remove evento
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-any', target, handler, config )
+    };
+
+    // Acionamento da ação
+    actionChangeEnd.commit = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-commit', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-commit', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-commit', 'action-change-end-any' );
+      }
     };
 
     // Término da ação

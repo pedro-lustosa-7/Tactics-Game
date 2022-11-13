@@ -116,15 +116,19 @@ defineProperties: {
         // Validação para casas ocupadas
         if( target.card ) {
           // Identificadores
-          let gameFlow = m.GameMatch.current.flow;
+          let gameFlow = m.GameMatch.current.flow,
+              openMovesCount = gameFlow.moves[ committerOwner.parity ].filter( move => move.isOpen ).length;
 
           // Validação da ação
           if( !target.card.actions.some( action => action instanceof ActionRelocate ) )
             return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-occupant-able-to-commit-relocate' ) );
 
           // Validação da jogada
-          if( !( gameFlow.period instanceof m.CombatPeriod ) && gameFlow.moves[ committerOwner.parity ].filter( move => move.isOpen ).length < 2 )
-            return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-occupant-able-to-do-distinct-move' ) );
+          if( !( gameFlow.period instanceof m.CombatPeriod ) && openMovesCount < 2 ) {
+            // Antes de invalidar alvo, considera característica 'tacticalFlexibility', de humanos
+            if( openMovesCount + m.Human.tacticalFlexibilityOnMutualMoves( this.committer, target.card ) < 2 )
+              return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-occupant-able-to-do-distinct-move' ) );
+          }
         }
       }
 

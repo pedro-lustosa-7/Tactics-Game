@@ -102,6 +102,9 @@ export const GameMatch = function ( config = {} ) {
   /// Controle do texto suspenso sobre estado de preparo de entes
   m.events.flowChangeStart.combatPeriod.add( this, this.flow.controlBeingHoverTexts, { context: this.flow } );
 
+  /// Configura cada novo período da remobilização para que se conforme com característica 'tacticalFlexibility', de humanos
+  m.events.flowChangeEnd.redeploymentPeriod.add( this, m.Human.setupTacticalFlexibility, { context: m.Human } );
+
   /// Aplicação de condições para o fim da etapa atual
   for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );

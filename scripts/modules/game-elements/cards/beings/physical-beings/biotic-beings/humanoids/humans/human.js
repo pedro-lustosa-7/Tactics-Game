@@ -77,11 +77,11 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Integração Social – Implementado via 'triggerSocialMixin'
+      // Integração Social – Implementado via função 'triggerSocialMixin'
       socialMixing: {
         name: 'social-mixing'
       },
-      // Flexibilidade Tática
+      // Flexibilidade Tática – Implementado via funções 'setupTacticalFlexibility', 'triggerTacticalFlexibility' e 'tacticalFlexibilityOnMutualMoves'
       tacticalFlexibility: {
        name: 'tactical-flexibility'
       }
@@ -162,6 +162,70 @@ defineProperties: {
 
     // Retorna valor ajustado da quantidade máxima de humanos no comando
     return raceScope.human.max = raceScope.human.baseMax + increment;
+  }
+
+  // Configura períodos da remobilização para que suportem o efeito da característica 'tacticalFlexibility'
+  Human.setupTacticalFlexibility = function ( eventData = {} ) {
+    // Identificadores
+    var { stage: redeploymentPeriod, method, eventCategory } = eventData,
+        parities = redeploymentPeriod.children;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( redeploymentPeriod instanceof m.RedeploymentPeriod );
+      m.oAssert( eventCategory == 'flow-change' );
+      [ 'start', 'end' ].includes( method );
+    }
+
+    // Ao início e fim do período da remobilização alvo, zera contagem de jogadas de humanos acionadas em suas paridades
+    parities.forEach( parity => parity.humanMovesCount = 0 );
+  }
+
+  // Ativação do efeito da característica 'tacticalFlexibility'
+  Human.triggerTacticalFlexibility = function ( eventData = {} ) {
+    // Apenas executa função em períodos da remobilização
+    if( !( m.GameMatch.current.flow.period instanceof m.RedeploymentPeriod ) ) return;
+
+    // Identificadores
+    var { period, parity } = m.GameMatch.current.flow,
+        { eventPhase, eventTarget: action, eventCategory } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( parity instanceof m.FlowParity );
+      m.oAssert( action instanceof m.GameAction );
+      m.oAssert( [ 'start', 'end' ].includes( eventPhase ) );
+      m.oAssert( eventCategory == 'action-change' );
+    }
+
+    // Não executa função caso contador de jogadas de humanos para a paridade alvo tenha atingido seu limite
+    if( parity.humanMovesCount >= 2 ) return;
+
+    // Caso seja início do acionamento da ação
+    if( eventPhase == 'start' ) {
+      // Altera tipo da ação para livre
+      action.commitment.type = 'free';
+    }
+
+    // Do contrário
+    else {
+      // Reajusta tipo da ação para dedicada
+      action.commitment.type = 'dedicated';
+
+      // Incrementa contador de jogadas acionadas por humanos
+      parity.humanMovesCount++;
+    }
+  }
+
+  // Retorna quantas ações mútuas serão modificadas por 'tacticalFlexibility'
+  Human.tacticalFlexibilityOnMutualMoves = function ( ...committers ) {
+    // Identificadores
+    var movesLimit = 2,
+        { humanMovesCount = movesLimit } = m.GameMatch.current.flow.parity,
+        humansCount = committers.filter( committer => committer instanceof m.Human ).length;
+
+    // Retorna menor valor entre a contagem de humanos acionantes e as jogadas restantes afetadas pela característica para a paridade alvo
+    return Math.min( humansCount, movesLimit - humanMovesCount );
   }
 }
 

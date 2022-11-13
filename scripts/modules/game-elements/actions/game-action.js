@@ -28,7 +28,7 @@ export const GameAction = function ( config = {} ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Acionante
-  this.committer = config.committer ?? this.committer;
+  this.committer = config.committer;
 
   /// Grau de acionamento
   commitment.degree = ( function () {
@@ -44,6 +44,12 @@ export const GameAction = function ( config = {} ) {
 
   /// Iteratividade
   this.iterativity ||= commitment.type == 'dedicated' || gameFlow?.period instanceof m.CombatPeriod ? 'iterative' : 'single';
+
+  // Eventos
+
+  /// Caso ação seja dedicada e acionante um humano, adiciona eventos relativos à característica 'tacticalFlexibility'
+  if( this.commitment.type == 'dedicated' && this.committer instanceof m.Human )
+    for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerTacticalFlexibility, { context: m.Human } );
 }
 
 /// Propriedades do construtor
@@ -91,7 +97,10 @@ defineProperties: {
       var gameMatch = m.GameMatch.current,
           gameFlow = gameMatch.flow,
           isCombatPeriod = gameFlow.period instanceof m.CombatPeriod,
-          { committer } = this;
+          { committer, target } = this;
+
+      // Sinaliza início do acionamento da ação
+      m.events.actionChangeStart.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -130,6 +139,9 @@ defineProperties: {
 
       // Caso ação não atenda condição acima, conclui-a imediatamente
       else this.complete( 'finish' );
+
+      // Sinaliza fim do acionamento da ação
+      m.events.actionChangeEnd.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
       // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso seja o período do combate e o jogador não tenha entes preparados
       if( gameFlow.moves[ gameFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )

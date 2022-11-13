@@ -21,6 +21,11 @@ export const ActionEngage = function ( config = {} ) {
   // Superconstrutor
   m.GameAction.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Caso acionante seja um ogro, ajusta custo de fluxo da ação
+  if( this.committer instanceof m.Ogre ) this.flowCost = 4;
+
   // Eventos
 
   /// Para realizar engajamento após conclusão de sua ação

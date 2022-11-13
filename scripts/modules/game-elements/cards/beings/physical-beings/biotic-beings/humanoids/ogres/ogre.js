@@ -77,7 +77,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Caminhada Lenta
+      // Caminhada Lenta – Implementado via parte do código dos arquivos 'action-engage' e 'action-disengage'
       slowPace: {
         name: 'slow-pace'
       },

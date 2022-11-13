@@ -39,9 +39,6 @@ export const durationable = function () {
       if( spellMana.toSustain ) {
         // Para magias constantes, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana desta sustentação
         if( durationSubtype == 'constant' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
-
-        // Impede sustentação caso não haja mana suficiente para a realizar
-        if( !m.Spell.validateManaCost( this, this.channeler, 'toSustain' ) ) return spellAction.complete( 'prevent' );
       }
 
       // Sinaliza início da sustentação

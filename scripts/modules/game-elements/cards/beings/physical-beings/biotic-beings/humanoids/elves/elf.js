@@ -77,7 +77,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Maestria Arcana – Implementado via 'triggerArcaneMastery'
+      // Maestria Arcana – Implementado via função 'triggerArcaneMastery'
       arcaneMastery: {
         name: 'arcane-mastery'
       },
