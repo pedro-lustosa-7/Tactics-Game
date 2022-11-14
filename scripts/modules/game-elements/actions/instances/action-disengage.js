@@ -30,8 +30,8 @@ export const ActionDisengage = function ( config = {} ) {
 
   /// Para realizar engajamento após conclusão de sua ação
   m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
-    // Ativa acionante em casa alvo
-    eventData.actionCommitter.activate( eventData.actionTarget.name );
+    // Posiciona acionante em casa alvo
+    eventData.actionTarget.environment.put( eventData.actionCommitter, eventData.actionTarget.name );
   } );
 }
 

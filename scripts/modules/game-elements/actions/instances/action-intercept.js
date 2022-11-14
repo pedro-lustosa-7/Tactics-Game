@@ -70,7 +70,7 @@ defineProperties: {
       }
 
       // Posiciona acionante em casa alvo
-      committer.activate( this.target.name );
+      this.target.environment.put( committer, this.target.name );
 
       // Conclui ação engajar de ente adversário que mirava zona de engajamento alvo desta ação
       m.GameAction.currents.find( action =>

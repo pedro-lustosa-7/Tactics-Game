@@ -77,17 +77,17 @@ defineProperties: {
             committerSlot = committer.slot;
 
         // Remove do campo acionante e ocupante do alvo
-        for( let card of [ committer, targetOccupant ] ) m.GameMatch.current.environments.field.remove( card );
+        for( let card of [ committer, targetOccupant ] ) target.environment.remove( card );
 
         // Posiciona ocupante do alvo em casa original do acionante
-        targetOccupant.activate( committerSlot.name );
+        target.environment.put( targetOccupant, committerSlot.name );
 
         // Aciona ação 'posicionar' do ocupante original do alvo
         targetOccupant.actions.find( action => action instanceof ActionRelocate ).commit();
       }
 
       // Posiciona acionante em casa alvo
-      committer.activate( target.name );
+      target.environment.put( committer, target.name );
 
       // Aciona ação
       return this.commit();

@@ -17,10 +17,10 @@ defineProperties: {
   };
 
   // Identifica se jogo está em ambiente de desenvolvimento
-  app.isInDevelopment = ( () => ![ 'tactics-card-game.com', 'www.tactics-card-game.com' ].includes( location.hostname ) )();
+  app.isInDevelopment = ![ 'tactics-card-game.com', 'www.tactics-card-game.com' ].includes( location.hostname );
 
-  // Identifica se jogo deve exibir na tela mensagens sobre invalidações e afins, havendo essa opção
-  app.isVerbose = true;
+  // Identifica se jogo deve omitir exibição na tela de mensagens sobre invalidações e afins
+  app.isQuiet = false;
 
   // Identifica teclas de controle pressionadas
   app.keysPressed = {

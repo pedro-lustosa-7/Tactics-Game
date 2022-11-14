@@ -74,7 +74,7 @@ defineProperties: {
       var { committer, target: targetSpell } = this,
           { target: spellTarget } = targetSpell,
           committerOwner = ( committer.deck ?? committer.summoner.deck ).owner,
-          formerIsVerbose = m.app.isVerbose;
+          formerIsQuiet = m.app.isQuiet;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -93,14 +93,14 @@ defineProperties: {
 
       // Para magias com alvo
       if( spellTarget ) {
-        // Força para desativada configuração 'isVerbose'
-        m.app.isVerbose = false;
+        // Força para ativada configuração 'isQuiet'
+        m.app.isQuiet = true;
 
         // Captura resultado da validação do alvo da magia
         let isValidSpellTarget = m.Spell.validateTarget( targetSpell, spellTarget );
 
-        // Restaura configuração 'isVerbose' para seu valor original
-        m.app.isVerbose = formerIsVerbose;
+        // Restaura configuração 'isQuiet' para seu valor original
+        m.app.isQuiet = formerIsQuiet;
 
         // Invalida ação caso alvo de sua magia não seja mais válido
         if( !isValidSpellTarget ) return false;

@@ -101,7 +101,7 @@ defineProperties: {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
           [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
-          formerIsVerbose = m.app.isVerbose;
+          formerIsQuiet = m.app.isQuiet;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -135,16 +135,16 @@ defineProperties: {
         return this.currentExecution.next( target );
       }
 
-      // Força para desativada configuração 'isVerbose'
-      m.app.isVerbose = false;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
       // Captura vinculados que podem ser o vinculante do alvo passado
       this.validAttachers = this.validAttachers.concat( this.committer.getAllAttachments().filter(
         attachment => attachment instanceof m.Weapon && m.Item.validateAttacher( target, attachment )
       ) );
 
-      // Restaura configuração 'isVerbose' para seu valor original
-      m.app.isVerbose = formerIsVerbose;
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
 
       // Validação de vinculantes válidos para o alvo
       if( !this.validAttachers.length )

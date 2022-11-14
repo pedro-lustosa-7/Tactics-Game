@@ -156,10 +156,10 @@ defineProperties: {
           [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
           fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
           isUsingAnvil = Object.values( committer.attachments ).flat().some(attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls),
-          formerIsVerbose = m.app.isVerbose;
+          formerIsQuiet = m.app.isQuiet;
 
-      // Força para desativada configuração 'isVerbose'
-      m.app.isVerbose = false;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
       // Validação de convocações
       validateSummons: {
@@ -198,8 +198,8 @@ defineProperties: {
           enabledSummons.indigoSalamander = m.IndigoSalamander;
       }
 
-      // Restaura configuração 'isVerbose' para seu valor original
-      m.app.isVerbose = formerIsVerbose;
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
 
       // Retorna convocações válidas
       return enabledSummons;
