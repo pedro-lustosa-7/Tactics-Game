@@ -107,7 +107,7 @@ defineProperties: {
         // Para caso ente alvo seja um físico
         if( targetBeing instanceof m.PhysicalBeing ) {
           // Desloca ente alvo para zona de engajamento
-          targetBeing.activate( this.name );
+          this.environment.put( targetBeing, this.name );
 
           // Caso ente alvo esteja com uma ação 'engajar' em andamento, conclui-a
           m.GameAction.currents.find( action => action.committer == targetBeing && action instanceof m.ActionEngage )?.complete( 'finish' );

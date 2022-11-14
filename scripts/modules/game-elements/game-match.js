@@ -83,6 +83,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'round', 'battleTurn' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
 
+  /// Aplicação dos posicionamentos de ajuste
+  m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.environments.field.applyAdjustmentPlacements, { context: this.environments.field } );
+
   /// Adição de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );

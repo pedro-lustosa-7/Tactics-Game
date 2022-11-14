@@ -266,6 +266,95 @@ defineProperties: {
       // Retorna cartas removidas
       return removedCards;
     }
+
+    /// Aplica posicionamentos de ajuste
+    field.applyAdjustmentPlacements = function ( eventData = {} ) {
+      // Caso provenha de um evento, apenas executa função ao fim do estágio alvo
+      if( eventData.method && eventData.method != 'end' ) return;
+
+      // Itera por paridades
+      for( let parity of [ 'odd', 'even' ] ) {
+        // Identificadores
+        let fieldGrid = this.grids[ parity ],
+            gridColumns = Object.values( fieldGrid.columns ),
+            [ rearguardIndex, vanguardIndex ] = parity == 'odd' ? [ 0, 1 ] : [ 1, 0 ];
+
+        // Itera por colunas da grade alvo
+        for( let column of gridColumns ) {
+          // Identificadores
+          let columnCards = column.map( cardSlot => cardSlot.card ),
+              [ rearguardCard, vanguardCard ] = [ columnCards[ rearguardIndex ], columnCards[ vanguardIndex ] ];
+
+          // Caso não haja cartas na coluna alvo, avança para próxima coluna
+          if( columnCards.every( card => !card ) ) continue;
+
+          // Caso haja um ente físico na retaguarda e nenhum na vanguarda, desloca esse ente para a vanguarda
+          if( rearguardCard instanceof m.PhysicalBeing && !vanguardCard )
+            this.put( rearguardCard, column[ vanguardIndex ].name )
+
+          // Caso haja um ente astral na vanguarda e nenhum na retaguarda, desloca esse ente para a retaguarda
+          else if( vanguardCard instanceof m.AstralBeing && !rearguardCard )
+            this.put( vanguardCard, column[ rearguardIndex ].name )
+
+          // Para caso haja um ente físico na retaguarda e um ente astral na vanguarda
+          else if( rearguardCard instanceof m.PhysicalBeing && vanguardCard instanceof m.AstralBeing ) {
+            // Remove cartas de seus ambientes
+            for( let card of columnCards ) this.remove( card );
+
+            // Posiciona ente físico na vanguarda
+            this.put( rearguardCard, column[ vanguardIndex ].name );
+
+            // Posiciona ente astral na retaguarda
+            this.put( vanguardCard, column[ rearguardIndex ].name );
+          }
+        }
+
+        // Reitera por colunas da grade alvo
+        for( let i = 0; i < gridColumns.length - 1; i++ ) {
+          // Identificadores
+          let targetColumns = [ gridColumns[ i ], gridColumns[ i + 1 ] ],
+              columnCards = targetColumns.map( column => column.map( cardSlot => cardSlot.card ) ),
+              rearguardCards = columnCards.map( cards => cards[ rearguardIndex ] ),
+              vanguardCards = columnCards.map( cards => cards[ vanguardIndex ] );
+
+          // Caso nenhuma das colunas alvo tenha duas cartas do mesmo ambiente, avança para próximo conjunto de colunas
+          if( !columnCards.some( cards => [ m.PhysicalBeing, m.AstralBeing ].some( constructor => cards.every( card => card instanceof constructor ) ) ) )
+            continue;
+
+          // Itera por índices de colunas alvo
+          for( let columnIndexes of [ [ 0, 1 ], [ 1, 0 ] ] ) {
+            // Caso haja um ente físico na retaguarda de uma das colunas alvo e nenhum na vanguarda da outra coluna alvo, desloca esse ente para essa vanguarda
+            if( rearguardCards[ columnIndexes[0] ] instanceof m.PhysicalBeing && !vanguardCards[ columnIndexes[1] ] )
+              this.put( rearguardCards[ columnIndexes[0] ], targetColumns[ columnIndexes[1] ][ vanguardIndex ].name );
+
+            // Caso haja um ente astral na vanguarda de uma das colunas alvo e nenhum na retaguarda da outra coluna alvo, desloca esse ente para essa retaguarda
+            else if( vanguardCards[ columnIndexes[0] ] instanceof m.AstralBeing && !rearguardCards[ columnIndexes[1] ] )
+              this.put( vanguardCards[ columnIndexes[0] ], targetColumns[ columnIndexes[1] ][ rearguardIndex ].name );
+
+            // Para caso haja um ente físico na retaguarda de uma das colunas e um ente astral na vanguarda da outra coluna
+            else if( rearguardCards[ columnIndexes[0] ] instanceof m.PhysicalBeing && vanguardCards[ columnIndexes[1] ] instanceof m.AstralBeing ) {
+              // Remove cartas de seus ambientes
+              for( let card of [ rearguardCards[ columnIndexes[0] ], vanguardCards[ columnIndexes[1] ] ] ) this.remove( card );
+
+              // Posiciona ente físico na vanguarda
+              this.put( rearguardCards[ columnIndexes[0] ], targetColumns[ columnIndexes[1] ][ vanguardIndex ].name );
+
+              // Posiciona ente astral na retaguarda
+              this.put( vanguardCards[ columnIndexes[1] ], targetColumns[ columnIndexes[0] ][ rearguardIndex ].name );
+            }
+          }
+        }
+      }
+
+      // Itera por zonas de engajamento
+      for( let engagementZone of this.divider.slots ) {
+        // Filtra zonas de engajamento vazias
+        if( !engagementZone.cards.length ) continue;
+
+        // Quando aplicável, desloca entes para zona de engajamento alvo
+        engagementZone.pullBeings();
+      }
+    }
   }
 }
 
