@@ -155,7 +155,7 @@ defineProperties: {
           committerPaths = committer.content.stats.combativeness?.channeling?.paths,
           [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
           fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
-          isUsingAnvil = Object.values( committer.attachments ).flat().some(attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls),
+          isUsingAnvil = committer.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls ),
           formerIsQuiet = m.app.isQuiet;
 
       // Força para ativada configuração 'isQuiet'
@@ -224,7 +224,7 @@ defineProperties: {
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-summon' ),
         isVothe = Boolean( card.content.stats?.combativeness?.channeling?.paths.voth.skill ),
-        isUsingAnvil = Object.values( card.attachments ).flat().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
+        isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
 
     // Validação
     if( m.app.isInDevelopment ) {

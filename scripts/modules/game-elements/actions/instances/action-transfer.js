@@ -16,7 +16,7 @@ export const ActionTransfer = function ( config = {} ) {
     m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
-    m.oAssert( committer.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) );
+    m.oAssert( committer.getAllCardAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) );
   }
 
   // Superconstrutor
@@ -140,7 +140,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ) );
 
       // Validação do dono
-      if( !this.committer.getAllAttachments( 'external' ).includes( target ) )
+      if( !this.committer.getAllCardAttachments( 'external' ).includes( target ) )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-owned-by-committer' ) );
 
       // Prossegue com execução da ação
@@ -194,7 +194,7 @@ defineProperties: {
       m.app.isQuiet = true;
 
       // Captura vinculados que podem ser o vinculante do alvo passado
-      this.validAttachers = target.getAllAttachments().filter(
+      this.validAttachers = target.getAllCardAttachments().filter(
         attachment => attachment instanceof m.Weapon && m.Item.validateAttacher( this.target, attachment )
       );
 
@@ -233,7 +233,7 @@ defineProperties: {
     }
 
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
-    if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) ) {
+    if( card.getAllCardAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionTransfer( { committer: card } ) );
     }

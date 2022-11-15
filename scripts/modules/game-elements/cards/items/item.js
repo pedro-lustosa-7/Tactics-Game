@@ -155,7 +155,7 @@ defineProperties: {
 
       // Altera atividade
       this.activity = newActivity;
-      
+
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
@@ -263,9 +263,7 @@ defineProperties: {
 
       // Captura equipamentos de mesma equipagem atualmente em alvo
       for( let attachmentType of [ 'embedded', 'external' ] )
-        currentItems = currentItems.concat(
-          attacher.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage )
-        );
+        currentItems = currentItems.concat( attacher.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage ) );
 
       // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
       if( currentItems.length >= attacher.maxAttachments[ equipage ] )

@@ -66,7 +66,7 @@ export const Card = function ( config = {} ) {
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
 
   /// Para atualizar atividade de vinculados de carta segundo mudanças na atividade dessa carta
-  m.events.cardActivityEnd.any.add( this, this.updateAttachments );
+  m.events.cardActivityEnd.any.add( this, this.updateCardAttachments );
 
   /// Para, quando carta for inativada ou alheada, impedir eventuais ações em andamento em que ela seja o alvo
   for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>

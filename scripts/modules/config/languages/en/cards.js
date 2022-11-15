@@ -918,7 +918,7 @@ import * as m from '../../../../modules.js';
               };
             case 'rod-of-absorption': {
               // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
+              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
 
               return {
                 title: 'Rod of Absorption',
@@ -952,7 +952,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'This wand, named after the shadow people, is capable of consuming spirits. It can also eject the ether of the consumed spirits, through the shooting of an explosive sphere.',
                 effects:
-                  `In combats, enables for owner the full actions: "consume", which is like the homonymous spell, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R3 range that targets a card slot and makes against its occupants 1 attack of up to 10 points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
+                  `In combats, enables for owner the full actions: "consume", which is like the homonymous spell, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R2 range that targets a card slot and makes against its occupants 1 attack of up to ${ maxEnergy } points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
               };
             }
             case 'shock-gauntlets': {
@@ -1020,7 +1020,7 @@ import * as m from '../../../../modules.js';
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
+              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
 
               return {
                 title: 'Ectoplasm Urn',

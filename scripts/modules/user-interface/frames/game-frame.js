@@ -612,17 +612,13 @@ defineProperties: {
             caption: m.languages.keywords.getMisc( 'weightCount' ) + ':',
             text: {
               value: sourceCard.weightCount.current.toString(),
-              hoverText:
-                Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
-                  // Validação
-                  if( !( current instanceof m.Item ) ) return accumulator += '';
+              hoverText: sourceCard.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).reduce( function( accumulator, current ) {
+                // Identificadores
+                var weightScore = m.Item.getWeightScore( current );
 
-                  // Identificadores
-                  var weightScore = m.Item.getWeightScore( current );
-
-                  // Retorna pontuação de peso do equipamento
-                  return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
-                }, '' ).trimEnd()
+                // Retorna pontuação de peso do equipamento
+                return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
+              }, '' ).trimEnd()
             }
           } )
         );
@@ -870,11 +866,11 @@ defineProperties: {
 
         // Monta fileira final
 
-        /// Para armas
-        if( sourceCard instanceof m.Weapon )
+        /// Para armas e apetrechos com mana, monta seção de vinculados
+        if( sourceCard instanceof m.Weapon || sourceCard instanceof m.Implement && sourceCard.maxAttachments.mana )
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) )
 
-        /// Para trajes
+        /// Para trajes, monta seção de resistências
         else if( sourceCard instanceof m.Garment ) {
           // Identificadores
           let cardResistances = cardStats.effectivity.current.resistances;
@@ -1948,8 +1944,7 @@ defineProperties: {
         // Para apetrechos
         implementComponents: {
           // Captura apetrechos em uso
-          let inUseImplements =
-            Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
+          let inUseImplements = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
 
           // Itera por apetrechos em uso
           for( let implement of inUseImplements ) {
@@ -2128,15 +2123,21 @@ defineProperties: {
         var attachmentsSection,
             itemAttachments = { weapon: 0, garment: 0, implement: 0 },
             spellAttachments = { spell: 0 },
-            attachmentsArray = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Card );
+            manaAttachments = { mana: 0 },
+            directAttachments = Object.values( sourceCard.attachments ).flat().filter(
+              attachment => attachment instanceof m.Card || typeof attachment == 'number'
+            );
 
-        // Itera por vinculados da carta
-        for( let attachment of attachmentsArray ) {
+        // Itera por cartas vinculadas à carta
+        for( let attachment of directAttachments ) {
           // Incrementa contagem de equipamentos vinculados
-          if( attachment instanceof m.Item ) itemAttachments[ attachment.content.typeset.equipage ]++;
+          if( attachment instanceof m.Item ) itemAttachments[ attachment.content.typeset.equipage ]++
 
           // Incrementa contagem de magias vinculadas
-          else if( attachment instanceof m.Spell ) spellAttachments.spell++;
+          else if( attachment instanceof m.Spell ) spellAttachments.spell++
+
+          // Determina mana vinculado
+          else if( typeof attachment == 'number' ) manaAttachments.mana = attachment;
         }
 
         // Montagem da seção renderizável
@@ -2160,8 +2161,8 @@ defineProperties: {
           icon.hoverText = m.languages.keywords.getEquipage( name, { plural: true } );
 
           /// Do texto alvo
-          text.hoverText = attachmentsArray.filter( attachment => attachment.content.typeset.equipage == name ).reduce(
-            ( accumulator, current ) => accumulator += frameTexts.getAttachment( current ), ''
+          text.hoverText = directAttachments.filter( attachment => attachment.content?.typeset.equipage == name ).reduce(
+            ( accumulator, current ) => accumulator += frameTexts.getCardAttachment( current ), ''
           ).trimEnd();
         }
 
@@ -2184,9 +2185,26 @@ defineProperties: {
           attachmentsSection.icons[ spellIndex ].hoverText = m.languages.keywords.getPrimitiveType( 'spell', { plural: true } );
 
           /// Do texto
-          attachmentsSection.texts[ spellIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Spell ).reduce(
-            ( accumulator, current ) => accumulator += frameTexts.getAttachment( current ), ''
+          attachmentsSection.texts[ spellIndex ].hoverText = directAttachments.filter( attachment => attachment instanceof m.Spell ).reduce(
+            ( accumulator, current ) => accumulator += frameTexts.getCardAttachment( current ), ''
           ).trimEnd();
+        }
+
+        // Adição do mana, se aplicável
+        if( sourceCard.maxAttachments.mana ) {
+          // Montagem da seção renderizável
+          buildMultiComponentSection( {
+            insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
+            components: manaAttachments,
+            iconsKey: 'stats',
+            textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+          } );
+
+          // Captura do índice do mana
+          let manaIndex = attachmentsSection.names.indexOf( 'mana' );
+
+          // Texto suspenso do ícone
+          attachmentsSection.icons[ manaIndex ].hoverText = m.languages.keywords.getStat( 'mana' );
         }
 
         // Retorna seção de vinculados
@@ -2389,16 +2407,15 @@ defineProperties: {
           weightCountSection.text.text = sourceCard.weightCount.current.toString();
 
           // Atualiza texto suspenso
-          weightCountSection.text.hoverText = Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
-            // Validação
-            if( !( current instanceof m.Item ) ) return accumulator += '';
+          weightCountSection.text.hoverText = sourceCard.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).reduce(
+            function ( accumulator, current ) {
+              // Identificadores
+              var weightScore = m.Item.getWeightScore( current );
 
-            // Identificadores
-            var weightScore = m.Item.getWeightScore( current );
-
-            // Retorna pontuação de peso do equipamento
-            return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
-          }, '' );
+              // Retorna pontuação de peso do equipamento
+              return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
+            }, ''
+          );
 
           // Atualiza cor do texto
           weightCountSection.text.tint = weightCountSection.text.text >= sourceCard.weightCount.max ? m.data.colors.red : m.data.colors.white;

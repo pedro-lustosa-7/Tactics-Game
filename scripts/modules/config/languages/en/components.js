@@ -117,11 +117,11 @@ import * as m from '../../../../modules.js';
       // Popula dados da moldura em função do tipo primitivo da carta alvo
       getFrameData();
 
-      // Adiciona à moldura operação para popular dados dos textos suspensos na seção de vinculados
-      frameData.getAttachment = function ( attachment ) {
+      // Adiciona à moldura operação para popular dados dos textos suspensos sobre cartas na seção de vinculados
+      frameData.getCardAttachment = function ( attachment ) {
         // Identificadores
         var attachmentText = '',
-            subAttachments = Object.values( attachment.attachments ).flat().filter( subAttachment => subAttachment instanceof m.Card );
+            directCardAttachments = Object.values( attachment.attachments ).flat().filter( subAttachment => subAttachment instanceof m.Card );
 
         // Inicia linha de texto suspenso com descritor de obra-prima, se aplicável
         if( attachment.content.typeset.grade == 'masterpiece' ) attachmentText += `${ m.languages.keywords.getItemGrade( 'masterpiece' ) } `;
@@ -132,13 +132,13 @@ import * as m from '../../../../modules.js';
         // Inclui adendo sobre origem de alvo
         attachmentText += attachment.isEmbedded ? ` (Embedded` : ` (In ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`;
 
-        // Inclui vinculados de alvo, se existentes
-        if( subAttachments.length ) {
+        // Inclui cartas vinculadas a alvo, se existentes
+        if( directCardAttachments.length ) {
           // Inicia frase sobre vinculados
           attachmentText += '; with ';
 
           // Acrescenta nome de vinculados
-          attachmentText += subAttachments.map( subAttachment =>
+          attachmentText += directCardAttachments.map( subAttachment =>
             ( subAttachment.isEmbedded ? 'embedded ' : '' ) +
             subAttachment.content.designation.title.toLowerCase() +
             ( subAttachment.isEmbedded ? '' : ` in ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )

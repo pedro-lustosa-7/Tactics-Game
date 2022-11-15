@@ -84,7 +84,6 @@ defineProperties: {
 
     /// Magias
     maxAttachments.spell = 1;
-
   }
 }
 

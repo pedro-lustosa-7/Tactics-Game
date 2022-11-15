@@ -241,6 +241,7 @@
             <key type="filename">../images/source/icons/spells/powth.png</key>
             <key type="filename">../images/source/icons/spells/sustained.png</key>
             <key type="filename">../images/source/icons/spells/voth.png</key>
+            <key type="filename">../images/source/icons/stats/mana-points.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -732,6 +733,7 @@
             <filename>../images/source/icons/engagement-zones/ogre-background.png</filename>
             <filename>../images/source/icons/engagement-zones/orc-background.png</filename>
             <filename>../images/source/icons/engagement-zones/ranged-symbol.png</filename>
+            <filename>../images/source/icons/stats/mana-points.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

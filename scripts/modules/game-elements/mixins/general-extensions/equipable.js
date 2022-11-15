@@ -13,26 +13,23 @@ export const equipable = function () {
     // Equipa alvo
     equip: function ( item, attachmentType = 'embedded' ) {
       // Identificadores
-      var targetBeing = ( function () {
+      var itemOwner = ( function () {
             // Identificadores
-            var targetBeing = this;
+            var itemOwner = this;
 
-            // Busca ente a que pertence o equipamento
-            while( targetBeing && !( targetBeing instanceof m.Being ) ) targetBeing = targetBeing.attacher;
+            // Busca dono do equipamento
+            while( itemOwner && !( itemOwner instanceof m.Being ) ) itemOwner = itemOwner.attacher;
 
-            // Caso ente vinculante atual tenha um convocante, altera seu alvo para esse convocante
-            targetBeing &&= targetBeing.summoner ?? targetBeing;
-
-            // Retorna convocante
-            return targetBeing;
+            // Retorna dono do equipamento
+            return itemOwner;
           } ).call( this );
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( item instanceof m.Item );
         m.oAssert( !item.isEmbedded );
-        m.oAssert( attachmentType in this.attachments );
-        m.oAssert( targetBeing );
+        m.oAssert( [ 'embedded', 'external' ].includes( attachmentType ) );
+        m.oAssert( itemOwner );
 
         // Para vinculados externos
         if( attachmentType == 'external' ) {
@@ -60,16 +57,16 @@ export const equipable = function () {
       // Vincula equipamento a novo vinculante
       this.attach( item, attachmentType );
 
-      // Se aplicável, adiciona pontuação de peso do equipamento à contagem de peso de seu vinculante
-      if( this.weightCount ) this.weightCount.current += m.Item.getWeightScore( item );
+      // Adiciona pontuação de peso do equipamento à contagem de peso de seu dono
+      itemOwner.weightCount.current += m.Item.getWeightScore( item );
 
       // Para caso equipamento seja um vinculado embutido
       if( attachmentType == 'embedded' ) {
         // Identifica equipamento como um vinculado embutido
         item.isEmbedded = true;
 
-        // Define convocante enquanto ente a que equipamento se vincula
-        item.summoner = targetBeing;
+        // Define convocante enquanto ente a que equipamento se vincula, ou, se aplicável, a seu convocante
+        item.summoner = itemOwner.summoner ?? itemOwner;
       }
 
       // Sinaliza fim da mudança de equipamento
@@ -81,11 +78,24 @@ export const equipable = function () {
     },
     // Desequipa alvo
     unequip: function ( item ) {
+      // Identificadores
+      var itemOwner = ( function () {
+        // Identificadores
+        var itemOwner = this;
+
+        // Busca dono do equipamento
+        while( itemOwner && !( itemOwner instanceof m.Being ) ) itemOwner = itemOwner.attacher;
+
+        // Retorna dono do equipamento
+        return itemOwner;
+      } ).call( this );
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( item instanceof m.Item );
         m.oAssert( !item.isEmbedded );
         m.oAssert( ( this.deck ?? this.summoner.deck ) == item.deck );
+        m.oAssert( itemOwner );
       }
 
       // Encerra função caso equipamento não esteja em vinculante alvo
@@ -101,8 +111,8 @@ export const equipable = function () {
       // Desvincula equipamento
       this.detach( item );
 
-      // Se aplicável, retira pontuação de peso do equipamento da contagem de peso de seu vinculante
-      if( this.weightCount ) this.weightCount.current -= m.Item.getWeightScore( item );
+      // Retira pontuação de peso do equipamento da contagem de peso de seu dono
+      itemOwner.weightCount.current -= m.Item.getWeightScore( item );
 
       // Sinaliza fim da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )

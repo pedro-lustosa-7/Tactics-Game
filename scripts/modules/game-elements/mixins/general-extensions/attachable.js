@@ -14,11 +14,11 @@ export const attachable = function () {
     attacher: null,
     // Vinculados do componente
     attachments: {
-      embedded: [], external: []
+      embedded: [], external: [], mana: 0
     },
     // Limite de vinculados do componente
     maxAttachments: {
-      weapon: 0, garment: 0, implement: 0, spell: 0
+      weapon: 0, garment: 0, implement: 0, spell: 0, mana: 0
     },
     // Vincula vinculado ao componente
     attach: function ( attachment, attachmentType = 'external' ) {
@@ -27,70 +27,127 @@ export const attachable = function () {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( attachment instanceof m.Card );
-        m.oAssert( attachmentType in this.attachments );
-        m.oAssert( this instanceof attachment.content.typeset.attachability );
+        m.oAssert( [ 'embedded', 'external', 'mana' ].includes( attachmentType ) );
+        m.oAssert(
+          attachment instanceof m.Card && [ 'external', 'embedded' ].includes( attachmentType ) && this instanceof attachment.content.typeset.attachability ||
+          attachment >= 0 && Number.isInteger( attachment ) && attachmentType == 'mana'
+        );
       }
 
-      // Se vinculado já estiver no componente, encerra função
-      if( this.attachments[ attachmentType ].includes( attachment ) ) return false;
-
-      // Sinaliza início da mudança de vinculante
-      m.events.attachabilityChangeStart.attacherIn.emit( attachment, { newAttacher: this } );
-
-      // Sinaliza início da mudança de vinculado
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.attachabilityChangeStart.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
-
-      // Relaciona vinculado ao componente
-      attachment.attacher = this;
-
-      // Adiciona vinculado ao componente
-      this.attachments[ attachmentType ].push( attachment );
-
-      // Sinaliza fim da mudança de vinculante
-      m.events.attachabilityChangeEnd.attacherIn.emit( attachment, { formerAttacher: formerAttacher } );
-
-      // Sinaliza fim da mudança de vinculado
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.attachabilityChangeEnd.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
+      // Delega operação de vinculação em função de se vinculado é uma carta ou não
+      attachment instanceof m.Card ? attachCard.call( this ) : attachMana.call( this );
 
       // Retorna componente
       return this;
+
+      // Vincula carta ao componente
+      function attachCard() {
+        // Encerra função se vinculado já estiver no componente
+        if( this.attachments[ attachmentType ].includes( attachment ) ) return;
+
+        // Sinaliza início da mudança de vinculante
+        m.events.attachabilityChangeStart.attacherIn.emit( attachment, { newAttacher: this } );
+
+        // Sinaliza início da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeStart.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
+
+        // Relaciona vinculado ao componente
+        attachment.attacher = this;
+
+        // Adiciona vinculado ao componente
+        this.attachments[ attachmentType ].push( attachment );
+
+        // Sinaliza fim da mudança de vinculante
+        m.events.attachabilityChangeEnd.attacherIn.emit( attachment, { formerAttacher: formerAttacher } );
+
+        // Sinaliza fim da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeEnd.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
+      }
+
+      // Vincula mana ao componente
+      function attachMana() {
+        // Encerra função se não houver mana a ser vinculado
+        if( !attachment ) return;
+
+        // Sinaliza início da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeStart.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
+
+        // Adiciona mana ao componente, até um máximo igual ao máximo de mana lhe vinculável
+        this.attachments.mana = Math.min( this.attachments.mana + attachment, this.maxAttachments.mana );
+
+        // Sinaliza fim da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeEnd.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
+      }
     },
     // Desvincula vinculado do componente
     detach: function ( attachment, attachmentType = 'external' ) {
-      // Identificadores
-      var targetIndex = this.attachments[ attachmentType ].indexOf( attachment );
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'embedded', 'external', 'mana' ].includes( attachmentType ) );
+        m.oAssert(
+          attachment instanceof m.Card && [ 'external', 'embedded' ].includes( attachmentType ) ||
+          attachment >= 0 && Number.isInteger( attachment ) && attachmentType == 'mana'
+        );
+      }
 
-      // Encerra função caso vinculado não esteja no componente
-      if( targetIndex == -1 ) return false;
-
-      // Sinaliza início da mudança de vinculante
-      m.events.attachabilityChangeStart.attacherOut.emit( attachment );
-
-      // Sinaliza início da mudança de vinculado
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.attachabilityChangeStart.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
-
-      // Desrelaciona vinculado do componente
-      attachment.attacher = null;
-
-      // Remove vinculado do componente
-      this.attachments[ attachmentType ].splice( targetIndex, 1 );
-
-      // Sinaliza fim da mudança de vinculante
-      m.events.attachabilityChangeEnd.attacherOut.emit( attachment, { formerAttacher: this } );
-
-      // Sinaliza fim da mudança de vinculado
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.attachabilityChangeEnd.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
+      // Delega operação de desvinculação em função de se vinculado é uma carta ou não
+      attachment instanceof m.Card ? detachCard.call( this ) : detachMana.call( this );
 
       // Retorna componente
       return this;
+
+      // Desvincula carta do componente
+      function detachCard() {
+        // Identificadores
+        var targetIndex = this.attachments[ attachmentType ].indexOf( attachment );
+
+        // Encerra função caso vinculado não esteja no componente
+        if( targetIndex == -1 ) return;
+
+        // Sinaliza início da mudança de vinculante
+        m.events.attachabilityChangeStart.attacherOut.emit( attachment );
+
+        // Sinaliza início da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeStart.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
+
+        // Desrelaciona vinculado do componente
+        attachment.attacher = null;
+
+        // Remove vinculado do componente
+        this.attachments[ attachmentType ].splice( targetIndex, 1 );
+
+        // Sinaliza fim da mudança de vinculante
+        m.events.attachabilityChangeEnd.attacherOut.emit( attachment, { formerAttacher: this } );
+
+        // Sinaliza fim da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeEnd.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
+      }
+
+      // Desvincula mana do componente
+      function detachMana() {
+        // Encerra função se não houver mana a ser desvinculado
+        if( !attachment ) return;
+
+        // Sinaliza início da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeStart.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
+
+        // Subtrai mana do componente, até um mínimo de 0
+        this.attachments.mana = Math.max( this.attachments.mana - attachment, 0 );
+
+        // Sinaliza fim da mudança de vinculado
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+          m.events.attachabilityChangeEnd.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
+      }
     },
-    // Retorna todos os vinculados do componente, diretos ou não
-    getAllAttachments: function ( attachmentType = 'all' ) {
+    // Retorna todas as cartas vinculadas ao componente, diretamente ou não
+    getAllCardAttachments: function ( attachmentType = 'all' ) {
       // Identificadores
       var attachmentsArray = [],
           attachmentTypes = attachmentType == 'embedded' ? [ 'embedded' ] : [ 'embedded', 'external' ];
@@ -115,19 +172,19 @@ export const attachable = function () {
           }
 
           // Adiciona ao arranjo de vinculados os vinculados do vinculado alvo, quando aplicável
-          attachmentsArray = attachmentsArray.concat( attachment.getAllAttachments?.( attachmentType ) ?? [] );
+          attachmentsArray = attachmentsArray.concat( attachment.getAllCardAttachments?.( attachmentType ) ?? [] );
         }
       }
 
       // Retorna arranjo de vinculados
       return attachmentsArray;
     },
-    // Atualiza estado de vinculados do componente
-    updateAttachments: function () {
+    // Atualiza estado de cartas vinculadas ao componente
+    updateCardAttachments: function () {
       // Identificadores
       var updateItem = ( function () {
         // Identificadores
-        let component = this;
+        var component = this;
 
         // Define função de atualização em função de atividade do componente
         switch( component.activity ) {
@@ -140,10 +197,10 @@ export const attachable = function () {
         }
       } ).call( this );
 
-      // Itera por tipos de vinculação do componente
-      for( let attachmentType in this.attachments ) {
+      // Itera por tipos de vinculação de cartas
+      for( let type of [ 'embedded', 'external' ] ) {
         // Cria arranjo de cartas atualmente vinculadas ao componente
-        let attachments = this.attachments[ attachmentType ].slice();
+        let attachments = this.attachments[ type ].slice();
 
         // Itera por vinculados
         for( let attachment of attachments ) {
@@ -163,9 +220,6 @@ export const attachable = function () {
           if( attachment instanceof m.Spell ) {
             // Atualiza estado da magia, desde que atividade do vinculante não seja a suspensa ou que a duração da magia não seja a permanente
             if( this.activity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) attachment.disuse();
-
-            // Encerra operação para vinculado alvo
-            continue;
           }
         }
       }

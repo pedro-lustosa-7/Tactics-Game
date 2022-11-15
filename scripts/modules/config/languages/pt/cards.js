@@ -918,7 +918,7 @@ import * as m from '../../../../modules.js';
               };
             case 'rod-of-absorption': {
               // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
+              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
 
               return {
                 title: 'Bastão de Absorção',
@@ -952,7 +952,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este báculo, nomeado em alusão ao povo das sombras, é capaz de consumir espíritos. Ele também pode ejetar o éter dos espíritos consumidos, via o disparo de uma esfera explosiva.',
                 effects:
-                  `Em combates, habilita para dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
+                  `Em combates, habilita para dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
               };
             }
             case 'shock-gauntlets': {
@@ -1020,7 +1020,7 @@ import * as m from '../../../../modules.js';
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
+              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
 
               return {
                 title: 'Urna de Ectoplasma',

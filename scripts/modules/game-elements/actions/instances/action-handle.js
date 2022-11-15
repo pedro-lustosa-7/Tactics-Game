@@ -17,7 +17,7 @@ export const ActionHandle = function ( config = {} ) {
     m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
-    m.oAssert( committer.getAllAttachments().some( attachment => attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' ) );
+    m.oAssert( committer.getAllCardAttachments().some( attachment => attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' ) );
   }
 
   // Configurações pré-superconstrutor
@@ -97,7 +97,7 @@ defineProperties: {
       // Para caso o alvo seja um equipamento
       if( target instanceof m.Item ) {
         // Validação do dono
-        if( !this.committer.getAllAttachments( 'external' ).includes( target ) )
+        if( !this.committer.getAllCardAttachments( 'external' ).includes( target ) )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-owned-by-committer' ) );
 
         // Validação do tipo de uso
@@ -114,7 +114,7 @@ defineProperties: {
 
       // Captura equipamentos embutidos dinâmicos do acionante
       let validItems =
-        this.committer.getAllAttachments( 'embedded' ).filter( attachment =>
+        this.committer.getAllCardAttachments( 'embedded' ).filter( attachment =>
           attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
         );
 
@@ -161,7 +161,7 @@ defineProperties: {
     }
 
     // Para caso carta esteja ativa e tenha equipamentos dinâmicos
-    if( card.activity == 'active' && card.getAllAttachments().some( card => card instanceof m.Item && card.content.typeset.usage == 'dynamic' ) ) {
+    if( card.activity == 'active' && card.getAllCardAttachments().some( card => card instanceof m.Item && card.content.typeset.usage == 'dynamic' ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionHandle( { committer: card } ) );
     }

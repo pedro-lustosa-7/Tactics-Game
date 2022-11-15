@@ -432,6 +432,14 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
 	"sourceSize": {"w":128,"h":128}
 },
+"mana-points":
+{
+	"frame": {"x":268,"y":832,"w":128,"h":128},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
+	"sourceSize": {"w":128,"h":128}
+},
 "mana":
 {
 	"frame": {"x":632,"y":4,"w":32,"h":15},
@@ -442,7 +450,7 @@
 },
 "masterpiece":
 {
-	"frame": {"x":268,"y":832,"w":128,"h":128},
+	"frame": {"x":400,"y":832,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -450,7 +458,7 @@
 },
 "medium":
 {
-	"frame": {"x":400,"y":832,"w":128,"h":128},
+	"frame": {"x":532,"y":832,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -466,7 +474,7 @@
 },
 "melee":
 {
-	"frame": {"x":532,"y":832,"w":128,"h":128},
+	"frame": {"x":664,"y":832,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -474,7 +482,7 @@
 },
 "metoth":
 {
-	"frame": {"x":664,"y":832,"w":128,"h":128},
+	"frame": {"x":796,"y":832,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -490,7 +498,7 @@
 },
 "moves":
 {
-	"frame": {"x":796,"y":832,"w":128,"h":128},
+	"frame": {"x":4,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -498,7 +506,7 @@
 },
 "negative":
 {
-	"frame": {"x":4,"y":964,"w":128,"h":128},
+	"frame": {"x":136,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -506,7 +514,7 @@
 },
 "null-size":
 {
-	"frame": {"x":136,"y":964,"w":128,"h":128},
+	"frame": {"x":268,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -514,7 +522,7 @@
 },
 "ogre-background":
 {
-	"frame": {"x":268,"y":964,"w":128,"h":128},
+	"frame": {"x":400,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -522,7 +530,7 @@
 },
 "ogre":
 {
-	"frame": {"x":400,"y":964,"w":128,"h":128},
+	"frame": {"x":532,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -530,7 +538,7 @@
 },
 "orc-background":
 {
-	"frame": {"x":532,"y":964,"w":128,"h":128},
+	"frame": {"x":664,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -538,7 +546,7 @@
 },
 "orc":
 {
-	"frame": {"x":664,"y":964,"w":128,"h":128},
+	"frame": {"x":796,"y":964,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -546,7 +554,7 @@
 },
 "ordinary":
 {
-	"frame": {"x":796,"y":964,"w":128,"h":128},
+	"frame": {"x":4,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -562,7 +570,7 @@
 },
 "permanent":
 {
-	"frame": {"x":4,"y":1096,"w":128,"h":128},
+	"frame": {"x":136,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -570,7 +578,7 @@
 },
 "persistent":
 {
-	"frame": {"x":136,"y":1096,"w":128,"h":128},
+	"frame": {"x":268,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -586,7 +594,7 @@
 },
 "positive":
 {
-	"frame": {"x":268,"y":1096,"w":128,"h":128},
+	"frame": {"x":400,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -602,7 +610,7 @@
 },
 "powth":
 {
-	"frame": {"x":400,"y":1096,"w":128,"h":128},
+	"frame": {"x":532,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -626,7 +634,7 @@
 },
 "ranged":
 {
-	"frame": {"x":532,"y":1096,"w":128,"h":128},
+	"frame": {"x":664,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -650,7 +658,7 @@
 },
 "relic":
 {
-	"frame": {"x":664,"y":1096,"w":128,"h":128},
+	"frame": {"x":796,"y":1096,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -674,7 +682,7 @@
 },
 "salamander":
 {
-	"frame": {"x":796,"y":1096,"w":128,"h":128},
+	"frame": {"x":4,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -730,7 +738,7 @@
 },
 "small":
 {
-	"frame": {"x":4,"y":1228,"w":128,"h":128},
+	"frame": {"x":136,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -746,7 +754,7 @@
 },
 "spell":
 {
-	"frame": {"x":136,"y":1228,"w":128,"h":128},
+	"frame": {"x":268,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -754,7 +762,7 @@
 },
 "spirit":
 {
-	"frame": {"x":268,"y":1228,"w":128,"h":128},
+	"frame": {"x":400,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -778,7 +786,7 @@
 },
 "suspended":
 {
-	"frame": {"x":400,"y":1228,"w":128,"h":128},
+	"frame": {"x":532,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -786,7 +794,7 @@
 },
 "sustained":
 {
-	"frame": {"x":532,"y":1228,"w":128,"h":128},
+	"frame": {"x":664,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -818,7 +826,7 @@
 },
 "tulpa":
 {
-	"frame": {"x":664,"y":1228,"w":128,"h":128},
+	"frame": {"x":796,"y":1228,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -834,7 +842,7 @@
 },
 "undead":
 {
-	"frame": {"x":796,"y":1228,"w":128,"h":128},
+	"frame": {"x":4,"y":1360,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -842,7 +850,7 @@
 },
 "voth":
 {
-	"frame": {"x":4,"y":1360,"w":128,"h":128},
+	"frame": {"x":136,"y":1360,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -850,7 +858,7 @@
 },
 "weapon":
 {
-	"frame": {"x":136,"y":1360,"w":128,"h":128},
+	"frame": {"x":268,"y":1360,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -866,7 +874,7 @@
 },
 "withdrawn":
 {
-	"frame": {"x":268,"y":1360,"w":128,"h":128},
+	"frame": {"x":400,"y":1360,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -874,7 +882,7 @@
 },
 "wolf":
 {
-	"frame": {"x":400,"y":1360,"w":128,"h":128},
+	"frame": {"x":532,"y":1360,"w":128,"h":128},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
@@ -890,6 +898,6 @@
 	"format": "RGBA8888",
 	"size": {"w":1024,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:a37c88272598db45d82ec7929cbd6858:8a2c4b8493648a08848d8b165e4169b9:5239cb361db246989096c3e02d6c1599$"
+	"smartupdate": "$TexturePacker:SmartUpdate:79dfeab224635b1ce71241f9ed0ea294:6f7a4dbd5a049c904f702218e8e5d59b:5239cb361db246989096c3e02d6c1599$"
 }
 }

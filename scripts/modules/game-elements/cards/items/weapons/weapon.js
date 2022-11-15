@@ -120,12 +120,8 @@ defineProperties: {
       // Identifica que equipamento está sendo usado
       this.isInUse = true;
 
-      // Itera por tipos de vinculação do equipamento
-      for( let attachmentType in this.attachments ) {
-        // Usa equipamentos vinculados
-        for( let attachment of this.attachments[ attachmentType ] )
-          if( attachment instanceof m.Item ) attachment.use();
-      }
+      // Usa equipamentos vinculados
+      this.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).forEach( item => item.use() );
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
@@ -143,11 +139,7 @@ defineProperties: {
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
       // Desusa equipamentos vinculados
-      for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[ attachmentType ] ) {
-          if( attachment instanceof m.Item ) attachment.disuse();
-        }
-      }
+      this.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).forEach( item => item.disuse() );
 
       // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
       if( !this.attacher.hands.release( this ) ) return false;

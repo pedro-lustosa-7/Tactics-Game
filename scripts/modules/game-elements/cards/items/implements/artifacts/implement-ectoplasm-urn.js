@@ -10,12 +10,16 @@ export const ImplementEctoplasmUrn = function ( config = {} ) {
 
   // Identificadores
   var size = config.size ?? 'medium',
-      { content, content: { typeset } } = this;
+      { content, content: { typeset } } = this,
+      manaLimit = size == 'large' ? 12 : size == 'medium' ? 8 : 4;
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
   this.name = `${size}-ectoplasm-urn`;
+
+  /// Mana máximo e atual
+  this.attachments.mana = this.maxAttachments.mana = manaLimit;
 
   /// Conteúdo
 

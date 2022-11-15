@@ -139,7 +139,7 @@ defineProperties: {
       m.app.isQuiet = true;
 
       // Captura vinculados que podem ser o vinculante do alvo passado
-      this.validAttachers = this.validAttachers.concat( this.committer.getAllAttachments().filter(
+      this.validAttachers = this.validAttachers.concat( this.committer.getAllCardAttachments().filter(
         attachment => attachment instanceof m.Weapon && m.Item.validateAttacher( target, attachment )
       ) );
 

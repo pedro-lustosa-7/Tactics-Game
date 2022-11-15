@@ -84,7 +84,8 @@ defineProperties: {
         penetration: 'penetration',
         recovery: 'recovery',
         range: 'range',
-        conductivity: 'shock'
+        conductivity: 'shock',
+        mana: 'mana-points'
       },
       // De atributos
       attributes: {

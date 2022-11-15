@@ -143,6 +143,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Coberturas' : 'Cobertura';
         case 'conductivity':
           return config.plural ? 'Condutividades' : 'Condutividade';
+        case 'mana':
+          return 'Mana';
         case 'flowCost':
           return config.plural ? 'Custos de Fluxo' : 'Custo de Fluxo';
         case 'manaCost':
