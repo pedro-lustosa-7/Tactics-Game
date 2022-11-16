@@ -367,6 +367,21 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para as molduras de casas
+    components.cardSlotFrame = function ( sourceSlot ) {
+      // Identificadores
+      var frameData = {};
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( sourceSlot instanceof m.CardSlot );
+
+      // Definição do título da moldura
+      frameData.title = `${ sourceSlot.name } ${ m.languages.keywords.getAttachability( 'CardSlot' ) }`;
+
+      // Retorna dados da moldura
+      return frameData;
+    }
+
     // Para a moldura de escolha do comandante
     components.commanderFrame = function () {
       return {

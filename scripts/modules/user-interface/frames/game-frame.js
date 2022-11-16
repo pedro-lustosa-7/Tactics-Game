@@ -210,6 +210,9 @@ defineProperties: {
       /// Para caso seja um baralho
       else if( targetContent instanceof m.Deck ) this.buildDeck( targetContent )
 
+      /// Para caso seja uma casa
+      else if( targetContent instanceof m.CardSlot ) this.buildCardSlot( targetContent )
+
       /// Para caso seja um conteúdo genérico
       else {
         // Inseri conteúdo na moldura, e o captura
@@ -2838,6 +2841,59 @@ defineProperties: {
       this.buildDeck( targetDeck, true );
     }
 
+    /// Monta conteúdo da casa a ser exibida
+    content.buildCardSlot = function ( sourceSlot ) {
+      // Identificadores
+      var displaySlot = this.container ??= frame.addChild( new PIXI.Container() ),
+          isFieldFrame = frame.type == 'fieldFrame',
+          frameTexts = m.languages.components.cardSlotFrame( sourceSlot );
+
+      // Definição do tipo de conteúdo
+      this.type = 'card-slot';
+
+      // Captura casa de referência
+      displaySlot.source = sourceSlot;
+
+      // Posicionamento horizontal do contedor do conteúdo
+      displaySlot.x = frame.width * .015;
+
+      // Configurações da imagem da casa
+      configBody: {
+        // Identificadores
+        let slotBody = displaySlot.body = displaySlot.addChild( new PIXI.Graphics() ),
+            textStyle = new PIXI.TextStyle( {
+              fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: isFieldFrame ? 72 : 45, fill: 'white'
+            } ),
+            bodyText = slotBody.bitmap = slotBody.addChild( new PIXI.Text( sourceSlot.name.replace( /^.+-/, '' ), textStyle ) );
+
+        // Renderização da casa
+
+        /// Definição das bordas
+        slotBody.lineStyle( m.CardSlot.borderSize, m.data.colors.semiwhite1, 1, 0 );
+
+        /// Renderização
+        slotBody.drawRect( 0, 0, m.Card.sizes[ frame.type ].width, m.Card.sizes[ frame.type ].height );
+
+        // Posicionamento do texto da casa
+        bodyText.position.set( slotBody.width * .5 - bodyText.width * .5, slotBody.height * .5 - bodyText.height * .5 );
+      }
+
+      // Configurações das informações sobre casa
+      configInfo: {
+        // Identificadores
+        displaySlot.info = displaySlot.addChild( new PIXI.Container() );
+
+        // Posicionamento horizontal do contedor de informações
+        displaySlot.info.x = displaySlot.body.width + 10;
+      }
+
+      // Posicionamento vertical do contedor do conteúdo
+      displaySlot.y = frame.height * .5 - displaySlot.height * .5;
+
+      // Retorna conteúdo da moldura
+      return this;
+    }
+
     /// Monta menu de componentes da moldura
     content.buildComponentsMenu = function ( menuComponents ) {
       // Identificadores
@@ -3064,6 +3120,9 @@ defineProperties: {
 
   // Exibe o conteúdo da carta alvo em dada moldura
   GameFrame.showCard = function ( eventData = {} ) {
+    // Não executa função caso tecla 'Ctrl' esteja sendo pressionada
+    if( m.app.keysPressed.ctrl ) return;
+
     // Identificadores
     var card = this,
         screenFrames = m.GameScreen.current.frames,
@@ -3120,6 +3179,38 @@ defineProperties: {
       targetDisplayFrame.content.changeVisibleComponent( targetDisplayFrame.content.container.info.bodyComponents.find(
         component => component.name == formerComponent.name
       ) );
+  }
+
+  // Exibe o conteúdo da casa alvo em dada moldura
+  GameFrame.showCardSlot = function ( eventData = {} ) {
+    // Não executa função caso tecla 'Ctrl' não esteja sendo pressionada
+    if( !m.app.keysPressed.ctrl ) return;
+
+    // Identificadores
+    var cardSlot = this,
+        screenFrames = m.GameScreen.current.frames,
+        focusedFrame = screenFrames.find( frame => frame.isInFocus ),
+        targetDisplayFrame = focusedFrame ?? ( function () {
+          // Atribui moldura em função da paridade do jogador da casa
+          switch( cardSlot.owner?.parity ?? m.Player.current.parity ) {
+            case 'odd':
+              return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[2] : screenFrames[0];
+            case 'even':
+              return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[3] : screenFrames[1];
+          }
+        } )();
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( cardSlot instanceof m.FieldSlot );
+      m.oAssert( m.GameScreen.current instanceof m.MatchScreen );
+    }
+
+    // Não continua função caso não tenha sido encontrada uma moldura para exibir conteúdo da carta
+    if( !targetDisplayFrame ) return;
+
+    // Delega exibição da casa para moldura alvo
+    targetDisplayFrame.content.init( cardSlot );
   }
 }
 

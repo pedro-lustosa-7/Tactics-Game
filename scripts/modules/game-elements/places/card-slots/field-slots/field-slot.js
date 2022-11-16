@@ -19,12 +19,15 @@ export const FieldSlot = function ( config = {} ) {
   /// Medidas
   [ this.width, this.height ] = [ environment.constructor.slotWidth, environment.constructor.slotHeight ];
 
-  // Configurações da casa
-
   /// Interatividade
   this.interactive = true;
 
-  /// Evento para ser mirada
+  // Eventos
+
+  /// Para exibir conteúdo da casa na moldura ativa
+  this.addListener( 'click', m.GameFrame.showCardSlot );
+
+  /// Para selecionar casa como alvo de uma ação
   this.addListener( 'dblclick', m.GameAction.selectTarget );
 }
 

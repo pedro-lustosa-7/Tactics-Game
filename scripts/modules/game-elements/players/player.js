@@ -28,6 +28,9 @@ export const Player = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Jogador atual
+  Player.current = null;
+
   // Iniciação de propriedades
   Player.init = function ( player ) {
     // Validação

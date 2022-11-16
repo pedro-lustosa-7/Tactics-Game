@@ -56,7 +56,7 @@ export const Card = function ( config = {} ) {
   /// Para exibir conteúdo da carta na moldura ativa
   this.addListener( 'click', m.GameFrame.showCard );
 
-  /// Para selecionar alvo de uma ação, quando aplicável
+  /// Para selecionar carta como alvo de uma ação, quando aplicável
   this.addListener( 'dblclick', m.GameAction.selectTarget );
 
   /// Para mostrar menu de ações da carta, quando aplicável

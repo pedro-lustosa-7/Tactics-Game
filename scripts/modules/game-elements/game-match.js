@@ -120,6 +120,9 @@ export const GameMatch = function ( config = {} ) {
 
   /// Avanço do fluxo
   m.events.flowChangeEnd.parity.add( this, this.flow.advance, { context: this.flow } );
+
+  /// Controle do jogador atual
+  m.events.flowChangeEnd.parity.add( this, this.players.controlCurrent, { context: this.players } );
 }
 
 /// Propriedades do construtor
@@ -149,6 +152,9 @@ defineProperties: {
     /// Fluxo
     match.flow = {};
 
+    /// Indica se partida está no modo 'hotseat'
+    match.isHotseat = true;
+
     /// Inicia uma partida
     match.begin = function () {
       // Não executa função caso rodada da partida já esteja ativa
@@ -159,6 +165,9 @@ defineProperties: {
 
       // Define esta partida como a atual
       GameMatch.current = this;
+
+      // Define jogador atual como o igual ao usuário atual
+      m.Player.current = Object.values( this.players ).find( player => player.user == m.GameUser.current );
 
       // Dispõe ambientes
       this.environments.arrange();
@@ -204,8 +213,8 @@ defineProperties: {
       // Remove eventos 'keydown'
       for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
 
-      // Desrelaciona esta partida da atual
-      GameMatch.current = null;
+      // Nulifica jogador e partida atual
+      GameMatch.current = m.Player.current = null;
 
       // Retorna partida
       return this;
@@ -250,6 +259,15 @@ defineProperties: {
 
     /// Par
     players.even = undefined;
+
+    /// Controla jogador atual da partida
+    players.controlCurrent = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Para partidas em 'hotseat', define jogador atual como o cuja paridade corresponder com a do estágio atual
+      if( match.isHotseat ) m.Player.current = this[ eventData.stage.parity ];
+    }
 
     /// Adiciona pontos de destino intransitivos pré-definidos
     players.addDefaultFatePoints = function ( eventData = {} ) {
