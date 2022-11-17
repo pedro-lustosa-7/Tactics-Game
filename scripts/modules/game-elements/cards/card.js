@@ -296,9 +296,15 @@ defineProperties: {
     body.back = null;
 
     /// Monta corpo da carta
-    body.build = function ( isOnlyFront = false ) {
+    body.build = function ( sizeType = 'fieldFrame', isOnlyFront = false ) {
       // Identificadores
-      var [ cardWidth, cardHeight ] = [ Card.sizes.fieldFrame.width, Card.sizes.fieldFrame.height ];
+      var [ cardWidth, cardHeight ] = [ Card.sizes[ sizeType ].width, Card.sizes[ sizeType ].height ];
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( sizeType in Card.sizes );
+        m.oAssert( sizeType != 'base' );
+      }
 
       // Monta frente da carta
       buildFront.call( this );

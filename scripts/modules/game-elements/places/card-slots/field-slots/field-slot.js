@@ -87,6 +87,9 @@ defineProperties: {
 
     /// Magias
     maxAttachments.spell = 1;
+
+    /// Mana
+    maxAttachments.mana = 20;
   }
 }
 

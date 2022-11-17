@@ -231,7 +231,9 @@ defineProperties: {
       // Identificadores
       var displayCard = this.container ??= new PIXI.Container(),
           isFieldFrame = frame.type == 'fieldFrame',
-          frameTexts = m.languages.components.cardFrame( sourceCard );
+          componentsFontSize = isFieldFrame ? -15 : -16,
+          isToHaveCaptionAlone = isFieldFrame ? true : false,
+          frameTexts = m.languages.components.componentFrame( sourceCard );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -385,7 +387,7 @@ defineProperties: {
       // Configurações do contedor da carta
 
       /// Atribuição de propriedades
-      [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, sourceCard.body.build.call( {}, true ), new PIXI.Container() ];
+      [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, sourceCard.body.build.call( {}, frame.type, true ), new PIXI.Container() ];
 
       /// Controle de visibilidade das seções de designação da carta
       displayCard.body.updateDesignationVisibility = sourceCard.body.updateDesignationVisibility;
@@ -436,9 +438,6 @@ defineProperties: {
 
       //// Contedor da carta a ser exibida na moldura
       frame.addChild( displayCard );
-
-      /// Ajuste de medidas da imagem da carta
-      displayCard.source.toSize.call( displayCard, frame.type );
 
       /// Posicionamento horizontal do conteúdo da carta e da área de informações
       [ displayCard.x, displayCard.info.x ] = [ frame.width * .015, displayCard.body.front.width + 10 ];
@@ -496,10 +495,6 @@ defineProperties: {
         displayCard.info.bodyComponents.filter( component => Object.keys( displayCard.info[ component.name ].sections ).length )
       ) );
 
-      // Para molduras que não do campo, ajusta tamanho da área de informações e do menu de componentes
-      if( !isFieldFrame )
-        for( let component of [ 'info', 'componentsMenu' ] ) displayCard[ component ].scale.set( 1.5 );
-
       // Posicionamentos
 
       /// Dos componentes no corpo da área de informações
@@ -509,9 +504,7 @@ defineProperties: {
       displayCard.y = frame.height * .5 - displayCard.height * .5;
 
       /// Posicionamento horizontal do menu de componentes
-      displayCard.componentsMenu.x = isFieldFrame ?
-        frame.width - displayCard.x * 2 - displayCard.componentsMenu.width :
-        frame.width * 1.5 - displayCard.x * 1.5 * 2 - displayCard.componentsMenu.width;
+      displayCard.componentsMenu.x = frame.width - displayCard.x * 2 - displayCard.componentsMenu.width;
 
       /// Da seção de informações do artista, se existente
       if( displayCard.info.cardFlavor.sections.artistInfo ) {
@@ -570,8 +563,9 @@ defineProperties: {
         // Primeira fileira
         cardDataRows[0].addChild(
           // Raça
-          cardDataSections.race = buildSingleComponentSection( {
+          cardDataSections.race = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'race' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getRace( cardTypeset.race ),
               hoverText: ( function () {
@@ -594,8 +588,9 @@ defineProperties: {
             }
           } ),
           // Ambiente
-          cardDataSections.environment = buildSingleComponentSection( {
+          cardDataSections.environment = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: frameTexts.environment
@@ -606,13 +601,15 @@ defineProperties: {
         // Segunda fileira
         cardDataRows[1].addChild(
           // Tamanho
-          cardDataSections.size = buildSingleComponentSection( {
+          cardDataSections.size = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'size' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
           } ),
           // Contagem de peso
-          cardDataSections.weightCount = buildSingleComponentSection( {
+          cardDataSections.weightCount = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getMisc( 'weightCount' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: sourceCard.weightCount.current.toString(),
               hoverText: sourceCard.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).reduce( function( accumulator, current ) {
@@ -632,8 +629,9 @@ defineProperties: {
         // Terceira fileira
         cardDataRows[2].addChild(
           // Atuação
-          cardDataSections.role = buildSingleComponentSection( {
+          cardDataSections.role = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'role' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getRoleName( cardTypeset.role.name ) },
             icon: {
               super: 'roleTypes',
@@ -642,8 +640,9 @@ defineProperties: {
             }
           } ),
           // Mãos
-          cardDataSections.hands = buildSingleComponentSection( {
+          cardDataSections.hands = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getMisc( 'hands' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: sourceCard.hands.available.toString() }
           } )
         );
@@ -651,8 +650,9 @@ defineProperties: {
         // Quarta fileira
         cardDataRows[3].addChild(
           // Experiência
-          cardDataSections.experience = buildSingleComponentSection( {
+          cardDataSections.experience = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'experience' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getExperienceGrade( cardTypeset.experience.grade ) },
             icon: {
               super: 'experienceLevels',
@@ -661,8 +661,9 @@ defineProperties: {
             }
           } ),
           // Disponibilidade
-          cardDataSections.availability = buildSingleComponentSection( {
+          cardDataSections.availability = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: cardTypeset.availability.toString() }
           } )
         );
@@ -689,13 +690,15 @@ defineProperties: {
         // Primeira fileira
         cardDataRows[0].addChild(
           // Raça
-          cardDataSections.race = buildSingleComponentSection( {
+          cardDataSections.race = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'race' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getRace( cardTypeset.race ) }
           } ),
           // Ambiente
-          cardDataSections.environment = buildSingleComponentSection( {
+          cardDataSections.environment = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: frameTexts.environment
@@ -710,8 +713,10 @@ defineProperties: {
 
         /// Montagem da seção de atributos
         cardDataRows[1].addChild(
-          cardDataSections.attributes = buildMultiComponentSection( {
+          cardDataSections.attributes = content.buildMultiComponentSection( {
             caption: m.languages.keywords.getStat( 'attributes', { plural: true } ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: cardAttributes.current,
             iconsKey: 'attributes',
             textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
@@ -778,13 +783,15 @@ defineProperties: {
         // Primeira fileira
         cardDataRows[0].addChild(
           // Equipagem
-          cardDataSections.equipage = buildSingleComponentSection( {
+          cardDataSections.equipage = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'equipage' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getEquipage( cardTypeset.equipage ) }
           } ),
           // Alvo
-          cardDataSections.target = buildSingleComponentSection( {
+          cardDataSections.target = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getMisc( 'target' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability.name ),
               hoverText: frameTexts.target
@@ -795,13 +802,15 @@ defineProperties: {
         // Segunda fileira
         cardDataRows[1].addChild(
           // Tamanho
-          cardDataSections.size = buildSingleComponentSection( {
+          cardDataSections.size = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'size' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
           } ),
           // Peso
-          cardDataSections.weight = buildSingleComponentSection( {
+          cardDataSections.weight = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'weight' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getWeight( cardTypeset.weight ) }
           } )
         );
@@ -813,8 +822,9 @@ defineProperties: {
           /// Primeira
           let firstSection = sourceCard instanceof m.Weapon ?
             // Atuação
-            cardDataSections.role = buildSingleComponentSection( {
+            cardDataSections.role = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'role' ) + ':',
+              fontSize: componentsFontSize,
               text: { value: m.languages.keywords.getWeapon( cardTypeset.role.name ) },
               icon: {
                 super: 'roleTypes',
@@ -823,26 +833,30 @@ defineProperties: {
               }
             } ) : sourceCard instanceof m.Garment ?
             // Cobertura
-            cardDataSections.coverage = buildSingleComponentSection( {
+            cardDataSections.coverage = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getStat( 'coverage' ) + ':',
+              fontSize: componentsFontSize,
               text: { value: cardStats.effectivity.current.coverage.toString() }
             } ) :
             // Uso
-            cardDataSections.usage = buildSingleComponentSection( {
+            cardDataSections.usage = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'usage' ) + ':',
+              fontSize: componentsFontSize,
               text: { value: m.languages.keywords.getUsage( cardTypeset.usage ) }
             } );
 
           /// Segunda
           let secondSection = sourceCard instanceof m.Garment ?
             // Condutividade
-            cardDataSections.conductivity = buildSingleComponentSection( {
+            cardDataSections.conductivity = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getStat( 'conductivity' ) + ':',
+              fontSize: componentsFontSize,
               text: { value: cardStats.effectivity.current.conductivity.toString() }
             } ) :
             // Empunhadura
-            cardDataSections.wielding = buildSingleComponentSection( {
+            cardDataSections.wielding = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'wielding' ) + ':',
+              fontSize: componentsFontSize,
               text: { value: m.languages.keywords.getWielding( cardTypeset.wielding ) }
             } );
 
@@ -853,13 +867,15 @@ defineProperties: {
         // Quarta fileira
         cardDataRows[3].addChild(
           // Categoria
-          cardDataSections.grade = buildSingleComponentSection( {
+          cardDataSections.grade = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getItemGrade( cardTypeset.grade ) }
           } ),
           // Disponibilidade
-          cardDataSections.availability = buildSingleComponentSection( {
+          cardDataSections.availability = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: cardTypeset.availability.toString() }
           } )
         );
@@ -880,8 +896,10 @@ defineProperties: {
 
           // Montagem da seção renderizável
           cardDataSections.resistances = Object.values( cardResistances ).some( value => value ) ?
-            buildMultiComponentSection( {
+            content.buildMultiComponentSection( {
               caption: m.languages.keywords.getStat( 'resistances', { plural: true } ) + ':',
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: cardResistances,
               componentsFilter: ( name ) => cardResistances[ name ],
               iconsKey: 'damages',
@@ -939,13 +957,15 @@ defineProperties: {
         // Primeira fileira
         cardDataRows[0].addChild(
           // Senda
-          cardDataSections.path = buildSingleComponentSection( {
+          cardDataSections.path = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'path' ) + ':',
+            fontSize: componentsFontSize,
             text: { value: m.languages.keywords.getPath( cardTypeset.path ) }
           } ),
           // Alvo
-          cardDataSections.target = buildSingleComponentSection( {
+          cardDataSections.target = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getMisc( 'target' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability?.name ),
               hoverText: frameTexts.target
@@ -956,16 +976,18 @@ defineProperties: {
         // Segunda fileira
         cardDataRows[1].addChild(
           // Polaridade
-          cardDataSections.polarity = buildSingleComponentSection( {
+          cardDataSections.polarity = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getPolarity( cardTypeset.polarity ),
               hoverText: frameTexts.oppositeSpell
             }
           } ),
           // Alcance
-          cardDataSections.range = buildSingleComponentSection( {
+          cardDataSections.range = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getStat( 'range' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: cardStats.current.range,
               hoverText: cardStats.current.range != cardStats.base.range ? `${ m.languages.snippets.base }: ${ cardStats.base.range }` : ''
@@ -986,8 +1008,9 @@ defineProperties: {
         // Terceira fileira
         cardDataRows[2].addChild(
           // Custo de fluxo
-          cardDataSections.flowCost = buildSingleComponentSection( {
+          cardDataSections.flowCost = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getStat( 'flowCost' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: ( function () {
                 // Identificadores
@@ -1033,8 +1056,9 @@ defineProperties: {
             }
           } ),
           // Custo de mana
-          cardDataSections.manaCost = buildSingleComponentSection( {
+          cardDataSections.manaCost = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getStat( 'manaCost' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: ( function () {
                 // Identificadores
@@ -1168,8 +1192,9 @@ defineProperties: {
         // Quarta fileira
         cardDataRows[3].addChild(
           // Duração
-          cardDataSections.duration = buildSingleComponentSection( {
+          cardDataSections.duration = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'duration' ) + ':',
+            fontSize: componentsFontSize,
             text: {
               value: m.languages.keywords.getDuration( cardTypeset.duration ),
               hoverText: cardTypeset.duration == 'sustained' ? m.languages.keywords.getDuration( 'sustained-' + cardTypeset.durationSubtype ) : ''
@@ -1178,8 +1203,9 @@ defineProperties: {
           // Varia seção em função da tela
           m.GameScreen.current instanceof m.MatchScreen ?
             // Potência
-            cardDataSections.potency = buildSingleComponentSection( {
+            cardDataSections.potency = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getStat( 'potency' ) + ':',
+              fontSize: componentsFontSize,
               text: {
                 value: cardStats.current.potency.toString(),
                 hoverText: ( function () {
@@ -1215,8 +1241,9 @@ defineProperties: {
               }
             } ) :
             // Disponibilidade
-            cardDataSections.availability = buildSingleComponentSection( {
+            cardDataSections.availability = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
+              fontSize: componentsFontSize,
               text: { value: cardTypeset.availability.toString() }
             } )
         );
@@ -1243,8 +1270,10 @@ defineProperties: {
         // Atributos
 
         /// Montagem da seção renderizável
-        cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+        cardStatsSections.attributes = displayCard.info.cardStats.addChild( content.buildMultiComponentSection( {
           caption: m.languages.keywords.getStat( 'attributes', { plural: true } ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: cardAttributes.current,
           iconsKey: 'attributes',
           textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
@@ -1283,8 +1312,10 @@ defineProperties: {
         // Luta
         if( cardFighting ) {
           // Montagem da seção renderizável
-          cardStatsSections.fighting = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+          cardStatsSections.fighting = displayCard.info.cardStats.addChild( content.buildMultiComponentSection( {
             caption: m.languages.keywords.getStat( 'fighting' ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: cardFighting.weapons,
             iconsKey: 'weapons',
             textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
@@ -1313,8 +1344,10 @@ defineProperties: {
         // Canalização
         if( cardChanneling ) {
           // Montagem da seção renderizável
-          cardStatsSections.channeling = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+          cardStatsSections.channeling = displayCard.info.cardStats.addChild( content.buildMultiComponentSection( {
             caption: m.languages.keywords.getStat( 'channeling' ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: cardChanneling.paths,
             componentsFilter: ( name ) => cardChanneling.paths[ name ].skill,
             iconsKey: 'paths',
@@ -1387,8 +1420,10 @@ defineProperties: {
         // Ataques
         cardAttacks.forEach( function ( attack, index ) {
           // Montagem de estatísticas gerais da seção renderizável
-          attacksArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+          attacksArray.push( displayCard.info.cardStats.addChild( content.buildMultiComponentSection( {
             caption: m.languages.keywords.getManeuver( attack.name ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: attack,
             componentsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
             iconsKey: 'stats',
@@ -1399,8 +1434,10 @@ defineProperties: {
           let attackSection = attacksArray[ index ];
 
           // Montagem das estatísticas de dano da seção renderizável
-          buildMultiComponentSection( {
+          content.buildMultiComponentSection( {
             insertInto: { section: attackSection, position: 1 },
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: attack.damage,
             iconsKey: 'damages',
             textsCallback: ( name ) => attack.damage[ name ].toString()
@@ -1432,8 +1469,10 @@ defineProperties: {
         // Defesas
         cardDefenses.forEach( function ( defense, index ) {
           // Montagem da seção renderizável
-          defensesArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+          defensesArray.push( displayCard.info.cardStats.addChild( content.buildMultiComponentSection( {
             caption: m.languages.keywords.getManeuver( defense.name ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: defense,
             componentsFilter: ( name ) => name != 'name',
             iconsKey: 'stats',
@@ -1476,8 +1515,10 @@ defineProperties: {
         // Seção dos tipos primitivos
 
         /// Montagem
-        commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+        commandSections.primitiveType = displayCard.info.cardCommand.addChild( content.buildMultiComponentSection( {
           caption: m.languages.keywords.getMisc( 'primitiveType' ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: { creature: null, item: null, spell: null },
           componentsFilter: ( name ) => scopes[ name ].total.max > 0,
           iconsKey: 'primitiveTypes',
@@ -1507,8 +1548,10 @@ defineProperties: {
         // Seção da raça
 
         /// Montagem
-        commandSections.race = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+        commandSections.race = displayCard.info.cardCommand.addChild( content.buildMultiComponentSection( {
           caption: m.languages.keywords.getTypeset( 'race' ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: scopes.creature.race,
           componentsFilter: ( name ) => scopes.creature.race[ name ].max > 0,
           iconsKey: 'races',
@@ -1538,8 +1581,10 @@ defineProperties: {
         // Seção do tipo de atuação
 
         /// Montagem
-        commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+        commandSections.roleType = displayCard.info.cardCommand.addChild( content.buildMultiComponentSection( {
           caption: m.languages.keywords.getTypeset( 'roleType' ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: scopes.creature.roleType,
           componentsFilter: ( name ) => scopes.creature.roleType[ name ].max > 0,
           iconsKey: 'roleTypes',
@@ -1569,8 +1614,10 @@ defineProperties: {
         // Seção do nível de experiência
 
         /// Montagem
-        commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+        commandSections.experienceLevel = displayCard.info.cardCommand.addChild( content.buildMultiComponentSection( {
           caption: m.languages.keywords.getTypeset( 'experienceLevel' ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: scopes.creature.experienceLevel,
           componentsFilter: ( name ) => scopes.creature.experienceLevel[ name ].max > 0,
           iconsKey: 'experienceLevels',
@@ -1600,8 +1647,10 @@ defineProperties: {
         // Seção da categoria de equipamentos
         if( Object.values( scopes.item.grade ).some( number => number.max > 0 ) ) {
           // Montagem
-          commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+          commandSections.grade = displayCard.info.cardCommand.addChild( content.buildMultiComponentSection( {
             caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: scopes.item.grade,
             componentsFilter: ( name ) => scopes.item.grade[ name ].max > 0,
             iconsKey: 'itemsGrade',
@@ -1642,8 +1691,7 @@ defineProperties: {
         // Identificadores
         var artistContainer = new PIXI.Container(),
             textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.default.name,
-              fontSize: isFieldFrame ? -15 : -16
+              fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: componentsFontSize
             },
             artistText = new PIXI.BitmapText( frameTexts.artist, textStyle );
 
@@ -1654,205 +1702,13 @@ defineProperties: {
         return artistContainer;
       }
 
-      /// Monta seção de uma legenda e um componente
-      function buildSingleComponentSection( config ) {
-        // Identificadores
-        var sectionContainer = new PIXI.Container(),
-            textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.default.name,
-              fontSize: isFieldFrame ? -15 : -16
-            },
-            textsArray = Array.isArray( config.text.value ) ? config.text.value : null,
-            sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
-            sectionText = textsArray ? new PIXI.Container() : new PIXI.BitmapText( config.text.value, textStyle ),
-            sectionIcon = config.icon ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.icon.super ][ config.icon.sub ] ] ) : null,
-            marginX = 5;
-
-        // Inserção dos elementos
-
-        /// Legenda e texto
-        sectionContainer.addChild( sectionCaption, sectionText );
-
-        /// Ícone
-        if( sectionIcon ) sectionContainer.addChild( sectionIcon );
-
-        /// Subtextos da seção de texto, caso ela seja um contedor
-        if( textsArray ) textsArray.forEach( function ( text, index )  {
-          // Identificadores
-          var textEntry = Object.entries( text )[0],
-              bitmapText = new PIXI.BitmapText( textEntry[1], textStyle ),
-              lastText = index ? sectionText.getChildAt( index - 1 ) : null;
-
-          // Criação da seção de textos
-          sectionText.sections ??= {};
-
-          // Inserção do texto em seu contedor
-          sectionText.addChild( bitmapText );
-
-          // Posiciona texto em seu contedor
-          bitmapText.x = lastText ? lastText.x + lastText.width : 0;
-
-          // Captura do fragmento de texto por sua seção
-          sectionText.sections[ textEntry[0] ] = bitmapText;
-        } );
-
-        // Redimensionamento do ícone
-        sectionIcon?.oScaleByGreaterSize( 18 );
-
-        // Posicionamento dos elementos
-
-        /// Texto
-        sectionText.position.set( sectionCaption.x + sectionCaption.width + marginX, sectionContainer.height * .5 - sectionText.height * .5 );
-
-        /// Ícone
-        sectionIcon?.position.set( sectionText.x + sectionText.width + marginX, sectionContainer.height * .5 - sectionIcon.height * .5 );
-
-        // Captura de elementos pelo contedor
-        [ sectionContainer.caption, sectionContainer.text, sectionContainer.icon ] = [ sectionCaption, sectionText, sectionIcon ];
-
-        // Para caso elementos contenham um texto suspenso
-        for( let elementName of [ 'text', 'icon' ] ) {
-          // Filtra elementos sem texto suspenso
-          if( !config[ elementName ] || !( 'hoverText' in config[ elementName ] ) ) continue;
-
-          // Torna elemento interativo
-          sectionContainer[ elementName ].interactive = true;
-
-          // Define texto suspenso
-          sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
-
-          // Define nome para o texto suspenso
-          sectionContainer[ elementName ].hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
-
-          // Define tamanho da fonte do texto suspenso
-          sectionContainer[ elementName ].hoverTextFontSize = config[ elementName ].hoverTextFontSize ?? -11;
-
-          // Adiciona evento para exibição do texto suspenso
-          sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
-        }
-
-        // Retorna contedor da seção
-        return sectionContainer;
-      }
-
-      /// Monta seção de uma legenda e múltiplos componentes
-      function buildMultiComponentSection( config ) {
-        // Identificadores
-        var sectionContainer = new PIXI.Container(),
-            textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.default.name,
-              fontSize: isFieldFrame ? -15 : -16
-            },
-            sectionCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
-            componentNames = !config.componentsFilter ? Object.keys( config.components ) : Object.keys( config.components ).filter( config.componentsFilter ),
-            componentContainers = componentNames.map( () => new PIXI.Container() ),
-            componentIcons = componentNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
-            componentTexts = componentNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) ),
-            marginX = 10;
-
-        // Inserção da legenda
-        if( !config.insertInto ) sectionContainer.addChild( sectionCaption );
-
-        // Iteração por contedores de componentes
-        for( let i = 0; i < componentContainers.length; i++ ) {
-          // Captura último contedor
-          let previousContainer = componentContainers[ i - 1 ];
-
-          // Inserção dos elementos
-
-          /// Componente em seu contedor
-          componentContainers[i].addChild( componentTexts[i], componentIcons[i] );
-
-          /// Contedor do componente no contedor da seção
-          sectionContainer.addChild( componentContainers[i] );
-
-          // Redimensionamento do ícone do componente
-          componentIcons[i].oScaleByGreaterSize( 18 );
-
-          // Posicionamento do componente
-
-          /// Ícone
-          componentIcons[i].position.set( 0, componentContainers[i].height * .5 - componentIcons[i].height * .5 );
-
-          /// Texto
-          componentTexts[i].position.set( componentIcons[i].width + 4, componentContainers[i].height * .5 - componentTexts[i].height * .5 );
-
-          /// Contedor
-          isFieldFrame ?
-            componentContainers[i].position.set(
-              previousContainer ? previousContainer.position.x + previousContainer.width + marginX : 0,
-              sectionCaption.y + sectionCaption.height + 2
-            ) :
-            componentContainers[i].position.x =
-              previousContainer ? previousContainer.position.x + previousContainer.width + marginX :
-              !config.insertInto ? sectionCaption.x + sectionCaption.width + marginX : 0;
-
-          // Configurações adicionais do ícone e do texto
-          for( let element of [ componentIcons[i], componentTexts[i] ] ) {
-            // Nomeação
-            element.name = componentNames[i];
-
-            // Interatividade
-            element.interactive = true;
-
-            // Definição do nome de textos suspensos
-            element.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
-
-            // Definição do tamanho da fonte de textos suspensos
-            element.hoverTextFontSize = -11;
-
-            // Adição de evento para exibição de texto suspenso
-            element.addListener( 'mouseover', m.app.showHoverText );
-          }
-        }
-
-        // Armazena na seção informações de seus componentes
-        [ sectionContainer.caption, sectionContainer.names ] = [ sectionCaption, componentNames ],
-        [ sectionContainer.containers, sectionContainer.icons, sectionContainer.texts ] = [ componentContainers, componentIcons, componentTexts ];
-
-        // Se aplicável, ajusta posicionamento de componente inserido após montagem da seção
-        if( config.insertInto ) {
-          let [ section, position ] = [ config.insertInto.section, config.insertInto.position ],
-              previousContainer = section.containers[ position - 1 ],
-              nextContainer = section.containers[ position ];
-
-          // Ajusta identidade do componente anterior caso ele também tenha sido adicionado após formação da seção
-          if( previousContainer && previousContainer.parent != section ) previousContainer = previousContainer.parent;
-
-          // Inserção do novo componente na seção
-          section.addChildAt( sectionContainer, position + 1 );
-
-          // Inserção das propriedades do novo componente nas propriedades da seção
-          for( let property of [ 'names', 'containers', 'icons', 'texts' ] ) section[ property ].splice( position, 0, ...sectionContainer[ property ] );
-
-          // Ajustes de posicionamento dos componentes da seção
-
-          /// Posicionamento do novo componente
-          sectionContainer.position.x =
-            previousContainer ? previousContainer.x + previousContainer.width + marginX :
-            !isFieldFrame ? section.caption.x + section.caption.width + marginX : 0;
-
-          /// Posicionamento dos componentes após o novo
-          if( nextContainer ) {
-            for( let i = section.containers.indexOf( nextContainer ), previousContainer = sectionContainer; i < section.containers.length; i++ ) {
-              // Posiciona componente alvo
-              section.containers[i].x = previousContainer.x + previousContainer.width + marginX;
-
-              // Atualiza componente anterior ao próximo a ser o alvo
-              previousContainer = section.containers[i];
-            }
-          }
-        }
-
-        // Retorna contedor da seção
-        return sectionContainer;
-      }
-
       /// Monta seção de efetividade da carta
       function buildEffectivitySection() {
         // Identificadores
-        var effectivitySection = buildMultiComponentSection( {
+        var effectivitySection = content.buildMultiComponentSection( {
               caption: m.languages.keywords.getStat( 'effectivity' ) + ':',
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: {},
               iconsKey: '',
               textsCallback: () => ''
@@ -1883,8 +1739,10 @@ defineProperties: {
                 let component = { [ maneuver.name ]: maneuver.name != 'rapture' ? cardFighting.weapons[ maneuver.name ].skill.toString() : '—' };
 
                 // Monta componente
-                buildMultiComponentSection( {
+                content.buildMultiComponentSection( {
                   insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                  fontSize: componentsFontSize,
+                  isToHaveCaptionAlone: isToHaveCaptionAlone,
                   components: component,
                   iconsKey: 'maneuvers',
                   textsCallback: ( name ) => component[ name ]
@@ -1908,8 +1766,10 @@ defineProperties: {
             let component = { [ sourceRole ]: cardFighting.weapons[ sourceRole ].skill.toString() };
 
             // Monta componente
-            buildMultiComponentSection( {
+            content.buildMultiComponentSection( {
               insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: component,
               iconsKey: 'weapons',
               textsCallback: ( name ) => component[ name ]
@@ -1932,8 +1792,10 @@ defineProperties: {
             let component = { [ source.content.typeset.equipage ]: '' };
 
             // Monta componente
-            buildMultiComponentSection( {
+            content.buildMultiComponentSection( {
               insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: component,
               iconsKey: 'equipages',
               textsCallback: ( name ) => component[ name ]
@@ -1954,8 +1816,10 @@ defineProperties: {
             let component = { implement: '' };
 
             // Monta componente
-            buildMultiComponentSection( {
+            content.buildMultiComponentSection( {
               insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: component,
               iconsKey: 'equipages',
               textsCallback: ( name ) => component[ name ]
@@ -1975,8 +1839,10 @@ defineProperties: {
           if( !cardConductivity.current && !cardConductivity.natural.base ) break conductivityComponent;
 
           // Monta componente
-          buildMultiComponentSection( {
+          content.buildMultiComponentSection( {
             insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: { conductivity: cardConductivity.current },
             iconsKey: 'stats',
             textsCallback: ( name ) => cardEffectivity[ name ].current.toString()
@@ -2064,8 +1930,10 @@ defineProperties: {
           return new PIXI.Container();
 
         // Montagem da seção renderizável
-        resistancesSection = buildMultiComponentSection( {
+        resistancesSection = content.buildMultiComponentSection( {
           caption: m.languages.keywords.getStat( 'resistances', { plural: true } ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: cardResistances.current,
           componentsFilter: ( name ) => cardResistances.current[ name ] || cardResistances.natural.base[ name ],
           iconsKey: 'damages',
@@ -2131,7 +1999,7 @@ defineProperties: {
               attachment => attachment instanceof m.Card || typeof attachment == 'number'
             );
 
-        // Itera por cartas vinculadas à carta
+        // Itera por componentes vinculados à carta
         for( let attachment of directAttachments ) {
           // Incrementa contagem de equipamentos vinculados
           if( attachment instanceof m.Item ) itemAttachments[ attachment.content.typeset.equipage ]++
@@ -2144,8 +2012,10 @@ defineProperties: {
         }
 
         // Montagem da seção renderizável
-        attachmentsSection = buildMultiComponentSection( {
+        attachmentsSection = content.buildMultiComponentSection( {
           caption: m.languages.keywords.getMisc( 'attachments', { plural: true } ) + ':',
+          fontSize: componentsFontSize,
+          isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: itemAttachments,
           componentsFilter: ( name ) => sourceCard.maxAttachments[ name ],
           iconsKey: 'equipages',
@@ -2172,8 +2042,10 @@ defineProperties: {
         // Adição das magias, se aplicável
         if( sourceCard.maxAttachments.spell ) {
           // Montagem da seção renderizável
-          buildMultiComponentSection( {
+          content.buildMultiComponentSection( {
             insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: spellAttachments,
             iconsKey: 'primitiveTypes',
             textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
@@ -2196,8 +2068,10 @@ defineProperties: {
         // Adição do mana, se aplicável
         if( sourceCard.maxAttachments.mana ) {
           // Montagem da seção renderizável
-          buildMultiComponentSection( {
+          content.buildMultiComponentSection( {
             insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: manaAttachments,
             iconsKey: 'stats',
             textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
@@ -2220,7 +2094,7 @@ defineProperties: {
         var textContainer = new PIXI.Container(),
             textStyle = {
               fontName: m.assets.fonts.sourceSansPro.default.name,
-              fontSize: isFieldFrame ? -15 : -16,
+              fontSize: componentsFontSize,
               maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
             },
             bitmapText = new PIXI.BitmapText( textSource, textStyle );
@@ -2234,11 +2108,8 @@ defineProperties: {
 
       /// Define posicionamento das seções posteriores em componentes com mais de uma seção por fileira
       function setLatterSectionsPosition( rows ) {
-        // Define margem horizontal
-        var marginX = isFieldFrame ? 20 : -60;
-
         // Define posicionamento das seções posteriores
-        rows.map( row => row.children[1] ).forEach( ( section ) => section.x = frame.width - displayCard.info.x - displayCard.x - section.width - marginX );
+        rows.map( row => row.children[1] ).forEach( ( section ) => section.x = frame.width - displayCard.info.x - displayCard.x - section.width - 20 );
       }
 
       /// Posiciona componentes do corpo da área de informações
@@ -2278,7 +2149,7 @@ defineProperties: {
           cardInfo = this.container.info,
           [ cardData, cardStats ] = [ cardInfo.cardData, cardInfo.cardStats ],
           { eventTarget, eventCategory, eventType } = eventData,
-          frameTexts = m.languages.components.cardFrame( sourceCard );
+          frameTexts = m.languages.components.componentFrame( sourceCard );
 
       // Para atributos
       if( eventType in ( sourceStats?.attributes?.current ?? {} ) ) {
@@ -2842,23 +2713,37 @@ defineProperties: {
     }
 
     /// Monta conteúdo da casa a ser exibida
-    content.buildCardSlot = function ( sourceSlot ) {
+    content.buildCardSlot = function ( sourceSlot, isUpdate = false ) {
       // Identificadores
       var displaySlot = this.container ??= frame.addChild( new PIXI.Container() ),
           isFieldFrame = frame.type == 'fieldFrame',
-          frameTexts = m.languages.components.cardSlotFrame( sourceSlot );
+          componentsFontSize = -16,
+          isToHaveCaptionAlone = false,
+          frameTexts = m.languages.components.componentFrame( sourceSlot );
 
-      // Definição do tipo de conteúdo
-      this.type = 'card-slot';
+      // Configurações iniciais
+      startConfig: {
+        // Não executa bloco caso moldura deva ser apenas atualizada
+        if( isUpdate ) break startConfig;
 
-      // Captura casa de referência
-      displaySlot.source = sourceSlot;
+        // Definição do tipo de conteúdo
+        this.type = 'card-slot';
 
-      // Posicionamento horizontal do contedor do conteúdo
-      displaySlot.x = frame.width * .015;
+        // Captura casa de referência
+        displaySlot.source = sourceSlot;
+
+        // Posicionamento horizontal do contedor do conteúdo
+        displaySlot.x = frame.width * .015;
+
+        // Adiciona evento de atualização de dados da casa
+        m.events.attachabilityChangeEnd.attachment.add( displaySlot.source, this.updateCardSlot, { context: this } );
+      }
 
       // Configurações da imagem da casa
       configBody: {
+        // Não executa bloco caso moldura deva ser apenas atualizada
+        if( isUpdate ) break configBody;
+
         // Identificadores
         let slotBody = displaySlot.body = displaySlot.addChild( new PIXI.Graphics() ),
             textStyle = new PIXI.TextStyle( {
@@ -2881,10 +2766,30 @@ defineProperties: {
       // Configurações das informações sobre casa
       configInfo: {
         // Identificadores
-        displaySlot.info = displaySlot.addChild( new PIXI.Container() );
+        let slotInfo = displaySlot.info ??= displaySlot.addChild( new PIXI.Container() ),
+            infoSections = slotInfo.sections ??= {};
+
+        // Montagem do título
+        buildTitle: {
+          // Não executa bloco caso moldura deva ser apenas atualizada
+          if( isUpdate ) break buildTitle;
+
+          // Identificadores
+          let titleContainer = infoSections.title = slotInfo.addChild( new PIXI.Container() ),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22
+              },
+              titleText = titleContainer.bitmap = titleContainer.addChild( new PIXI.BitmapText( frameTexts.title, textStyle ) );
+        }
+
+        // Montagem da seção de vinculados
+        infoSections.attachments = slotInfo.addChild( buildAttachmentsSection() );
+
+        // Posicionamento vertical da seção de vinculados
+        infoSections.attachments.y = displaySlot.body.height - infoSections.attachments.height - 10;
 
         // Posicionamento horizontal do contedor de informações
-        displaySlot.info.x = displaySlot.body.width + 10;
+        if( !isUpdate ) displaySlot.info.x = displaySlot.body.width + 10;
       }
 
       // Posicionamento vertical do contedor do conteúdo
@@ -2892,6 +2797,87 @@ defineProperties: {
 
       // Retorna conteúdo da moldura
       return this;
+
+      // Funções
+
+      /// Monta seção de vinculados da casa
+      function buildAttachmentsSection() {
+        // Identificadores
+        var attachmentsSection,
+            spellAttachments = { spell: 0 },
+            manaAttachments = { mana: 0 },
+            directAttachments = Object.values( sourceSlot.attachments ).flat().filter(
+              attachment => attachment instanceof m.Card || typeof attachment == 'number'
+            );
+
+        // Itera por componentes vinculados à casa
+        for( let attachment of directAttachments ) {
+          // Incrementa contagem de magias vinculadas
+          if( attachment instanceof m.Spell ) spellAttachments.spell++
+
+          // Determina mana vinculado
+          else if( typeof attachment == 'number' ) manaAttachments.mana = attachment;
+        }
+
+        // Montagem das magias vinculadas
+        buildAttachedSpells: {
+          // Montagem da seção renderizável
+          attachmentsSection = content.buildMultiComponentSection( {
+            caption: m.languages.keywords.getMisc( 'attachments', { plural: true } ) + ':',
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
+            components: spellAttachments,
+            iconsKey: 'primitiveTypes',
+            textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceSlot.maxAttachments[ name ].toString()
+          } );
+
+          // Captura do índice das magias
+          let spellIndex = attachmentsSection.names.indexOf( 'spell' );
+
+          // Textos suspensos
+
+          /// Do ícone
+          attachmentsSection.icons[ spellIndex ].hoverText = m.languages.keywords.getPrimitiveType( 'spell', { plural: true } );
+
+          /// Do texto
+          attachmentsSection.texts[ spellIndex ].hoverText = directAttachments.filter( attachment => attachment instanceof m.Spell ).reduce(
+            ( accumulator, current ) => accumulator += frameTexts.getCardAttachment( current ), ''
+          ).trimEnd();
+        }
+
+        // Montagem do mana vinculado
+        buildAttachedMana: {
+          // Montagem da seção renderizável
+          content.buildMultiComponentSection( {
+            insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
+            fontSize: componentsFontSize,
+            isToHaveCaptionAlone: isToHaveCaptionAlone,
+            components: manaAttachments,
+            iconsKey: 'stats',
+            textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceSlot.maxAttachments[ name ].toString()
+          } );
+
+          // Captura do índice do mana
+          let manaIndex = attachmentsSection.names.indexOf( 'mana' );
+
+          // Texto suspenso do ícone
+          attachmentsSection.icons[ manaIndex ].hoverText = m.languages.keywords.getStat( 'mana' );
+        }
+
+        // Retorna seção de vinculados
+        return attachmentsSection;
+      }
+    }
+
+    content.updateCardSlot = function ( eventData ) {
+      // Identificadores
+      var [ displaySlot, sourceSlot ]  = [ this.container, this.container.source ];
+
+      // Remove do contedor de informações antiga seção de vinculados
+      displaySlot.info.removeChild( displaySlot.info.sections.attachments ).destroy( { children: true } );
+
+      // Inicia atualização do conteúdo da casa
+      return this.buildCardSlot( sourceSlot, true );
     }
 
     /// Monta menu de componentes da moldura
@@ -2944,6 +2930,198 @@ defineProperties: {
       return componentsMenu;
     }
 
+    /// Monta uma seção da moldura com uma legenda e um componente
+    content.buildSingleComponentSection = function ( config ) {
+      // Identificadores
+      var sectionContainer = new PIXI.Container(),
+          textStyle = {
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: config.fontSize ?? -16
+          },
+          textsArray = Array.isArray( config.text.value ) ? config.text.value : null,
+          sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
+          sectionText = textsArray ? new PIXI.Container() : new PIXI.BitmapText( config.text.value, textStyle ),
+          sectionIcon = config.icon ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.icon.super ][ config.icon.sub ] ] ) : null,
+          marginX = 5;
+
+      // Inserção dos elementos
+
+      /// Legenda e texto
+      sectionContainer.addChild( sectionCaption, sectionText );
+
+      /// Ícone
+      if( sectionIcon ) sectionContainer.addChild( sectionIcon );
+
+      /// Subtextos da seção de texto, caso ela seja um contedor
+      if( textsArray ) textsArray.forEach( function ( text, index )  {
+        // Identificadores
+        var textEntry = Object.entries( text )[0],
+            bitmapText = new PIXI.BitmapText( textEntry[1], textStyle ),
+            lastText = index ? sectionText.getChildAt( index - 1 ) : null;
+
+        // Criação da seção de textos
+        sectionText.sections ??= {};
+
+        // Inserção do texto em seu contedor
+        sectionText.addChild( bitmapText );
+
+        // Posiciona texto em seu contedor
+        bitmapText.x = lastText ? lastText.x + lastText.width : 0;
+
+        // Captura do fragmento de texto por sua seção
+        sectionText.sections[ textEntry[0] ] = bitmapText;
+      } );
+
+      // Redimensionamento do ícone
+      sectionIcon?.oScaleByGreaterSize( 18 );
+
+      // Posicionamento dos elementos
+
+      /// Texto
+      sectionText.position.set( sectionCaption.x + sectionCaption.width + marginX, sectionContainer.height * .5 - sectionText.height * .5 );
+
+      /// Ícone
+      sectionIcon?.position.set( sectionText.x + sectionText.width + marginX, sectionContainer.height * .5 - sectionIcon.height * .5 );
+
+      // Captura de elementos pelo contedor
+      [ sectionContainer.caption, sectionContainer.text, sectionContainer.icon ] = [ sectionCaption, sectionText, sectionIcon ];
+
+      // Para caso elementos contenham um texto suspenso
+      for( let elementName of [ 'text', 'icon' ] ) {
+        // Filtra elementos sem texto suspenso
+        if( !config[ elementName ] || !( 'hoverText' in config[ elementName ] ) ) continue;
+
+        // Torna elemento interativo
+        sectionContainer[ elementName ].interactive = true;
+
+        // Define texto suspenso
+        sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
+
+        // Define nome para o texto suspenso
+        sectionContainer[ elementName ].hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
+
+        // Define tamanho da fonte do texto suspenso
+        sectionContainer[ elementName ].hoverTextFontSize = config[ elementName ].hoverTextFontSize ?? -11;
+
+        // Adiciona evento para exibição do texto suspenso
+        sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
+      }
+
+      // Retorna contedor da seção
+      return sectionContainer;
+    }
+
+    /// Monta uma seção da moldura com uma legenda e múltiplos componentes
+    content.buildMultiComponentSection = function ( config ) {
+      // Identificadores
+      var sectionContainer = new PIXI.Container(),
+          textStyle = {
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: config.fontSize ?? -16
+          },
+          sectionCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
+          componentNames = !config.componentsFilter ? Object.keys( config.components ) : Object.keys( config.components ).filter( config.componentsFilter ),
+          componentContainers = componentNames.map( () => new PIXI.Container() ),
+          componentIcons = componentNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
+          componentTexts = componentNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) ),
+          marginX = 10;
+
+      // Inserção da legenda, para caso conteúdo esteja sendo gerado pela primeira vez
+      if( !config.insertInto ) sectionContainer.addChild( sectionCaption );
+
+      // Iteração por contedores de componentes
+      for( let i = 0; i < componentContainers.length; i++ ) {
+        // Captura último contedor
+        let previousContainer = componentContainers[ i - 1 ];
+
+        // Inserção dos elementos
+
+        /// Componente em seu contedor
+        componentContainers[i].addChild( componentTexts[i], componentIcons[i] );
+
+        /// Contedor do componente no contedor da seção
+        sectionContainer.addChild( componentContainers[i] );
+
+        // Redimensionamento do ícone do componente
+        componentIcons[i].oScaleByGreaterSize( 18 );
+
+        // Posicionamento do componente
+
+        /// Ícone
+        componentIcons[i].position.set( 0, componentContainers[i].height * .5 - componentIcons[i].height * .5 );
+
+        /// Texto
+        componentTexts[i].position.set( componentIcons[i].width + 4, componentContainers[i].height * .5 - componentTexts[i].height * .5 );
+
+        /// Contedor
+        config.isToHaveCaptionAlone ?
+          componentContainers[i].position.set(
+            previousContainer ? previousContainer.position.x + previousContainer.width + marginX : 0,
+            sectionCaption.y + sectionCaption.height + 2
+          ) :
+          componentContainers[i].position.x =
+            previousContainer ? previousContainer.position.x + previousContainer.width + marginX :
+            !config.insertInto ? sectionCaption.x + sectionCaption.width + marginX : 0;
+
+        // Configurações adicionais do ícone e do texto
+        for( let element of [ componentIcons[i], componentTexts[i] ] ) {
+          // Nomeação
+          element.name = componentNames[i];
+
+          // Interatividade
+          element.interactive = true;
+
+          // Definição do nome de textos suspensos
+          element.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
+
+          // Definição do tamanho da fonte de textos suspensos
+          element.hoverTextFontSize = config.hoverTextFontSize ?? -11;
+
+          // Adição de evento para exibição de texto suspenso
+          element.addListener( 'mouseover', m.app.showHoverText );
+        }
+      }
+
+      // Armazena na seção informações de seus componentes
+      [ sectionContainer.caption, sectionContainer.names ] = [ sectionCaption, componentNames ],
+      [ sectionContainer.containers, sectionContainer.icons, sectionContainer.texts ] = [ componentContainers, componentIcons, componentTexts ];
+
+      // Se aplicável, ajusta posicionamento de componente inserido após montagem da seção
+      if( config.insertInto ) {
+        let [ section, position ] = [ config.insertInto.section, config.insertInto.position ],
+            previousContainer = section.containers[ position - 1 ],
+            nextContainer = section.containers[ position ];
+
+        // Ajusta identidade do componente anterior caso ele também tenha sido adicionado após formação da seção
+        if( previousContainer && previousContainer.parent != section ) previousContainer = previousContainer.parent;
+
+        // Inserção do novo componente na seção
+        section.addChildAt( sectionContainer, position + 1 );
+
+        // Inserção das propriedades do novo componente nas propriedades da seção
+        for( let property of [ 'names', 'containers', 'icons', 'texts' ] ) section[ property ].splice( position, 0, ...sectionContainer[ property ] );
+
+        // Ajustes de posicionamento dos componentes da seção
+
+        /// Posicionamento do novo componente
+        sectionContainer.position.x =
+          previousContainer ? previousContainer.x + previousContainer.width + marginX :
+          !config.isToHaveCaptionAlone ? section.caption.x + section.caption.width + marginX : 0;
+
+        /// Posicionamento dos componentes após o novo
+        if( nextContainer ) {
+          for( let i = section.containers.indexOf( nextContainer ), previousContainer = sectionContainer; i < section.containers.length; i++ ) {
+            // Posiciona componente alvo
+            section.containers[i].x = previousContainer.x + previousContainer.width + marginX;
+
+            // Atualiza componente anterior ao próximo a ser o alvo
+            previousContainer = section.containers[i];
+          }
+        }
+      }
+
+      // Retorna contedor da seção
+      return sectionContainer;
+    }
+
     /// Limpa conteúdo da moldura
     content.clear = function () {
       // Não executa função caso moldura não esteja exibindo um conteúdo
@@ -2959,11 +3137,18 @@ defineProperties: {
       // Remove texto suspenso de moldura, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
 
-      // Para caso tipo de conteúdo seja uma carta
-      if( this.type == 'card' ) {
-        // Remove eventos de atualização de dados da carta
-        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
-          m.events[ scopeName ].any.remove( this.container.source, this.updateCard, { context: this } );
+      // Operações em função do tipo da moldura
+      switch( this.type ) {
+        case 'card':
+          // Remove eventos de atualização de dados da carta
+          for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
+            m.events[ scopeName ].any.remove( this.container.source, this.updateCard, { context: this } );
+
+          // Encerra operação
+          break;
+        case 'card-slot':
+          // Remove evento de atualização de dados da casa
+          m.events.attachabilityChangeEnd.attachment.remove( this.container.source, this.updateCardSlot, { context: this } );
       }
 
       // Remove conteúdo da moldura, e o destrói

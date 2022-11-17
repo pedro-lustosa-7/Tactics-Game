@@ -105,18 +105,19 @@ import * as m from '../../../../modules.js';
       };
     }
 
-    // Para as molduras de cartas
-    components.cardFrame = function ( sourceCard ) {
+    // Para as molduras de cartas e casas
+    components.componentFrame = function ( sourceComponent ) {
       // Identificadores
       var frameData = {},
-          getFrameData = sourceCard instanceof m.Being ? getBeingData :
-                         sourceCard instanceof m.Item ? getItemData :
-                         sourceCard instanceof m.Spell ? getSpellData : null;
+          getFrameData = sourceComponent instanceof m.Being ? getBeingData :
+                         sourceComponent instanceof m.Item ? getItemData :
+                         sourceComponent instanceof m.Spell ? getSpellData :
+                         sourceComponent instanceof m.CardSlot ? getSlotData : null;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Card );
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Card, m.CardSlot ].some( constructor => sourceComponent instanceof constructor ) );
 
-      // Popula dados da moldura em função do tipo primitivo da carta alvo
+      // Popula dados da moldura em função do tipo do componente alvo
       getFrameData();
 
       // Adiciona à moldura operação para popular dados dos textos suspensos sobre cartas na seção de vinculados
@@ -149,8 +150,8 @@ import * as m from '../../../../modules.js';
         return attachmentText += ')\n';
       }
 
-      // Adiciona à moldura trecho que indica autoria da ilustração do componente de temática
-      frameData.artist = `Ilustração feita por ${ m.data.creators.getImageArtist( sourceCard.content.image ) }`;
+      // Caso componente seja uma carta, adiciona à moldura trecho que indica autoria da ilustração do componente de temática
+      if( sourceComponent instanceof m.Card ) frameData.artist = `Ilustração feita por ${ m.data.creators.getImageArtist( sourceComponent.content.image ) }`;
 
       // Retorna dados da moldura
       return frameData;
@@ -158,15 +159,15 @@ import * as m from '../../../../modules.js';
       // Retorna dados de entes
       function getBeingData() {
         // Identificadores
-        var cardTypeset = sourceCard.content.typeset;
+        var cardTypeset = sourceComponent.content.typeset;
 
         // Texto suspenso para seção de ambientes
-        frameData.environment = sourceCard.summoner ?
-          `Convocado por ${ sourceCard.summoner.content.designation.title } em ${ sourceCard.summoner.slot.name }` +
-          ( sourceCard.isOwned ? ' (Pertence)' : '' ) : '';
+        frameData.environment = sourceComponent.summoner ?
+          `Convocado por ${ sourceComponent.summoner.content.designation.title } em ${ sourceComponent.summoner.slot.name }` +
+          ( sourceComponent.isOwned ? ' (Pertence)' : '' ) : '';
 
         // Encerra execução da função caso ente não seja um humanoide
-        if( !( sourceCard instanceof m.Humanoid ) ) return;
+        if( !( sourceComponent instanceof m.Humanoid ) ) return;
 
         // Texto suspenso para cabeçalho de raça
         frameData.traitCaption =
@@ -181,7 +182,7 @@ import * as m from '../../../../modules.js';
       // Retorna dados de equipamentos
       function getItemData() {
         // Identificadores
-        var sourceAttacher = sourceCard.attacher,
+        var sourceAttacher = sourceComponent.attacher,
             sourceOwner = ( function () {
               // Identificadores
               let sourceOwner = sourceAttacher;
@@ -195,7 +196,7 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para seção de alvo
         frameData.target =
-          !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
+          !sourceComponent.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
             `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
               `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
               `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
@@ -205,7 +206,7 @@ import * as m from '../../../../modules.js';
       // Retorna dados de magias
       function getSpellData() {
         // Identificadores
-        var [ sourceAttacher, sourceOwner ] = [ sourceCard.attacher, sourceCard.channeler ];
+        var [ sourceAttacher, sourceOwner ] = [ sourceComponent.attacher, sourceComponent.channeler ];
 
         // Texto suspenso para seção de alvo
         frameData.target = (
@@ -214,12 +215,12 @@ import * as m from '../../../../modules.js';
               `\nVinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
             sourceAttacher && sourceAttacher instanceof m.CardSlot ?
               `\nVinculado a ${ sourceAttacher.name }` :
-            sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
+            sourceComponent.isToAttach ? '\nVinculável' : '\nInvinculável'
           )
         ).trimStart();
 
         // Texto suspenso para seção de polaridade
-        frameData.oppositeSpell = sourceCard.oppositeSpell ? `Magia oposta: ${ new sourceCard.oppositeSpell().content.designation.title }` : '';
+        frameData.oppositeSpell = sourceComponent.oppositeSpell ? `Magia oposta: ${ new sourceComponent.oppositeSpell().content.designation.title }` : '';
 
         // Textos suspensos para seção do custo de fluxo
         frameData.flowCosts = {
@@ -231,6 +232,12 @@ import * as m from '../../../../modules.js';
           minChanneling: 'Custo mínimo para canalização', maxChanneling: 'Custo máximo para canalização',
           sustainingCost: 'Custo para sustentação', maxUsageCost: 'Custo máximo de uso'
         };
+      }
+
+      // Retorna dados de casas
+      function getSlotData() {
+        // Definição do título da moldura
+        frameData.title = `${ m.languages.keywords.getAttachability( 'CardSlot' ) } ${ sourceComponent.name }`;
       }
     }
 
@@ -364,21 +371,6 @@ import * as m from '../../../../modules.js';
           }
         }
       };
-    }
-
-    // Para as molduras de casas
-    components.cardSlotFrame = function ( sourceSlot ) {
-      // Identificadores
-      var frameData = {};
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( sourceSlot instanceof m.CardSlot );
-
-      // Definição do título da moldura
-      frameData.title = `${ m.languages.keywords.getAttachability( 'CardSlot' ) } ${ sourceSlot.name }`;
-
-      // Retorna dados da moldura
-      return frameData;
     }
 
     // Para a moldura de escolha do comandante
