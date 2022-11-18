@@ -78,6 +78,9 @@ export const Being = function ( config = {} ) {
   for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>
     m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) )
   );
+
+  /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
+  m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
 }
 
 /// Propriedades do construtor
@@ -464,6 +467,25 @@ defineProperties: {
 
     // Ajusta texto suspenso do ente em função da ação que esteja acionando
     being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
+  }
+
+  // Atualiza eventual conteúdo em molduras de vinculados e pertences de um ente quando ele altera sua posição no campo
+  Being.updateRelatedCardsInFrames = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: being } = eventData,
+        relatedCards = being.getAllCardAttachments().concat( being.content.stats.combativeness?.channeling?.getOwnedSpells() ?? [] );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+
+    // Itera por cartas relacionadas ao ente alvo
+    for( let card of relatedCards ) {
+      // Captura molduras atualmente exibindo carta alvo
+      let framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == card );
+
+      // Atualiza seção de dados da carta alvo em suas molduras
+      framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
+    }
   }
 }
 

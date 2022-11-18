@@ -227,7 +227,7 @@ defineProperties: {
     }
 
     /// Monta conteúdo da carta a ser exibida
-    content.buildCard = function ( sourceCard, isUpdate = false, updateTarget = null ) {
+    content.buildCard = function ( sourceCard, isUpdate = false, componentsToUpdate = [] ) {
       // Identificadores
       var displayCard = this.container ??= new PIXI.Container(),
           isFieldFrame = frame.type == 'fieldFrame',
@@ -239,278 +239,161 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( sourceCard instanceof m.Card );
         m.oAssert( !isUpdate || sourceCard == displayCard.source );
+        m.oAssert( !isUpdate || componentsToUpdate.length );
+        m.oAssert( componentsToUpdate.every( component => [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand' ].includes( component ) ) );
       }
 
-      // Para montagens após primeira
-      if( isUpdate ) {
-        // Identificadores
-        let [ cardDataSections, cardStatsSections ] = [ displayCard.info.cardData.sections, displayCard.info.cardStats?.sections ],
-            cardDataRows = displayCard.info.cardData.rows,
-            sectionRowIndex = cardDataRows.indexOf( updateTarget );
+      // Configurações iniciais
+      startConfig: {
+        // Não executa bloco caso moldura deva ser apenas atualizada
+        if( isUpdate ) break startConfig;
 
-        // Identifica alvo da remontagem
-        switch( updateTarget ) {
-          // Remontagem do componente de dados
-          case displayCard.info.cardData: {
-            // Remoção de seções existentes
-            displayCard.info.cardData.removeChildren().forEach( child => child.destroy( { children: true } ) );
+        // Definição do tipo de conteúdo
+        this.type = 'card';
 
-            // Limpeza do conteúdo de seções e fileiras
-            [ displayCard.info.cardData.sections, displayCard.info.cardData.rows ] = [ {}, [] ];
+        // Atribuição de propriedades
+        [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, sourceCard.body.build.call( {}, frame.type, true ), new PIXI.Container() ];
 
-            // Remontagem das seções
-            sourceCard instanceof m.Humanoid ? buildHumanoidData() :
-            sourceCard instanceof m.Item ? buildItemData() :
-            sourceCard instanceof m.Spell ? buildSpellData() :
-            sourceCard.isToken ? buildTokenData() : null;
+        // Controle de visibilidade das seções de designação da carta
+        displayCard.body.updateDesignationVisibility = sourceCard.body.updateDesignationVisibility;
 
-            // Reposicionamento das seções do componente alvo
-            positionBodyComponents( [ displayCard.info.cardData ] );
+        // Torna imagem da carta interativa
+        displayCard.body.front.interactive = true;
 
-            // Retorna conteúdo da moldura
-            return this;
-          }
-          // Remontagem do componente de estatísticas
-          case displayCard.info.cardStats: {
-            // Remoção de seções existentes
-            displayCard.info.cardStats.removeChildren().forEach( child => child.destroy( { children: true } ) );
+        // Arranjo a conter componentes no corpo do contedor de informações
+        displayCard.info.bodyComponents = [];
 
-            // Limpeza do objeto de seções
-            displayCard.info.cardStats.sections = {};
+        // Componentes do contedor de informações
+        for( let componentName of [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
+          // Cria e inseri componente
+          let targetComponent = displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
 
-            // Remontagem das seções
-            sourceCard instanceof m.Humanoid ? buildHumanoidStats() :
-            sourceCard instanceof m.Weapon ? buildWeaponStats() : null;
+          // Nomeia componente
+          targetComponent.name = componentName;
 
-            // Reposicionamento das seções do componente alvo
-            positionBodyComponents( [ displayCard.info.cardStats ] );
+          // Cria objeto de seções do componente
+          targetComponent.sections = {};
 
-            // Retorna conteúdo da moldura
-            return this;
-          }
-          // Remontagem do componente de comando
-          case displayCard.info.cardCommand: {
-            // Caso carta alvo não seja um comandante, apenas retorna conteúdo da moldura
-            if( !sourceCard.content.stats.command ) return this;
+          // Filtra 'cardHeading'
+          if( componentName == 'cardHeading' ) continue;
 
-            // Remoção de seções existentes
-            displayCard.info.cardCommand.removeChildren().forEach( child => child.destroy( { children: true } ) );
+          // Inseri componente na lista de componentes do corpo do contedor de informações
+          displayCard.info.bodyComponents.push( targetComponent );
 
-            // Limpeza do objeto de seções
-            displayCard.info.cardCommand.sections = {};
-
-            // Remontagem das seções
-            buildCommandSections( sourceCard );
-
-            // Reposicionamento das seções do componente alvo
-            positionBodyComponents( [ displayCard.info.cardCommand ] );
-
-            // Retorna conteúdo da moldura
-            return this;
-          }
-          // Remontagem da seção de efetividade
-          case cardDataSections.effectivity:
-          case cardStatsSections?.effectivity: {
-            // Identificadores
-            let targetComponent = cardDataSections.effectivity ? displayCard.info.cardData : displayCard.info.cardStats,
-                effectivitySection = buildEffectivitySection();
-
-            // Remoção da seção existente
-            targetComponent.removeChild( updateTarget ).destroy( { children: true } );
-
-            // Remoção da seção em seu arranjo de fileiras, se aplicável
-            if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 1 );
-
-            // Adição da nova seção
-            targetComponent.sections.effectivity = targetComponent.addChild( effectivitySection );
-
-            // Adição da nova seção em seu arranjo de fileiras, se aplicável
-            if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 0, effectivitySection );
-
-            // Reposicionamento das seções do componente alvo
-            positionBodyComponents( [ targetComponent ] );
-
-            // Retorna conteúdo da moldura
-            return this;
-          }
-          // Remontagem da seção de resistências
-          case cardDataSections.resistances:
-          case cardStatsSections?.resistances: {
-            // Identificadores
-            let targetComponent = cardDataSections.resistances ? displayCard.info.cardData : displayCard.info.cardStats,
-                resistancesSection = buildResistancesSection();
-
-            // Remoção da seção em seu componente, se aplicável
-            if( updateTarget.children.length ) targetComponent.removeChild( updateTarget ).destroy( { children: true } );
-
-            // Remoção da seção em seu arranjo de fileiras, se aplicável
-            if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 1 );
-
-            // Atualiza seção de resistências
-            targetComponent.sections.resistances = resistancesSection;
-
-            // Adição da nova seção em seu componente, se com conteúdo
-            if( resistancesSection.children.length ) targetComponent.addChild( resistancesSection );
-
-            // Adição da nova seção em seu arranjo de fileiras, se aplicável
-            if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 0, resistancesSection );
-
-            // Reposicionamento das seções do componente alvo
-            positionBodyComponents( [ targetComponent ] );
-
-            // Retorna conteúdo da moldura
-            return this;
-          }
-          // Remontagem da seção de vinculados
-          case cardDataSections.attachments: {
-            // Remoção da seção existente
-            displayCard.info.cardData.removeChild( cardDataRows.splice( sectionRowIndex, 1 ).pop() ).destroy( { children: true } );
-
-            // Remontagem da seção
-            cardDataRows.splice( sectionRowIndex, 0, cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
-
-            // Reposicionamento das seções do componente alvo
-            positionBodyComponents( [ displayCard.info.cardData ] );
-
-            // Retorna conteúdo da moldura
-            return this;
-          }
-          // Retorna erro caso nenhum dos casos tenha sido correspondido
-          default:
-            throw new Error( 'Invalid argument for "updateTarget".' );
+          // Define visibilidade padrão do componente
+          targetComponent.visible = false;
         }
+
+        // Torna visível primeiro componente do contedor de informações
+        displayCard.info.bodyComponents[0].visible = true;
+
+        // Adição de eventos
+
+        /// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
+        displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
+
+        /// Adiciona eventos de atualização de dados da carta
+        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
+          m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
+
+        // Inserção de elementos
+
+        /// Componentes da carta a ser exibida em seu contedor
+        displayCard.addChild( displayCard.body.front, displayCard.info );
+
+        /// Contedor da carta a ser exibida na moldura
+        frame.addChild( displayCard );
+
+        // Posicionamento horizontal do conteúdo da carta e do contedor de informações
+        [ displayCard.x, displayCard.info.x ] = [ frame.width * .015, displayCard.body.front.width + 10 ];
       }
 
-      // Definição do tipo de conteúdo
-      this.type = 'card';
+      // Montagem do conteúdo do contedor de informações
+      buildInfoContent: {
+        // Título
+        if( !isUpdate || componentsToUpdate.includes( 'cardHeading' ) )
+          displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
 
-      // Configurações do contedor da carta
+        // Seções de dados e estatísticas
 
-      /// Atribuição de propriedades
-      [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, sourceCard.body.build.call( {}, frame.type, true ), new PIXI.Container() ];
+        /// Para entes
+        if( sourceCard instanceof m.Being ) {
+          // Para humanoides
+          if( sourceCard instanceof m.Humanoid ) {
+            // Dados gerais da carta
+            if( !isUpdate || componentsToUpdate.includes( 'cardData' ) ) buildHumanoidData();
 
-      /// Controle de visibilidade das seções de designação da carta
-      displayCard.body.updateDesignationVisibility = sourceCard.body.updateDesignationVisibility;
+            // Estatísticas da carta
+            if( !isUpdate || componentsToUpdate.includes( 'cardStats' ) ) buildHumanoidStats();
+          }
 
-      /// Torna imagem da carta interativa
-      displayCard.body.front.interactive = true;
+          // Para fichas de criaturas
+          else if( sourceCard.isToken ) {
+            // Dados gerais da carta
+            if( !isUpdate || componentsToUpdate.includes( 'cardData' ) ) buildTokenData();
+          }
+        }
 
-      /// Arranjo a conter componentes no corpo da área de informações
-      displayCard.info.bodyComponents = [];
-
-      /// Componentes da área de informações
-      for( let componentName of [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
-        // Cria e inseri componente
-        let targetComponent = displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
-
-        // Nomeia componente
-        targetComponent.name = componentName;
-
-        // Cria objeto de seções do componente
-        targetComponent.sections = {};
-
-        // Filtra 'cardHeading'
-        if( componentName == 'cardHeading' ) continue;
-
-        // Inseri componente na lista de componentes do corpo da área de informações
-        displayCard.info.bodyComponents.push( targetComponent );
-
-        // Define visibilidade padrão do componente
-        targetComponent.visible = false;
-      }
-
-      /// Torna visível primeiro componente da área de informações
-      displayCard.info.bodyComponents[0].visible = true;
-
-      /// Adição de eventos
-
-      //// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
-      displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
-
-      //// Adiciona eventos de atualização de dados da carta
-      for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
-        m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
-
-      /// Inserção de elementos
-
-      //// Componentes da carta a ser exibida em seu contedor
-      displayCard.addChild( displayCard.body.front, displayCard.info );
-
-      //// Contedor da carta a ser exibida na moldura
-      frame.addChild( displayCard );
-
-      /// Posicionamento horizontal do conteúdo da carta e da área de informações
-      [ displayCard.x, displayCard.info.x ] = [ frame.width * .015, displayCard.body.front.width + 10 ];
-
-      // Elaboração do conteúdo da área de informações
-
-      /// Título
-      displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
-
-      /// Seções para entes
-      if( sourceCard instanceof m.Being ) {
-        // Para humanoides
-        if( sourceCard instanceof m.Humanoid ) {
+        /// Para equipamentos
+        else if( sourceCard instanceof m.Item ) {
           // Dados gerais da carta
-          buildHumanoidData();
+          if( !isUpdate || componentsToUpdate.includes( 'cardData' ) ) buildItemData();
 
-          // Estatísticas da carta
-          buildHumanoidStats();
+          // Estatísticas da carta, para armas
+          if( sourceCard instanceof m.Weapon && ( !isUpdate || componentsToUpdate.includes( 'cardStats' ) ) ) buildWeaponStats();
         }
 
-        // Para fichas de criaturas
-        else if( sourceCard.isToken ) {
+        /// Para magias
+        else if( sourceCard instanceof m.Spell ) {
           // Dados gerais da carta
-          buildTokenData();
+          if( !isUpdate || componentsToUpdate.includes( 'cardData' ) ) buildSpellData();
         }
+
+        // Comando
+        if( sourceCard.content.stats.command && ( !isUpdate || componentsToUpdate.includes( 'cardCommand' ) ) ) buildCommandSections( sourceCard );
+
+        // Caso moldura deva ser apenas atualizada, encerra bloco
+        if( isUpdate ) break buildInfoContent;
+
+        // Efeitos
+        if( sourceCard.content.effects.description )
+          displayCard.info.cardEffects.sections.description = displayCard.info.cardEffects.addChild( buildTextBlock( sourceCard.content.effects.description ) );
+
+        // Epígrafe
+        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildTextBlock( sourceCard.content.epigraph ) );
+
+        // Crédito pela ilustração da carta
+        if( isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
       }
 
-      /// Seções para equipamentos
-      else if( sourceCard instanceof m.Item ) {
-        // Dados gerais da carta
-        buildItemData();
-
-        // Estatísticas da carta para armas
-        if( sourceCard instanceof m.Weapon ) buildWeaponStats();
-      }
-
-      /// Seções para magias
-      else if( sourceCard instanceof m.Spell ) buildSpellData();
-
-      /// Comando
-      if( sourceCard.content.stats.command ) buildCommandSections( sourceCard );
-
-      /// Efeitos
-      if( sourceCard.content.effects.description )
-        displayCard.info.cardEffects.sections.description = displayCard.info.cardEffects.addChild( buildTextBlock( sourceCard.content.effects.description ) );
-
-      /// Epígrafe
-      displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildTextBlock( sourceCard.content.epigraph ) );
-
-      /// Crédito pela ilustração da carta
-      if( isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
-
-      // Elaboração do menu de componentes da moldura
-      displayCard.componentsMenu = displayCard.addChild( this.buildComponentsMenu(
-        displayCard.info.bodyComponents.filter( component => Object.keys( displayCard.info[ component.name ].sections ).length )
-      ) );
+      // Elaboração do menu de componentes da moldura, para caso seja sua primeira montagem
+      if( !isUpdate )
+        displayCard.componentsMenu = displayCard.addChild( this.buildComponentsMenu(
+          displayCard.info.bodyComponents.filter( component => Object.keys( displayCard.info[ component.name ].sections ).length )
+        ) );
 
       // Posicionamentos
+      positionComponents: {
+        // Identificadores
+        let bodyComponents = isUpdate ?
+          componentsToUpdate.filter( name => name != 'cardHeading' ).map( name => displayCard.info[ name ] ) : displayCard.info.bodyComponents;
 
-      /// Dos componentes no corpo da área de informações
-      positionBodyComponents();
+        // Posicionamento dos componentes no corpo do componente de informações
+        positionBodyComponents( bodyComponents );
 
-      /// Posicionamento vertical do conteúdo da moldura
-      displayCard.y = frame.height * .5 - displayCard.height * .5;
+        // Posicionamento vertical do conteúdo da moldura
+        displayCard.y = frame.height * .5 - displayCard.height * .5;
 
-      /// Posicionamento horizontal do menu de componentes
-      displayCard.componentsMenu.x = frame.width - displayCard.x * 2 - displayCard.componentsMenu.width;
+        // Posicionamento da seção de informações do artista, se existente
+        if( displayCard.info.cardFlavor.sections.artistInfo )
+          displayCard.info.cardFlavor.sections.artistInfo.y =
+            frame.height - displayCard.y * 2 - displayCard.info.cardFlavor.y - displayCard.info.cardFlavor.sections.artistInfo.height;
 
-      /// Da seção de informações do artista, se existente
-      if( displayCard.info.cardFlavor.sections.artistInfo ) {
-        let artistInfo = displayCard.info.cardFlavor.sections.artistInfo;
+        // Caso moldura deva ser apenas atualizada, encerra bloco
+        if( isUpdate ) break positionComponents;
 
-        artistInfo.y = frame.height - displayCard.y * 2 - displayCard.info.cardFlavor.y - artistInfo.height;
+        // Posicionamento horizontal do menu de componentes
+        displayCard.componentsMenu.x = frame.width - displayCard.x * 2 - displayCard.componentsMenu.width;
       }
 
       // Retorna conteúdo da moldura
@@ -2112,7 +1995,7 @@ defineProperties: {
         rows.map( row => row.children[1] ).forEach( ( section ) => section.x = frame.width - displayCard.info.x - displayCard.x - section.width - 20 );
       }
 
-      /// Posiciona componentes do corpo da área de informações
+      /// Posiciona componentes do corpo do contedor de informações
       function positionBodyComponents( bodyComponents = displayCard.info.bodyComponents ) {
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( bodyComponents.every( component => displayCard.info.bodyComponents.includes( component ) ) );
@@ -2139,190 +2022,35 @@ defineProperties: {
     }
 
     /// Atualiza conteúdo de carta na moldura
-    content.updateCard = function ( eventData ) {
+    content.updateCard = function ( eventData = {} ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.type == 'card' );
-
-      // Identificadores
-      var sourceCard = this.container.source,
-          [ sourceTypeset, sourceStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
-          cardInfo = this.container.info,
-          [ cardData, cardStats ] = [ cardInfo.cardData, cardInfo.cardStats ],
-          { eventTarget, eventCategory, eventType } = eventData,
-          frameTexts = m.languages.components.componentFrame( sourceCard );
-
-      // Para atributos
-      if( eventType in ( sourceStats?.attributes?.current ?? {} ) ) {
-        // Identificadores
-        let [ targetAttribute, targetComponent ] = [ eventType, sourceCard.isToken ? cardData : cardStats ],
-            attributeText = targetComponent.sections.attributes.texts.find( text => text.name == targetAttribute ),
-            [ currentValue, baseValue ] = [ sourceStats.attributes.current[ targetAttribute ], sourceStats.attributes.base[ targetAttribute ] ];
-
-        // Atualiza valor do texto
-        attributeText.text = currentValue != Infinity ? currentValue.toString() : '∞';
-
-        // Atualiza cor do texto
-        attributeText.tint =
-          currentValue > baseValue ? m.data.colors.green :
-          currentValue < baseValue ? m.data.colors.red :
-          m.data.colors.white;
-
-        // Atualiza texto suspenso do texto
-        attributeText.hoverText = ( function () {
-          // Para caso valor atual e base sejam iguais
-          if( currentValue == baseValue ) return '';
-
-          // Para caso valor base seja infinito
-          if( baseValue == Infinity ) return `${ m.languages.snippets.base }: ∞`;
-
-          // Para os demais casos
-          return `${ m.languages.snippets.base }: ${ baseValue }`;
-        } )();
-      }
-
-      // Para mana
-      else if( eventType.startsWith( 'mana-' ) ) {
-        // Identificadores
-        let cardChanneling = sourceStats.combativeness.channeling;
-
-        // Itera por textos de canalização
-        cardStats.sections.channeling.texts.forEach(
-          // Atualiza textos suspensos
-          text => text.hoverText =
-            /// Mana da senda atual
-            `${ frameTexts.manaQuantity.path }: ${ cardChanneling.mana.current[ text.name ] }` +
-
-            /// Mana da senda base
-            ( cardChanneling.mana.current[ text.name ] == cardChanneling.mana.base[ text.name ] ?
-              '' : ` (${ m.languages.snippets.base }: ${cardChanneling.mana.base[ text.name ]})`
-            ) +
-
-            /// Mana total atual
-            `\n${ frameTexts.manaQuantity.total }: ${ cardChanneling.mana.current.total }` +
-
-            /// Mana total base
-            ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
-              '' : ` (${ m.languages.snippets.base }: ${ cardChanneling.mana.base.total })`
-            )
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.type == 'card' );
+        m.oAssert(
+          !eventData.targetComponents ||
+          eventData.targetComponents.every( component => [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand' ].includes( component ) )
         );
       }
 
-      // Para potência
-      else if( eventType == 'potency' && cardData.sections.potency ) {
-        // Identificadores
-        let potencyText = cardData.sections.potency.text;
+      // Identificadores
+      var [ displayCard, sourceCard ] = [ this.container, this.container.source ],
+          cardInfo = displayCard.info,
+          { targetComponents = [ 'cardHeading', 'cardData', 'cardStats' ] } = eventData;
 
-        // Atualiza valor do texto
-        potencyText.text = sourceStats.current.potency.toString();
+      // Itera por componentes atualizáveis da carta
+      for( let componentName of targetComponents ) {
+        // Remove elementos do componente
+        cardInfo[ componentName ].removeChildren().forEach( child => child.destroy( { children: true } ) );
 
-        // Atualiza cor do texto
-        potencyText.tint =
-          sourceStats.current.potency > sourceStats.base.potency ? m.data.colors.green :
-          sourceStats.current.potency < sourceStats.base.potency ? m.data.colors.red :
-          m.data.colors.white;
+        // Limpa registro das seções do componente
+        cardInfo[ componentName ].sections = {};
 
-        // Atualiza texto suspenso do texto
-        potencyText.hoverText = ( function () {
-          // Identificadores
-          var hoverText = '',
-              [ currentPotency, basePotency ] = [ sourceStats.current.potency, sourceStats.base.potency ];
-
-          // Caso magia seja persistente
-          if( sourceTypeset.duration == 'persistent' ) {
-            // Caso magia tenha um segmento de uso, exibe-o
-            if( sourceCard.usageSegment )
-              hoverText +=
-                `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingFrom(
-                  sourceCard.usageSegment.getParentStage( m.FlowBlock ).displayName, sourceCard.usageSegment.displayName
-                ) + '\n';
-
-            // Exibição do custo de persistência
-            hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
-              sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ?
-                m.languages.snippets.dynamic : sourceStats.current.manaCost.toPersist.toString()
-            );
-          }
-
-          // Encerra função caso potência atual seja igual à base
-          if( currentPotency == basePotency ) return hoverText;
-
-          // Adiciona a texto suspenso potência base
-          hoverText = `${ m.languages.snippets.base }: ${ basePotency }\n` + hoverText;
-
-          // Retorna texto suspenso
-          return hoverText;
-        } )().trimEnd();
+        // Limpa registro de fileiras dos componentes que o tem
+        cardInfo[ componentName ].rows &&= [];
       }
 
-      // Para manobras
-      else if( eventType == 'maneuver' ) {
-        // Remonta seção de efetividade
-        this.buildCard( sourceCard, true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
-
-        // Atualiza mãos disponíveis, se aplicável
-        if( sourceCard.hands ) cardData.sections.hands.text.text = sourceCard.hands.available.toString();
-      }
-
-      // Para resistências
-      else if( eventType == 'resistance' && eventData.resistance == 'any' ) {
-        // Remonta seção de resistências, se aplicável
-        if( sourceCard instanceof m.Being )
-          this.buildCard( sourceCard, true, sourceCard.isToken ? cardData.sections.resistances : cardStats.sections.resistances );
-      }
-
-      // Para equipamentos vinculados
-      else if( eventType.startsWith( 'item-' ) ) {
-        // Atualiza contagem de peso, se aplicável
-        if( sourceCard.weightCount ) {
-          // Identificadores
-          let weightCountSection = cardData.sections.weightCount;
-
-          // Atualiza valor do texto
-          weightCountSection.text.text = sourceCard.weightCount.current.toString();
-
-          // Atualiza texto suspenso
-          weightCountSection.text.hoverText = sourceCard.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).reduce(
-            function ( accumulator, current ) {
-              // Identificadores
-              var weightScore = m.Item.getWeightScore( current );
-
-              // Retorna pontuação de peso do equipamento
-              return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
-            }, ''
-          );
-
-          // Atualiza cor do texto
-          weightCountSection.text.tint = weightCountSection.text.text >= sourceCard.weightCount.max ? m.data.colors.red : m.data.colors.white;
-        }
-      }
-
-      // Para vinculantes
-      else if( eventType.startsWith( 'attacher-' ) ) {
-        // Captura seção sobre alvo, se existente
-        let targetSection = cardData.sections.target;
-
-        // Apenas executa operação caso exista uma seção sobre alvo
-        if( !targetSection ) return this;
-
-        // Atualiza texto suspenso da seção sobre alvo
-        targetSection.text.hoverText = frameTexts.target;
-      }
-
-      // Para vinculados
-      else if( eventType.startsWith( 'attachment-' ) ) {
-        // Remonta seção de vinculados
-        this.buildCard( sourceCard, true, cardData.sections.attachments );
-      }
-
-      // Para eventos de uso de trajes ou apetrechos
-      else if( eventCategory == 'card-use' && [ m.Garment, m.Implement ].some( constructor => eventData.useTarget instanceof constructor ) ) {
-        // Remonta seção de efetividade, se aplicável
-        if( sourceCard instanceof m.Being )
-          this.buildCard( sourceCard, true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
-      }
-
-      // Retorna conteúdo da moldura
-      return this;
+      // Inicia atualização do conteúdo da casa
+      return this.buildCard( sourceCard, true, targetComponents );
     }
 
     /// Monta conteúdo do baralho a ser exibido
@@ -2721,6 +2449,12 @@ defineProperties: {
           isToHaveCaptionAlone = false,
           frameTexts = m.languages.components.componentFrame( sourceSlot );
 
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( sourceSlot instanceof m.FieldSlot );
+        m.oAssert( !isUpdate || sourceSlot == displaySlot.source );
+      }
+
       // Configurações iniciais
       startConfig: {
         // Não executa bloco caso moldura deva ser apenas atualizada
@@ -2870,6 +2604,9 @@ defineProperties: {
     }
 
     content.updateCardSlot = function ( eventData ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.type == 'card-slot' );
+
       // Identificadores
       var [ displaySlot, sourceSlot ]  = [ this.container, this.container.source ];
 
@@ -3214,7 +2951,7 @@ defineProperties: {
       // Remove texto suspenso de moldura, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
 
-      // Troca ícone de botão do componente no cabeçalho da área de informações
+      // Troca ícone de botão do componente no cabeçalho do contedor de informações
       componentsMenuOptions[ visibleComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundGray ];
 
       // Omite componente
@@ -3244,7 +2981,7 @@ defineProperties: {
       return this.changeVisibleComponent( component == visibleComponent ? firstComponent : component );
     }
 
-    /// Altera conteúdo visível na área de informações de cartas para o de sua temática durante tempo em que cursor pairar em sua imagem
+    /// Altera conteúdo visível no contedor de informações de cartas para o de sua temática durante tempo em que cursor pairar em sua imagem
     content.toggleCardFlavor = function() {
       // Apenas executa função se em moldura existir uma carta
       if( this.type != 'card' ) return false;
@@ -3256,13 +2993,13 @@ defineProperties: {
       // Não executa função caso temática da carta já esteja visível
       if( cardFlavor == visibleComponent ) return;
 
-      // Adiciona evento para restaurar visibilidade de componente atualmente visível na área de informações
+      // Adiciona evento para restaurar visibilidade de componente atualmente visível no contedor de informações
       this.container.body.front.once( 'mouseout', resetVisibleComponent );
 
       // Troca visibilidade entre a temática da carta e o componente atualmente visível
       return this.changeVisibleComponent( cardFlavor );
 
-      // Restaura visibilidade do componente originalmente visível no corpo da área de informações
+      // Restaura visibilidade do componente originalmente visível no corpo do contedor de informações
       function resetVisibleComponent() {
         // Não executa função caso componente visível não seja mais o da temática da carta
         if( !cardFlavor.visible ) return;

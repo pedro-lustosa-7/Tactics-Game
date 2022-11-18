@@ -121,11 +121,7 @@ export const durationable = function () {
       if( spellStats.current.potency ) {
         // Caso segmento de uso seja um de um período intersticial, atualiza-o ao fim do turno da batalha atual
         if( flowEvent == 'breakSegment' )
-          m.events.flowChangeEnd.postCombatBreakPeriod.add( m.GameMatch.current,
-            () => this.usageSegment &&= m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
-              segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
-            ),
-          { context: this, once: true } );
+          m.events.flowChangeEnd.postCombatBreakPeriod.add( m.GameMatch.current, updateUsageSegment, { context: this, once: true } );
 
         // Encerra função
         return;
@@ -136,6 +132,23 @@ export const durationable = function () {
 
       // Remove evento de redução da potência da magia
       m.events.flowChangeEnd[ flowEvent ].remove( m.GameMatch.current, this.applyToPersistCost, { context: this } );
+
+      // Atualiza segmento de uso de um período intersticial
+      function updateUsageSegment( eventData ) {
+        // Apenas executa função caso um segmento de uso ainda exista
+        if( !this.usageSegment ) return;
+
+        // Identificadores
+        var framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
+
+        // Atualização do segmento de uso
+        this.usageSegment = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
+          segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
+        );
+
+        // Atualização do segmento de uso nas molduras que atualmente exibem a carta
+        framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
+      }
     }
 
     // Atribuição de propriedades de 'content.stats.current.manaCost'

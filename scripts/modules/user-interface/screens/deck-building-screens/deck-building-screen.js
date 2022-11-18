@@ -1285,7 +1285,7 @@ Object.defineProperties( DeckBuildingScreen, {
           targetFrames = Object.values( infoSections ).filter( frame => frame?.content.container?.source?.content?.stats?.command );
 
       // Atualiza componentes de comandantes
-      for( let frame of targetFrames ) frame.content.buildCard( frame.content.container.source, true, frame.content.container.info.cardCommand );
+      for( let frame of targetFrames ) frame.content.updateCard( { targetComponents: [ 'cardCommand' ] } );
     }
   },
   // Monta título sobre escolha de comandante

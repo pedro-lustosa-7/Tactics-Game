@@ -151,6 +151,10 @@ export const channeling = function () {
       // Definição dos valores originais
       for( let path in this.paths ) this.paths[ path ].baseSkill = this.paths[ path ].skill;
     },
+    // Retorna todas as magias pertencidas pela carta alvo
+    getOwnedSpells: function () {
+      return Object.values( this.paths ).flatMap( path => path.spells );
+    },
     // Define configurações finais de canalização
     close: function () {
       // Identificadores
