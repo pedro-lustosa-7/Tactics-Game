@@ -1578,7 +1578,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Trovoada',
                 epigraph:
-                  'O exército inimigo vinha de encontro a nossas tropas, quando um raio atingiu um de seus soldados. E outro. E outro. E outro. Antes de a batalha começar, a maioria daqueles soldados já havia debandado.',
+                  'O exército inimigo vinha de encontro ao nosso, quando um raio atingiu um de seus soldados. E outro. E outro. E outro. Antes de a batalha começar, a maioria de suas tropas já havia debandado.',
                 effects:
                   'Ao ser usada, esta magia reproduz o efeito de "Relâmpago", com a diferença de que seu ataque tem 5 pontos e 6 pontos de dano de choque.\n\n' +
                   'Cada sustentação repete essa reprodução, mas dono pode diferir a casa alvo.'
@@ -1648,7 +1648,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Chuva Incandescente',
                 epigraph:
-                  'Nuvens do inferno assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, cujo crepitar nenhum dos gritos pôde abafar. E então, havia apenas silêncio.',
+                  'Nuvens do inferno assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, cujo crepitar nenhum dos gritos pôde abafar. E então, houve apenas silêncio.',
                 effects:
                   'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
                   'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
@@ -1898,7 +1898,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'O Regente',
                 epigraph:
-                  'Primeiro receberam os atos de um líder, depois deram a autoridade de liderar.',
+                  'Primeiro receberam os atos de um líder, depois deram a autoridade para liderar.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +

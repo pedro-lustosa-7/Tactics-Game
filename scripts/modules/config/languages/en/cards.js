@@ -1579,7 +1579,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Thunderstorm',
                 epigraph:
-                  'The enemy army was coming towards our troops, when a bolt of lightning struck one of their soldiers. And again. And again. And again. Before the battle began, most of those soldiers had already fled.',
+                  'The enemy army was coming towards ours, when a bolt of lightning struck one of their soldiers. And another. And another. And another. Before the battle began, most of their troops had already fled.',
                 effects:
                   'When used, this spell reproduces the effect of "Thunder Strike", with the difference that its attack has 5 points and 6 shock damage points.\n\n' +
                   'Each sustaining repeats this reproduction, but owner can differ the target card slot.'
