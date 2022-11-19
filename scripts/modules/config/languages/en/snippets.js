@@ -57,19 +57,30 @@ import * as m from '../../../../modules.js';
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( action instanceof m.GameAction );
 
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow,
+          flowSegments = gameFlow.period.children.flatMap( block => block.children ),
+          currentSegmentIndex = flowSegments.findIndex( segment => segment == gameFlow.segment ),
+          spikeSegment = flowSegments[ currentSegmentIndex + ( action.flowCost - action.committer.actions.spentFlowCost ) ] ?? null,
+          spikeBlock = spikeSegment?.parent,
+          isToSustain = [ 'action-sustain', 'action-expel' ].includes( action.name ),
+          spikeText = spikeSegment ?
+            `\n${ isToSustain ? 'Sustaining' : 'Finishment' } in ${ spikeSegment.displayName } of ${ spikeBlock.displayName }` :
+            `\nNo ${ isToSustain ? 'sustaining' : 'finishment' } foreseen`;
+
       // Identifica texto a ser retornado em função do nome da ação passada
       switch( action.name ) {
         case 'action-engage':
-          return `Engaging in ${ action.target.name }`;
+          return `Engaging in ${ action.target.name }` + spikeText;
         case 'action-disengage':
-          return `Disengaging to ${ action.target.name.replace( /^.+-/, '' ) }`;
+          return `Disengaging to ${ action.target.name.replace( /^.+-/, '' ) }` + spikeText;
         case 'action-channel': {
           // Identificadores
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
 
           return `Channeling ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
             `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
-          ) : '' ) + ')';
+          ) : '' ) + ')' + spikeText;
         }
         case 'action-sustain': {
           // Identificadores
@@ -77,8 +88,10 @@ import * as m from '../../../../modules.js';
 
           return `Sustaining ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
             `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
-          ) : '' ) + ')';
+          ) : '' ) + ')' + spikeText;
         }
+        case 'action-expel':
+          return `Expelling (In ${ action.target.name.replace( /^.+-/, '' ) })` + spikeText;
         default:
           return '';
       }

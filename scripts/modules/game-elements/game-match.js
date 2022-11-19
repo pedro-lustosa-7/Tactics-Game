@@ -437,7 +437,14 @@ defineProperties: {
     /// Configura ambientes da partida
     environments.config = function () {
       // Identificadores
-      var engagementZones = this.field.divider.slots;
+      var fieldSlots = [ ...this.field.grids.odd.slots, ...this.field.divider.slots, ...this.field.grids.even.slots ],
+          engagementZones = this.field.divider.slots;
+
+      // Itera por casas do campo
+      for( let slot of fieldSlots ) {
+        // Adiciona evento de verificação de disponibilidade de ação 'Expelir'
+        m.events.attachabilityChangeEnd.attachment.add( slot, m.ActionExpel.checkAvailability, { context: m.ActionExpel } );
+      }
 
       // Itera por zonas de engajamento
       for( let engagementZone of engagementZones ) {
@@ -485,7 +492,14 @@ defineProperties: {
     /// Desconfigura ambientes da partida
     environments.unconfig = function () {
       // Identificadores
-      var engagementZones = this.field.divider.slots;
+      var fieldSlots = [ ...this.field.grids.odd.slots, ...this.field.divider.slots, ...this.field.grids.even.slots ],
+          engagementZones = this.field.divider.slots;
+
+      // Itera por casas do campo
+      for( let slot of fieldSlots ) {
+        // Remove evento de verificação de disponibilidade de ação 'Expelir'
+        m.events.attachabilityChangeEnd.attachment.remove( slot, m.ActionExpel.checkAvailability, { context: m.ActionExpel } );
+      }
 
       // Itera por zonas de engajamento
       for( let engagementZone of engagementZones ) {
@@ -934,7 +948,9 @@ defineProperties: {
         // Remove eventuais eventos atuais de ente
 
         /// De mudança de atividade
-        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
+        for( let action of [
+          m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionDeploy, m.ActionRetreat
+        ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de equipamento
@@ -942,8 +958,12 @@ defineProperties: {
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
-        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionExpel, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de mana
+        for( let action of [ m.ActionExpel ] )
+          m.events.cardContentEnd.mana.remove( being, action.controlAvailability, { context: action } );
       }
 
       // Identifica estado de preparo atual do ente alvo, e quando aplicável executa função lhe atinente
@@ -1038,6 +1058,26 @@ defineProperties: {
 
           // Adiciona evento para o controle da disponibilidade de ação 'Canalizar'
           m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+        }
+
+        // Controle de 'expelir'
+        expelControl: {
+          // Caso ente alvo não seja um metothe, encerra bloco
+          if( !being.content.stats?.combativeness?.channeling?.paths.metoth.skill ) break expelControl;
+
+          // Executa controle de 'Expelir'
+          m.ActionExpel.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Expelir'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
+
+          /// De mudança de mana
+          m.events.cardContentEnd.mana.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
         }
 
         // Controle de 'mobilizar'

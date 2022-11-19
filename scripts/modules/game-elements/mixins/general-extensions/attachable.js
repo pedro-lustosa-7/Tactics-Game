@@ -29,8 +29,8 @@ export const attachable = function () {
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'embedded', 'external', 'mana' ].includes( attachmentType ) );
         m.oAssert(
-          attachment instanceof m.Card && [ 'external', 'embedded' ].includes( attachmentType ) && this instanceof attachment.content.typeset.attachability ||
-          attachment >= 0 && Number.isInteger( attachment ) && attachmentType == 'mana'
+          [ 'external', 'embedded' ].includes( attachmentType ) && attachment instanceof m.Card && this instanceof attachment.content.typeset.attachability ||
+          attachmentType == 'mana' && attachment >= 0 && Number.isInteger( attachment )
         );
       }
 
@@ -89,8 +89,8 @@ export const attachable = function () {
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'embedded', 'external', 'mana' ].includes( attachmentType ) );
         m.oAssert(
-          attachment instanceof m.Card && [ 'external', 'embedded' ].includes( attachmentType ) ||
-          attachment >= 0 && Number.isInteger( attachment ) && attachmentType == 'mana'
+          [ 'external', 'embedded' ].includes( attachmentType ) && attachment instanceof m.Card ||
+          attachmentType == 'mana' && attachment >= 0 && Number.isInteger( attachment )
         );
       }
 
