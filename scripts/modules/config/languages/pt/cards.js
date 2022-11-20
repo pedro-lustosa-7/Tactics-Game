@@ -479,7 +479,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a se direcionarem aos inimigos de seu mestre.',
                 effects:
-                  'Em pós-combates, perde 8 pontos de vida.'
+                  'Em pós-combates, perde 12 pontos de vida.'
               };
             case 'indigo-salamander':
               return {
@@ -488,7 +488,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, ele se sustenta com a agonia de quem consome, e é embevecido pela vontade de extinguir.',
                 effects:
-                  'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
+                  'Em pós-combates, perde 12 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
                   'Torna-se caótica e permanentemente incontrolável tão logo seu convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
                   'Finda alvos que remover.'
               };
@@ -877,7 +877,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
                 effects:
-                  `Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsQuantity } após ao dessa ação o são concluída essa ação.`
+                  `Em combates, habilita a dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsQuantity } após ao dessa ação o são concluída essa ação.`
               };
             }
             case 'pavise':
@@ -925,8 +925,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Caminhei pela campina com o bastão, até o sentir vibrar levemente em minha mão. Ergui-o e a gema em sua ponta, ao começar a cintilar, sinalizou que estava absorvendo o mana que detectara.',
                 effects:
-                  `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita para dono ações plenas "raio de mana" – que é como a manobra homônima – e "rasgar" – que é como a magia homônima –, em que o mana usável por elas é o neste apetrecho.'
+                  `Em remobilizações, se com mana abaixo do limite: habilita a dono ação "absorver", caso aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
+                  'Em combates, habilita a dono ações plenas "raio de mana" – que é como a manobra homônima – e "rasgar" – que é como a magia homônima –, em que o mana usável por elas é o neste apetrecho.'
               };
             }
             case 'blazing-staff': {
@@ -938,7 +938,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este cajado armazena uma quantidade oscilante de energia, convertida em fogo ao ser disparada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
                 effects:
-                  'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
+                  'Em combates, habilita a dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
                   '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
                   `2. O dano é de ${ damageQuantity } pontos de fogo.`
               };
@@ -952,7 +952,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este báculo, nomeado em alusão ao povo das sombras, é capaz de consumir espíritos. Ele também pode ejetar o éter dos espíritos consumidos, via o disparo de uma esfera explosiva.',
                 effects:
-                  `Em combates, habilita para dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
+                  `Em combates, habilita a dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
               };
             }
             case 'shock-gauntlets': {
@@ -1027,8 +1027,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A acólita passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
                 effects:
-                  `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.'
+                  `Em remobilizações, se com mana abaixo do limite: habilita a dono ação "absorver", caso aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
+                  'Em combates, habilita a dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.'
               };
             }
             case 'flying-carpet':
@@ -1134,7 +1134,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado que um cochilo.',
                 effects:
-                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
+                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita a dono ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
               };
             case 'anvil-of-souls':
               return {
@@ -1142,7 +1142,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Usada comumente para produzir golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
                 effects:
-                  'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
+                  'Em remobilizações: habilita a dono ação "convocar", caso aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
                   'Para que dono convoque um golem, deves findar uma tropa que não ele, que esteja em tua grade do campo e seja uma criatura; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
               };
           }

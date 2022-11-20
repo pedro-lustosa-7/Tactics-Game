@@ -479,7 +479,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The magical fire, when imbued with intent, commonly appears as a giant salamander. Its flames are tamed so that they are directed at the enemies of their master.',
                 effects:
-                  'In post-combats, loses 8 health points.'
+                  'In post-combats, loses 12 health points.'
               };
             case 'indigo-salamander':
               return {
@@ -488,7 +488,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A fire imbued with wickedness emits more heat, but becomes wilder. Dubbed fiendfyre, it sustains itself on the agony of the one it consumes, and is intoxicated by the will to extinguish.',
                 effects:
-                  'In post-combats, loses 8 health points; in combats, restores 1 health point for every 2 damage points it inflicts.\n\n' +
+                  'In post-combats, loses 12 health points; in combats, restores 1 health point for every 2 damage points it inflicts.\n\n' +
                   'Becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
                   'Ends any target that removes.'
               };
@@ -925,7 +925,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'I walked across the meadow with the rod, until I felt it vibrate slightly in my hand. I lifted it and the gem on its tip, as it began to glow, signaled that it was absorbing the mana it had detected.',
                 effects:
-                  `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
+                  `In redeployments, if below its mana limit: enables for owner the action "absorb", if applicable; owner\'s action "absorb" attaches the removed mana to this implement, under the cap of ${ manaLimit } points.\n\n` +
                   'In combats, enables for owner the full actions "mana bolt" – which is like the homonymous maneuver – and "tear" – which is like the homonymous spell –, in which the mana usable by them is the one in this implement.'
               };
             }
@@ -1027,7 +1027,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The acolyte spent the day with the urn, collecting remnants of mana in the city. At night, she returned it to the temple, and when it was opened its ectoplasm quenched the needs of the spirits there.',
                 effects:
-                  `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
+                  `In redeployments, if below its mana limit: enables for owner the action "absorb", if applicable; owner\'s action "absorb" attaches the removed mana to this implement, under the cap of ${ manaLimit } points.\n\n` +
                   'In combats, enables for owner the partial action "energize", by which you remove from this implement up to all the mana attached to it and choose a [spirit/demon] of yours to gain the removed quantity, while converted into energy points.'
               };
             }
@@ -1142,7 +1142,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Commonly used to produce golems, this anvil captures the soul of those who die on it, and transfers it to the metal molded therein.',
                 effects:
-                  'In redeployments: enables for owner the action "summon", when applicable; enables the option "golem" in owner\'s action "summon".\n\n' +
+                  'In redeployments: enables for owner the action "summon", if applicable; enables the option "golem" in owner\'s action "summon".\n\n' +
                   'For owner to summon a golem, you must end a troop other than them, that must be a creature in your field grid; the golem token is then placed on the card slot previously occupied by the ended troop.'
               };
           }

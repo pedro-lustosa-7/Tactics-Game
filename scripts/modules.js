@@ -582,6 +582,7 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 //// Ações
 export { GameAction } from './modules/game-elements/actions/game-action.js';
 export { ActionAbort } from './modules/game-elements/actions/instances/action-abort.js';
+export { ActionAbsorb } from './modules/game-elements/actions/instances/action-absorb.js';
 export { ActionChannel } from './modules/game-elements/actions/instances/action-channel.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
 export { ActionDisengage } from './modules/game-elements/actions/instances/action-disengage.js';

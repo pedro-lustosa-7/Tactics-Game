@@ -1,6 +1,0 @@
-actionComplete
-  actionInterrupt
-    actionPrevent
-    actionAbort
-  actionFinish
-  actionCancel

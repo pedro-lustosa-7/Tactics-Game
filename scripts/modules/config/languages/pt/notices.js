@@ -32,6 +32,10 @@ import * as m from '../../../../modules.js';
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
         return `O mana gasto será de ${ config.manaPoints } pontos com o ônus de polaridade. Ainda desejas acionar a ação?`;
+      case 'assign-mana-to-absorb':
+        return 'Define o mana a ser absorvido.';
+      case 'assign-mana-to-absorb-placeholder':
+        return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
       case 'select-embedded-item':
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':

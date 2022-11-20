@@ -142,7 +142,7 @@ defineProperties: {
             { htmlInput } = manaCostInput ?? {};
 
         // Validação
-        if( m.app.isInDevelopment ) m.oAssert( htmlInput );
+        if( m.app.isInDevelopment ) m.oAssert( 'value' in htmlInput );
 
         // Encerra função caso campo de inserção esteja inválido
         if( !manaCostInput.isValid ) return false;

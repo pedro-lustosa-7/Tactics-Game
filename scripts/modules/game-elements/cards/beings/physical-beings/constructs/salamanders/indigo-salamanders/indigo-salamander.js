@@ -62,7 +62,7 @@ defineProperties: {
     let currentAttributes = content.stats.attributes.current;
 
     /// Vida
-    currentAttributes.health = 32;
+    currentAttributes.health = 36;
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
@@ -76,15 +76,6 @@ defineProperties: {
       },
       recovery: 4,
       range: 'M0'
-    } );
-
-    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-    let currentResistances = content.stats.effectivity.resistances.current;
-
-    /// Resistências
-    Object.assign( currentResistances, {
-      // Elementais
-      mana: 1
     } );
   }
 

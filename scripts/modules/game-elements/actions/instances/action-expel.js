@@ -118,7 +118,7 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( card.content.stats.combativeness.channeling?.paths.metoth.skill );
-      m.oAssert( !eventCategory || [ 'card-activity', 'card-content' ].includes( eventCategory ) );
+      m.oAssert( !eventCategory || [ 'card-activity', 'card-content', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
     // Para caso carta esteja ativa, tenha mana de Metoth disponível e sua casa ainda possa ser vinculada a pontos de mana

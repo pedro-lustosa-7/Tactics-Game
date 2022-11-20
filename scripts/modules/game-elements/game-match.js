@@ -767,6 +767,23 @@ defineProperties: {
             m.events.cardUseEnd.useInOut.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
           }
 
+          // Controle de 'absorver'
+          absorbControl: {
+            // Executa controle da ação 'Absorver'
+            m.ActionAbsorb.controlAvailability( { eventTarget: card } );
+
+            // Adiciona eventos para o controle da disponibilidade de ação 'Absorver'
+
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
+
+            /// De mudança de uso
+            m.events.cardUseEnd.useInOut.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
+
+            /// De entrada em casa do campo
+            m.events.fieldSlotCardChangeEnd.enter.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
+          }
+
           // Encerra definição de ações para não humanoides
           if( !( card instanceof m.Humanoid ) ) continue;
 
@@ -913,7 +930,7 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionRelocate, m.ActionHandle ] )
+          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionRelocate, m.ActionHandle, m.ActionAbsorb ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de mudança de equipamentos para o controle de ações
@@ -921,8 +938,12 @@ defineProperties: {
             m.events.cardContentEnd.item.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações
-          for( let action of [ m.ActionSummon ] )
+          for( let action of [ m.ActionSummon, m.ActionAbsorb ] )
             m.events.cardUseEnd.useInOut.remove( card, action.controlAvailability, { context: action } );
+
+          // Quando existentes, remove eventos de entrada em casa do campo para o controle de ações
+          for( let action of [ m.ActionAbsorb ] )
+            m.events.fieldSlotCardChangeEnd.enter.remove( card, action.controlAvailability, { context: action } );
         }
       }
     }
