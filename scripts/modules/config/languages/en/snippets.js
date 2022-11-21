@@ -57,30 +57,22 @@ import * as m from '../../../../modules.js';
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( action instanceof m.GameAction );
 
-      // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
-          flowSegments = gameFlow.period.children.flatMap( block => block.children ),
-          currentSegmentIndex = flowSegments.findIndex( segment => segment == gameFlow.segment ),
-          spikeSegment = flowSegments[ currentSegmentIndex + ( action.flowCost - action.committer.actions.spentFlowCost ) ] ?? null,
-          spikeBlock = spikeSegment?.parent,
-          isToSustain = [ 'action-sustain', 'action-expel' ].includes( action.name ),
-          spikeText = spikeSegment ?
-            `\n${ isToSustain ? 'Sustaining' : 'Finishment' } in ${ spikeSegment.displayName } of ${ spikeBlock.displayName }` :
-            `\nNo ${ isToSustain ? 'sustaining' : 'finishment' } foreseen`;
+      // Captura adendo sobre previsão de [conclusão/sustentação] da ação alvo
+      var finishmentText = getFinishmentText();
 
       // Identifica texto a ser retornado em função do nome da ação passada
       switch( action.name ) {
         case 'action-engage':
-          return `Engaging in ${ action.target.name }` + spikeText;
+          return `Engaging in ${ action.target.name }` + finishmentText;
         case 'action-disengage':
-          return `Disengaging to ${ action.target.name.replace( /^.+-/, '' ) }` + spikeText;
+          return `Disengaging to ${ action.target.name.replace( /^.+-/, '' ) }` + finishmentText;
         case 'action-channel': {
           // Identificadores
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
 
           return `Channeling ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
             `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
-          ) : '' ) + ')' + spikeText;
+          ) : '' ) + ')' + finishmentText;
         }
         case 'action-sustain': {
           // Identificadores
@@ -88,12 +80,39 @@ import * as m from '../../../../modules.js';
 
           return `Sustaining ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
             `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
-          ) : '' ) + ')' + spikeText;
+          ) : '' ) + ')' + finishmentText;
         }
         case 'action-expel':
-          return `Expelling (In ${ action.target.name.replace( /^.+-/, '' ) })` + spikeText;
+          return `Expelling (In ${ action.target.name.replace( /^.+-/, '' ) })` + finishmentText;
         default:
           return '';
+      }
+
+      // Retorna texto sobre previsão de [conclusão/sustentação] da ação alvo
+      function getFinishmentText() {
+        // Identificadores
+        var actionPlayer = ( action.committer.deck ?? action.committer.summoner.deck ).owner,
+            gameFlow = m.GameMatch.current.flow,
+            flowSegments = gameFlow.period.children.flatMap( block => block.children ),
+            currentSegmentIndex = flowSegments.indexOf( gameFlow.segment ),
+            currentParityIndex = gameFlow.segment.children.indexOf( gameFlow.parity ),
+            parityModifier = 0,
+            isToSustain = [ 'action-sustain', 'action-expel' ].includes( action.name ),
+            targetSegment, targetBlock;
+
+        // Caso paridade do acionante ainda esteja por vir no segmento atual, incrementa modificador de paridade
+        if( currentParityIndex < gameFlow.segment.children.findIndex( parityStage => actionPlayer.parity == parityStage.parity ) ) parityModifier++;
+
+        // Captura segmento de [conclusão/sustentação] da ação alvo
+        targetSegment = flowSegments[ currentSegmentIndex + ( action.flowCost - action.committer.actions.spentFlowCost ) - parityModifier ] ?? null;
+
+        // Captura bloco de [conclusão/sustentação] da ação alvo
+        targetBlock = targetSegment?.parent;
+
+        // Retorna texto sobre previsão de [conclusão/sustentação] da ação
+        return targetSegment ?
+          `\n${ isToSustain ? 'Sustaining' : 'Finishment' } in ${ targetSegment.displayName } of ${ targetBlock.displayName }` :
+          `\nNo ${ isToSustain ? 'sustaining' : 'finishment' } foreseen`;
       }
     }
 

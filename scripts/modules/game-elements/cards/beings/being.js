@@ -453,6 +453,9 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
 
+    // Não executa função caso cursor não esteja sobre ente alvo
+    if( !being.oCheckCursorOver() ) return;
+
     // Caso não se esteja no período do combate, não exibe nenhum texto suspenso
     if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return being.hoverText = '';
 
@@ -462,11 +465,18 @@ defineProperties: {
     // Define texto sobre o estado de preparo do ente
     being.hoverText = m.languages.keywords.getReadiness( being.readiness.status );
 
-    // Caso ente não esteja ocupado, encerra função
-    if( being.readiness.status != 'occupied' ) return;
+    // Caso ente esteja ocupado, ajusta seu texto suspenso em função da eventual ação que esteja acionando
+    if( being.readiness.status == 'occupied' )
+      being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
 
-    // Ajusta texto suspenso do ente em função da ação que esteja acionando
-    being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
+    // Encerra função caso texto suspenso do ente alvo ainda não esteja sendo exibido
+    if( !m.GameScreen.current.children.some( child => child.name == 'being-readiness-hover-text' ) ) return;
+
+    // Remove texto suspenso atual sobre preparo do ente
+    m.app.removeHoverText( m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' ) );
+
+    // Exibe texto sobre estado de preparo atual do ente
+    m.app.showHoverText.call( being );
   }
 
   // Atualiza eventual conteúdo em molduras de vinculados e pertences de um ente quando ele altera sua posição no campo

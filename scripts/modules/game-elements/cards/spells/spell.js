@@ -181,6 +181,7 @@ defineProperties: {
     spell.use = function () {
       // Identificadores
       var spellPath = this.content.typeset.path,
+          spellStats = this.content.stats,
           channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
 
       // Validação
@@ -212,10 +213,10 @@ defineProperties: {
         channelerMana.reduce( this.applyPolarityBurden( channelerMana.assigned ), spellPath );
 
         // Define custo de uso inicial da magia
-        this.content.stats.current.manaCost.usage = channelerMana.assigned;
+        spellStats.current.manaCost.usage = channelerMana.assigned;
 
         // Define potência da magia
-        this.setPotency( channelerMana.assigned );
+        this.setPotency( this.gaugePotency( channelerMana.assigned ) );
 
         // Limpa registro de mana atribuído para a magia
         channelerMana.assigned = 0;
@@ -237,6 +238,9 @@ defineProperties: {
 
         // Executa ação 'sustentar'
         ( actionSustain.currentExecution = actionSustain.execute() ).next();
+
+        // Atualiza texto suspenso sobre preparo do canalizador, quando aplicável
+        m.Being.updateReadinessText( { currentTarget: this.channeler } );
       }
 
       // Para caso magia seja persistente
@@ -244,6 +248,9 @@ defineProperties: {
         // Identificadores
         let gameFlow = m.GameMatch.current.flow,
             framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
+
+        // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
+        spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
 
         // Registra segmento de uso
         this.usageSegment = gameFlow.step instanceof m.BattleStep ?
@@ -326,27 +333,43 @@ defineProperties: {
       return this;
     }
 
-    /// Retorna mana passado com ônus de polaridade, quando aplicável
-    spell.applyPolarityBurden = function ( number, channeler = this.channeler ) {
+    /// Aplica ônus de polaridade a mana passado, quando aplicável
+    spell.applyPolarityBurden = function ( manaPoints, channeler = this.channeler ) {
       // Identificadores
       var spellPolarity = this.content.typeset.polarity,
           channelerPath = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ];
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( number >= 0 );
-        m.oAssert( Number.isInteger( number ) );
+        m.oAssert( manaPoints >= 0 );
+        m.oAssert( Number.isInteger( manaPoints ) )
         m.oAssert( !this.channeler || this.channeler == channeler );
       }
 
       // Não altera o mana se magia for apolar
-      if( spellPolarity == 'apolar' ) return number;
+      if( spellPolarity == 'apolar' ) return manaPoints;
 
       // Quando necessário, ajusta o mana para que considere o ônus de polaridade
-      if( spellPolarity != channelerPath.polarity ) number = Math.round( number * ( 1 + .2 * channelerPath.skill ) );
+      if( spellPolarity != channelerPath.polarity ) manaPoints = Math.round( manaPoints * ( 1 + .2 * channelerPath.skill ) );
 
       // Retorna mana ajustado
-      return number;
+      return manaPoints;
+    }
+
+    /// Calcula potência da magia tendo como referência mana passado
+    spell.gaugePotency = function ( manaPoints, channeler = this.channeler ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( manaPoints >= 0 );
+        m.oAssert( Number.isInteger( manaPoints ) );
+        m.oAssert( !this.channeler || this.channeler == channeler );
+      }
+
+      // Caso canalizador seja um gnomo e magia seja de Voth, dobra mana passado
+      if( channeler instanceof m.Gnome && this.content.typeset.path == 'voth' ) manaPoints *= 2;
+
+      // Retorna mana ajustado
+      return manaPoints;
     }
 
     /// Limpa dados de magias que já interagiram com a partida
@@ -456,7 +479,8 @@ defineProperties: {
   Spell.validateTarget = function ( spell, target ) {
     // Identificadores
     var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
-        spellRange = spell.content.stats.current.range;
+        spellRange = spell.content.stats.current.range,
+        channelerMana = spell.channeler.content.stats.combativeness.channeling.mana;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -490,6 +514,12 @@ defineProperties: {
       // Validação do jogador
       if( spell.channeler.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ) );
+    }
+
+    // Para caso magia tenha mana atribuído
+    if( channelerMana.assigned ) {
+      // Caso alvo seja um anão, valida-o ante a característica 'antimagicEssence'
+      if( target instanceof m.Dwarf && !m.Dwarf.validateWithAntimagicEssence( spell, spell.gaugePotency( channelerMana.assigned ) ) ) return false;
     }
 
     // Validação do alvo da magia segundo seu efeito, se aplicável

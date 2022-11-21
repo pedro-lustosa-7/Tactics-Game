@@ -27,6 +27,9 @@ defineProperties: {
     ctrl: false, shift: false, alt: false
   };
 
+  // Indica se existe alguma operação programada para exibir um texto suspenso
+  app.hoverTextTimeout = null;
+
   // Inicia Pixi do jogo
   app.init = function () {
     // Validação para execução do jogo
@@ -91,10 +94,10 @@ defineProperties: {
     if( !this.hoverText ) return false;
 
     // Programa montagem do texto suspenso
-    var buildHoverTextTimeout = setTimeout( buildHoverText, 500, this );
+    var hoverTextTimeout = app.hoverTextTimeout = setTimeout( buildHoverText, 500, this );
 
     // Caso cursor tenha saído do elemento alvo, cancela montagem do texto suspenso
-    this.once( 'mouseout', () => clearTimeout( buildHoverTextTimeout ) );
+    this.once( 'mouseout', () => clearTimeout( hoverTextTimeout ) );
 
     // Monta texto suspenso de elemento alvo
     function buildHoverText( element ) {

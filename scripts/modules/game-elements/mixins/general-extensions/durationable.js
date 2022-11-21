@@ -23,7 +23,7 @@ export const durationable = function () {
     // Atribuição de propriedades iniciais
 
     /// Sustenta magia
-    this.sustain = function ( spellAction ) {
+    this.sustain = function () {
       // Não executa função caso magia não esteja sendo usada
       if( !this.isInUse ) return false;
 
@@ -33,12 +33,12 @@ export const durationable = function () {
           channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( spellAction instanceof m.ActionSustain );
+      if( m.app.isInDevelopment ) m.oAssert( m.GameAction.currents.some( action => action.committer == this.channeler && action instanceof m.ActionSustain ) );
 
       // Para caso magia tenha custo de mana para sustentação
       if( spellMana.toSustain ) {
         // Para magias constantes, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana desta sustentação
-        if( durationSubtype == 'constant' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
+        if( durationSubtype == 'constant' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return false;
       }
 
       // Sinaliza início da sustentação
@@ -56,11 +56,11 @@ export const durationable = function () {
       // Para caso magia tenha custo de mana para sustentação
       if( spellMana.toSustain ) {
         // Para magias de pico, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana da próxima sustentação
-        if( durationSubtype == 'spiking' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
+        if( durationSubtype == 'spiking' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return false;
       }
 
-      // Retorna magia
-      return this;
+      // Indica que próxima sustentação é prevista para ocorrer
+      return true;
     }
 
     // Atribuição de propriedades de 'content.typeset'

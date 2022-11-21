@@ -254,6 +254,8 @@ import * as m from '../../../../modules.js';
         return 'The owner must have at least 1 level in Powth.';
       case 'must-be-powthe-summoner':
         return 'The summoner must have at least 1 level in Powth.';
+      case 'target-invalid-by-antimagic-essence':
+        return `When the spell's target is a dwarf, its predicted potency must not be less than ${ config.minPotency }.`;
       case 'item-already-attached':
         return 'The item must not be already attached to the attacher.';
       case 'item-size-must-match':

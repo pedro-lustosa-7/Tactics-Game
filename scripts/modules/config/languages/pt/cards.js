@@ -2155,7 +2155,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Essência Antimágica',
             description:
-              'Anões não podem ser o alvo direto de magias de [Enoth/Voth] cuja potência seja menor que 6.'
+              'Anões não podem ser o alvo direto de magias de [Enoth/Voth] cuja potência prevista seja menor que 6.'
           };
         case 'restless-scouting':
           return {

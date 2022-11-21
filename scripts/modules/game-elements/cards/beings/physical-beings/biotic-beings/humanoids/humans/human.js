@@ -77,11 +77,11 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Integração Social – Implementado via função 'triggerSocialMixin'
+      // Integração Social – Implementado via método 'triggerSocialMixin'
       socialMixing: {
         name: 'social-mixing'
       },
-      // Flexibilidade Tática – Implementado via funções 'setupTacticalFlexibility', 'triggerTacticalFlexibility' e 'tacticalFlexibilityOnMutualMoves'
+      // Flexibilidade Tática – Implementado via métodos 'setupTacticalFlexibility', 'triggerTacticalFlexibility' e 'tacticalFlexibilityOnMutualMoves'
       tacticalFlexibility: {
        name: 'tactical-flexibility'
       }

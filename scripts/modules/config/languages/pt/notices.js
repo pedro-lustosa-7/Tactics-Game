@@ -254,6 +254,8 @@ import * as m from '../../../../modules.js';
         return 'Dono deve ter ao menos 1 nível em Powth.';
       case 'must-be-powthe-summoner':
         return 'Convocante deve ter ao menos 1 nível em Powth.';
+      case 'target-invalid-by-antimagic-essence':
+        return `Sendo o alvo da magia um anão, sua potência prevista não deve ser menor que ${ config.minPotency }.`;
       case 'item-already-attached':
         return 'O equipamento não deve já estar vinculado ao vinculante.';
       case 'item-size-must-match':

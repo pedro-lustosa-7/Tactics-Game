@@ -99,7 +99,7 @@ defineProperties: {
       inbreedMagic: {
         name: 'inbreed-magic'
       },
-      // Aptidão Vôthica
+      // Aptidão Vôthica – Implementado via parte do método 'gaugePotency', no arquivo 'spell'
       vothAptitude: {
        name: 'voth-aptitude'
       }

@@ -2156,7 +2156,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Antimagic Essence',
             description:
-              'Dwarves cannot be directly targeted by [Enoth/Voth] spells whose potency is less than 6.'
+              'Dwarves cannot be directly targeted by [Enoth/Voth] spells whose predicted potency is less than 6.'
           };
         case 'restless-scouting':
           return {

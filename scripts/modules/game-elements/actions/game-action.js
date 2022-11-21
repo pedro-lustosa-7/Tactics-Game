@@ -194,6 +194,9 @@ defineProperties: {
 
       // Zera custo de fluxo gasto do acionante com ação alvo
       committer.actions.spentFlowCost = 0;
+
+      // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
+      m.Being.updateReadinessText( { currentTarget: committer } );
     }
 
     // Completa ação

@@ -54,7 +54,8 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer } = this;
+      var { committer } = this,
+          manaToAssign = 0;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
@@ -100,12 +101,12 @@ defineProperties: {
             adjustedMana = {
               min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
             },
-            assignManaModal;
+            manaModal;
 
-        // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
+        // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
         [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
-          channelerMana.assigned = manaCost.min :
-          yield assignManaModal = new m.PromptModal( {
+          manaToAssign = manaCost.min :
+          yield manaModal = new m.PromptModal( {
             name: 'mana-cost-modal',
             text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
             inputConfig: configManaCostModal.bind( this ),
@@ -114,13 +115,17 @@ defineProperties: {
           } ).insert();
 
         // Remove modal de inserção do mana, se existente
-        assignManaModal?.remove();
+        manaModal?.remove();
 
-        // Captura mana atribuído após aplicação do ônus de polaridade
-        let manaToSpend = targetSpell.applyPolarityBurden( channelerMana.assigned, committer );
+        // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
+        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validateWithAntimagicEssence( targetSpell, targetSpell.gaugePotency( manaToAssign ) ) )
+          return this.cancel();
 
-        // Caso mana atribuído seja modificável pelo ônus de polaridade, explicita valor final do mana a ser gasto, e permite que usuário cancele a ação
-        if( channelerMana.assigned != manaToSpend )
+        // Captura mana a ser atribuído após aplicação do ônus de polaridade
+        let manaToSpend = targetSpell.applyPolarityBurden( manaToAssign, committer );
+
+        // Caso mana a ser atribuído seja modificável pelo ônus de polaridade, explicita valor final do mana a ser gasto, e permite que usuário cancele a ação
+        if( manaToAssign != manaToSpend )
           yield new m.ConfirmationModal( {
             text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
             acceptAction: () => action.currentExecution.next(),
@@ -130,6 +135,9 @@ defineProperties: {
 
       // Ativa magia, caso ela ainda não o tenha sido
       if( targetSpell.activity != 'active' ) targetSpell.activate( committer );
+
+      // Atribui à acionante mana para canalização da magia
+      committer.content.stats.combativeness.channeling.mana.assigned = manaToAssign;
 
       // Aciona ação
       return this.commit();
@@ -148,7 +156,7 @@ defineProperties: {
         if( !manaCostInput.isValid ) return false;
 
         // Atribuição do mana
-        this.committer.content.stats.combativeness.channeling.mana.assigned = Number( htmlInput.value );
+        manaToAssign = Number( htmlInput.value );
 
         // Prossegue com execução da ação
         return this.currentExecution.next();

@@ -65,7 +65,7 @@ defineProperties: {
       yield this.commit();
 
       // Enquanto magia puder ser sustentada, realiza sua sustentação
-      while( true ) yield this.target.sustain( this );
+      while( this.target.sustain() ) yield;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso

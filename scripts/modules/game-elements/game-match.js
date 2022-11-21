@@ -1349,27 +1349,25 @@ defineProperties: {
     /// Controla exibição do texto suspenso sobre disponibilidade de entes
     flow.controlBeingHoverTexts = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory } = eventData;
+      var { eventTarget, eventCategory } = eventData;
 
       // Validação
       if(  m.app.isInDevelopment ) m.oAssert( [ 'flow-change', 'being-readiness' ].includes( eventCategory ) );
 
       // Delega execução da operação em função do tipo do evento
-      return eventCategory == 'flow-change' ? controlHoverTextByFlow.call( this ) : controlHoverTextByReadiness.call( this );
+      return eventCategory == 'flow-change' ? controlHoverTextByFlow.call( this ) : m.Being.updateReadinessText( { currentTarget: eventTarget } );
 
       // Controle da exibição do texto suspenso para eventos de fluxo
       function controlHoverTextByFlow() {
         // Identificadores
         var { method } = eventData,
             { decks: matchDecks } = match,
-            matchBeings = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
+            matchBeings = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+            targetBeing = matchBeings.find( being => being.oCheckCursorOver() );
 
         // Controle para o início de períodos do combate
         if( method == 'start' ) {
-          // Captura ente em que cursor esteja atualmente sobre, se existente
-          let targetBeing = matchBeings.find( being => being.oCheckCursorOver() );
-
-          // Para caso haja um ente em que cursor esteja e ele esteja no campo
+          // Para caso haja um ente sobre que cursor esteja e ele esteja no campo
           if( targetBeing?.slot instanceof m.FieldSlot ) {
             // Atualiza texto sobre seu estado de preparo
             targetBeing.hoverText = m.languages.keywords.getReadiness( targetBeing.readiness.status );
@@ -1383,36 +1381,21 @@ defineProperties: {
         }
         // Controle para o fim de períodos do combate
         else if( method == 'end' ) {
-          // Captura texto suspenso sobre preparo do ente, se existente
-          let readinessHoverText = m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' );
+          // Para caso haja um ente sobre que cursor esteja
+          if( targetBeing ) {
+            // Cancela eventual exibição programada do texto suspenso do ente
+            m.app.hoverTextTimeout &&= clearTimeout( m.app.hoverTextTimeout ) ?? null;
 
-          // Remove texto suspenso sobre preparo do ente, caso exista
-          if( readinessHoverText ) m.app.removeHoverText( readinessHoverText );
+            // Captura texto suspenso do ente, se existente
+            let readinessHoverText = m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' );
+
+            // Remove texto suspenso do ente, caso exista
+            if( readinessHoverText ) m.app.removeHoverText( readinessHoverText );
+          }
 
           // Remove evento de controle do texto suspenso de entes em função de seu preparo
           for( let being of matchBeings ) m.events.beingReadinessEnd.any.remove( being, this.controlBeingHoverTexts, { context: this } );
         }
-      }
-
-      // Controle da exibição do texto suspenso para eventos de preparo
-      function controlHoverTextByReadiness() {
-        // Identificadores
-        var { eventTarget: being } = eventData;
-
-        // Não executa função caso cursor não esteja sobre ente alvo
-        if( !being.oCheckCursorOver() ) return;
-
-        // Atualiza texto sobre estado de preparo do ente
-        m.Being.updateReadinessText( { currentTarget: being } );
-
-        // Não executa função caso texto suspenso do ente alvo ainda não esteja sendo exibido
-        if( !m.GameScreen.current.children.some( child => child.name == 'being-readiness-hover-text' ) ) return;
-
-        // Remove texto suspenso atual sobre preparo do ente
-        m.app.removeHoverText( m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' ) );
-
-        // Exibe texto sobre estado de preparo atual do ente
-        m.app.showHoverText.call( being );
       }
     }
 
