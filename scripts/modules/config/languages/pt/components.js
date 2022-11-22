@@ -56,8 +56,12 @@ import * as m from '../../../../modules.js';
             `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
           '' ),
         // Texto sobre quantidade de cartas por atividade
-        getCardsFromActivity: ( activity, usage, parity ) =>
+        getCardsByActivity: ( activity, usage, parity ) =>
           'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
+          m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        // Texto sobre quantidade de cartas por estado de preparo
+        getCardsByReadiness: ( readiness, parity ) =>
+          'Cartas controláveis ' + m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' ' +
           m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
         // Texto para ícone de pontos de destino
         getFatePointsDescription: ( parity ) =>

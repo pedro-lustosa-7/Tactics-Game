@@ -369,6 +369,11 @@ defineProperties: {
         componentsArray[ i ].x = previousComponent ? previousComponent.x + previousComponent.width + 8 : 0;
     }
 
+    /// Atualiza seção de estado de preparo dos entes do jogo
+    infoBar.updateReadinessData = function ( eventData ) {
+
+    }
+
     /// Atualiza seção de pontos de destino
     infoBar.updateFateData = function ( eventData ) {
       // Identificadores
@@ -538,8 +543,10 @@ Object.defineProperties( MatchScreen, {
                 accountData = componentSections.accountData = barSection.addChild( new PIXI.Container() ),
                 movesData = componentSections.movesData = barSection.addChild( new PIXI.Container() ),
                 deckData = componentSections.deckData = barSection.addChild( new PIXI.Container() ),
+                readinessData = componentSections.readinessData = barSection.addChild( new PIXI.Container() ),
                 fateData = componentSections.fateData = barSection.addChild( new PIXI.Container() ),
-                componentSectionsArray = parity == 'odd' ? [ accountData, movesData, deckData, fateData ] : [ fateData, deckData, movesData, accountData ],
+                componentSectionsArray = parity == 'odd' ?
+                  [ accountData, movesData, deckData, fateData, readinessData ] : [ fateData, deckData, movesData, accountData, readinessData ],
                 marginX = 4;
 
             // Conteúdo da subseção de dados da conta
@@ -566,7 +573,7 @@ Object.defineProperties( MatchScreen, {
             }
 
             // Conteúdo da subseção de jogadas
-            movesData: {
+            movesDataContent: {
               // Identificadores
               let movesIcon = movesData.icon = movesData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.moves ] ) ),
                   movesText = movesData.bitmap = movesData.addChild( new PIXI.BitmapText( '0/0', textStyle ) );
@@ -651,7 +658,7 @@ Object.defineProperties( MatchScreen, {
                 // Texto suspenso
 
                 /// Definição
-                activityIcon.hoverText = matchScreenTexts.getCardsFromActivity( activity, usageText, parity ).trimEnd();
+                activityIcon.hoverText = matchScreenTexts.getCardsByActivity( activity, usageText, parity ).trimEnd();
 
                 /// Nomeação
                 activityIcon.hoverTextName = `info-bar-hover-text`;
@@ -659,6 +666,62 @@ Object.defineProperties( MatchScreen, {
                 /// Adição de evento para exibição de texto suspenso
                 activityIcon.addListener( 'mouseover', m.app.showHoverText );
               }
+
+              // Evento para por padrão ocultar seção durante períodos de combate
+              m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) => deckData.visible = eventData.method == 'start' ? false : true );
+            }
+
+            // Conteúdo da subseção de estado de preparo dos entes
+            readinessDataContent: {
+              // Identificadores
+              let readinessSections = readinessData.sections = {};
+
+              // Itera por estados de preparo
+              for( let readiness of [ 'unprepared', 'prepared', 'occupied', 'exhausted' ] ) {
+                // Identificadores
+                let readinessContainer = readinessSections[ readiness ] = readinessData.addChild( new PIXI.Container() ),
+                    readinessIcon = readinessContainer.icon = readinessContainer.addChild( new PIXI.Sprite(
+                      PIXI.utils.TextureCache[ m.assets.images.icons.readiness[ readiness ] ]
+                    ) ),
+                    readinessText = readinessContainer.bitmap = readinessContainer.addChild( new PIXI.BitmapText( '–', textStyle ) );
+
+                // Redimensiona ícone
+                readinessIcon.oScaleByGreaterSize( 28 );
+
+                // Posiciona componentes
+
+                /// Ícone
+                readinessIcon.position.set( 0, readinessContainer.height * .5 - readinessIcon.height * .5 );
+
+                /// Texto
+                readinessText.position.set( readinessIcon.width + marginX, readinessContainer.height * .5 - readinessText.height * .5 );
+
+                // Definição do texto suspenso
+
+                /// Do ícone
+                readinessIcon.hoverText = matchScreenTexts.getCardsByReadiness( readiness, parity );
+
+                /// Do texto
+                readinessText.hoverText = '';
+
+                // Configurações em comum entre componentes
+                for( let component of [ readinessIcon, readinessText ] ) {
+                  // Interatividade
+                  component.interactive = true;
+
+                  // Nomeação do texto suspenso
+                  component.hoverTextName = `info-bar-hover-text`;
+
+                  // Adição de evento para exibição de texto suspenso
+                  component.addListener( 'mouseover', m.app.showHoverText );
+                }
+              }
+
+              // Define como oculta visibilidade inicial da seção de preparo
+              readinessData.visible = false;
+
+              // Evento para por padrão revelar seção durante períodos de combate
+              m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) => readinessData.visible = eventData.method == 'start' ? true : false );
             }
 
             // Conteúdo da subseção de pontos de destino
@@ -705,7 +768,7 @@ Object.defineProperties( MatchScreen, {
               m.events.fatePointsChangeEnd.any.add( gamePlayers[ parity ], infoBar.updateFateData, { context: infoBar } );
             }
 
-            // Iteração por subseções
+            // Iteração por subseções outras que a de preparo
             for( let x = 0; x < componentSectionsArray.length; x++ ) {
               // Identificadores
               let subSection = componentSectionsArray[ x ],
@@ -715,8 +778,8 @@ Object.defineProperties( MatchScreen, {
               // Posicionamento da subseção
               if( previousSection ) subSection.x = previousSection.x + previousSection.width + outerMarginX;
 
-              // Avança para próximo componente caso o atual não seja o sobre dados do baralho
-              if( subSection != deckData ) continue;
+              // Avança para próximo componente caso o atual não seja o sobre dados do baralho ou do preparo
+              if( ![ deckData, readinessData ].includes( subSection ) ) continue;
 
               // Iteração por componentes
               for( let y = 0, innerMarginX = 16; y < componentsArray.length; y++ ) {
@@ -732,6 +795,9 @@ Object.defineProperties( MatchScreen, {
                 currentComponent.y = barHeight * .5 - currentComponent.height * .5;
               }
             }
+
+            // Ajusta posicionamento horizontal da seção de preparo para que se centralize onde seção de dados do baralho estiver
+            readinessData.x = deckData.x + deckData.width * .5 - readinessData.width * .5;
           }
         }
 

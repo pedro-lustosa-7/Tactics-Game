@@ -54,6 +54,31 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para estado de preparo
+    keywords.getReadiness = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'unprepared':
+          return config.feminine && config.plural ? 'Despreparadas' :
+                 config.feminine                  ? 'Despreparada' :
+                 config.plural                    ? 'Despreparados' : 'Despreparado';
+        case 'prepared':
+          return config.feminine && config.plural ? 'Preparadas' :
+                 config.feminine                  ? 'Preparada' :
+                 config.plural                    ? 'Preparados' : 'Preparado';
+        case 'occupied':
+          return config.feminine && config.plural ? 'Ocupadas' :
+                 config.feminine                  ? 'Ocupada' :
+                 config.plural                    ? 'Ocupados' : 'Ocupado';
+        case 'exhausted':
+          return config.feminine && config.plural ? 'Esgotadas' :
+                 config.feminine                  ? 'Esgotada' :
+                 config.plural                    ? 'Esgotados' : 'Esgotado';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
     // Para tipos primitivos
     keywords.getPrimitiveType = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
@@ -787,31 +812,6 @@ import * as m from '../../../../modules.js';
           return 'Trocar';
         case 'action-vampirize':
           return 'Vampirizar';
-        default:
-          return m.languages.defaultFallback;
-      }
-    }
-
-    // Para estado de preparo
-    keywords.getReadiness = function ( string, config = {} ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'prepared':
-          return config.feminine && config.plural ? 'Preparadas' :
-                 config.feminine                  ? 'Preparada' :
-                 config.plural                    ? 'Preparados' : 'Preparado';
-        case 'unprepared':
-          return config.feminine && config.plural ? 'Despreparadas' :
-                 config.feminine                  ? 'Despreparada' :
-                 config.plural                    ? 'Despreparados' : 'Despreparado';
-        case 'occupied':
-          return config.feminine && config.plural ? 'Ocupadas' :
-                 config.feminine                  ? 'Ocupada' :
-                 config.plural                    ? 'Ocupados' : 'Ocupado';
-        case 'exhausted':
-          return config.feminine && config.plural ? 'Esgotadas' :
-                 config.feminine                  ? 'Esgotada' :
-                 config.plural                    ? 'Esgotados' : 'Esgotado';
         default:
           return m.languages.defaultFallback;
       }

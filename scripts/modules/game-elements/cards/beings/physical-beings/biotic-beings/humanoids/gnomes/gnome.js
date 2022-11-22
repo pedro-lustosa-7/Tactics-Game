@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Mágica Consanguínea
+      // Mágica Consanguínea – Implementado via parte do código de 'clearSpellData', em 'action-channel', e 'adjustDisuseActivity', em 'spell'
       inbreedMagic: {
         name: 'inbreed-magic'
       },

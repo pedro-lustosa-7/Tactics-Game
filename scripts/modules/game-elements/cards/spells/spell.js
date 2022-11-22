@@ -62,10 +62,8 @@ export const Spell = function ( config = {} ) {
 
   // Eventos
 
-  /// Para inativar magias que entrem em desuso e cujo dono tenha sido removido
-  m.events.cardUseEnd.useOut.add( this, function () {
-    if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.channeler.activity ) ) this.inactivate( this.channeler.activity );
-  } );
+  /// Para controlar atividade de magias que entrarem em desuso
+  m.events.cardUseEnd.useOut.add( this, this.adjustDisuseActivity );
 }
 
 /// Propriedades do construtor
@@ -292,6 +290,25 @@ defineProperties: {
 
       // Retorna magia
       return this;
+    }
+
+    /// Ajusta atividade de magias em desuso segundo seu canalizador
+    spell.adjustDisuseActivity = function ( eventData = {} ) {
+      // Identificadores
+      var { eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !this.isInUse );
+        m.oAssert( this.channeler );
+        m.oAssert( !eventType || eventType == 'use-out' );
+      }
+
+      // Caso canalizador da magia seja um gnomo, suspende-a
+      if( this.channeler instanceof m.Gnome ) return this.inactivate( 'suspended' );
+
+      // Caso canalizador da magia tenha sido removido, altera atividade da magia para a de seu canalizador
+      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.channeler.activity ) ) return this.inactivate( this.channeler.activity );
     }
 
     /// Retorna cópia da carta de magia

@@ -62,25 +62,28 @@ export const Being = function ( config = {} ) {
   /// Para exibir texto suspenso sobre estado de preparo atual do ente
   this.addListener( 'mouseover', m.app.showHoverText );
 
-  /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
-  if( stats.command )
-    for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
-
-  /// Para canalizadores, adiciona evento para inativar magias em desuso de entes removidos
-  if( stats.combativeness?.channeling )
-    m.events.cardActivityEnd.removed.add( this, ( eventData ) =>
-      Object.values( this.content.stats.combativeness.channeling.paths ).flatMap( path => path.spells ).filter( spell => !spell.isInUse ).forEach(
-        spell => spell.inactivate( this.activity )
-      )
-    );
+  /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
+  m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
 
   /// Para, quando ente for inativado ou alheado, impedir eventuais ações em andamento em que ele seja o acionante
   for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>
     m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) )
   );
 
-  /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
-  m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
+  /// Para canalizadores
+  if( stats.combativeness?.channeling ) {
+    // Para limpar de entes removidos eventual mana atribuído a uma canalização que estava em andamento
+    m.events.cardActivityEnd.removed.add( this, () => this.content.stats.combativeness.channeling.mana.assigned = 0 );
+
+    // Para ajustar atividade de magias em desuso de entes removidos
+    m.events.cardActivityEnd.removed.add( this, () =>
+      this.content.stats.combativeness.channeling.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() )
+    );
+  }
+
+  /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
+  if( stats.command )
+    for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
 }
 
 /// Propriedades do construtor
@@ -422,7 +425,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ 'prepared', 'unprepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
+        m.oAssert( [ 'unprepared', 'prepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
         m.oAssert( gameFlow.period instanceof m.CombatPeriod );
         m.oAssert( newReadiness != 'prepared' || gameFlow.moves.some( move => move.source == being && move.isOpen ) );
         m.oAssert( newReadiness != 'exhausted' || !gameFlow.moves.some( move => move.source == being && move.isOpen ) );

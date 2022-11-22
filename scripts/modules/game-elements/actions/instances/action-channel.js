@@ -118,7 +118,7 @@ defineProperties: {
         manaModal?.remove();
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
-        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validateWithAntimagicEssence( targetSpell, targetSpell.gaugePotency( manaToAssign ) ) )
+        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validateWithAntimagicEssence( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
           return this.cancel();
 
         // Captura mana a ser atribuído após aplicação do ônus de polaridade
@@ -351,11 +351,20 @@ defineProperties: {
       // Não executa função caso alvo da ação não tenha sido definido
       if( !eventData.actionTarget ) return;
 
-      // Limpa dados da magia alvo da ação
-      eventData.actionTarget.clearData();
+      // Identificadores
+      var { actionTarget: spell } = eventData;
 
-      // Zera mana atribuído para magia, quando aplicável
-      if( eventData.actionTarget.channeler ) eventData.actionTarget.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
+      // Limpa dados da magia alvo da ação
+      spell.clearData();
+
+      // Para caso magia alvo da ação já tenha um canalizador
+      if( spell.channeler ) {
+        // Limpa mana atribuído para canalização da magia
+        spell.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
+
+        // Caso canalizador seja um gnomo, suspende magia
+        if( spell.channeler instanceof m.Gnome ) spell.inactivate( 'suspended' );
+      }
     }
 
     // Atribuição de propriedades de 'commitment'

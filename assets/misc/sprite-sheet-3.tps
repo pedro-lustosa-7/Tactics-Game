@@ -222,6 +222,10 @@
             <key type="filename">../images/source/icons/primitive-types/creature.png</key>
             <key type="filename">../images/source/icons/primitive-types/item.png</key>
             <key type="filename">../images/source/icons/primitive-types/spell.png</key>
+            <key type="filename">../images/source/icons/readiness/exhausted.png</key>
+            <key type="filename">../images/source/icons/readiness/occupied.png</key>
+            <key type="filename">../images/source/icons/readiness/prepared.png</key>
+            <key type="filename">../images/source/icons/readiness/unprepared.png</key>
             <key type="filename">../images/source/icons/roles/magical.png</key>
             <key type="filename">../images/source/icons/roles/melee.png</key>
             <key type="filename">../images/source/icons/roles/ranged.png</key>
@@ -734,6 +738,10 @@
             <filename>../images/source/icons/engagement-zones/orc-background.png</filename>
             <filename>../images/source/icons/engagement-zones/ranged-symbol.png</filename>
             <filename>../images/source/icons/stats/mana-points.png</filename>
+            <filename>../images/source/icons/readiness/exhausted.png</filename>
+            <filename>../images/source/icons/readiness/occupied.png</filename>
+            <filename>../images/source/icons/readiness/prepared.png</filename>
+            <filename>../images/source/icons/readiness/unprepared.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

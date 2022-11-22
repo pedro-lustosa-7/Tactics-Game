@@ -72,6 +72,13 @@ defineProperties: {
         withdrawn: 'withdrawn',
         ended: 'ended'
       },
+      // De estados de preparo
+      readiness: {
+        unprepared: 'unprepared',
+        prepared: 'prepared',
+        occupied: 'occupied',
+        exhausted: 'exhausted'
+      },
       // De tipos primitivos
       primitiveTypes: {
         creature: 'creature',

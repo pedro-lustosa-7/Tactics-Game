@@ -44,6 +44,23 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para estado de preparo
+    keywords.getReadiness = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'unprepared':
+          return 'Unprepared';
+        case 'prepared':
+          return 'Prepared';
+        case 'occupied':
+          return 'Occupied';
+        case 'exhausted':
+          return 'Exhausted';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
     // Para tipos primitivos
     keywords.getPrimitiveType = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
@@ -777,23 +794,6 @@ import * as m from '../../../../modules.js';
           return 'Unsummon';
         case 'action-vampirize':
           return 'Vampirize';
-        default:
-          return m.languages.defaultFallback;
-      }
-    }
-
-    // Para estado de preparo
-    keywords.getReadiness = function ( string, config = {} ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'prepared':
-          return 'Prepared';
-        case 'unprepared':
-          return 'Unprepared';
-        case 'occupied':
-          return 'Occupied';
-        case 'exhausted':
-          return 'Exhausted';
         default:
           return m.languages.defaultFallback;
       }
