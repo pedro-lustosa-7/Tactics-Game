@@ -1170,7 +1170,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shape',
                 epigraph:
-                  'The mana employed by other paths is nothing but a derivation of the one used by metothes, which is in its crude state.',
+                  'The mana employed by other paths is nothing more than a derivation of that from Metoth, which is in its crude state.',
                 effects:
                   'Target must be owner, who chooses 1 of their paths other than Metoth.\n\n' +
                   'When [used/sustained], restores 1 mana point of the path chosen by owner.\n\n' +
@@ -1241,7 +1241,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a spell in use, and persistent or permanent.\n\n' +
                   'Withdraws target. You can spend 1 incontestable fate point to, instead, have target be ended.\n\n' +
-                  'This spell\'s mana cost is equal to target\'s current potency.'
+                  'This spell\'s minimum mana cost is equal to target\'s current potency.'
               };
             case 'freeze':
               return {
@@ -1261,7 +1261,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be occupied with "channel", whose targeted spell must have mana assigned to it.\n\n' +
                   'Prevents target\'s action and withdraws – or ends, if you spend 1 contestable fate point – the spell targeted by that action.\n\n' +
-                  'This spell\'s mana cost is equal to half the predicted potency of the spell being channeled by target.'
+                  'This spell\'s minimum mana cost is equal to half the predicted potency of the spell being channeled by target.'
               };
             case 'consume':
               return {

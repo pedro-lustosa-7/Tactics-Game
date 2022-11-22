@@ -1169,7 +1169,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Esculpir',
                 epigraph:
-                  'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.',
+                  'O mana empregado por outras sendas não é mais que uma derivação do de Metoth, que está em seu estado bruto.',
                 effects:
                   'Alvo deve ser dono, que escolhe 1 de suas sendas que não Metoth.\n\n' +
                   'Ao ser [usada/sustentada], restaura 1 ponto de mana da senda escolhida por dono.\n\n' +
@@ -1240,7 +1240,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
                   'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, em vez disso, alvo seja findado.\n\n' +
-                  'O custo de mana desta magia é igual à potência atual de alvo.'
+                  'O custo de mana mínimo desta magia é igual à potência atual de alvo.'
               };
             case 'freeze':
               return {
@@ -1260,7 +1260,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
                   'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
-                  'O custo de mana desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.'
+                  'O custo de mana mínimo desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.'
               };
             case 'consume':
               return {
