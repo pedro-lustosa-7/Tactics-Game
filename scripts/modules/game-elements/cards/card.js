@@ -69,9 +69,10 @@ export const Card = function ( config = {} ) {
   m.events.cardActivityEnd.any.add( this, this.updateCardAttachments );
 
   /// Para, quando carta for inativada ou alheada, impedir eventuais ações em andamento em que ela seja o alvo
-  for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>
-    m.GameAction.currents.filter( action => action.target == this ).forEach( action => action.complete( 'prevent' ) )
-  );
+  for( let eventName of [ 'inactive', 'unlinked' ] )
+    m.events.cardActivityEnd[ eventName ].add( this, () =>
+      m.GameAction.currents.filter( action => action.target == this ).forEach( action => action.complete( 'prevent' ) )
+    );
 }
 
 /// Propriedades do construtor

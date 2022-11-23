@@ -245,10 +245,36 @@ defineProperties: {
       token.body.buildSymbol();
 
       // Caso período atual não seja o do combate ou o da remobilização, encerra função
-      if( ![ 'combat-period', 'redeployment-period' ].includes( matchFlow.period?.name ) ) return;
+      if( ![ m.CombatPeriod, m.RedeploymentPeriod ].some( constructor => matchFlow.period instanceof constructor ) ) return;
 
       // Define ações da ficha
       matchFlow.setActions( { stage: matchFlow.period, targetCards: [ token ] } );
+
+      // Caso período atual não seja o do combate, encerra função
+      if( !( matchFlow.period instanceof m.CombatPeriod ) ) return;
+
+      // Para configurar jogada da ficha
+      setupMove: {
+        // Identificadores
+        let ownerParity = token.summoner.deck.owner.parity,
+            flowSegments = matchFlow.period.children.flatMap( block => block.children ),
+            segmentNumber = token.content.stats.attributes.current.initiative;
+
+        // Gera jogada para a ficha, e a adiciona ao palco do fluxo atual
+        let move = new m.FlowMove( {
+          parent: matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ segmentNumber }` ).getChild( `${ ownerParity }-parity` ),
+          source: token
+        } ).add();
+
+        // Para caso segmento de preparo da ficha já tenha se passado ou seja o atual
+        if( flowSegments.indexOf( move.parent ) <= flowSegments.indexOf( matchFlow.segment ) ) {
+          // Abre jogada da ficha
+          move.isOpen = true;
+
+          // Prepara ficha
+          token.readiness.change( 'prepared' );
+        }
+      }
     }
 
     // Atribuição de propriedades de 'players'

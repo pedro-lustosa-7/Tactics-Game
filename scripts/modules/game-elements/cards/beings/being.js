@@ -200,7 +200,7 @@ defineProperties: {
       throw new Error( 'Unpredicted being to copy.' );
     }
 
-    /// Limpa dados relacionados à agência do ente
+    /// Para entes inativados ou alheados, limpa dados relacionados à agência do ente
     being.clearAgencyData = function ( eventData = {} ) {
       // Identificadores
       var gameFlow = m.GameMatch.current.flow,
@@ -208,15 +208,15 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'card-activity' );
         m.oAssert( this.activity != 'active' );
+        m.oAssert( eventCategory == 'card-activity' );
       }
+
+      // Impede eventuais ações em andamento em que ente seja o acionante
+      m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) );
 
       // Para caso se esteja no período do combate
       if( gameFlow.period instanceof m.CombatPeriod ) {
-        // Impede eventuais ações em andamento em que ente seja o acionante
-        m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) );
-
         // Para caso ente não seja um goblin, ou não esteja suspenso
         if( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) {
           // Desprepara ente

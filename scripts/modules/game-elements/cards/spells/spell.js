@@ -292,6 +292,12 @@ defineProperties: {
       return this;
     }
 
+    /// Retorna cópia da carta de magia
+    spell.copy = function () {
+      // Retorna cópia da carta
+      return new this.constructor();
+    }
+
     /// Ajusta atividade de magias em desuso segundo seu canalizador
     spell.adjustDisuseActivity = function ( eventData = {} ) {
       // Identificadores
@@ -309,12 +315,6 @@ defineProperties: {
 
       // Caso canalizador da magia tenha sido removido, altera atividade da magia para a de seu canalizador
       if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.channeler.activity ) ) return this.inactivate( this.channeler.activity );
-    }
-
-    /// Retorna cópia da carta de magia
-    spell.copy = function () {
-      // Retorna cópia da carta
-      return new this.constructor();
     }
 
     /// Define potência da magia
