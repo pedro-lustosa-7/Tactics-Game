@@ -47,21 +47,20 @@ import * as m from '../../../../modules.js';
           ' from controllable sources',
         // Texto sobre quantidade de jogadas concluídas
         getFinishedMoves: ( moves ) =>
-          'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
-            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
-          '' ),
+          'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
         // Texto sobre quantidade de jogadas não concluídas
         getUnfinishedMoves: ( moves ) =>
-          'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
-            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
-          '' ),
-        // Texto sobre quantidade de cartas por atividade
-        getCardsByActivity: ( activity, usage, parity ) =>
+          'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        // Texto para ícones de quantidade de cartas por estado de atividade e uso
+        getCardsByActivityDescription: ( activity, usage, parity ) =>
           m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage,
-        // Texto sobre quantidade de cartas por estado de preparo
-        getCardsByReadiness: ( readiness, parity ) =>
+        // Texto para ícones de quantidade de cartas por estado de preparo
+        getCardsByReadinessDescription: ( readiness, parity ) =>
           m.languages.keywords.getParity( parity ) + ' controllable cards ' + m.languages.keywords.getReadiness( readiness ).toLowerCase(),
-        // Texto para ícone de pontos de destino
+        // Texto sobre quantidade de cartas por estado de preparo
+        getCardsByReadinessValue: ( cards ) =>
+          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (In ${ current.slot.name })\n`, '' ),
+        // Texto para ícone de pontos de destino de dado jogador
         getFatePointsDescription: ( parity ) =>
           m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).toLowerCase(),
         // Texto sobre quantidade de pontos de destino de dado jogador

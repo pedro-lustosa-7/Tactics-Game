@@ -1340,9 +1340,7 @@ defineProperties: {
         if( being.content.stats?.command ) continue;
 
         // Define adiantamento do ente para o próximo combate
-        being.readiness.isForwarded = this.moves.some(
-          move => move.source == being && move.development == 0 && ( being.activity == 'active' || being instanceof m.Goblin && being.activity == 'suspended' )
-        );
+        being.readiness.isForwarded = this.moves.some( move => move.source == being && move.development == 0 );
       }
     }
 

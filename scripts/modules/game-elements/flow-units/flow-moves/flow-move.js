@@ -104,6 +104,22 @@ defineProperties: {
     /// Para uma jogada obrigatória, indica mensagem a ser emitida caso se tente avançar o fluxo sem a concluir
     move.requiredMessage = '';
 
+    /// Adiciona jogada ao palco atual
+    move.add = function () {
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow,
+          parityStage = move.parent;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( parityStage instanceof m.FlowParity );
+
+      // Inseri jogada em arranjos pertinentes
+      for( let movesArray of [ gameFlow.moves, gameFlow.moves[ parityStage.parity ], parityStage.children ] ) movesArray.push( move );
+
+      // Retorna jogada
+      return this;
+    }
+
     /// Desenvolve jogada
     move.develop = function ( action ) {
       // Identificadores
@@ -128,6 +144,30 @@ defineProperties: {
 
       // Sinaliza fim da mudança de fluxo
       m.events.flowChangeEnd.move.emit( gameMatch, { stage: this } );
+
+      // Retorna jogada
+      return this;
+    }
+
+    /// Remove jogada do palco atual
+    move.remove = function () {
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow,
+          moveParity = move.source.parity ?? ( move.source.deck ?? move.source.summoner.deck ).owner.parity,
+          moveGeneralIndex = gameFlow.moves.indexOf( move ),
+          moveParityIndex = gameFlow.moves[ moveParity ].indexOf( move );
+
+      // Caso jogada atualmente exista no arranjo de jogadas, remove-a de lá
+      if( moveGeneralIndex != -1 ) gameFlow.moves.splice( moveGeneralIndex, 1 );
+
+      // Caso jogada atualmente exista no arranjo de jogadas por paridade, remove-a de lá
+      if( moveParityIndex != -1 ) gameFlow.moves[ moveParity ].splice( moveParityIndex, 1 );
+
+      // Remove jogada de estágio ascendente, quando ainda lá
+      move.parent?.children.splice( move.parent.children.indexOf( move ), 1 );
+
+      // Desvincula jogada de estágio ascendente
+      move.parent = null;
 
       // Retorna jogada
       return this;

@@ -65,25 +65,12 @@ export const Being = function ( config = {} ) {
   /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
   m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
 
-  /// Para, quando ente for inativado ou alheado, impedir eventuais ações em andamento em que ele seja o acionante
-  for( let eventName of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventName ].add( this, () =>
-    m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) )
-  );
-
-  /// Para canalizadores
-  if( stats.combativeness?.channeling ) {
-    // Para limpar de entes removidos eventual mana atribuído a uma canalização que estava em andamento
-    m.events.cardActivityEnd.removed.add( this, () => this.content.stats.combativeness.channeling.mana.assigned = 0 );
-
-    // Para ajustar atividade de magias em desuso de entes removidos
-    m.events.cardActivityEnd.removed.add( this, () =>
-      this.content.stats.combativeness.channeling.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() )
-    );
-  }
-
   /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
     for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
+
+  /// Para limpar dados relacionados à agência do ente
+  for( let eventType of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventType ].add( this, this.clearAgencyData );
 }
 
 /// Propriedades do construtor
@@ -153,8 +140,7 @@ defineProperties: {
     /// Inativa ente
     being.inactivate = function ( newActivity ) {
       // Identificadores
-      var match = m.GameMatch.current,
-          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
+      var [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -182,10 +168,6 @@ defineProperties: {
 
       // Identifica que ente não está sendo usado
       this.isInUse = false;
-
-      // Caso se esteja no período do combate e ente não tenha sido suspenso ou não seja um goblin, desprepara-o
-      if( match.flow.period instanceof m.CombatPeriod && ( newActivity != 'suspended' || !( this instanceof m.Goblin ) ) )
-        this.readiness.change( 'unprepared' );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
@@ -216,6 +198,40 @@ defineProperties: {
 
       // Lança erro, para casos não previstos
       throw new Error( 'Unpredicted being to copy.' );
+    }
+
+    /// Limpa dados relacionados à agência do ente
+    being.clearAgencyData = function ( eventData = {} ) {
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow,
+          { eventCategory } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'card-activity' );
+        m.oAssert( this.activity != 'active' );
+      }
+
+      // Para caso se esteja no período do combate
+      if( gameFlow.period instanceof m.CombatPeriod ) {
+        // Impede eventuais ações em andamento em que ente seja o acionante
+        m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) );
+
+        // Para caso ente não seja um goblin, ou não esteja suspenso
+        if( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) {
+          // Desprepara ente
+          this.readiness.change( 'unprepared' );
+
+          // Remove jogadas vinculadas ao ente
+          gameFlow.moves.filter( move => move.source == this ).forEach( move => move.remove() );
+        }
+      }
+
+      // Para entes removidos
+      if( this.activity != 'suspended' ) {
+        // Para canalizadores, ajusta atividade de magias em desuso
+        this.content.stats?.combativeness?.channeling?.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() );
+      }
     }
 
     // Atribuição de propriedades de 'maxAttachments'

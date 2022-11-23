@@ -194,9 +194,6 @@ defineProperties: {
       // Identifica que carta não está mais sendo usada
       this.isInUse = false;
 
-      // Caso se esteja no período do combate, desprepara carta, quando aplicável
-      if( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) this.readiness?.change( 'unprepared' );
-
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 

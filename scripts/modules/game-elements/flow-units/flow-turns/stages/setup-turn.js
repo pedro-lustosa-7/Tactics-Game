@@ -60,19 +60,14 @@ defineProperties: {
           isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
           requiredMessage = isRequired ? m.languages.notices.getNoticeBarText( 'must-deploy-commander' ) : '';
 
-      // Geração e captura das jogadas
-      for( let parity of parities ) {
-        // Gera jogada
-        let move = new m.FlowMove( {
-          parent: parity,
-          source: m.GameMatch.current.players[ parity.parity ],
+      // Gera jogada por paridade, e a adiciona ao palco atual
+      for( let parityStage of parities )
+        new m.FlowMove( {
+          parent: parityStage,
+          source: m.GameMatch.current.players[ parityStage.parity ],
           isRequired: isRequired,
           requiredMessage: requiredMessage
-        } );
-
-        // Inseri jogada em arranjos pertinentes
-        for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
-      }
+        } ).add();
 
       // Retorna turno
       return this;
@@ -81,13 +76,10 @@ defineProperties: {
     /// Remove as jogadas do palco, quando concluído
     turn.unsetMoves = function () {
       // Identificadores
-      var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
+      var gameFlow = m.GameMatch.current.flow;
 
-      // Remove jogadas de seus arranjos
-      for( let parity of parities ) {
-        for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] )
-          while( movesArray.length ) movesArray.shift();
-      }
+      // Remoção das jogadas
+      while( gameFlow.moves.length ) gameFlow.moves[0].remove();
 
       // Retorna turno
       return this;

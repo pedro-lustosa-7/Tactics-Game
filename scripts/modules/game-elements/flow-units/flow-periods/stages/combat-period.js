@@ -82,14 +82,8 @@ defineProperties: {
                 segmentBeings = segmentBeings.filter( being => !being.content.stats?.command && !being.readiness.isForwarded );
             }
 
-            // Gera jogada por ente válido
-            for( let being of segmentBeings ) {
-              // Gera jogada
-              let move = new m.FlowMove( { parent: parityStage, source: being } );
-
-              // Inseri jogada em arranjos pertinentes
-              for( let movesArray of [ parityStage.children, gameFlow.moves, gameFlow.moves[ parityStage.parity ] ] ) movesArray.push( move );
-            }
+            // Gera jogada por ente válido, e a adiciona ao palco atual
+            for( let being of segmentBeings ) new m.FlowMove( { parent: parityStage, source: being } ).add();
           }
         }
       }
@@ -103,25 +97,8 @@ defineProperties: {
       // Identificadores
       var gameFlow = m.GameMatch.current.flow;
 
-      // Remoção das jogadas capturadas pela partida
-      while( gameFlow.moves.length ) {
-        // Remove jogada da lista de jogadas do palco, e captura a paridade de seu dono
-        let move = gameFlow.moves.shift(),
-            moveParity = move.source.deck?.owner.parity ?? move.source.summoner.deck.owner.parity;
-
-        // Remove jogada da lista de jogadas de seu jogador
-        gameFlow.moves[ moveParity ].splice( gameFlow.moves[ moveParity ].indexOf( move ), 1 );
-      }
-
-      // Itera por blocos do período
-      for( let block of this.children ) {
-        // Itera por segmentos do bloco alvo
-        for( let segment of block.children ) {
-          // Itera por paridades do segmento alvo, e remove suas jogadas
-          for( let parityStage of segment.children )
-            while( parityStage.children.length ) parityStage.children.shift();
-        }
-      }
+      // Remoção das jogadas
+      while( gameFlow.moves.length ) gameFlow.moves[0].remove();
 
       // Retorna período
       return this;

@@ -47,23 +47,22 @@ import * as m from '../../../../modules.js';
           ' de fontes controláveis',
         // Texto sobre quantidade de jogadas concluídas
         getFinishedMoves: ( moves ) =>
-          'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
-            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
-          '' ),
+          'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
         // Texto sobre quantidade de jogadas não concluídas
         getUnfinishedMoves: ( moves ) =>
-          'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
-            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
-          '' ),
-        // Texto sobre quantidade de cartas por atividade
-        getCardsByActivity: ( activity, usage, parity ) =>
+          'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        // Texto para ícones de quantidade de cartas por estado de atividade e uso
+        getCardsByActivityDescription: ( activity, usage, parity ) =>
           'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
           m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
-        // Texto sobre quantidade de cartas por estado de preparo
-        getCardsByReadiness: ( readiness, parity ) =>
+        // Texto para ícones de quantidade de cartas por estado de preparo
+        getCardsByReadinessDescription: ( readiness, parity ) =>
           'Cartas controláveis ' + m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' ' +
           m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
-        // Texto para ícone de pontos de destino
+        // Texto sobre quantidade de cartas por estado de preparo
+        getCardsByReadinessValue: ( cards ) =>
+          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (Em ${ current.slot.name })\n`, '' ),
+        // Texto para ícone de pontos de destino de dado jogador
         getFatePointsDescription: ( parity ) =>
           m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).slice( 1 ).toLowerCase() + ' ' +
           m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),

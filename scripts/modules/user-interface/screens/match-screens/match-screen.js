@@ -255,19 +255,33 @@ defineProperties: {
       return this.changeDisplayedStage( currentStage );
     }
 
+    /// Controla determinação de dados da seção de jogadas segundo atividade de entes
+    infoBar.controlMovesData = function ( eventData ) {
+      // Identificadores
+      var { eventCategory, eventType } = eventData,
+          targetCards = matchScreen.match.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+          targetMethod = eventData.method == 'start' ? 'add' : 'remove';
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'combat-period' );
+
+      // Configura eventos de atividade para cartas alvo
+      for( let card of targetCards ) m.events.cardActivityEnd.any[ targetMethod ]( card, this.updateMovesData, { context: this } );
+    }
+
     /// Atualiza seção de jogadas
     infoBar.updateMovesData = function ( eventData = {} ) {
-      // Para execuções via eventos de mudança de fluxo
+       // Para execuções via eventos de mudança de fluxo
       if( eventData.eventCategory == 'flow-change' ) {
         // Para estágios que não sejam jogadas, apenas executa função ao início do estágio
         if( !( eventData.stage instanceof m.FlowMove ) && eventData.method != 'start' ) return false;
 
-        // Para jogadas, não executa função caso período atual seja o do combate
-        if( eventData.stage instanceof m.FlowMove && matchScreen.match.flow.period instanceof m.CombatPeriod ) return false;
+        // Não executa função para jogadas de entes incontroláveis
+        if( eventData.stage instanceof m.FlowMove && eventData.stage.source.isUncontrollable ) return false;
       }
 
-      // Para execuções via eventos de mudança de preparo
-      else if( eventData.eventCategory == 'being-readiness' ) {
+      // Para execuções via eventos de mudança de atividade
+      else if( eventData.eventCategory == 'card-activity' ) {
         // Apenas executa função para entes controláveis
         if( eventData.eventTarget.isUncontrollable ) return false;
       }
@@ -278,13 +292,14 @@ defineProperties: {
           targetParities = [],
           matchScreenTexts = m.languages.components.matchScreen();
 
-      // Caso função tenha sido acionada via uma jogada ou um ente, adiciona ao arranjo de paridades a do jogador dessa jogada ou ente
-      if( stage instanceof m.FlowMove || eventTarget instanceof m.Being )
-        targetParities.push( stage?.source.parity ?? ( eventTarget.deck ?? eventTarget.summoner?.deck )?.owner.parity )
+      // Caso função tenha sido acionada via uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
+      if( stage instanceof m.FlowMove ) targetParities.push( stage.source.parity ?? ( stage.source.deck ?? stage.source.summoner.deck ).owner.parity )
+
+      // Caso função tenha sido acionada via um ente, adiciona ao arranjo de paridades a do jogador desse ente
+      else if( eventTarget instanceof m.Being ) targetParities.push( ( eventTarget.deck ?? eventTarget.summoner?.deck ).owner.parity )
 
       // Do contrário, adiciona ambas as paridades ao arranjo de paridades
-      else
-        targetParities.push( 'odd', 'even' );
+      else targetParities.push( 'odd', 'even' );
 
       // Itera por paridades alvo
       for( let parity of targetParities ) {
@@ -369,9 +384,85 @@ defineProperties: {
         componentsArray[ i ].x = previousComponent ? previousComponent.x + previousComponent.width + 8 : 0;
     }
 
+    /// Controla determinação de dados da seção de estado de preparo dos entes do jogo
+    infoBar.controlReadinessData = function ( eventData ) {
+      // Identificadores
+      var { eventCategory, eventType } = eventData,
+          targetCards = matchScreen.match.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+          targetMethod = eventData.method == 'start' ? 'add' : 'remove';
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'combat-period' );
+
+      // Realiza ajuste inicial ou final da seção de dados de preparo de entes para o período do combate atual
+      this.updateReadinessData( { isToReset: eventData.method == 'end' } );
+
+      // Itera por eventos a serem configurados
+      for( let eventCategory of [ 'cardActivityEnd', 'beingReadinessEnd' ] ) {
+        // Configura eventos para cartas alvo
+        for( let card of targetCards ) m.events[ eventCategory ].any[ targetMethod ]( card, this.updateReadinessData, { context: this } );
+      }
+    }
+
     /// Atualiza seção de estado de preparo dos entes do jogo
     infoBar.updateReadinessData = function ( eventData ) {
+      // Caso haja um ente alvo, apenas executa função se ele for controlável
+      if( eventData.eventTarget && eventData.eventTarget.isUncontrollable ) return;
 
+      // Caso seção de dados de preparo deva ser redefinida, executa operação pertinente imediatamente
+      if( eventData.isToReset ) return resetReadinessData.call( this );
+
+      // Identificadores
+      var { eventTarget: being, eventCategory } = eventData,
+          { decks: gameDecks, flow: gameFlow } = matchScreen.match,
+          targetParities = !being ? [ 'odd', 'even' ] : [ ( being.deck ?? being.summoner.deck ).owner.parity ],
+          matchScreenTexts = m.languages.components.matchScreen();
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !being || being instanceof m.Being );
+        m.oAssert( !eventCategory || [ 'card-activity', 'being-readiness' ].includes( eventCategory ) );
+      }
+
+      // Itera por paridades alvo
+      for( let parity of targetParities ) {
+        // Identificadores
+        let { readinessData } = this.sections[ parity ].sections,
+            skipParity = parity == 'odd' ? 'skipEven' : 'skipOdd';
+
+        // Itera por estados de preparo
+        for( let readiness of [ 'unprepared', 'prepared', 'occupied', 'exhausted' ] ) {
+          // Identificadores
+          let targetSection = readinessData.sections[ readiness ],
+              targetCards = gameDecks.getAllCards( { [ skipParity ]: true, skipAssets: true, skipSideDeck: true } ).filter(
+                card => !card.isUncontrollable && card.readiness.status == readiness && gameFlow.moves[ parity ].some( move => move.source == card )
+              );
+
+          // Atualiza texto da seção do preparo alvo
+          targetSection.bitmap.text = targetCards.length.toString();
+
+          // Atualiza texto suspenso do texto da seção do preparo alvo
+          targetSection.bitmap.hoverText = matchScreenTexts.getCardsByReadinessValue( targetCards );
+        }
+      }
+
+      // Redefine seção de dados de preparo de entes para seu valor inicial
+      function resetReadinessData() {
+        // Itera por paridades
+        for( let parity of [ 'odd', 'even' ] ) {
+          // Captura seção de preparo da paridade alvo
+          let { readinessData } = this.sections[ parity ].sections;
+
+          // Itera por estados de preparo
+          for( let readiness of [ 'unprepared', 'prepared', 'occupied', 'exhausted' ] ) {
+            // Altera texto da seção do preparo alvo para o padrão
+            readinessData.sections[ readiness ].bitmap.text = '–';
+
+            // Altera texto suspenso do texto da seção do preparo alvo para o padrão
+            readinessData.sections[ readiness ].bitmap.hoverText = '';
+          }
+        }
+      }
     }
 
     /// Atualiza seção de pontos de destino
@@ -615,10 +706,8 @@ Object.defineProperties( MatchScreen, {
               for( let flowEvent of [ 'setupTurn', 'period', 'move' ] )
                 m.events.flowChangeEnd[ flowEvent ].add( gameMatch, infoBar.updateMovesData, { context: infoBar } );
 
-              /// Via mudanças de preparo
-              m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) => gameDecks.getAllCards( { skipAssets: true, skipSideDeck: true } ).forEach(
-                card => m.events.beingReadinessEnd.any[ eventData.method == 'start' ? 'add' : 'remove' ]( card, infoBar.updateMovesData, { context: infoBar } )
-              ) );
+              /// Via mudanças de atividade
+              m.events.flowChangeEnd.combatPeriod.add( gameMatch, infoBar.controlMovesData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de dados do baralho
@@ -658,7 +747,7 @@ Object.defineProperties( MatchScreen, {
                 // Texto suspenso
 
                 /// Definição
-                activityIcon.hoverText = matchScreenTexts.getCardsByActivity( activity, usageText, parity ).trimEnd();
+                activityIcon.hoverText = matchScreenTexts.getCardsByActivityDescription( activity, usageText, parity );
 
                 /// Nomeação
                 activityIcon.hoverTextName = `info-bar-hover-text`;
@@ -699,7 +788,7 @@ Object.defineProperties( MatchScreen, {
                 // Definição do texto suspenso
 
                 /// Do ícone
-                readinessIcon.hoverText = matchScreenTexts.getCardsByReadiness( readiness, parity );
+                readinessIcon.hoverText = matchScreenTexts.getCardsByReadinessDescription( readiness, parity );
 
                 /// Do texto
                 readinessText.hoverText = '';
@@ -720,8 +809,13 @@ Object.defineProperties( MatchScreen, {
               // Define como oculta visibilidade inicial da seção de preparo
               readinessData.visible = false;
 
-              // Evento para por padrão revelar seção durante períodos de combate
-              m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) => readinessData.visible = eventData.method == 'start' ? true : false );
+              // Eventos
+
+              /// Para por padrão revelar seção durante períodos de combate
+              m.events.flowChangeEnd.combatPeriod.add( gameMatch, eventData => readinessData.visible = eventData.method == 'start' ? true : false );
+
+              /// Para controlar atualização dos dados da seção segundo mudanças de preparo
+              m.events.flowChangeEnd.combatPeriod.add( gameMatch, infoBar.controlReadinessData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de pontos de destino

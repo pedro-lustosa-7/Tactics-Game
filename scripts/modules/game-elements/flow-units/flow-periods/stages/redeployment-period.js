@@ -48,19 +48,19 @@ defineProperties: {
       var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
 
       // Geração e captura das jogadas
-      for( let parity of parities ) {
+      for( let parityStage of parities ) {
         // Gera jogadas
-        let currentPlayer = m.GameMatch.current.players[ parity.parity ],
+        let currentPlayer = m.GameMatch.current.players[ parityStage.parity ],
             moves = [
-              new m.FlowMove( { parent: parity, source: currentPlayer } ),
-              new m.FlowMove( { parent: parity, source: currentPlayer } )
+              new m.FlowMove( { parent: parityStage, source: currentPlayer } ),
+              new m.FlowMove( { parent: parityStage, source: currentPlayer } )
             ];
 
         // Caso jogador atual tenha ao menos 1 ponto de destino, gera 1 jogada adicional
-        if( currentPlayer.fatePoints.current.get() ) moves.push( new m.FlowMove( { parent: parity, source: currentPlayer } ) );
+        if( currentPlayer.fatePoints.current.get() ) moves.push( new m.FlowMove( { parent: parityStage, source: currentPlayer } ) );
 
-        // Inseri jogadas em arranjos pertinentes
-        for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( ...moves );
+        // Inseri jogadas no palco
+        for( let move of moves ) move.add();
       }
 
       // Retorna período
@@ -70,13 +70,10 @@ defineProperties: {
     /// Remove as jogadas do palco, quando concluído
     period.unsetMoves = function () {
       // Identificadores
-      var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
+      var gameFlow = m.GameMatch.current.flow;
 
-      // Remove jogadas de seus arranjos
-      for( let parity of parities ) {
-        for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] )
-          while( movesArray.length ) movesArray.shift();
-      }
+      // Remoção das jogadas
+      while( gameFlow.moves.length ) gameFlow.moves[0].remove();
 
       // Retorna período
       return this;
