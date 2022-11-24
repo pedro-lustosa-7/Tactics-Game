@@ -46,12 +46,12 @@ defineProperties: {
     /// Gera as jogadas do palco
     period.setMoves = function () {
       // Identificadores
-      var { decks: gameDecks, flow: gameFlow } = m.GameMatch.current,
+      var matchDecks = m.GameMatch.current.decks,
           beings = {};
 
       // Captura entes a receberem jogadas
       for( let parity of [ 'odd', 'even' ] )
-        beings[ parity ] = gameDecks[ parity ].cards.beings.concat( gameDecks[ parity ].cards.flatMap( card => card.summons ?? [] ) ).filter(
+        beings[ parity ] = matchDecks[ parity ].cards.beings.concat( matchDecks[ parity ].cards.flatMap( card => card.summons ?? [] ) ).filter(
           card => card.activity == 'active' || card instanceof m.Goblin && card.activity == 'suspended'
         );
 
@@ -95,10 +95,10 @@ defineProperties: {
     /// Remove as jogadas do palco, quando concluído
     period.unsetMoves = function () {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow;
+      var matchFlow = m.GameMatch.current.flow;
 
       // Remoção das jogadas
-      while( gameFlow.moves.length ) gameFlow.moves[0].remove();
+      while( matchFlow.moves.length ) matchFlow.moves[0].remove();
 
       // Retorna período
       return this;

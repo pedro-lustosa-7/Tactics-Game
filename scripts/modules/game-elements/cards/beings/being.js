@@ -203,7 +203,7 @@ defineProperties: {
     /// Para entes inativados ou alheados, limpa dados relacionados à agência do ente
     being.clearAgencyData = function ( eventData = {} ) {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
+      var matchFlow = m.GameMatch.current.flow,
           { eventCategory } = eventData;
 
       // Validação
@@ -216,14 +216,14 @@ defineProperties: {
       m.GameAction.currents.filter( action => action.committer == this ).forEach( action => action.complete( 'prevent' ) );
 
       // Para caso se esteja no período do combate
-      if( gameFlow.period instanceof m.CombatPeriod ) {
+      if( matchFlow.period instanceof m.CombatPeriod ) {
         // Para caso ente não seja um goblin, ou não esteja suspenso
         if( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) {
           // Desprepara ente
           this.readiness.change( 'unprepared' );
 
           // Remove jogadas vinculadas ao ente
-          gameFlow.moves.filter( move => move.source == this ).forEach( move => move.remove() );
+          matchFlow.moves.filter( move => move.source == this ).forEach( move => move.remove() );
         }
       }
 
@@ -436,15 +436,15 @@ defineProperties: {
     /// Altera estado de preparo do ente
     readiness.change = function ( newReadiness ) {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
+      var matchFlow = m.GameMatch.current.flow,
           formerReadiness = this.status;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'unprepared', 'prepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
-        m.oAssert( gameFlow.period instanceof m.CombatPeriod );
-        m.oAssert( newReadiness != 'prepared' || gameFlow.moves.some( move => move.source == being && move.isOpen ) );
-        m.oAssert( newReadiness != 'exhausted' || !gameFlow.moves.some( move => move.source == being && move.isOpen ) );
+        m.oAssert( matchFlow.period instanceof m.CombatPeriod );
+        m.oAssert( newReadiness != 'prepared' || matchFlow.moves.some( move => move.source == being && move.isOpen ) );
+        m.oAssert( newReadiness != 'exhausted' || !matchFlow.moves.some( move => move.source == being && move.isOpen ) );
       }
 
       // Encerra função caso ente já esteja com preparo alvo

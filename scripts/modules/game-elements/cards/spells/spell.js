@@ -244,15 +244,15 @@ defineProperties: {
       // Para caso magia seja persistente
       else if( this.content.typeset.duration == 'persistent' ) {
         // Identificadores
-        let gameFlow = m.GameMatch.current.flow,
+        let matchFlow = m.GameMatch.current.flow,
             framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
 
         // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
         spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
 
         // Registra segmento de uso
-        this.usageSegment = gameFlow.step instanceof m.BattleStep ?
-          gameFlow.segment : gameFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
+        this.usageSegment = matchFlow.step instanceof m.BattleStep ?
+          matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
             segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
           );
 

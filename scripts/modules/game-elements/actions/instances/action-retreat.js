@@ -9,14 +9,13 @@ export const ActionRetreat = function ( config = {} ) {
   ActionRetreat.init( this );
 
   // Identificadores
-  var { committer } = config,
-      gameFlow = m.GameMatch.current?.flow;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.Being );
     m.oAssert( !committer.isToken );
-    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || committer instanceof m.Goblin );
+    m.oAssert( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) || committer instanceof m.Goblin );
     m.oAssert( committer.activity == 'active' );
   }
 

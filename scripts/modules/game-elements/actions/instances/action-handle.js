@@ -10,7 +10,7 @@ export const ActionHandle = function ( config = {} ) {
 
   // Identificadores
   var { committer } = config,
-      gameFlow = m.GameMatch.current?.flow;
+      matchFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -23,7 +23,7 @@ export const ActionHandle = function ( config = {} ) {
   // Configurações pré-superconstrutor
 
   /// Em períodos do combate, ajusta tipo e subtipo de acionamento
-  if( gameFlow?.period instanceof m.CombatPeriod ) [ this.commitment.type, this.commitment.subtype ] = [ 'dedicated', 'partial' ];
+  if( matchFlow?.period instanceof m.CombatPeriod ) [ this.commitment.type, this.commitment.subtype ] = [ 'dedicated', 'partial' ];
 
   // Superconstrutor
   m.GameAction.call( this, config );

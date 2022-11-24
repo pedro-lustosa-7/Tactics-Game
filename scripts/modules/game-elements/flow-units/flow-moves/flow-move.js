@@ -37,9 +37,9 @@ export const FlowMove = function ( config = {} ) {
     // Para caso jogada esteja vinculada a um ente
     else {
       // Identificadores
-      let gameFlow = m.GameMatch.current.flow,
+      let matchFlow = m.GameMatch.current.flow,
           [ sourceTitle, sourceRace ] = [ source.content.designation.title, source.content.typeset.race ],
-          moveId = gameFlow.moves[ moveParity ].filter( move => move.source == source ).length + 1,
+          moveId = matchFlow.moves[ moveParity ].filter( move => move.source == source ).length + 1,
           cardId = ( function () {
             // Identificadores
             var sourceDeck = ( source.deck ?? source.summoner.deck ),
@@ -107,14 +107,14 @@ defineProperties: {
     /// Adiciona jogada ao palco atual
     move.add = function () {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
+      var matchFlow = m.GameMatch.current.flow,
           parityStage = move.parent;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( parityStage instanceof m.FlowParity );
 
       // Inseri jogada em arranjos pertinentes
-      for( let movesArray of [ gameFlow.moves, gameFlow.moves[ parityStage.parity ], parityStage.children ] ) movesArray.push( move );
+      for( let movesArray of [ matchFlow.moves, matchFlow.moves[ parityStage.parity ], parityStage.children ] ) movesArray.push( move );
 
       // Retorna jogada
       return this;
@@ -152,16 +152,16 @@ defineProperties: {
     /// Remove jogada do palco atual
     move.remove = function () {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
+      var matchFlow = m.GameMatch.current.flow,
           moveParity = move.source.parity ?? ( move.source.deck ?? move.source.summoner.deck ).owner.parity,
-          moveGeneralIndex = gameFlow.moves.indexOf( move ),
-          moveParityIndex = gameFlow.moves[ moveParity ].indexOf( move );
+          moveGeneralIndex = matchFlow.moves.indexOf( move ),
+          moveParityIndex = matchFlow.moves[ moveParity ].indexOf( move );
 
       // Caso jogada atualmente exista no arranjo de jogadas, remove-a de lá
-      if( moveGeneralIndex != -1 ) gameFlow.moves.splice( moveGeneralIndex, 1 );
+      if( moveGeneralIndex != -1 ) matchFlow.moves.splice( moveGeneralIndex, 1 );
 
       // Caso jogada atualmente exista no arranjo de jogadas por paridade, remove-a de lá
-      if( moveParityIndex != -1 ) gameFlow.moves[ moveParity ].splice( moveParityIndex, 1 );
+      if( moveParityIndex != -1 ) matchFlow.moves[ moveParity ].splice( moveParityIndex, 1 );
 
       // Remove jogada de estágio ascendente, quando ainda lá
       move.parent?.children.splice( move.parent.children.indexOf( move ), 1 );

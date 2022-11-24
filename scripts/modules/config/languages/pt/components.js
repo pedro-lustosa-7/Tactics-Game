@@ -55,6 +55,9 @@ import * as m from '../../../../modules.js';
         getCardsByActivityDescription: ( activity, usage, parity ) =>
           'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
           m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        // Texto sobre quantidade de cartas por estado de atividade e uso
+        getCardsByActivityValue: ( cards ) =>
+          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full }\n`, '' ),
         // Texto para ícones de quantidade de cartas por estado de preparo
         getCardsByReadinessDescription: ( readiness, parity ) =>
           'Cartas controláveis ' + m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' ' +
@@ -499,7 +502,8 @@ import * as m from '../../../../modules.js';
             description: 'Manipular configurações da tela',
             trigger: 'Tecla "0"',
             combinations: [
-              { description: 'Exibir atalhos' }
+              { description: 'Exibir atalhos' },
+              { description: 'Alternar visibilidade de seções de atividade e preparo', ctrlKey: true }
             ]
           }, {
             description: 'Sair da tela',

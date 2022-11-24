@@ -7,7 +7,7 @@ import * as m from '../../../modules.js';
 export const GameAction = function ( config = {} ) {
   // Identificadores
   var { commitment } = this,
-      gameFlow = m.GameMatch.current?.flow;
+      matchFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -43,7 +43,7 @@ export const GameAction = function ( config = {} ) {
   } )();
 
   /// Iteratividade
-  this.iterativity ||= commitment.type == 'dedicated' || gameFlow?.period instanceof m.CombatPeriod ? 'iterative' : 'single';
+  this.iterativity ||= commitment.type == 'dedicated' || matchFlow?.period instanceof m.CombatPeriod ? 'iterative' : 'single';
 
   // Eventos
 
@@ -95,8 +95,8 @@ defineProperties: {
     action.commit = function () {
       // Identificadores
       var gameMatch = m.GameMatch.current,
-          gameFlow = gameMatch.flow,
-          isCombatPeriod = gameFlow.period instanceof m.CombatPeriod,
+          matchFlow = gameMatch.flow,
+          isCombatPeriod = matchFlow.period instanceof m.CombatPeriod,
           { committer, target } = this;
 
       // Sinaliza início do acionamento da ação
@@ -117,9 +117,9 @@ defineProperties: {
       // Para caso ação seja dedicada
       if( this.commitment.type == 'dedicated' ) {
         // Captura jogada aberta do controlador do fluxo
-        let targetMove = gameFlow.period instanceof m.CombatPeriod ?
-              gameFlow.moves.find( move => move.source == committer && move.isOpen ) :
-              gameFlow.moves.find( move => move.source == ( committer.deck ?? committer.summoner.deck ).owner && move.isOpen );
+        let targetMove = matchFlow.period instanceof m.CombatPeriod ?
+              matchFlow.moves.find( move => move.source == committer && move.isOpen ) :
+              matchFlow.moves.find( move => move.source == ( committer.deck ?? committer.summoner.deck ).owner && move.isOpen );
 
         // Desenvolve jogada alvo
         targetMove.develop( this );
@@ -144,8 +144,8 @@ defineProperties: {
       m.events.actionChangeEnd.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
       // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso seja o período do combate e o jogador não tenha entes preparados
-      if( gameFlow.moves[ gameFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
-        gameFlow.progress();
+      if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
+        matchFlow.progress();
 
       // Retorna ação
       return this;
@@ -206,8 +206,8 @@ defineProperties: {
 
       // Identificadores
       var { committer: actionCommitter, target: actionTarget } = this,
-          gameFlow = m.GameMatch.current.flow,
-          isCombatPeriod = gameFlow.period instanceof m.CombatPeriod;
+          matchFlow = m.GameMatch.current.flow,
+          isCombatPeriod = matchFlow.period instanceof m.CombatPeriod;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ 'finish', 'abort', 'prevent' ].includes( eventType ) );
@@ -228,7 +228,7 @@ defineProperties: {
       if( isCombatPeriod )
         actionCommitter.readiness.change(
           GameAction.currents.some( action => action.committer == actionCommitter ) ? 'occupied' :
-          gameFlow.moves.some( move => move.source == actionCommitter && move.isOpen ) ? 'prepared' : 'exhausted'
+          matchFlow.moves.some( move => move.source == actionCommitter && move.isOpen ) ? 'prepared' : 'exhausted'
         );
 
       // Retorna ação
@@ -376,7 +376,7 @@ defineProperties: {
   // Valida se custo de fluxo alvo pode ser pago
   GameAction.validateFlowCost = function ( committer, flowCost ) {
     // Identificadores
-    var gameFlow = m.GameMatch.current.flow;
+    var matchFlow = m.GameMatch.current.flow;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -385,11 +385,11 @@ defineProperties: {
     }
 
     // Validação do custo de fluxo para a etapa da alocação
-    if( gameFlow.step instanceof m.AllocationStep && committer.actions.spentFlowCost + flowCost > 5 )
+    if( matchFlow.step instanceof m.AllocationStep && committer.actions.spentFlowCost + flowCost > 5 )
       return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) );
 
     // Validação do custo de fluxo para a etapa da batalha
-    if( gameFlow.block?.name == 'block-1' && Number( gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) ) - flowCost <= 0 )
+    if( matchFlow.block?.name == 'block-1' && Number( matchFlow.segment.name.slice( matchFlow.segment.name.search( /\d/ ) ) ) - flowCost <= 0 )
       return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ) );
 
     // Indica que custo de fluxo é válido

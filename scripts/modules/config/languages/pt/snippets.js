@@ -92,16 +92,16 @@ import * as m from '../../../../modules.js';
       function getFinishmentText() {
         // Identificadores
         var actionPlayer = ( action.committer.deck ?? action.committer.summoner.deck ).owner,
-            gameFlow = m.GameMatch.current.flow,
-            flowSegments = gameFlow.period.children.flatMap( block => block.children ),
-            currentSegmentIndex = flowSegments.indexOf( gameFlow.segment ),
-            currentParityIndex = gameFlow.segment.children.indexOf( gameFlow.parity ),
+            matchFlow = m.GameMatch.current.flow,
+            flowSegments = matchFlow.period.children.flatMap( block => block.children ),
+            currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
+            currentParityIndex = matchFlow.segment.children.indexOf( matchFlow.parity ),
             parityModifier = 0,
             isToSustain = [ 'action-sustain', 'action-expel' ].includes( action.name ),
             targetSegment, targetBlock;
 
         // Caso paridade do acionante ainda esteja por vir no segmento atual, incrementa modificador de paridade
-        if( currentParityIndex < gameFlow.segment.children.findIndex( parityStage => actionPlayer.parity == parityStage.parity ) ) parityModifier++;
+        if( currentParityIndex < matchFlow.segment.children.findIndex( parityStage => actionPlayer.parity == parityStage.parity ) ) parityModifier++;
 
         // Captura segmento de [conclusão/sustentação] da ação alvo
         targetSegment = flowSegments[ currentSegmentIndex + ( action.flowCost - action.committer.actions.spentFlowCost ) - parityModifier ] ?? null;

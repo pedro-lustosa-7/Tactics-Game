@@ -243,9 +243,9 @@ defineProperties: {
       if( eventData.method != 'start' ) return false;
 
       // Identificadores
-      var gameFlow = matchScreen.match.flow,
+      var matchFlow = matchScreen.match.flow,
           flowText = this.sections.general.flow.bitmap,
-          currentStage = gameFlow[ flowText.flowType ] ?? gameFlow.period ?? gameFlow.step ?? gameFlow.round,
+          currentStage = matchFlow[ flowText.flowType ] ?? matchFlow.period ?? matchFlow.step ?? matchFlow.round,
           flowMenu = matchScreen.children.find( child => child.name == 'flow-toggleable-menu' );
 
       // Oculta menu de seleção de fluxo, quando existente
@@ -287,7 +287,7 @@ defineProperties: {
       }
 
       // Identificadores
-      var gameFlow = matchScreen.match.flow,
+      var matchFlow = matchScreen.match.flow,
           { stage, eventTarget } = eventData,
           targetParities = [],
           matchScreenTexts = m.languages.components.matchScreen();
@@ -305,7 +305,7 @@ defineProperties: {
       for( let parity of targetParities ) {
         // Identificadores
         let { movesData } = this.sections[ parity ].sections,
-            currentMoves = gameFlow.moves[ parity ].filter( move => !move.source.isUncontrollable ),
+            currentMoves = matchFlow.moves[ parity ].filter( move => !move.source.isUncontrollable ),
             finishedMoves = currentMoves.filter( move => move.development >= 1 ),
             unfinishedMoves = currentMoves.filter( move => move.development < 1 );
 
@@ -338,7 +338,8 @@ defineProperties: {
           formerKeyword = eventCategory == 'card-activity' ? formerActivity : card.isInUse ? 'active' : 'inUse',
           newKeyword = card.isInUse ? 'inUse' : card.activity,
           [ formerSection, newSection ] = [ targetSections[ formerKeyword ], targetSections[ newKeyword ] ],
-          componentsArray = card.deck.owner.parity == 'odd' ? deckData.children.slice().reverse() : deckData.children;
+          componentsArray = card.deck.owner.parity == 'odd' ? deckData.children.slice().reverse() : deckData.children,
+          matchScreenTexts = m.languages.components.matchScreen();
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -365,6 +366,9 @@ defineProperties: {
 
         // Atualiza quantidade de cartas da antiga seção da carta alvo
         formerSection.bitmap.text = cardsArray.length.toString();
+
+        // Atualiza texto suspenso que lista cartas abarcadas pela antiga seção da carta alvo
+        formerSection.bitmap.hoverText = matchScreenTexts.getCardsByActivityValue( cardsArray ).trimEnd();
       }
 
       // Para caso haja uma nova seção
@@ -377,6 +381,9 @@ defineProperties: {
 
         // Atualiza quantidade de cartas da nova seção da carta alvo
         newSection.bitmap.text = cardsArray.length.toString();
+
+        // Atualiza texto suspenso que lista cartas abarcadas pela nova seção da carta alvo
+        newSection.bitmap.hoverText = matchScreenTexts.getCardsByActivityValue( cardsArray ).trimEnd();
       }
 
       // Atualiza posicionamento horizontal dos contedores na seção de atividade
@@ -414,7 +421,7 @@ defineProperties: {
 
       // Identificadores
       var { eventTarget: being, eventCategory } = eventData,
-          { decks: gameDecks, flow: gameFlow } = matchScreen.match,
+          { decks: matchDecks, flow: matchFlow } = matchScreen.match,
           targetParities = !being ? [ 'odd', 'even' ] : [ ( being.deck ?? being.summoner.deck ).owner.parity ],
           matchScreenTexts = m.languages.components.matchScreen();
 
@@ -434,8 +441,8 @@ defineProperties: {
         for( let readiness of [ 'unprepared', 'prepared', 'occupied', 'exhausted' ] ) {
           // Identificadores
           let targetSection = readinessData.sections[ readiness ],
-              targetCards = gameDecks.getAllCards( { [ skipParity ]: true, skipAssets: true, skipSideDeck: true } ).filter(
-                card => !card.isUncontrollable && card.readiness.status == readiness && gameFlow.moves[ parity ].some( move => move.source == card )
+              targetCards = matchDecks.getAllCards( { [ skipParity ]: true, skipAssets: true, skipSideDeck: true } ).filter(
+                card => !card.isUncontrollable && card.readiness.status == readiness && matchFlow.moves[ parity ].some( move => move.source == card )
               );
 
           // Atualiza texto da seção do preparo alvo
@@ -513,7 +520,7 @@ Object.defineProperties( MatchScreen, {
           gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
             decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
           } ),
-          { players: gamePlayers, decks: gameDecks, flow: gameFlow } = gameMatch,
+          { players: matchPlayers, decks: matchDecks, flow: matchFlow } = gameMatch,
           { field, pools } = gameMatch.environments,
           matchScreenTexts = m.languages.components.matchScreen();
 
@@ -723,8 +730,8 @@ Object.defineProperties( MatchScreen, {
                       PIXI.utils.TextureCache[ m.assets.images.icons.activities[ activity ] ]
                     ) ),
                     activityText = activityContainer.bitmap = activityContainer.addChild( new PIXI.BitmapText(
-                      activity != 'active' ? gameDecks[ parity ].cards[ activity ].length.toString() :
-                                             gameDecks[ parity ].cards.active.filter( card => !card.isInUse ).length.toString(),
+                      activity != 'active' ? matchDecks[ parity ].cards[ activity ].length.toString() :
+                                             matchDecks[ parity ].cards.active.filter( card => !card.isInUse ).length.toString(),
                       textStyle ) ),
                     usageText =
                       activity == 'inUse' ? `${ m.languages.keywords.getMisc( 'inUse' ).toLowerCase() } ` :
@@ -741,19 +748,25 @@ Object.defineProperties( MatchScreen, {
                 /// Texto
                 activityText.position.set( activityIcon.width + marginX, activityContainer.height * .5 - activityText.height * .5 );
 
-                // Interatividade
-                activityIcon.interactive = true;
+                // Definição do texto suspenso
 
-                // Texto suspenso
-
-                /// Definição
+                /// Do ícone
                 activityIcon.hoverText = matchScreenTexts.getCardsByActivityDescription( activity, usageText, parity );
 
-                /// Nomeação
-                activityIcon.hoverTextName = `info-bar-hover-text`;
+                /// Do texto
+                activityText.hoverText = '';
 
-                /// Adição de evento para exibição de texto suspenso
-                activityIcon.addListener( 'mouseover', m.app.showHoverText );
+                // Configurações em comum entre componentes
+                for( let component of [ activityIcon, activityText ] ) {
+                  // Interatividade
+                  component.interactive = true;
+
+                  // Nomeação do texto suspenso
+                  component.hoverTextName = `info-bar-hover-text`;
+
+                  // Adição de evento para exibição de texto suspenso
+                  component.addListener( 'mouseover', m.app.showHoverText );
+                }
               }
 
               // Evento para por padrão ocultar seção durante períodos de combate
@@ -821,7 +834,7 @@ Object.defineProperties( MatchScreen, {
             // Conteúdo da subseção de pontos de destino
             fateDataContent: {
               // Identificadores
-              let currentFate = gamePlayers[ parity ].fatePoints.current,
+              let currentFate = matchPlayers[ parity ].fatePoints.current,
                   fateIcon = fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) ),
                   fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( '0', textStyle ) );
 
@@ -859,7 +872,7 @@ Object.defineProperties( MatchScreen, {
               // Eventos
 
               /// Para, na barra de informações, atualizar pontos de destino do jogador alvo
-              m.events.fatePointsChangeEnd.any.add( gamePlayers[ parity ], infoBar.updateFateData, { context: infoBar } );
+              m.events.fatePointsChangeEnd.any.add( matchPlayers[ parity ], infoBar.updateFateData, { context: infoBar } );
             }
 
             // Iteração por subseções outras que a de preparo
@@ -960,6 +973,9 @@ Object.defineProperties( MatchScreen, {
       /// Adiciona evento de alternamento da exibição das seções de cartas
       window.addEventListener( 'keydown', MatchScreen.toggleCardDesignations );
 
+      /// Adiciona evento para na barra de informações alternar visibilidade entre o componente de preparo e o de atividade
+      window.addEventListener( 'keydown', MatchScreen.toggleInfoBarCardComponent );
+
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
 
@@ -999,8 +1015,8 @@ Object.defineProperties( MatchScreen, {
       // Variáveis globais, para depuração
       if( m.app.isInDevelopment ) {
         // Variáveis da partida
-        [ window.gameMatch, window.gamePlayers, window.gameDecks, window.gameFlow, window.field, window.pools ] =
-        [ gameMatch, gamePlayers, gameDecks, gameFlow, field, pools ];
+        [ window.gameMatch, window.matchPlayers, window.matchDecks, window.matchFlow, window.field, window.pools ] =
+        [ gameMatch, matchPlayers, matchDecks, matchFlow, field, pools ];
 
         // Outras variáveis
         window.infoBar = this.infoBar;
@@ -1014,7 +1030,7 @@ Object.defineProperties( MatchScreen, {
       for( let handler of [
         MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.changeFrameContentComponent,
         MatchScreen.showCardsByActivity, MatchScreen.showCardsByReadiness, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardDesignations,
-        this.showScreenShortcuts, this.exit
+        MatchScreen.toggleInfoBarCardComponent, this.showScreenShortcuts, this.exit
       ] )
         window.removeEventListener( 'keydown', handler );
 
@@ -1023,7 +1039,7 @@ Object.defineProperties( MatchScreen, {
 
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
-        for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'gameFlow', 'field', 'pools', 'infoBar' ] ) window[ key ] = null;
+        for( let key of [ 'gameMatch', 'matchPlayers', 'matchDecks', 'matchFlow', 'field', 'pools', 'infoBar' ] ) window[ key ] = null;
 
       // Encerra partida atual, caso exista
       this.match?.end();
@@ -1291,6 +1307,32 @@ Object.defineProperties( MatchScreen, {
             for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateDesignationVisibility( scope );
         }
       }
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Na barra de informações, alterna visibilidade entre o componente de preparo e o de atividade
+  toggleInfoBarCardComponent: {
+    value: function ( event ) {
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit0' || !event.ctrlKey ) return;
+
+      // Identificadores
+      var infoBar = m.GameScreen.current.infoBar,
+          playerSections = [ 'odd', 'even' ].map( parity => infoBar.sections[ parity ].sections ),
+          deckDataSections = playerSections.map( section => section.deckData ),
+          readinessSections = playerSections.map( section => section.readinessData );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ deckDataSections, readinessSections ].every( sections => sections[0].visible == sections[1].visible ) );
+
+      // Alterna visibilidade das seções pertinentes
+      for( let i = 0; i < playerSections.length; i++ )
+        [ deckDataSections[ i ].visible, readinessSections[ i ].visible ] = [ !deckDataSections[ i ].visible, !readinessSections[ i ].visible ];
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();

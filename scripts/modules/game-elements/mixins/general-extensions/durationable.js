@@ -101,8 +101,7 @@ export const durationable = function () {
       if( this.usageSegment != eventData.stage ) return;
 
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
-          { usageSegment } = this,
+      var { usageSegment } = this,
           spellStats = this.content.stats,
           { flowEvent } = usageSegment,
           { eventCategory, eventType, stage: endedSegment } = eventData;

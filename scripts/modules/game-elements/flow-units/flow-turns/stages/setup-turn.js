@@ -56,7 +56,7 @@ defineProperties: {
     /// Gera as jogadas do palco
     turn.setMoves = function () {
       // Identificadores
-      var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ],
+      var parities = this.children,
           isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
           requiredMessage = isRequired ? m.languages.notices.getNoticeBarText( 'must-deploy-commander' ) : '';
 
@@ -76,10 +76,10 @@ defineProperties: {
     /// Remove as jogadas do palco, quando concluído
     turn.unsetMoves = function () {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow;
+      var matchFlow = m.GameMatch.current.flow;
 
       // Remoção das jogadas
-      while( gameFlow.moves.length ) gameFlow.moves[0].remove();
+      while( matchFlow.moves.length ) matchFlow.moves[0].remove();
 
       // Retorna turno
       return this;

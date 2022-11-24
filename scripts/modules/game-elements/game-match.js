@@ -258,16 +258,17 @@ defineProperties: {
         // Identificadores
         let ownerParity = token.summoner.deck.owner.parity,
             flowSegments = matchFlow.period.children.flatMap( block => block.children ),
-            segmentNumber = token.content.stats.attributes.current.initiative;
+            segmentNumber = token.content.stats.attributes.current.initiative,
+            moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ segmentNumber }` ),
+            moveParity = moveSegment.getChild( `${ ownerParity }-parity` ),
+            [ moveSegmentIndex, currentSegmentIndex ] = [ flowSegments.indexOf( moveSegment ), flowSegments.indexOf( matchFlow.segment ) ],
+            [ moveParityIndex, currentParityIndex ] = [ moveSegment.children.indexOf( moveParity ), moveSegment.children.indexOf( matchFlow.parity ) ];
 
         // Gera jogada para a ficha, e a adiciona ao palco do fluxo atual
-        let move = new m.FlowMove( {
-          parent: matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ segmentNumber }` ).getChild( `${ ownerParity }-parity` ),
-          source: token
-        } ).add();
+        new m.FlowMove( { parent: moveParity, source: token } ).add();
 
         // Para caso segmento de preparo da ficha já tenha se passado ou seja o atual
-        if( flowSegments.indexOf( move.parent ) <= flowSegments.indexOf( matchFlow.segment ) ) {
+        if( moveSegmentIndex < currentSegmentIndex || moveSegmentIndex == currentSegmentIndex && moveParityIndex <= currentParityIndex ) {
           // Abre jogada da ficha
           move.isOpen = true;
 

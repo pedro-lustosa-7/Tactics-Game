@@ -54,6 +54,9 @@ import * as m from '../../../../modules.js';
         // Texto para ícones de quantidade de cartas por estado de atividade e uso
         getCardsByActivityDescription: ( activity, usage, parity ) =>
           m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage,
+        // Texto sobre quantidade de cartas por estado de atividade e uso
+        getCardsByActivityValue: ( cards ) =>
+          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full }\n`, '' ),
         // Texto para ícones de quantidade de cartas por estado de preparo
         getCardsByReadinessDescription: ( readiness, parity ) =>
           m.languages.keywords.getParity( parity ) + ' controllable cards ' + m.languages.keywords.getReadiness( readiness ).toLowerCase(),
@@ -653,7 +656,8 @@ import * as m from '../../../../modules.js';
             description: 'Manipulate screen settings',
             trigger: '"0" key',
             combinations: [
-              { description: 'Show shortcuts' }
+              { description: 'Show shortcuts' },
+              { description: 'Toggle visibility of activity and prepare sections', ctrlKey: true }
             ]
           }, {
             description: 'Exit screen',

@@ -10,20 +10,20 @@ export const ActionDeploy = function ( config = {} ) {
 
   // Identificadores
   var { committer } = config,
-      gameFlow = m.GameMatch.current?.flow;
+      matchFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.Being );
     m.oAssert( !committer.isToken );
-    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || committer instanceof m.Goblin );
+    m.oAssert( !( matchFlow?.period instanceof m.CombatPeriod ) || committer instanceof m.Goblin );
     m.oAssert( committer.activity == 'suspended' );
   }
 
   // Configurações pré-superconstrutor
 
   /// Em períodos do combate, ajusta subtipo de acionamento para parcial
-  if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial';
+  if( matchFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial';
 
   // Superconstrutor
   m.GameAction.call( this, config );
