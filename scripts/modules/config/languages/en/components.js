@@ -42,34 +42,65 @@ import * as m from '../../../../modules.js';
         // Texto para ícone do menu de configurações
         configIcon: 'Configuration',
         // Texto para ícone de jogadas
-        getRostrumMoves: ( parity ) =>
-          m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getFlow( 'move', { plural: true } ).toLowerCase() +
-          ' from controllable sources',
+        getRostrumMoves: function ( parity ) {
+          return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getFlow( 'move', { plural: true } ).toLowerCase() +
+                 ' from controllable sources';
+        },
         // Texto sobre quantidade de jogadas concluídas
-        getFinishedMoves: ( moves ) =>
-          'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        getFinishedMoves: function ( moves ) {
+          return 'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+        },
         // Texto sobre quantidade de jogadas não concluídas
-        getUnfinishedMoves: ( moves ) =>
-          'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        getUnfinishedMoves: function ( moves ) {
+          return 'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+        },
         // Texto para ícones de quantidade de cartas por estado de atividade e uso
-        getCardsByActivityDescription: ( activity, usage, parity ) =>
-          m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage,
+        getCardsByActivityDescription: function ( activity, usage, parity ) {
+          return m.languages.keywords.getParity( parity ) + ' deck cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage;
+        },
         // Texto sobre quantidade de cartas por estado de atividade e uso
-        getCardsByActivityValue: ( cards ) =>
-          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full }\n`, '' ),
+        getCardsByActivityValue: function ( cards ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Itera por propriedades alvo
+          for( let key of [ 'beings', 'items', 'spells' ] ) {
+            // Identificadores
+            let targetCards = cards[ key ];
+
+            // Caso não haja cartas alvo, avança para próxima iteração
+            if( !targetCards.length ) continue;
+
+            // Atualiza texto suspenso com quantidade de cartas alvo passada
+            hoverText += `${ targetCards.length } ${ m.languages.keywords.getPrimitiveType( key, { plural: targetCards.length != 1 } ) }:\n`;
+
+            // Lista designações completas das cartas alvo
+            hoverText += targetCards.reduce( ( accumulator, current ) => accumulator += `  ${ current.content.designation.full }\n`, '' );
+
+            // Adiciona divisão entre categorias de cartas alvo
+            hoverText += '\n';
+          }
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
         // Texto para ícones de quantidade de cartas por estado de preparo
-        getCardsByReadinessDescription: ( readiness, parity ) =>
-          m.languages.keywords.getParity( parity ) + ' controllable cards ' + m.languages.keywords.getReadiness( readiness ).toLowerCase(),
+        getCardsByReadinessDescription: function ( readiness, parity ) {
+          return m.languages.keywords.getParity( parity ) + ' controllable cards ' + m.languages.keywords.getReadiness( readiness ).toLowerCase();
+        },
         // Texto sobre quantidade de cartas por estado de preparo
-        getCardsByReadinessValue: ( cards ) =>
-          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (In ${ current.slot.name })\n`, '' ),
+        getCardsByReadinessValue: function ( cards ) {
+          return cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (In ${ current.slot.name })\n`, '' );
+        },
         // Texto para ícone de pontos de destino de dado jogador
-        getFatePointsDescription: ( parity ) =>
-          m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).toLowerCase(),
+        getFatePointsDescription: function ( parity ) {
+          return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).toLowerCase();
+        },
         // Texto sobre quantidade de pontos de destino de dado jogador
-        getFatePointsValue: ( currentFate ) =>
-          `Transitive points: ${ currentFate.transitive }\n` +
-          `Intransitive points: ${ currentFate.intransitive }`
+        getFatePointsValue: function ( currentFate ) {
+          return `Transitive points: ${ currentFate.transitive }\n` +
+                 `Intransitive points: ${ currentFate.intransitive }`;
+        }
       };
     }
 

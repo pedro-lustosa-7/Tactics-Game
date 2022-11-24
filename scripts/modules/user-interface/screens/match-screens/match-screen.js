@@ -364,6 +364,9 @@ defineProperties: {
         // Ajusta quantidade de cartas da antiga seção, caso ela seja a de cartas ativas
         if( formerKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
 
+        // Ordena quantidade de cartas segundo tipo primitivo
+        cardsArray = card.deck.format.call( { cards: cardsArray } ).cards;
+
         // Atualiza quantidade de cartas da antiga seção da carta alvo
         formerSection.bitmap.text = cardsArray.length.toString();
 
@@ -378,6 +381,9 @@ defineProperties: {
 
         // Ajusta quantidade de cartas da nova seção, para caso carta alvo esteja ativa mas em desuso
         if( newKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
+
+        // Ordena quantidade de cartas segundo tipo primitivo
+        cardsArray = card.deck.format.call( { cards: cardsArray } ).cards;
 
         // Atualiza quantidade de cartas da nova seção da carta alvo
         newSection.bitmap.text = cardsArray.length.toString();

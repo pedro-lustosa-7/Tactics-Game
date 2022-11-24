@@ -42,37 +42,68 @@ import * as m from '../../../../modules.js';
         // Texto para ícone do menu de configurações
         configIcon: 'Configurações',
         // Texto para ícone de jogadas
-        getRostrumMoves: ( parity ) =>
-          m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
-          ' de fontes controláveis',
+        getRostrumMoves: function ( parity ) {
+          return m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
+                 ' de fontes controláveis';
+        },
         // Texto sobre quantidade de jogadas concluídas
-        getFinishedMoves: ( moves ) =>
-          'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        getFinishedMoves: function ( moves ) {
+          return 'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+        },
         // Texto sobre quantidade de jogadas não concluídas
-        getUnfinishedMoves: ( moves ) =>
-          'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        getUnfinishedMoves: function ( moves ) {
+          return 'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+        },
         // Texto para ícones de quantidade de cartas por estado de atividade e uso
-        getCardsByActivityDescription: ( activity, usage, parity ) =>
-          'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
-          m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        getCardsByActivityDescription: function ( activity, usage, parity ) {
+          return 'Cartas de baralho ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
+                 m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+        },
         // Texto sobre quantidade de cartas por estado de atividade e uso
-        getCardsByActivityValue: ( cards ) =>
-          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full }\n`, '' ),
+        getCardsByActivityValue: function ( cards ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Itera por propriedades alvo
+          for( let key of [ 'beings', 'items', 'spells' ] ) {
+            // Identificadores
+            let targetCards = cards[ key ];
+
+            // Caso não haja cartas alvo, avança para próxima iteração
+            if( !targetCards.length ) continue;
+
+            // Atualiza texto suspenso com quantidade de cartas alvo passada
+            hoverText += `${ targetCards.length } ${ m.languages.keywords.getPrimitiveType( key, { plural: targetCards.length != 1 } ) }:\n`;
+
+            // Lista designações completas das cartas alvo
+            hoverText += targetCards.reduce( ( accumulator, current ) => accumulator += `  ${ current.content.designation.full }\n`, '' );
+
+            // Adiciona divisão entre categorias de cartas alvo
+            hoverText += '\n';
+          }
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
         // Texto para ícones de quantidade de cartas por estado de preparo
-        getCardsByReadinessDescription: ( readiness, parity ) =>
-          'Cartas controláveis ' + m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' ' +
-          m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        getCardsByReadinessDescription: function ( readiness, parity ) {
+          return 'Cartas controláveis ' + m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' ' +
+                 m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+        },
         // Texto sobre quantidade de cartas por estado de preparo
-        getCardsByReadinessValue: ( cards ) =>
-          cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (Em ${ current.slot.name })\n`, '' ),
+        getCardsByReadinessValue: function ( cards ) {
+          return cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (Em ${ current.slot.name })\n`, '' );
+        },
         // Texto para ícone de pontos de destino de dado jogador
-        getFatePointsDescription: ( parity ) =>
-          m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).slice( 1 ).toLowerCase() + ' ' +
-          m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        getFatePointsDescription: function ( parity ) {
+          return m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).slice( 1 ).toLowerCase() +
+                 ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+        },
         // Texto sobre quantidade de pontos de destino de dado jogador
-        getFatePointsValue: ( currentFate ) =>
-          `Pontos transitivos: ${ currentFate.transitive }\n` +
-          `Pontos intransitivos: ${ currentFate.intransitive }`
+        getFatePointsValue: function ( currentFate ) {
+          return `Pontos transitivos: ${ currentFate.transitive }\n` +
+                 `Pontos intransitivos: ${ currentFate.intransitive }`;
+        }
       };
     }
 

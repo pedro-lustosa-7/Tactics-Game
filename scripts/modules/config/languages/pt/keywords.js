@@ -83,15 +83,21 @@ import * as m from '../../../../modules.js';
     keywords.getPrimitiveType = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'creature':
-        case 'creatures':
-          return config.plural ? 'Criaturas' : 'Criatura';
+        case 'being':
+        case 'beings':
+          return config.plural ? 'Entes' : 'Ente';
         case 'item':
         case 'items':
           return config.plural ? 'Equipamentos' : 'Equipamento';
         case 'spell':
         case 'spells':
           return config.plural ? 'Magias' : 'Magia';
+        case 'creature':
+        case 'creatures':
+          return config.plural ? 'Criaturas' : 'Criatura';
+        case 'asset':
+        case 'assets':
+          return config.plural ? 'Ativos' : 'Ativo';
         default:
           return m.languages.defaultFallback;
       }

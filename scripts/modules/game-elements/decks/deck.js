@@ -268,9 +268,12 @@ defineProperties: {
 
     /// Formata baralho
     deck.format = function () {
+      // Identificadores
+      var { cards } = this;
+
       // Ordena posição de cartas no baralho
-      arrangeCards: {
-        this.cards.sort( function ( a, b ) {
+      sortCards: {
+        cards.sort( function ( a, b ) {
           // Identificadores
           var cardValues = [];
 
@@ -282,7 +285,7 @@ defineProperties: {
             cardValue +=
               card.content.stats?.command ? '1' :
               card instanceof m.Being     ? '2' :
-              card instanceof m.Item ? '3' :
+              card instanceof m.Item      ? '3' :
               card instanceof m.Spell     ? '4' : '0';
 
             // Por tipo derivado
@@ -334,9 +337,6 @@ defineProperties: {
 
       // Define arranjos de cartas do baralho segundo seu tipo primitivo
       segmentCards: {
-        // Identificadores
-        var cards = this.cards;
-
         // Definição dos entes
         cards.beings = cards.filter( card => card instanceof m.Being );
 
