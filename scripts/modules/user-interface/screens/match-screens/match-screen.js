@@ -51,6 +51,9 @@ defineProperties: {
     /// Partida
     matchScreen.match = null;
 
+    /// Cronômetros
+    matchScreen.timers = {};
+
     /// Sai da tela atual
     matchScreen.exit = function ( event ) {
       // Valida execução da função se via evento de teclado
@@ -507,6 +510,15 @@ defineProperties: {
 
     /// Seção par
     infoBarSections.even = infoBar.addChild( new PIXI.Container() );
+
+    // Atribuição de propriedades de 'timers'
+    let timers = matchScreen.timers;
+
+    /// Cronômetro do jogador ímpar
+    timers.odd = null;
+
+    /// Cronômetro do jogador par
+    timers.even = null;
   }
 }
 
@@ -522,7 +534,7 @@ Object.defineProperties( MatchScreen, {
   setupScreenEntering: {
     value: function () {
       // Identificadores
-      var { infoBar } = this,
+      var { infoBar, timers } = this,
           gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
             decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
           } ),
@@ -926,6 +938,58 @@ Object.defineProperties( MatchScreen, {
 
       // Inicia partida
       gameMatch.begin();
+
+      // Monta cronômetros
+      buildTimers: {
+        // Identificadores
+        let screenMarginY = this.height - ( field.height + infoBar.height ),
+            barWidth = this.height - infoBar.height - m.Field.paddingY * 2 - field.grids.odd.height - field.grids.even.height - screenMarginY - 40,
+            barHeight = ( this.width - field.width - pools.odd.width - pools.even.width ) / 2 - 2;
+
+        // Montagem dos cronômetros
+
+        /// Do jogador ímpar
+        timers.odd = this.addChild( new m.AutomaticProgressBar( {
+          name: 'odd-timer',
+          startDegree: 1,
+          styleData: {
+            barWidth: barWidth,
+            barHeight: barHeight,
+            barFillColor: m.data.colors.red
+          }
+        } ) );
+
+        /// Do jogador par
+        timers.even = this.addChild( new m.AutomaticProgressBar( {
+          name: 'even-timer',
+          startDegree: 1,
+          styleData: {
+            barWidth: barWidth,
+            barHeight: barHeight,
+            barFillColor: m.data.colors.red
+          }
+        } ) );
+
+        // Aplica aos cronômetros configurações em comum
+        for( let timer of [ timers.odd, timers.even ] ) {
+          // Rotação
+          timer.angle = 90;
+
+          // Posicionamento vertical
+          timer.y = field.y + field.height * .5 - timer.width * .5;
+
+          // Interatividade
+          timer.interactive = true;
+        }
+
+        // Posiciona horizontalmente cronômetros
+
+        /// Ímpar
+        timers.odd.x = pools.odd.x + pools.odd.width + timers.even.height;
+
+        /// Par
+        timers.even.x = this.width - pools.even.width - timers.even.height;
+      }
 
       // Monta menu de configurações
       buildConfigMenu: {

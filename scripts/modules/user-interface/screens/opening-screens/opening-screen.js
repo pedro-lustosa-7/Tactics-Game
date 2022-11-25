@@ -312,19 +312,21 @@ Object.defineProperties( OpeningScreen, {
       // Identificadores
       var modalTexts = m.languages.components.audioModal(),
           audioContainer = new PIXI.Container(),
-          soundTrackBar = audioContainer.addChild( new m.ProgressBar( {
+          soundTrackBar = audioContainer.addChild( new m.ManualProgressBar( {
             name: 'sound-tracks',
             caption: modalTexts.soundTracks,
             startDegree: Object.values( m.assets.audios.soundTracks )[0].volume,
             action: ( currentDegree ) => Object.values( m.assets.audios.soundTracks ).forEach( audio => audio.volume = currentDegree ),
-            isToShowDegree: true
+            isToShowDegree: true,
+            styleData: { barBorderRadius: 10 }
           } ) ),
-          soundEffectBar = audioContainer.addChild( new m.ProgressBar( {
+          soundEffectBar = audioContainer.addChild( new m.ManualProgressBar( {
             name: 'sound-effects',
             caption: modalTexts.soundEffects,
             startDegree: Object.values( m.assets.audios.soundEffects )[0].volume,
             action: ( currentDegree ) => Object.values( m.assets.audios.soundEffects ).forEach( audio => audio.volume = currentDegree ),
-            isToShowDegree: true
+            isToShowDegree: true,
+            styleData: { barBorderRadius: 10 }
           } ) );
 
       // Ajusta posicionamento do contedor de efeitos sonoros

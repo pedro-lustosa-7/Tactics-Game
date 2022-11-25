@@ -50,7 +50,9 @@ import './modules/config/languages/pt/snippets.js';
 export { noticeBar } from './modules/user-interface/components/bars/notice-bar.js';
 export { RemovableBar } from './modules/user-interface/components/bars/removable-bar.js';
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
-export { ProgressBar } from './modules/user-interface/components/bars/progress-bar.js';
+export { ProgressBar } from './modules/user-interface/components/bars/progress-bars/progress-bar.js';
+export { ManualProgressBar } from './modules/user-interface/components/bars/progress-bars/manual-progress-bars/manual-progress-bar.js';
+export { AutomaticProgressBar } from './modules/user-interface/components/bars/progress-bars/automatic-progress-bars/automatic-progress-bar.js';
 
 ///// Listas
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
