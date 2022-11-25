@@ -51,7 +51,11 @@ defineProperties: {
 
     // Inicia o Pixi
     app.pixi = new PIXI.Application( {
-      view: app.view, width: app.defaultViewSize.width, height: app.defaultViewSize.height, resolution: window.devicePixelRatio, antialias: true
+      view: app.view,
+      width: app.defaultViewSize.width,
+      height: app.defaultViewSize.height,
+      resolution: window.devicePixelRatio,
+      antialias: true
     } );
 
     // Define largura e altura máximas do canvas
@@ -73,7 +77,8 @@ defineProperties: {
     m.noticeBar.init();
 
     // Caso ambiente do jogo seja o de desenvolvimento, concede acesso global a dados de configurações
-    if( app.isInDevelopment ) [ window.gameApp, window.gameData, window.gameAssets, window.gameEvents ] = [ app, m.data, m.assets, m.events ];
+    if( app.isInDevelopment )
+      [ window.gameApp, window.gameData, window.gameAssets, window.gameEvents, window.gameLanguage ] = [ app, m.data, m.assets, m.events, m.languages ];
 
     // Renderiza primeira tela do jogo
     return m.GameScreen.begin();
@@ -82,10 +87,8 @@ defineProperties: {
   // Ajusta tamanho do canvas
   app.adjustViewSize = function () {
     // A partir da relação entre a proporção da janela e do canvas, determina uma medida deste para ser igual a da janela e ajusta sua outra proporcionalmente
-    if( window.innerWidth / window.innerHeight > app.view.width / app.view.height )
-      [ app.view.style.width, app.view.style.height ] = [ 'auto', '100vh' ]
-    else
-      [ app.view.style.width, app.view.style.height ] = [ '100vw', 'auto' ];
+    [ app.view.style.width, app.view.style.height ] = window.innerWidth / window.innerHeight > app.view.width / app.view.height ?
+                                                      [ 'auto', '100vh' ] : [ '100vw', 'auto' ];
   }
 
   // Mostra texto suspenso de elemento alvo
