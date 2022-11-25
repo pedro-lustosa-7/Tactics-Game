@@ -45,8 +45,8 @@ export const ProgressBar = function ( config = {} ) {
     // Identificadores
     let { caption: barCaption } = this;
 
-    // Renderização inicial da barra, e definição de seu grau de progresso
-    barBody.draw( startDegree * this.styleData.barWidth ).setDegree( startDegree );
+    // Renderização inicial da barra
+    barBody.draw( startDegree * this.styleData.barWidth );
 
     // Caso haja um título, ajusta posição vertical do contedor da barra
     if( barCaption ) barContainer.y = barCaption.y + barCaption.height + 8;
@@ -94,13 +94,16 @@ defineProperties: {
     bar.isToShowDegree = false;
 
     /// Renderiza corpo da barra de progresso
-    bar.draw = function( fillWidth = 0 ) {
+    bar.draw = function( fillWidth = 0, newDegree ) {
       // Identificadores
       var { barWidth, barHeight, barFillColor, barEmptyColor, barBorderColor, barBorderRadius } = component.styleData,
           borderSize = 1;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( fillWidth >= 0 && fillWidth <= barWidth );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( fillWidth >= 0 && fillWidth <= barWidth );
+        m.oAssert( newDegree >= 0 && newDegree <= 1 || typeof newDegree == 'undefined' );
+      }
 
       // Limpa renderização atual da barra
       this.clear();
@@ -139,6 +142,12 @@ defineProperties: {
 
       //// Encerramento
       this.endFill();
+
+      // Caso novo grau de progresso não tenha sido passado, define-o de modo que corresponda com área preenchida da barra
+      newDegree ??= fillWidth / barWidth;
+
+      // Atualiza grau de progresso da barra
+      this.setDegree( newDegree );
 
       // Retorna barra
       return this;

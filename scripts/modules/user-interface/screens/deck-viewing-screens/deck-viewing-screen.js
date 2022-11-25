@@ -648,7 +648,7 @@ Object.defineProperties( DeckViewingScreen, {
 
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
-        for( let key of [ 'decksTable', 'infoContainer', 'utils' ] ) window[ key ] = null;
+        for( let key of [ 'decksTable', 'infoContainer', 'utils' ] ) delete window[ key ];
     }
   },
   // Monta botão de edição do baralho selecionado

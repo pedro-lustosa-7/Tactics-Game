@@ -40,7 +40,7 @@ export const ManualProgressBar = function ( config = {} ) {
     let fillWidth = startDegree * ( barBody.rightOffset - barBody.leftOffset ) + barBody.leftOffset;
 
     // Renderiza novamente barra, para que leve em consideração limites de renderização
-    barBody.draw( fillWidth );
+    barBody.draw( fillWidth, barBody.degree );
 
     // Posiciona botão
     barButton.position.set( Math.max( Math.min( barBody.x + fillWidth, barBody.rightOffset ), barBody.leftOffset ), barButton.height * .5 );
@@ -111,8 +111,8 @@ defineProperties: {
       // Atualiza posição horizontal do botão
       this.button.x = Math.max( Math.min( this.bar.x + fillWidth, rightOffset ), leftOffset );
 
-      // Atualiza renderização do corpo da barra de progresso, e então atualiza seu grau de progresso
-      return this.bar.draw( fillWidth ).setDegree( ( this.button.x - leftOffset ) / ( rightOffset - leftOffset ) );
+      // Atualiza renderização do corpo da barra de progresso
+      return this.bar.draw( fillWidth, ( this.button.x - leftOffset ) / ( rightOffset - leftOffset ) );
     }
 
     // Atribuição de propriedades de 'container.bar'

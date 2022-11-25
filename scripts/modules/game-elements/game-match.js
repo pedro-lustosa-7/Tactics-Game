@@ -1458,7 +1458,8 @@ defineProperties: {
       if( GameMatch.current?.flow != this ) return false;
 
       // Identificadores
-      var requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
+      var parityTimer = m.GameScreen.current.timers[ this.parity.parity ],
+          requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
 
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
@@ -1472,6 +1473,9 @@ defineProperties: {
       // Indica que fluxo não está suspenso
       this.isSuspended = false;
 
+      // Caso cronômetros já existam, inativa o da paridade atual, quando ativo
+      if( parityTimer ) m.GameScreen.current.timers.inactivate( parityTimer );
+
       // Avança fluxo para próxima paridade
       return this.parity.parent.progress();
     }
@@ -1481,11 +1485,17 @@ defineProperties: {
       // Não executa função caso fluxo já esteja suspenso
       if( this.isSuspended ) return false;
 
+      // Identificadores
+      var parityTimer = m.GameScreen.current.timers[ this.parity.parity ];
+
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
 
       // Indica que fluxo está suspenso
       this.isSuspended = true;
+
+      // Caso cronômetros já existam, ativa cronômetro da paridade atual, quando inativo
+      if( parityTimer ) m.GameScreen.current.timers.activate( parityTimer );
 
       // Caso cronômetro para avanço do fluxo esteja habilitado, avança-o após chegar ao fim
       if( this.moveTimer ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), this.moveTimer );

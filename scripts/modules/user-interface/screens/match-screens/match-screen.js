@@ -519,6 +519,42 @@ defineProperties: {
 
     /// Cronômetro do jogador par
     timers.even = null;
+
+    /// Ativa cronômetro alvo
+    timers.activate = function ( timer ) {
+      // Não executa função caso cronômetro já esteja ativo
+      if( timer.isActive ) return;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].some( parity => timer == timers[ parity ] ) );
+
+      // Preenche cronômetro completamente
+      timer.container.bar.draw( timer.styleData.barWidth );
+
+      // Sinaliza que cronômetro está ativo
+      timer.isActive = true;
+
+      // Retorna cronômetro
+      return timer;
+    }
+
+    /// Inativa cronômetro alvo
+    timers.inactivate = function ( timer ) {
+      // Não executa função caso cronômetro já esteja inativo
+      if( !timer.isActive ) return;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].some( parity => timer == timers[ parity ] ) );
+
+      // Esvazia cronômetro completamente
+      timer.container.bar.draw( 0 );
+
+      // Sinaliza que cronômetro está inativo
+      timer.isActive = false;
+
+      // Retorna cronômetro
+      return timer;
+    }
   }
 }
 
@@ -943,7 +979,7 @@ Object.defineProperties( MatchScreen, {
       buildTimers: {
         // Identificadores
         let screenMarginY = this.height - ( field.height + infoBar.height ),
-            barWidth = this.height - infoBar.height - m.Field.paddingY * 2 - field.grids.odd.height - field.grids.even.height - screenMarginY - 40,
+            barWidth = this.height - infoBar.height - m.Field.paddingY * 2 - field.grids.odd.height - field.grids.even.height - screenMarginY - 80,
             barHeight = ( this.width - field.width - pools.odd.width - pools.even.width ) / 2 - 2;
 
         // Montagem dos cronômetros
@@ -951,22 +987,22 @@ Object.defineProperties( MatchScreen, {
         /// Do jogador ímpar
         timers.odd = this.addChild( new m.AutomaticProgressBar( {
           name: 'odd-timer',
-          startDegree: 1,
+          startDegree: 0,
           styleData: {
             barWidth: barWidth,
             barHeight: barHeight,
-            barFillColor: m.data.colors.red
+            barFillColor: m.data.colors.lightGreen
           }
         } ) );
 
         /// Do jogador par
         timers.even = this.addChild( new m.AutomaticProgressBar( {
           name: 'even-timer',
-          startDegree: 1,
+          startDegree: 0,
           styleData: {
             barWidth: barWidth,
             barHeight: barHeight,
-            barFillColor: m.data.colors.red
+            barFillColor: m.data.colors.lightGreen
           }
         } ) );
 
@@ -989,6 +1025,9 @@ Object.defineProperties( MatchScreen, {
 
         /// Par
         timers.even.x = this.width - pools.even.width - timers.even.height;
+
+        // Ativa cronômetro da paridade atual
+        timers.activate( timers[ matchFlow.parity.parity ] );
       }
 
       // Monta menu de configurações
@@ -1088,8 +1127,8 @@ Object.defineProperties( MatchScreen, {
         [ window.gameMatch, window.matchPlayers, window.matchDecks, window.matchFlow, window.field, window.pools ] =
         [ gameMatch, matchPlayers, matchDecks, matchFlow, field, pools ];
 
-        // Outras variáveis
-        window.infoBar = this.infoBar;
+        // Variáveis da tela
+        [ window.infoBar, window.timers ] = [ this.infoBar, this.timers ];
       }
     }
   },
@@ -1109,7 +1148,7 @@ Object.defineProperties( MatchScreen, {
 
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
-        for( let key of [ 'gameMatch', 'matchPlayers', 'matchDecks', 'matchFlow', 'field', 'pools', 'infoBar' ] ) window[ key ] = null;
+        for( let key of [ 'gameMatch', 'matchPlayers', 'matchDecks', 'matchFlow', 'field', 'pools', 'infoBar', 'timers' ] ) delete window[ key ];
 
       // Encerra partida atual, caso exista
       this.match?.end();
