@@ -39,6 +39,14 @@ export const ManualProgressBar = function ( config = {} ) {
     // Captura preenchimento ajustado da barra
     let fillWidth = startDegree * ( barBody.rightOffset - barBody.leftOffset ) + barBody.leftOffset;
 
+    // Ajusta largura do preenchimento para que esteja dentro dos limites de sua barra
+
+    /// Limite esquerdo
+    if( fillWidth <= barBody.leftOffset ) fillWidth = 0;
+
+    /// Limite direito
+    if( fillWidth >= barBody.rightOffset ) fillWidth = this.styleData.barWidth;
+
     // Renderiza novamente barra, para que leve em consideração limites de renderização
     barBody.draw( fillWidth, barBody.degree );
 
