@@ -13,10 +13,10 @@ import * as m from '../../../../modules.js';
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'deck-set-limit-reached':
-        return 'You have reached the limit of decks you can build. To build a new deck, you must first remove a current deck of yours.';
+        return 'You have reached the limit of decks you can have. To build a new deck, you must first remove a current deck of yours.';
       case 'assign-mana-cost': {
         // Identificadores
-        let modalText = 'Assign the mana for the spell channeling';
+        let modalText = 'Assign the mana for the spell\'s channeling';
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
         if( config.polarityBurden ) modalText += ', disregarding the polarity burden';
@@ -31,9 +31,9 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `With the polarity burden, ${ config.manaPoints } mana points will be spent. Do you still wish to commit the action?`;
+        return `${ config.manaPoints } mana points will be spent taking into account the polarity burden. Do you still want to commit the action?`;
       case 'assign-mana-to-absorb':
-        return 'Set the mana to be absorbed.';
+        return 'Assign the mana to be absorbed.';
       case 'assign-mana-to-absorb-placeholder':
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
       case 'select-embedded-item':
@@ -57,18 +57,18 @@ import * as m from '../../../../modules.js';
 
           // Ajusta texto de confirmação
           confirmationText +=
-            `${ coinsNumber } coins to spend with ${ ( cardsNumber == 1 ? '' : 'up to ' ) + cardsNumber + ( cardsNumber == 1 ? ' card' : ' cards' ) } in the ` +
-            `${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } and `;
+            `${ coinsNumber } coins in the ${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } to spend with ` +
+            `${ ( cardsNumber == 1 ? '' : 'up to ' ) + cardsNumber + ( cardsNumber == 1 ? ' card' : ' cards' ) } and `;
         }
 
         // Ajusta final do texto de confirmação
-        confirmationText = confirmationText.replace( / and $/, `. Do you really want to finish ${ isNewDeck ? 'building' : 'editing' } the deck set?` );
+        confirmationText = confirmationText.replace( / and $/, `. Do you really want to finish?` );
 
         // Retorna texto de confirmação
         return confirmationText;
       };
       case 'name-deck-set':
-        return `Set the name of this ${ config.isDeckSet ? 'deck set' : 'deck' }.`;
+        return `Name this ${ config.isDeckSet ? 'deck set' : 'deck' }.`;
       case 'name-deck-set-placeholder':
         return `Latin letters and digits only`;
       case 'deck-set-saved': {
@@ -83,7 +83,7 @@ import * as m from '../../../../modules.js';
         return modalText;
       };
       case 'alert-deck-set-editing':
-        return 'When saving the edition of a deck, its match statistics are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
+        return 'When saving the edition of a deck, its statistics about matches are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
       case 'confirm-deck-set-removal':
         return 'Do you really want to remove this deck from your built decks?';
       default:
@@ -312,19 +312,19 @@ import * as m from '../../../../modules.js';
       case 'choose-target-card':
         return 'Choose the target card, with a double click.';
       case 'choose-target-card-slot':
-        return 'Choose the target card slot, with a double click and holding down "Ctrl".';
+        return 'Choose the target card slot, with a double click while holding down "Ctrl".';
       case 'choose-target-item':
         return 'Choose the target item, with a double click.';
       case 'choose-target-spell':
         return 'Choose the target spell, with a double click.';
       case 'choose-target-for-spell':
-        return 'Choose the spell\'s target, with a double click and, for card slots, holding down "Ctrl".';
+        return 'Choose the spell\'s target, with a double click, and for card slots while holding down "Ctrl".';
       case 'choose-target-item-or-committer':
         return 'Choose the target item or – for embedded items – the committer, with a double click.';
       case 'choose-new-owner':
         return 'Choose the new owner of the target item, with a double click.';
-      case 'choose-target-for-summon':
-        return 'Choose the card slot for the summoning, with a double click and holding down "Ctrl".';
+      case 'choose-card-slot-for-token':
+        return 'Choose the token\'s card slot, with a double click while holding down "Ctrl".';
       case 'choose-target-for-golem':
         return 'Choose the troop to be ended for the summoning, with a double click.';
     }

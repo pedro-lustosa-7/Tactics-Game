@@ -13,7 +13,7 @@ import * as m from '../../../../modules.js';
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'deck-set-limit-reached':
-        return 'Alcançaste o limite de baralhos montados. Para montares um baralho novo, antes deves remover um baralho atual teu.';
+        return 'Alcançaste o limite de baralhos montados. Para montares um baralho novo, deves primeiro remover um baralho atual teu.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Atribui o mana para a canalização da magia';
@@ -31,9 +31,9 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `O mana gasto será de ${ config.manaPoints } pontos com o ônus de polaridade. Ainda desejas acionar a ação?`;
+        return `Serão gastos ${ config.manaPoints } pontos de mana considerando o ônus de polaridade. Ainda desejas acionar a ação?`;
       case 'assign-mana-to-absorb':
-        return 'Define o mana a ser absorvido.';
+        return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
       case 'select-embedded-item':
@@ -57,8 +57,8 @@ import * as m from '../../../../modules.js';
 
           // Ajusta texto de confirmação
           confirmationText +=
-            `${ coinsNumber } moedas para gastar com ${ ( cardsNumber == 1 ? '' : 'até ' ) + cardsNumber + ( cardsNumber == 1 ? ' carta' : ' cartas' ) } no ` +
-            `${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } e `;
+            `${ coinsNumber } moedas no ${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } para gastar com ` +
+            `${ ( cardsNumber == 1 ? '' : 'até ' ) + cardsNumber + ( cardsNumber == 1 ? ' carta' : ' cartas' ) } e `;
         }
 
         // Ajusta final do texto de confirmação
@@ -68,7 +68,7 @@ import * as m from '../../../../modules.js';
         return confirmationText;
       };
       case 'name-deck-set':
-        return `Define o nome deste ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
+        return `Nomeia este ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
       case 'name-deck-set-placeholder':
         return `Apenas letras latinas e dígitos`;
       case 'deck-set-saved': {
@@ -323,8 +323,8 @@ import * as m from '../../../../modules.js';
         return 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.';
       case 'choose-new-owner':
         return 'Escolhe o novo dono do equipamento alvo, com um duplo clique.';
-      case 'choose-target-for-summon':
-        return 'Escolhe a casa para a convocação, com um duplo clique e pressionando "Ctrl".';
+      case 'choose-card-slot-for-token':
+        return 'Escolhe a casa da ficha, com um duplo clique e pressionando "Ctrl".';
       case 'choose-target-for-golem':
         return 'Escolhe a tropa a ser findada para a convocação, com um duplo clique.';
     }
