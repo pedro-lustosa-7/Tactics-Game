@@ -40,7 +40,7 @@ defineProperties: {
 
         // Notifica usuário caso um erro tenha ocorrido na requisição
         request.addEventListener( 'error', () => m.noticeBar.show(
-          languages.notices.getNoticeBarText( 'failed-request' ), 'lifted'
+          languages.notices.getMiscText( 'failed-request' ), 'lifted'
         ) );
 
         // Após conclusão da requisição, recarrega página

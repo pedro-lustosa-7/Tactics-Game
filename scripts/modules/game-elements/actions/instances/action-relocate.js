@@ -63,7 +63,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-card-slot' ),
+        barText: m.languages.notices.getChoiceText( 'choose-target-card-slot' ),
         cancelAction: this.cancel.bind( this )
       } );
 

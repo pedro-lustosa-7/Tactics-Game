@@ -1466,9 +1466,7 @@ defineProperties: {
 
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
       if( requiredMove )
-        return m.noticeBar.show(
-          requiredMove.requiredMessage || m.languages.notices.getNoticeBarText( 'finish-required-move' )
-        );
+        return m.noticeBar.show( requiredMove.requiredMessage || m.languages.notices.getFlowText( 'finish-required-move' ) );
 
       // Indica que fluxo não está suspenso
       this.isSuspended = false;
@@ -1528,7 +1526,7 @@ defineProperties: {
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
         // Notifica usuário que fluxo foi liberado ou suspenso
-        m.noticeBar.show( m.languages.notices.getNoticeBarText( wasSuspended ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );
+        m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );
       }
       // Para caso operação com fluxo não tenha sido realizada com sucesso
       else {
@@ -1537,7 +1535,7 @@ defineProperties: {
 
         // Caso uma mensagem sobre impedimento da operação desejada ainda não tenha sido enviada ao usuário, lança mensagem genérica
         if( operationResult === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( wasSuspended ? 'flow-release-failure' : 'flow-suspension-failure' ) );
+          m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-release-failure' : 'flow-suspension-failure' ) );
       }
     }
 

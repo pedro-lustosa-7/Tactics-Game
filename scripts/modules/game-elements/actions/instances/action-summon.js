@@ -50,7 +50,7 @@ defineProperties: {
     action.execute = function * () {
       // Identificadores
       var { committer, token } = this,
-          barText = m.languages.notices.getMiscText( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
+          barText = m.languages.notices.getChoiceText( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
 
       // Validação
       if( m.app.isInDevelopment ) {

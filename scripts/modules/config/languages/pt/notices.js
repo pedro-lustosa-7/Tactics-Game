@@ -95,20 +95,6 @@ import * as m from '../../../../modules.js';
   notices.getNoticeBarText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'failed-request':
-        return 'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
-      case 'finish-required-move':
-        return 'Tens 1 ou mais jogadas obrigatórias para concluir.';
-      case 'must-deploy-commander':
-        return 'Deves mobilizar teu comandante.';
-      case 'flow-released':
-        return 'Fluxo liberado.';
-      case 'flow-suspended':
-        return 'Fluxo suspenso.';
-      case 'flow-release-failure':
-        return 'O fluxo não pôde ser liberado.';
-      case 'flow-suspension-failure':
-        return 'O fluxo não pôde ser suspenso.';
       case 'invalid-target':
         return 'O alvo escolhido é inválido.';
       case 'target-must-be-player-component':
@@ -270,45 +256,15 @@ import * as m from '../../../../modules.js';
         return 'O vinculante já alcançou seu limite de magias vinculadas.';
       case 'garment-weight-must-be-distinct':
         return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
-      case 'action-no-longer-valid': {
-        // Identificadores
-        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
-            committerName = config.action.committer.content.designation.title,
-            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
-
-        return `A ação "${ actionName }" de ${ committerName } (Em ${ slotName }) foi impedida, por não ser mais válida.`;
-      }
-      case 'deck-building-no-card-to-filter':
-        return 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.';
-      case 'deck-building-no-active-deck':
-        return 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.';
-      case 'deck-building-over-max-cards':
-        return 'O baralho alvo já alcançou sua quantidade máxima de cartas.';
-      case 'deck-building-over-max-coins':
-        return 'O preço dessa carta está acima da quantidade de moedas ainda disponível para uso no baralho alvo.';
-      case 'deck-building-over-availability':
-        return 'Essa carta já atingiu seu limite de disponibilidade.';
-      case 'deck-building-command-invalid':
-        return 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.';
-      case 'deck-building-no-commander-removal':
-        return 'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".';
-      case 'deck-editing-no-commander-removal':
-        return 'Não podes remover o comandante de um baralho em edição.';
-      case 'deck-viewing-no-selected-row':
-        return 'Não há uma fileira selecionada para sofrer essa operação.';
       default:
         return m.languages.defaultFallback;
     }
   }
 
-  // Para notificações gerais
-  notices.getMiscText = function ( textName, config = {} ) {
+  // Para notificações sobre escolhas
+  notices.getChoiceText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'small-screen':
-        return 'Este jogo requer um dispositivo com ao menos 1280 píxeis de largura e 640 píxeis de altura disponíveis.';
-      case 'no-webgl':
-        return 'Este jogo requer um navegador que suporte WebGL.';
       case 'choose-target-card':
         return 'Escolhe a carta alvo, com um duplo clique.';
       case 'choose-target-card-slot':
@@ -327,6 +283,79 @@ import * as m from '../../../../modules.js';
         return 'Escolhe a casa da ficha, com um duplo clique e pressionando "Ctrl".';
       case 'choose-target-for-golem':
         return 'Escolhe a tropa a ser findada para a convocação, com um duplo clique.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações sobre montagens e validações de baralhos
+  notices.getDeckText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'deck-building-no-card-to-filter':
+        return 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.';
+      case 'deck-building-no-active-deck':
+        return 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.';
+      case 'deck-building-over-max-cards':
+        return 'O baralho alvo já alcançou sua quantidade máxima de cartas.';
+      case 'deck-building-over-max-coins':
+        return 'O preço dessa carta está acima da quantidade de moedas disponível no baralho alvo.';
+      case 'deck-building-over-availability':
+        return 'Essa carta já atingiu seu limite de disponibilidade.';
+      case 'deck-building-command-invalid':
+        return 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.';
+      case 'deck-building-no-commander-removal':
+        return 'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".';
+      case 'deck-editing-no-commander-removal':
+        return 'Não podes remover o comandante de um baralho já montado.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações sobre o fluxo e jogadas obrigatórias
+  notices.getFlowText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'flow-released':
+        return 'Fluxo liberado.';
+      case 'flow-suspended':
+        return 'Fluxo suspenso.';
+      case 'flow-release-failure':
+        return 'O fluxo não pôde ser liberado.';
+      case 'flow-suspension-failure':
+        return 'O fluxo não pôde ser suspenso.';
+      case 'finish-required-move':
+        return 'Tens 1 ou mais jogadas obrigatórias para concluir.';
+      case 'must-deploy-commander':
+        return 'Deves mobilizar teu comandante.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações diversas
+  notices.getMiscText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'failed-request':
+        return 'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
+      case 'small-screen':
+        return 'Este jogo requer um dispositivo com ao menos 1280 píxeis de largura e 640 píxeis de altura disponíveis.';
+      case 'no-webgl':
+        return 'Este jogo requer um navegador que suporte WebGL.';
+      case 'action-no-longer-valid': {
+        // Identificadores
+        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committerName = config.action.committer.content.designation.title,
+            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
+
+        return `A ação "${ actionName }" de ${ committerName } (Em ${ slotName }) foi impedida, por não ser mais válida.`;
+      }
+      case 'deck-viewing-no-selected-row':
+        return 'Não há uma fileira selecionada para sofrer essa operação.';
+      default:
+        return m.languages.defaultFallback;
     }
   }
 } )();

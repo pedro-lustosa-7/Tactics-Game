@@ -58,7 +58,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção do equipamento alvo
       let itemBar = new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-item' ),
+        barText: m.languages.notices.getChoiceText( 'choose-target-item' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -71,7 +71,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de novo dono do equipamento, e interrompe execução da função para sua seleção
       yield new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-new-owner' ),
+        barText: m.languages.notices.getChoiceText( 'choose-new-owner' ),
         cancelAction: this.cancel.bind( this )
       } );
 

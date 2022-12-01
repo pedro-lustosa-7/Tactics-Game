@@ -63,7 +63,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       let actionTargetBar = new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-spell' ),
+        barText: m.languages.notices.getChoiceText( 'choose-target-spell' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -81,7 +81,7 @@ defineProperties: {
         // Monta barra sobre notificação de seleção do alvo da magia
         let spellTargetBar = new m.RemovableBar( {
           name: this.name,
-          barText: m.languages.notices.getMiscText( 'choose-target-for-spell' ),
+          barText: m.languages.notices.getChoiceText( 'choose-target-for-spell' ),
           cancelAction: this.cancel.bind( this )
         } );
 

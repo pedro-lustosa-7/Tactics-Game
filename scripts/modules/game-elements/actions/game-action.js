@@ -183,7 +183,7 @@ defineProperties: {
       // Se revalidada, para caso ação não seja mais válida
       if( this.revalidate && !this.revalidate() ) {
         // Notifica usuário sobre ação a ser impedida
-        m.noticeBar.show( m.languages.notices.getNoticeBarText( 'action-no-longer-valid', { action: this } ) );
+        m.noticeBar.show( m.languages.notices.getMiscText( 'action-no-longer-valid', { action: this } ) );
 
         // Impede ação
         return this.complete( 'prevent' );

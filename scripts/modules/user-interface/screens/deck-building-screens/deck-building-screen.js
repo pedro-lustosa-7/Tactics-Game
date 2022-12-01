@@ -215,23 +215,23 @@ defineProperties: {
 
         // Notifica usuário sobre necessidade de definir o baralho ativo
         if( !validation )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-active-deck' ), 'lifted' );
+          m.noticeBar.show( m.languages.notices.getDeckText( 'deck-building-no-active-deck' ), 'lifted' );
 
         // Notifica usuário sobre quantidade máxima de cartas alcançada
         else if( validation.maxDeckCards === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-cards' ), 'lifted' );
+          m.noticeBar.show( m.languages.notices.getDeckText( 'deck-building-over-max-cards' ), 'lifted' );
 
         // Notifica usuário sobre quantidade insuficiente de moedas
         else if( validation.maxCoinsSpent === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-coins' ), 'lifted' );
+          m.noticeBar.show( m.languages.notices.getDeckText( 'deck-building-over-max-coins' ), 'lifted' );
 
         // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
         else if( validation.maxSameCards === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-availability' ), 'lifted' );
+          m.noticeBar.show( m.languages.notices.getDeckText( 'deck-building-over-availability' ), 'lifted' );
 
         // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
         else if( validation.maxCommandCards === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-command-invalid' ), 'lifted' );
+          m.noticeBar.show( m.languages.notices.getDeckText( 'deck-building-command-invalid' ), 'lifted' );
 
         // Encerra função
         return false;
@@ -267,7 +267,7 @@ defineProperties: {
       // Para caso carta alvo seja a de comandante
       if( targetCard.content.stats.command ) {
         // Define mensagem sobre ação negada
-        let denyMessage = m.languages.notices.getNoticeBarText(
+        let denyMessage = m.languages.notices.getDeckText(
           deckBuildingScreen.isToEdit ? 'deck-editing-no-commander-removal' : 'deck-building-no-commander-removal'
         );
 
@@ -498,7 +498,7 @@ defineProperties: {
       if( !targetFilter.isBlocked || targetFilter.targetCards.length ) return false;
 
       // Notificação para usuário
-      m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-card-to-filter' ), 'lifted' );
+      m.noticeBar.show( m.languages.notices.getDeckText( 'deck-building-no-card-to-filter' ), 'lifted' );
     }
 
     // Atribuição de propriedades de 'cardFilters.bars'

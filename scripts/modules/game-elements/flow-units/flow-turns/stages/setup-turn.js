@@ -58,7 +58,7 @@ defineProperties: {
       // Identificadores
       var parities = this.children,
           isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
-          requiredMessage = isRequired ? m.languages.notices.getNoticeBarText( 'must-deploy-commander' ) : '';
+          requiredMessage = isRequired ? m.languages.notices.getFlowText( 'must-deploy-commander' ) : '';
 
       // Gera jogada por paridade, e a adiciona ao palco atual
       for( let parityStage of parities )

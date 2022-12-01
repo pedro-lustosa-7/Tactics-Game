@@ -95,20 +95,6 @@ import * as m from '../../../../modules.js';
   notices.getNoticeBarText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'failed-request':
-        return 'Please, check your Internet connection or try again later.';
-      case 'finish-required-move':
-        return 'You have 1 or more required moves to finish.';
-      case 'must-deploy-commander':
-        return 'You must deploy your commander.';
-      case 'flow-released':
-        return 'Flow released.';
-      case 'flow-suspended':
-        return 'Flow suspended.';
-      case 'flow-release-failure':
-        return 'The flow could not be released.';
-      case 'flow-suspension-failure':
-        return 'The flow could not be suspended.';
       case 'invalid-target':
         return 'The chosen target is invalid.';
       case 'target-must-be-player-component':
@@ -270,45 +256,15 @@ import * as m from '../../../../modules.js';
         return 'The attacher has reached their limit of attached spells.';
       case 'garment-weight-must-be-distinct':
         return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
-      case 'action-no-longer-valid': {
-        // Identificadores
-        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
-            committerName = config.action.committer.content.designation.title,
-            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
-
-        return `The "${ actionName }" action of ${ committerName } (In ${ slotName }) was prevented, because it is no longer valid.`;
-      }
-      case 'deck-building-no-card-to-filter':
-        return 'There are no cards covered by the target filter that are usable with the chosen commander.';
-      case 'deck-building-no-active-deck':
-        return 'Change the component visible in the deck frame to that of the deck you want to add this card to.';
-      case 'deck-building-over-max-cards':
-        return 'The target deck has reached its card limit.';
-      case 'deck-building-over-max-coins':
-        return 'This card\'s price is above the number of coins still available for use in the target deck.';
-      case 'deck-building-over-availability':
-        return 'This card has already reached its availability limit.';
-      case 'deck-building-command-invalid':
-        return 'The main deck command has reached the maximum number of cards akin to this one.';
-      case 'deck-building-no-commander-removal':
-        return 'To remove the commander, you must reset the deck building, by clicking on the "Back" button.';
-      case 'deck-editing-no-commander-removal':
-        return 'You cannot remove the commander of a deck being edited.';
-      case 'deck-viewing-no-selected-row':
-        return 'There is no row selected for this operation.';
       default:
         return m.languages.defaultFallback;
     }
   }
 
-  // Para notificações gerais
-  notices.getMiscText = function ( textName, config = {} ) {
+  // Para notificações sobre escolhas
+  notices.getChoiceText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'small-screen':
-        return 'This game requires a device that is at least 1280 pixels wide and 640 pixels tall.';
-      case 'no-webgl':
-        return 'This game requires a browser that supports WebGL.';
       case 'choose-target-card':
         return 'Choose the target card, with a double click.';
       case 'choose-target-card-slot':
@@ -327,6 +283,79 @@ import * as m from '../../../../modules.js';
         return 'Choose the token\'s card slot, with a double click while holding down "Ctrl".';
       case 'choose-target-for-golem':
         return 'Choose the troop to be ended for the summoning, with a double click.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações sobre montagens e validações de baralhos
+  notices.getDeckText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'deck-building-no-card-to-filter':
+        return 'There are no cards covered by the target filter that are usable with the chosen commander.';
+      case 'deck-building-no-active-deck':
+        return 'Change the deck frame\'s visible component to that of the deck to which you want to add this card.';
+      case 'deck-building-over-max-cards':
+        return 'The target deck has already reached its maximum number of cards.';
+      case 'deck-building-over-max-coins':
+        return 'This card\'s price is above the number of coins available in the target deck.';
+      case 'deck-building-over-availability':
+        return 'This card has already reached its availability limit.';
+      case 'deck-building-command-invalid':
+        return 'The main deck\'s command has already reached the maximum number of cards related to this one.';
+      case 'deck-building-no-commander-removal':
+        return 'To remove the commander, you must restart the building from scratch, clicking on the "Back" button.';
+      case 'deck-editing-no-commander-removal':
+        return 'You cannot remove the commander of an already built deck.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações sobre o fluxo e jogadas obrigatórias
+  notices.getFlowText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'flow-released':
+        return 'Flow released.';
+      case 'flow-suspended':
+        return 'Flow suspended.';
+      case 'flow-release-failure':
+        return 'The flow could not be released.';
+      case 'flow-suspension-failure':
+        return 'The flow could not be suspended.';
+      case 'finish-required-move':
+        return 'You have 1 or more required moves to finish.';
+      case 'must-deploy-commander':
+        return 'You must deploy your commander.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações diversas
+  notices.getMiscText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'failed-request':
+        return 'Please, check your Internet connection or try again later.';
+      case 'small-screen':
+        return 'This game requires a device that is at least 1280 pixels wide and 640 pixels tall.';
+      case 'no-webgl':
+        return 'This game requires a browser that supports WebGL.';
+      case 'action-no-longer-valid': {
+        // Identificadores
+        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committerName = config.action.committer.content.designation.title,
+            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
+
+        return `The "${ actionName }" action of ${ committerName } (In ${ slotName }) was prevented, as it is no longer valid.`;
+      }
+      case 'deck-viewing-no-selected-row':
+        return 'There is no row selected for this operation.';
+      default:
+        return m.languages.defaultFallback;
     }
   }
 } )();
