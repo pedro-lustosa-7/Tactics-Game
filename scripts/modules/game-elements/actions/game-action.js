@@ -386,11 +386,11 @@ defineProperties: {
 
     // Validação do custo de fluxo para a etapa da alocação
     if( matchFlow.step instanceof m.AllocationStep && committer.actions.spentFlowCost + flowCost > 5 )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) );
+      return m.noticeBar.show( m.languages.notices.getValidationText( 'allocation-step-invalid-flow-cost' ) );
 
     // Validação do custo de fluxo para a etapa da batalha
     if( matchFlow.block?.name == 'block-1' && Number( matchFlow.segment.name.slice( matchFlow.segment.name.search( /\d/ ) ) ) - flowCost <= 0 )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ) );
+      return m.noticeBar.show( m.languages.notices.getValidationText( 'combat-period-invalid-flow-cost' ) );
 
     // Indica que custo de fluxo é válido
     return true;

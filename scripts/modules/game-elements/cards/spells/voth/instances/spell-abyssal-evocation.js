@@ -84,7 +84,7 @@ defineProperties: {
 
       // Validação da polaridade
       if( owner.content.stats.combativeness.channeling.paths[ spell.content.typeset.path ].polarity != 'negative' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+        return m.noticeBar.show( m.languages.notices.getValidationText(
           'spell-wrong-voth-polarity-owner', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
         ) );
 
@@ -108,21 +108,21 @@ defineProperties: {
 
       // Invalida convocante caso não se esteja no período da remobilização
       if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-must-be-redeployment' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'flow-must-be-redeployment' ) );
 
       // Invalida convocante caso tenha um nível em Voth menor que 2
       if( summonerPaths.voth.skill < 2 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'voth-greater-min-level-summoner', { level: 2 } ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'voth-greater-min-level-summoner', { level: 2 } ) );
 
       // Invalida convocante caso não tenha polaridade negativa em Voth
       if( summonerPaths.voth.polarity != 'negative' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+        return m.noticeBar.show( m.languages.notices.getValidationText(
           'spell-wrong-voth-polarity-summoner', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
         ) );
 
       // Invalida convocante caso já tenha 1 demônio ativo por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.demon?.length ?? 0 ) * 2 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'demons-above-summoner-limit' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'demons-above-summoner-limit' ) );
 
       // Indica que convocante é válido
       return true;

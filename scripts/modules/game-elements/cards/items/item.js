@@ -240,21 +240,21 @@ defineProperties: {
 
     // Validação da vinculatividade
     if( !( attacher instanceof itemAttachability ) )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+      return m.noticeBar.show( m.languages.notices.getValidationText(
         'item-invalid-target-type', { targetType: m.languages.keywords.getAttachability( itemAttachability.name, { plural: true } ).toLowerCase() }
       ) );
 
     // Validação do vinculante
     if( [ 'embedded', 'external' ].some( property => attacher.attachments[ property ].includes( item ) ) )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-already-attached' ) );
+      return m.noticeBar.show( m.languages.notices.getValidationText( 'item-already-attached' ) );
 
     // Validação do tamanho
     if( itemSize && attacherSize != itemSize )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-size-must-match' ) );
+      return m.noticeBar.show( m.languages.notices.getValidationText( 'item-size-must-match' ) );
 
     // Apenas equipa vinculante se sua contagem de peso permitir
     if( attacher.weightCount && attacher.weightCount.current + this.getWeightScore( item ) > attacher.weightCount.max )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-weight-count' ) );
+      return m.noticeBar.show( m.languages.notices.getValidationText( 'item-over-weight-count' ) );
 
     // Validação segundo equipagem
     equipageValidation: {
@@ -267,7 +267,7 @@ defineProperties: {
 
       // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
       if( currentItems.length >= attacher.maxAttachments[ equipage ] )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-max-attachments' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'item-over-max-attachments' ) );
 
       // Filtra equipamentos outros que trajes
       if( equipage != 'garment' ) break equipageValidation;
@@ -279,7 +279,7 @@ defineProperties: {
 
         // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
         if( currentGarment.content.typeset.weight == item.content.typeset.weight )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'garment-weight-must-be-distinct' ) );
+          return m.noticeBar.show( m.languages.notices.getValidationText( 'garment-weight-must-be-distinct' ) );
       }
     }
 

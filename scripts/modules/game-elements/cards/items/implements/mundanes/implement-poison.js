@@ -64,7 +64,7 @@ defineProperties: {
 
       // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
       if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'attacher-must-have-slash-or-pierce-damage' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'attacher-must-have-slash-or-pierce-damage' ) );
 
       // Indica que vinculante é válido
       return true;

@@ -102,19 +102,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card-slot' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card-slot' ) );
 
       // Validação do tipo de casa
       if( !( target instanceof m.EngagementZone ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-engagement-zone' ) );
 
       // Validação da localização
       if( !this.committer.slot.getAdjacentSlots().includes( target ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-adjacent-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-adjacent-engagement-zone' ) );
 
       // Validação do limite de cartas
       if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-have-max-player-occupants' ) );
+        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-have-max-player-occupants' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

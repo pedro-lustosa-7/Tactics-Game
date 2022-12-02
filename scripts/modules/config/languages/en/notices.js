@@ -91,8 +91,8 @@ import * as m from '../../../../modules.js';
     }
   }
 
-  // Para textos na barra de notificações
-  notices.getNoticeBarText = function ( textName, config = {} ) {
+  // Para textos sobre validações diversas
+  notices.getValidationText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'invalid-target':
@@ -101,14 +101,20 @@ import * as m from '../../../../modules.js';
         return 'The target must be a component of yours.';
       case 'target-must-not-be-opponent-component':
         return 'The target must not be an opponent\'s component.';
+      case 'target-must-not-be-committer':
+        return 'The target must not be the committer.';
+      case 'target-in-player-grid':
+        return 'The target must be in your field\'s grid.';
       case 'target-must-be-card-slot':
         return 'The target must be a card slot.';
+      case 'target-must-not-be-committer-card-slot':
+        return 'The target must not be the committer\'s card slot.';
       case 'target-must-be-field-grid-slot':
-        return 'The target must be a card slot from a field grid.';
+        return 'The target must be a card slot in a field\'s grid.';
       case 'target-must-be-unoccupied-card-slot':
         return 'The target must be an unoccupied card slot.';
       case 'target-must-be-player-card-slot':
-        return 'The target must be a card slot of your grid.';
+        return 'The target must be a card slot in your grid.';
       case 'target-must-be-engagement-zone':
         return 'The target must be an engagement zone.';
       case 'target-must-be-adjacent-engagement-zone':
@@ -120,19 +126,23 @@ import * as m from '../../../../modules.js';
       case 'engagement-zone-target-must-be-occupied':
         return 'If an engagement zone, the target must have 1 or more occupants.';
       case 'target-must-not-have-max-player-occupants':
-        return 'The target must not have reached your occupant limit.';
+        return 'The target must not have reached the limit of your occupants.';
       case 'target-must-be-card':
         return 'The target must be a card.';
       case 'target-must-be-player-card':
         return 'The target must be a card of yours.';
+      case 'target-must-be-active':
+        return 'The target must be an active card.';
       case 'target-must-be-suspended':
-        return 'The target must be suspended.';
-      case 'no-valid-attachers':
-        return 'There are no valid attachers for the target item.';
+        return 'The target must be a suspended card.';
+      case 'target-usage-must-be-dynamic':
+        return 'The target\'s usage must be dynamic.';
       case 'target-must-be-item':
         return 'The target must be an item.';
       case 'target-must-be-external-item':
         return 'The target must be an external item.';
+      case 'no-valid-attachers':
+        return 'There are no valid attachers for the target item.';
       case 'target-must-be-spell':
         return 'The target must be a spell.';
       case 'target-must-be-spell-suspended-or-active':
@@ -170,22 +180,12 @@ import * as m from '../../../../modules.js';
         return `The target must be within the spell's range.`;
       case 'target-must-be-item-or-committer':
         return 'The target must be an item or the committer.';
-      case 'target-must-be-active':
-        return 'The target must be active.';
-      case 'target-usage-must-be-dynamic':
-        return 'The target usage must be dynamic.';
       case 'target-must-be-owned-by-committer':
         return 'The target must be owned by the committer.';
       case 'target-attacher-must-be-in-use':
         return 'The target\'s attacher must be in use.';
       case 'no-valid-embedded-item':
         return 'The committer has no valid embedded items.';
-      case 'target-must-not-be-committer':
-        return 'The target must not be the committer.';
-      case 'target-must-not-be-committer-card-slot':
-        return 'The target must not be the committer\'s card slot.';
-      case 'target-in-player-grid':
-        return 'The target must be in your field grid.';
       case 'target-occupant-able-to-commit-relocate':
         return 'The target\'s current occupant must be able to commit "relocate".';
       case 'target-occupant-able-to-do-distinct-move':

@@ -167,7 +167,7 @@ defineProperties: {
 
     // Caso magia seja de Enoth ou Voth e sua potência prevista seja menor que a mínima permitida pela característica, indica que ela é inválida
     if( [ 'enoth', 'voth' ].includes( spellPath ) && predictedPotency < minPotency )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-invalid-by-antimagic-essence', { minPotency: minPotency } ) );
+      return m.noticeBar.show( m.languages.notices.getValidationText( 'target-invalid-by-antimagic-essence', { minPotency: minPotency } ) );
 
     // Indica que potência prevista da magia alvo é válida
     return true;

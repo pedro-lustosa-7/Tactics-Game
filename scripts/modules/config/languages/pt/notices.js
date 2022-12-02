@@ -91,8 +91,8 @@ import * as m from '../../../../modules.js';
     }
   }
 
-  // Para textos na barra de notificações
-  notices.getNoticeBarText = function ( textName, config = {} ) {
+  // Para textos sobre validações diversas
+  notices.getValidationText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'invalid-target':
@@ -101,8 +101,14 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser um componente teu.';
       case 'target-must-not-be-opponent-component':
         return 'O alvo não deve ser um componente do oponente.';
+      case 'target-must-not-be-committer':
+        return 'O alvo não deve ser o acionante.';
+      case 'target-in-player-grid':
+        return 'O alvo deve estar em tua grade do campo.';
       case 'target-must-be-card-slot':
         return 'O alvo deve ser uma casa.';
+      case 'target-must-not-be-committer-card-slot':
+        return 'O alvo não deve ser a casa do acionante.';
       case 'target-must-be-field-grid-slot':
         return 'O alvo deve ser uma casa de uma grade do campo.';
       case 'target-must-be-unoccupied-card-slot':
@@ -125,14 +131,18 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma carta.';
       case 'target-must-be-player-card':
         return 'O alvo deve ser uma carta tua.';
+      case 'target-must-be-active':
+        return 'O alvo deve estar ativo.';
       case 'target-must-be-suspended':
         return 'O alvo deve estar suspenso.';
-      case 'no-valid-attachers':
-        return 'Não há vinculantes válidos para o equipamento alvo.';
+      case 'target-usage-must-be-dynamic':
+        return 'O uso do alvo deve ser dinâmico.';
       case 'target-must-be-item':
         return 'O alvo deve ser um equipamento.';
       case 'target-must-be-external-item':
         return 'O alvo deve ser um equipamento externo.';
+      case 'no-valid-attachers':
+        return 'Não há vinculantes válidos para o equipamento alvo.';
       case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
       case 'target-must-be-spell-suspended-or-active':
@@ -170,22 +180,12 @@ import * as m from '../../../../modules.js';
         return `O alvo deve ser abarcado pelo alcance da magia.`;
       case 'target-must-be-item-or-committer':
         return 'O alvo deve ser um equipamento ou o acionante.';
-      case 'target-must-be-active':
-        return 'O alvo deve estar ativo.';
-      case 'target-usage-must-be-dynamic':
-        return 'O uso do alvo deve ser dinâmico.';
       case 'target-must-be-owned-by-committer':
         return 'O alvo deve ser um pertence do acionante.';
       case 'target-attacher-must-be-in-use':
         return 'O vinculante do alvo deve estar em uso.';
       case 'no-valid-embedded-item':
         return 'O acionante não tem equipamentos embutidos válidos.';
-      case 'target-must-not-be-committer':
-        return 'O alvo não deve ser o acionante.';
-      case 'target-must-not-be-committer-card-slot':
-        return 'O alvo não deve ser a casa do acionante.';
-      case 'target-in-player-grid':
-        return 'O alvo deve estar em tua grade do campo.';
       case 'target-occupant-able-to-commit-relocate':
         return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
       case 'target-occupant-able-to-do-distinct-move':
