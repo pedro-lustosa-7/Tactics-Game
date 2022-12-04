@@ -16,29 +16,13 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
 	"sourceSize": {"w":240,"h":336}
 },
-"card-slots-body":
+"dwarf-maceman":
 {
-	"frame": {"x":4,"y":344,"w":240,"h":336},
+	"frame": {"x":4,"y":344,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
-	"sourceSize": {"w":240,"h":336}
-},
-"dummy-icon":
-{
-	"frame": {"x":248,"y":344,"w":100,"h":100},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":100},
-	"sourceSize": {"w":100,"h":100}
-},
-"engagement-zone":
-{
-	"frame": {"x":4,"y":684,"w":240,"h":336},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
-	"sourceSize": {"w":240,"h":336}
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
 }},
 "meta": {
 	"app": "https://www.codeandweb.com/texturepacker",
@@ -47,6 +31,6 @@
 	"format": "RGBA8888",
 	"size": {"w":512,"h":1024},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:5e36c223bcd10ff48a923ccf8c23af5a:d4b3604acad1a4d9a34dd0deecd9d42e:77172e7c3d70e65277fc7b7d7e268b80$"
+	"smartupdate": "$TexturePacker:SmartUpdate:048106fb585bef8164d225d3f2a0e2c0:514a3fb5ca1b60917d1babdce92823ab:77172e7c3d70e65277fc7b7d7e268b80$"
 }
 }

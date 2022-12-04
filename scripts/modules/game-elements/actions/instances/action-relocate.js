@@ -101,17 +101,17 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card-slot' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card-slot' ) );
 
       // Validação da distinção de alvo
       if( this.committer.slot == target )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-be-committer-card-slot' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-committer-card-slot' ) );
 
       // Validação para casas em grades do campo
       if( target instanceof m.FieldGridSlot ) {
         // Validação do jogador
         if( committerOwner != target.owner )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-be-opponent-component' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-opponent-component' ) );
 
         // Validação para casas ocupadas
         if( target.card ) {
@@ -121,13 +121,13 @@ defineProperties: {
 
           // Validação da ação
           if( !target.card.actions.some( action => action instanceof ActionRelocate ) )
-            return m.noticeBar.show( m.languages.notices.getValidationText( 'target-occupant-able-to-commit-relocate' ) );
+            return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-occupant-able-to-commit-relocate' ) );
 
           // Validação da jogada
           if( !( matchFlow.period instanceof m.CombatPeriod ) && openMovesCount < 2 ) {
             // Antes de invalidar alvo, considera característica 'tacticalFlexibility', de humanos
             if( openMovesCount + m.Human.tacticalFlexibilityOnMutualMoves( this.committer, target.card ) < 2 )
-              return m.noticeBar.show( m.languages.notices.getValidationText( 'target-occupant-able-to-do-distinct-move' ) );
+              return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-occupant-able-to-do-distinct-move' ) );
           }
         }
       }
@@ -136,15 +136,15 @@ defineProperties: {
       else if( target instanceof m.EngagementZone ) {
         // Validação do período
         if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-field-grid-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-field-grid-slot' ) );
 
         // Validação da ocupação
         if( !target.cards.length )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'engagement-zone-target-must-be-occupied' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'engagement-zone-target-must-be-occupied' ) );
 
         // Validação do limite de cartas
         if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-have-max-player-occupants' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
       }
 
       // Prossegue com execução da ação

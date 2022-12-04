@@ -1,16 +1,32 @@
 {"frames": {
 
+"card-slots-body":
+{
+	"frame": {"x":4,"y":4,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+},
 "dummy-background":
 {
-	"frame": {"x":4,"y":4,"w":1920,"h":1080},
+	"frame": {"x":4,"y":908,"w":1920,"h":1080},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":1920,"h":1080},
 	"sourceSize": {"w":1920,"h":1080}
 },
+"engagement-zone":
+{
+	"frame": {"x":248,"y":4,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+},
 "the-field":
 {
-	"frame": {"x":4,"y":1088,"w":630,"h":900},
+	"frame": {"x":492,"y":4,"w":630,"h":900},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
@@ -18,7 +34,7 @@
 },
 "the-pool":
 {
-	"frame": {"x":638,"y":1088,"w":630,"h":900},
+	"frame": {"x":1126,"y":4,"w":630,"h":900},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
@@ -31,6 +47,6 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:7c9cd7764d214a2569a985ac97304832:b9ecef9281f10e6d4dc68037272f012a:67115edbc7072cade9f01c626228bbac$"
+	"smartupdate": "$TexturePacker:SmartUpdate:298194ccb8bf5cbbbaa6b23e95b27c05:82a2057153be4648e362d99eb39720c7:67115edbc7072cade9f01c626228bbac$"
 }
 }

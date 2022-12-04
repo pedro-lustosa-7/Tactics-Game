@@ -83,36 +83,36 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card-slot' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card-slot' ) );
 
       // Para caso não se esteja no período do combate
       if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) {
         // Validação do tipo de casa
         if( !( target instanceof m.FieldGridSlot ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-field-grid-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-field-grid-slot' ) );
 
         // Validação da ocupação
         if( target.card )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-unoccupied-card-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-unoccupied-card-slot' ) );
 
         // Validação do jogador
         if( committerOwner != target.owner )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card-slot' ) );
       }
 
       // Para caso se esteja no período do combate
       else {
         // Validação do tipo de casa
         if( !( target instanceof m.EngagementZone ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-engagement-zone' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-engagement-zone' ) );
 
         // Validação da ocupação
         if( !target.cards.length )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-occupied-engagement-zone' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-occupied-engagement-zone' ) );
 
         // Validação do limite de cartas
         if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-have-max-player-occupants' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
       }
 
       // Prossegue com execução da ação

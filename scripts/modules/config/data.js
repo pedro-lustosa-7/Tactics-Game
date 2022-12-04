@@ -11,18 +11,21 @@ defineProperties: {
   // Criadores do jogo
   data.creators = {
     // Programadores
-    programmers: [
-      { name: 'Pedro Lustosa' }
-    ],
+    programmers: [ {
+      name: 'Pedro Lustosa'
+    } ],
     // Artistas
-    artists: []
+    artists: [ {
+      name: 'Júlio Cesar',
+      cardImages: [ 'dwarf-maceman' ]
+    } ]
   };
 
   // Métodos não configuráveis de 'data.creators'
   Object.defineProperties( data.creators, {
     // Retorna nome do artista de uma imagem
     getImageArtist: {
-      value: function( imageName, imageType = 'illustrations' ) {
+      value: function( imageName, imageType = 'cardImages' ) {
         // Caso artista alvo tenha feito imagem passada, retorna seu nome
         for( let artist of this.artists )
           if( artist[ imageType ].includes( imageName ) ) return artist.name;

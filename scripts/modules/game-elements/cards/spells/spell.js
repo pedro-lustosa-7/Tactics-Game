@@ -191,7 +191,7 @@ defineProperties: {
       }
 
       // Encerra função caso magia já esteja sendo usada
-      if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getValidationText( 'spell-already-in-use' ) );
+      if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-already-in-use' ) );
 
       // Valida custo de mana para canalização, e encerra função caso ele tenha sido invalidado
       if( !Spell.validateManaCost( this, this.channeler, 'assigned' ) ) return false;
@@ -507,30 +507,30 @@ defineProperties: {
 
     // Invalida magia caso seu alvo não seja de um tipo válido
     if( !( target instanceof spellAttachability ) )
-      return m.noticeBar.show( m.languages.notices.getValidationText(
+      return m.noticeBar.show( m.languages.notices.getInvalidationText(
          'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( spellAttachability.name, { plural: true } ).toLowerCase() }
       ) );
 
     // Validação do alcance
     if( !m.GameAction.validateRange( spell.channeler.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
-      return m.noticeBar.show( m.languages.notices.getValidationText( 'spell-invalid-range' ) );
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-invalid-range' ) );
 
     // Para magias vinculáveis
     if( spell.isToAttach && !Object.values( target.attachments ?? {} ).flat().some( attachment => attachment == spell ) ) {
       // Invalida magia caso seu alvo não possa ser vinculado a magias
       if( !target.maxAttachments?.spell )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'spell-target-must-be-an-attacher' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-target-must-be-an-attacher' ) );
 
       // Encerra função caso alvo tenha atingido seu limite de magias vinculadas
       if( Object.values( target.attachments ).flat().filter( attachment => attachment instanceof Spell ).length >= target.maxAttachments.spell )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'spell-over-max-attachments' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-over-max-attachments' ) );
     }
 
     // Para caso etapa atual seja a da alocação
     if( m.GameMatch.current?.flow.step instanceof m.AllocationStep ) {
       // Validação do jogador
       if( spell.channeler.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-component' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-component' ) );
     }
 
     // Para caso magia tenha mana atribuído
@@ -566,7 +566,8 @@ defineProperties: {
     // Validação do custo de mana
     if( pathMana < adjustedManaCost )
       return manaType == 'toChannel' ?
-        m.noticeBar.show( m.languages.notices.getValidationText( 'target-mana-cost-must-be-paid', { polarityBurden: manaCost != adjustedManaCost } ) ) : false;
+        m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-mana-cost-must-be-paid', { polarityBurden: manaCost != adjustedManaCost } ) ) :
+        false;
 
     // Indica que custo de mana foi validado com sucesso
     return true;

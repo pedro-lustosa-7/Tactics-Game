@@ -31,7 +31,7 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `${ config.manaPoints } mana points will be spent taking into account the polarity burden. Do you still want to commit the action?`;
+        return `${ config.manaPoints } mana points will be spent including the polarity burden. Do you still want to commit the action?`;
       case 'assign-mana-to-absorb':
         return 'Assign the mana to be absorbed.';
       case 'assign-mana-to-absorb-placeholder':
@@ -91,10 +91,16 @@ import * as m from '../../../../modules.js';
     }
   }
 
-  // Para textos sobre validações diversas
-  notices.getValidationText = function ( textName, config = {} ) {
+  // Para textos sobre invalidações diversas
+  notices.getInvalidationText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'flow-must-be-redeployment':
+        return 'The flow must be in the redeployment period.';
+      case 'allocation-step-invalid-flow-cost':
+        return 'The sum of the action\'s flow cost and the flow cost already spent in this step by the committer must not exceed 5.';
+      case 'combat-period-invalid-flow-cost':
+        return 'The action\'s flow cost must be less than the remaining segments of the current period.';
       case 'invalid-target':
         return 'The chosen target is invalid.';
       case 'target-must-be-player-component':
@@ -131,28 +137,64 @@ import * as m from '../../../../modules.js';
         return 'The target must be a card.';
       case 'target-must-be-player-card':
         return 'The target must be a card of yours.';
+      case 'target-must-be-from-side-deck':
+        return 'The target must be a card of your side deck.';
       case 'target-must-be-active':
         return 'The target must be an active card.';
       case 'target-must-be-suspended':
         return 'The target must be a suspended card.';
-      case 'target-usage-must-be-dynamic':
-        return 'The target\'s usage must be dynamic.';
-      case 'target-must-be-item':
-        return 'The target must be an item.';
-      case 'target-must-be-external-item':
-        return 'The target must be an external item.';
-      case 'no-valid-attachers':
-        return 'There are no valid attachers for the target item.';
-      case 'target-must-be-spell':
-        return 'The target must be a spell.';
-      case 'target-must-be-spell-suspended-or-active':
-        return 'The target must be a spell suspended or of the committer.';
       case 'target-must-be-in-disuse':
         return 'The target must not be in use.';
-      case 'target-must-be-in-channeler-paths':
-        return 'The target must be from a path in which the committer has at least 1 level.';
+      case 'target-usage-must-be-dynamic':
+        return 'The target\'s usage must be dynamic.';
+      case 'target-must-not-be-commander':
+        return 'The target must not be a commander.';
+      case 'target-must-be-humanoid':
+        return 'The target must be a humanoid.';
+      case 'target-must-be-owned-by-committer':
+        return 'The target must be owned by the committer.';
+      case 'target-attacher-must-be-in-use':
+        return 'The target\'s attacher must be in use.';
+      case 'target-must-be-item-or-committer':
+        return 'The target must be an item or the committer.';
+      case 'target-must-be-item':
+        return 'The target must be an item.';
+      case 'item-invalid-target-type':
+        return `This item can only target ${ config.targetType }.`;
+      case 'no-valid-embedded-item':
+        return 'The committer has no valid embedded items.';
+      case 'target-must-be-external-item':
+        return 'The target must be an external item.';
+      case 'item-size-must-match':
+        return 'The item\'s size must be either null or equal to the attacher\'s.';
+      case 'item-over-weight-count':
+        return 'The sum of the item\'s weight score and the attacher\'s weight count must not exceed 5.';
+      case 'garment-weight-must-be-distinct':
+        return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
+      case 'item-already-attached':
+        return 'The item must not already be attached to the attacher.';
+      case 'item-over-max-attachments':
+        return 'The attacher has already reached their attachment limit for the item\'s equipage.';
+      case 'no-valid-attachers':
+        return 'There are no valid attachers for the target item.';
+      case 'attacher-invalid-attack':
+        return `The attacher must have the attack "${ config.attack }".`;
+      case 'shoot-invalid-damage':
+        return 'The main damage of the attacher\'s "shoot" attack must be pierce.';
+      case 'attacher-must-have-slash-or-pierce-damage':
+        return 'The attacher must have at least one attack with slash or pierce damage.';
+      case 'target-must-be-spell':
+        return 'The target must be a spell.';
+      case 'spell-invalid-target-type':
+        return `This spell can only target ${ config.targetType }.`;
+      case 'target-must-be-spell-suspended-or-owned':
+        return 'The target must be a spell suspended or owned by the committer.';
       case 'allocation-step-spell-targets':
         return 'The target must be a persistent spell, or must target spells.';
+      case 'spell-already-in-use':
+        return 'The spell must not already be in use.';
+      case 'target-must-be-in-channeler-paths':
+        return 'The target must be from a path in which the committer has at least 1 level.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
         let noticeText = 'The committer must have enough mana to pay at least the target\'s minimum cost';
@@ -166,36 +208,36 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
+      case 'target-invalid-by-antimagic-essence':
+        return `When the spell's target is a dwarf, its predicted potency must not be less than ${ config.minPotency }.`;
       case 'spell-over-max-channeling-flow-cost':
         return 'The spell\'s current channeling flow cost must not exceed 5.';
-      case 'allocation-step-invalid-flow-cost':
-        return 'The sum of this spell\'s flow cost and the flow cost already spent in this step by the committer must not exceed 5.';
-      case 'combat-period-invalid-flow-cost':
-        return 'The action\'s flow cost must be less than the remaining segments of the current period.';
-      case 'spell-already-in-use':
-        return 'The spell is already in use.';
-      case 'spell-invalid-target-type':
-        return `This spell can only target ${ config.targetType }.`;
       case 'spell-invalid-range':
         return `The target must be within the spell's range.`;
-      case 'target-must-be-item-or-committer':
-        return 'The target must be an item or the committer.';
-      case 'target-must-be-owned-by-committer':
-        return 'The target must be owned by the committer.';
-      case 'target-attacher-must-be-in-use':
-        return 'The target\'s attacher must be in use.';
-      case 'no-valid-embedded-item':
-        return 'The committer has no valid embedded items.';
+      case 'spell-target-must-be-an-attacher':
+        return 'The target must be able to have attached spells.';
+      case 'spell-over-max-attachments':
+        return 'The attacher has already reached their limit of attached spells.';
+      case 'must-be-powthe-owner':
+        return 'The owner must have at least 1 level in Powth.';
+      case 'must-be-powthe-summoner':
+        return 'The summoner must have at least 1 level in Powth.';
+      case 'spell-wrong-voth-polarity-owner':
+        return `The owner must have ${ config.polarity } polarity in Voth.`;
+      case 'spell-wrong-voth-polarity-summoner':
+        return `The summoner must have ${ config.polarity } polarity in Voth.`;
+      case 'voth-greater-min-level-summoner':
+        return `The summoner's Voth level must not be less than ${ config.level }.`;
+      case 'demons-above-summoner-limit':
+        return 'The summoner must not exceed the limit of their currently active demons.';
+      case 'angels-above-summoner-limit':
+        return 'The summoner must not exceed the limit of their currently active angels.';
+      case 'salamanders-above-summoner-limit':
+        return 'The summoner must not exceed the limit of their currently active salamanders.';
       case 'target-occupant-able-to-commit-relocate':
         return 'The target\'s current occupant must be able to commit "relocate".';
       case 'target-occupant-able-to-do-distinct-move':
-        return 'The target\'s current occupant must be able to develop a move distinct from the committer\'s move.';
-      case 'target-must-be-humanoid':
-        return 'The target must be a humanoid.';
-      case 'target-must-be-from-side-deck':
-        return 'The target must be a card of your side deck.';
-      case 'target-must-not-be-commander':
-        return 'The target must not be a commander.';
+        return 'The target\'s current occupant must be able to develop a move distinct from the committer\'s.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -211,51 +253,9 @@ import * as m from '../../../../modules.js';
         return noticeText;
       };
       case 'swap-invalid-command':
-        return 'This swap would invalidate the main deck command.';
+        return 'This swap would invalidate the main deck\'s command.';
       case 'swap-invalid':
         return 'This swap would invalidate the deck set.';
-      case 'item-invalid-target-type':
-        return `This item can only target ${ config.targetType }.`;
-      case 'attacher-invalid-attack':
-        return `The attacher must have the attack "${ config.attack }".`;
-      case 'shoot-invalid-damage':
-        return 'The attacher\'s attack "shoot" must have pierce main damage.';
-      case 'attacher-must-have-slash-or-pierce-damage':
-        return 'The attacher must have at least one attack with slash or pierce damage.';
-      case 'spell-wrong-voth-polarity-owner':
-        return `The owner must have ${ config.polarity } polarity in Voth.`;
-      case 'flow-must-be-redeployment':
-        return 'The flow must be in the redeployment period.';
-      case 'voth-greater-min-level-summoner':
-        return `The summoner's Voth level must be [equal to/greater than] ${ config.level }.`;
-      case 'spell-wrong-voth-polarity-summoner':
-        return `The summoner must have ${ config.polarity } polarity in Voth.`;
-      case 'demons-above-summoner-limit':
-        return 'The summoner must not exceed the limit of their currently active demons.';
-      case 'angels-above-summoner-limit':
-        return 'The summoner must not exceed the limit of their currently active angels.';
-      case 'salamanders-above-summoner-limit':
-        return 'The summoner must not exceed the limit of their currently active salamanders.';
-      case 'must-be-powthe-owner':
-        return 'The owner must have at least 1 level in Powth.';
-      case 'must-be-powthe-summoner':
-        return 'The summoner must have at least 1 level in Powth.';
-      case 'target-invalid-by-antimagic-essence':
-        return `When the spell's target is a dwarf, its predicted potency must not be less than ${ config.minPotency }.`;
-      case 'item-already-attached':
-        return 'The item must not be already attached to the attacher.';
-      case 'item-size-must-match':
-        return 'The item must have the same size as the attacher\'s size, or not have a size.';
-      case 'item-over-weight-count':
-        return 'The item weight score must not cause the attacher\'s weight count be over 5.';
-      case 'item-over-max-attachments':
-        return 'The attacher has reached their attachment limit for the item\'s equipage.';
-      case 'spell-target-must-be-an-attacher':
-        return 'The target must be able to be an attacher of spells.';
-      case 'spell-over-max-attachments':
-        return 'The attacher has reached their limit of attached spells.';
-      case 'garment-weight-must-be-distinct':
-        return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
       default:
         return m.languages.defaultFallback;
     }

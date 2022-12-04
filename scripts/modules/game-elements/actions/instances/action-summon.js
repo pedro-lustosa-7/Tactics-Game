@@ -95,31 +95,31 @@ defineProperties: {
       if( token instanceof m.Golem ) {
         // Validação do componente
         if( target instanceof m.CardSlot )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
         // Validação do jogador
         if( committerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
 
         // Validação da raça
         if( !( target instanceof m.Humanoid ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-humanoid' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-humanoid' ) );
 
         // Validação da atividade
         if( target.activity != 'active' )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-active' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-active' ) );
 
         // Validação da localização
         if( !( target.slot instanceof m.FieldGridSlot ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-in-player-grid' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-in-player-grid' ) );
 
         // Validação da distinção de alvo
         if( this.committer == target )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-be-committer' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-committer' ) );
 
         // Validação de comandante
         if( target.content.stats?.command )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-be-commander' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
 
         // Reajusta alvo para a sua casa
         target = target.slot;
@@ -128,19 +128,19 @@ defineProperties: {
       else {
         // Validação do componente
         if( target instanceof m.Card )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card-slot' ) );
 
         // Validação do tipo de casa
         if( !( target instanceof m.FieldGridSlot ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-field-grid-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-field-grid-slot' ) );
 
         // Validação da ocupação
         if( target.card )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-unoccupied-card-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-unoccupied-card-slot' ) );
 
         // Validação do jogador
         if( committerOwner != target.owner )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card-slot' ) );
       }
 
       // Prossegue com execução da ação

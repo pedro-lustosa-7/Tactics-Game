@@ -64,13 +64,13 @@ defineProperties: {
 
       // Invalida vinculante caso não tenha ataque 'disparar'
       if( !attacherAttacks.some( attack => attack.name == 'shoot' ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText(
+        return m.noticeBar.show( m.languages.notices.getInvalidationText(
           'attacher-invalid-attack', { attack: m.languages.keywords.getManeuver( 'shoot' ).toLowerCase() }
         ) );
 
       // Invalida vinculante caso dano principal de seu ataque 'disparar' não seja de perfuração
       if( Object.keys( attacherAttacks.find( attack => attack.name == 'shoot' ).damage )[0] != 'pierce' )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'shoot-invalid-damage' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'shoot-invalid-damage' ) );
 
       // Indica que vinculante é válido
       return true;

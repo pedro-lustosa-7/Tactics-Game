@@ -84,7 +84,7 @@ defineProperties: {
 
       // Validação da polaridade
       if( owner.content.stats.combativeness.channeling.paths[ spell.content.typeset.path ].polarity != 'positive' )
-        return m.noticeBar.show( m.languages.notices.getValidationText(
+        return m.noticeBar.show( m.languages.notices.getInvalidationText(
           'spell-wrong-voth-polarity-owner', { polarity: m.languages.keywords.getPolarity( 'positive', { feminine: true } ).toLowerCase() }
         ) );
 
@@ -108,21 +108,21 @@ defineProperties: {
 
       // Invalida convocante caso não se esteja no período da remobilização
       if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'flow-must-be-redeployment' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'flow-must-be-redeployment' ) );
 
       // Invalida convocante caso tenha um nível em Voth menor que 3
       if( summonerPaths.voth.skill < 3 )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'voth-greater-min-level-summoner', { level: 3 } ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'voth-greater-min-level-summoner', { level: 3 } ) );
 
       // Invalida convocante caso não tenha polaridade positiva em Voth
       if( summonerPaths.voth.polarity != 'positive' )
-        return m.noticeBar.show( m.languages.notices.getValidationText(
+        return m.noticeBar.show( m.languages.notices.getInvalidationText(
           'spell-wrong-voth-polarity-summoner', { polarity: m.languages.keywords.getPolarity( 'positive', { feminine: true } ).toLowerCase() }
         ) );
 
       // Invalida convocante caso já tenha 1 anjo ativo
       if( summoner.summons.angel?.length )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'angels-above-summoner-limit' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'angels-above-summoner-limit' ) );
 
       // Indica que convocante é válido
       return true;

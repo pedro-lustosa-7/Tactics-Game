@@ -80,33 +80,33 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Item ) && this.committer != target )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-item-or-committer' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-item-or-committer' ) );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-active' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-active' ) );
 
       // Para caso o alvo seja um equipamento
       if( target instanceof m.Item ) {
         // Validação do dono
         if( !this.committer.getAllCardAttachments( 'external' ).includes( target ) )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-owned-by-committer' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-owned-by-committer' ) );
 
         // Validação do tipo de uso
         if( target.content.typeset.usage != 'dynamic' )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-usage-must-be-dynamic' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-usage-must-be-dynamic' ) );
 
         // Validação do uso do vinculante
         if( !target.isInUse && !target.attacher.isInUse )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-attacher-must-be-in-use' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-attacher-must-be-in-use' ) );
 
         // Prossegue com execução da ação
         return this.currentExecution.next( target );
@@ -120,7 +120,7 @@ defineProperties: {
 
       // Validação de equipamentos válidos para a ação
       if( !validItems.length )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'no-valid-embedded-item' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-embedded-item' ) );
 
       // Caso haja apenas 1 equipamento válido, escolhe-o para prosseguir execução da ação
       if( validItems.length == 1 ) return this.currentExecution.next( validItems[ 0 ] );

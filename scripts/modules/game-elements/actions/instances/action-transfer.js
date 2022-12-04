@@ -121,27 +121,27 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Item ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-item' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-item' ) );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-external-item' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-external-item' ) );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-active' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-active' ) );
 
       // Validação do dono
       if( !this.committer.getAllCardAttachments( 'external' ).includes( target ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-owned-by-committer' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-owned-by-committer' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -156,29 +156,29 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Humanoid ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-humanoid' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-humanoid' ) );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-active' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-active' ) );
 
       // Validação da localização
       if( !( target.slot instanceof m.FieldGridSlot ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-in-player-grid' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-in-player-grid' ) );
 
       // Para caso alvo do equipamento seja um humanoide
       if( this.target.content.typeset.attachability == m.Humanoid ) {
         // Validação da distinção de alvo
         if( this.committer == target )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-be-committer' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-committer' ) );
 
         // Caso equipamento não possa ser vinculado ao novo dono, invalida-o
         if( !m.Item.validateAttacher( this.target, target ) ) return false;
@@ -203,7 +203,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !this.validAttachers.length )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'no-valid-attachers' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-attachers' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next();

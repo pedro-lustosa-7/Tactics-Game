@@ -105,23 +105,23 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Item ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-item' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-item' ) );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-external-item' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-external-item' ) );
 
       // Validação da atividade
       if( target.activity != 'suspended' )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-suspended' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-suspended' ) );
 
       // Para caso alvo do equipamento seja um humanoide
       if( target.content.typeset.attachability == m.Humanoid ) {
@@ -148,7 +148,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !this.validAttachers.length )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'no-valid-attachers' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-attachers' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

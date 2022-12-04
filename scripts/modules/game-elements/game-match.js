@@ -1492,7 +1492,7 @@ defineProperties: {
       // Indica que fluxo está suspenso
       this.isSuspended = true;
 
-      // Caso cronômetros já existam, ativa cronômetro da paridade atual, quando inativo
+      // Caso cronômetros já existam, ativa o da paridade atual, quando inativo
       if( parityTimer ) m.GameScreen.current.timers.activate( parityTimer );
 
       // Caso cronômetro para avanço do fluxo esteja habilitado, avança-o após chegar ao fim

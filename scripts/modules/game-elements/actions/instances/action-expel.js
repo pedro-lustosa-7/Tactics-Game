@@ -53,6 +53,9 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
+      // Validação padrão do custo de fluxo de ações
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return false;
+
       // Define alvo da ação como casa em que acionante está
       let target = this.target = committer.slot;
 

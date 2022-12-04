@@ -89,19 +89,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card-slot' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card-slot' ) );
 
       // Validação do tipo de casa
       if( !( target instanceof m.EngagementZone ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-engagement-zone' ) );
 
       // Validação da ocupação
       if( target.cards.length )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-empty-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-empty-engagement-zone' ) );
 
       // Validação da inclusão em arranjo de alvos válidos
       if( !this.validSlots.includes( target ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'invalid-target' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'invalid-target' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

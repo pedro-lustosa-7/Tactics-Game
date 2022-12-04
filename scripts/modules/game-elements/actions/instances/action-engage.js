@@ -71,6 +71,9 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
+      // Validação padrão do custo de fluxo de ações
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return false;
+
       // Caso haja apenas 1 zona de engajamento adjacente a acionante, define-a como o alvo
       if( adjacentEngagementZones.length == 1 ) this.target = adjacentEngagementZones[0]
 
@@ -102,19 +105,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card-slot' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card-slot' ) );
 
       // Validação do tipo de casa
       if( !( target instanceof m.EngagementZone ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-engagement-zone' ) );
 
       // Validação da localização
       if( !this.committer.slot.getAdjacentSlots().includes( target ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-adjacent-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-adjacent-engagement-zone' ) );
 
       // Validação do limite de cartas
       if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-not-have-max-player-occupants' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

@@ -175,8 +175,6 @@
         <map type="IndividualSpriteSettingsMap">
             <key type="filename">../images/source/cards/card-back.png</key>
             <key type="filename">../images/source/cards/card-front.jpg</key>
-            <key type="filename">../images/source/cards/card-slots-body.jpg</key>
-            <key type="filename">../images/source/cards/engagement-zone.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -191,7 +189,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/dummy-icon.png</key>
+            <key type="filename">../images/source/cards/dwarf-maceman.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -200,20 +198,18 @@
                 <key>scale9Enabled</key>
                 <false/>
                 <key>scale9Borders</key>
-                <rect>25,25,50,50</rect>
+                <rect>75,105,150,210</rect>
                 <key>scale9Paddings</key>
-                <rect>25,25,50,50</rect>
+                <rect>75,105,150,210</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
         </map>
         <key>fileList</key>
         <array>
-            <filename>../images/source/cards/card-slots-body.jpg</filename>
-            <filename>../images/source/icons/dummy-icon.png</filename>
             <filename>../images/source/cards/card-front.jpg</filename>
             <filename>../images/source/cards/card-back.png</filename>
-            <filename>../images/source/cards/engagement-zone.png</filename>
+            <filename>../images/source/cards/dwarf-maceman.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

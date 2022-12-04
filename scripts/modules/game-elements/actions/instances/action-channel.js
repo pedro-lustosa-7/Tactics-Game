@@ -224,33 +224,33 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Spell ) )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-spell' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-spell' ) );
 
       // Validação [da atividade/do dono]
       if( target.activity != 'suspended' && target.channeler != this.committer )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-spell-suspended-or-active' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-spell-suspended-or-owned' ) );
 
       // Validação do uso
       if( target.isInUse )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-in-disuse' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-disuse' ) );
 
       // Validação da senda
       if( !channelerPaths[ target.content.typeset.path ].skill )
-        return m.noticeBar.show( m.languages.notices.getValidationText( 'target-must-be-in-channeler-paths' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-channeler-paths' ) );
 
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do tipo de magia
         if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Spell )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'allocation-step-spell-targets' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'allocation-step-spell-targets' ) );
       }
 
       // Para magias com custo de mana para canalização
@@ -266,7 +266,7 @@ defineProperties: {
 
         // Validação do custo de fluxo de canalização máximo
         if( spellFlowCost.toChannel > spellFlowCost.maxChanneling )
-          return m.noticeBar.show( m.languages.notices.getValidationText( 'spell-over-max-channeling-flow-cost' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-over-max-channeling-flow-cost' ) );
 
         // Validação padrão do custo de fluxo de ações
         if( !m.GameAction.validateFlowCost( this.committer, spellFlowCost.toChannel ) ) return false;

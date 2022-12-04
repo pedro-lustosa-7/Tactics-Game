@@ -31,7 +31,7 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `Serão gastos ${ config.manaPoints } pontos de mana considerando o ônus de polaridade. Ainda desejas acionar a ação?`;
+        return `Serão gastos ${ config.manaPoints } pontos de mana incluindo o ônus de polaridade. Ainda desejas acionar a ação?`;
       case 'assign-mana-to-absorb':
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
@@ -91,10 +91,16 @@ import * as m from '../../../../modules.js';
     }
   }
 
-  // Para textos sobre validações diversas
-  notices.getValidationText = function ( textName, config = {} ) {
+  // Para textos sobre invalidações diversas
+  notices.getInvalidationText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'flow-must-be-redeployment':
+        return 'O fluxo deve estar no período da remobilização.';
+      case 'allocation-step-invalid-flow-cost':
+        return 'O custo de fluxo da ação somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
+      case 'combat-period-invalid-flow-cost':
+        return 'O custo de fluxo da ação deve ser menor que os segmentos restantes do período atual.';
       case 'invalid-target':
         return 'O alvo escolhido é inválido.';
       case 'target-must-be-player-component':
@@ -131,34 +137,70 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma carta.';
       case 'target-must-be-player-card':
         return 'O alvo deve ser uma carta tua.';
+      case 'target-must-be-from-side-deck':
+        return 'O alvo deve ser uma carta de teu baralho coadjuvante.';
       case 'target-must-be-active':
         return 'O alvo deve estar ativo.';
       case 'target-must-be-suspended':
         return 'O alvo deve estar suspenso.';
-      case 'target-usage-must-be-dynamic':
-        return 'O uso do alvo deve ser dinâmico.';
-      case 'target-must-be-item':
-        return 'O alvo deve ser um equipamento.';
-      case 'target-must-be-external-item':
-        return 'O alvo deve ser um equipamento externo.';
-      case 'no-valid-attachers':
-        return 'Não há vinculantes válidos para o equipamento alvo.';
-      case 'target-must-be-spell':
-        return 'O alvo deve ser uma magia.';
-      case 'target-must-be-spell-suspended-or-active':
-        return 'O alvo deve ser uma magia suspensa ou do acionante.';
       case 'target-must-be-in-disuse':
         return 'O alvo não deve estar em uso.';
-      case 'target-must-be-in-channeler-paths':
-        return 'O alvo deve ser de uma senda na que o acionante tenha ao menos 1 nível.';
+      case 'target-usage-must-be-dynamic':
+        return 'O uso do alvo deve ser dinâmico.';
+      case 'target-must-not-be-commander':
+        return 'O alvo não deve ser um comandante.';
+      case 'target-must-be-humanoid':
+        return 'O alvo deve ser um humanoide.';
+      case 'target-must-be-owned-by-committer':
+        return 'O alvo deve ser um pertence do acionante.';
+      case 'target-attacher-must-be-in-use':
+        return 'O vinculante do alvo deve estar em uso.';
+      case 'target-must-be-item-or-committer':
+        return 'O alvo deve ser um equipamento ou o acionante.';
+      case 'target-must-be-item':
+        return 'O alvo deve ser um equipamento.';
+      case 'item-invalid-target-type':
+        return `Esse equipamento apenas pode mirar ${ config.targetType }.`;
+      case 'no-valid-embedded-item':
+        return 'O acionante não tem equipamentos embutidos válidos.';
+      case 'target-must-be-external-item':
+        return 'O alvo deve ser um equipamento externo.';
+      case 'item-size-must-match':
+        return 'O equipamento deve ter o mesmo tamanho do vinculante, ou não ter tamanho.';
+      case 'item-over-weight-count':
+        return 'A pontuação de peso do equipamento somada à contagem de peso do vinculante não deve ultrapassar 5.';
+      case 'garment-weight-must-be-distinct':
+        return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
+      case 'item-already-attached':
+        return 'O equipamento não deve já estar vinculado ao vinculante.';
+      case 'item-over-max-attachments':
+        return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
+      case 'no-valid-attachers':
+        return 'Não há vinculantes válidos para o equipamento alvo.';
+      case 'attacher-invalid-attack':
+        return `O vinculante deve ter o ataque "${ config.attack }".`;
+      case 'shoot-invalid-damage':
+        return 'Ataque "disparar" do vinculante deve ter um dano principal de perfuração.';
+      case 'attacher-must-have-slash-or-pierce-damage':
+        return 'O vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
+      case 'target-must-be-spell':
+        return 'O alvo deve ser uma magia.';
+      case 'spell-invalid-target-type':
+        return `Essa magia apenas pode mirar ${ config.targetType }.`;
+      case 'target-must-be-spell-suspended-or-owned':
+        return 'O alvo deve ser uma magia suspensa ou pertencida ao acionante.';
       case 'allocation-step-spell-targets':
         return 'O alvo deve ser uma magia persistente, ou deve mirar magias.';
+      case 'spell-already-in-use':
+        return 'A magia não deve já estar em uso.';
+      case 'target-must-be-in-channeler-paths':
+        return 'O alvo deve ser de uma senda na que o acionante tenha ao menos 1 nível.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
         let noticeText = 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo';
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
-        if( config.polarityBurden ) noticeText += ', considerando o ônus de polaridade';
+        if( config.polarityBurden ) noticeText += ', incluindo o ônus de polaridade';
 
         // Ajusta final do texto
         noticeText += '.';
@@ -166,36 +208,36 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
+      case 'target-invalid-by-antimagic-essence':
+        return `Sendo o alvo da magia um anão, sua potência prevista não deve ser menor que ${ config.minPotency }.`;
       case 'spell-over-max-channeling-flow-cost':
-        return 'O custo de fluxo de canalização atual da magia não deve exceder 5.';
-      case 'allocation-step-invalid-flow-cost':
-        return 'O custo de fluxo da magia somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
-      case 'combat-period-invalid-flow-cost':
-        return 'O custo de fluxo da ação deve ser menor que os segmentos restantes do período atual.';
-      case 'spell-already-in-use':
-        return 'A magia já está em uso.';
-      case 'spell-invalid-target-type':
-        return `Essa magia apenas pode mirar ${ config.targetType }.`;
+        return 'O custo de fluxo de canalização atual da magia não deve ultrapassar 5.';
       case 'spell-invalid-range':
         return `O alvo deve ser abarcado pelo alcance da magia.`;
-      case 'target-must-be-item-or-committer':
-        return 'O alvo deve ser um equipamento ou o acionante.';
-      case 'target-must-be-owned-by-committer':
-        return 'O alvo deve ser um pertence do acionante.';
-      case 'target-attacher-must-be-in-use':
-        return 'O vinculante do alvo deve estar em uso.';
-      case 'no-valid-embedded-item':
-        return 'O acionante não tem equipamentos embutidos válidos.';
+      case 'spell-target-must-be-an-attacher':
+        return 'O alvo deve ser capaz de ter magias vinculadas.';
+      case 'spell-over-max-attachments':
+        return 'O vinculante já alcançou seu limite de magias vinculadas.';
+      case 'must-be-powthe-owner':
+        return 'O dono deve ter ao menos 1 nível em Powth.';
+      case 'must-be-powthe-summoner':
+        return 'O convocante deve ter ao menos 1 nível em Powth.';
+      case 'spell-wrong-voth-polarity-owner':
+        return `O dono deve ter polaridade ${ config.polarity } em Voth.`;
+      case 'spell-wrong-voth-polarity-summoner':
+        return `O convocante deve ter polaridade ${ config.polarity } em Voth.`;
+      case 'voth-greater-min-level-summoner':
+        return `O nível em Voth do convocante não deve ser menor que ${ config.level }.`;
+      case 'demons-above-summoner-limit':
+        return 'O convocante não deve exceder o limite de demônios seus atualmente ativos.';
+      case 'angels-above-summoner-limit':
+        return 'O convocante não deve exceder o limite de anjos seus atualmente ativos.';
+      case 'salamanders-above-summoner-limit':
+        return 'O convocante não deve exceder o limite de salamandras suas atualmente ativas.';
       case 'target-occupant-able-to-commit-relocate':
         return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
       case 'target-occupant-able-to-do-distinct-move':
         return 'O ocupante atual do alvo deve ser capaz de desenvolver uma jogada distinta da do acionante.';
-      case 'target-must-be-humanoid':
-        return 'O alvo deve ser um humanoide.';
-      case 'target-must-be-from-side-deck':
-        return 'O alvo deve ser uma carta de teu baralho coadjuvante.';
-      case 'target-must-not-be-commander':
-        return 'O alvo não deve ser um comandante.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -214,48 +256,6 @@ import * as m from '../../../../modules.js';
         return 'Essa troca tornaria o comando do baralho principal inválido.';
       case 'swap-invalid':
         return 'Essa troca tornaria o conjunto de baralhos inválido.';
-      case 'item-invalid-target-type':
-        return `Esse equipamento apenas pode mirar ${ config.targetType }.`;
-      case 'attacher-invalid-attack':
-        return `Vinculante deve ter o ataque "${ config.attack }".`;
-      case 'shoot-invalid-damage':
-        return 'Ataque "disparar" de vinculante deve ter um dano principal de perfuração.';
-      case 'attacher-must-have-slash-or-pierce-damage':
-        return 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
-      case 'spell-wrong-voth-polarity-owner':
-        return `Dono deve ter polaridade ${ config.polarity } em Voth.`;
-      case 'flow-must-be-redeployment':
-        return 'O fluxo deve estar no período da remobilização.';
-      case 'voth-greater-min-level-summoner':
-        return `O nível em Voth de convocante deve ser [igual a/maior que] ${ config.level }.`;
-      case 'spell-wrong-voth-polarity-summoner':
-        return `Convocante deve ter polaridade ${ config.polarity } em Voth.`;
-      case 'demons-above-summoner-limit':
-        return 'Convocante não deve exceder o limite de demônios seus atualmente ativos.';
-      case 'angels-above-summoner-limit':
-        return 'Convocante não deve exceder o limite de anjos seus atualmente ativos.';
-      case 'salamanders-above-summoner-limit':
-        return 'Convocante não deve exceder o limite de salamandras suas atualmente ativas.';
-      case 'must-be-powthe-owner':
-        return 'Dono deve ter ao menos 1 nível em Powth.';
-      case 'must-be-powthe-summoner':
-        return 'Convocante deve ter ao menos 1 nível em Powth.';
-      case 'target-invalid-by-antimagic-essence':
-        return `Sendo o alvo da magia um anão, sua potência prevista não deve ser menor que ${ config.minPotency }.`;
-      case 'item-already-attached':
-        return 'O equipamento não deve já estar vinculado ao vinculante.';
-      case 'item-size-must-match':
-        return 'O equipamento deve ter o mesmo tamanho do vinculante, ou não ter tamanho.';
-      case 'item-over-weight-count':
-        return 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do vinculante ultrapasse 5.';
-      case 'item-over-max-attachments':
-        return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
-      case 'spell-target-must-be-an-attacher':
-        return 'O alvo deve ser capaz de ser um vinculante de magias.';
-      case 'spell-over-max-attachments':
-        return 'O vinculante já alcançou seu limite de magias vinculadas.';
-      case 'garment-weight-must-be-distinct':
-        return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
       default:
         return m.languages.defaultFallback;
     }

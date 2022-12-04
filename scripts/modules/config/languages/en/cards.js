@@ -1563,8 +1563,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'That warrior\'s fellows knew it was not a good idea to fight alongside him. The enemies he faced found out the reason, that shocked them.',
                 effects:
-                  'In melee combat breaks with target thrown by attacks whose range is less than M5, after assigning its attack points its other participant suffers 1 attack of 1 point and shock damage equal to the combat break\'s attack points minus 2.\n\n' +
-                  'If this spell\'s damage stuns its target, the combat break is finished and: if that target has initiated it, the attack is prevented; otherwise, all attack points are inflicted.'
+                  'In melee combat breaks with target initiated by attacks whose range is less than M5, after assigning its attack points its other participant suffers 1 attack of 1 point and shock damage equal to the combat break\'s attack points minus 2.\n\n' +
+                  'If this spell\'s damage stuns its target, the combat break finishes and: if that target has initiated it, the attack is prevented; otherwise, all attack points are inflicted.'
               }
             case 'thunder-strike':
               return {
@@ -1615,8 +1615,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The wind itself marches with us toward battle, and propels our troops and arrows to victory.',
                 effects:
-                  'During this spell\'s use: the range of the attacks "shoot" of your troops\' increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
-                  'This spell clashes with any spell of the same title, and withdraws "Miasma" cards in use from the opponent as soon as their current potency is equal to or less than this spell\'s usage cost.'
+                  'During this spell\'s use: the range of your troops\' "shoot" attacks increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
+                  'This spell clashes with any spell of the same title, and withdraws "Miasma" cards in use of the opponent as soon as their current potency is equal to or less than this spell\'s usage cost.'
               }
             case 'flaming-darts':
               return {
@@ -2014,7 +2014,7 @@ import * as m from '../../../../modules.js';
                   'Let into your castle the righteous you meet, for empty it will not protect you from the vile.',
                 effects:
                   'Once per defensive combat break of yours, you can spend 1 incontestable fate point for the defender to gain 3 defense bonus points.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per combat break thrown by the opponent, until it equals 4.'
+                  'This spell\'s minimum mana cost decreases by 2 per combat break initiated by the opponent, until it equals 4.'
               }
             case 'the-prison':
               return {
@@ -2051,7 +2051,7 @@ import * as m from '../../../../modules.js';
                   'In peace we find time to prepare new war operations.',
                 effects:
                   'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots and assets; resets the stats and embedded items of non-removed cards. ' +
-                  'Then, in order throws: one deployment; one allocation; the next battle turn. This spell is ended after its use.\n\n' +
+                  'Then, in order starts: one deployment; one allocation; the next battle turn. This spell is ended after its use.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
               }
             case 'the-lure':
