@@ -57,7 +57,7 @@ defineProperties: {
     let inputsSet = alertModal.content.inputsSet;
 
     /// Botão da modal
-    inputsSet.modalButton = inputsSet.buildButton( m.languages.snippets.getAction( 'acknowledge' ), m.data.colors.darkBlue );
+    inputsSet.modalButton = inputsSet.buildButton( m.languages.snippets.getUserInterfaceAction( 'acknowledge' ), m.data.colors.darkBlue );
   }
 }
 

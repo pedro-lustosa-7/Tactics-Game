@@ -95,7 +95,7 @@ defineProperties: {
     } ) );
 
     /// Botão de submissão
-    inputsSet.submitButton = inputsSet.buildButton( m.languages.snippets.getAction( 'submit' ), m.data.colors.darkFadedBlue );
+    inputsSet.submitButton = inputsSet.buildButton( m.languages.snippets.getUserInterfaceAction( 'submit' ), m.data.colors.darkFadedBlue );
   }
 }
 

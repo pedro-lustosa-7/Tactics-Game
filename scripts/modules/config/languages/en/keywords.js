@@ -45,7 +45,7 @@ import * as m from '../../../../modules.js';
     }
 
     // Para estado de preparo
-    keywords.getReadiness = function ( string, config = {} ) {
+    keywords.getReadiness = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'unprepared':

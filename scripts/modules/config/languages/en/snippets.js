@@ -24,7 +24,7 @@ import * as m from '../../../../modules.js';
     }
 
     // Ações
-    snippets.getAction = function ( actionName ) {
+    snippets.getUserInterfaceAction = function ( actionName ) {
       // Identifica ação a ser retornada a partir do nome passado
       switch( actionName ) {
         case 'acknowledge':
@@ -71,7 +71,7 @@ import * as m from '../../../../modules.js';
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
 
           return `Channeling ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
-            `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
+            `; the target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
           ) : '' ) + ')' + finishmentText;
         }
         case 'action-sustain': {
@@ -79,7 +79,7 @@ import * as m from '../../../../modules.js';
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
 
           return `Sustaining ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
-            `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
+            `; the target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
           ) : '' ) + ')' + finishmentText;
         }
         case 'action-expel':

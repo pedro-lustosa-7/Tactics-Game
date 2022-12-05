@@ -1332,7 +1332,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Geração do texto
       backButton.bitmap = backButton.addChild( new PIXI.BitmapText(
-        m.languages.snippets.getAction( 'back' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+        m.languages.snippets.getUserInterfaceAction( 'back' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
       ) );
 
       // Renderização do botão
@@ -1406,7 +1406,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Geração do texto
       saveButton.bitmap = saveButton.addChild( new PIXI.BitmapText(
-        m.languages.snippets.getAction( 'save' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+        m.languages.snippets.getUserInterfaceAction( 'save' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
       ) );
 
       // Configuração do botão

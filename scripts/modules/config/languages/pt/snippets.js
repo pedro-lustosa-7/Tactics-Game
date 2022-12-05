@@ -24,7 +24,7 @@ import * as m from '../../../../modules.js';
     }
 
     // Ações
-    snippets.getAction = function ( actionName ) {
+    snippets.getUserInterfaceAction = function ( actionName ) {
       // Identifica ação a ser retornada a partir do nome passado
       switch( actionName ) {
         case 'acknowledge':
@@ -71,7 +71,7 @@ import * as m from '../../../../modules.js';
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
 
           return `Canalizando ${ spell.content.designation.title } (Em ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
-            `; alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
+            `; o alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
           ) : '' ) + ')' + finishmentText;
         }
         case 'action-sustain': {
@@ -79,7 +79,7 @@ import * as m from '../../../../modules.js';
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
 
           return `Sustentando ${ spell.content.designation.title } (Em ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
-            `; alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
+            `; o alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
           ) : '' ) + ')' + finishmentText;
         }
         case 'action-expel':
@@ -111,7 +111,7 @@ import * as m from '../../../../modules.js';
 
         // Retorna texto sobre previsão de [conclusão/sustentação] da ação
         return targetSegment ?
-          `\n${ isToSustain ? 'Sustentação' : 'Conclusão' } em ${ targetSegment.displayName } do ${ targetBlock.displayName }` :
+          `\n${ isToSustain ? 'Sustentação' : 'Conclusão' } no ${ targetSegment.displayName } do ${ targetBlock.displayName }` :
           `\nSem previsão de ${ isToSustain ? 'sustentação' : 'conclusão' }`;
       }
     }
