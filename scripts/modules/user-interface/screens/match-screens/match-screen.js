@@ -481,6 +481,30 @@ defineProperties: {
       }
     }
 
+    /// Muda seções visíveis, entre as de atividade e as de estado de preparo
+    infoBar.changeCardSections = function ( sectionName ) {
+      // Identificadores
+      var playerSections = [ 'odd', 'even' ].map( parity => this.sections[ parity ].sections ),
+          sectionsToShow = playerSections.map( section => section[ sectionName ] ),
+          sectionsToHide = playerSections.map( section => section[ sectionName == 'deckData' ? 'readinessData' : 'deckData' ] ),
+          hoverText = m.GameScreen.current.children.find( child => /^info-bar-(activity|readiness)-hover-text$/.test( child.name ) );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'deckData', 'readinessData' ].includes( sectionName ) );
+        m.oAssert( [ sectionsToShow, sectionsToHide ].every( sections => sections[0].visible == sections[1].visible ) )
+      }
+
+      // Não executa função caso seções a serem mostradas já estejam visíveis
+      if( sectionsToShow[0].visible ) return;
+
+      // Remove texto suspenso sobre uma das seções de atividade ou preparo, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
+      // Altera visibilidade das seções alvo
+      for( let i = 0; i < playerSections.length; i++ ) [ sectionsToShow[ i ].visible, sectionsToHide[ i ].visible ] = [ true, false ];
+    }
+
     /// Atualiza seção de pontos de destino
     infoBar.updateFateData = function ( eventData ) {
       // Identificadores
@@ -718,7 +742,7 @@ Object.defineProperties( MatchScreen, {
               playerImage.hoverText = userName;
 
               /// Nome do texto suspenso
-              playerImage.hoverTextName = `info-bar-hover-text`;
+              playerImage.hoverTextName = `info-bar-user-hover-text`;
 
               /// Adiciona evento para exibição do texto suspenso
               playerImage.addListener( 'mouseover', m.app.showHoverText );
@@ -755,7 +779,7 @@ Object.defineProperties( MatchScreen, {
                 component.interactive = true;
 
                 // Nomeação do texto suspenso
-                component.hoverTextName = `info-bar-hover-text`;
+                component.hoverTextName = `info-bar-move-hover-text`;
 
                 // Adição de evento para exibição de texto suspenso
                 component.addListener( 'mouseover', m.app.showHoverText );
@@ -788,8 +812,8 @@ Object.defineProperties( MatchScreen, {
                                              matchDecks[ parity ].cards.active.filter( card => !card.isInUse ).length.toString(),
                       textStyle ) ),
                     usageText =
-                      activity == 'inUse' ? `${ m.languages.keywords.getMisc( 'inUse' ).toLowerCase() } ` :
-                      activity == 'active' ? `${ m.languages.keywords.getMisc( 'inDisuse' ).toLowerCase() } ` : '';
+                      activity == 'inUse' ? `${ m.languages.keywords.getMisc( 'inUse' ).toLowerCase() }` :
+                      activity == 'active' ? `${ m.languages.keywords.getMisc( 'inDisuse' ).toLowerCase() }` : '';
 
                 // Redimensiona ícone
                 activityIcon.oScaleByGreaterSize( 28 );
@@ -816,15 +840,12 @@ Object.defineProperties( MatchScreen, {
                   component.interactive = true;
 
                   // Nomeação do texto suspenso
-                  component.hoverTextName = `info-bar-hover-text`;
+                  component.hoverTextName = `info-bar-activity-hover-text`;
 
                   // Adição de evento para exibição de texto suspenso
                   component.addListener( 'mouseover', m.app.showHoverText );
                 }
               }
-
-              // Evento para por padrão ocultar seção durante períodos de combate
-              m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) => deckData.visible = eventData.method == 'start' ? false : true );
             }
 
             // Conteúdo da subseção de estado de preparo dos entes
@@ -866,7 +887,7 @@ Object.defineProperties( MatchScreen, {
                   component.interactive = true;
 
                   // Nomeação do texto suspenso
-                  component.hoverTextName = `info-bar-hover-text`;
+                  component.hoverTextName = `info-bar-readiness-hover-text`;
 
                   // Adição de evento para exibição de texto suspenso
                   component.addListener( 'mouseover', m.app.showHoverText );
@@ -877,9 +898,6 @@ Object.defineProperties( MatchScreen, {
               readinessData.visible = false;
 
               // Eventos
-
-              /// Para por padrão revelar seção durante períodos de combate
-              m.events.flowChangeEnd.combatPeriod.add( gameMatch, eventData => readinessData.visible = eventData.method == 'start' ? true : false );
 
               /// Para controlar atualização dos dados da seção segundo mudanças de preparo
               m.events.flowChangeEnd.combatPeriod.add( gameMatch, infoBar.controlReadinessData, { context: infoBar } );
@@ -917,7 +935,7 @@ Object.defineProperties( MatchScreen, {
                 component.interactive = true;
 
                 // Nomeação do texto suspenso
-                component.hoverTextName = `info-bar-hover-text`;
+                component.hoverTextName = `info-bar-fate-hover-text`;
 
                 // Adição de evento para exibição de texto suspenso
                 component.addListener( 'mouseover', m.app.showHoverText );
@@ -970,6 +988,11 @@ Object.defineProperties( MatchScreen, {
 
         // Inseri barra de informações na tela
         this.addChild( infoBar );
+
+        // Adiciona evento para no período do combate controlar visibilidade das seções de atividade e estado de preparo
+        m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) =>
+          infoBar.changeCardSections( eventData.method == 'start' ? 'readinessData' : 'deckData' )
+        );
       }
 
       // Inicia partida
@@ -1432,16 +1455,10 @@ Object.defineProperties( MatchScreen, {
 
       // Identificadores
       var infoBar = m.GameScreen.current.infoBar,
-          playerSections = [ 'odd', 'even' ].map( parity => infoBar.sections[ parity ].sections ),
-          deckDataSections = playerSections.map( section => section.deckData ),
-          readinessSections = playerSections.map( section => section.readinessData );
+          hiddenSectionName = [ 'deckData', 'readinessData' ].find( name => !infoBar.sections.odd.sections[ name ].visible );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ deckDataSections, readinessSections ].every( sections => sections[0].visible == sections[1].visible ) );
-
-      // Alterna visibilidade das seções pertinentes
-      for( let i = 0; i < playerSections.length; i++ )
-        [ deckDataSections[ i ].visible, readinessSections[ i ].visible ] = [ !deckDataSections[ i ].visible, !readinessSections[ i ].visible ];
+      // Exibe componente oculto, no processo ocultando o atualmente visível
+      infoBar.changeCardSections( hiddenSectionName );
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();

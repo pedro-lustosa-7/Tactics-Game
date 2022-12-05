@@ -110,13 +110,13 @@ import * as m from '../../../../modules.js';
       case 'target-must-not-be-committer':
         return 'The target must not be the committer.';
       case 'target-in-player-grid':
-        return 'The target must be in your field\'s grid.';
+        return 'The target must be in your field grid.';
       case 'target-must-be-card-slot':
         return 'The target must be a card slot.';
       case 'target-must-not-be-committer-card-slot':
         return 'The target must not be the committer\'s card slot.';
       case 'target-must-be-field-grid-slot':
-        return 'The target must be a card slot in a field\'s grid.';
+        return 'The target must be a card slot in a field grid.';
       case 'target-must-be-unoccupied-card-slot':
         return 'The target must be an unoccupied card slot.';
       case 'target-must-be-player-card-slot':
