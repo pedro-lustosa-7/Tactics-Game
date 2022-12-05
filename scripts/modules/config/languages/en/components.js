@@ -28,7 +28,7 @@ import * as m from '../../../../modules.js';
         decks: 'Decks',
         view: 'View',
         build: 'Build',
-        config: 'Configuration',
+        config: 'Settings',
         audio: 'Audio',
         shortcuts: 'Shortcuts',
         languages: 'Languages',
@@ -40,7 +40,7 @@ import * as m from '../../../../modules.js';
     components.matchScreen = function () {
       return {
         // Texto para ícone do menu de configurações
-        configIcon: 'Configuration',
+        configIcon: 'Settings',
         // Texto para ícone de jogadas
         getRostrumMoves: function ( parity ) {
           return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getFlow( 'move', { plural: true } ).toLowerCase() +
@@ -56,7 +56,8 @@ import * as m from '../../../../modules.js';
         },
         // Texto para ícones de quantidade de cartas por estado de atividade e uso
         getCardsByActivityDescription: function ( activity, usage, parity ) {
-          return m.languages.keywords.getParity( parity ) + ' deck cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage;
+          return m.languages.keywords.getActivity( activity ) + ( usage ? ` and ${ usage }` : '' ) + ' cards from the ' +
+                 m.languages.keywords.getParity( parity ).toLowerCase() + ' deck';
         },
         // Texto sobre quantidade de cartas por estado de atividade e uso
         getCardsByActivityValue: function ( cards ) {
@@ -86,7 +87,7 @@ import * as m from '../../../../modules.js';
         },
         // Texto para ícones de quantidade de cartas por estado de preparo
         getCardsByReadinessDescription: function ( readiness, parity ) {
-          return m.languages.keywords.getParity( parity ) + ' controllable cards ' + m.languages.keywords.getReadiness( readiness ).toLowerCase();
+          return m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getReadiness( readiness ).toLowerCase() + ' and controllable';
         },
         // Texto sobre quantidade de cartas por estado de preparo
         getCardsByReadinessValue: function ( cards ) {
@@ -135,7 +136,7 @@ import * as m from '../../../../modules.js';
         },
         moveUpArrow: 'Move up row.',
         moveDownArrow: 'Move down row.',
-        backArrow: 'Go back to the opening screen.'
+        backArrow: 'Exit to the opening screen.'
       };
     }
 
@@ -187,7 +188,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Caso componente seja uma carta, adiciona à moldura trecho que indica autoria da ilustração do componente de temática
-      if( sourceComponent instanceof m.Card ) frameData.artist = `Ilustração feita por ${ m.data.creators.getImageArtist( sourceComponent.content.image ) }`;
+      if( sourceComponent instanceof m.Card ) frameData.artist = `Illustrated by ${ m.data.creators.getImageArtist( sourceComponent.content.image ) }`;
 
       // Retorna dados da moldura
       return frameData;
@@ -200,7 +201,7 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para seção de ambientes
         frameData.environment = sourceComponent.summoner ?
           `Summoned by ${ sourceComponent.summoner.content.designation.title } in ${ sourceComponent.summoner.slot.name }` +
-          ( sourceComponent.isOwned ? ' (Belonging)' : '' ) : '';
+          ( sourceComponent.isOwned ? ' (Owned)' : '' ) : '';
 
         // Encerra execução da função caso ente não seja um humanoide
         if( !( sourceComponent instanceof m.Humanoid ) ) return;
@@ -211,7 +212,7 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para valores do mana de sendas
         frameData.manaQuantity = {
-          path: 'Path Mana', total: 'Total Mana'
+          path: 'Path\'s Mana', total: 'Total Mana'
         };
       }
 

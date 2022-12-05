@@ -56,8 +56,8 @@ import * as m from '../../../../modules.js';
         },
         // Texto para ícones de quantidade de cartas por estado de atividade e uso
         getCardsByActivityDescription: function ( activity, usage, parity ) {
-          return 'Cartas de baralho ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
-                 m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+          return 'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ( usage ? ` e ${ usage }` : '' ) +
+                 ' do baralho ' + m.languages.keywords.getParity( parity ).toLowerCase();
         },
         // Texto sobre quantidade de cartas por estado de atividade e uso
         getCardsByActivityValue: function ( cards ) {
@@ -87,8 +87,8 @@ import * as m from '../../../../modules.js';
         },
         // Texto para ícones de quantidade de cartas por estado de preparo
         getCardsByReadinessDescription: function ( readiness, parity ) {
-          return 'Cartas controláveis ' + m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' ' +
-                 m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+          return 'Cartas ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() + ' ' +
+                 m.languages.keywords.getReadiness( readiness, { plural: true, feminine: true } ).toLowerCase() + ' e controláveis';
         },
         // Texto sobre quantidade de cartas por estado de preparo
         getCardsByReadinessValue: function ( cards ) {
@@ -178,7 +178,8 @@ import * as m from '../../../../modules.js';
           attachmentText += '; com ';
 
           // Acrescenta nome de vinculados
-          attachmentText += directCardAttachments.map( subAttachment => subAttachment.content.designation.title.toLowerCase() +
+          attachmentText += directCardAttachments.map( subAttachment =>
+            subAttachment.content.designation.title.toLowerCase() +
             ( subAttachment.isEmbedded ? ' embutido' : ` em ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )
           ).join( ', ' );
         }
@@ -188,7 +189,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Caso componente seja uma carta, adiciona à moldura trecho que indica autoria da ilustração do componente de temática
-      if( sourceComponent instanceof m.Card ) frameData.artist = `Ilustração feita por ${ m.data.creators.getImageArtist( sourceComponent.content.image ) }`;
+      if( sourceComponent instanceof m.Card ) frameData.artist = `Carta ilustrada por ${ m.data.creators.getImageArtist( sourceComponent.content.image ) }`;
 
       // Retorna dados da moldura
       return frameData;

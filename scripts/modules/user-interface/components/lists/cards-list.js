@@ -246,7 +246,7 @@ export const CardsList = function ( config = {} ) {
   buildEntries: {
     // Identificadores
     let cardsListTexts = m.languages.components.cardsList(),
-        coinsIconHoverText = type == 'command' ? cardsListTexts.mainDeckCoins : cardsListTexts.price;
+        coinsIconHoverText = cardsListTexts[ type == 'command' ? 'mainDeckCoins' : 'price' ];
 
     // Itera por cartas da lista
     for( let card of this.cards ) {
