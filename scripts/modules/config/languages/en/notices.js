@@ -266,23 +266,23 @@ import * as m from '../../../../modules.js';
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'choose-target-card':
-        return 'Choose the target card, with a double click.';
+        return 'Choose the target card, with a double-click.';
       case 'choose-target-card-slot':
-        return 'Choose the target card slot, with a double click while holding down "Ctrl".';
+        return 'Choose the target card slot, with a double-click while holding down "Ctrl".';
       case 'choose-target-item':
-        return 'Choose the target item, with a double click.';
+        return 'Choose the target item, with a double-click.';
       case 'choose-target-spell':
-        return 'Choose the target spell, with a double click.';
+        return 'Choose the target spell, with a double-click.';
       case 'choose-target-for-spell':
-        return 'Choose the spell\'s target, with a double click, and for card slots while holding down "Ctrl".';
+        return 'Choose the spell\'s target, with a double-click, and for card slots while holding down "Ctrl".';
       case 'choose-target-item-or-committer':
-        return 'Choose the target item or – for embedded items – the committer, with a double click.';
+        return 'Choose the target item or – for embedded items – the committer, with a double-click.';
       case 'choose-new-owner':
-        return 'Choose the new owner of the target item, with a double click.';
+        return 'Choose the new owner of the target item, with a double-click.';
       case 'choose-card-slot-for-token':
-        return 'Choose the token\'s card slot, with a double click while holding down "Ctrl".';
+        return 'Choose the token\'s card slot, with a double-click while holding down "Ctrl".';
       case 'choose-target-for-golem':
-        return 'Choose the troop to be ended for the summoning, with a double click.';
+        return 'Choose the troop to be ended for the summoning, with a double-click.';
       default:
         return m.languages.defaultFallback;
     }

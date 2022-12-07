@@ -332,7 +332,7 @@ import * as m from '../../../../modules.js';
               let deckType = key;
 
               // Ajusta texto de validação
-              validationText += `no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
+              validationText += `com o ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
             }
 
             // Remove conjunção final, e retorna texto resultante

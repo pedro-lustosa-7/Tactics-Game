@@ -287,7 +287,7 @@ import * as m from '../../../../modules.js';
         spentCoins: 'Spent coins',
         invalidDeck: 'Invalid deck',
         validation: {
-          getIsValidText: ( isDeckSet ) => 'Valid ' + ( isDeckSet ? 'deck set' : 'deck' ) + '.',
+          getIsValidText: ( isDeckSet ) => 'The ' + ( isDeckSet ? 'deck set' : 'deck' ) + ' is valid.',
           getMinDeckCards: function ( invalidEntries ) {
             // Identificadores
             var validationText = 'It is required to add at least ';
@@ -315,7 +315,7 @@ import * as m from '../../../../modules.js';
 
               // Ajusta texto de validação
               validationText +=
-                `${ number == 1 ? 'is' : 'are' } ${ number } excess ${ number == 1 ? 'card' : 'cards' } in the ` +
+                `${ number == 1 ? 'is' : 'are' } ${ number } exceeding ${ number == 1 ? 'card' : 'cards' } in the ` +
                 `${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
             }
 
@@ -332,7 +332,7 @@ import * as m from '../../../../modules.js';
               let deckType = key;
 
               // Ajusta texto de validação
-              validationText += `in the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
+              validationText += `on the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
             }
 
             // Remove conjunção final, e retorna texto resultante
@@ -415,7 +415,7 @@ import * as m from '../../../../modules.js';
     components.commanderFrame = function () {
       return {
         title: 'Choose the Commander',
-        subtitle: 'with a double click'
+        subtitle: 'with a double-click'
       };
     }
 
