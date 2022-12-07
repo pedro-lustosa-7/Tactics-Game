@@ -130,7 +130,7 @@ import * as m from '../../../../modules.js';
                   'However, seeking a position of power, he made a pact with a demon, who then promised him the command of a more submissive people if he, when opportune, exterminated his pack.\n\n' +
                   'With that done, Wimis was guided to a slaver orc tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
                 effects:
-                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their belongings and resetting their stats and embedded items.',
+                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their possessions and resetting their stats and embedded items.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
                   '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures other than ' +
@@ -1883,7 +1883,7 @@ import * as m from '../../../../modules.js';
                   'Fate eventually favors those who seek their aspirations.',
                 effects:
                   'In pre-combats, if target is active and without an aspirated, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
-                  'When applicable, target\'s acts against the aspirated or against their belongings use fate points automatically and for free.\n\n' +
+                  'When applicable, target\'s acts against the aspirated or against their possessions use fate points automatically and for free.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
               }
             case 'the-prey':
@@ -1892,7 +1892,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ah, such a smell of fear you have...',
                 effects:
-                  'For acts against target or against their belongings, their player cannot spend fate points.\n\n' +
+                  'For acts against target or against their possessions, their player cannot spend fate points.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
               }
             case 'the-ruler':
