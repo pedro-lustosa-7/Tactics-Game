@@ -10,7 +10,7 @@ export const Card = function ( config = {} ) {
       { content, content: { designation }, content: { typeset }, content: { stats } } = this;
 
   // Atribuição dos dados de localização
-  m.languages.cards.setData( this );
+  Card.setLocationData( this );
 
   // Até que quantidade de moedas de uma carta seja definida, torna-a 100
   if( !stats.command && !this.isToken ) this.coins.current ||= 100;
@@ -451,6 +451,30 @@ defineProperties: {
 
     /// Arranjo de ações singulares acionadas
     actions.singleCommitments = [];
+  }
+
+  // Atribui à carta passada seus dados de localização
+  Card.setLocationData = function ( card ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+
+    // Identificadores
+    var cardData = m.languages.cards.getData( card );
+
+    // Atribuição do título e do subtítulo
+    for( let property of [ 'title', 'subtitle' ] ) card.content.designation[ property ] = cardData[ property ];
+
+    // Atribuição da designação completa
+    card.content.designation.full = cardData.fullDesignation;
+
+    // Atribuição da epígrafe
+    card.content.epigraph = cardData.epigraph;
+
+    // Atribuição da descrição do efeito, quando existente
+    card.content.effects.description = cardData.effects ?? '';
+
+    // Para comandantes, caso existam restrições especiais, atribui sua descrição
+    if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
   }
 }
 

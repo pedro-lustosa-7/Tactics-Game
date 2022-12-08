@@ -95,13 +95,13 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Mágica Consanguínea – Implementado via parte do código de 'clearSpellData', em 'action-channel', e 'adjustDisuseActivity', em 'spell'
-      inbreedMagic: {
-        name: 'inbreed-magic'
+      // Coletividade Mágica – Implementado via parte do código de 'clearSpellData', em 'action-channel', e 'adjustDisuseActivity', em 'spell'
+      sharedMagic: {
+        name: 'shared-magic'
       },
-      // Aptidão Vôthica – Implementado via parte do método 'gaugePotency', no arquivo 'spell'
-      vothAptitude: {
-       name: 'voth-aptitude'
+      // Inatismo Vôthico – Implementado via parte do método 'gaugePotency', no arquivo 'spell'
+      inbredVoth: {
+       name: 'inbred-voth'
       }
     } );
 

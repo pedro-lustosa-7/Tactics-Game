@@ -12,6 +12,9 @@ import * as m from '../../../../modules.js';
   defineProperties: {
     // Retorna dados de localização de carta passada
     cards.getData = function ( card ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+
       // Identificadores
       var cardData = {},
           getCardData = card.content.stats?.command ? getCommanderData :
@@ -19,9 +22,6 @@ import * as m from '../../../../modules.js';
                         card instanceof m.Item ? getItemData :
                         card instanceof m.Spell ? getSpellData :
                         card.isToken ? getTokenData : null;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
 
       // Popula dados da carta
       getCardData();
@@ -2082,27 +2082,6 @@ import * as m from '../../../../modules.js';
       }
     }
 
-    // Atribui à carta passada seus dados de localização
-    cards.setData = function ( card ) {
-      // Identificadores
-      var cardData = this.getData( card );
-
-      // Atribuição do título e do subtítulo
-      for( let property of [ 'title', 'subtitle' ] ) card.content.designation[ property ] = cardData[ property ];
-
-      // Atribuição da designação completa
-      card.content.designation.full = cardData.fullDesignation;
-
-      // Atribuição da epígrafe
-      card.content.epigraph = cardData.epigraph;
-
-      // Atribuição da descrição do efeito, quando existente
-      card.content.effects.description = cardData.effects ?? '';
-
-      // Para comandantes, caso existam restrições especiais, atribui sua descrição
-      if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
-    }
-
     // Retorna dados de localização da característica passada
     cards.getTrait = function ( traitName ) {
       // Validação
@@ -2170,17 +2149,17 @@ import * as m from '../../../../modules.js';
             description:
               'In battle turns, the first fate point used through each halfling is free, and can be used even when their player has no fate points.'
           };
-        case 'inbreed-magic':
+        case 'shared-magic':
           return {
-            title: 'Inbreed Magic',
+            title: 'Shared Magic',
             description:
-              'Spells activated by gnomes become suspended after they are disused, or after their channeling is interrupted.'
+              'Spells activated by gnomes are suspended once: they are disused; their channeling is interrupted.'
           };
-        case 'voth-aptitude':
+        case 'inbred-voth':
           return {
-            title: 'Voth Aptitude',
+            title: 'Inbred Voth',
             description:
-              'Voth spells channeled by gnomes gain automatically and for free the effect of "Empower", a spell that, thus, does not affect them.'
+              'In pre-combats, each non-removed gnome restores 2 Voth mana points.'
           };
         case 'timely-ambush':
           return {
