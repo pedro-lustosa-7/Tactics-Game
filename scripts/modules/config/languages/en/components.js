@@ -430,7 +430,7 @@ import * as m from '../../../../modules.js';
     // Tabela de atalhos de uma tela
     components.shortcutsTable = function ( screenName ) {
       return {
-        caption: `${ m.languages.keywords.getScreen( screenName ) } Shortcuts`,
+        caption: `${ m.languages.keywords.getScreen( screenName ) }'s Shortcuts`,
         operation: 'Operation',
         trigger: 'Trigger',
         combinations: 'Combinations',
@@ -517,12 +517,12 @@ import * as m from '../../../../modules.js';
             description: 'Show only cards related to the one over which the cursor is',
             trigger: '"7" key (Holding down)',
             combinations: [
-              { description: 'Belonged' },
+              { description: 'Owned' },
               { description: 'Attached', ctrlKey: true },
               { description: 'In use', shiftKey: true }
             ]
           }, {
-            description: 'Toggle visibility of card designations',
+            description: 'Toggle card designations\' visibility',
             trigger: '"9" key',
             combinations: [
               { description: 'In the pools' },
@@ -534,7 +534,8 @@ import * as m from '../../../../modules.js';
             description: 'Manipulate screen settings',
             trigger: '"0" key',
             combinations: [
-              { description: 'Show shortcuts' }
+              { description: 'Show shortcuts' },
+              { description: 'Toggle activity and readiness sections\' visibility', ctrlKey: true }
             ]
           }, {
             description: 'Exit screen',
@@ -548,8 +549,8 @@ import * as m from '../../../../modules.js';
             description: 'Manipulate visible filter bar',
             trigger: 'Left click',
             combinations: [
-              { description: 'Toggle filter clicked' },
-              { description: 'Activate filters from the clicked filter set other than it', ctrlKey: true }
+              { description: 'Toggle clicked filter' },
+              { description: 'Activate filters from the clicked filter\'s set other than it', ctrlKey: true }
             ]
           }, {
             description: 'Browse visible card list',
@@ -600,7 +601,7 @@ import * as m from '../../../../modules.js';
               { description: 'Third set', altKey: true }
             ]
           }, {
-            description: 'Toggle visibility of card designations',
+            description: 'Toggle card designations\' visibility',
             trigger: '"9" key',
             combinations: [
               { description: 'In the lists', ctrlKey: true },
@@ -651,14 +652,14 @@ import * as m from '../../../../modules.js';
               { description: 'Move selected row down', ctrlKey: true }
             ]
           }, {
-            description: 'Manipulate first row of the table',
+            description: 'Manipulate first table row',
             trigger: '"Home" key',
             combinations: [
               { description: 'Select row' },
               { description: 'Move selected row to that position', ctrlKey: true }
             ]
           }, {
-            description: 'Manipulate last row of the table',
+            description: 'Manipulate last table row',
             trigger: '"End" key',
             combinations: [
               { description: 'Select row' },
@@ -679,7 +680,7 @@ import * as m from '../../../../modules.js';
               { description: 'Toggle side deck', ctrlKey: true }
             ]
           }, {
-            description: 'Toggle visibility of card designations',
+            description: 'Toggle card designations\' visibility',
             trigger: '"9" key',
             combinations: [
               { description: 'In the frames', shiftKey: true }
@@ -688,8 +689,7 @@ import * as m from '../../../../modules.js';
             description: 'Manipulate screen settings',
             trigger: '"0" key',
             combinations: [
-              { description: 'Show shortcuts' },
-              { description: 'Toggle visibility of activity and prepare sections', ctrlKey: true }
+              { description: 'Show shortcuts' }
             ]
           }, {
             description: 'Exit screen',
