@@ -99,7 +99,7 @@ defineProperties: {
       sharedMagic: {
         name: 'shared-magic'
       },
-      // Inatismo Vôthico – Implementado via parte do método 'gaugePotency', no arquivo 'spell'
+      // Inatismo Vôthico
       inbredVoth: {
        name: 'inbred-voth'
       }

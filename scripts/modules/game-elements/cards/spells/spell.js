@@ -382,9 +382,6 @@ defineProperties: {
         m.oAssert( !this.channeler || this.channeler == channeler );
       }
 
-      // Caso canalizador seja um gnomo e magia seja de Voth, dobra mana passado
-      if( channeler instanceof m.Gnome && this.content.typeset.path == 'voth' ) manaPoints *= 2;
-
       // Retorna mana ajustado
       return manaPoints;
     }
