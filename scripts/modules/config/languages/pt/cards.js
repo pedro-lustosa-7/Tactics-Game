@@ -2164,13 +2164,13 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Emboscada Oportuna',
             description:
-              'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem acionar apenas a ação parcial "mobilizar", cujo efeito é como o em remobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
+              'Em combates, cada goblin suspenso gera 1 jogada, desenvolvível via a ação parcial "mobilizar". O efeito dessa ação é como o em remobilizações, exceto que deve mirar uma zona de engajamento ocupada.'
           };
         case 'slippery-retreat':
           return {
             title: 'Recuo Matreiro',
             description:
-              'Em combates, a cada criatura goblin ativa é habilitada a ação plena "recuar", cujo efeito é como o em remobilizações, com a diferença de que ela também pode ser acionada em zonas de engajamento controladas pelo jogador do acionante.'
+              'Em combates, cada criatura goblin ativa ganha a ação plena "recuar", cujo efeito é como o em remobilizações, exceto que ela é acionável também em zonas de engajamento controladas pelo jogador do acionante.'
           };
         case 'slow-pace':
           return {
