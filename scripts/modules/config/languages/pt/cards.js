@@ -2134,19 +2134,19 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Essência Antimágica',
             description:
-              'Anões não podem ser o alvo direto de magias de [Enoth/Voth] cuja potência prevista seja menor que 6.'
+              'Anões não podem ser o alvo direto de magias de [Enoth/Voth] cuja potência prevista seja menor que 5.'
           };
         case 'restless-scouting':
           return {
             title: 'Batedores Irrequietos',
             description:
-              'Em mobilizações, a cada metadílio ativo é habilitada a ação plena e singular "posicionar", cujo efeito é como o em remobilizações.'
+              'Em mobilizações, cada metadílio ativo ganha a ação "posicionar", enquanto sendo singular.'
           };
         case 'blessed-fate':
           return {
             title: 'Destino Agraciado',
             description:
-              'Em turnos da batalha, o primeiro ponto de destino usado via cada metadílio é gratuito, e pode o ser mesmo quando seu jogador não tiver pontos de destino.'
+              'Ao início de pré-combates, cada metadílio não removido ganha 1 ponto de destino intransitivo, usável em atos [de/contra] sua carta ou seus pertences, e gasto antes dos pontos de seu jogador.'
           };
         case 'shared-magic':
           return {

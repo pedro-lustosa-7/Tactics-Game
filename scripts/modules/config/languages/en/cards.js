@@ -1875,7 +1875,7 @@ import * as m from '../../../../modules.js';
                   'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'If applicable to you, acts [from/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
+                  'If applicable to you, acts [made by/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
                   'This spell\'s minimum mana cost increases by 2 per battle turn ended, until it equals its maximum cost.'
               }
             case 'the-seeker':
@@ -2137,19 +2137,19 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Antimagic Essence',
             description:
-              'Dwarves cannot be directly targeted by [Enoth/Voth] spells whose predicted potency is less than 6.'
+              'Dwarves cannot be the direct target of [Enoth/Voth] spells whose predicted potency is less than 5.'
           };
         case 'restless-scouting':
           return {
             title: 'Restless Scouting',
             description:
-              'In deployments, it is enabled for each active halfling the full and single action "relocate", whose effect is as in redeployments.'
+              'In deployments, each active halfling gains the "relocate" action, as a single action.'
           };
         case 'blessed-fate':
           return {
             title: 'Blessed Fate',
             description:
-              'In battle turns, the first fate point used through each halfling is free, and can be used even when their player has no fate points.'
+              'At the beginning of pre-combats, each non-removed halfling gains 1 intransitive fate point, usable in acts [made by/against] them or their possessions, and spent before their player\'s points.'
           };
         case 'shared-magic':
           return {

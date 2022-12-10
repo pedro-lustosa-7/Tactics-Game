@@ -16,7 +16,7 @@ defineProperties: {
     } ],
     // Artistas
     artists: [ {
-      name: 'Júlio Cesar',
+      name: 'Júlio Rocha',
       cardImages: [ 'dwarf-maceman' ]
     } ]
   };

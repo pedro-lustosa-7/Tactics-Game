@@ -99,7 +99,7 @@ defineProperties: {
       sharedMagic: {
         name: 'shared-magic'
       },
-      // Inatismo Vôthico – Implementado via método 'triggerInbredVoth'
+      // Inatismo Vôthico – Implementado via método local 'triggerInbredVoth'
       inbredVoth: {
        name: 'inbred-voth'
       }

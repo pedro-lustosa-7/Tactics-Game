@@ -362,7 +362,7 @@ defineProperties: {
         // Limpa mana atribuído para canalização da magia
         spell.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
 
-        // Caso canalizador seja um gnomo, suspende magia
+        // Caso canalizador seja um gnomo, suspende magia, segundo característica 'sharedMagic'
         if( spell.channeler instanceof m.Gnome ) spell.inactivate( 'suspended' );
       }
     }

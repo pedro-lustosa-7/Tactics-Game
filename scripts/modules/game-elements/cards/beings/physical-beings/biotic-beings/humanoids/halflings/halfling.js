@@ -76,7 +76,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Batedores Irrequietos – Implementado via parte do código do arquivo 'action-relocate'
+      // Batedores Irrequietos – Implementado via parte do código dos arquivos 'action-relocate' e 'game-match'
       restlessScouting: {
         name: 'restless-scouting'
       },

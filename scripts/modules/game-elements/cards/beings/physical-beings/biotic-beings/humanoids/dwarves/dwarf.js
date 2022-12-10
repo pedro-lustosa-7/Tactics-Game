@@ -155,7 +155,7 @@ defineProperties: {
   Dwarf.validatePotency = function ( spell, predictedPotency ) {
     // Identificadores
     var spellPath = spell.content.typeset.path,
-        minPotency = 6;
+        minPotency = 5;
 
     // Validação
     if( m.app.isInDevelopment ) {

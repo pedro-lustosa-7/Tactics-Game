@@ -310,7 +310,7 @@ defineProperties: {
         m.oAssert( !eventType || eventType == 'use-out' );
       }
 
-      // Caso canalizador da magia seja um gnomo, suspende-a
+      // Caso canalizador da magia seja um gnomo, suspende-a, segundo característica 'sharedMagic'
       if( this.channeler instanceof m.Gnome ) return this.inactivate( 'suspended' );
 
       // Caso canalizador da magia tenha sido removido, altera atividade da magia para a de seu canalizador
