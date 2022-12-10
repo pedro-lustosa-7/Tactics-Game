@@ -54,7 +54,9 @@ import * as m from '../../../../modules.js';
                   'In service of a human civilization, Gaspar is a general with an extensive experience. ' +
                   'Along with Balthasar – a champion of a dwarven clan – and Melchior – a wise elf channeler –, he was chosen to command a regiment resulting from a military alliance between an amalgamation of human, dwarven and elven nations.',
                 effects:
-                  'The inactivation of this commander does not defeat you as long as you have at least 1 level 4 troop.',
+                  // 'The inactivation of this commander does not defeat you as long as you have at least 1 level 4 troop.',
+                  'While this commander is in card slots with any of your troops, she cannot be the direct target of the opponent\'s [actions/effects].\n\n' +
+                  'While this commander is in card slots with: any of your halflings, acts [made by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.',
                 creaturesConstraint:
                   'Requires ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
@@ -143,8 +145,8 @@ import * as m from '../../../../modules.js';
                   'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
                   'Her wanderings ended when she found a home in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, and was there nicknamed Great Mother.',
                 effects:
-                  'The effect "Fighting Readiness" is applied to this commander in any engagement zone with any other troop of yours.\n\n' +
-                  'As long as this commander occupies card slots with: halflings of yours, acts against her for which you can spend fate points use them automatically and for free; goblins of yours, her action "engage" has no flow cost, and can target any occupied engagement zone.'
+                  'While this commander is in card slots with any of your troops, she cannot be the direct target of the opponent\'s [actions/effects].\n\n' +
+                  'While this commander is in card slots with: any of your halflings, acts [made by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.'
               };
           }
         } )() );
@@ -1007,7 +1009,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The captain is never seen without that ring. And, after all, why should he? After surviving the third assassination attempt, we begin to believe that the ring is indeed a kind of protective talisman.',
                 effects:
-                  'In combats, the first time in which owner is targeted by an opponent\'s act that allows you to spend 1 fate point, this point is used automatically and for free.'
+                  'In combats, the first opponent\'s act against owner and for which you can spend a fate point uses it automatically and for free.'
               };
             case 'wolfmancy-flute':
               return {
@@ -1671,7 +1673,7 @@ import * as m from '../../../../modules.js';
                   'Beneath our feet, the enemy hides. The coward has shaped the earth to burrow into a shelter, but his magic cannot persist for much longer. At some point, he will have to come up.',
                 effects:
                   'Target must be owner and be in the rearguard.\n\n' +
-                  'In battles, target: for adjustment placements, is regarded as an astral being; cannot be the direct target of actions; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
+                  'In battles, target: for adjustment placements, is regarded as an astral being; cannot be the direct target of [actions/effects]; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
               }
             case 'fissure':
               return {
@@ -1873,7 +1875,7 @@ import * as m from '../../../../modules.js';
                   'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'If done by or against target, acts that let you spend fate points use them automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
+                  'If applicable to you, acts [from/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
                   'This spell\'s minimum mana cost increases by 2 per battle turn ended, until it equals its maximum cost.'
               }
             case 'the-seeker':
@@ -1883,7 +1885,7 @@ import * as m from '../../../../modules.js';
                   'Fate eventually favors those who seek their aspirations.',
                 effects:
                   'In pre-combats, if target is active and without an aspirated, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
-                  'When applicable, target\'s acts against the aspirated or against their possessions use fate points automatically and for free.\n\n' +
+                  'If applicable to you, target\'s acts against the aspirated or their possessions use fate points automatically and for free.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
               }
             case 'the-prey':
@@ -1892,7 +1894,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ah, such a smell of fear you have...',
                 effects:
-                  'For acts against target or against their possessions, their player cannot spend fate points.\n\n' +
+                  'The opponent cannot spend fate points for acts of yours against target or their possessions.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
               }
             case 'the-ruler':
@@ -2159,31 +2161,31 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Inbred Voth',
             description:
-              'In pre-combats, each non-removed gnome restores 2 Voth mana points.'
+              'At the beginning of pre-combats, each non-removed gnome restores 2 Voth mana points.'
           };
         case 'timely-ambush':
           return {
             title: 'Timely Ambush',
             description:
-              'In combats, each suspended goblin also generates 1 move. While suspended, they can only commit the partial action "deploy", whose effect is as in redeployments, with the difference that its target must be an occupied engagement zone.'
+              'In combats, each suspended goblin: generates 1 move; gains the "deploy" action, as a partial action and targeting an occupied engagement zone.'
           };
-        case 'slippery-retreat':
+        case 'skittering-retreat':
           return {
-            title: 'Slippery Retreat',
+            title: 'Skittering Retreat',
             description:
-              'In combats, it is enabled for each active goblin creature the full action "retreat", whose effect is as in redeployments, with the difference that the action can also be committed in engagement zones controlled by the committer\'s player.'
+              'In combats, each goblin creature in their player\'s control zone gains the "retreat" action.'
           };
         case 'slow-pace':
           return {
             title: 'Slow Pace',
             description:
-              'The flow cost of the "engage" and "disengage" actions of ogres is equal to 4.'
+              'The flow cost of ogres\' "engage" and "disengage" actions is equal to 4.'
           };
-        case 'fighting-readiness':
+        case 'stubborn-tactics':
           return {
-            title: 'Fighting Readiness',
+            title: 'Stubborn Tactics',
             description:
-              'While an ogre is in a disputed engagement zone, the commitment of their melee attacks through the full action "attack" is converted to partial.'
+              'In redeployments, ogres can only commit actions in turns whose numbering has the same parity as that of their player.'
           };
       }
     }

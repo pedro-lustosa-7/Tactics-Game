@@ -533,7 +533,7 @@ defineProperties: {
     // Para caso magia tenha mana atribuído
     if( channelerMana.assigned ) {
       // Caso alvo seja um anão, valida-o ante a característica 'antimagicEssence'
-      if( target instanceof m.Dwarf && !m.Dwarf.validateWithAntimagicEssence( spell, spell.gaugePotency( channelerMana.assigned ) ) ) return false;
+      if( target instanceof m.Dwarf && !m.Dwarf.validatePotency( spell, spell.gaugePotency( channelerMana.assigned ) ) ) return false;
     }
 
     // Validação do alvo da magia segundo seu efeito, se aplicável

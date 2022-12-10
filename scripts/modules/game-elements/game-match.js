@@ -73,56 +73,80 @@ export const GameMatch = function ( config = {} ) {
 
   // Eventos
 
-  /// Geração dos símbolos dos entes nos baralhos principais
-  m.events.flowChangeEnd.battlePhase.add( this, this.buildBeingSymbols );
+  /// Relacionados ao controle de ações
+  actionManagementEvents: {
+    // Adição de ações
+    for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
+      m.events.flowChangeStart[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
 
-  /// Adição dos pontos de destino intransitivos pré-definidos
-  m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
+    // Remoção de ações
+    for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
+      m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.unsetActions, { context: this.flow } );
 
-  /// Limpeza dos pontos de destino
-  for( let flowEvent of [ 'round', 'battleTurn' ] )
-    m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
+    // Limpeza de informações relativas a ações
+    for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
+      m.events.flowChangeStart[ flowEvent ].add( this, this.flow.clearActionData, { context: this.flow } );
+  }
 
-  /// Aplicação dos posicionamentos de ajuste
-  m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.environments.field.applyAdjustmentPlacements, { context: this.environments.field } );
+  /// Relacionados a pontos de destino
+  fateEvents: {
+    // Adição dos pontos de destino intransitivos pré-definidos
+    m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
-  /// Adição de ações
-  for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
-    m.events.flowChangeStart[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
+    // Limpeza dos pontos de destino
+    for( let flowEvent of [ 'round', 'battleTurn' ] )
+      m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
+  }
 
-  /// Remoção de ações
-  for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
-    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.unsetActions, { context: this.flow } );
+  /// Específicos à fase da batalha
+  battleEvents: {
+    // Geração dos símbolos dos entes nos baralhos principais
+    m.events.flowChangeEnd.battlePhase.add( this, this.buildBeingSymbols );
+  }
 
-  /// Ajuste aos nomes de jogadas vinculadas a jogadores
-  for( let flowEvent of [ 'setupTurn', 'redeploymentPeriod' ] )
-    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustPlayerMoveNames, { context: this.flow } );
+  /// Específicos ao pré-combate
+  preCombatEvents: {
+    // Aplicação do efeito da característica 'inbredVoth', de gnomos
+    m.events.flowChangeEnd.preCombatBreakPeriod.add( this, m.Gnome.triggerInbredVoth, { context: m.Gnome } );
 
-  /// Limpeza de informações relativas a ações
-  for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
-    m.events.flowChangeStart[ flowEvent ].add( this, this.flow.clearActionData, { context: this.flow } );
+    // Aplicação dos posicionamentos de ajuste
+    m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.environments.field.applyAdjustmentPlacements, { context: this.environments.field } );
+  }
 
-  /// Controle do texto suspenso sobre estado de preparo de entes
-  m.events.flowChangeStart.combatPeriod.add( this, this.flow.controlBeingHoverTexts, { context: this.flow } );
+  /// Específicos ao combate
+  combatEvents: {
+    // Controle do texto suspenso sobre estado de preparo de entes
+    m.events.flowChangeStart.combatPeriod.add( this, this.flow.controlBeingHoverTexts, { context: this.flow } );
+  }
 
-  /// Configura cada novo período da remobilização para que se conforme com característica 'tacticalFlexibility', de humanos
-  m.events.flowChangeEnd.redeploymentPeriod.add( this, m.Human.setupTacticalFlexibility, { context: m.Human } );
+  /// Específicos à remobilização
+  redeploymentEvents: {
+    // Configura cada novo período da remobilização para que se conforme com característica 'tacticalFlexibility', de humanos
+    m.events.flowChangeEnd.redeploymentPeriod.add( this, m.Human.setupTacticalFlexibility, { context: m.Human } );
+  }
 
-  /// Aplicação de condições para o fim da etapa atual
-  for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
-    m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
+  /// Relacionados ao controle do fluxo
+  flowManagementEvents: {
+    // Ajuste aos nomes de jogadas vinculadas a jogadores
+    for( let flowEvent of [ 'setupTurn', 'redeploymentPeriod' ] )
+      m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustPlayerMoveNames, { context: this.flow } );
 
-  /// Abertura de jogadas, e preparo dos entes
-  m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
+    // Aplicação de condições para o fim da etapa atual
+    for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
+      m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
 
-  /// Despreparo dos entes, e definição de entes adiantados
-  m.events.flowChangeStart.combatPeriod.add( this, this.flow.resetReadiness, { context: this.flow } );
+    // Abertura de jogadas, e preparo dos entes
+    m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
 
-  /// Avanço do fluxo
-  m.events.flowChangeEnd.parity.add( this, this.flow.advance, { context: this.flow } );
+    // Despreparo dos entes, e definição de entes adiantados
+    m.events.flowChangeStart.combatPeriod.add( this, this.flow.resetReadiness, { context: this.flow } );
 
-  /// Controle do jogador atual
-  m.events.flowChangeEnd.parity.add( this, this.players.controlCurrent, { context: this.players } );
+    // Avanço do fluxo
+    m.events.flowChangeEnd.parity.add( this, this.flow.advance, { context: this.flow } );
+
+    // Controle do jogador atual
+    m.events.flowChangeEnd.parity.add( this, this.players.controlCurrent, { context: this.players } );
+  }
 }
 
 /// Propriedades do construtor
@@ -737,6 +761,9 @@ defineProperties: {
 
           // Filtra cartas incontroláveis
           if( card.isUncontrollable ) continue;
+
+          // Filtra ogros, segundo a característica 'stubbornTactics'
+          if( card instanceof m.Ogre && !m.Ogre.validateRedeploymentActions( card ) ) continue;
 
           // Controle de 'posicionar'
           relocateControl: {

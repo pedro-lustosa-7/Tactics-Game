@@ -118,7 +118,7 @@ defineProperties: {
         manaModal?.remove();
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
-        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validateWithAntimagicEssence( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
+        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
           return this.cancel();
 
         // Captura mana a ser atribuído após aplicação do ônus de polaridade

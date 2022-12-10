@@ -85,8 +85,8 @@ defineProperties: {
         name: 'timely-ambush'
       },
       // Recuo Matreiro – Implementado via parte do código dos arquivos 'action-retreat' e 'game-match'
-      slipperyRetreat: {
-       name: 'slippery-retreat'
+      skitteringRetreat: {
+       name: 'skittering-retreat'
       }
     } );
 

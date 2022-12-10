@@ -99,7 +99,7 @@ defineProperties: {
       sharedMagic: {
         name: 'shared-magic'
       },
-      // Inatismo Vôthico
+      // Inatismo Vôthico – Implementado via método 'triggerInbredVoth'
       inbredVoth: {
        name: 'inbred-voth'
       }
@@ -149,6 +149,25 @@ defineProperties: {
       staticModifier: 0,
       recovery: 0
     } );
+  }
+
+  // Ativação do efeito da característica 'inbredVoth'
+  Gnome.triggerInbredVoth = function ( eventData = {} ) {
+    // Apenas executa função ao início do estágio alvo
+    if( eventData.method != 'start' ) return false;
+
+    // Identificadores
+    var { decks: matchDecks } = m.GameMatch.current,
+        targetGnomes = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } ).filter( card =>
+          card instanceof Gnome && [ 'active', 'suspended' ].includes( card.activity )
+        ),
+        { eventCategory, eventType } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'pre-combat-break-period' );
+
+    // Restaura mana de gnomos alvo
+    for( let gnome of targetGnomes ) gnome.content.stats.combativeness.channeling.mana.restore( 2, 'voth' );
   }
 }
 

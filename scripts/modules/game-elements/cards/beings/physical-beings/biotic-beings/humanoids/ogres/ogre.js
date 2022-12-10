@@ -81,9 +81,9 @@ defineProperties: {
       slowPace: {
         name: 'slow-pace'
       },
-      // Afã Combativo
-      fightingEagerness: {
-       name: 'fighting-readiness'
+      // Teimosia Tática – Implementado via método local 'validateRedeploymentActions'
+      stubbornTactics: {
+       name: 'stubborn-tactics'
       }
     } );
 
@@ -125,6 +125,25 @@ defineProperties: {
       staticModifier: 0,
       recovery: 0
     } );
+  }
+
+  // Validação de ações de ogros em remobilizações ante a característica 'stubbornTactics'
+  Ogre.validateRedeploymentActions = function ( ogre ) {
+    // Apenas executa função em turnos da batalha
+    if( !( m.GameMatch.current.flow.turn instanceof m.BattleTurn ) ) return;
+
+    // Identificadores
+    var matchFlow = m.GameMatch.current.flow,
+        targetParity = ogre.deck.owner.parity;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( ogre instanceof m.Ogre );
+
+    // Caso paridade da numeração do turno atual não seja igual à paridade do jogador do ogro, indica que ações de remobilizações não podem ser habilitadas
+    if( matchFlow.turn.counter % 2 == ( targetParity == 'odd' ? false : true ) ) return false;
+
+    // Indica que ações de remobilizações podem ser habilitadas
+    return true;
   }
 }
 

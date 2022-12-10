@@ -23,7 +23,7 @@ export const ActionDisengage = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Caso acionante seja um ogro, ajusta custo de fluxo da ação
+  /// Caso acionante seja um ogro, ajusta custo de fluxo da ação, segundo característica 'slowPace'
   if( this.committer instanceof m.Ogre ) this.flowCost = 4;
 
   // Eventos

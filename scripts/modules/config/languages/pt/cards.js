@@ -143,8 +143,8 @@ import * as m from '../../../../modules.js';
                   'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
                   'Seus deambulos acabaram quando encontrou moradia em uma vila metadília já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
                 effects:
-                  'O efeito de "Prontidão Combativa" é aplicado a esta comandante em qualquer zona de engajamento com alguma outra tropa tua.\n\n' +
-                  'Enquanto esta comandante ocupar casas com: metadílios teus, atos contra ela para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" não tem custo de fluxo, e pode mirar qualquer zona de engajamento ocupada.'
+                  'Esta comandante não pode ser o alvo direto de [ações/efeitos] do oponente enquanto ocupar casas com alguma tropa tua.\n\n' +
+                  'Enquanto esta comandante ocupar casas com: algum metadílio teu, atos [feitos por/contra] ela para os quais possas gastar pontos de destino os usam automática e gratuitamente; algum goblin teu, sua ação "engajar" não tem custo de fluxo, e pode mirar qualquer zona de engajamento ocupada.'
               };
           }
         } )() );
@@ -1007,7 +1007,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O capitão nunca é visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele é de fato uma espécie de talismã protetor.',
                 effects:
-                  'Em combates, na primeira vez em que dono for alvo de um ato do oponente que permita que gastes 1 ponto de destino, este é usado automática e gratuitamente.'
+                  'Em combates, o primeiro ato do oponente contra dono e para o qual possas gastar um ponto de destino o usa automática e gratuitamente.'
               };
             case 'wolfmancy-flute':
               return {
@@ -1670,7 +1670,7 @@ import * as m from '../../../../modules.js';
                   'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não deve persistir por muito mais tempo. Em algum momento, ele terá de subir.',
                 effects:
                   'Alvo deve ser dono e estar na retaguarda.\n\n' +
-                  'Em batalhas, alvo: é considerado um ente astral ante posicionamentos de ajuste; não pode ser o alvo direto de ações; não é afetado por ataques; apenas pode acionar "canalizar" – em que apenas pode mirar magias cujo alvo direto seja nulo ou uma magia –, "sustentar", "convocar", "manejar", "recuar" e "abortar".'
+                  'Em batalhas, alvo: é considerado um ente astral ante posicionamentos de ajuste; não pode ser o alvo direto de [ações/efeitos]; não é afetado por ataques; apenas pode acionar "canalizar" – em que apenas pode mirar magias cujo alvo direto seja nulo ou uma magia –, "sustentar", "convocar", "manejar", "recuar" e "abortar".'
               }
             case 'fissure':
               return {
@@ -1872,7 +1872,7 @@ import * as m from '../../../../modules.js';
                   'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
-                  'Se feitos por ou contra alvo, atos para os quais possas gastar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
+                  'Sendo aplicável a ti, atos [de/contra] alvo ou seus pertences usam pontos de destino automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
                   'O custo de mana mínimo desta magia aumenta em 2 por turno da batalha concluído, até ser igual a seu custo máximo.'
               }
             case 'the-seeker':
@@ -1882,7 +1882,7 @@ import * as m from '../../../../modules.js';
                   'O destino eventualmente favorece os que perseguem suas aspirações.',
                 effects:
                   'Em pré-combates, se alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo adversário para o ser, até a inativação deste.\n\n' +
-                  'Quando aplicável, atos de alvo contra o aspirado ou contra seus pertences usam pontos de destino automática e gratuitamente.\n\n' +
+                  'Sendo aplicável a ti, atos de alvo contra o aspirado ou seus pertences usam pontos de destino automática e gratuitamente.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 4 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 2.'
               }
             case 'the-prey':
@@ -1891,7 +1891,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ah, esse teu cheiro de medo...',
                 effects:
-                  'Para atos contra alvo ou contra seus pertences, seu jogador não pode gastar pontos de destino.\n\n' +
+                  'O oponente não pode gastar pontos de destino para atos teus contra alvo ou seus pertences.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 4 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 2.'
               }
             case 'the-ruler':
@@ -2158,19 +2158,19 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Inatismo Vôthico',
             description:
-              'Em pré-combates, cada gnomo não removido restaura 2 pontos de mana de Voth.'
+              'Ao início de pré-combates, cada gnomo não removido restaura 2 pontos de mana de Voth.'
           };
         case 'timely-ambush':
           return {
             title: 'Emboscada Oportuna',
             description:
-              'Em combates, cada goblin suspenso gera 1 jogada, desenvolvível via a ação parcial "mobilizar". O efeito dessa ação é como o em remobilizações, exceto que deve mirar uma zona de engajamento ocupada.'
+              'Em combates, cada goblin suspenso: gera 1 jogada; ganha a ação "mobilizar", enquanto sendo parcial e mirando uma zona de engajamento ocupada.'
           };
-        case 'slippery-retreat':
+        case 'skittering-retreat':
           return {
             title: 'Recuo Matreiro',
             description:
-              'Em combates, cada criatura goblin ativa ganha a ação plena "recuar", cujo efeito é como o em remobilizações, exceto que ela é acionável também em zonas de engajamento controladas pelo jogador do acionante.'
+              'Em combates, cada criatura goblin na zona de controle de seu jogador ganha a ação "recuar".'
           };
         case 'slow-pace':
           return {
@@ -2178,11 +2178,11 @@ import * as m from '../../../../modules.js';
             description:
               'O custo de fluxo das ações "engajar" e "desengajar" de ogros é igual a 4.'
           };
-        case 'fighting-readiness':
+        case 'stubborn-tactics':
           return {
-            title: 'Prontidão Combativa',
+            title: 'Teimosia Tática',
             description:
-              'Enquanto um ogro estiver em uma zona de engajamento disputada, o acionamento de seus ataques próximos via a ação plena "atacar" é convertido para parcial.'
+              'Em remobilizações, ogros apenas podem acionar ações em turnos cuja numeração seja da mesma paridade que a de seu jogador.'
           };
       }
     }

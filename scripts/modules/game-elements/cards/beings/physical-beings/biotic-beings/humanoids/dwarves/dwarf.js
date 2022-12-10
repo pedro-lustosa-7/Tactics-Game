@@ -76,11 +76,11 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Produção Engenhosa – Implementado via método 'triggerIngeniousCraftsmanship'
+      // Produção Engenhosa – Implementado via método local 'triggerIngeniousCraftsmanship'
       ingeniousCraftsmanship: {
         name: 'ingenious-craftsmanship'
       },
-      // Essência Antimágica – Implementado via método 'validateWithAntimagicEssence'
+      // Essência Antimágica – Implementado via método local 'validatePotency'
       antimagicEssence: {
        name: 'antimagic-essence'
       }
@@ -152,7 +152,7 @@ defineProperties: {
   }
 
   // Validação de potência passada ante a característica 'antimagicEssence'
-  Dwarf.validateWithAntimagicEssence = function ( spell, predictedPotency ) {
+  Dwarf.validatePotency = function ( spell, predictedPotency ) {
     // Identificadores
     var spellPath = spell.content.typeset.path,
         minPotency = 6;
