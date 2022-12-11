@@ -77,13 +77,13 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Integração Social – Implementado via método local 'triggerSocialMixin'
-      socialMixing: {
-        name: 'social-mixing'
+      // Integração Racial – Implementado via método local 'triggerRacialMix'
+      racialMix: {
+        name: 'racial-mix'
       },
-      // Flexibilidade Tática – Implementado via métodos locais 'setupTacticalFlexibility', 'triggerTacticalFlexibility' e 'tacticalFlexibilityOnMutualMoves'
-      tacticalFlexibility: {
-       name: 'tactical-flexibility'
+      // Adaptabilidade Tática – Implementado via métodos locais 'setupAdaptiveTactics', 'triggerAdaptiveTactics' e 'adaptiveTacticsOnMutualMoves'
+      adaptiveTactics: {
+       name: 'adaptive-tactics'
       }
     } );
 
@@ -127,8 +127,8 @@ defineProperties: {
     } );
   }
 
-  // Ativação do efeito da característica 'socialMixing'
-  Human.triggerSocialMixin = function ( commander, eventData = {} ) {
+  // Ativação do efeito da característica 'racialMix'
+  Human.triggerRacialMix = function ( commander, eventData = {} ) {
     // Identificadores
     var { command } = commander.content.stats,
         { race: raceScope } = command.scopes.creature,
@@ -164,8 +164,8 @@ defineProperties: {
     return raceScope.human.max = raceScope.human.baseMax + increment;
   }
 
-  // Configura períodos da remobilização para que suportem o efeito da característica 'tacticalFlexibility'
-  Human.setupTacticalFlexibility = function ( eventData = {} ) {
+  // Configura períodos da remobilização para que suportem o efeito da característica 'adaptiveTactics'
+  Human.setupAdaptiveTactics = function ( eventData = {} ) {
     // Identificadores
     var { stage: redeploymentPeriod, method, eventCategory } = eventData,
         parities = redeploymentPeriod.children;
@@ -181,8 +181,8 @@ defineProperties: {
     parities.forEach( parity => parity.humanMovesCount = 0 );
   }
 
-  // Ativação do efeito da característica 'tacticalFlexibility'
-  Human.triggerTacticalFlexibility = function ( eventData = {} ) {
+  // Ativação do efeito da característica 'adaptiveTactics'
+  Human.triggerAdaptiveTactics = function ( eventData = {} ) {
     // Apenas executa função em períodos da remobilização
     if( !( m.GameMatch.current.flow.period instanceof m.RedeploymentPeriod ) ) return;
 
@@ -217,8 +217,8 @@ defineProperties: {
     }
   }
 
-  // Retorna quantas ações mútuas serão modificadas por 'tacticalFlexibility'
-  Human.tacticalFlexibilityOnMutualMoves = function ( ...committers ) {
+  // Retorna quantas ações mútuas serão modificadas por 'adaptiveTactics'
+  Human.adaptiveTacticsOnMutualMoves = function ( ...committers ) {
     // Identificadores
     var movesLimit = 2,
         { humanMovesCount = movesLimit } = m.GameMatch.current.flow.parity,

@@ -121,8 +121,8 @@ export const GameMatch = function ( config = {} ) {
 
   /// Específicos à remobilização
   redeploymentEvents: {
-    // Configura cada novo período da remobilização para que se conforme com característica 'tacticalFlexibility', de humanos
-    m.events.flowChangeEnd.redeploymentPeriod.add( this, m.Human.setupTacticalFlexibility, { context: m.Human } );
+    // Configura cada novo período da remobilização para que se conforme com característica 'adaptiveTactics', de humanos
+    m.events.flowChangeEnd.redeploymentPeriod.add( this, m.Human.setupAdaptiveTactics, { context: m.Human } );
   }
 
   /// Relacionados ao controle do fluxo

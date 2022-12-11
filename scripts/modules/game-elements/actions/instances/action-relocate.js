@@ -125,8 +125,8 @@ defineProperties: {
 
           // Validação da jogada
           if( !( matchFlow.period instanceof m.CombatPeriod ) && openMovesCount < 2 ) {
-            // Antes de invalidar alvo, considera característica 'tacticalFlexibility', de humanos
-            if( openMovesCount + m.Human.tacticalFlexibilityOnMutualMoves( this.committer, target.card ) < 2 )
+            // Antes de invalidar alvo, considera característica 'adaptiveTactics', de humanos
+            if( openMovesCount + m.Human.adaptiveTacticsOnMutualMoves( this.committer, target.card ) < 2 )
               return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-occupant-able-to-do-distinct-move' ) );
           }
         }

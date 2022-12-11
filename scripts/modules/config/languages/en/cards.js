@@ -66,7 +66,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ixohch',
                 epigraph:
-                  'When [asleep/meditating], Ixohch, through what he credits as visions of Mllk – the local god of renovation –, sees a future in which all orcs, cornered by the urban folk\'s imperialism, have united to claim their lands and lives. ' +
+                  'When [asleep/meditating], Ixohch, through what he credits as visions of Mllk – the local god of purification –, sees a future in which all orcs, cornered by the urban folk\'s imperialism, have united to claim their lands and lives. ' +
                   'Years of professing such visions to his tribe have transitioned him from warrior to prophet.\n\n' +
                   'He, then, managed to enlist neighboring tribes for a march to the civilized lands, under an army dubbed The Great Horde.',
                 effects:
@@ -2091,29 +2091,29 @@ import * as m from '../../../../modules.js';
 
       // Identifica característica alvo
       switch( traitName ) {
-        case 'social-mixing':
+        case 'racial-mix':
           return {
-            title: 'Social Mixing',
+            title: 'Racial Mix',
             description:
-              'In command scopes, the maximum commandable humans, when above 0, increases by 1 for each other commandable race whose current number of creatures in the main deck is above the minimum by 1, 3, and 5.'
+              'In a main deck, the limit of commandable humans, if above 0, increases by 1 for each non-human race whose number of creatures in the deck exceeds the minimum by 1, 3, and 5.'
           };
-        case 'tactical-flexibility':
+        case 'adaptive-tactics':
           return {
-            title: 'Tactical Flexibility',
+            title: 'Adaptive Tactics',
             description:
-              'In redeployments and by parity, the first 2 full actions committed through humans are converted to free.'
+              'By parity of redeployments, the first 2 full actions committed via humans are converted to free.'
           };
         case 'raging-surge':
           return {
             title: 'Raging Surge',
             description:
-              'Orcs gain 1 emboldened marker, 1 enraged marker and 1 free attack per 8 damage points they suffer from a single attack. Free attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc\'s player.'
+              'For each 8 damage points orcs suffer per attack, they gain: 1 emboldened marker; 1 enraged marker; 1 free attack, the target of which is chosen by the orc\'s player.'
           };
         case 'powerful-shots':
           return {
             title: 'Powerful Shots',
             description:
-              'The range of "shoot" attacks from bows and slings in use by orcs increases by 1, up to R5.'
+              'The range of "shoot" attacks from bows in use by orcs increases by 1, up to R5.'
           };
         case 'arcane-mastery':
           return {

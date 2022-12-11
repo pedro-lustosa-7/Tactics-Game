@@ -47,9 +47,9 @@ export const GameAction = function ( config = {} ) {
 
   // Eventos
 
-  /// Caso ação seja dedicada e acionante um humano, adiciona eventos relativos à característica 'tacticalFlexibility'
+  /// Caso ação seja dedicada e acionante um humano, adiciona eventos relativos à característica 'adaptiveTactics'
   if( this.commitment.type == 'dedicated' && this.committer instanceof m.Human )
-    for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerTacticalFlexibility, { context: m.Human } );
+    for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerAdaptiveTactics, { context: m.Human } );
 }
 
 /// Propriedades do construtor

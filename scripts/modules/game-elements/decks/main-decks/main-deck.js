@@ -35,10 +35,10 @@ export const MainDeck = function ( config = {} ) {
   // Eventos
 
   /// Para ajustar quantidade máxima de humanos aceitos pelo comandante deste baralho, quando existente
-  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.cards.commander ? m.Human.triggerSocialMixin( this.cards.commander, eventData ) : null );
+  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.cards.commander ? m.Human.triggerRacialMix( this.cards.commander, eventData ) : null );
 
   /// Para redefinir quantidade máxima de humanos aceitos pelo comandante deste baralho quando ele estiver para ser removido do baralho
-  m.events.deckChangeStart.remove.add( this, (eventData) => this.cards.commander ? m.Human.triggerSocialMixin( this.cards.commander, eventData ) : null );
+  m.events.deckChangeStart.remove.add( this, (eventData) => this.cards.commander ? m.Human.triggerRacialMix( this.cards.commander, eventData ) : null );
 }
 
 /// Propriedades do construtor

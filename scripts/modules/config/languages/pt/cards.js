@@ -64,7 +64,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ixohch',
                 epigraph:
-                  'Ao [dormir/meditar], Ixohch, através do que reputa ser visões de Mllk – o deus local da renovação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
+                  'Ao [dormir/meditar], Ixohch, através do que reputa ser visões de Mllk – o deus local da purificação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
                   'Anos professando tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
                   'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
                 effects:
@@ -2088,29 +2088,29 @@ import * as m from '../../../../modules.js';
 
       // Identifica característica alvo
       switch( traitName ) {
-        case 'social-mixing':
+        case 'racial-mix':
           return {
-            title: 'Integração Social',
+            title: 'Integração Racial',
             description:
-              'Em escopos de comando, o máximo de humanos comandáveis, quando acima de 0, aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho principal esteja acima da mínima por 1, 3 e 5.'
+              'Em um baralho principal, o limite de humanos comandáveis, se acima de 0, aumenta em 1 por cada raça não humana cuja quantidade de criaturas no baralho exceda a mínima em 1, 3 e 5.'
           };
-        case 'tactical-flexibility':
+        case 'adaptive-tactics':
           return {
-            title: 'Flexibilidade Tática',
+            title: 'Adaptabilidade Tática',
             description:
-              'Em remobilizações e por paridade, as 2 primeiras ações plenas acionadas via humanos são convertidas para livres.'
+              'Por paridade de remobilizações, as 2 primeiras ações plenas acionadas via humanos são convertidas para livres.'
           };
         case 'raging-surge':
           return {
             title: 'Surto Raivoso',
             description:
-              'Orques ganham 1 marcador de encorajado, 1 marcador de enfurecido e 1 ataque livre por 8 pontos de dano que sofrerem via um mesmo ataque. Ataques livres ganhos desse modo são desferidos ao fim do ataque que os gerou e têm um alvo discreto, à escolha do jogador do orque.'
+              'Por 8 pontos de dano que sofrerem por ataque, orques ganham: 1 marcador de encorajado; 1 marcador de enfurecido; 1 ataque livre, cujo alvo é escolhido pelo jogador do orque.'
           };
         case 'powerful-shots':
           return {
             title: 'Disparos Poderosos',
             description:
-              'O alcance dos ataques "disparar" de arcos e fundas em uso por orques aumenta em 1, até R5.'
+              'O alcance dos ataques "disparar" de arcos em uso por orques aumenta em 1, até R5.'
           };
         case 'arcane-mastery':
           return {
