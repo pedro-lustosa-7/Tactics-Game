@@ -136,19 +136,30 @@ defineProperties: {
   }
 
   // Ativação do efeito da característica 'ingeniousCraftsmanship'
-  Dwarf.triggerIngeniousCraftsmanship = function ( deck, items = deck.cards.items ) {
+  Dwarf.triggerIngeniousCraftsmanship = function ( deck ) {
     // Identificadores
-    var dwarvesArray = deck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ),
-        coinsToReduce = Math.min( dwarvesArray.reduce( ( accumulator, current ) => accumulator += current.content.typeset.experience.level * 5, 0 ), 60 );
+    var deckItems = deck.cards.items,
+        dwarvesArray = deck.cards.beings.filter( being => being instanceof Dwarf ),
+        totalCredits = dwarvesArray.reduce( ( accumulator, current ) => accumulator += current.content.typeset.experience.level * 20, 0 ),
+        currentCredits = totalCredits;
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( deck instanceof m.Deck && items instanceof Array );
-      m.oAssert( items.every( item => item instanceof m.Item ) );
+    if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.Deck );
+
+    // Itera por equipamentos do baralho
+    for( let item of deckItems ) {
+      // Ajusta preço atual do equipamento alvo, enquanto igual a seu preço base menos a quantidade de créditos restantes, até o valor mínimo de 0
+      item.coins.current = Math.max( item.coins.base - currentCredits, 0 );
+
+      // Ajusta quantidade de créditos restantes, enquanto igual a seu valor atual menos o preço base do equipamento alvo, até o valor mínimo de 0
+      currentCredits = Math.max( currentCredits - item.coins.base, 0 );
     }
 
-    // Ajusta valor atual de equipamentos segundo quantidade de anões atualmente no baralho, até valor mínimo de 5
-    for( let item of items ) item.coins.current = Math.max( item.coins.base - coinsToReduce, 5 );
+    // Registra quantidade restante de créditos de equipamentos
+    deck.credits.items = currentCredits;
+
+    // Atualiza quantidade de créditos gastos
+    deck.credits.spent += totalCredits - currentCredits;
   }
 
   // Validação de potência passada ante a característica 'antimagicEssence'

@@ -128,26 +128,39 @@ defineProperties: {
   },
 
   // Ativação do efeito da característica 'arcaneMastery'
-  Elf.triggerArcaneMastery = function ( deck, spells = deck.cards.spells ) {
+  Elf.triggerArcaneMastery = function ( deck ) {
     // Identificadores
-    var elfChannelers = deck.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
-        coinsToReduce = {};
+    var deckSpells = deck.cards.spells,
+        elfChannelers = deck.cards.beings.filter( being => being instanceof Elf && being.content.stats.combativeness.channeling ),
+        totalCredits = 0,
+        creditsByPath = {};
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( deck instanceof m.Deck && spells instanceof Array );
-      m.oAssert( spells.every( spell => spell instanceof m.Spell ) );
+    if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.Deck );
+
+    // Define créditos atuais por senda
+    for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
+      creditsByPath[ path ] = elfChannelers.reduce(
+        ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0
+      ) * 10;
+
+    // Define créditos totais de magias
+    totalCredits = Object.values( creditsByPath ).reduce( ( accumulator, current ) => accumulator += current, 0 );
+
+    // Itera por magias do baralho
+    for( let spell of deckSpells ) {
+      // Ajusta preço atual da magia alvo, enquanto igual a seu preço base menos a quantidade de créditos restantes, até o valor mínimo de 0
+      spell.coins.current = Math.max( spell.coins.base - creditsByPath[ spell.content.typeset.path ], 0 );
+
+      // Ajusta quantidade de créditos restantes, enquanto igual a seu valor atual menos o preço base da magia alvo, até o valor mínimo de 0
+      creditsByPath[ spell.content.typeset.path ] = Math.max( creditsByPath[ spell.content.typeset.path ] - spell.coins.base, 0 );
     }
 
-    // Define moedas a serem reduzidas por senda
-    for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
-      coinsToReduce[ path ] = Math.min(
-        elfChannelers.reduce( ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0 ) * 5, 60
-      );
+    // Registra quantidade restante de créditos de magias
+    Object.assign( deck.credits.spells, creditsByPath );
 
-    // Ajusta valor atual de magias passadas segundo quantidade de elfos atualmente no baralho alvo com nível na senda da magia, até valor mínimo de 5
-    for( let spell of spells )
-      spell.coins.current = Math.max( spell.coins.base - coinsToReduce[ spell.content.typeset.path ], 5 );
+    // Atualiza quantidade de créditos gastos
+    deck.credits.spent += totalCredits - Object.values( creditsByPath ).reduce( ( accumulator, current ) => accumulator += current, 0 );
   }
 }
 

@@ -282,9 +282,27 @@ import * as m from '../../../../modules.js';
     components.deckFrame = function () {
       return {
         getSubtitle: ( minCards, maxCards ) => minCards ? `choose between ${ minCards } and ${ maxCards } cards` : `choose up to ${ maxCards } cards`,
+        getCreditsSource: function ( deckCredits ) {
+          // Identificadores
+          var creditsText = '';
+
+          // Adiciona créditos de equipamentos, se aplicável
+          if( deckCredits.items ) creditsText += `  ${ m.languages.keywords.getPrimitiveType( 'item', { plural: true } ) }: ${ deckCredits.items }\n`;
+
+          // Adiciona créditos de magias, quando aplicável
+          for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
+            if( deckCredits.spells[ path ] ) creditsText += `  ${ m.languages.keywords.getPath( path ) }: ${ deckCredits.spells[ path ] }\n`;
+
+          // Caso haja ao menos uma fonte de crédito, adiciona cabeçalho
+          if( creditsText ) creditsText = 'Credits:\n' + creditsText;
+
+          // Retorna texto sobre créditos
+          return creditsText.trimEnd();
+        },
         availableCoins: 'Available coins',
         totalCoins: 'Total coins',
         spentCoins: 'Spent coins',
+        spentCredits: 'Spent credits',
         invalidDeck: 'Invalid deck',
         validation: {
           getIsValidText: ( isDeckSet ) => 'The ' + ( isDeckSet ? 'deck set' : 'deck' ) + ' is valid.',

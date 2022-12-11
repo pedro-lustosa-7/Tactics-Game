@@ -2116,19 +2116,19 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Maestria Arcana',
             description:
-              'Ao montar baralhos, o preço de magias é reduzido em 5 moedas por nível em sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um preço mínimo de 5 moedas.'
+              'Cada elfo canalizador concede a seu baralho créditos, separados por senda e iguais ao nível do elfo na senda vezes 10. Esses créditos são gastos com magias de sua senda no baralho, antes de moedas.'
           };
         case 'dexterous-wielding':
           return {
             title: 'Empunhadura Exímia',
             description:
-              'Elfos não sofrem nenhuma penalidade de empunhadura.'
+              'Elfos não sofrem penalidades de empunhadura.'
           };
         case 'ingenious-craftsmanship':
           return {
             title: 'Produção Engenhosa',
             description:
-              'Ao montar baralhos, o preço de equipamentos é reduzido em 5 moedas por nível de experiência detido por anões no baralho alvo, até uma redução máxima de 60 moedas ou um preço mínimo de 5 moedas.'
+              'Cada anão concede a seu baralho 20 pontos de crédito vezes seu nível de experiência. Esses créditos são gastos com equipamentos no baralho, antes de moedas.'
           };
         case 'antimagic-essence':
           return {

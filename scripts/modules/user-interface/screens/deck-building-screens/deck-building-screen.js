@@ -850,9 +850,6 @@ Object.defineProperties( DeckBuildingScreen, {
         /// Para atualização do baralho ativo de acordo com o componente visível da moldura central
         m.events.frameChangeEnd.component.add( middleFrame, this.decks.updateActiveDeck, { context: this.decks } );
 
-        /// Para atualização do preço de cartas das listas de cartas de acordo com o baralho ativo atual
-        m.events.frameChangeEnd.component.add( middleFrame, DeckBuildingScreen.adjustCardListsCoins, { context: this } );
-
         // Inseri contedor de informações na tela
         this.addChild( infoContainer );
 
@@ -963,10 +960,6 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Eventos
 
-      //// Para ajustar preços das cartas de listas em função de alterações nos baralhos da tela
-      for( let deckType of [ 'main', 'side' ] )
-        m.events.deckChangeEnd.any.add( this.decks[ deckType ], DeckBuildingScreen.adjustCardListsCoins, { context: this } );
-
       /// Adiciona evento de definição da moldura em foco
       window.addEventListener( 'keydown', DeckBuildingScreen.setFocusedFrame );
 
@@ -997,10 +990,6 @@ Object.defineProperties( DeckBuildingScreen, {
     value: function () {
       // Identificadores
       var { navigation } = this.cardLists;
-
-      // Remove eventos para ajustar preços das cartas de listas em função de alterações nos baralhos da tela
-      for( let deckType of [ 'main', 'side' ] )
-        m.events.deckChangeEnd.any.remove( this.decks[ deckType ], DeckBuildingScreen.adjustCardListsCoins, { context: this } );
 
       // Remove eventos 'keydown'
       for( let eventHandler of [
@@ -1056,9 +1045,6 @@ Object.defineProperties( DeckBuildingScreen, {
       for( let listType of [ 'creatures', 'items', 'spells' ] ) {
         // Visibilidade
         listSections[ listType ].visible = false;
-
-        // Ajusta preços de cartas das listas
-        DeckBuildingScreen.adjustCardListsCoins.call( this );
 
         // Inserção na tela
         this.addChildAt( listSections[ listType ], 0 );
@@ -1144,73 +1130,6 @@ Object.defineProperties( DeckBuildingScreen, {
         ( m.app.pixi.screen.width - cardsList.displayOffset ) / 2,
         filterBar.height + ( m.app.pixi.screen.height - filterBar.height - infoContainer.height ) * .5 - cardsList.height * .5
       );
-    }
-  },
-  // Ajusta preço das cartas em listas
-  adjustCardListsCoins: {
-    value: function ( eventData = {} ) {
-      // Identificadores
-      var { items: itemsList, spells: spellsList } = this.cardLists.sections,
-          activeDeck = this.decks.active,
-          { eventCategory, cards } = eventData;
-
-      // Caso não haja um baralho ativo, redefine preço das cartas nas listas de equipamentos e magias para o original
-      if( !activeDeck ) resetCardCoins( itemsList, spellsList )
-
-      // Para caso haja um baralho ativo
-      else {
-        // Para caso função tenha sido chamada via uma alteração de cartas no baralho ativo
-        if( eventCategory == 'deck-change' ) {
-          // Caso uma carta de anão esteja entre as alteradas, atualiza preço de cartas na lista de equipamentos
-          if( cards.some( card => card.content.typeset.race == 'dwarf' ) ) adjustItemCoins();
-
-          // Caso uma carta de um elfo canalizador esteja entre as alteradas, atualiza preço de cartas na lista de magias
-          if( cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ) adjustSpellCoins();
-        }
-        // Para caso função tenha sido chamada via outras formas
-        else {
-          // Ajusta preço de cartas na lista de equipamentos segundo existência ou não de anões no baralho ativo
-          activeDeck.cards.some( card => card.content.typeset.race == 'dwarf' ) ?
-            adjustItemCoins() : resetCardCoins( itemsList );
-
-          // Ajusta preço de cartas na lista de magias segundo existência ou não de elfos canalizadores no baralho ativo
-          activeDeck.cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ?
-            adjustSpellCoins() : resetCardCoins( spellsList );
-        }
-      }
-
-      // Redefine preço de cartas das listas passadas para o original
-      function resetCardCoins( ...lists ) {
-        // Itera por listas passadas
-        for( let list of lists ) {
-          // Itera por entradas da lista alvo
-          for( let entry of list.entries ) {
-            // Redefine preço atual da carta alvo
-            entry.card.coins.current = entry.card.coins.base;
-
-            // Atualiza texto sobre o preço da carta alvo
-            list.entries.setCoinsText( entry );
-          }
-        }
-      }
-
-      // Ajusta preços da lista de equipamentos segundo quantidade de anões no baralho ativo
-      function adjustItemCoins() {
-        // Ativa característica 'Produção Engenhosa', tendo como referência o baralho ativo e como alvo as cartas da lista de equipamentos
-        m.Dwarf.triggerIngeniousCraftsmanship( activeDeck, itemsList.cards );
-
-        // Atualiza texto sobre o preço das cartas da lista de equipamentos
-        for( let entry of itemsList.entries ) itemsList.entries.setCoinsText( entry );
-      }
-
-      // Ajusta preços da lista de magias segundo quantidade de elfos canalizadores no baralho ativo
-      function adjustSpellCoins() {
-        // Ativa característica 'Maestria Arcana', tendo como referência o baralho ativo e como alvo as cartas da lista de magias
-        m.Elf.triggerArcaneMastery( activeDeck, spellsList.cards );
-
-        // Atualiza texto sobre o preço das cartas da lista de magias
-        for( let entry of spellsList.entries ) spellsList.entries.setCoinsText( entry );
-      }
     }
   },
   // Na moldura central, monta conteúdo sobre seção de comandante

@@ -19,7 +19,7 @@ export const Deck = function ( config = {} ) {
   // Eventos
 
   /// Para ajustar moedas do baralho e de suas cartas
-  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.adjustCoins( eventData ) );
+  m.events.deckChangeEnd.any.add( this, this.adjustCoins );
 }
 
 /// Propriedades do construtor
@@ -42,6 +42,9 @@ defineProperties: {
 
     /// Moedas
     deck.coins = {};
+
+    /// Créditos
+    deck.credits = {};
 
     /// Dono
     deck.owner = null;
@@ -657,8 +660,8 @@ defineProperties: {
     /// Ajusta moedas gastas do baralho e valor atual de moedas de suas cartas
     deck.adjustCoins = function ( eventData = {} ) {
       // Identificadores
-      var deckHasDwarf = this.cards.beings.some( card => card.content.typeset.race == 'dwarf' ),
-          deckHasElfChanneler = this.cards.beings.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ),
+      var deckHasDwarf = this.cards.beings.some( card => card instanceof m.Dwarf ),
+          deckHasElfChanneler = this.cards.beings.some( card => card instanceof m.Elf && card.content.stats.combativeness.channeling ),
           { eventType, cards } = eventData;
 
       // Validação
@@ -668,13 +671,19 @@ defineProperties: {
         m.oAssert( cards.every( card => card instanceof m.Card ) );
       }
 
-      // Ativa característica 'Produção Engenhosa', caso: anões estejam entre as cartas alteradas; foram adicionados equipamentos ao baralho e este tenha anões
-      if( ( deckHasDwarf && eventType == 'add' && cards.some( card => card instanceof m.Item ) ) || cards.some( card => card instanceof m.Dwarf ) )
+      // Zera valor de créditos totais e gastos do baralho
+      for( let key of [ 'total', 'spent' ] ) this.credits[ key ] = 0;
+
+      // Ativa característica 'ingeniousCraftsmanship', caso haja anões entre as cartas alvo, ou baralho tenha anões
+      if( cards.some( card => card instanceof m.Dwarf ) || deckHasDwarf )
         m.Dwarf.triggerIngeniousCraftsmanship( this );
 
-      // Ativa característica 'Maestria Arcana', caso: elfos estejam entre as cartas alteradas; foram adicionadas magias ao baralho e este tenha elfos
-      if( ( deckHasElfChanneler && eventType == 'add' && cards.some( card => card instanceof m.Spell ) ) || cards.some( card => card instanceof m.Elf ) )
+      // Ativa característica 'arcaneMastery', caso haja elfos canalizadores entre as cartas alvo, ou baralho tenha elfos canalizadores
+      if( cards.some( card => card instanceof m.Elf && card.content.stats.combativeness.channeling ) || deckHasElfChanneler )
         m.Elf.triggerArcaneMastery( this );
+
+      // Atualiza valor de créditos totais do baralho
+      this.credits.total = this.credits.items + Object.values( this.credits.spells ).reduce( ( accumulator, current ) => accumulator += current, 0 );
 
       // Ajusta valor de moedas gastas no baralho
       this.coins.spent = this.cards.reduce( ( accumulator, current ) => accumulator += current.coins.current, 0 );
@@ -695,6 +704,27 @@ defineProperties: {
 
     /// Quantidade gasta de moedas
     coins.spent = 0;
+
+    // Atribuição de propriedades de 'credits'
+    let credits = deck.credits;
+
+    /// Créditos de equipamentos
+    credits.items = 0;
+
+    /// Créditos de magias
+    credits.spells = {};
+
+    /// Créditos totais
+    credits.total = 0;
+
+    /// Créditos gastos
+    credits.spent = 0;
+
+    // Atribuição de propriedades de 'credits.spells'
+    let spellCredits = credits.spells;
+
+    /// Atribui créditos por senda
+    for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] ) spellCredits[ path ] = 0;
 
     // Atribuição de propriedades de 'cards'
     let cards = deck.cards;

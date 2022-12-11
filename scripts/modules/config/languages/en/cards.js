@@ -2119,19 +2119,19 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Arcane Mastery',
             description:
-              'When building decks, the price of spells is reduced by 5 coins per level in their path held by elves in the target deck, up to a maximum reduction of 60 coins per path or a minimum price of 5 coins.'
+              'Each channeler elf grants their deck credits, separated by path and equal to the elf\'s level in the path times 10. These credits are spent on the deck\'s spells of their path, before coins.'
           };
         case 'dexterous-wielding':
           return {
             title: 'Dexterous Wielding',
             description:
-              'Elves do not suffer any wielding penalties.'
+              'Elves suffer no wielding penalties.'
           };
         case 'ingenious-craftsmanship':
           return {
             title: 'Ingenious Craftsmanship',
             description:
-              'When building decks, the price of items is reduced by 5 coins per experience level held by dwarves in the target deck, up to a maximum reduction of 60 coins or a minimum price of 5 coins.'
+              'Each dwarf grants their deck 20 credit points times their experience level. These credits are spent on the deck\'s items, before coins.'
           };
         case 'antimagic-essence':
           return {

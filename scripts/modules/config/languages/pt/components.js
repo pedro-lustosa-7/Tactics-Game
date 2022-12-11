@@ -283,9 +283,27 @@ import * as m from '../../../../modules.js';
     components.deckFrame = function () {
       return {
         getSubtitle: ( minCards, maxCards ) => minCards ? `escolhe entre ${ minCards } e ${ maxCards } cartas` : `escolhe até ${ maxCards } cartas`,
+        getCreditsSource: function ( deckCredits ) {
+          // Identificadores
+          var creditsText = '';
+
+          // Adiciona créditos de equipamentos, se aplicável
+          if( deckCredits.items ) creditsText += `  ${ m.languages.keywords.getPrimitiveType( 'item', { plural: true } ) }: ${ deckCredits.items }\n`;
+
+          // Adiciona créditos de magias, quando aplicável
+          for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
+            if( deckCredits.spells[ path ] ) creditsText += `  ${ m.languages.keywords.getPath( path ) }: ${ deckCredits.spells[ path ] }\n`;
+
+          // Caso haja ao menos uma fonte de crédito, adiciona cabeçalho
+          if( creditsText ) creditsText = 'Créditos:\n' + creditsText;
+
+          // Retorna texto sobre créditos
+          return creditsText.trimEnd();
+        },
         availableCoins: 'Moedas disponíveis',
         totalCoins: 'Moedas totais',
         spentCoins: 'Moedas gastas',
+        spentCredits: 'Créditos gastos',
         invalidDeck: 'Baralho inválido',
         validation: {
           getIsValidText: ( isDeckSet ) => ( isDeckSet ? 'Conjunto de baralhos' : 'Baralho' ) + ' válido.',

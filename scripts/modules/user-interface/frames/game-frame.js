@@ -2049,136 +2049,120 @@ defineProperties: {
         cardInfo[ componentName ].rows &&= [];
       }
 
-      // Inicia atualização do conteúdo da casa
+      // Inicia atualização do conteúdo da carta
       return this.buildCard( sourceCard, true, targetComponents );
     }
 
     /// Monta conteúdo do baralho a ser exibido
     content.buildDeck = function ( sourceDeck, isUpdate = false ) {
       // Validação
-      if( m.app.isInDevelopment )
+      if( m.app.isInDevelopment ) {
         m.oAssert( sourceDeck instanceof m.MainDeck || ( isUpdate && [ this.container.source, this.container.source.sideDeck ].includes( sourceDeck ) ) );
+      }
 
       // Identificadores
       var displayDeck = this.container ??= frame.addChild( new PIXI.Container() ),
           deckComponents = displayDeck.components ??= {},
-          componentsArray = [ 'mainDeck' ],
           currentScreen = m.GameScreen.current,
           isFieldFrame = frame.type == 'fieldFrame';
 
-      // Para caso seja uma atualização
-      if( isUpdate ) {
+      // Configurações iniciais
+      startConfig: {
+        // Não executa bloco caso moldura deva ser apenas atualizada
+        if( isUpdate ) break startConfig;
+
         // Identificadores
-        let deckComponent = sourceDeck.type == 'main-deck' ? deckComponents.mainDeck : deckComponents.sideDeck,
-            validationComponent = deckComponents.validation;
+        let componentsArray = [ 'mainDeck' ];
 
-        // Atualização de lista de cartas do baralho alvo
+        // Definição do tipo de conteúdo
+        this.type = 'deck';
 
-        /// Remoção da antiga
-        deckComponent.removeChild( deckComponent.sections.body ).destroy( { children: true } );
+        // Captura do baralho de referência
+        displayDeck.source = sourceDeck;
 
-        /// Inclusão da nova
-        deckComponent.sections.body = deckComponent.addChild( buildDecksCardList( sourceDeck ) );
+        // Se baralho principal tiver um coadjuvante com moedas e – salvo a tela de montagem – com cartas, adiciona seu componente ao arranjo de componentes
+        if( sourceDeck.sideDeck?.coins.max && ( currentScreen instanceof m.DeckBuildingScreen || sourceDeck.sideDeck.cards.length ) )
+          componentsArray.push( 'sideDeck' );
 
-        // Atualização do componente de validação, se existente
-        if( validationComponent ) {
-          // Remoção da antiga
-          validationComponent.removeChild( validationComponent.sections.body ).destroy( { children: true } );
+        // Se na tela de montagem de baralhos, adiciona componente de validação ao arranjo de componentes
+        if( currentScreen instanceof m.DeckBuildingScreen ) componentsArray.push( 'validation' );
 
-          // Inclusão da nova
-          validationComponent.sections.body = validationComponent.addChild( buildValidationBody() );
+        // Configuração dos componentes da moldura
+        for( let componentName of componentsArray ) {
+          // Cria e inseri componente alvo
+          let targetComponent = displayDeck.components[ componentName ] = displayDeck.addChild( new PIXI.Container() );
+
+          // Nomeia componente alvo
+          targetComponent.name = componentName;
+
+          // Define visibilidade padrão do componente alvo
+          targetComponent.visible = false;
+
+          // Cria objeto de seções do componente
+          targetComponent.sections = {};
         }
 
-        // Retorna conteúdo da moldura
-        return this;
+        // Define como visível componente sobre baralho principal
+        deckComponents.mainDeck.visible = true;
       }
-
-      // Captura baralho de referência
-      displayDeck.source = sourceDeck;
-
-      // Definição do tipo de conteúdo
-      this.type = 'deck';
-
-      // Se baralho principal tiver um coadjuvante com moedas e – salvo a tela de montagem de baralhos – com cartas, adiciona componente de baralho coadjuvante ao arranjo de componentes
-      if( sourceDeck.sideDeck?.coins.max && ( currentScreen instanceof m.DeckBuildingScreen || sourceDeck.sideDeck.cards.length ) )
-        componentsArray.push( 'sideDeck' );
-
-      // Se na tela de montagem de baralhos, adiciona componente de validação ao arranjo de componentes
-      if( currentScreen instanceof m.DeckBuildingScreen ) componentsArray.push( 'validation' );
-
-      // Configuração dos componentes da moldura
-      for( let componentName of componentsArray ) {
-        // Cria e inseri componente alvo
-        let targetComponent = displayDeck.components[ componentName ] = displayDeck.addChild( new PIXI.Container() );
-
-        // Nomeia componente alvo
-        targetComponent.name = componentName;
-
-        // Define visibilidade padrão do componente alvo
-        targetComponent.visible = false;
-
-        // Cria objeto de seções do componente
-        targetComponent.sections = {};
-      }
-
-      // Define como visível componente sobre baralho principal
-      deckComponents.mainDeck.visible = true;
 
       // Elaboração do conteúdo da moldura
 
       /// Do baralho principal
       buildMainDeck: {
         // Identificadores
-        let mainDeck = deckComponents.mainDeck;
+        let { mainDeck } = deckComponents,
+            targetDeck = sourceDeck.type == 'main-deck' ? sourceDeck : sourceDeck.mainDeck;
 
-        // Cabeçalho
-        mainDeck.sections.heading = mainDeck.addChild( buildDecksHeading( sourceDeck ) );
+        // Montagem do cabeçalho
+        mainDeck.sections.heading ??= mainDeck.addChild( buildDecksHeading( targetDeck ) );
 
-        // Corpo
-        mainDeck.sections.body = mainDeck.addChild( buildDecksCardList( sourceDeck ) );
+        // Montagem do corpo
+        mainDeck.sections.body ??= mainDeck.addChild( buildDecksCardList( targetDeck ) );
       }
 
       /// Do baralho coadjuvante
-      if( deckComponents.sideDeck ) {
+      buildSideDeck: {
+        // Não executa bloco caso moldura não tenha componente atinente
+        if( !deckComponents.sideDeck ) break buildSideDeck;
+
         // Identificadores
-        let sideDeck = deckComponents.sideDeck;
+        let { sideDeck } = deckComponents,
+            targetDeck = sourceDeck.type == 'side-deck' ? sourceDeck : sourceDeck.sideDeck;
 
-        // Cabeçalho
-        sideDeck.sections.heading = sideDeck.addChild( buildDecksHeading( sourceDeck.sideDeck ) );
+        // Montagem do cabeçalho
+        sideDeck.sections.heading ??= sideDeck.addChild( buildDecksHeading( targetDeck ) );
 
-        // Corpo
-        sideDeck.sections.body = sideDeck.addChild( buildDecksCardList( sourceDeck.sideDeck ) );
+        // Montagem do corpo
+        sideDeck.sections.body ??= sideDeck.addChild( buildDecksCardList( targetDeck ) );
       }
 
       /// Da validação
-      if( deckComponents.validation ) {
+      buildValidation: {
+        // Não executa bloco caso moldura não tenha componente atinente
+        if( !deckComponents.validation ) break buildValidation;
+
         // Identificadores
-        let validation = deckComponents.validation;
+        let { validation } = deckComponents;
 
-        // Cabeçalho
-        validation.sections.heading = validation.addChild( ( function() {
-          // Identificadores
-          var headingContainer = new PIXI.Container(),
-              sectionCaption = headingContainer.caption = headingContainer.addChild( new PIXI.BitmapText(
-                m.languages.keywords.getFrameComponent( 'validation' ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
-              ) );
+        // Montagem do cabeçalho
+        validation.sections.heading ??= validation.addChild( buildValidationHeading() );
 
-          // Posicionamento do contedor do título
-          sectionCaption.position.set( frame.width * .5 - sectionCaption.width * .5, 6 );
-
-          // Retorna cabeçalho
-          return headingContainer;
-        } )() );
-
-        // Corpo
-        validation.sections.body = validation.addChild( buildValidationBody() );
+        // Montagem do corpo
+        validation.sections.body ??= validation.addChild( buildValidationBody() );
       }
 
       /// Do menu de componentes
-      displayDeck.componentsMenu = displayDeck.addChild( this.buildComponentsMenu( Object.values( deckComponents ) ) );
+      buildComponentsMenu: {
+        // Não executa bloco caso moldura deva ser apenas atualizada
+        if( isUpdate ) break buildComponentsMenu;
 
-      // Posicionamento do menu de componentes
-      displayDeck.componentsMenu.position.set( frame.width - displayDeck.componentsMenu.width - frame.width * .015, 11.5 );
+        // Montagem
+        displayDeck.componentsMenu = displayDeck.addChild( this.buildComponentsMenu( Object.values( deckComponents ) ) );
+
+        // Posicionamento
+        displayDeck.componentsMenu.position.set( frame.width - displayDeck.componentsMenu.width - frame.width * .015, 11.5 );
+      }
 
       // Retorna conteúdo da moldura
       return this;
@@ -2224,11 +2208,15 @@ defineProperties: {
         // Montagem do indicador de moedas
         buildCoinsDisplayer: {
           // Geração e inserção
-          let deckCoins = targetDeck.coins,
+          let { coins: deckCoins, credits: deckCredits } = targetDeck,
               coinsContainer = headingContainer.coins = headingContainer.addChild( new PIXI.Container() ),
               coinsIcon = coinsContainer.icon = coinsContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.coin ] ) ),
-              textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
-              coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( String( deckCoins.max - deckCoins.spent ), textStyle ) );
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19
+              },
+              textContainer = coinsContainer.textContainer = coinsContainer.addChild( new PIXI.Container() ),
+              coinsText = textContainer.coins = textContainer.addChild( new PIXI.BitmapText( String( deckCoins.max - deckCoins.spent ), textStyle ) ),
+              interactiveComponents = [ coinsIcon, coinsText ];
 
           // Destaca cor do texto sobre moedas disponíveis caso seu valor seja negativo
           if( coinsText.text < 0 ) coinsText.tint = m.data.colors.red;
@@ -2236,32 +2224,51 @@ defineProperties: {
           // Redimensionamento do ícone
           coinsIcon.oScaleByGreaterSize( 21 );
 
-          // Posicionamentos
-
-          /// Do ícone
-          coinsIcon.position.set( coinsText.x + coinsText.width + 2, coinsText.height * .5 - coinsIcon.height * .5 );
-
-          /// Do contedor
-          coinsContainer.position.set( frame.width * .015, marginY );
-
           // Textos suspensos
 
           /// Do ícone
           coinsIcon.hoverText = deckTexts.availableCoins;
 
-          /// Do texto
-          coinsText.hoverText = `${ deckTexts.totalCoins }: ${ deckCoins.max }\n` + `${ deckTexts.spentCoins }: ${ deckCoins.spent }`;
+          /// Do texto sobre moedas
+          coinsText.hoverText =
+            `${ deckTexts.totalCoins }: ${ deckCoins.max }\n` + `${ deckTexts.spentCoins }: ${ deckCoins.spent }` +
+            ( deckCredits.spent ? `\n${ deckTexts.spentCredits }: ${ deckCredits.spent }` : '' );
 
-          // Itera por componentes do indicador de moedas
-          for( let component of [ 'bitmap', 'icon' ] ) {
+          // Para caso baralho tenha créditos
+          if( deckCredits.total ) {
+            // Identificadores
+            let separator = textContainer.separator = textContainer.addChild( new PIXI.BitmapText( ' + ', textStyle ) ),
+                creditsText = textContainer.credits = textContainer.addChild( new PIXI.BitmapText( deckCredits.total.toString(), textStyle ) );
+
+            // Define texto suspenso sobre créditos
+            creditsText.hoverText = deckTexts.getCreditsSource( deckCredits );
+
+            // Adiciona texto sobre créditos ao arranjo de componentes interativos
+            interactiveComponents.push( creditsText );
+
+            // Posiciona horizontalmente textos adicionados
+            for( let i = 1, components = [ coinsText, separator, creditsText ]; i < components.length; i++ )
+              components[ i ].x = components[ i - 1 ].x + components[ i - 1 ].width;
+          }
+
+          // Posicionamentos
+
+          /// Do ícone
+          coinsIcon.position.set( textContainer.x + textContainer.width + 2, textContainer.height * .5 - coinsIcon.height * .5 );
+
+          /// Do contedor
+          coinsContainer.position.set( frame.width * .015, marginY );
+
+          // Itera por componentes interativos do indicador de moedas
+          for( let component of interactiveComponents ) {
             // Torna componente interativo
-            coinsContainer[ component ].interactive = true;
+            component.interactive = true;
 
             // Nomeia texto suspenso do componente
-            coinsContainer[ component ].hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
+            component.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
 
             // Adiciona evento para exibição do texto suspenso
-            coinsContainer[ component ].addListener( 'mouseover', m.app.showHoverText );
+            component.addListener( 'mouseover', m.app.showHoverText );
           }
         }
 
@@ -2335,6 +2342,21 @@ defineProperties: {
 
         // Retorna lista de cartas
         return cardsList;
+      }
+
+      /// Monta cabeçalho da validação
+      function buildValidationHeading() {
+        // Identificadores
+        var headingContainer = new PIXI.Container(),
+            sectionCaption = headingContainer.caption = headingContainer.addChild( new PIXI.BitmapText(
+              m.languages.keywords.getFrameComponent( 'validation' ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+            ) );
+
+        // Posicionamento do contedor do título
+        sectionCaption.position.set( frame.width * .5 - sectionCaption.width * .5, 6 );
+
+        // Retorna cabeçalho
+        return headingContainer;
       }
 
       /// Monta corpo da validação
@@ -2417,27 +2439,27 @@ defineProperties: {
       }
 
       // Identificadores
-      var [ targetCards, targetCoins ] = [ targetDeck.cards, targetDeck.coins ],
-          targetComponent = targetDeck.type == 'main-deck' ? this.container.components.mainDeck : this.container.components.sideDeck,
-          coinsContainer = targetComponent.sections.heading.coins,
-          deckTexts = m.languages.components.deckFrame();
+      var displayDeck = this.container,
+          deckComponents = displayDeck.components,
+          targetComponents = [];
 
-      // Atualiza contedor de moedas
+      // Adiciona componente do baralho atual ao arranjo de componentes
+      targetComponents.push( targetDeck.type == 'main-deck' ? 'mainDeck' : 'sideDeck' );
 
-      /// Texto sobre moedas disponíveis
-      coinsContainer.bitmap.text = targetCoins.max - targetCoins.spent;
+      // Caso componente de validação exista, adiciona-o ao arranjo de componentes
+      if( deckComponents.validation ) targetComponents.push( 'validation' );
 
-      /// Definição da cor do texto sobre moedas disponíveis
-      coinsContainer.bitmap.tint = coinsContainer.bitmap.text < 0 ? m.data.colors.red : m.data.colors.white;
+      // Itera por componentes atualizáveis do baralho
+      for( let componentName of targetComponents ) {
+        // Remove elementos do componente
+        deckComponents[ componentName ].removeChildren().forEach( child => child.destroy( { children: true } ) );
 
-      /// Texto suspenso
-      coinsContainer.bitmap.hoverText = `${ deckTexts.totalCoins }: ${ targetCoins.max }\n` + `${ deckTexts.spentCoins }: ${ targetCoins.spent }`;
+        // Limpa registro das seções do componente
+        deckComponents[ componentName ].sections = {};
+      }
 
-      /// Posicionamento horizontal do ícone
-      coinsContainer.icon.x = coinsContainer.bitmap.x + coinsContainer.bitmap.width + 2;
-
-      // Atualiza cartas na lista alvo
-      this.buildDeck( targetDeck, true );
+      // Inicia atualização dos componentes da moldura
+      return this.buildDeck( targetDeck, true );
     }
 
     /// Monta conteúdo da casa a ser exibida
