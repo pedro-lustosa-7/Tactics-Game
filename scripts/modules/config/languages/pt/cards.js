@@ -176,7 +176,7 @@ import * as m from '../../../../modules.js';
             case 'human-maceman':
               return {
                 epigraph:
-                  'A maior parte das sociedades humanas atuais não tem o costume de combater com claveiros dedicados. Lá as clavas, pois, são mais comumente empregadas como armas secundárias.'
+                  'A maior parte das sociedades humanas atuais não tem o costume de combater primariamente com claveiros. Lá, clavas são mais comumente empregadas como armas secundárias.'
               };
             case 'human-swordsman':
               return {
@@ -186,7 +186,7 @@ import * as m from '../../../../modules.js';
             case 'human-axeman':
               return {
                 epigraph:
-                  'Machadeiros humanos geralmente são nobres versados no manejo da acha. Usam-na comumente em duelos, mas por vezes também a levam para guerras.'
+                  'Muitos nobres humanos são versados no manejo da acha. Eles a usam comumente em duelos, mas por vezes também a levam para guerras.'
               };
             case 'human-spearman':
               return {

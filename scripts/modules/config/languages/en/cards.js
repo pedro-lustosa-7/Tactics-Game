@@ -178,37 +178,37 @@ import * as m from '../../../../modules.js';
             case 'human-maceman':
               return {
                 epigraph:
-                  'Most current human societies are not in the habit of fighting with dedicated macemen. There, maces, thus, are most commonly employed as sidearms.'
+                  'Most current human societies are not in the habit of fighting primarily with macemen. Instead, they typically employ maces as sidearms.'
               };
             case 'human-swordsman':
               return {
                 epigraph:
-                  'Human swordsmen usually dedicate themselves, above all, to duels. Dueling manuals, anchored by an ancient tradition, teach them how to handle swords with excellence.'
+                  'Human swordsmen usually dedicate themselves to dueling. Dueling manuals, backed by an ancient tradition, teach them how to handle swords with excellence.'
               };
             case 'human-axeman':
               return {
                 epigraph:
-                  'Human axemen are generally nobles versed in the handling of the pollaxe. They commonly use it in duels, but sometimes also take it to wars.'
+                  'Plenty of human nobles are well versed in the handling of the pollaxe. They commonly use it in duels, but sometimes also take it to wars.'
               };
             case 'human-spearman':
               return {
                 epigraph:
-                  'In time of war, humans tend to raise waves of spearmen. Many, with no fighting experience, carry simple and inexpensive spears, whereas those with experience often use halberds.'
+                  'In time of war, humans tend to raise waves of spearmen. Many, with no fighting experience, carry simple, inexpensive spears, whereas those with experience often use halberds.'
               };
             case 'human-slingman':
               return {
                 epigraph:
-                  'Due to the spread of easier-to-use ranged weapons, the human societies that train slingmen are shrinking. Some slingmen, nevertheless, still find a place on the battlefields.'
+                  'With the spread of easier-to-use ranged weapons, human societies that train slingmen have been dwindling. Some slingmen, nevertheless, still find a place on the battlefields.'
               };
             case 'human-bowman':
               return {
                 epigraph:
-                  'Since ancient times, bowmen have headed many human armies. Those who use longbows enjoy remarkable social prestige.'
+                  'Since ancient times, bowmen have fronted many human armies. Those who use longbows enjoy remarkable social prestige.'
               };
             case 'human-crossbowman':
               return {
                 epigraph:
-                  'Crossbowmen usually make up the bulk of the ranged combatants in contemporary human armies, because they require little training time.'
+                  'Crossbowmen usually make up the bulk of the ranged combatants in contemporary human armies, as they require little training time.'
               };
             case 'human-theurge':
               return {
