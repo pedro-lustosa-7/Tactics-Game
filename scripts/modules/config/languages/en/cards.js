@@ -45,20 +45,24 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Dummy Commander',
                 epigraph:
-                  'A commander for tests, visible only in the development version of this game.'
+                  'A commander for testing, visible only in this game\'s development version.'
               };
             case 'gaspar':
               return {
                 title: 'Gaspar',
+                // epigraph:
+                //   'In the service of a human civilization, Gaspar is a general with extensive experience. ' +
+                //   'Together with Balthasar – a champion of a dwarven clan – and Melchior – a wise elf channeler –, he was chosen to command an army that is the result of a military alliance between a mix of human, dwarven and elven nations.',
+                // effects:
+                //   'This commander\'s inactivation does not defeat you as long as you have at least 1 level 4 troop.',
                 epigraph:
-                  'In service of a human civilization, Gaspar is a general with an extensive experience. ' +
-                  'Along with Balthasar – a champion of a dwarven clan – and Melchior – a wise elf channeler –, he was chosen to command a regiment resulting from a military alliance between an amalgamation of human, dwarven and elven nations.',
+                  'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
+                  'Her wanderings came to an end when she found housing in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, which nicknamed her Great Mother.',
                 effects:
-                  // 'The inactivation of this commander does not defeat you as long as you have at least 1 level 4 troop.',
                   'While this commander is in card slots with any of your troops, she cannot be the direct target of the opponent\'s [actions/effects].\n\n' +
                   'While this commander is in card slots with: any of your halflings, acts [made by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.',
                 creaturesConstraint:
-                  'Requires ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
+                  'Mandatory ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
                   m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' + m.languages.keywords.getRace( 'elf' ) ).toLowerCase() + '.'
               };
@@ -66,11 +70,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ixohch',
                 epigraph:
-                  'When [asleep/meditating], Ixohch, through what he credits as visions of Mllk – the local god of purification –, sees a future in which all orcs, cornered by the urban folk\'s imperialism, have united to claim their lands and lives. ' +
-                  'Years of professing such visions to his tribe have transitioned him from warrior to prophet.\n\n' +
-                  'He, then, managed to enlist neighboring tribes for a march to the civilized lands, under an army dubbed The Great Horde.',
+                  'While [sleeping/meditating], Ixohch, through what he deems to be visions of Mllk – the local god of purification –, sees a future in which all orcs, cornered by the city-dwellers\' imperialism, have united to claim their lands and lives. ' +
+                  'Years of professing such visions to his tribe transitioned him from warrior to prophet.\n\n' +
+                  'He then managed to enlist neighboring tribes for a march into civilized lands, under an army dubbed The Great Horde.',
                 effects:
-                  'For each opponent\'s humanoid you remove, you gain 1 fate point: intransitive, if that humanoid is an orc, goblin or ogre; transitive, otherwise.\n\n' +
+                  'For each opponent\'s humanoid you remove, you gain 1 fate point: intransitive, if that humanoid is an orc, goblin, or ogre; transitive, otherwise.\n\n' +
                   'Your offensive combat breaks have a static attack modifier equal to the difference between your and the opponent\'s current fate points.',
                 creaturesConstraint:
                   'No ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' creatures other than ' +
@@ -80,38 +84,38 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Nathera',
                 epigraph:
-                  'Despite being vast as a great civilization, in the forest where Nathera lives, everything knows her. ' +
-                  'Without a fixed settlement – but always in company of animals and followers –, she roams the elven communities there for longer than anyone can remember, with her youth magically preserved. Wherever she goes, she cures diseases, and proclaims that everyone in the forest belongs to a single community, which must fight against its deforestation by expansionist peoples.',
+                  'Despite being as vast as a great civilization, in the forest where Nathera lives, everything knows her. ' +
+                  'With no fixed settlement – but always joined by animals and followers –, she has roamed the elven communities there for longer than anyone can remember, with her youth magically preserved. Wherever she goes, she cures illnesses, and preaches about the belonging of everyone in the forest to a single community, which must fight against its deforestation by expansionist peoples.',
                 effects:
-                  'As soon as an opponent\'s being occupies an unoccupied engagement zone, this commander summons 1 bear to there.\n\n' +
-                  'As soon as the opponent withdraws a troop of yours, this commander summons 1 swarm to a chosen engagement zone.\n\n' +
+                  'Once an opponent\'s being occupies an unoccupied engagement zone, this commander summons 1 bear there.\n\n' +
+                  'Once the opponent withdraws a troop of yours, this commander summons 1 swarm to an engagement zone chosen by you.\n\n' +
                   'In pre-combats, this commander summons 1 wolf to each engagement zone contested or controlled by you.',
               };
             case 'the-magnate':
               return {
                 title: 'The Magnate',
                 epigraph:
-                  'The saying is that the Magnate was one of the first to boost trade relations between the surface and the underground, and from that he made his fortune. ' +
-                  'Few know his name, but even fewer know another referred to as a magnate.\n\n' +
-                  'Renowned as the richest dwarf who ever lived, the Magnate funds wars on a whim, and can hire waves of mercenaries in the blink of an eye.',
+                  'The saying is that the Magnate was one of the first to boost trade relations between the surface and the underground, and from this he made his fortune. ' +
+                  'Few know his name, but even fewer know anyone else referred to as a magnate.\n\n' +
+                  'Renowned as the richest dwarf that ever lived, the Magnate finances wars on a whim, and can hire waves of mercenaries in the blink of an eye.',
                 effects:
                   'You cannot have a side deck.\n\n' +
-                  'At the beginning of arrangements: this commander is placed in your reserve, irreversibly unlinked; you then define one of your beings as the new commander of your main deck for the current round.'
+                  'At the beginning of arrangements: this commander is placed in your reserve, irreversibly unlinked; you then choose one of your beings to be the new commander of your main deck for the current round.'
               };
             case 'dofro':
               return {
                 title: 'Dofro',
                 epigraph:
-                  'Originally a shepherd, Dofro was driven to arms by a channeler who, posing as a traveler, had kidnapped him while visiting his town. ' +
-                  'According to the channeler, the cosmic annals predestinate Dofro to destroy a relic that he will obtain through combat, or else an evil force will use it to conquer the world.\n\n' +
-                  'Since then, Dofro managed to recruit some combatants for his cause, and, alert, trains for the day of the encounter with the relic.',
+                  'Originally a shepherd, Dofro was driven to arms by a channeler who, posing as a traveler, kidnapped him while visiting his town. ' +
+                  'According to the channeler, the cosmic annals predestine Dofro to destroy a relic that he will obtain through combat, or else an evil force will use it to conquer the world.\n\n' +
+                  'Since then, Dofro managed to recruit some combatants for his cause, and, alert, trains for the day of his encounter with the relic.',
                 effects:
-                  'At the end of arrangements, you must swap your relic for a card from the opponent\'s main deck: other than [their commander/a relic]; whose price is not greater than the relic\'s price. ' +
-                  'If no being from the relic\'s new deck has a size equal to it, the relic changes its size to that of its new commander.\n\n' +
+                  'At the end of arrangements, you must swap your relic with a card from the opponent\'s main deck: other than [their commander/a relic]; the price of which is not greater than the relic\'s. ' +
+                  'If no being in the relic\'s new deck has a size equal to its own, the relic\'s size changes to that of its new commander.\n\n' +
                   'In battles, you defeat the opponent if the swapped relic is not active.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' +
-                  m.languages.keywords.getRace( 'halfling', { plural: true } ) + '; requires ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
+                  m.languages.keywords.getRace( 'halfling', { plural: true } ) + '; mandatory ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
                   m.languages.keywords.getRoleType( 'magical', { person: true } ) ).toLowerCase() + '.'
               };
             case 'finnael':
@@ -119,20 +123,21 @@ import * as m from '../../../../modules.js';
                 title: 'Finnael',
                 epigraph:
                   'Finnael lives in a thriving civilization, whose settlements dot a mountain range with several deposits of precious minerals. ' +
-                  'There, dwarves and gnomes coexist in an egalitarian and symbiotic way, in which the former are in charge of activities that demand rigor, and the latter, of those that demand inventiveness.\n\n' +
-                  'In command of a frontier battalion, Finnael is responsible for repelling invaders who covet the riches of nearby settlements.',
+                  'There, dwarves and gnomes live together in an egalitarian and symbiotic way, with the former in charge of tasks that demand rigor, and the latter, of those that demand inventiveness.\n\n' +
+                  'As the commander of a frontier battalion, Finnael\'s duty is to repel invaders who covet the riches of nearby settlements.',
                 effects:
-                  'In battles, you are defeated if you have no [dwarves/gnomes] active.'
+                  'In battles, you are defeated if you have no active dwarves or gnomes.'
               };
             case 'wimis':
               return {
                 title: 'Wimis',
                 epigraph:
-                  'Raised in the pack of a ruthless despot, there Wimis feigned complete subservience to avoid torture and execution. ' +
-                  'However, seeking a position of power, he made a pact with a demon, who then promised him the command of a more submissive people if he, when opportune, exterminated his pack.\n\n' +
-                  'With that done, Wimis was guided to a slaver orc tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
+                  'Raised in the pack of a ruthless despot, Wimis feigned absolute subservience to avoid execution or torture. ' +
+                  'However, craving a position of power, he made a pact with a demon, who then promised him the command of a more submissive people if he, when the opportunity arose, exterminated his pack.\n\n' +
+                  'Having done so, Wimis was directed to an orc slaver tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
                 effects:
-                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their possessions and resetting their stats and embedded items.',
+                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their possessions.\n\n' +
+                  'When suspended in this way, these humanoids\' stats and embedded items are reset.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
                   '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures other than ' +
@@ -143,7 +148,7 @@ import * as m from '../../../../modules.js';
                 title: 'Gamomba',
                 epigraph:
                   'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
-                  'Her wanderings ended when she found a home in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, and was there nicknamed Great Mother.',
+                  'Her wanderings came to an end when she found housing in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, which nicknamed her Great Mother.',
                 effects:
                   'While this commander is in card slots with any of your troops, she cannot be the direct target of the opponent\'s [actions/effects].\n\n' +
                   'While this commander is in card slots with: any of your halflings, acts [made by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.'

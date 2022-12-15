@@ -52,7 +52,7 @@ import * as m from '../../../../modules.js';
                 title: 'Gaspar',
                 epigraph:
                   'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
-                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para comandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
+                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para comandar um exército fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
                 effects:
                   'A inativação deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
                 creaturesConstraint:
@@ -94,7 +94,7 @@ import * as m from '../../../../modules.js';
                   'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.',
                 effects:
                   'Não podes ter um baralho coadjuvante.\n\n' +
-                  'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho principal na rodada atual.'
+                  'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; escolhes, então, um ente teu para ser o novo comandante de teu baralho principal durante a rodada atual.'
               };
             case 'dofro':
               return {
@@ -126,11 +126,12 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Wimis',
                 epigraph:
-                  'Criado na malta de um déspota implacável, lá Wimis fingia completa subserviência para evitar torturas e sua execução. ' +
-                  'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
-                  'Feito isso, Wimis foi guiado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
+                  'Criado na malta de um déspota implacável, lá Wimis fingia completa subserviência para evitar sua execução ou torturas. ' +
+                  'Porém, desejando uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
+                  'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
                 effects:
-                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, em vez disso, suspensos, conjuntamente com seus pertences e resetando suas estatísticas e equipamentos embutidos.',
+                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, em vez disso, suspensos, conjuntamente com seus pertences.\n\n' +
+                  'Ao serem suspensos desse modo, as estatísticas e os equipamentos embutidos desses humanoides são resetados.',
                 creaturesConstraint:
                   'Sem ' + ( m.languages.keywords.getRace( 'orc', { plural: true } ) + ' de ' + m.languages.keywords.getExperienceLevel( 1 ) +
                   '; sem criaturas de ' + m.languages.keywords.getExperienceLevel( 3 ) + ' outras que ' +
@@ -141,7 +142,7 @@ import * as m from '../../../../modules.js';
                 title: 'Gamomba',
                 epigraph:
                   'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
-                  'Seus deambulos acabaram quando encontrou moradia em uma vila metadília já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
+                  'Seus vagueios acabaram quando encontrou moradia em uma vila metadília já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
                 effects:
                   'Esta comandante não pode ser o alvo direto de [ações/efeitos] do oponente enquanto ocupar casas com alguma tropa tua.\n\n' +
                   'Enquanto esta comandante ocupar casas com: algum metadílio teu, atos [feitos por/contra] ela para os quais possas gastar pontos de destino os usam automática e gratuitamente; algum goblin teu, sua ação "engajar" não tem custo de fluxo, e pode mirar qualquer zona de engajamento ocupada.'
