@@ -247,7 +247,7 @@ import * as m from '../../../../modules.js';
             case 'orc-bowman':
               return {
                 epigraph:
-                  'Embora orques careçam de destreza para serem arqueiros tão exímios quanto os humanos e elfos, sua musculatura lhes permite usar arcos mais potentes que os de tais raças.'
+                  'Embora orques careçam de destreza para serem arqueiros tão proficientes quanto humanos e elfos, sua musculatura lhes permite usar arcos mais potentes que os dessas raças.'
               };
             case 'orc-warlock':
               return {
@@ -277,7 +277,7 @@ import * as m from '../../../../modules.js';
             case 'elf-bowman':
               return {
                 epigraph:
-                  'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso prejudique sua pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.'
+                  'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso prejudique a pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.'
               };
             case 'elf-theurge':
               return {
@@ -332,7 +332,7 @@ import * as m from '../../../../modules.js';
             case 'halfling-slingman':
               return {
                 epigraph:
-                  'Em vez de enfrentarem raças maiores diretamente, quando possível metadílios preferem lhes desferir ataques sorrateiros. Para isso, costumam ocultar fundeiros, ou os deixar em locais de difícil acesso.'
+                  'Em vez de enfrentarem raças maiores diretamente, metadílios preferem desferir contra elas ataques sorrateiros. Para isso, costumam ocultar fundeiros, ou os posicionar em locais de difícil acesso.'
               };
             case 'halfling-bowman':
               return {
@@ -347,7 +347,7 @@ import * as m from '../../../../modules.js';
             case 'halfling-theurge':
               return {
                 epigraph:
-                  'Teurgos de vilas metadílias costumam ser sábios e oráculos. Eles, pois, liberam seu mana em rogos mentais para predizer, suscitar e prevenir eventos, e aconselham seu povo ante os augúrios recebidos.'
+                  'Teurgos de vilas metadílias costumam ser sábios e oráculos. Eles normalmente liberam seu mana em rogos mentais para predizer, suscitar e prevenir eventos, e aconselham seu povo ante presságios.'
               };
             case 'halfling-sorcerer':
               return {

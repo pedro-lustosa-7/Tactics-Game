@@ -223,82 +223,82 @@ import * as m from '../../../../modules.js';
             case 'human-warlock':
               return {
                 epigraph:
-                  'Warlockry is forbidden in most human societies, which tortures and executes anyone found to have consorted with abyssal beings. However, the lust for power seduces many humans into this practice.'
+                  'Warlockry is forbidden in most human societies, which torture and execute anyone found to have consorted with abyssal beings. Nevertheless, lust for power seduces many humans into this practice.'
               };
             case 'human-wizard':
               return {
                 epigraph:
-                  'Few channelers are well-liked and intelligent enough to enroll at human arcane academies, by default run by the clergy. Those who are admitted there learn to control their mana.'
+                  'Few channelers are well-liked and intelligent enough to enroll in human arcane academies, by default run by the clergy. Those who are admitted learn there how to control their mana.'
               };
             case 'human-sorcerer':
               return {
                 epigraph:
-                  'When with no place in the clergy or in arcane academies, humans who want to develop their channeling must usually do so in secrecy. However, some are tolerated as diviners or mercenaries.'
+                  'When out of place in the clergy or in arcane academies, humans who want to develop their channeling must usually do so in secrecy. However, some are tolerated as diviners or mercenaries.'
               };
             case 'orc-maceman':
               return {
                 epigraph:
-                  'Orc macemen traditionally fight with massive gadas, whose weight surpasses 20 kilograms. However, those with not much strength yet usually use clubs, and act as scouts and signallers.'
+                  'Orc macemen traditionally fight with massive gadas, weighing more than 20 kilograms. However, those without much strength yet usually use clubs, and act as scouts and signallers.'
               };
             case 'orc-axeman':
               return {
                 epigraph:
-                  'The battle axe is often the most valued weapon of orc tribes. Many axemen from these tribes also use shields, although they are not averse to amassing battle scars.'
+                  'Battle axes are often the most valued weapons of orc tribes. Many axemen from these tribes also use shields, although they are not averse to amassing battle scars.'
               };
             case 'orc-spearman':
               return {
                 epigraph:
-                  'Spears are used by orcs mainly for hunting, which is the main way their tribes are fed. There, hunters often do not differentiate beasts from humanoids that are in the vicinity.'
+                  'Spears are used by orcs mainly for hunting, which is the main way of feeding their tribes. Hunters from these tribes often do not distinguish beasts from humanoids that are in the vicinity.'
               };
             case 'orc-bowman':
               return {
                 epigraph:
-                  'Although orcs lack the dexterity to be bowmen as proficient as humans and elves, their musculature allows them to use bows more powerful than the ones of such races.'
+                  'Although orcs lack the dexterity to be bowmen as proficient as humans and elves, their musculature allows them to wield more powerful bows than the ones of these races.'
               };
             case 'orc-warlock':
               return {
                 epigraph:
-                  'Many orcs try to make pacts with entities worshiped by their tribe, but only a handful get the interest of any. Those who succeed instill fascination and respect in their peers.'
+                  'Many orcs try to make pacts with entities worshipped by their tribe, but only a handful arouse the interest of any. Those who succeed instill fascination and respect in their peers.'
               };
             case 'orc-sorcerer':
               return {
                 epigraph:
-                  'In an orc tribe, the female orcs traditionally occupy servile positions. Those with mana, however, become shamans, and by extension are the moral and spiritual pillar of their tribe.'
+                  'In an orc tribe, female orcs traditionally hold servile positions. Those with mana, however, become shamans, and by extension are the moral and spiritual foundation of their tribe.'
               };
             case 'elf-swordsman':
               return {
                 epigraph:
-                  'Elves who inhabit a forest often patrol the outskirts of their community with swordsmen. When necessary, these swordsmen are also sent for ambushes, skirmishes, escorts, and the like.'
+                  'Elves who inhabit a forest often patrol the outskirts of their community with swordsmen. When necessary, these swordsmen are also sent out for ambushes, skirmishes, escorts, and the like.'
               };
             case 'elf-spearman':
               return {
                 epigraph:
-                  'Usually, elves only recruit spearmen for warfare. Nevertheless, their race dexterity allows them to handle spears with ease, and it is common for the more experienced to fight with one in each hand.'
+                  'Usually, elves only recruit spearmen for warfare. Nevertheless, their race\'s dexterity allows them to handle spears with ease, and it is common for the more experienced to fight with one in each hand.'
               };
             case 'elf-slingman':
               return {
                 epigraph:
-                  'Many forest-dwelling elves have used slings since they were young, as a hobby. There, although bowmen are often preferred for combat, slingmen with good aim sometimes are also recruited.'
+                  'Many forest-dwelling elves have used slings since they were young, as a hobby. There, although bowmen are often preferred for combat, slingmen with good aim are sometimes recruited as well.'
               };
             case 'elf-bowman':
               return {
                 epigraph:
-                  'Elves are able to easily fire arrows in rapid succession, and without impairing their aim. However, the use of longbows is rare among them, as they generally have little physical strength.'
+                  'Elves can easily shoot arrows in rapid succession, and without impairing their aim. However, the use of longbows is rare among them, as they generally have little physical strength.'
               };
             case 'elf-theurge':
               return {
                 epigraph:
-                  'Elf theurges care for the preservation of their community, and the environment in which it is. To that end, they take it upon themselves to repel intruders, often lethally.'
+                  'Elf theurges care for the preservation of their community, and the environment in which it is located. To this end, they take it upon themselves to repel intruders, often lethally.'
               };
             case 'elf-warlock':
               return {
                 epigraph:
-                  'Elves entangled with warlockry usually seek to better study and experience the astral environment. By stigma or free will, many become hermits, living in ever greater attunement with the Abyss.'
+                  'Elves given over to warlockry usually seek to better study and experience the astral environment. Out of stigma or whim, many become hermits, living in ever greater attunement with the Abyss.'
               };
             case 'elf-wizard':
               return {
                 epigraph:
-                  'For most elves, a wizard\'s success lies in the use of magic in all its applications: from ostentation to subtlety; from power over the matter to power over the mind.'
+                  'For most elves, a wizard\'s success lies in the use of magic in all its forms: from ostentation to subtlety; from power over matter to power over mind.'
               };
             case 'dwarf-maceman':
               return {
@@ -308,12 +308,12 @@ import * as m from '../../../../modules.js';
             case 'dwarf-swordsman':
               return {
                 epigraph:
-                  'Once upon a time, legionaries were the core of underground dwarven armies. Many of their descendants still follow this role, but now they act only as guards of the civil order and of noble Houses.'
+                  'In the old days, legionaries were the core of the dwarven armies in the underground. Many of their descendants still hold this position, but now only as guards of the civil order and of noble Houses.'
               };
             case 'dwarf-axeman':
               return {
                 epigraph:
-                  'For underground dwarves, axes are gladiator weapons. There, those of little renown fight each other with war axes, whereas veterans, which usually represent a noble House, wield pollaxes.'
+                  'For underground dwarves, axes are gladiator weapons. There, those of little renown fight each other with battle axes, whereas veterans, who usually represent a noble House, wield pollaxes.'
               };
             case 'dwarf-spearman':
               return {
@@ -323,12 +323,12 @@ import * as m from '../../../../modules.js';
             case 'dwarf-crossbowman':
               return {
                 epigraph:
-                  'Crossbows are rarely seen in the underground, due to the dwarves\' customs and the structure of their cities, which do not favor ranged weapons. However, they are widely used by dwarves on the surface.'
+                  'Crossbows are rarely seen in the underground, due to the dwarves\' customs and their cities\' structure, which does not favor ranged weapons. However, they are widely used by dwarves on the surface.'
               };
             case 'halfling-swordsman':
               return {
                 epigraph:
-                  'Halflings normally only use wooden swords, for recreation. Among those with actual swords, their purpose is generally restricted to self-defense or the defense of major establishments.'
+                  'Halflings normally use only wooden swords, for recreation. Among those with real swords, their purpose is generally restricted to self-defense or the defense of major establishments.'
               };
             case 'halfling-spearman':
               return {
@@ -338,27 +338,27 @@ import * as m from '../../../../modules.js';
             case 'halfling-slingman':
               return {
                 epigraph:
-                  'Rather than facing larger races directly, halflings prefer to launch sneak attacks at them when possible. For this, they usually hide slingmen, or place them in hard-to-reach locations.'
+                  'Instead of confronting larger races directly, halflings prefer to launch sneak attacks against them. To this end, they usually hide slingmen, or position them in hard-to-reach places.'
               };
             case 'halfling-bowman':
               return {
                 epigraph:
-                  'While it is uncommon for halfling towns to train bowmen for combat, some encourage the practice of archery by organizing periodic bow shooting events.'
+                  'While it is uncommon for halfling towns to train bowmen for warfare, some encourage the practice of archery by organizing periodic bow-shooting events.'
               };
             case 'halfling-crossbowman':
               return {
                 epigraph:
-                  'In a halfling town, all the residents are expected to contribute to defending it from attacks. Thereby, they often learn to use crossbows when young, progressing according to their will and aptitude.'
+                  'In a halfling town, all residents are expected to contribute to defending it from raids. Thus, they usually learn how to use crossbows at a young age, and progress according to their skills and will.'
               };
             case 'halfling-theurge':
               return {
                 epigraph:
-                  'Theurges of halfling towns are often sages and oracles. They, thus, release their mana in mental pleas to foretell, induce and avert events, and advise their people about the omens received.'
+                  'Theurges of halfling towns are often sages and oracles. They typically release their mana in mental pleas to foretell, induce and prevent events, and advise their people upon omens.'
               };
             case 'halfling-sorcerer':
               return {
                 epigraph:
-                  'The fragility of halflings leads many of their towns to form special squads of powthes, meant to engage in combats too risky for their mundane combatants.'
+                  'The frailness of halflings prompts many of their towns to form special squads of powthes, meant to engage in fights too risky for their mundane combatants.'
               };
             case 'gnome-spearman':
               return {
