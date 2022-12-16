@@ -362,12 +362,12 @@ import * as m from '../../../../modules.js';
             case 'gnome-slingman':
               return {
                 epigraph:
-                  'Algumas comunas gnomas têm uma expressiva quantidade de fundeiros, embora isso ocorra, sobretudo, por motivações culturais, visto que muitas atividades recreativas dessas comunas usam fundas.'
+                  'Algumas comunas gnomas têm uma expressiva quantidade de fundeiros, embora isso ocorra, sobretudo, por motivações culturais, visto que muitas de suas atividades recreativas usam fundas.'
               };
             case 'gnome-crossbowman':
               return {
                 epigraph:
-                  'Na maioria das situações, gnomos combatem apenas com suas mentes, subjugando a vontade do adversário. Contra os mais resolutos ou contra grandes grupos inimigos, bestas também costumam ser usadas.'
+                  'Em geral, gnomos combatem apenas com suas mentes, subjugando a vontade do adversário. Contra os mais obstinados ou contra grandes grupos inimigos, bestas também costumam ser usadas.'
               };
             case 'gnome-theurge':
               return {
@@ -387,22 +387,22 @@ import * as m from '../../../../modules.js';
             case 'goblin-maceman':
               return {
                 epigraph:
-                  'Goblines buscam lutas em que possam neutralizar rapidamente seus adversários. Um método que comumente empregam para esse fim é o uso de venenos paralisantes, untados a armas como manguais.'
+                  'Goblines preferem lutas em que possam incapacitar rapidamente seus adversários. Um método que comumente empregam para esse fim é o uso de venenos paralisantes, untados a armas como manguais.'
               };
             case 'goblin-axeman':
               return {
                 epigraph:
-                  'Quando uma malta de goblines captura um humanoide vivo, ele costuma a entreter até sucumbir. Muitas das brincadeiras usam machados, via que os filhotes da malta aprendem a os manejar com eficiência.'
+                  'Quando uma malta de goblines captura um humanoide vivo, ele costuma a entreter até sucumbir. Muitas das brincadeiras usam machados, via que os filhotes da malta aprendem a os manejar corretamente.'
               };
             case 'goblin-crossbowman':
               return {
                 epigraph:
-                  'Por terem uma visão ruim, goblines evitam usar armas de disparo. Apesar disso, muitas de suas maltas costumam manter por perto um punhado das bestas que encontram em seus saques, para contingências.'
+                  'Por terem uma visão ruim, goblines evitam usar armas de disparo. Apesar disso, por precaução muitas de suas maltas costumam manter por perto um punhado das bestas que encontram em seus saques.'
               };
             case 'goblin-sorcerer':
               return {
                 epigraph:
-                  'Canalizadores costumam comandar maltas goblines, eliminando seus concorrentes. Quando um morre, é comum que sua malta se dissolva em menores, que lutam pelo comando até ele ser de um novo canalizador.'
+                  'Canalizadores costumam comandar maltas goblines, eliminando sua concorrência. Quando um morre, é comum que sua malta se dissolva em menores, que lutam pelo comando até ele ser de um novo canalizador.'
               };
             case 'ogre-maceman':
               return {

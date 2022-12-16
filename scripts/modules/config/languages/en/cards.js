@@ -363,27 +363,27 @@ import * as m from '../../../../modules.js';
             case 'gnome-spearman':
               return {
                 epigraph:
-                  'Wars are rare in gnome societies. There, a commune usually has no more than a handful of mundane combatants — usually, spearmen — for its defense, many of whom have never been in combat.'
+                  'Wars are rare in gnome societies. Their communes usually have no more than a handful of mundane combatants — usually spearmen — for defense, many of whom have never been in combat.'
               };
             case 'gnome-slingman':
               return {
                 epigraph:
-                  'Some gnome communes have a significant number of slingmen, although this is mostly for cultural reasons, since many recreational activities in these communes use slings.'
+                  'Some gnome communes have a significant number of slingmen, although this is mostly for cultural reasons, as many of their recreational activities use slings.'
               };
             case 'gnome-crossbowman':
               return {
                 epigraph:
-                  'In most situations, gnomes fight with only their minds, subduing their opponent\'s will. Against the more resolute or against large enemy groups, crossbows are also often used.'
+                  'In general, gnomes fight only with their minds, subduing their opponent\'s will. Against the most willful or against large enemy groups, crossbows are also often used.'
               };
             case 'gnome-theurge':
               return {
                 epigraph:
-                  'Legend has it that the magical energy inherent in every gnome is a gift from Celestia. In the hope that it never ceases to flow, gnome theurges often build relationships with celestial beings.'
+                  'Legend has it that the magical energy inherent in every gnome is a gift from Celestia. In the hope that it will never stop flowing, gnome theurges often establish relationships with celestial beings.'
               };
             case 'gnome-warlock':
               return {
                 epigraph:
-                  'No gnome needs pacts to channel. Even so, there is warlockry in some of their communes, but there it consists of the submission of abyssal beings, in order for them to be used for the communal good.'
+                  'No gnomes need pacts to channel. Even so, in some of their communes there is warlockry, but while consisting in submitting abyssal beings so as to have them used for the communal good.'
               };
             case 'gnome-wizard':
               return {
@@ -393,22 +393,22 @@ import * as m from '../../../../modules.js';
             case 'goblin-maceman':
               return {
                 epigraph:
-                  'Goblins seek fights in which they can quickly neutralize their opponents. One method they commonly employ to this end is the use of paralyzing poisons, coated to weapons such as flails.'
+                  'Goblins prefer fights in which they can quickly disable their opponents. One method they commonly employ to this end is the use of paralyzing poisons, coated on weapons such as flails.'
               };
             case 'goblin-axeman':
               return {
                 epigraph:
-                  'When a pack of goblins captures a humanoid alive, they usually entertain the pack until their death. Many of the plays use axes, through which the pack\'s offspring learn to handle them efficiently.'
+                  'A humanoid captured alive by a pack of goblins usually entertains the pack until perishing. Many of the games use axes, via which the pack\'s offspring learn how to handle them properly.'
               };
             case 'goblin-crossbowman':
               return {
                 epigraph:
-                  'Due to their poor eyesight, goblins avoid using ranged weapons. Despite that, many of their packs tend to keep around a handful of the crossbows they find in their raids, for contingencies.'
+                  'Due to their poor eyesight, goblins avoid using ranged weapons. Despite this, as a precaution many of their packs tend to keep a handful of the crossbows they find in their looting close by.'
               };
             case 'goblin-sorcerer':
               return {
                 epigraph:
-                  'Channelers often command goblin packs, eliminating their competitors. When one dies, it is common for their pack to dissolve into smaller ones, which fight for command until a new channeler holds it.'
+                  'Channelers often command goblin packs, eliminating their competition. When one dies, it is common for their pack to disband into smaller ones, which fight for command until it goes to a new channeler.'
               };
             case 'ogre-maceman':
               return {
