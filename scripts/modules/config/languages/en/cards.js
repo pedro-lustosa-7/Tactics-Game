@@ -413,22 +413,22 @@ import * as m from '../../../../modules.js';
             case 'ogre-maceman':
               return {
                 epigraph:
-                  'In ogre villages, macemen are usually second-class warriors: men of average strength, who make up the majority of their village\'s fighters.'
+                  'In ogre villages, macemen are often ogres with average strength. Overrepresented in ogre armies, they are usually not armed with much more than clubs.'
               };
             case 'ogre-axeman':
               return {
                 epigraph:
-                  'When feasible, most ogres – particularly, the sturdier ones – prefer to face their enemies with their bare hands. For armed combats, these ogres are usually armed with axes.'
+                  'Among ogres, respect and worthiness are typically earned through brute force. The strongest ogres in a village usually take the most prominent positions, and are the best-equipped in warfare.'
               };
             case 'ogre-slingman':
               return {
                 epigraph:
-                  'In an ogre village, skinny men tend to occupy lowly roles. Those, however, who wish to engage in combats are generally accepted as slingmen, provided they are skilled.'
+                  'Skinny ogres tend to fill the lowest positions in an ogre village. However, those who wish to take part in combat are generally accepted as slingmen, provided they have good aim.'
               };
             case 'ogre-wizard':
               return {
                 epigraph:
-                  'Out of superstition, ogre villages usually forbid all practices of magic, except for those that can be used as an antidote to this poison.'
+                  'Out of superstition, ogre villages often forbid all practices of magic, except those that can be used as an antidote to such poison.'
               };
           }
         } )() );
@@ -452,7 +452,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Brown bears have a formidable build. When fighting, they use their claws and fangs.'
+                  'Brown bears have a formidable size. When fighting, they use their claws and fangs.'
               };
             case 'wolf':
               return {
@@ -468,9 +468,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A swarm of bees cannot be dispersed by conventional weapons, and attacks its target relentlessly.',
                 effects:
-                  'Cannot be the direct target of attacks and spells.\n\n' +
-                  'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points to its target, stuns them until it finishes; when finished, removes this creature.\n\n' +
-                  'Is always levitated.'
+                  'This creature is always levitated, and cannot be the direct target of attacks and spells.\n\n' +
+                  'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points on its target, stuns them until it finishes; when finished, removes this creature.'
               };
             case 'golem':
               return {
@@ -484,7 +483,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( 'goldenSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'The magical fire, when imbued with intent, commonly appears as a giant salamander. Its flames are tamed so that they are directed at the enemies of their master.',
+                  'Magical fire, when imbued with intent, typically resembles a gigantic salamander. Its flames are tamed in such a way as to be directed at its master\'s enemies.',
                 effects:
                   'In post-combats, loses 12 health points.'
               };
@@ -493,25 +492,25 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( 'indigoSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'A fire imbued with wickedness emits more heat, but becomes wilder. Dubbed fiendfyre, it sustains itself on the agony of the one it consumes, and is intoxicated by the will to extinguish.',
+                  'A fire imbued with wickedness emits more heat, but becomes wilder. Known as a fiendfyre, it sustains itself through the agony of those it consumes, and is intoxicated by a desire to extinguish.',
                 effects:
                   'In post-combats, loses 12 health points; in combats, restores 1 health point for every 2 damage points it inflicts.\n\n' +
-                  'Becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
-                  'Ends any target that removes.'
+                  'Becomes chaotic and permanently uncontrollable once its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
+                  'Ends any target it removes.'
               };
             case 'undead':
               return {
                 title: `${ m.languages.keywords.getRace( card.sourceBeing.content.typeset.race ) } ${ m.languages.keywords.getRace( cardRace ) }`,
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Dead bodies are animated through the same principle that drives other animations. Their accessibility in battles makes their use in warfare particularly common.'
+                  'Dead bodies are animated via the same principle that governs other animations. Their accessibility in battle makes their use for war purposes particularly common.'
               };
             case 'tulpa':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Tulpas are thought-forms with enough substance to manifest outside of their creator mind. When very energetically strengthened, they tend to serve as mana food for channelers.',
+                  'Tulpas are thought-forms with enough substance to manifest outside of their creator\'s mind. When very energy-strengthened, they are sometimes consumed to restore a channeler\'s mana.',
                 effects:
                   'In post-combats, restores 2 energy points.'
               };
@@ -520,29 +519,29 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Spirits are consciousnesses of the [unawakened/deceased], who roam the ethereal plane. Even though they are not visible to most physical beings, mental interactions between the two are common.',
+                  'Spirits are the consciousnesses of the [unawakened/deceased], who wander the ethereal plane. Even though they are not visible to most physical beings, mental interactions between the two are common.',
                 effects:
-                  'Attack "rapture" only targets those whose current health is equal to or less than half of their base health.\n\n' +
-                  'In the overtime of attack "rapture", the opponent\'s usable fate point reduces that attack\'s damage to 0, whereas your usable fate point only negates this possible effect.'
+                  'Its "rapture" attack only targets those whose current health is not greater than half of their base health.\n\n' +
+                  'In the overtime of its "rapture" attack, the fate point usable by the opponent reduces this attack\'s damage to 0, whereas the fate point usable by you only negates this possible effect.'
               };
             case 'demon':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Demons are native of the Abyss, a plane of high negativity. There, they enslave spirits, mainly to benefit from their energy and use them in internal conflicts or in operations on the ethereal plane.',
+                  'Demons are native to the Abyss, a plane of high negativity. There, they enslave spirits, mainly to enjoy their energy and use them in internal conflicts or in operations on the ethereal plane.',
                 effects:
-                  'Attack "rapture" only targets those whose current health is equal to or less than 3/4 of their base health.'
+                  'Its "rapture" attack only targets those whose current health is not greater than 3/4 of their base health.'
               };
             case 'angel':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, are inscrutable.',
+                  'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, they are inscrutable.',
                 effects:
                   'Cannot be the direct target of attacks and spells.\n\n' +
-                  'Is removed as soon as you use a negative spell.'
+                  'Is removed once you use a negative spell.'
               };
           }
         } )() );
@@ -681,7 +680,7 @@ import * as m from '../../../../modules.js';
                   'Enemies flee in droves at the sight of the Desolating Scythe; everyone has heard about how it outrages Death. So cruel, just taking the flesh is not enough: it also claims the soul of whom it catches.',
                 effects:
                   'In pre-combats or as soon as it is used, owner gains 5 feared markers.\n\n' +
-                  'Ends any target that removes.'
+                  'Ends any target it removes.'
               };
             case 'spear':
               return {

@@ -70,11 +70,9 @@ export const OgreMaceman = function ( config = {} ) {
       case 2:
         // Habilidades
         fighting.increase( 3, 'mace' );
-        fighting.increase( 1, 'shield' );
 
         // Armas
         this.equip( new m.WeaponSmoothClub( { size: 'large', grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponBuckler( { size: 'large' } ) );
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'large' } ) );

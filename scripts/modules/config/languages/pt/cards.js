@@ -407,17 +407,17 @@ import * as m from '../../../../modules.js';
             case 'ogre-maceman':
               return {
                 epigraph:
-                  'Em aldeias ogras, claveiros são geralmente guerreiros de segunda classe: homens de força mediana, que constituem a maioria dos lutadores de sua aldeia.'
+                  'Em aldeias ogras, claveiros são geralmente ogros de força mediana. Sobrerrepresentados em exércitos ogros, lá eles normalmente não são munidos com muito mais que porretes.'
               };
             case 'ogre-axeman':
               return {
                 epigraph:
-                  'Quando viável, a maioria dos ogros – em particular, os mais robustos – prefere enfrentar seus inimigos com as próprias mãos. Para combates armados, esses ogros costumam ser munidos de machados.'
+                  'Entre ogros, respeito e valor são normalmente conquistados via força bruta. Os ogros mais fortes de uma aldeia costumam assumir as posições de maior destaque, e, em guerras, são os mais bem-equipados.'
               };
             case 'ogre-slingman':
               return {
                 epigraph:
-                  'Em uma aldeia ogra, homens franzinos costumam ocupar posições desprestigiadas. Os que, porém, desejam participar de combates geralmente são aceitos enquanto fundeiros, se habilidosos.'
+                  'Ogros franzinos costumam ocupar as posições mais desprestigiadas de uma aldeia ogra. Porém, os que desejam participar de combates geralmente são aceitos enquanto fundeiros, se com boa pontaria.'
               };
             case 'ogre-wizard':
               return {
@@ -462,9 +462,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Um enxame de abelhas não pode ser disperso através de armas convencionais, e ataca seu alvo incessantemente.',
                 effects:
-                  'Não pode ser o alvo direto de ataques e magias.\n\n' +
-                  'Seu ataque: dura 5 segmentos, em que são infligidos 2 pontos por segmento; enquanto em andamento, ocupa seu alvo; assim que infligir 5 pontos de dano a seu alvo, atordoa-o até sua conclusão; ao ser concluído, remove esta criatura.\n\n' +
-                  'Sempre levita.'
+                  'Esta criatura sempre está levitada, e não pode ser o alvo direto de ataques e magias.\n\n' +
+                  'Seu ataque: dura 5 segmentos, em que são infligidos 2 pontos por segmento; enquanto em andamento, ocupa seu alvo; assim que infligir 5 pontos de dano a seu alvo, atordoa-o até sua conclusão; ao ser concluído, remove esta criatura.'
               };
             case 'golem':
               return {
@@ -505,7 +504,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas energeticamente, costumam servir de alimento mânico a canalizadores.',
+                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas energeticamente, às vezes servem de alimento mânico a canalizadores.',
                 effects:
                   'Em pós-combates, restaura 2 pontos de energia.'
               };
@@ -516,7 +515,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que eles não sejam visíveis à maioria dos entes físicos, interações mentais entre ambos são comuns.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os cuja vida atual seja igual ou menor que metade da vida base.\n\n' +
+                  'Ataque "arrebatar" apenas mira os cuja vida atual não seja maior que metade da vida base.\n\n' +
                   'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0, ao passo que o ponto de destino usável por ti apenas anula esse eventual efeito.'
               };
             case 'demon':
@@ -526,7 +525,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Demônios são nativos do Abismo, um plano de alta negatividade. Lá, eles escravizam espíritos, para mormente usufruírem de sua energia e os usarem em conflitos internos ou em operações no plano etéreo.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os cuja vida atual seja igual ou menor que 3/4 da vida base.'
+                  'Ataque "arrebatar" apenas mira os cuja vida atual não seja maior que 3/4 da vida base.'
               };
             case 'angel':
               return {

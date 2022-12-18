@@ -99,6 +99,7 @@ export const OgreAxeman = function ( config = {} ) {
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentPlateArmor( { size: 'large' } ) );
     }
   }
 };
