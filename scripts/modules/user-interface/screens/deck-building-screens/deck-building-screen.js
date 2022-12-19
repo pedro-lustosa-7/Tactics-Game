@@ -1294,7 +1294,7 @@ Object.defineProperties( DeckBuildingScreen, {
     value: function ( targetFrame ) {
       // Identificadores
       var frameContainer = targetFrame.content.container,
-          validationSection = frameContainer.components.validation.sections,
+          validationComponent = frameContainer.components.validation,
           saveButton = frameContainer.saveButton = frameContainer.addChild( new PIXI.Graphics() ),
           buttonsData = m.data.sizes.buttons;
 
@@ -1306,7 +1306,7 @@ Object.defineProperties( DeckBuildingScreen, {
         this.clear();
 
         /// Cor de preenchimento
-        this.beginFill( validationSection.body.isValidDeck ? m.data.colors.darkGreen : m.data.colors.darkFadedGreen );
+        this.beginFill( validationComponent.sections.body.isValidDeck ? m.data.colors.darkGreen : m.data.colors.darkFadedGreen );
 
         /// Confecção
         this.drawRoundedRect( 0, 0, this.width + buttonsData.paddingX, this.height + buttonsData.paddingY, buttonsData.roundedCorners );
@@ -1317,7 +1317,7 @@ Object.defineProperties( DeckBuildingScreen, {
         // Texto suspenso
 
         /// Definição
-        this.hoverText = validationSection.body.isValidDeck ? '' : m.languages.components.deckFrame().invalidDeck;
+        this.hoverText = validationComponent.sections.body.isValidDeck ? '' : m.languages.components.deckFrame().invalidDeck;
 
         /// Nomeação
         this.hoverTextName = `${ targetFrame.name }-fixedContent-hover-text`;
@@ -1347,7 +1347,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
       /// Emite som de interação, a depender de se baralho está válido ou não
       saveButton.addListener( 'click', () =>
-        validationSection.body.isValidDeck ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play()
+        m.assets.audios.soundEffects[ validationComponent.sections.body.isValidDeck ? 'click-next' : 'click-deny' ].play()
       );
 
       /// Para adição do conjunto de baralhos da tela aos do usuário atual

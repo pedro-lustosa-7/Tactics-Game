@@ -50,17 +50,11 @@ import * as m from '../../../../modules.js';
             case 'gaspar':
               return {
                 title: 'Gaspar',
-                // epigraph:
-                //   'In the service of a human civilization, Gaspar is a general with extensive experience. ' +
-                //   'Together with Balthasar – a champion of a dwarven clan – and Melchior – a wise elf channeler –, he was chosen to command an army that is the result of a military alliance between a mix of human, dwarven and elven nations.',
-                // effects:
-                //   'This commander\'s inactivation does not defeat you as long as you have at least 1 level 4 troop.',
                 epigraph:
-                  'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
-                  'Her wanderings came to an end when she found housing in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, which nicknamed her Great Mother.',
+                  'In the service of a human civilization, Gaspar is a general with extensive experience. ' +
+                  'Together with Balthasar – a champion of a dwarven clan – and Melchior – a wise elf channeler –, he was chosen to command an army that is the result of a military alliance between a mix of human, dwarven and elven nations.',
                 effects:
-                  'While this commander is in card slots with any of your troops, she cannot be the direct target of the opponent\'s [actions/effects].\n\n' +
-                  'While this commander is in card slots with: any of your halflings, acts [made by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.',
+                  'This commander\'s inactivation does not defeat you as long as you have at least 1 level 4 troop.',
                 creaturesConstraint:
                   'Mandatory ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
@@ -468,8 +462,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A swarm of bees cannot be dispersed by conventional weapons, and attacks its target relentlessly.',
                 effects:
-                  'This creature is always levitated, and cannot be the direct target of attacks and spells.\n\n' +
-                  'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points on its target, stuns them until it finishes; when finished, removes this creature.'
+                  'Is always levitated, and cannot be the direct target of attacks and spells.\n\n' +
+                  'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts on its target 5 damage points, stuns them until it finishes; when finished, removes this creature.'
               };
             case 'golem':
               return {
@@ -577,24 +571,24 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Spiked Club',
                 epigraph:
-                  'When in doubt about whether a simple club will be enough for a fight, primitive peoples often add spikes to it.'
+                  'When in doubt whether a simple club will be enough for a fight, primitive peoples often add spikes to it.'
               };
             case 'flanged-mace':
               return {
                 title: 'Flanged Mace',
                 epigraph:
-                  'Flanged maces, above all, counter heavy armors, because their flanges minimize the risk of collisions against them being deflected.',
+                  'Flanged maces counter heavy armor in particular, as their flanges minimize the risk of collisions against it being deflected.',
                 effects:
-                  'The penetration of attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".'
+                  'The penetration of its "bash" attack does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".'
               };
             case 'war-hammer':
               return {
                 title: 'War Hammer',
                 epigraph:
-                  'War hammers are designed to destroy heavy armors – and whoever is wearing any.',
+                  'War hammers are designed to destroy heavy armor – and whoever is wearing it.',
                 effects:
-                  'The penetration of attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
-                  'This weapon is withdrawn if attack "thrust" inflicts at least 1 attack point on its target but does not remove them.'
+                  'The penetration of its "bash" attack does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
+                  'This weapon is withdrawn if its "thrust" attack inflicts on its target at least 1 attack point but does not remove them.'
               };
             case 'gada':
               return {
@@ -602,15 +596,15 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.'
+                  'If its "bash" attack inflicts on its target at least 1 damage point, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.'
               };
             case 'flail':
               return {
                 title: 'Flail',
                 epigraph:
-                  'Flails do not make accurate attacks, but since they happen in quick succession, eventually some hits its target.',
+                  'Flails do not make accurate attacks, but since their attacks are made in quick succession, eventually one hits its target.',
                 effects:
-                  'Attack "bash" cannot be defended with "block".'
+                  'Its "bash" attack cannot be defended with "block".'
               };
             case 'smasher-maul':
               return {
@@ -618,32 +612,32 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.\n\n' +
-                  'Attack "bash" withdraws targets attached to "Stoneskin" when it inflicts on them a critical damage.'
+                  'If its "bash" attack inflicts on its target at least 1 damage point, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.\n\n' +
+                  'Its "bash" attack withdraws targets attached to "Stoneskin" when it inflicts on them critical damage.'
               };
             case 'gladius':
               return {
                 title: 'Gladius',
                 epigraph:
-                  'Until metallurgical knowledge made it possible to produce larger swords, gladiuses were a customary weapon among swordsmen. Currently, they are mainly used for self-defense.'
+                  'Until metallurgical knowledge made it possible to produce larger swords, gladiuses were a customary weapon among swordsmen. Nowadays, they are mostly used for self-defense.'
               };
             case 'falchion':
               return {
                 title: 'Falchion',
                 epigraph:
-                  'In battles, falchions are often sidearms, used by those who would rather not be in a melee combat if they can avoid it.'
+                  'In battles, falchions are often sidearms, used by those who would rather not be in melee combat if they can avoid it.'
               };
             case 'bastard-sword':
               return {
                 title: 'Bastard Sword',
                 epigraph:
-                  'Any sword small enough to be used with only one hand, but large enough to increase its performance when used with two hands is called a bastard sword.'
+                  'A bastard sword is any sword small enough for one-handed use, but large enough to increase its performance when used with two hands.'
               };
             case 'longsword':
               return {
                 title: 'Longsword',
                 epigraph:
-                  'Due to their size, the use of longswords for everyday defense is impractical. In order for them to be drawn quickly, combatants typically carry them on their shoulders.'
+                  'Due to their size, the use of longswords for everyday defense is impractical. In order to draw them quickly, combatants typically carry them on their shoulders.'
               };
             case 'radiance':
               return {
@@ -652,7 +646,7 @@ import * as m from '../../../../modules.js';
                   'When drawn, from the Shining Sword radiates a luminance like that of a sun. With a soft touch and penetrating ardor, those who look at this light have their hearts warmed, and their souls illuminated.',
                 effects:
                   'In pre-combats or as soon as it is used, owner and your other biotic beings in their card slot gain 3 emboldened markers.\n\n' +
-                  'It removes from owner and those in their card slot the "possessed" condition, and prevents them from gaining it.\n\n' +
+                  'Removes from owner and those in their card slot the "possessed" condition, and prevents them from gaining it.\n\n' +
                   'Tokens in owner\'s card slot: are removed, if they are owned; otherwise, become chaotic and permanently uncontrollable.'
               };
             case 'battle-axe':

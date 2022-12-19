@@ -462,8 +462,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Um enxame de abelhas não pode ser disperso através de armas convencionais, e ataca seu alvo incessantemente.',
                 effects:
-                  'Esta criatura sempre está levitada, e não pode ser o alvo direto de ataques e magias.\n\n' +
-                  'Seu ataque: dura 5 segmentos, em que são infligidos 2 pontos por segmento; enquanto em andamento, ocupa seu alvo; assim que infligir 5 pontos de dano a seu alvo, atordoa-o até sua conclusão; ao ser concluído, remove esta criatura.'
+                  'Sempre está levitada, e não pode ser o alvo direto de ataques e magias.\n\n' +
+                  'Seu ataque: dura 5 segmentos, em que são infligidos 2 pontos por segmento; enquanto em andamento, ocupa seu alvo; assim que infligir a seu alvo 5 pontos de dano, atordoa-o até sua conclusão; ao ser concluído, remove esta criatura.'
               };
             case 'golem':
               return {
@@ -515,8 +515,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que eles não sejam visíveis à maioria dos entes físicos, interações mentais entre ambos são comuns.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os cuja vida atual não seja maior que metade da vida base.\n\n' +
-                  'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0, ao passo que o ponto de destino usável por ti apenas anula esse eventual efeito.'
+                  'Seu ataque "arrebatar" apenas mira os cuja vida atual não seja maior que metade da vida base.\n\n' +
+                  'Na delonga de seu ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0, ao passo que o ponto de destino usável por ti apenas anula esse eventual efeito.'
               };
             case 'demon':
               return {
@@ -525,7 +525,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Demônios são nativos do Abismo, um plano de alta negatividade. Lá, eles escravizam espíritos, para mormente usufruírem de sua energia e os usarem em conflitos internos ou em operações no plano etéreo.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os cuja vida atual não seja maior que 3/4 da vida base.'
+                  'Seu ataque "arrebatar" apenas mira os cuja vida atual não seja maior que 3/4 da vida base.'
               };
             case 'angel':
               return {
@@ -577,9 +577,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Maça Flangeada',
                 epigraph:
-                  'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.',
+                  'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra essas armaduras serem defletidas.',
                 effects:
-                  'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".'
+                  'A penetração de seu ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".'
               };
             case 'war-hammer':
               return {
@@ -587,8 +587,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Martelos de guerra são projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
                 effects:
-                  'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
-                  'Esta arma é afastada se ataque "perfurar" infligir a seu alvo ao menos 1 ponto de ataque mas não o remover.'
+                  'A penetração de seu ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
+                  'Esta arma é afastada se seu ataque "perfurar" infligir a seu alvo ao menos 1 ponto de ataque mas não o remover.'
               };
             case 'gada':
               return {
@@ -596,7 +596,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, empregados desde os primórdios de muitas civilizações, continuam sendo armas eficazes, mas apenas quando usados por combatentes com a força adequada.',
                 effects:
-                  'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.'
+                  'Se seu ataque "bater" infligir a seu alvo ao menos 1 ponto de dano, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.'
               };
             case 'flail':
               return {
@@ -604,7 +604,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Manguais não desferem ataques precisos, mas, por os desferirem em rápida sucessão, eventualmente algum acerta seu alvo.',
                 effects:
-                  'Ataque "bater" não pode ser defendido com "bloquear".'
+                  'Seu ataque "bater" não pode ser defendido com "bloquear".'
               };
             case 'smasher-maul':
               return {
@@ -612,8 +612,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Destemido, o anão desferiu com seu malho encantado uma poderosa pancada contra o busto do inimigo. Após o impacto, de seu corpo rochoso não restou nada senão ruína e pó.',
                 effects:
-                  'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
-                  'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.'
+                  'Se seu ataque "bater" infligir a seu alvo ao menos 1 ponto de dano, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
+                  'Seu ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.'
               };
             case 'gladius':
               return {
