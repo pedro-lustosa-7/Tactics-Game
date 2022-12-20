@@ -637,7 +637,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Longsword',
                 epigraph:
-                  'Due to their size, the use of longswords for everyday defense is impractical. In order to draw them quickly, combatants typically carry them on their shoulders.'
+                  'Due to their size, the use of longswords for everyday defense is impractical. In order to draw them quickly, combatants typically carry them slung over their shoulders.'
               };
             case 'radiance':
               return {
@@ -653,7 +653,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Battle Axe',
                 epigraph:
-                  'Despite their short range, it doesn\'t take much dexterity for battle axes to inflict fatal wounds on those they hit.'
+                  'Despite their short range, it does not take much dexterity for battle axes to inflict fatal wounds on those they hit.'
               };
             case 'bardiche':
               return {
@@ -665,7 +665,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Pollaxe',
                 epigraph:
-                  'Pollaxes are usually the polearms most appreciated by the nobility. Manuals teaching how to use them in duels abound, and commonly the champion of one has practiced their use from an early age.'
+                  'Pollaxes are usually the polearms most prized by the nobility. Manuals teaching how to use them in duels are plentiful, and it is common for dueling champions to have been using them since childhood.'
               };
             case 'desolator':
               return {
@@ -680,53 +680,53 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Spear',
                 epigraph:
-                  'Easy to produce and – even by civilians – easy to use, few are the armies in which spears are not the main melee weapon.',
+                  'Easy to produce and easy to use, few are the armies that do not make spears their main melee weapon.',
                 effects:
-                  'Attack "throw" withdraws this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
+                  'Its "throw" attack withdraws this weapon if it does not remove its target, or if the owner\'s card slot is controlled by the opponent.'
               };
             case 'ranseur':
               return {
                 title: 'Ranseur',
                 epigraph:
-                  'Ranseurs are spears with laminated side projections, capable of better intercepting attacks and of disarming the opponent.',
+                  'Ranseurs are spears with laminated side projections, capable of better intercepting attacks and disarming the opponent.',
                 effects:
-                  'In combat breaks of defense "repel" against a weapon attack, the attacking weapon is withdrawn if its attack points are less than the final defense points by a difference of 3 points or more.'
+                  'In combat breaks of its "repel" defense against a weapon\'s attack, the attacking weapon is withdrawn if its attack points are less than the final defense points by a difference of 3 points or more.'
               };
             case 'halberd':
               return {
                 title: 'Halberd',
                 epigraph:
-                  'Halberds often replace plain spears in well-equipped armies, and are feared for both their slashing and piercing capacity.'
+                  'Halberds often replace plain spears in well-equipped armies, and are feared as much for their slashing capability as for their piercing capability.'
               };
             case 'pike':
               return {
                 title: 'Pike',
                 epigraph:
-                  'The biggest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen launch attacks as the distance between the formation and the enemy decreases.',
+                  'The greatest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen make attacks as the distance between the formation and the enemy decreases.',
                 effects:
-                  'Owner gains 1 free attack per attack made by other card of yours in the same card slot through a pike\'s "thrust" maneuver. ' +
+                  'Owner gains 1 free attack per attack made by another being of yours in the same card slot via a pike\'s "thrust" maneuver. ' +
                   'This attack: occurs after the one that triggered it; uses this weapon\'s "thrust" maneuver; targets an opponent\'s card chosen by you.\n\n' +
-                  'If a single attack triggers more than 1 free attack through this effect, they occur in the order in which each committer occupied the current card slot, from first to last.'
+                  'If a single attack triggers more than 1 free attack via this effect, they occur in the order in which each committer occupied their current card slot, from first to last.'
               };
             case 'drill-spear':
               return {
                 title: 'Drill Spear',
                 epigraph:
-                  'With proper momentum, this spear makes its way into the body of enemies protected even by heavy armor.',
+                  'If thrust properly, this spear makes its way into the body of enemies protected even by heavy armor.',
                 effects:
-                  'Attack "throw" withdraws this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
+                  'Its "throw" attack withdraws this weapon if it does not remove its target, or if the owner\'s card slot is controlled by the opponent.'
               };
             case 'buckler':
               return {
                 title: 'Buckler',
                 epigraph:
-                  'Bucklers are small round shields, usually metallic. They do not provide high protection, but neither reduce the wearer\'s mobility, and are accessible to most combatants.'
+                  'Bucklers are small round shields, usually made of metal. They do not provide high protection, but neither do they decrease the bearer\'s mobility, and they are accessible to most combatants.'
               };
             case 'rondache':
               return {
                 title: 'Rondache',
                 epigraph:
-                  'Rondaches are medium-sized round shields, usually metallic. They balance protection and mobility.'
+                  'Rondaches are medium-sized round shields, usually made of metal. They balance protection and mobility.'
               };
             case 'scutum': {
               // Define variável para texto sobre efeito
@@ -735,40 +735,40 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Scutum',
                 epigraph:
-                  'Scutums are rectangular wooden shields, capable of covering their wielder completely. They provide great protection, but are fragile, and tend to crack after sustaining strong collisions.',
+                  'Scutums are large rectangular wooden shields, usually capable of covering their bearer entirely. They provide great protection, but are fragile, and tend to crack when subjected to strong collisions.',
                 effects:
-                  `This weapon is withdrawn after defense "block" prevents, over 1 or more commitments, a total of ${ damageLimit } damage points.`
+                  `This weapon is withdrawn after its "block" defense prevents, over 1 or more commitments, a total of ${ damageLimit } damage points.`
               };
             }
             case 'aspis':
               return {
                 title: 'Aspis',
                 epigraph:
-                  'Aspis are round wooden shields, coated in bronze. They offer good protection, but at the expense of very limited mobility.'
+                  'Aspis are round wooden shields, coated in bronze. They offer good protection, but at the expense of greatly reduced mobility.'
               };
             case 'watchful-shield':
               return {
                 title: 'Watchful Shield',
                 epigraph:
-                  'With his spear, he launched several thrusts at me in quick succession, but my shield, magically animated, propelled itself in my defense faster than my instinct could keep up.'
+                  'With his spear, he thrust several blows at me in quick succession, but my shield, magically animated, propelled itself to my defense faster than my instincts could keep up.'
               };
             case 'sling':
               return {
                 title: 'Sling',
                 epigraph:
-                  'Normally, a shooter needs years of practice with a sling to be able to use it effectively in combat. Its shots, however, are in many cases more lethal than those from bows.'
+                  'Typically, a shooter needs years of practice with slings in order to be able to use them effectively in combat. However, their shots are in many cases more lethal than those from bows.'
               };
             case 'shortbow':
               return {
                 title: 'Shortbow',
                 epigraph:
-                  'Bows are weapons relatively simple to make, but they require strength and a lot of practice to be used effectively.'
+                  'Bows are relatively simple weapons to craft, but they require strength and a lot of practice for effective use in combat.'
               };
             case 'longbow':
               return {
                 title: 'Longbow',
                 epigraph:
-                  'Longbows are usually almost as tall as the wielder. At the expense of higher strength, their bowstring can be stretched for a greater distance than that of shortbows, resulting in more powerful shots.'
+                  'Longbows are usually almost as tall as their bearer. At the expense of greater strength, their bowstring can be stretched further than that of shortbows, resulting in more powerful shots.'
               };
             case 'crossbow':
               return {
@@ -776,7 +776,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Crossbows cannot be fired as quickly as bows and slings, but their shots are usually more powerful, and they require little practice to be used effectively.',
                 effects:
-                  'Attack "shoot": has a flow cost, of 1 segment; does not make free attacks.'
+                  'Its "shoot" attack: has a flow cost, of 1 segment; does not make free attacks.'
               };
             case 'gambeson':
               return {

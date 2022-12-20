@@ -671,7 +671,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Desoladora',
                 epigraph:
-                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem devora.',
+                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem degola.',
                 effects:
                   'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
                   'Finda alvos que remover.'
@@ -680,9 +680,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Lança',
                 epigraph:
-                  'Fáceis de produzir e de – até por civis – usar, poucos são os exércitos que não fazem de lanças sua arma branca principal.',
+                  'Fáceis de produzir e fáceis de usar, poucos são os exércitos que não fazem de lanças sua arma branca principal.',
                 effects:
-                  'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
               };
             case 'ranseur':
               return {
@@ -690,13 +690,13 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ranseures são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de desarmar o adversário.',
                 effects:
-                  'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de 3 pontos ou mais.'
+                  'Em paradas de combate de sua defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de 3 pontos ou mais.'
               };
             case 'halberd':
               return {
                 title: 'Alabarda',
                 epigraph:
-                  'Alabardas costumam substituir lanças simples em exércitos bem equipados, e são temidas por sua capacidade tanto de corte quanto de perfuração.'
+                  'Alabardas costumam substituir lanças simples em exércitos bem-equipados, e são temidas tanto por sua capacidade de corte quanto pela de perfuração.'
               };
             case 'pike':
               return {
@@ -714,7 +714,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Com o devido impulso, esta lança abre caminho até o corpo de inimigos protegidos mesmo por armaduras pesadas.',
                 effects:
-                  'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
               };
             case 'buckler':
               return {
@@ -735,9 +735,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Escutum',
                 epigraph:
-                  'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Conferem ótima proteção, mas são frágeis, e tendem a rachar ante fortes colisões.',
+                  'Escutuns são grandes escudos retangulares de madeira, geralmente capazes de cobrir seu portador por inteiro. Conferem ótima proteção, mas são frágeis, e tendem a rachar ante fortes colisões.',
                 effects:
-                  `Esta arma é afastada após defesa "bloquear" impedir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
+                  `Esta arma é afastada após sua defesa "bloquear" impedir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
               };
             }
             case 'aspis':
@@ -756,13 +756,13 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Funda',
                 epigraph:
-                  'Normalmente, um disparador precisa de anos de prática com a funda até conseguir a usar com eficácia em combates. Seus disparos, porém, em muitos casos são mais letais que os de arcos.'
+                  'Normalmente, um disparador precisa de anos de prática com fundas até conseguir as usar com eficácia em combates. Porém, seus disparos em muitos casos são mais letais que os de arcos.'
               };
             case 'shortbow':
               return {
                 title: 'Arco Curto',
                 epigraph:
-                  'Arcos são armas relativamente simples de se produzir, mas demandam força e muita prática para serem usados com eficácia.'
+                  'Arcos são armas relativamente simples de se produzir, mas demandam força e muita prática para serem usados com eficácia em combates.'
               };
             case 'longbow':
               return {
@@ -776,7 +776,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus disparos costumam ser mais potentes, e elas requerem pouca prática para serem usadas com eficácia.',
                 effects:
-                  'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
+                  'Seu ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
               };
             case 'gambeson':
               return {
