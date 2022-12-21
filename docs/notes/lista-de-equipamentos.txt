@@ -86,7 +86,7 @@ Trajes:
   Mágicos:
     Manto Sublime              ( Sublime Robe )
     Manto de Absorção          ( Absorption Robe )
-    Mortalha do Martírio       ( Martyr Shroud )
+    Mortalha do Martírio       ( Martyr's Shroud )
     Couraça Manífila           ( Maniphile Cuirass )
     Malha de Ossos             ( Bone Mail )
     Manto dos Arcanistas       ( Robe of the Magi )

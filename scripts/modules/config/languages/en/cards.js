@@ -782,91 +782,91 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Gambeson',
                 epigraph:
-                  'Gambesons are garments padded with many layers of linen, wool and the like. This makes them particularly good at mitigating the force of concussive impacts.'
+                  'Gambesons are garments padded with many layers of linen, wool, and the like. This makes them particularly good at mitigating the force of blunt impacts.'
               };
             case 'chain-mail':
               return {
                 title: 'Chain Mail',
                 epigraph:
-                  'Chain mails are made of interlaced metal rings. Effective mainly against slashes, they are also remarkable for their protection against electric currents if with rings in a circuit down to the ground.'
+                  'Chain mail is made up of interlocking metal rings. They are mainly effective against cuts, and are also notable for protecting against electric currents if with links in a circuit down to the ground.'
               };
             case 'scale-armor':
               return {
                 title: 'Scale Armor',
                 epigraph:
-                  'A scale armor consists of small metal plates overlaid on a fabric or leather backing. These armors offer both reasonable protection and coverage.'
+                  'Scale armor consists of small overlapping metal plates on a fabric or leather backing. They offer both reasonable protection and coverage.'
               };
             case 'brigandine':
               return {
                 title: 'Brigandine',
                 epigraph:
-                  'Brigandines are textile garments with internal metal plates. Used mainly for their slashing and piercing protection, their biggest disadvantage is their relatively small coverage.'
+                  'Brigandines are textile garments with internal metal plates. Used especially for slashing and piercing protection, their main disadvantage is their relatively small coverage.'
               };
             case 'plate-armor':
               return {
                 title: 'Plate Armor',
                 epigraph:
-                  'Among mundane armors, plate armors offer the best overall protection, with great coverage. However, their high production cost restricts their use to only the most valuable combatants.'
+                  'Among mundane armor, plate armor offers the best overall protection, and with great coverage. However, their high production cost restricts their use to only the most valuable combatants.'
               };
             case 'sublime-robe':
               return {
                 title: 'Sublime Robe',
                 epigraph:
-                  'This robe, usually white, cannot be stained by mundane means, and radiates an intense aura of magnificence, capable of fascinating those who see it.',
+                  'Some robes, usually white, cannot be stained by mundane means, and radiate an intense aura of magnificence, capable of fascinating those who see them.',
                 effects:
                   'In pre-combats, owner gains 5 awed markers.\n\n' +
-                  'This garment has effect only while it is the only one used by owner.'
+                  'This garment only has effect while it is the only one used by owner.'
               };
             case 'absorption-robe':
               return {
                 title: 'Absorption Robe',
                 epigraph:
-                  'This robe has been enchanted to absorb part of the mana released by its wearer, who can easily reuse it. It is particularly useful in channelings that require much magical energy.',
+                  'Some robes are enchanted in such a way as to absorb part of the mana released by the wearer, who can easily reuse it. Such robes are particularly useful in very demanding channellings.',
                 effects:
                   'Owner immediately restores 1/3 – rounded down – of the mana they spend on each [channeling/sustaining] of theirs.\n\n' +
-                  'This garment has effect only while it is the only one used by owner.'
+                  'This garment only has effect while it is the only one used by owner.'
               };
             case 'martyr-shroud':
               return {
-                title: 'Martyr Shroud',
+                title: 'Martyr\'s Shroud',
                 epigraph:
-                  'Praised will be those who with a martyr soul dedicate their lives in this war, for the blood that will dye their shrouds will testify to the annals their unbreakable faith in the victory of our cause.',
+                  'Praised are those who with martyr\'s souls dedicate their lives in this war, for the blood that dyes their shrouds is a testimony to the annals of the unbreakable faith they had in our cause\'s victory.',
                 effects:
-                  'As soon as owner is withdrawn by the opponent, you gain 1 transitive fate point.\n\n' +
-                  'This garment has effect only while it is the only one used by owner.'
+                  'Once owner is withdrawn by the opponent, you gain 1 transitive fate point.\n\n' +
+                  'This garment only has effect while it is the only one used by owner.'
               };
             case 'maniphile-cuirass':
               return {
                 title: 'Maniphile Cuirass',
                 epigraph:
-                  'Combatants facing powthes often feel more protected wearing a mana deflection cuirass than wearing any plate armor.',
+                  'Combatants facing powthes often feel more protected with a mana-deflecting cuirass than with any plate armor.',
                 effects:
                   'Every shot with mana damage that directly targets a being in owner\'s card slot other than them changes its target to owner.\n\n' +
-                  'This garment\'s coverage is considered 8 for its mana resistance.'
+                  'This garment\'s coverage is considered to be 8 for its mana resistance.'
               };
             case 'bone-mail':
               return {
                 title: 'Bone Mail',
                 epigraph:
-                  'Due to their facility in absorbing life energy, the bones from mails are often enchanted in order to capture some of this energy dispersed upon death, and then release it as ether.',
+                  'Due to their facility in absorbing life energy, the bones of mail are usually enchanted in such a way as to capture some of the life energy dispersed upon death, and then release it as ether.',
                 effects:
-                  'In post-combats, those in owner\'s card slot suffer 1 attack of 5 points and 1 ether damage point. That damage is, until it has 5 points, increased by 1 point per troop that is withdrawn while this garment is in use.\n\n' +
-                  'This garment\'s attack damage: resets to 1 point if the garment is inactivated; when greater than 1, in pre-combats is reduced by 1 point.'
+                  'In post-combats, those in owner\'s card slot suffer 1 attack of 5 points and 1 ether damage point. This damage is, until it has 5 points, increased by 1 point per troop that is withdrawn while this garment is in use.\n\n' +
+                  'This garment\'s attack damage: resets to 1 once the garment is inactivated; when greater than 1, in pre-combats is reduced by 1 point.'
               };
             case 'robe-of-the-magi':
               return {
                 title: 'Robe of the Magi',
                 epigraph:
-                  'It\'s said that in time immemorial an elder moved part of his soul into this robe, aiming to eternize his deeds. The fact is that, with it, even the magic of novices is confused with that of archmages.',
+                  'In ancient times, an elder is said to have passed part of his soul into this robe, wishing to eternize his deeds. With it, the fact is that even the magic of novices is mistaken for that of archmages.',
                 effects:
-                  'Channelings from owner gain automatically and for free the effects of "Quicken", "Extend" and "Empower", spells whose channeling therefore becomes disabled for owner.\n\n' +
-                  'This garment has effect only while it is the only one used by owner.'
+                  'Owner\'s channelings gain automatically and for free the effects of "Quicken", "Extend" and "Empower", spells whose channeling, therefore, becomes disabled for owner.\n\n' +
+                  'This garment only has effect while it is the only one used by owner.'
               };
             case 'armor-of-the-heroes':
               return {
                 title: 'Armor of the Heroes',
                 epigraph:
-                  'Legends abound about heroes who, in defense of their people, won fights against primordial monsters. Currently, this armor seems to be the only possible remnant of the ones worn by these heroes.'
+                  'Legends abound about heroes who, in defense of their people, won fights against primordial monsters. Nowadays, this armor seems to be the only possible remnant of those worn by these heroes.'
               };
             case 'horn': {
               // Define variável para texto sobre efeito

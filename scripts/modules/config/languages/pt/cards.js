@@ -812,7 +812,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Manto Sublime',
                 epigraph:
-                  'Este manto, geralmente branco, não pode ser maculado por meios mundanos, e irradia uma aura intensa de magnificência, capaz de fascinar quem o vê.',
+                  'Alguns mantos, geralmente brancos, não podem ser maculados por meios mundanos, e irradiam uma aura intensa de magnificência, capaz de fascinar quem os vê.',
                 effects:
                   'Em pré-combates, dono ganha 5 marcadores de admirável.\n\n' +
                   'Este traje apenas surte efeito enquanto for o único usado por dono.'
@@ -821,7 +821,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Manto de Absorção',
                 epigraph:
-                  'Este manto foi encantado para que absorva parte do mana liberado por seu portador, que pode facilmente o reutilizar. Ele é particularmente útil em canalizações que demandem muita energia mágica.',
+                  'Alguns mantos são encantados para que absorvam parte do mana liberado por seu portador, que pode facilmente o reutilizar. Esses mantos são particularmente úteis em canalizações muito demandantes.',
                 effects:
                   'Dono imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar em cada [canalização/sustentação] sua.\n\n' +
                   'Este traje apenas surte efeito enquanto for o único usado por dono.'
@@ -830,7 +830,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mortalha do Martírio',
                 epigraph:
-                  'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra, pois o sangue a tingir suas mortalhas será um testemunho aos anais da fé inquebrantável que tiveram na vitória de nossa causa.',
+                  'Louvados são os que com a alma de mártir dedicam a vida nesta guerra, pois o sangue que tinge suas mortalhas é um testemunho aos anais da fé inquebrantável que tiveram na vitória de nossa causa.',
                 effects:
                   'Tão logo dono seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
                   'Este traje apenas surte efeito enquanto for o único usado por dono.'
@@ -851,7 +851,7 @@ import * as m from '../../../../modules.js';
                   'Devido à facilidade que têm em absorver energia vital, os ossos de malhas costumam ser encantados de modo a capturarem parte dessa energia dispersa com a morte, para então a liberarem enquanto éter.',
                 effects:
                   'Em pós-combates, os na casa de dono sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
-                  'O dano do ataque deste traje: volta a ser de 1 ponto, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.'
+                  'O dano do ataque deste traje: volta a ser igual a 1, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.'
               };
             case 'robe-of-the-magi':
               return {
