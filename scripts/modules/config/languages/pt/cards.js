@@ -877,17 +877,17 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
                 effects:
-                  `Em combates, habilita a dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsQuantity } após ao dessa ação o são concluída essa ação.`
+                  `Em combates, dono ganha ação parcial "preparar", que, quando concluída, prepara tropas tuas que se tornariam preparadas em até ${ segmentsQuantity } após ao de conclusão dessa ação.`
               };
             }
             case 'pavise':
               return {
                 title: 'Pavês',
                 epigraph:
-                  'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.',
+                  'O pavês é um escudo retangular, comumente de tamanho similar ao de seu carregador. Ele costuma ser firmado ao terreno em frente ao carregador, para lhe fornecer cobertura contra projéteis.',
                 effects:
-                  'Dono não pode ser o alvo direto de manobras ofensivas distantes.\n\n' +
-                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com a ação "atacar" ou com um ato que quando concluído resulte em um disparo mágico.'
+                  'Dono não pode ser o alvo direto de manobras distantes do oponente.\n\n' +
+                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com: a ação "atacar"; um ato que quando concluído resulte em um disparo mágico.'
               };
             case 'poison':
               return {
@@ -905,7 +905,7 @@ import * as m from '../../../../modules.js';
                   'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.',
                 effects:
                   'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
-                  'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas dobram a penalidade de ataque por alcance efetivo e diminuem este em 1.'
+                  'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas diminuem seu alcance em 1 e dobram a penalidade de ataque por alcance efetivo.'
               };
             case 'scepter-of-command':
               return {
@@ -913,7 +913,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.',
                 effects:
-                  'Impede que tuas fichas [sejam removidas/se tornem caóticas ou incontroláveis] devido à inativação do convocante.\n\n' +
+                  'Impede que tuas fichas [sejam removidas/se tornem incontroláveis] devido à inativação do convocante.\n\n' +
                   'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado imediatamente sofrem os efeitos que ele impediu, à exceção de as cujo convocante esteja novamente ativo.'
               };
             case 'rod-of-absorption': {
@@ -925,8 +925,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Caminhei pela campina com o bastão, até o sentir vibrar levemente em minha mão. Ergui-o e a gema em sua ponta, ao começar a cintilar, sinalizou que estava absorvendo o mana que detectara.',
                 effects:
-                  `Em remobilizações, se com mana abaixo do limite: habilita a dono ação "absorver", caso aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita a dono ações plenas "raio de mana" – que é como a manobra homônima – e "rasgar" – que é como a magia homônima –, em que o mana usável por elas é o neste apetrecho.'
+                  `Em remobilizações, caso o mana vinculado a este apetrecho esteja abaixo do limite: dono ganha ação "absorver", se aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
+                  'Em combates, dono ganha ações plenas "raio de mana" – que é como a manobra homônima – e "rasgar" – que é como a magia homônima –, em que o mana usável por elas é o neste apetrecho.'
               };
             }
             case 'blazing-staff': {
@@ -938,9 +938,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este cajado armazena uma quantidade oscilante de energia, convertida em fogo ao ser disparada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
                 effects:
-                  'Em combates, habilita a dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
+                  'Em combates, dono ganha ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
                   '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
-                  `2. O dano é de ${ damageQuantity } pontos de fogo.`
+                  `2. O dano é de ${ damageQuantity } pontos de fogo por ponto de ataque.`
               };
             }
             case 'shadow-wand': {
@@ -952,7 +952,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este báculo, nomeado em alusão ao povo das sombras, é capaz de consumir espíritos. Ele também pode ejetar o éter dos espíritos consumidos, via o disparo de uma esfera explosiva.',
                 effects:
-                  `Em combates, habilita a dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
+                  `Em combates, dono ganha ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que 1 ponto do mana vinculado a este apetrecho é removido por ponto de ataque.`
               };
             }
             case 'shock-gauntlets': {
@@ -964,7 +964,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Algumas manoplas são magicamente ionizadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio de atordoar seu receptor.',
                 effects:
-                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageQuantity } pontos de choque.`
+                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageQuantity } ${ damageQuantity == 1 ? 'ponto' : 'pontos' } de choque.`
               };
             }
             case 'strength-bracelets':

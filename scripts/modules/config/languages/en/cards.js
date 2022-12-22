@@ -875,19 +875,19 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Horn',
                 epigraph:
-                  'In battles, horns are used to alert troops about the completion of a certain action or event.',
+                  'In battles, horns are used to signal troops about the completion of a certain action or event.',
                 effects:
-                  `In combats, enables for owner the partial action "prepare", by which your troops to become prepared within ${ segmentsQuantity } after the one in which this action was finished do so after this action finishes.`
+                  `In combats, owner gains the "prepare" partial action, which, when finished, prepares your troops that would become prepared within ${ segmentsQuantity } after the one in which this action is finished.`
               };
             }
             case 'pavise':
               return {
                 title: 'Pavise',
                 epigraph:
-                  'The pavise is a rectangular shield that, commonly similar in size to its carrier, is fixed to the ground in front of the carrier to provide them cover against projectiles.',
+                  'The pavise is a rectangular shield, typically similar in size to its bearer. It is usually fixed to the ground in front of the bearer to provide them with cover against projectiles.',
                 effects:
-                  'Owner cannot be the direct target of offensive ranged maneuvers.\n\n' +
-                  'This implement has no effect while the owner is levitated, or in an engagement zone, or occupied with the action "attack" or with an act that results in a magical shot when finished.'
+                  'Owner cannot be the direct target of the opponent\'s ranged maneuvers.\n\n' +
+                  'This implement has no effect while owner is levitated, or in an engagement zone, or occupied with: the "attack" action; an act that when finished results in a magical shot.'
               };
             case 'poison':
               return {
@@ -896,7 +896,7 @@ import * as m from '../../../../modules.js';
                   'A good dose of any of the most potent poisons is enough to tumble even the largest creatures.',
                 effects:
                   'Attacher must have an attack with slashing or piercing damage.\n\n' +
-                  'Attacks from attacher with slashing or piercing damage add to their targeted biotic beings 1 diseased marker per attack point that inflicted at least 1 point of one of these damage types.'
+                  'Attacher\'s attacks with slashing or piercing damage add to their targeted biotic beings 1 diseased marker per attack point that inflicted at least 1 point of one of these damage types.'
               };
             case 'pitch':
               return {
@@ -905,15 +905,15 @@ import * as m from '../../../../modules.js';
                   'Projectiles dipped in pitch become incendiary, trading accuracy for firepower.',
                 effects:
                   'Attacher must be able to attack with "shoot", whose main damage must be piercing.\n\n' +
-                  'Attacks "shoot" from attacher gain 2 fire damage points, but double the attack penalty by effective range and decrease their range by 1.'
+                  'Attacher\'s "shoot" attacks gain 2 fire damage points, but decrease their range by 1 and double the attack penalty by effective range.'
               };
             case 'scepter-of-command':
               return {
                 title: 'Scepter of Command',
                 epigraph:
-                  'Supreme sovereign, from what is upon earth to what is upon the sky, from what is in the physical to what is in the astral, let this scepter ensure that nothing escapes your power.',
+                  'Supreme Sovereign, from what is upon earth to what is in the sky, from what is in the physical to what is in the astral, let this scepter ensure that nothing escapes your power.',
                 effects:
-                  'Prevents your tokens from [being removed/becoming chaotic or uncontrollable] due to the inactivation of the summoner.\n\n' +
+                  'Prevents your tokens from [being removed/becoming uncontrollable] due to the summoner\'s inactivation.\n\n' +
                   'When disused, tokens to which this implement\'s effect was applied immediately suffer the effects it prevented, with the exception of those whose summoner is active again.'
               };
             case 'rod-of-absorption': {
@@ -925,8 +925,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'I walked across the meadow with the rod, until I felt it vibrate slightly in my hand. I lifted it and the gem on its tip, as it began to glow, signaled that it was absorbing the mana it had detected.',
                 effects:
-                  `In redeployments, if below its mana limit: enables for owner the action "absorb", if applicable; owner\'s action "absorb" attaches the removed mana to this implement, under the cap of ${ manaLimit } points.\n\n` +
-                  'In combats, enables for owner the full actions "mana bolt" – which is like the homonymous maneuver – and "tear" – which is like the homonymous spell –, in which the mana usable by them is the one in this implement.'
+                  `In redeployments, if the mana attached to this implement is below the limit: owner gains the "absorb" action, if applicable; owner\'s "absorb" action attaches the removed mana to this implement, under the limit of ${ manaLimit } points.\n\n` +
+                  'In combats, owner gains the "mana bolt" and "tear" full actions, which are respectively like the homonymous maneuver and spell, and whereby this implement\'s mana is the one spent.'
               };
             }
             case 'blazing-staff': {
@@ -936,11 +936,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Blazing Staff',
                 epigraph:
-                  'This staff stores an oscillating amount of energy, which is converted into fire when shot from its mouth. It reaches its peak energy when it becomes almost too hot to touch.',
+                  'This staff stores an oscillating amount of energy, which is converted into fire when shot from its mouth. The staff reaches its peak energy when it becomes almost too hot to touch.',
                 effects:
-                  'In combats, enables for owner the full action "fire bolt", which is like the "mana bolt" maneuver, with these differences:\n\n' +
+                  'In combats, owner gains the "fire bolt" full action, which is like the "mana bolt" maneuver, with these differences:\n\n' +
                   '1. In each combat, its attack points start at 1, but increase according to the segments already ended in the current combat, at the rate of 1 point per 3 segments.\n\n' +
-                  `2. Its attack damage is ${ damageQuantity } fire points.`
+                  `2. Its damage is ${ damageQuantity } fire points per attack point.`
               };
             }
             case 'shadow-wand': {
@@ -950,9 +950,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shadow Wand',
                 epigraph:
-                  'This wand, named after the shadow people, is capable of consuming spirits. It can also eject the ether of the consumed spirits, through the shooting of an explosive sphere.',
+                  'This wand, named after the shadow people, is capable of consuming spirits. It can also eject the ether from consumed spirits, via the shot of an explosive sphere.',
                 effects:
-                  `In combats, enables for owner the full actions: "consume", which is like the homonymous spell, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R2 range that targets a card slot and makes against its occupants 1 attack of up to ${ maxEnergy } points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
+                  `In combats, owner gains the full actions: "consume", which is like the homonymous spell, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R2 range that targets a card slot and makes against its occupants 1 attack of up to ${ maxEnergy } points and 3 ether damage points, in which 1 point of the mana attached to this implement is removed per attack point.`
               };
             }
             case 'shock-gauntlets': {
@@ -962,16 +962,16 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
-                  'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning its recipient.',
+                  'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning the receiver.',
                 effects:
-                  `Attacks "unarmed" from owner gain a collateral shock damage of ${ damageQuantity } points.`
+                  `Owner\'s "unarmed" attacks gain a collateral shock damage of ${ damageQuantity } ${ damageQuantity == 1 ? 'point' : 'points' }.`
               };
             }
             case 'strength-bracelets':
               return {
                 title: 'Strength Bracelets',
                 epigraph:
-                  'These bracelets not only increase the wearer\'s strength, but also make them more resistant to diseases and other physical illnesses.',
+                  'These bracelets not only increase the wearer\'s strength, but also make them more resistant to disease and other physical ailments.',
                 effects:
                   'In pre-combats, owner gains 2 strengthened markers.'
               };
@@ -987,10 +987,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Vigil Amulet',
                 epigraph:
-                  'The death of who wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to that.',
+                  'The death of whoever wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to them.',
                 effects:
-                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying an unoccupied card slot of your field grid, chosen by you.\n\n' +
-                  'This implement has no effect if in the pre-combat in which it would take place there is no unoccupied card slot in your field grid.'
+                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying an unoccupied card slot in your field grid, chosen by you.\n\n' +
+                  'This implement has no effect if in the pre-combat in which it would occur there are no unoccupied card slots in your field grid.'
               };
             case 'orichalcum-pendant':
               return {
