@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementWolfmancyFlute = function ( config = {} ) {
+export const ImplementFluteOfWolfmancy = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementWolfmancyFlute.init( this );
+  ImplementFluteOfWolfmancy.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const ImplementWolfmancyFlute = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-wolfmancy-flute`;
+  this.name = `${size}-flute-of-wolfmancy`;
 
   /// Conteúdo
 
@@ -36,12 +36,12 @@ export const ImplementWolfmancyFlute = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementWolfmancyFlute.init = function ( implement ) {
+  ImplementFluteOfWolfmancy.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementWolfmancyFlute );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementFluteOfWolfmancy );
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
@@ -69,11 +69,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementWolfmancyFlute.gridOrder = m.data.cards.items.push( ImplementWolfmancyFlute ) + ( m.data.cards.items.length - 1 ) * 2;
+  ImplementFluteOfWolfmancy.gridOrder = m.data.cards.items.push( ImplementFluteOfWolfmancy ) + ( m.data.cards.items.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementWolfmancyFlute.prototype = Object.create( m.Implement.prototype, {
+ImplementFluteOfWolfmancy.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementWolfmancyFlute }
+  constructor: { value: ImplementFluteOfWolfmancy }
 } );

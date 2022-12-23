@@ -17,7 +17,10 @@ defineProperties: {
     // Artistas
     artists: [ {
       name: 'Júlio Rocha',
-      cardImages: [ 'dwarf-maceman' ]
+      cardImages: [ 'dwarf-maceman', 'dwarf-swordsman' ]
+    }, {
+      name: 'Guilherme Menezes',
+      cardImages: [ 'ogre-axeman' ]
     } ]
   };
 

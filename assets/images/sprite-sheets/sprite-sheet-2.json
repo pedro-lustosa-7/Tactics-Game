@@ -18,7 +18,23 @@
 },
 "dwarf-maceman":
 {
-	"frame": {"x":4,"y":344,"w":300,"h":420},
+	"frame": {"x":492,"y":4,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"dwarf-swordsman":
+{
+	"frame": {"x":4,"y":428,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"ogre-axeman":
+{
+	"frame": {"x":308,"y":428,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -29,8 +45,8 @@
 	"version": "1.0",
 	"image": "sprite-sheet-2.png",
 	"format": "RGBA8888",
-	"size": {"w":512,"h":1024},
+	"size": {"w":1024,"h":1024},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:0e62d74f5c79782ec987a073d4ea90cc:e2c39da78f9626e2f9d156d6beb64cac:77172e7c3d70e65277fc7b7d7e268b80$"
+	"smartupdate": "$TexturePacker:SmartUpdate:6dff82afeaf85d9eb82f9f9b0463ebdf:c7bb66f60aaa12393e8d794e21a25515:77172e7c3d70e65277fc7b7d7e268b80$"
 }
 }

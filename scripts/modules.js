@@ -385,7 +385,7 @@ export { ImplementResolveDiadem } from './modules/game-elements/cards/items/impl
 export { ImplementVigilAmulet } from './modules/game-elements/cards/items/implements/artifacts/implement-vigil-amulet.js';
 export { ImplementOrichalcumPendant } from './modules/game-elements/cards/items/implements/artifacts/implement-orichalcum-pendant.js';
 export { ImplementRingOfProtection } from './modules/game-elements/cards/items/implements/artifacts/implement-ring-of-protection.js';
-export { ImplementWolfmancyFlute } from './modules/game-elements/cards/items/implements/artifacts/implement-wolfmancy-flute.js';
+export { ImplementFluteOfWolfmancy } from './modules/game-elements/cards/items/implements/artifacts/implement-flute-of-wolfmancy.js';
 export { ImplementEctoplasmUrn } from './modules/game-elements/cards/items/implements/artifacts/implement-ectoplasm-urn.js';
 export { ImplementFlyingCarpet } from './modules/game-elements/cards/items/implements/artifacts/implement-flying-carpet.js';
 export { ImplementBootsOfLevitation } from './modules/game-elements/cards/items/implements/artifacts/implement-boots-of-levitation.js';

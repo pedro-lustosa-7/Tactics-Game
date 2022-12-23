@@ -996,10 +996,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Orichalcum Pendant',
                 epigraph:
-                  'The orichalcum, a now precious metal, was once used extensively. Its antimagical properties granted cities a degree of stability and security rarely attainable nowadays.',
+                  'Orichalcum, a now precious metal, was once used extensively. Its anti-magical properties gave cities a degree of stability and security rarely attainable nowadays.',
                 effects:
                   'In combats, automatically and for free negates the effect of the first [Enoth/Voth] spell whose direct target is owner.\n\n' +
-                  'In a combat, this implement\'s effect becomes reactivable every 3 segments since the one in which it was last activated.'
+                  'During each combat, this implement\'s effect can be activated again every 3 segments since the one in which it was last activated.'
               };
             case 'ring-of-protection':
               return {
@@ -1007,16 +1007,16 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The captain is never seen without that ring. And, after all, why should he? After surviving the third assassination attempt, we begin to believe that the ring is indeed a kind of protective talisman.',
                 effects:
-                  'In combats, the first opponent\'s act against owner and for which you can spend a fate point uses it automatically and for free.'
+                  'In combats, the opponent\'s first act against owner for which you can spend 1 fate point uses it automatically and for free.'
               };
-            case 'wolfmancy-flute':
+            case 'flute-of-wolfmancy':
               return {
-                title: 'Wolfmancy Flute',
+                title: 'Flute of Wolfmancy',
                 epigraph:
-                  'When it plays a certain tune, this flute emits a sound that, inaudible to humanoids, attracts the attention of wolves in the vicinity. As they approach its emitter, the melody induces them to obey.',
+                  'This flute emits a sound that, inaudible to humanoids, attracts the attention of wolves in the vicinity. When it plays a certain tune, it induces wolves close enough to obey whoever is playing it.',
                 effects:
-                  'During this implement use, owner becomes occupied, and can disuse it by committing "abort".\n\n' +
-                  'In post-combats, if this implement was in use in the last combat for at least its last 15 segments, it summons 2 wolves to an engagement zone chosen by you.'
+                  'While using this implement, owner is occupied, but they can disuse it by committing "abort".\n\n' +
+                  'In post-combats, if this implement was in use during at least the last 10 segments of the last combat, it summons 2 wolves to an engagement zone chosen by you.'
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
@@ -1025,20 +1025,20 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ectoplasm Urn',
                 epigraph:
-                  'The acolyte spent the day with the urn, collecting remnants of mana in the city. At night, she returned it to the temple, and when it was opened its ectoplasm quenched the needs of the spirits there.',
+                  'The acolyte spent the day with the urn, collecting remnants of the city\'s mana. At night she returned it to the temple, and when it was opened, its ectoplasm quenched the needs of the spirits there.',
                 effects:
-                  `In redeployments, if below its mana limit: enables for owner the action "absorb", if applicable; owner\'s action "absorb" attaches the removed mana to this implement, under the cap of ${ manaLimit } points.\n\n` +
-                  'In combats, enables for owner the partial action "energize", by which you remove from this implement up to all the mana attached to it and choose a [spirit/demon] of yours to gain the removed quantity, while converted into energy points.'
+                  `In redeployments, if the mana attached to this implement is below the limit: owner gains the "absorb" action, if applicable; owner\'s "absorb" action attaches the removed mana to this implement, under the limit of ${ manaLimit } points.\n\n` +
+                  'In combats, owner gains the "energize" partial action, whereby you choose a [spirit/demon] of yours to gain 1 energy point per mana point you remove from this implement.'
               };
             }
             case 'flying-carpet':
               return {
                 title: 'Flying Carpet',
                 epigraph:
-                  'Indefatigable and as fast as the best mounts, flying carpets are a great means of locomotion. However, they cannot carry much weight, and must be constantly maneuvered by their rider.',
+                  'Untiring and as fast as the best mounts, flying carpets are a great means of locomotion. However, they cannot carry much weight, and must be constantly maneuvered by their rider.',
                 effects:
                   'Owner becomes levitated.\n\n' +
-                  'In combats, enables for owner the partial action "relocate", whose effect is as in redeployments, with the difference that you can place the committer in occupied engagement zones.\n\n' +
+                  'In combats, owner gains the "relocate" action, as a partial action and targeting a card slot in your grid or an occupied engagement zone.\n\n' +
                   'This implement has no effect while owner\'s weight count is above 3.'
               };
             case 'boots-of-levitation': {
@@ -1048,7 +1048,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Boots of Levitation',
                 epigraph:
-                  'As I put on the boots, my feet slipped out of the ground. I volitated to the center of the battle, and from above I shot many of the enemies without them being able to do anything about it.',
+                  'As I put on the boots, my feet slipped off the ground. I floated to the center of the battle, and from above I shot many of the enemies without them being able to do anything about it.',
                 effects:
                   'Owner becomes levitated.\n\n' +
                   `This implement has no effect while owner\'s weight count is above ${ weightCount }.`
@@ -1067,45 +1067,45 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Nimbleness Potion',
                 epigraph:
-                  'Those who drink this potion become restless, and can exercise the body untiringly. However, only the most resistant are not debilitated by the bodily exhaustion that marks the end of its effect.',
+                  'Those who drink this potion become restless, and do not get tired by bodily activities. However, only the most resistant are not debilitated by the bodily exhaustion that marks the end of its effect.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, target\'s agility has 5 recovery points, applicable for maneuvers and any other use case.\n\n' +
+                  'In the combat following its use, target\'s agility has 5 recovery points, applicable for maneuvers as well as all other use cases.\n\n' +
                   'In the post-combat following its use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 contestable fate point.'
               };
             case 'alertness-potion':
               return {
                 title: 'Alertness Potion',
                 epigraph:
-                  'Used in risky situations, whoever takes this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
+                  'Used in risky situations, whoever drinks this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow regresses by 5 segments, or, lacking that quantity, back to the beginning of the combat.\n\n' +
+                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow regresses 5 segments, or, lacking that quantity, back to the beginning of the combat.\n\n' +
                   'In the new resolution of the regressed segments: the use of "The Vision" is disabled; this implement\'s effects are suppressed.'
               };
             case 'anticombustible-oil':
               return {
                 title: 'Anticombustible Oil',
                 epigraph:
-                  'This oil inhibits combustion, quickly extinguishing any flames set over the place where it was applied.',
+                  'This oil inhibits combustion, quickly extinguishing any flames set over the spot on which it was passed.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use: grants target 4 points of natural fire resistance; target cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
+                  'In the combat following its use, target: gains 4 points of natural fire resistance; cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
               };
             case 'frenzy-fragrance':
               return {
                 title: 'Frenzy Fragrance',
                 epigraph:
-                  'The approaching soldier exuded a raspberry-like aroma, which somehow boiled my blood, and clouded my mind. Under a bestial state, soon all I could think of was to slaughter him.',
+                  'The approaching soldier exuded a raspberry-like aroma, which somehow boiled my blood, and clouded my mind. Under a bestial state, soon all I could think of was slaughtering him.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of theirs, the opponent can spend 1 contestable fate point to keep them under their control.'
+                  'In the combat following its use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of the opponent, they can spend 1 contestable fate point to keep the troop under their control.'
               };
             case 'holy-water':
               return {
                 title: 'Holy Water',
                 epigraph:
-                  'Soldier, do not fear the extraphysical evil: you have been anointed with water blessed by a High Priest. As long as its effect lasts, no astral entity will have power over you.',
+                  'Soldier, do not fear any extraphysical evil: you have been anointed with water blessed by a High Priest. As long as its effect lasts, no astral entity will have power over you.',
                 effects:
                   'This implement is a consumable.\n\n' +
                   'In the combat following its use, target cannot be directly targeted by astral beings.'

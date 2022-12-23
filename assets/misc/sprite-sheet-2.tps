@@ -190,6 +190,8 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/cards/dwarf-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarf-swordsman.png</key>
+            <key type="filename">../images/source/cards/ogre-axeman.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -210,6 +212,8 @@
             <filename>../images/source/cards/card-front.jpg</filename>
             <filename>../images/source/cards/card-back.png</filename>
             <filename>../images/source/cards/dwarf-maceman.png</filename>
+            <filename>../images/source/cards/dwarf-swordsman.png</filename>
+            <filename>../images/source/cards/ogre-axeman.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

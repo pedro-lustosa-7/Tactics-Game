@@ -999,7 +999,7 @@ import * as m from '../../../../modules.js';
                   'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas concediam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
                 effects:
                   'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] cujo alvo direto seja dono.\n\n' +
-                  'Em um combate, o efeito deste apetrecho volta a ser ativável a cada 3 segmentos desde o em que foi ativado pela última vez.'
+                  'Durante cada combate, o efeito deste apetrecho volta a ser ativável a cada 3 segmentos desde o em que foi ativado pela última vez.'
               };
             case 'ring-of-protection':
               return {
@@ -1007,16 +1007,16 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O capitão nunca é visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele é de fato uma espécie de talismã protetor.',
                 effects:
-                  'Em combates, o primeiro ato do oponente contra dono e para o qual possas gastar um ponto de destino o usa automática e gratuitamente.'
+                  'Em combates, o primeiro ato do oponente contra dono para o qual possas gastar 1 ponto de destino o usa automática e gratuitamente.'
               };
-            case 'wolfmancy-flute':
+            case 'flute-of-wolfmancy':
               return {
                 title: 'Flauta Lupimântica',
                 epigraph:
-                  'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.',
+                  'Esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Quando tocada em certa melodia, ela induz lobos suficientemente próximos a obedecer quem a toca.',
                 effects:
-                  'Durante o uso deste apetrecho, dono se ocupa, e pode o desusar ao acionar "abortar".\n\n' +
-                  'Em pós-combates, se este apetrecho esteve em uso no último combate durante ao menos seus últimos 15 segmentos, ele convoca 2 lobos para uma zona de engajamento a tua escolha.'
+                  'Durante o uso deste apetrecho, dono se ocupa, mas pode o desusar ao acionar "abortar".\n\n' +
+                  'Em pós-combates, se este apetrecho esteve em uso durante ao menos os últimos 10 segmentos do último combate, ele convoca 2 lobos para uma zona de engajamento a tua escolha.'
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
@@ -1027,8 +1027,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A acólita passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
                 effects:
-                  `Em remobilizações, se com mana abaixo do limite: habilita a dono ação "absorver", caso aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita a dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.'
+                  `Em remobilizações, caso o mana vinculado a este apetrecho esteja abaixo do limite: dono ganha ação "absorver", se aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
+                  'Em combates, dono ganha ação parcial "energizar", em que escolhes um [espírito/demônio] teu para ganhar 1 ponto de energia por ponto de mana que removeres deste apetrecho.'
               };
             }
             case 'flying-carpet':
@@ -1038,7 +1038,7 @@ import * as m from '../../../../modules.js';
                   'Infatigáveis e tão rápidos quanto as melhores montarias, tapetes voadores são ótimos meios de locomoção. Contudo, não suportam muito peso, e devem ser constantemente manobrados por seu condutor.',
                 effects:
                   'Dono se torna levitado.\n\n' +
-                  'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o em remobilizações, com a diferença de que podes colocar o acionante em zonas de engajamento ocupadas.\n\n' +
+                  'Em combates, dono ganha ação "posicionar", enquanto sendo parcial e mirando uma casa de tua grade ou uma zona de engajamento ocupada.\n\n' +
                   'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de 3.'
               };
             case 'boots-of-levitation': {
@@ -1067,7 +1067,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Poção da Ligeireza',
                 epigraph:
-                  'Os que tomam esta poção se tornam irrequietos, e podem exercitar o corpo sem se cansar. Porém, apenas os mais resistentes não são debilitados pela exaustão corporal que marca o fim de seu efeito.',
+                  'Os que tomam esta poção se tornam irrequietos, e não se cansam ante atividades corporais. Porém, apenas os mais resistentes não são debilitados pela exaustão corporal que marca o fim de seu efeito.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
                   'No combate seguinte a seu uso, a agilidade de alvo tem 5 pontos de recuperação, aplicáveis tanto para manobras quanto para os demais casos de uso.\n\n' +
@@ -1090,7 +1090,7 @@ import * as m from '../../../../modules.js';
                   'Este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre o local em que foi passado.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso: concede a alvo 4 pontos de resistência natural contra fogo; alvo não pode ser incendiado, pelo que todo dano de fogo lhe destinado é infligido imediatamente.'
+                  'No combate seguinte a seu uso, alvo: ganha 4 pontos de resistência natural contra fogo; não pode ser incendiado, pelo que todo dano de fogo lhe destinado é infligido imediatamente.'
               };
             case 'frenzy-fragrance':
               return {
