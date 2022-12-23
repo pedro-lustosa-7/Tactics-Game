@@ -926,10 +926,10 @@
 "meta": {
 	"app": "https://www.codeandweb.com/texturepacker",
 	"version": "1.0",
-	"image": "sprite-sheet-3.png",
+	"image": "sprite-sheet-3.webp",
 	"format": "RGBA8888",
 	"size": {"w":1024,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:7a38e68c09f39415b274f47fb369add0:882001695419682d3ea01ff5dd7ba7ae:5239cb361db246989096c3e02d6c1599$"
+	"smartupdate": "$TexturePacker:SmartUpdate:e30e3ccbc968dabe257046f099dc5832:882001695419682d3ea01ff5dd7ba7ae:cf85ad6e68899502ac746391a7b92a61$"
 }
 }

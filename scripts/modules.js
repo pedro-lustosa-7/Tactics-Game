@@ -399,7 +399,7 @@ export { ImplementHolyWater } from './modules/game-elements/cards/items/implemen
 /////// Relíquias
 export { ImplementMaskOfConcealment } from './modules/game-elements/cards/items/implements/relics/implement-mask-of-concealment.js';
 export { ImplementMirrorOfAttunement } from './modules/game-elements/cards/items/implements/relics/implement-mirror-of-attunement.js';
-export { ImplementBellOfResting } from './modules/game-elements/cards/items/implements/relics/implement-bell-of-resting.js';
+export { ImplementBellOfRest } from './modules/game-elements/cards/items/implements/relics/implement-bell-of-rest.js';
 export { ImplementAnvilOfSouls } from './modules/game-elements/cards/items/implements/relics/implement-anvil-of-souls.js';
 
 ///// Magias

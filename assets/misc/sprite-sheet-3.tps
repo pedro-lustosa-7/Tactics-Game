@@ -2,9 +2,9 @@
 <data version="1.0">
     <struct type="Settings">
         <key>fileFormatVersion</key>
-        <int>5</int>
+        <int>6</int>
         <key>texturePackerVersion</key>
-        <string>6.0.2</string>
+        <string>7.0.0</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -70,11 +70,11 @@
         <key>pngOptimizationLevel</key>
         <uint>0</uint>
         <key>webpQualityLevel</key>
-        <uint>101</uint>
+        <uint>90</uint>
         <key>textureSubPath</key>
         <string></string>
         <key>textureFormat</key>
-        <enum type="SettingsBase::TextureFormat">png</enum>
+        <enum type="SettingsBase::TextureFormat">webp</enum>
         <key>borderPadding</key>
         <uint>4</uint>
         <key>maxTextureSize</key>
@@ -127,8 +127,8 @@
                 <filename>../images/sprite-sheets/sprite-sheet-3.json</filename>
             </struct>
         </map>
-        <key>multiPack</key>
-        <false/>
+        <key>multiPackMode</key>
+        <enum type="SettingsBase::MultiPackMode">MultiPackOff</enum>
         <key>forceIdenticalLayout</key>
         <false/>
         <key>outputFormat</key>
@@ -625,124 +625,130 @@
                 <false/>
             </struct>
         </map>
-        <key>fileList</key>
-        <array>
-            <filename>../images/source/icons/buttons/round-button-gray.png</filename>
-            <filename>../images/source/icons/buttons/round-button-red.png</filename>
-            <filename>../images/source/icons/misc/arrow.png</filename>
-            <filename>../images/source/icons/misc/coin.png</filename>
-            <filename>../images/source/icons/misc/config.png</filename>
-            <filename>../images/source/icons/items/axe.png</filename>
-            <filename>../images/source/icons/items/bow.png</filename>
-            <filename>../images/source/icons/items/crossbow.png</filename>
-            <filename>../images/source/icons/items/shield.png</filename>
-            <filename>../images/source/icons/items/sling.png</filename>
-            <filename>../images/source/icons/items/spear.png</filename>
-            <filename>../images/source/icons/items/sword.png</filename>
-            <filename>../images/source/icons/items/unarmed.png</filename>
-            <filename>../images/source/icons/items/mace.png</filename>
-            <filename>../images/source/icons/items/garment.png</filename>
-            <filename>../images/source/icons/items/implement.png</filename>
-            <filename>../images/source/icons/items/weapon.png</filename>
-            <filename>../images/source/icons/damages/ether.png</filename>
-            <filename>../images/source/icons/damages/fire.png</filename>
-            <filename>../images/source/icons/damages/mana.png</filename>
-            <filename>../images/source/icons/damages/pierce.png</filename>
-            <filename>../images/source/icons/damages/shock.png</filename>
-            <filename>../images/source/icons/damages/slash.png</filename>
-            <filename>../images/source/icons/damages/blunt.png</filename>
-            <filename>../images/source/icons/spells/apolar.png</filename>
-            <filename>../images/source/icons/spells/enoth.png</filename>
-            <filename>../images/source/icons/spells/faoth.png</filename>
-            <filename>../images/source/icons/spells/immediate.png</filename>
-            <filename>../images/source/icons/spells/metoth.png</filename>
-            <filename>../images/source/icons/spells/negative.png</filename>
-            <filename>../images/source/icons/spells/permanent.png</filename>
-            <filename>../images/source/icons/spells/persistent.png</filename>
-            <filename>../images/source/icons/spells/positive.png</filename>
-            <filename>../images/source/icons/spells/powth.png</filename>
-            <filename>../images/source/icons/spells/sustained.png</filename>
-            <filename>../images/source/icons/spells/voth.png</filename>
-            <filename>../images/source/icons/grades/artifact.png</filename>
-            <filename>../images/source/icons/grades/level-1.png</filename>
-            <filename>../images/source/icons/grades/level-2.png</filename>
-            <filename>../images/source/icons/grades/level-3.png</filename>
-            <filename>../images/source/icons/grades/level-4.png</filename>
-            <filename>../images/source/icons/grades/masterpiece.png</filename>
-            <filename>../images/source/icons/grades/ordinary.png</filename>
-            <filename>../images/source/icons/grades/relic.png</filename>
-            <filename>../images/source/icons/maneuvers/bite.png</filename>
-            <filename>../images/source/icons/maneuvers/rapture.png</filename>
-            <filename>../images/source/icons/maneuvers/scratch.png</filename>
-            <filename>../images/source/icons/maneuvers/shoot.png</filename>
-            <filename>../images/source/icons/maneuvers/swarm.png</filename>
-            <filename>../images/source/icons/maneuvers/throw.png</filename>
-            <filename>../images/source/icons/misc/fate-points.png</filename>
-            <filename>../images/source/icons/sizes/large.png</filename>
-            <filename>../images/source/icons/sizes/medium.png</filename>
-            <filename>../images/source/icons/sizes/small.png</filename>
-            <filename>../images/source/icons/stats/agility.png</filename>
-            <filename>../images/source/icons/stats/energy.png</filename>
-            <filename>../images/source/icons/stats/health.png</filename>
-            <filename>../images/source/icons/stats/initiative.png</filename>
-            <filename>../images/source/icons/stats/modifier.png</filename>
-            <filename>../images/source/icons/stats/power.png</filename>
-            <filename>../images/source/icons/stats/range.png</filename>
-            <filename>../images/source/icons/stats/recovery.png</filename>
-            <filename>../images/source/icons/stats/stamina.png</filename>
-            <filename>../images/source/icons/stats/will.png</filename>
-            <filename>../images/source/icons/stats/penetration.png</filename>
-            <filename>../images/source/icons/sizes/null-size.png</filename>
-            <filename>../images/source/icons/grades/level-0.png</filename>
-            <filename>../images/source/icons/beings/golem.png</filename>
-            <filename>../images/source/icons/roles/magical.png</filename>
-            <filename>../images/source/icons/roles/melee.png</filename>
-            <filename>../images/source/icons/roles/ranged.png</filename>
-            <filename>../images/source/icons/beings/angel.png</filename>
-            <filename>../images/source/icons/beings/bear.png</filename>
-            <filename>../images/source/icons/beings/demon.png</filename>
-            <filename>../images/source/icons/beings/wolf.png</filename>
-            <filename>../images/source/icons/beings/bee.png</filename>
-            <filename>../images/source/icons/beings/dwarf.png</filename>
-            <filename>../images/source/icons/beings/elf.png</filename>
-            <filename>../images/source/icons/beings/gnome.png</filename>
-            <filename>../images/source/icons/beings/goblin.png</filename>
-            <filename>../images/source/icons/beings/halfling.png</filename>
-            <filename>../images/source/icons/beings/human.png</filename>
-            <filename>../images/source/icons/beings/ogre.png</filename>
-            <filename>../images/source/icons/beings/orc.png</filename>
-            <filename>../images/source/icons/beings/salamander.png</filename>
-            <filename>../images/source/icons/beings/undead.png</filename>
-            <filename>../images/source/icons/primitive-types/creature.png</filename>
-            <filename>../images/source/icons/primitive-types/item.png</filename>
-            <filename>../images/source/icons/primitive-types/spell.png</filename>
-            <filename>../images/source/icons/beings/spirit.png</filename>
-            <filename>../images/source/icons/beings/tulpa.png</filename>
-            <filename>../images/source/icons/activities/active.png</filename>
-            <filename>../images/source/icons/activities/ended.png</filename>
-            <filename>../images/source/icons/activities/suspended.png</filename>
-            <filename>../images/source/icons/activities/withdrawn.png</filename>
-            <filename>../images/source/icons/activities/in-use.png</filename>
-            <filename>../images/source/icons/buttons/cancel-button.png</filename>
-            <filename>../images/source/icons/misc/moves.png</filename>
-            <filename>../images/source/icons/misc/star.png</filename>
-            <filename>../images/source/icons/engagement-zones/dwarf-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/elf-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/gnome-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/goblin-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/halfling-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/human-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/magical-symbol.png</filename>
-            <filename>../images/source/icons/engagement-zones/melee-symbol.png</filename>
-            <filename>../images/source/icons/engagement-zones/ogre-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/orc-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/ranged-symbol.png</filename>
-            <filename>../images/source/icons/stats/mana-points.png</filename>
-            <filename>../images/source/icons/readiness/exhausted.png</filename>
-            <filename>../images/source/icons/readiness/occupied.png</filename>
-            <filename>../images/source/icons/readiness/prepared.png</filename>
-            <filename>../images/source/icons/readiness/unprepared.png</filename>
-        </array>
+        <key>fileLists</key>
+        <map type="SpriteSheetMap">
+            <key>default</key>
+            <struct type="SpriteSheet">
+                <key>files</key>
+                <array>
+                    <filename>../images/source/icons/buttons/round-button-gray.png</filename>
+                    <filename>../images/source/icons/buttons/round-button-red.png</filename>
+                    <filename>../images/source/icons/misc/arrow.png</filename>
+                    <filename>../images/source/icons/misc/coin.png</filename>
+                    <filename>../images/source/icons/misc/config.png</filename>
+                    <filename>../images/source/icons/items/axe.png</filename>
+                    <filename>../images/source/icons/items/bow.png</filename>
+                    <filename>../images/source/icons/items/crossbow.png</filename>
+                    <filename>../images/source/icons/items/shield.png</filename>
+                    <filename>../images/source/icons/items/sling.png</filename>
+                    <filename>../images/source/icons/items/spear.png</filename>
+                    <filename>../images/source/icons/items/sword.png</filename>
+                    <filename>../images/source/icons/items/unarmed.png</filename>
+                    <filename>../images/source/icons/items/mace.png</filename>
+                    <filename>../images/source/icons/items/garment.png</filename>
+                    <filename>../images/source/icons/items/implement.png</filename>
+                    <filename>../images/source/icons/items/weapon.png</filename>
+                    <filename>../images/source/icons/damages/ether.png</filename>
+                    <filename>../images/source/icons/damages/fire.png</filename>
+                    <filename>../images/source/icons/damages/mana.png</filename>
+                    <filename>../images/source/icons/damages/pierce.png</filename>
+                    <filename>../images/source/icons/damages/shock.png</filename>
+                    <filename>../images/source/icons/damages/slash.png</filename>
+                    <filename>../images/source/icons/damages/blunt.png</filename>
+                    <filename>../images/source/icons/spells/apolar.png</filename>
+                    <filename>../images/source/icons/spells/enoth.png</filename>
+                    <filename>../images/source/icons/spells/faoth.png</filename>
+                    <filename>../images/source/icons/spells/immediate.png</filename>
+                    <filename>../images/source/icons/spells/metoth.png</filename>
+                    <filename>../images/source/icons/spells/negative.png</filename>
+                    <filename>../images/source/icons/spells/permanent.png</filename>
+                    <filename>../images/source/icons/spells/persistent.png</filename>
+                    <filename>../images/source/icons/spells/positive.png</filename>
+                    <filename>../images/source/icons/spells/powth.png</filename>
+                    <filename>../images/source/icons/spells/sustained.png</filename>
+                    <filename>../images/source/icons/spells/voth.png</filename>
+                    <filename>../images/source/icons/grades/artifact.png</filename>
+                    <filename>../images/source/icons/grades/level-1.png</filename>
+                    <filename>../images/source/icons/grades/level-2.png</filename>
+                    <filename>../images/source/icons/grades/level-3.png</filename>
+                    <filename>../images/source/icons/grades/level-4.png</filename>
+                    <filename>../images/source/icons/grades/masterpiece.png</filename>
+                    <filename>../images/source/icons/grades/ordinary.png</filename>
+                    <filename>../images/source/icons/grades/relic.png</filename>
+                    <filename>../images/source/icons/maneuvers/bite.png</filename>
+                    <filename>../images/source/icons/maneuvers/rapture.png</filename>
+                    <filename>../images/source/icons/maneuvers/scratch.png</filename>
+                    <filename>../images/source/icons/maneuvers/shoot.png</filename>
+                    <filename>../images/source/icons/maneuvers/swarm.png</filename>
+                    <filename>../images/source/icons/maneuvers/throw.png</filename>
+                    <filename>../images/source/icons/misc/fate-points.png</filename>
+                    <filename>../images/source/icons/sizes/large.png</filename>
+                    <filename>../images/source/icons/sizes/medium.png</filename>
+                    <filename>../images/source/icons/sizes/small.png</filename>
+                    <filename>../images/source/icons/stats/agility.png</filename>
+                    <filename>../images/source/icons/stats/energy.png</filename>
+                    <filename>../images/source/icons/stats/health.png</filename>
+                    <filename>../images/source/icons/stats/initiative.png</filename>
+                    <filename>../images/source/icons/stats/modifier.png</filename>
+                    <filename>../images/source/icons/stats/power.png</filename>
+                    <filename>../images/source/icons/stats/range.png</filename>
+                    <filename>../images/source/icons/stats/recovery.png</filename>
+                    <filename>../images/source/icons/stats/stamina.png</filename>
+                    <filename>../images/source/icons/stats/will.png</filename>
+                    <filename>../images/source/icons/stats/penetration.png</filename>
+                    <filename>../images/source/icons/sizes/null-size.png</filename>
+                    <filename>../images/source/icons/grades/level-0.png</filename>
+                    <filename>../images/source/icons/beings/golem.png</filename>
+                    <filename>../images/source/icons/roles/magical.png</filename>
+                    <filename>../images/source/icons/roles/melee.png</filename>
+                    <filename>../images/source/icons/roles/ranged.png</filename>
+                    <filename>../images/source/icons/beings/angel.png</filename>
+                    <filename>../images/source/icons/beings/bear.png</filename>
+                    <filename>../images/source/icons/beings/demon.png</filename>
+                    <filename>../images/source/icons/beings/wolf.png</filename>
+                    <filename>../images/source/icons/beings/bee.png</filename>
+                    <filename>../images/source/icons/beings/dwarf.png</filename>
+                    <filename>../images/source/icons/beings/elf.png</filename>
+                    <filename>../images/source/icons/beings/gnome.png</filename>
+                    <filename>../images/source/icons/beings/goblin.png</filename>
+                    <filename>../images/source/icons/beings/halfling.png</filename>
+                    <filename>../images/source/icons/beings/human.png</filename>
+                    <filename>../images/source/icons/beings/ogre.png</filename>
+                    <filename>../images/source/icons/beings/orc.png</filename>
+                    <filename>../images/source/icons/beings/salamander.png</filename>
+                    <filename>../images/source/icons/beings/undead.png</filename>
+                    <filename>../images/source/icons/primitive-types/creature.png</filename>
+                    <filename>../images/source/icons/primitive-types/item.png</filename>
+                    <filename>../images/source/icons/primitive-types/spell.png</filename>
+                    <filename>../images/source/icons/beings/spirit.png</filename>
+                    <filename>../images/source/icons/beings/tulpa.png</filename>
+                    <filename>../images/source/icons/activities/active.png</filename>
+                    <filename>../images/source/icons/activities/ended.png</filename>
+                    <filename>../images/source/icons/activities/suspended.png</filename>
+                    <filename>../images/source/icons/activities/withdrawn.png</filename>
+                    <filename>../images/source/icons/activities/in-use.png</filename>
+                    <filename>../images/source/icons/buttons/cancel-button.png</filename>
+                    <filename>../images/source/icons/misc/moves.png</filename>
+                    <filename>../images/source/icons/misc/star.png</filename>
+                    <filename>../images/source/icons/engagement-zones/dwarf-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/elf-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/gnome-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/goblin-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/halfling-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/human-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/magical-symbol.png</filename>
+                    <filename>../images/source/icons/engagement-zones/melee-symbol.png</filename>
+                    <filename>../images/source/icons/engagement-zones/ogre-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/orc-background.png</filename>
+                    <filename>../images/source/icons/engagement-zones/ranged-symbol.png</filename>
+                    <filename>../images/source/icons/stats/mana-points.png</filename>
+                    <filename>../images/source/icons/readiness/exhausted.png</filename>
+                    <filename>../images/source/icons/readiness/occupied.png</filename>
+                    <filename>../images/source/icons/readiness/prepared.png</filename>
+                    <filename>../images/source/icons/readiness/unprepared.png</filename>
+                </array>
+            </struct>
+        </map>
         <key>ignoreFileList</key>
         <array/>
         <key>replaceList</key>

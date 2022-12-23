@@ -999,7 +999,7 @@ import * as m from '../../../../modules.js';
                   'Orichalcum, a now precious metal, was once used extensively. Its anti-magical properties gave cities a degree of stability and security rarely attainable nowadays.',
                 effects:
                   'In combats, automatically and for free negates the effect of the first [Enoth/Voth] spell whose direct target is owner.\n\n' +
-                  'During each combat, this implement\'s effect can be activated again every 3 segments since the one in which it was last activated.'
+                  'During each combat, this implement\'s effect can be triggered again every 3 segments since the one in which it was last triggered.'
               };
             case 'ring-of-protection':
               return {
@@ -1114,36 +1114,36 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mask of Concealment',
                 epigraph:
-                  'After a certain time immobile, whoever is wearing this mask will no longer be detectable by the physical senses: when looking at the wearer, only what is beyond them will be seen.',
+                  'After a certain amount of time immobile, whoever is wearing this mask will no longer be detectable by physical senses: when anyone looks at the wearer, only what is beyond them will be seen.',
                 effects:
-                  'In combats and after 5 segments without being occupied, as long as stays unoccupied owner cannot be directly targeted by physical beings.\n\n' +
-                  'This implement\'s effect is activable both before and after owner has been occupied.'
+                  'In combats, while owner is unoccupied for more than 5 consecutive segments, they cannot be directly targeted by physical beings.\n\n' +
+                  'This implement\'s effect can be triggered both before and after owner has been occupied.'
               };
             case 'mirror-of-attunement':
               return {
                 title: 'Mirror of Attunement',
                 epigraph:
-                  'After looking at it for a while, this mirror starts to reflect the living being that its bearer is thinking about. As the bearer observes the being, an emotional link is established between them.',
+                  'After staring at it for a while, this mirror begins to reflect the living being that the bearer is thinking about. As the bearer watches this being, an emotional link is established between them.',
                 effects:
                   'In pre-combats, you choose 1 troop, to be the target of this implement\'s effect during the current turn.\n\n' +
-                  '"Enlivened", "unlivened", "emboldened" and "enraged" markers applied to owner or target are also applied to the other. The inactivation of one or the disuse of this implement does not affect the current conditions of the other, and, on its reuse, this implement has no effect during the rest of the current turn.'
+                  '"Enlivened", "unlivened", "emboldened", and "enraged" markers applied to owner or target are also applied to the other. The inactivation of one or the disuse of this implement does not affect the current conditions of the other, and, on its reuse, this implement has no longer any effect in the current turn.'
               };
-            case 'bell-of-resting':
+            case 'bell-of-rest':
               return {
-                title: 'Bell of Resting',
+                title: 'Bell of Rest',
                 epigraph:
-                  'The Bell of Resting emits a penetrating tinkle, which, sticking to the mind for hours, causes those who hear it an irresistible psychological fatigue, in which nothing is more desired than a nap.',
+                  'The Bell of Rest emits a penetrating tinkle, which, sticking to the mind for hours, causes those who hear it an irresistible psychological fatigue, in which nothing is more desired than a nap.',
                 effects:
-                  'From the start of the block 1 of combat turns whose numbering is of the same parity as yours, enables for owner the full action "end", which prevents actions in progress and disables flow suspensions during the rest of the current combat.'
+                  'Starting in block 1 of combats in turns whose number\'s parity equals yours, owner gains the "end" full action, which prevents actions in progress and disables flow suspensions for the remainder of the current combat.'
               };
             case 'anvil-of-souls':
               return {
                 title: 'Anvil of Souls',
                 epigraph:
-                  'Commonly used to produce golems, this anvil captures the soul of those who die on it, and transfers it to the metal molded therein.',
+                  'Commonly used to produce golems, this anvil captures the soul of those who die upon it, and transfers it to the metal it casts.',
                 effects:
-                  'In redeployments: enables for owner the action "summon", if applicable; enables the option "golem" in owner\'s action "summon".\n\n' +
-                  'For owner to summon a golem, you must end a troop other than them, that must be a creature in your field grid; the golem token is then placed on the card slot previously occupied by the ended troop.'
+                  'In redeployments: owner gains the "summon" action, if applicable; owner\'s "summon" action gains the "golem" option.\n\n' +
+                  'For owner to summon a golem, you must end a troop other than them, which must be a creature in your field grid; the golem token is then placed in the card slot previously occupied by the ended troop.'
               };
           }
         } )() );
@@ -2183,7 +2183,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Stubborn Tactics',
             description:
-              'In redeployments, ogres can only commit actions in turns whose numbering has the same parity as that of their player.'
+              'In redeployments, ogres can only commit actions in turns whose number\'s parity equals their player\'s.'
           };
       }
     }

@@ -2,9 +2,9 @@
 <data version="1.0">
     <struct type="Settings">
         <key>fileFormatVersion</key>
-        <int>5</int>
+        <int>6</int>
         <key>texturePackerVersion</key>
-        <string>6.0.2</string>
+        <string>7.0.0</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -34,7 +34,7 @@
         <key>dataFormat</key>
         <string>pixijs4</string>
         <key>textureFileName</key>
-        <filename>../images/sprite-sheets/sprite-sheet-2.png</filename>
+        <filename>../images/sprite-sheets/sprite-sheet-2.webp</filename>
         <key>flipPVR</key>
         <false/>
         <key>pvrQualityLevel</key>
@@ -70,11 +70,11 @@
         <key>pngOptimizationLevel</key>
         <uint>0</uint>
         <key>webpQualityLevel</key>
-        <uint>101</uint>
+        <uint>90</uint>
         <key>textureSubPath</key>
         <string></string>
         <key>textureFormat</key>
-        <enum type="SettingsBase::TextureFormat">png</enum>
+        <enum type="SettingsBase::TextureFormat">webp</enum>
         <key>borderPadding</key>
         <uint>4</uint>
         <key>maxTextureSize</key>
@@ -127,8 +127,8 @@
                 <filename>../images/sprite-sheets/sprite-sheet-2.json</filename>
             </struct>
         </map>
-        <key>multiPack</key>
-        <false/>
+        <key>multiPackMode</key>
+        <enum type="SettingsBase::MultiPackMode">MultiPackOff</enum>
         <key>forceIdenticalLayout</key>
         <false/>
         <key>outputFormat</key>
@@ -207,14 +207,20 @@
                 <false/>
             </struct>
         </map>
-        <key>fileList</key>
-        <array>
-            <filename>../images/source/cards/card-front.jpg</filename>
-            <filename>../images/source/cards/card-back.png</filename>
-            <filename>../images/source/cards/dwarf-maceman.png</filename>
-            <filename>../images/source/cards/dwarf-swordsman.png</filename>
-            <filename>../images/source/cards/ogre-axeman.png</filename>
-        </array>
+        <key>fileLists</key>
+        <map type="SpriteSheetMap">
+            <key>default</key>
+            <struct type="SpriteSheet">
+                <key>files</key>
+                <array>
+                    <filename>../images/source/cards/card-front.jpg</filename>
+                    <filename>../images/source/cards/card-back.png</filename>
+                    <filename>../images/source/cards/dwarf-maceman.png</filename>
+                    <filename>../images/source/cards/dwarf-swordsman.png</filename>
+                    <filename>../images/source/cards/ogre-axeman.png</filename>
+                </array>
+            </struct>
+        </map>
         <key>ignoreFileList</key>
         <array/>
         <key>replaceList</key>

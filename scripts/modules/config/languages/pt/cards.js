@@ -999,7 +999,7 @@ import * as m from '../../../../modules.js';
                   'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas concediam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
                 effects:
                   'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] cujo alvo direto seja dono.\n\n' +
-                  'Durante cada combate, o efeito deste apetrecho volta a ser ativável a cada 3 segmentos desde o em que foi ativado pela última vez.'
+                  'Durante cada combate, o efeito deste apetrecho volta a ser provocável a cada 3 segmentos desde o em que foi provocado pela última vez.'
               };
             case 'ring-of-protection':
               return {
@@ -1116,25 +1116,25 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao se olhar para o portador, será visto apenas o que estiver além de si.',
                 effects:
-                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar desocupado dono não pode ser diretamente mirado por entes físicos.\n\n' +
-                  'O efeito deste apetrecho é ativável tanto antes quanto depois de dono ter estado ocupado.'
+                  'Em combates, enquanto dono estiver desocupado por mais de 5 segmentos consecutivos, ele não pode ser diretamente mirado por entes físicos.\n\n' +
+                  'O efeito deste apetrecho é provocável tanto antes quanto depois de dono ter estado ocupado.'
               };
             case 'mirror-of-attunement':
               return {
                 title: 'Espelho da Sintonia',
                 epigraph:
-                  'Após certo tempo o fitando, este espelho passa a refletir o ente vivo sobre que seu portador esteja pensando. À medida que o portador observa esse ente, um elo emocional se estabelece entre ambos.',
+                  'Após certo tempo o fitando, este espelho passa a refletir o ente vivo em que seu portador esteja pensando. À medida que o portador observa esse ente, um elo emocional se estabelece entre ambos.',
                 effects:
                   'Em pré-combates, escolhes 1 tropa, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
                   'Marcadores de "alentado", "desalentado", "encorajado" e "enfurecido" aplicados a dono ou a alvo são também aplicados ao outro. A inativação de um ou o desuso deste apetrecho não afeta as condições atuais do outro, e, em seu reuso, este apetrecho não surte mais efeito no turno atual.'
               };
-            case 'bell-of-resting':
+            case 'bell-of-rest':
               return {
                 title: 'Sino do Descanso',
                 epigraph:
                   'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado que um cochilo.',
                 effects:
-                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita a dono ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
+                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, dono ganha ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
               };
             case 'anvil-of-souls':
               return {
@@ -1142,7 +1142,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Usada comumente para produzir golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
                 effects:
-                  'Em remobilizações: habilita a dono ação "convocar", caso aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
+                  'Em remobilizações: dono ganha ação "convocar", se aplicável; dono ganha a opção "golem" em sua ação "convocar".\n\n' +
                   'Para que dono convoque um golem, deves findar uma tropa que não ele, que esteja em tua grade do campo e seja uma criatura; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
               };
           }
