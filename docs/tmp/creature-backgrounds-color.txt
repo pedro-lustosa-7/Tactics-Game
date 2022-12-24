@@ -1,0 +1,5 @@
+Humanoid Backgrounds Color:
+  Elite: hsb( 10deg, 60%, 60% ); hex == #994d3d
+  Veteran: hsb( 50deg, 60%, 60% ); hex == #998a3d
+  Regular: hsb( 90deg, 60%, 60% ); hex == #6b993d
+  Rookie: hsb( 170deg, 60%, 60% ); hex == #3d998a

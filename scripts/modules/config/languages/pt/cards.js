@@ -1211,13 +1211,13 @@ import * as m from '../../../../modules.js';
                   'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem aumentar a atração mágica de um local, de modo a temporariamente reproduzir tal fenômeno.',
                 effects:
                   'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e cujo alvo [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes a ele – da esquerda para direita e, então, de cima para baixo – lhe é irreversivelmente transferido.'
+                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes a ele – da esquerda para direita e, então, de cima para baixo – lhe é transferido.'
               };
             case 'wither':
               return {
                 title: 'Murchar',
                 epigraph:
-                  'Um local magicamente esterilizado inibe manifestações mágicas em seu perímetro. Canalizadores sabem quando estão em um desses locais pela dificuldade que têm em sentir o próprio mana lá.',
+                  'Um local magicamente esterilizado inibe manifestações mágicas em seu perímetro. Canalizadores sabem quando estão em um desses locais pela dificuldade que têm em sentir lá seu próprio mana.',
                 effects:
                   'Em alvo: ações “canalizar” e "sustentar” são desabilitadas e, se em andamento, impedidas; todo mana vinculado a si é removido.\n\n' +
                   'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência maior que o dobro da desta magia; mirem alvo, seus ocupantes ou os vinculados desses ocupantes.'
@@ -1238,7 +1238,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que emenda os fios.',
                 effects:
-                  'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
+                  'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
                   'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, em vez disso, alvo seja findado.\n\n' +
                   'O custo de mana mínimo desta magia é igual à potência atual de alvo.'
               };
@@ -1248,7 +1248,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.',
                 effects:
-                  'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
+                  'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
                   'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
                   'Esta magia pode persistir por até 2 turnos, e seu custo de mana mínimo é igual a 1/3 da potência atual de alvo.'
               };
@@ -1279,14 +1279,14 @@ import * as m from '../../../../modules.js';
                   'Às vezes, magias encerradas deixam resíduos mânicos em seu ambiente. Esse mana residual é mais sutil e volátil que o mana livre comum, mas pode ser reaproveitado por canalizadores capazes de o sentir.',
                 effects:
                   'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-                  'Ao ser [usada/sustentada], restaura 4 pontos do mana de Metoth de dono.\n\n' +
+                  'Ao ser [usada/sustentada], dono restaura 4 pontos de seu mana de Metoth.\n\n' +
                   'Esta magia é desusada tão logo o mana de Metoth atual de dono seja igual a seu mana base.'
               };
             case 'quicken':
               return {
                 title: 'Acelerar',
                 epigraph:
-                  'Canalizadores versados na execução de magias em si conseguem usar seu mana para reduzir o tempo de suas canalizações.',
+                  'Canalizadores que dominam o processo de canalização conseguem usar seu mana para acelerar a canalização de suas magias.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e com custo de fluxo para canalização.\n\n' +
                   'Inicia uma canalização de alvo em que seu custo de fluxo é reduzido em 1.\n\n' +
@@ -1296,7 +1296,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Estender',
                 epigraph:
-                  'Canalizadores versados na execução de magias em si conseguem usar seu mana para estender o alcance de suas canalizações.',
+                  'Canalizadores que dominam o processo de canalização conseguem usar seu mana para estender o alcance de suas magias.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
                   'Inicia uma canalização de alvo em que seu alcance aumenta em 1.\n\n' +
@@ -1306,7 +1306,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Potencializar',
                 epigraph:
-                  'Canalizadores versados na execução de magias em si conseguem canalizar magias potentes usando menos mana que o usual.',
+                  'Canalizadores que dominam o processo de canalização conseguem canalizar magias potentes usando menos mana que o usual.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso e com custo de mana.\n\n' +
                   'Inicia uma canalização de alvo em que sua potência, após aferida, é dobrada, assim como seu custo de persistência, se existente.\n\n' +
@@ -1319,7 +1319,7 @@ import * as m from '../../../../modules.js';
                   'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.',
                 effects:
                   'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ser polar e de uma senda de dono.\n\n' +
-                  'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de mana igual à potência prevista para a magia de alvo.\n\n' +
+                  'Dono inicia uma canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de mana igual à potência prevista para a magia de alvo.\n\n' +
                   'Concluída a canalização de dono, esta magia é findada.'
               };
             case 'strengthness':

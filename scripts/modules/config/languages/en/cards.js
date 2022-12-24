@@ -1170,28 +1170,28 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shape',
                 epigraph:
-                  'The mana employed by other paths is nothing more than a derivation of that from Metoth, which is in its crude state.',
+                  'The mana employed by other paths is nothing more than a derivation of that from Metoth, which is in its raw state.',
                 effects:
                   'Target must be owner, who chooses 1 of their paths other than Metoth.\n\n' +
                   'When [used/sustained], restores 1 mana point of the path chosen by owner.\n\n' +
-                  'This spell is disused as soon as the current mana of the chosen path equals its base mana.'
+                  'This spell is disused once the current mana of the chosen path equals its base mana.'
               };
             case 'orchestrate':
               return {
                 title: 'Orchestrate',
                 epigraph:
-                  'Although sensing, expelling and absorbing mana are elementary skills for metothes, they generally need a lot of practice until they can make use of mana directly in its free state.',
+                  'Although sensing, expelling, and absorbing mana are elementary skills for metothes, in general they need a lot of practice until they can make use of mana directly in its free state.',
                 effects:
-                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; be of Metoth. In addition, owner\'s card slot must have mana.\n\n' +
+                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost; from Metoth. In addition, owner\'s card slot must have mana.\n\n' +
                   'Starts a channeling of target in which owner can assign to its mana cost the mana in their card slot, exclusively or inclusively and under a final value of up to their base Metoth mana.'
               };
             case 'weave':
               return {
                 title: 'Weave',
                 epigraph:
-                  'When the mana of two channelers is linked, both can partially use the other\'s mana, usually in order to channel spells that demand more magical energy than they would have alone.',
+                  'When the mana of two channelers is linked, both can partially use the other\'s mana, usually in order to channel spells that require more magical energy than they would have alone.',
                 effects:
-                  'When defining mana [gains/costs] of owner or target, if up to half of the process is possible for the other, the maximum of that portion – rounded down – is directed to them.\n\n' +
+                  'When setting mana [gains/costs] of owner or target, if up to half of the process applies to the other, the maximum of that portion – rounded down – is transferred to them.\n\n' +
                   'For spells to which this effect is applied, the total mana spent is the one used by other mechanics, such as potency or usage cost.\n\n' +
                   'This spell is disused if [owner/target] is inactive or projected.'
               };
@@ -1199,57 +1199,57 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Burn',
                 epigraph:
-                  'Experienced metothes are able to use crude mana in place of polished mana. However, this is an extremely exhausting process, to the point of being fatal if repeated in a short period of time.',
+                  'Experienced metothes are able to use raw mana in place of polished mana. However, this is an extremely grueling process, to the point of being fatal if repeated in a short period of time.',
                 effects:
-                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; be of an owner\'s path other than Metoth.\n\n' +
-                  'Starts a channeling of target in which, after its path\'s mana runs out, owner can assign to its mana cost their Metoth mana, under a final value of up to their base Metoth mana.\n\n' +
+                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost; from an owner\'s path other than Metoth.\n\n' +
+                  'Starts a channeling of target in which, once its path\'s mana has run out, owner can assign to its mana cost their Metoth mana, under a final value of up to their base Metoth mana.\n\n' +
                   'Once the channeling of target is finished, this spell is ended.'
               };
             case 'attract':
               return {
                 title: 'Attract',
                 epigraph:
-                  'In the wild, the free mana is clustered in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
+                  'In nature, free mana is concentrated in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
-                  'If its range allows, any magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to the one targeted by this spell: changes its target to that of this spell, if it is a card slot; is negated, otherwise.\n\n' +
-                  'In addition, until target reaches its attachable mana limit, the mana in its adjacent card slots – from left to right and then from top to bottom – is irreversibly moved to it.'
+                  'If its range allows, every magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to this spell\'s target: changes the target to that of this spell, if it is a card slot; is negated, otherwise.\n\n' +
+                  'In addition, until target reaches its attachable mana limit, the mana in card slots adjacent to it – from left to right and then from top to bottom – is transferred to it.'
               };
             case 'wither':
               return {
                 title: 'Wither',
                 epigraph:
-                  'A magically barren place inhibits magical manifestations within its perimeter. Channelers know when they are in such a place by the difficulty they have in sensing there their own mana.',
+                  'A magically barren place inhibits magical manifestations within its perimeter. Channelers know when they are in such a place by the difficulty they have in sensing their own mana there.',
                 effects:
-                  'In target: actions “channel” and “sustain” are disabled and, if in progress, prevented; all mana attached to it is removed.\n\n' +
-                  'In addition, this spell disables the effect of spells that meet all of these conditions: are not shots; do not have a potency greater than twice that of this spell; are directed to target, its occupants, or these occupants\' attachments.'
+                  'In target: the “channel” and “sustain” actions are disabled and, if in progress, prevented; all mana attached to it is removed.\n\n' +
+                  'In addition, this spell disables the effect of spells that meet all of these conditions: are not shots; do not have a potency greater than twice that of this spell; are directed to target, its occupants, or the occupants\' attachments.'
               };
             case 'poke':
               return {
                 title: 'Poke',
                 epigraph:
-                  'Although this is usually just an annoying way to get attention, a mental poke is often enough to break the concentration required to channel.',
+                  'Although this is usually just an annoying way to get attention, a mental poke is often enough to break the concentration required for channeling.',
                 effects:
                   'Target must be occupied with "channel" or "sustain".\n\n' +
                   'Prevents target\'s action.\n\n' +
-                  'When used, the opponent can spend 1 incontestable fate point to negate the effect of this spell.'
+                  'When used, the opponent can spend 1 incontestable fate point to negate this spell\'s effect.'
               };
             case 'tear':
               return {
                 title: 'Tear',
                 epigraph:
-                  'Anything woven by magic can be teared apart if a force as potent as that which splices the threads is applied.',
+                  'Anything woven by magic can be torn apart if a force as potent as that which splices the threads is applied.',
                 effects:
-                  'Target must be a spell in use, and persistent or permanent.\n\n' +
-                  'Withdraws target. You can spend 1 incontestable fate point to, instead, have target be ended.\n\n' +
+                  'Target must be a [persistent/permanent] spell in use.\n\n' +
+                  'Withdraws target. You can spend 1 incontestable fate point to have target be ended instead.\n\n' +
                   'This spell\'s minimum mana cost is equal to target\'s current potency.'
               };
             case 'freeze':
               return {
                 title: 'Freeze',
                 epigraph:
-                  'Even when a channeler has enough power to confront mighty spells, sometimes the channeler just need them to be silent for a while.',
+                  'Even when a channeler has enough power to confront mighty spells, sometimes the channeler just needs them to be silent for a while.',
                 effects:
-                  'Target must be a spell in use, and persistent or permanent.\n\n' +
+                  'Target must be a [persistent/permanent] spell in use.\n\n' +
                   'Disables target\'s effects, but prevents its current potency from being reduced by its persistence cost, if any.\n\n' +
                   'This spell can persist for up to 2 turns, and its minimum mana cost is equal to 1/3 of target\'s current potency.'
               };
@@ -1267,51 +1267,51 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Consume',
                 epigraph:
-                  'The spiritual energy can become mana, at the expense of the bearer\'s absorption. However, their consciousness is not immediately gone, and until that occurs it may have some control over the absorber.',
+                  'Spiritual energy is convertible into mana, at the cost of the spirit\'s absorption. However, the spirit\'s consciousness lingers for a while, and can exert a certain amount of control over the absorber.',
                 effects:
                   'Target must be a spirit or tulpa, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
                   'Owner restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
-                  'If target is a spirit, in case you then do not spend 1 contestable fate point owner becomes reprepared and possessed.'
+                  'If target is a spirit, then in case you do not spend 1 contestable fate point owner becomes reprepared and possessed.'
               };
             case 'scavenge':
               return {
                 title: 'Scavenge',
                 epigraph:
-                  'Sometimes, finished spells leave residual mana in their environment. This mana is more subtle and volatile than ordinary free mana, but can be reused by channelers capable of sensing it.',
+                  'Finished spells sometimes leave residual mana in their environment. This residue is more subtle and volatile than ordinary free mana, but can be reused by channelers capable of sensing it.',
                 effects:
-                  'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost end.\n\n' +
-                  'When [used/sustained], restores 4 Metoth mana points of owner.\n\n' +
-                  'This spell is disused as soon as owner\'s current Metoth mana equals its base mana.'
+                  'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost\'s end.\n\n' +
+                  'When [used/sustained], owner restores 4 Metoth mana points.\n\n' +
+                  'This spell is disused once owner\'s current Metoth mana equals its base mana.'
               };
             case 'quicken':
               return {
                 title: 'Quicken',
                 epigraph:
-                  'Channelers well versed in the knowledge of spellcasting can use their mana to reduce the time of their channelings.',
+                  'Channelers who have mastered the channeling process are able to use their mana to quicken their spells\' channeling.',
                 effects:
-                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; have channeling flow cost.\n\n' +
+                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost; with channeling flow cost.\n\n' +
                   'Starts a channeling of target in which its flow cost is reduced by 1.\n\n' +
-                  'This spell\'s mana cost is: equal to half the mana cost for channeling target; spent at the same time as target\'s mana cost.'
+                  'This spell\'s mana cost is: equal to half that for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'extend':
               return {
                 title: 'Extend',
                 epigraph:
-                  'Channelers well versed in the knowledge of spellcasting can use their mana to extend the range of their channelings.',
+                  'Channelers who have mastered the channeling process are able to use their mana to extend their spells\' range.',
                 effects:
-                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; have a range between R1 and R4.\n\n' +
+                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost; with a range between R1 and R4.\n\n' +
                   'Starts a channeling of target in which its range increases by 1.\n\n' +
-                  'This spell\'s mana cost is: equal to half the mana cost for channeling target; spent at the same time as target\'s mana cost.'
+                  'This spell\'s mana cost is: equal to half that for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'empower':
               return {
                 title: 'Empower',
                 epigraph:
-                  'Channelers well versed in the knowledge of spellcasting can channel potent spells using less mana than usual.',
+                  'Channelers who have mastered the channeling process are able to channel potent spells using less mana than usual.',
                 effects:
-                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost.\n\n' +
+                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost.\n\n' +
                   'Starts a channeling of target in which its potency, once set, is doubled, as well as its persistence cost, if any.\n\n' +
-                  'This spell\'s mana cost is: equal to half the mana cost for channeling target; spent at the same time as target\'s mana cost.'
+                  'This spell\'s mana cost is: equal to half that for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'reflect':
               return {
@@ -1319,8 +1319,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Spell poles are like coin faces: both can be seen if you switch the perspective.',
                 effects:
-                  'Target must be occupied with "channel", whose targeted spell must be polar and of an owner\'s path.\n\n' +
-                  'Owner starts the channeling of the spell opposite to that being channeled by target, through their Metoth mana and under a mana cost equal to the predicted potency of target\'s spell.\n\n' +
+                  'Target must be occupied with "channel", whose targeted spell must be polar and from an owner\'s path.\n\n' +
+                  'Owner starts a channeling of the spell opposite to that being channeled by target, via their Metoth mana and under a mana cost equal to the predicted potency of target\'s spell.\n\n' +
                   'Once the channeling of owner is finished, this spell is ended.'
               };
             case 'strengthness':
@@ -1534,7 +1534,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When used for warfare, the residual mana in an environment is commonly gathered into an orb of energy, driven by its channeler\'s will, and meant to explode after they stop stabilizing it.',
                 effects:
-                  'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost end.\n\n' +
+                  'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost\'s end.\n\n' +
                   'When used, generates 1 attack of 1 point and 4 mana damage points. Each sustaining adds 1 point to this attack.\n\n' +
                   'When disused, the attack is shot at occupants: of target, if this spell was not prevented; of owner\'s card slot, otherwise.'
               };
