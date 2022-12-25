@@ -1355,7 +1355,7 @@ import * as m from '../../../../modules.js';
                   'Antigamente, era comum a gladiadores enfrentarem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, tinham uma altura equivalente a de 2 humanos adultos.',
                 effects:
                   'O tamanho de alvo deve ser menor que grande.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior que o atual, sofrendo no processo os ajustes relativos a mudanças de tamanho.\n\n' +
                   'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
               };
             case 'pain-twist':
@@ -1399,10 +1399,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Encolhimento',
                 epigraph:
-                  'Algumas cidades humanas usam em labutas orques, trazidos por expedições a terras selvagens. Lá, é comum que punições a um orque sejam aplicadas com ele encolhido, para reduzir o impacto de sua reação.',
+                  'Algumas cidades humanas usam em labutas orques, trazidos por expedições a terras selvagens. Lá, é comum que punições a um orque sejam aplicadas com ele encolhido, para atenuar o impacto de sua reação.',
                 effects:
                   'O tamanho de alvo deve ser maior que pequeno.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos a mudanças de tamanho.\n\n' +
                   'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
               };
             case 'barkskin':
@@ -1432,7 +1432,7 @@ import * as m from '../../../../modules.js';
                   'Aos poucos, sua pele adquiriu uma cor cinza-crômio, e se tornou granulosa e rija. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.',
                 effects:
                   'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 5 contra corte; 8 contra perfuração; 3 contra fogo.\n\n' +
-                  'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
+                  'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado caso um ataque lhe inflija um dano físico maior que metade de sua vida base.\n\n' +
                   'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".'
               };
             case 'restoration':

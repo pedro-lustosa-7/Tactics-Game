@@ -1327,9 +1327,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Strengthness',
                 epigraph:
-                  'After the strength of that maceman was amplified, the opponent\'s armor could not absorb very well the next impact from his gada, which, hitting his abdomen, left him nauseated.',
+                  'After that maceman\'s strength was magnified, his opponent\'s armor could not absorb very well his gada\'s next impact, which, hitting the abdomen, left the opponent nauseated.',
                 effects:
-                  'Target must not have the maximum number of strengthened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of strengthened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 weakened marker; otherwise, gains 1 strengthened marker.'
               };
             case 'regeneration':
@@ -1345,15 +1345,15 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Body Cleansing',
                 epigraph:
-                  'Enothe healers often accompany armies in war operations, safeguarding the health of their officers against illnesses of mundane or magical origin.',
+                  'Enothe healers often accompany armies on war operations, safeguarding the health of their officers against maladies of mundane or magical origin.',
                 effects:
-                  'Removes from target the conditions "weakened", "unlivened", "diseased" and "possessed", and prevents target from gaining them.'
+                  'Removes from target the "weakened", "unlivened", "diseased", and "possessed" conditions, and prevents target from gaining them.'
               };
             case 'growth':
               return {
                 title: 'Growth',
                 epigraph:
-                  'In the past, it was common for gladiators to face dire bears in the arena. These were bears with magically increased size; on four legs, they had a height equivalent to that of 2 adult humans.',
+                  'In the old days, it was common for gladiators to face dire bears in the arena. These were bears with magically increased size; on four legs, they had a height equivalent to that of 2 adult humans.',
                 effects:
                   'Target\'s size must be smaller than large.\n\n' +
                   'Target and their attachments with size change it to the one immediately larger than the current one, undergoing in the process the adjustments related to size changes.\n\n' +
@@ -1365,8 +1365,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
-                  'Owner chooses 2 distinct targets, inclusively.\n\n' +
-                  'The first target transfers their bloodied markers and physical damage so far suffered in the current combat to the second, which is withdrawn if that damage exceeds their current health.\n\n' +
+                  'Owner chooses 2 different targets, inclusively.\n\n' +
+                  'The first target transfers their bloodied markers and physical damage so far suffered in the current combat to the second, which is withdrawn if this damage exceeds their current health.\n\n' +
                   'When used, if owner is not the second target, the opponent can spend 1 contestable fate point to make them be.'
               };
             case 'weakness':
@@ -1375,14 +1375,14 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Afflicted by a spell that weakened his body, the warrior could not resist the poison of the arrow in his arm, which asphyxiated him in a short time.',
                 effects:
-                  'Target must not have the maximum number of weakened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of weakened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 strengthened marker; otherwise, gains 1 weakened marker.'
               };
             case 'decay':
               return {
                 title: 'Decay',
                 epigraph:
-                  'Gloriously equipped, our champion won all his battles, until the one in which a villainous channeler was in the audience. That night, his entire body necrotized, and left us with a dying man in agony.',
+                  'Gloriously equipped, our champion won all his battles, until the one in which a villainous channeler was in the audience. That night, his entire body necrosed, and left us with a dying man in agony.',
                 effects:
                   'In post-combats, target loses a percentage of their base health, equal to 55% minus 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
                   'The percentage of health to be lost is adjusted to 90% if it exceeds this value.'
@@ -1391,7 +1391,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Heartstop',
                 epigraph:
-                  'After my infiltration into the camp, the captain, shortly after I spotted him, was stricken with a fatal cardiac arrest. His subordinates thought it was a death of natural causes.',
+                  'After my infiltration of the camp, the captain, shortly after I spotted him, was stricken with a fatal cardiac arrest. His subordinates thought it was a death of natural causes.',
                 effects:
                   'Withdraws target.\n\n' +
                   'This spell\'s minimum mana cost is equal to target\'s stamina.'
@@ -1400,7 +1400,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shrinkage',
                 epigraph:
-                  'Some human cities use in their toils orcs, brought by expeditions to wildlands. There, it is common for punishments to be applied to an orc while they are shrunk, to soften their reactiveness.',
+                  'Some human cities use in their toils orcs, brought by expeditions to wildlands. There, it is common for punishment to be meted out to an orc while they are shrunk, to soften their reaction.',
                 effects:
                   'Target\'s size must be larger than small.\n\n' +
                   'Target and their attachments with size change it to the one immediately smaller than the current one, undergoing in the process the adjustments related to size changes.\n\n' +
@@ -1410,7 +1410,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Barkskin',
                 epigraph:
-                  'Gradually, his skin took on a dark brown color, and became wrinkly and dry. At the end of the transformation, it resembled the bark of a tree.',
+                  'Gradually, her skin took on a dark brown color, and became wrinkled and dry. At the end of the transformation, it resembled the bark of a tree.',
                 effects:
                   'When lower, target changes their natural resistances to: 3 against blunt; 3 against slash; 3 against pierce.\n\n' +
                   'In addition, target\'s natural conductivity becomes 0, and the total fire damage they suffer is doubled before it is inflicted.\n\n' +
@@ -1420,20 +1420,20 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ironskin',
                 epigraph:
-                  'Gradually, his skin took on a silver-gray color, and became smooth and hard. At the end of the transformation, his body seemed to be made of iron.',
+                  'Gradually, her skin took on a silver-gray color, and became smooth and hard. At the end of the transformation, her body seemed to be made of iron.',
                 effects:
                   'When lower, target changes their natural resistances to: 2 against blunt; 8 against slash; 5 against pierce.\n\n' +
-                  'In addition, target\'s natural conductivity becomes 3, and their garment\'s fire resistances are halved, rounded down.\n\n' +
+                  'In addition, target\'s natural conductivity becomes 3, and their garments\' fire resistances are halved, rounded down.\n\n' +
                   'This spell clashes with "Barkskin" and "Stoneskin".'
               };
             case 'stoneskin':
               return {
                 title: 'Stoneskin',
                 epigraph:
-                  'Gradually, his skin took on a chrome-gray color, and became grainy and stiff. At the end of the transformation, his body looked more like a granite sculpture.',
+                  'Gradually, her skin took on a chrome-gray color, and became grainy and stiff. At the end of the transformation, her body looked more like a granite sculpture.',
                 effects:
                   'When lower, target changes their natural resistances to: 4 against blunt; 5 against slash; 8 against pierce; 3 against fire.\n\n' +
-                  'In addition, target gains 2 penalty points on melee maneuvers, and is withdrawn when, in an attack, they suffer a physical damage greater than half their base health.\n\n' +
+                  'In addition, target gains 2 penalty points on melee maneuvers, and is withdrawn if an attack inflicts on them physical damage greater than half their base health.\n\n' +
                   'This spell clashes with "Barkskin" and "Ironskin".'
               };
             case 'restoration':
@@ -1708,7 +1708,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The vivacity of spirit is reflected in a strong mental grounding, and in a willingness to perform every act with promptness.',
                 effects:
-                  'Target must not have the maximum number of enlivened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of enlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 unlivened marker; otherwise, gains 1 enlivened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1718,7 +1718,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The magic of vothes is usually the best motivational resource for making soldiers eager to fight to the death.',
                 effects:
-                  'Target must not have the maximum number of emboldened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of emboldened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 emboldened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1748,7 +1748,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Life is futile, and I know that you feel the burden of yours on your shoulders. But you don\'t have to keep dragging it on; let go of that fight, for you will only reach peace by going after your rest.',
                 effects:
-                  'Target must not have the maximum number of unlivened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of unlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1758,7 +1758,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Love and pity do you no good when your goal is to eliminate the enemy. If you are not striving for this, you are not working in your fullest potential.',
                 effects:
-                  'Target must not have the maximum number of enraged markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of enraged markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 enraged marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
