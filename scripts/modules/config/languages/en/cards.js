@@ -1450,7 +1450,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ruination',
                 epigraph:
-                  'Enothes can easily ruin an object by altering its molecular structure – making it, for example, more brittle or soft.',
+                  'Enothes can easily ruin an object by changing its molecular structure – making it, for example, more brittle or soft.',
                 effects:
                   'Target must be a mundane item in use.\n\n' +
                   'Withdraws target.\n\n' +
@@ -1460,20 +1460,20 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Withering Slash',
                 epigraph:
-                  'After the channeler returned the sword to me, I felt a sinister energy emanating from it. When I touched its edge on a log, the touched area corroded until, in a few seconds, it formed a deep groove.',
+                  'After the channeler handed me back the sword, I felt a sinister energy emanating from it. When I touched its edge on a log, the touched area corroded until, in a few seconds, a deep groove formed.',
                 effects:
                   'Target must be able to attack with "cut".\n\n' +
-                  'When target inflicts damage with "cut": the defender is withdrawn or, if the attack would already remove them, is ended; this spell is disused.\n\n' +
-                  'The opponent can spend 1 incontestable fate point to, instead of removing its defender, target\'s "cut" attack damage be a critical.'
+                  'When target inflicts damage with "cut": the receiver is withdrawn, or – if the damage would already remove them – is ended; this spell is disused.\n\n' +
+                  'The opponent can spend 1 incontestable fate point for this attack to deal critical damage instead of removing its receiver.'
               };
             case 'fierce-shot':
               return {
                 title: 'Fierce Shot',
                 epigraph:
-                  'As it traveled through the air, the arrow gained speed. When it hit the soldier, it went through his body as if he were without any armor, and only lost strength hundreds of meters later.',
+                  'As it traveled through the air, the arrow gained speed. When it hit the soldier, it went through his body as if he had no armor, and only lost power hundreds of meters later.',
                 effects:
                   'Target must be able to attack with "shoot".\n\n' +
-                  'The next attack "shoot" from target: adds to its penetration points the extent of its effective range; automatically has a critical damage if its effective range is greater than R2.\n\n' +
+                  'Target\'s next "shoot" attack: adds to its penetration points the extent of its effective range; automatically deals critical damage if its effective range is greater than R2.\n\n' +
                   'This spell is disused after target has attacked with "shoot".'
               };
             case 'sanctuary':
@@ -1488,7 +1488,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Abiosphere',
                 epigraph:
-                  'Unbeknown to the occupants, the cantonment had been enveloped in a magical sphere hostile to life. All vitality there was gradually sucked out, and whoever didn\'t get out in time was taken by illness.',
+                  'Unbeknown to the occupants, the cantonment had been enveloped in a magical sphere hostile to life. All vitality there was slowly sucked out, and those who did not leave in time were taken by illness.',
                 effects:
                   'In pre-combats, biotic beings in the opponent\'s field grid gain 1 diseased marker per battle turn ended since this spell came into its current use.'
               };
@@ -1496,10 +1496,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Hypergravity',
                 epigraph:
-                  'I felt a strong pressure against my body, and each new step took more of my effort. All around me, some were struggling to stand, and others were collapsing under the weight of their armor.',
+                  'I felt a strong pressure against my body, and each new step took more of my effort. All around me, some were struggling to stand, and others were falling over due to the weight of their armor.',
                 effects:
-                  'For everyone in the field: removes "levitated" condition, and prevents its acquisition; sets agility to 3, when above this value; doubles the weight score from items. ' +
-                  'For weight counts adjusted above the limit, removes embedded items and suspends external ones, under this precedence: external, embedded; heavy, medium; implement, garment, weapon.\n\n' +
+                  'For everyone in the field: removes "levitated" condition, and prevents its acquisition; sets agility to 3, when above this value; doubles the weight score of items. ' +
+                  'When weight counts are adjusted beyond the limit, removes embedded items and suspends external ones, under this precedence: external, embedded; heavy, medium; implement, garment, weapon.\n\n' +
                   'This spell clashes with "Hypogravity".'
               };
             case 'hypogravity':

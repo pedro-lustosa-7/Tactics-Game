@@ -1462,8 +1462,8 @@ import * as m from '../../../../modules.js';
                   'Após o canalizador me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.',
                 effects:
                   'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-                  'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se o ataque já o removeria, findado; esta magia é desusada.\n\n' +
-                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu defensor, o dano do ataque "cortar" de alvo seja um crítico.'
+                  'Tendo alvo infligido dano com "cortar": o receptor é afastado ou – se o dano já o removeria – findado; esta magia é desusada.\n\n' +
+                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu receptor, o dano do ataque "cortar" de alvo seja um crítico.'
               };
             case 'fierce-shot':
               return {
