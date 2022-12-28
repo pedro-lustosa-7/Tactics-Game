@@ -1523,7 +1523,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Armadura Arcana',
                 epigraph:
-                  'Fui envolvido por uma aura azul e cintilante. Embora ela não me protegeria da arremetida de uma espada, sabia que dissiparia bem qualquer disparo mânico que a atingisse.',
+                  'Fui envolvido por uma aura azul e cintilante. Ela não me protegeria da arremetida de uma espada, mas sabia que dissiparia bem qualquer disparo mânico que a atingisse.',
                 effects:
                   'Concede a alvo 4 pontos de resistência natural contra mana.'
               };
@@ -1545,7 +1545,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Dono deve estar em sua grade do campo. Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
                   'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: disparos mágicos; as ações "atacar", "mover", "engajar", "interceptar" e "desengajar"; posicionamentos de ajuste.'
-              }
+              };
             case 'voltaic-outburst':
               return {
                 title: 'Erupção Voltaica',
@@ -1555,7 +1555,7 @@ import * as m from '../../../../modules.js';
                   'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
                   'Ao ser usada, gera 1 ataque de 6 pontos e 1 ponto de dano de choque. Cada sustentação aumenta esse dano em 1 ponto.\n\n' +
                   'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade.'
-              }
+              };
             case 'charged-aura':
               return {
                 title: 'Aura Eletrificante',
@@ -1564,7 +1564,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em paradas de combate próximo com alvo lançadas por ataques de alcance inferior a M5, após a atribuição de seus pontos de ataque seu outro participante sofre 1 ataque de 1 ponto e dano de choque igual aos pontos de ataque da parada menos 2.\n\n' +
                   'Caso o dano desta magia atordoe seu alvo, a parada de combate é concluída e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos os pontos de ataque são infligidos.'
-              }
+              };
             case 'thunder-strike':
               return {
                 title: 'Relâmpago',
@@ -1573,7 +1573,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo com a maior condutividade, ou, dentre estes, contra o primeiro que ocupou alvo.\n\n' +
                   'Caso a condutividade do alvo desse ataque: seja 0, ele é negado; seja 1, seu jogador pode gastar 1 ponto de destino incontestável para o negar.'
-              }
+              };
             case 'thunderstorm':
               return {
                 title: 'Trovoada',
@@ -1582,7 +1582,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Ao ser usada, esta magia reproduz o efeito de "Relâmpago", com a diferença de que seu ataque tem 5 pontos e 6 pontos de dano de choque.\n\n' +
                   'Cada sustentação repete essa reprodução, mas dono pode diferir a casa alvo.'
-              }
+              };
             case 'whirlwind':
               return {
                 title: 'Redemoinho',
@@ -1591,7 +1591,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Os ocupantes de alvo se esgotam, e podes mover cada um para [zonas de engajamento/casas desocupadas de seu jogador] que sejam abarcadas por um alcance de escopo R e extensão máxima igual ao mana gasto com a canalização desta magia menos 1.\n\n' +
                   'Por ocupante de alvo que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
-              }
+              };
             case 'air-cocoon':
               return {
                 title: 'Casulo Eólico',
@@ -1599,7 +1599,7 @@ import * as m from '../../../../modules.js';
                   'Fortes correntes de ar o cercaram, e o envolveram em uma esfera quase palpável. Essa esfera acompanhava seus passos – como se orbitasse seu corpo –, e defletia com facilidade flechas que chegavam.',
                 effects:
                   'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
-              }
+              };
             case 'miasma':
               return {
                 title: 'Miasma',
@@ -1607,7 +1607,7 @@ import * as m from '../../../../modules.js';
                   'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas percebe que há algo de errado com o ar que respira quando é tarde demais.',
                 effects:
                   'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos durante os que estiverem em alvo.'
-              }
+              };
             case 'auspicious-winds':
               return {
                 title: 'Ventos Auspiciosos',
@@ -1616,7 +1616,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Durante o uso desta magia: o alcance dos ataques "disparar" de tuas tropas aumenta em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
                   'Esta magia disputa com qualquer magia de mesmo título, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.'
-              }
+              };
             case 'flaming-darts':
               return {
                 title: 'Dardos Flamejantes',
@@ -1625,7 +1625,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Por ponto de mana gasto com a canalização desta magia, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
                   'Dono, então, dispara cada ataque contra um alvo discreto, mas não necessariamente distinto.'
-              }
+              };
             case 'fire-ring':
               return {
                 title: 'Anel Ígneo',
@@ -1634,7 +1634,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Entre alvo e outros entes físicos, desabilita dos não levitados a ação “atacar”.\n\n' +
                   'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem acionar essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
-              }
+              };
             case 'fireball':
               return {
                 title: 'Bola de Fogo',
@@ -1643,7 +1643,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, a esse disparo é adicionada a extensão do alcance efetivo desta magia.\n\n' +
                   'Podes gastar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.'
-              }
+              };
             case 'fiery-rain':
               return {
                 title: 'Chuva Incandescente',
@@ -1653,7 +1653,7 @@ import * as m from '../../../../modules.js';
                   'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
                   'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
                   'Esta magia disputa com qualquer magia de mesmo título.'
-              }
+              };
             case 'earth-grip':
               return {
                 title: 'Aperto da Terra',
@@ -1662,7 +1662,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ser uma salamandra, e esta magia não surte efeito caso ele esteja levitado.\n\n' +
                   'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".'
-              }
+              };
             case 'earth-den':
               return {
                 title: 'Reduto Telúrico',
@@ -1671,7 +1671,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser dono e estar na retaguarda.\n\n' +
                   'Em batalhas, alvo: é considerado um ente astral ante posicionamentos de ajuste; não pode ser o alvo direto de [ações/efeitos]; não é afetado por ataques; apenas pode acionar "canalizar" – em que apenas pode mirar magias cujo alvo direto seja nulo ou uma magia –, "sustentar", "convocar", "manejar", "recuar" e "abortar".'
-              }
+              };
             case 'fissure':
               return {
                 title: 'Fissura',
@@ -1681,7 +1681,7 @@ import * as m from '../../../../modules.js';
                   'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
                   'Se puder, alvo gasta 2 pontos de agilidade; do contrário, é afastado.\n\n' +
                   'Podes gastar 1 ponto de destino contestável para que, em vez disso, alvo seja afastado caso esteja esgotado.'
-              }
+              };
             case 'earthquake':
               return {
                 title: 'Terremoto',
@@ -1690,7 +1690,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
                   'Esta magia disputa com qualquer magia de mesmo título.'
-              }
+              };
             case 'telepathy':
               return {
                 title: 'Telepatia',
@@ -1700,7 +1700,7 @@ import * as m from '../../../../modules.js';
                   'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
                   'Durante o uso desta magia, toda ação dedicada escolhida para alvo acionar é declarada a ti, e leva 2 segmentos para se iniciar.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'liveliness':
               return {
                 title: 'Alento',
@@ -1710,7 +1710,7 @@ import * as m from '../../../../modules.js';
                   'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'bravery':
               return {
                 title: 'Bravura',
@@ -1720,7 +1720,7 @@ import * as m from '../../../../modules.js';
                   'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'awe':
               return {
                 title: 'Admiração',
@@ -1730,7 +1730,7 @@ import * as m from '../../../../modules.js';
                   'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
                   'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
                   'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'inspiration':
               return {
                 title: 'Inspiração',
@@ -1740,7 +1740,7 @@ import * as m from '../../../../modules.js';
                   'Alvo deve estar esgotado.\n\n' +
                   'Quando a vontade de alvo for igual a no mínimo 10 menos a quantidade de sustentações desta magia em seu uso atual, ele se torna repreparado, e esta magia é desusada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'unliveliness':
               return {
                 title: 'Desalento',
@@ -1750,7 +1750,7 @@ import * as m from '../../../../modules.js';
                   'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'rage':
               return {
                 title: 'Fúria',
@@ -1760,7 +1760,7 @@ import * as m from '../../../../modules.js';
                   'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'fear':
               return {
                 title: 'Temor',
@@ -1770,7 +1770,7 @@ import * as m from '../../../../modules.js';
                   'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
                   'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
                   'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'submission':
               return {
                 title: 'Submissão',
@@ -1780,7 +1780,7 @@ import * as m from '../../../../modules.js';
                   'Aborta ações de alvo, e o ocupa durante o uso desta magia.\n\n' +
                   'Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, ele se torna apossado, e esta magia é desusada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
-              }
+              };
             case 'astral-projection':
               return {
                 title: 'Projeção Astral',
@@ -1789,7 +1789,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser dono.\n\n' +
                   'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.'
-              }
+              };
             case 'akashic-borrowing':
               return {
                 title: 'Empréstimo Akáshico',
@@ -1798,7 +1798,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Dono deve estar projetado.\n\n' +
                   'Dono inicia a canalização de qualquer magia do jogo – a tua escolha – a que atenda os requisitos para tal.'
-              }
+              };
             case 'cosmoenergy':
               return {
                 title: 'Cosmoenergia',
@@ -1808,7 +1808,7 @@ import * as m from '../../../../modules.js';
                   'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
                   'Ao ser [usada/sustentada], alvo restaura 2 pontos de energia.\n\n' +
                   'Esta magia é uma ação parcial, e é desusada após restaurar ao todo uma quantidade de energia igual à metade do mana base de dono em Voth.'
-              }
+              };
             case 'body-takeover':
               return {
                 title: 'Usurpação Corporal',
@@ -1818,7 +1818,7 @@ import * as m from '../../../../modules.js';
                   'Dono deve estar projetado.\n\n' +
                   'Esta magia é como a ação "possuir", com estas diferenças: a energia gasta para a usar é igual ao mana atribuído; ao ser usada, alvo ocupa a casa de dono, que é suspenso e inativável durante seu uso; alvo se torna apossado também em pré-combates.\n\n' +
                   'O custo de mana mínimo desta magia é igual ao vigor de alvo.'
-              }
+              };
             case 'nature-call':
               return {
                 title: 'Chamado Silvestre',
@@ -1826,7 +1826,7 @@ import * as m from '../../../../modules.js';
                   'O santuário fora encantado para ser guardado por lobos de sua floresta. Quem peregrinava até lá encontrava uma alcateia assentada, que, porém, apenas era hostil a ladrões, vândalos, caçadores e afins.',
                 effects:
                   'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.'
-              }
+              };
             case 'celestial-appeal':
               return {
                 title: 'Apelo Celestial',
@@ -1836,7 +1836,7 @@ import * as m from '../../../../modules.js';
                   'Dono deve ter polaridade positiva em Voth.\n\n' +
                   'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem nenhum anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
                   'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.'
-              }
+              };
             case 'abyssal-evocation':
               return {
                 title: 'Evocação Abissal',
@@ -1845,7 +1845,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Dono deve ter polaridade negativa em Voth.\n\n' +
                   'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
-              }
+              };
             case 'macabre-communion':
               return {
                 title: 'Comunhão Macabra',
@@ -1854,7 +1854,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
                   'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de morto-vivo vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento a tua escolha.'
-              }
+              };
             case 'pyrotic-animation':
               return {
                 title: 'Animação Pirótica',
@@ -1864,7 +1864,7 @@ import * as m from '../../../../modules.js';
                   'Dono deve ter ao menos 1 nível em Powth.\n\n' +
                   'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Em adição, aos com também polaridade negativa em Voth é habilitada a opção "salamandra anilada". ' +
                   'As opções desta magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
-              }
+              };
             case 'the-champion':
               return {
                 title: 'O Campeão',
@@ -1874,7 +1874,7 @@ import * as m from '../../../../modules.js';
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Sendo aplicável a ti, atos [de/contra] alvo ou seus pertences usam pontos de destino automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
                   'O custo de mana mínimo desta magia aumenta em 2 por turno da batalha concluído, até ser igual a seu custo máximo.'
-              }
+              };
             case 'the-seeker':
               return {
                 title: 'O Aspirante',
@@ -1884,7 +1884,7 @@ import * as m from '../../../../modules.js';
                   'Em pré-combates, se alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo adversário para o ser, até a inativação deste.\n\n' +
                   'Sendo aplicável a ti, atos de alvo contra o aspirado ou seus pertences usam pontos de destino automática e gratuitamente.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 4 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 2.'
-              }
+              };
             case 'the-prey':
               return {
                 title: 'A Caça',
@@ -1893,7 +1893,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'O oponente não pode gastar pontos de destino para atos teus contra alvo ou seus pertences.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 4 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 2.'
-              }
+              };
             case 'the-ruler':
               return {
                 title: 'O Regente',
@@ -1903,7 +1903,7 @@ import * as m from '../../../../modules.js';
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por combate concluído em que alvo esteve sempre ativo, até ser igual a 2.'
-              }
+              };
             case 'the-hoard':
               return {
                 title: 'A Riqueza',
@@ -1912,7 +1912,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Converte para transitivos teus pontos de destino intransitivos atuais e futuros.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.'
-              }
+              };
             case 'the-idol':
               return {
                 title: 'O Ídolo',
@@ -1921,7 +1921,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em pré-combates, ganhas 1 ponto de destino intransitivo por relíquia tua que estiver ativa.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 4 por combate concluído em que ao menos 1 relíquia tua esteve sempre ativa, até ser igual a 4.'
-              }
+              };
             case 'the-host':
               return {
                 title: 'A Hóstia',
@@ -1930,7 +1930,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Ganhas 1 ponto de destino transitivo assim que um humanoide teu for afastado, de modo também retroativo.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por humanoide teu que seja afastado, até ser igual a 4.'
-              }
+              };
             case 'the-spring':
               return {
                 title: 'A Primavera',
@@ -1940,7 +1940,7 @@ import * as m from '../../../../modules.js';
                   'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
                   'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que gastes no combate atual, até ser igual a 3.'
-              }
+              };
             case 'the-winter':
               return {
                 title: 'O Inverno',
@@ -1950,7 +1950,7 @@ import * as m from '../../../../modules.js';
                   'O oponente não ganha mais pontos de destino.\n\n' +
                   'Esta magia disputa com "A Primavera", enquanto em uso pelo oponente.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o oponente gaste no combate atual, até ser igual a 3.'
-              }
+              };
             case 'the-chalice':
               return {
                 title: 'O Cálice',
@@ -1959,7 +1959,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em combates, imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação].\n\n' +
                   'O custo de mana mínimo desta magia diminui em 1 por 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação] em combates, até ser igual a 3.'
-              }
+              };
             case 'the-genie':
               return {
                 title: 'O Gênio',
@@ -1968,7 +1968,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para suspenderes 1 magia tua ativa ou afastada.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 3 por canalização concluída por ti em combates, até ser igual a 3.'
-              }
+              };
             case 'the-daeva':
               return {
                 title: 'O Daeva',
@@ -1977,7 +1977,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'O oponente gasta 1 ponto de destino incontestável ao usar qualquer magia em combates; caso não possa, sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 3 por canalização concluída pelo oponente em combates, até ser igual a 3.'
-              }
+              };
             case 'the-feast':
               return {
                 title: 'O Festim',
@@ -1987,7 +1987,7 @@ import * as m from '../../../../modules.js';
                   'Em paradas de destino, podes gastar 1 ponto de destino extra para negar uma contestação, em resposta a ela.\n\n' +
                   'Porém, se o oponente tiver uma magia de mesmo título em uso, ele pode, então, recontestar a parada, via outro ponto de destino.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por parada de destino resolvida em teu favor, até ser igual a 2.'
-              }
+              };
             case 'the-beast':
               return {
                 title: 'A Fera',
@@ -1996,7 +1996,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 vez por pós-combate, afastas 1 ente suspenso. O oponente pode gastar 1 ponto de destino contestável para negar esse ato.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.'
-              }
+              };
             case 'the-gate':
               return {
                 title: 'O Portão',
@@ -2005,7 +2005,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "mobilizar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por ação "mobilizar" ou "recuar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
-              }
+              };
             case 'the-castle':
               return {
                 title: 'O Castelo',
@@ -2014,7 +2014,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.'
-              }
+              };
             case 'the-prison':
               return {
                 title: 'O Cárcere',
@@ -2023,7 +2023,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "posicionar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por ação "posicionar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
-              }
+              };
             case 'the-plot':
               return {
                 title: 'O Enredo',
@@ -2032,7 +2032,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Quando maior, a potência desta magia substitui a potência de tuas magias permanentes em uso atuais e futuras.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.'
-              }
+              };
             case 'the-vision':
               return {
                 title: 'A Visão',
@@ -2042,7 +2042,7 @@ import * as m from '../../../../modules.js';
                   'Retrocede o combate atual em 5 segmentos, ou, na falta disso, até seu início.\n\n' +
                   'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados usos desta magia.\n\n' +
                   'Após usada, esta magia é findada.'
-              }
+              };
             case 'the-truce':
               return {
                 title: 'A Trégua',
@@ -2052,7 +2052,7 @@ import * as m from '../../../../modules.js';
                   'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e o mana em casas e ativos; reseta as estatísticas e equipamentos embutidos de cartas não removidas. ' +
                   'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
-              }
+              };
             case 'the-lure':
               return {
                 title: 'O Engodo',
@@ -2062,7 +2062,7 @@ import * as m from '../../../../modules.js';
                   'Em relação ao ocorrido nos últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e reseta suas estatísticas e equipamentos embutidos; reativa tuas magias afastadas. ' +
                   'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.'
-              }
+              };
             case 'the-end':
               return {
                 title: 'O Fim',
@@ -2072,7 +2072,7 @@ import * as m from '../../../../modules.js';
                   'Conclui a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
                   'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, um empate é computado.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 5 por turno da batalha concluído, até ser igual a 5.'
-              }
+              };
           }
         } )() );
 

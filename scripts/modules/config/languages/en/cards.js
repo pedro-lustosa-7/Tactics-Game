@@ -1515,7 +1515,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Magical Missile',
                 epigraph:
-                  'The powthe concentrated, and in a short time materialized with his mana blue, pointed projectiles. Propelled by his will, they flew over the battlefield until they plunged towards their targets.',
+                  'The powthe concentrated, and in a short time materialized with his mana blue, ogival projectiles. Driven by his will, they flew over the battlefield until they plunged into their targets.',
                 effects:
                   'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 mana damage points.\n\n' +
                   'Owner, then, shoots each attack at a discrete, but not necessarily distinct target.'
@@ -1524,7 +1524,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mage Armor',
                 epigraph:
-                  'I was enveloped in a blue, shimmering aura. Although it would not protect me from a sword strike, I knew that it would dissipate well any mana shot that hit it.',
+                  'I was enveloped in a shimmering, blue aura. It would not protect me from a sword strike, but I knew that it would dissipate well any shot of mana that hit it.',
                 effects:
                   'Grants target 4 points of natural mana resistance.'
               };
@@ -1532,7 +1532,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mana Disruption',
                 epigraph:
-                  'When used for warfare, the residual mana in an environment is commonly gathered into an orb of energy, driven by its channeler\'s will, and meant to explode after they stop stabilizing it.',
+                  'When used for warfare, the residual mana in an environment is typically gathered together into an orb of energy, driven by its channeler\'s will, and meant to explode after they cease to stabilize it.',
                 effects:
                   'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost\'s end.\n\n' +
                   'When used, generates 1 attack of 1 point and 4 mana damage points. Each sustaining adds 1 point to this attack.\n\n' +
@@ -1542,11 +1542,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Energy Wall',
                 epigraph:
-                  'As she circumambulated the camp, the powthe molded with her magic a wall of solid mana. It took an afternoon for this wall to surround the place, but it protected everyone there during the night.',
+                  'As she encircled the camp, the powthe molded with her magic a wall of solid mana. It took an afternoon before this wall surrounded the place, but it protected everyone there during the night.',
                 effects:
                   'Owner must be in their field grid. This spell affects all card slots: on owner\'s row, if it is B; on owner\'s grid, otherwise.\n\n' +
                   'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magical shots; the actions "attack", "move", "engage", "intercept" and "disengage"; adjustment placements.'
-              }
+              };
             case 'voltaic-outburst':
               return {
                 title: 'Voltaic Outburst',
@@ -1556,7 +1556,7 @@ import * as m from '../../../../modules.js';
                   'Target\'s card slot must have at least 1 other occupant, and both must have conductivity.\n\n' +
                   'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining increases this attack\'s damage by 1 point.\n\n' +
                   'When disused, if this spell was not prevented its attack is directed to target and all in their card slot with the highest conductivity.'
-              }
+              };
             case 'charged-aura':
               return {
                 title: 'Charged Aura',
@@ -1565,7 +1565,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In melee combat breaks with target initiated by attacks whose range is less than M5, after assigning its attack points its other participant suffers 1 attack of 1 point and shock damage equal to the combat break\'s attack points minus 2.\n\n' +
                   'If this spell\'s damage stuns its target, the combat break finishes and: if that target has initiated it, the attack is prevented; otherwise, all attack points are inflicted.'
-              }
+              };
             case 'thunder-strike':
               return {
                 title: 'Thunder Strike',
@@ -1574,7 +1574,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 attack of 5 points and 8 shock damage points is shot at the occupant of target with the highest conductivity, or, among these, at the first one who occupied target.\n\n' +
                   'If the conductivity of the target of this attack: is 0, the attack is negated; is 1, their player can spend 1 incontestable fate point to negate the attack.'
-              }
+              };
             case 'thunderstorm':
               return {
                 title: 'Thunderstorm',
@@ -1583,7 +1583,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'When used, this spell reproduces the effect of "Thunder Strike", with the difference that its attack has 5 points and 6 shock damage points.\n\n' +
                   'Each sustaining repeats this reproduction, but owner can differ the target card slot.'
-              }
+              };
             case 'whirlwind':
               return {
                 title: 'Whirlwind',
@@ -1592,7 +1592,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of R scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1.\n\n' +
                   'Per target\'s occupant you move, the opponent can spend 1 incontestable fate point to move another, under equal restrictions.'
-              }
+              };
             case 'air-cocoon':
               return {
                 title: 'Air Cocoon',
@@ -1600,7 +1600,7 @@ import * as m from '../../../../modules.js';
                   'Strong streams of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected incoming arrows.',
                 effects:
                   'During this spell\'s use, target cannot [attack with/be targeted by] "shoot" and "throw".'
-              }
+              };
             case 'miasma':
               return {
                 title: 'Miasma',
@@ -1608,7 +1608,7 @@ import * as m from '../../../../modules.js';
                   'Some describe it as exuding a faint putrid smell, but most only realize there is something wrong with the air they breathe when it is too late.',
                 effects:
                   'In combats, biotic beings gain 1 diseased marker at the end of every 5 segments during which they are in target.'
-              }
+              };
             case 'auspicious-winds':
               return {
                 title: 'Auspicious Winds',
@@ -1617,7 +1617,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'During this spell\'s use: the range of your troops\' "shoot" attacks increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
                   'This spell clashes with any spell of the same title, and withdraws "Miasma" cards in use of the opponent as soon as their current potency is equal to or less than this spell\'s usage cost.'
-              }
+              };
             case 'flaming-darts':
               return {
                 title: 'Flaming Darts',
@@ -1626,7 +1626,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 fire damage points.\n\n' +
                   'Owner, then, shoots each attack at a discrete, but not necessarily distinct target.'
-              }
+              };
             case 'fire-ring':
               return {
                 title: 'Fire Ring',
@@ -1635,7 +1635,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'If not levitated, disables for target the actions "retreat", "engage", "intercept" and "disengage". Between target and other physical beings, disables the action “attack” for those not levitated.\n\n' +
                   'Aside from ranged attacks, beings without will or with fire resistance can still commit these actions, after suffering 1 attack of 10 points and 2 fire damage points when they commit the first. Moreover, if that committer is target, this spell is disused.'
-              }
+              };
             case 'fireball':
               return {
                 title: 'Fireball',
@@ -1644,7 +1644,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to this shot.\n\n' +
                   'You can spend 1 contestable fate point to have this spell change its target to a physical being and its damage points to 8.'
-              }
+              };
             case 'fiery-rain':
               return {
                 title: 'Fiery Rain',
@@ -1654,7 +1654,7 @@ import * as m from '../../../../modules.js';
                   'When used, 1 attack of 6 points and 1 fire damage point is for 5 segments shot at all physical beings in the field.\n\n' +
                   'Each sustaining extends this spell\'s effect by 1 segment.\n\n' +
                   'This spell clashes with any spell of the same title.'
-              }
+              };
             case 'earth-grip':
               return {
                 title: 'Earth Grip',
@@ -1663,7 +1663,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not be a salamander, and this spell has no effect if they are levitated.\n\n' +
                   'Target cannot: spend their agility; become levitated; commit "engage", "intercept", "disengage", "relocate", "retreat" and – for melee attacks – "attack".'
-              }
+              };
             case 'earth-den':
               return {
                 title: 'Earth Den',
@@ -1672,7 +1672,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be owner and be in the rearguard.\n\n' +
                   'In battles, target: for adjustment placements, is regarded as an astral being; cannot be the direct target of [actions/effects]; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
-              }
+              };
             case 'fissure':
               return {
                 title: 'Fissure',
@@ -1682,7 +1682,7 @@ import * as m from '../../../../modules.js';
                   'This spell has no effect if target is levitated.\n\n' +
                   'If able, target spends 2 agility points; otherwise, they are withdrawn.\n\n' +
                   'You can spend 1 contestable fate point so that, instead, target is withdrawn if they are exhausted.'
-              }
+              };
             case 'earthquake':
               return {
                 title: 'Earthquake',
@@ -1691,7 +1691,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'During this spell\'s use, all physical beings in the field that are not levitated become incapacitated.\n\n' +
                   'This spell clashes with any spell of the same title.'
-              }
+              };
             case 'telepathy':
               return {
                 title: 'Telepathy',
@@ -1701,7 +1701,7 @@ import * as m from '../../../../modules.js';
                   'This spell has no effect while target\'s will is greater than owner\'s.\n\n' +
                   'During this spell\'s use, every dedicated action chosen for target to commit is declared to you, and takes 2 segments to start.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'liveliness':
               return {
                 title: 'Liveliness',
@@ -1711,7 +1711,7 @@ import * as m from '../../../../modules.js';
                   'Target must not have the maximum number of enlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 unlivened marker; otherwise, gains 1 enlivened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'bravery':
               return {
                 title: 'Bravery',
@@ -1721,7 +1721,7 @@ import * as m from '../../../../modules.js';
                   'Target must not have the maximum number of emboldened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 emboldened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'awe':
               return {
                 title: 'Awe',
@@ -1731,7 +1731,7 @@ import * as m from '../../../../modules.js';
                   'Target must not have the maximum number of awed markers.\n\n' +
                   'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
                   'This spells clashes with "Fear". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
-              }
+              };
             case 'inspiration':
               return {
                 title: 'Inspiration',
@@ -1741,7 +1741,7 @@ import * as m from '../../../../modules.js';
                   'Target must be exhausted.\n\n' +
                   'When target\'s will equals at least 10 minus this spell\'s sustaining quantity in its current use, they become reprepared, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'unliveliness':
               return {
                 title: 'Unliveliness',
@@ -1751,7 +1751,7 @@ import * as m from '../../../../modules.js';
                   'Target must not have the maximum number of unlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'rage':
               return {
                 title: 'Rage',
@@ -1761,7 +1761,7 @@ import * as m from '../../../../modules.js';
                   'Target must not have the maximum number of enraged markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 enraged marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'fear':
               return {
                 title: 'Fear',
@@ -1771,7 +1771,7 @@ import * as m from '../../../../modules.js';
                   'Target must not have the maximum number of feared markers.\n\n' +
                   'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
                   'This spells clashes with "Awe". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
-              }
+              };
             case 'submission':
               return {
                 title: 'Submission',
@@ -1781,7 +1781,7 @@ import * as m from '../../../../modules.js';
                   'Aborts target\'s actions, and occupies them during this spell\'s use.\n\n' +
                   'When target\'s will equals at most 1 plus this spell\'s sustaining quantity in its current use, they become possessed, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
-              }
+              };
             case 'astral-projection':
               return {
                 title: 'Astral Projection',
@@ -1790,7 +1790,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be owner.\n\n' +
                   'When sustained, this spell is disused, and owner becomes reprepared and projected.'
-              }
+              };
             case 'akashic-borrowing':
               return {
                 title: 'Akashic Borrowing',
@@ -1799,7 +1799,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Owner must be projected.\n\n' +
                   'Owner starts the channeling of any spell in the game – chosen by you – that they meet the requirements for.'
-              }
+              };
             case 'cosmoenergy':
               return {
                 title: 'Cosmoenergy',
@@ -1809,7 +1809,7 @@ import * as m from '../../../../modules.js';
                   'Target must be owner, be projected, and have positive polarity in Voth.\n\n' +
                   'When [used/sustained], target restores 2 energy points.\n\n' +
                   'This spell is a partial action, and is disused after restoring a total energy quantity equal to half owner\'s base mana in Voth.'
-              }
+              };
             case 'body-takeover':
               return {
                 title: 'Body Takeover',
@@ -1819,7 +1819,7 @@ import * as m from '../../../../modules.js';
                   'Owner must be projected.\n\n' +
                   'This spell is like the action "possess", with these differences: the energy spent to use it equals the assigned mana; when used, target occupies the card slot of owner, who is suspended and is inactivable during its use; target is possessed in pre-combats.\n\n' +
                   'This spell\'s minimum mana cost is equal to target\'s stamina.'
-              }
+              };
             case 'nature-call':
               return {
                 title: 'Nature Call',
@@ -1827,7 +1827,7 @@ import * as m from '../../../../modules.js';
                   'The sanctuary had been enchanted to be guarded by wolves in its forest. Whoever pilgrimaged there would find a pack settled, which, however, was only hostile to thieves, vandals, hunters and the like.',
                 effects:
                   'In pre-combats, you choose 1 of 3 options: 1 bear, 3 wolves or 1 swarm. This spell summons the chosen option to an engagement zone also chosen by you.'
-              }
+              };
             case 'celestial-appeal':
               return {
                 title: 'Celestial Appeal',
@@ -1837,7 +1837,7 @@ import * as m from '../../../../modules.js';
                   'Owner must have positive polarity in Voth.\n\n' +
                   'In redeployments, it is enabled for your channelers with at least 3 positive levels in Voth and no active angel the option "angel" in the action "summon".\n\n' +
                   'This spell, whether in use or not, is ended after you use a negative spell.'
-              }
+              };
             case 'abyssal-evocation':
               return {
                 title: 'Abyssal Evocation',
@@ -1846,7 +1846,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Owner must have negative polarity in Voth.\n\n' +
                   'In redeployments, it is enabled for your channelers with at least 2 negative levels in Voth the option "demon" in the action "summon". This option is disabled for one while they have 1 active demon per 2 levels in Voth.'
-              }
+              };
             case 'macabre-communion':
               return {
                 title: 'Macabre Communion',
@@ -1855,7 +1855,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Owner must have at least 1 level in Enoth.\n\n' +
                   'In pre-combats, per humanoid of yours withdrawn, this spell summons 1 undead token times half owner\'s level in Enoth, which you then distribute into engagement zones chosen by you.'
-              }
+              };
             case 'pyrotic-animation':
               return {
                 title: 'Pyrotic Animation',
@@ -1865,7 +1865,7 @@ import * as m from '../../../../modules.js';
                   'Owner must have at least 1 level in Powth.\n\n' +
                   'In redeployments, it is enabled for your powthe channelers with at least 2 levels in Voth the option "golden salamander" in the action "summon". In addition, for those with also negative polarity in Voth the option "indigo salamander" is enabled. ' +
                   'This spell\'s options are disabled for one while they have 1 active salamander per 2 levels in Voth.'
-              }
+              };
             case 'the-champion':
               return {
                 title: 'The Champion',
@@ -1875,7 +1875,7 @@ import * as m from '../../../../modules.js';
                   'Target must be a creature of yours.\n\n' +
                   'If applicable to you, acts [made by/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
                   'This spell\'s minimum mana cost increases by 2 per battle turn ended, until it equals its maximum cost.'
-              }
+              };
             case 'the-seeker':
               return {
                 title: 'The Seeker',
@@ -1885,7 +1885,7 @@ import * as m from '../../../../modules.js';
                   'In pre-combats, if target is active and without an aspirated, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
                   'If applicable to you, target\'s acts against the aspirated or their possessions use fate points automatically and for free.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
-              }
+              };
             case 'the-prey':
               return {
                 title: 'The Prey',
@@ -1894,7 +1894,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'The opponent cannot spend fate points for acts of yours against target or their possessions.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
-              }
+              };
             case 'the-ruler':
               return {
                 title: 'The Ruler',
@@ -1904,7 +1904,7 @@ import * as m from '../../../../modules.js';
                   'Target must be a creature of yours.\n\n' +
                   'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the action "retreat". While your commander is inactive, target cannot commit "retreat".\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per combat ended in which target was always active, until it equals 2.'
-              }
+              };
             case 'the-hoard':
               return {
                 title: 'The Hoard',
@@ -1913,7 +1913,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Converts your current and future intransitive fate points to transitive.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per current fate point of yours, until it equals 4.'
-              }
+              };
             case 'the-idol':
               return {
                 title: 'The Idol',
@@ -1922,7 +1922,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In pre-combats, you gain 1 intransitive fate point per active relic of yours.\n\n' +
                   'This spell\'s minimum mana cost decreases by 4 per combat ended in which at least 1 of your relics was always active, until it equals 4.'
-              }
+              };
             case 'the-host':
               return {
                 title: 'The Host',
@@ -1931,7 +1931,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'You gain 1 transitive fate point as soon as a humanoid of yours is withdrawn, also retroactively.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per humanoid of yours that is withdrawn, until it equals 4.'
-              }
+              };
             case 'the-spring':
               return {
                 title: 'The Spring',
@@ -1941,7 +1941,7 @@ import * as m from '../../../../modules.js';
                   'In pre-combats, you gain 2 intransitive fate points.\n\n' +
                   'This spell clashes with "The Winter", while in use by the opponent.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per fate point you spend in the current combat, until it equals 3.'
-              }
+              };
             case 'the-winter':
               return {
                 title: 'The Winter',
@@ -1951,7 +1951,7 @@ import * as m from '../../../../modules.js';
                   'The opponent no longer gains fate points.\n\n' +
                   'This spell clashes with "The Spring", while in use by the opponent.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per fate point the opponent spends in the current combat, until it equals 3.'
-              }
+              };
             case 'the-chalice':
               return {
                 title: 'The Chalice',
@@ -1960,7 +1960,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In combats, you immediately gain 1 intransitive fate point for every 2 [mana/energy] points spent on the same [channeling/sustaining].\n\n' +
                   'This spell\'s minimum mana cost decreases by 1 per 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
-              }
+              };
             case 'the-genie':
               return {
                 title: 'The Genie',
@@ -1969,7 +1969,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Once per pre-combat, you can spend 1 incontestable fate point to suspend 1 spell of yours active or withdrawn.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per channeling finished by you in combats, until it equals 3.'
-              }
+              };
             case 'the-daeva':
               return {
                 title: 'The Daeva',
@@ -1978,7 +1978,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'The opponent spends 1 incontestable fate point when they are about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per channeling finished by the opponent in combats, until it equals 3.'
-              }
+              };
             case 'the-feast':
               return {
                 title: 'The Feast',
@@ -1988,7 +1988,7 @@ import * as m from '../../../../modules.js';
                   'In fate breaks, you can spend 1 extra fate point to negate a contestation, in response to it.\n\n' +
                   'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, through another fate point.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per fate break resolved in your favor, until it equals 2.'
-              }
+              };
             case 'the-beast':
               return {
                 title: 'The Beast',
@@ -1997,7 +1997,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 contestable fate point to negate this act.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per currently suspended being of the opponent, until it equals 2.'
-              }
+              };
             case 'the-gate':
               return {
                 title: 'The Gate',
@@ -2006,7 +2006,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "deploy". If you contest them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per action "deploy" or "retreat" finished by the opponent in combats or redeployments, until it equals 4.'
-              }
+              };
             case 'the-castle':
               return {
                 title: 'The Castle',
@@ -2015,7 +2015,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Once per defensive combat break of yours, you can spend 1 incontestable fate point for the defender to gain 3 defense bonus points.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per combat break initiated by the opponent, until it equals 4.'
-              }
+              };
             case 'the-prison':
               return {
                 title: 'The Prison',
@@ -2024,7 +2024,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "relocate". If you contest them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per action "relocate" finished by the opponent in combats or redeployments, until it equals 4.'
-              }
+              };
             case 'the-plot':
               return {
                 title: 'The Plot',
@@ -2033,7 +2033,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'When greater, this spell\'s potency replaces the potency of your current and future permanent spells in use.\n\n' +
                   'This spell\'s minimum mana cost decreases by 5 per permanent spell currently in use by you, until it equals 5.'
-              }
+              };
             case 'the-vision':
               return {
                 title: 'The Vision',
@@ -2043,7 +2043,7 @@ import * as m from '../../../../modules.js';
                   'Regresses the current combat by 5 segments, or, lacking that quantity, back to its beginning.\n\n' +
                   'In the new resolution of the regressed segments: the effects from "Alertness Potion" are suppressed; this spell\'s use is disabled.\n\n' +
                   'This spell is ended after its use.'
-              }
+              };
             case 'the-truce':
               return {
                 title: 'The Truce',
@@ -2053,7 +2053,7 @@ import * as m from '../../../../modules.js';
                   'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots and assets; resets the stats and embedded items of non-removed cards. ' +
                   'Then, in order starts: one deployment; one allocation; the next battle turn. This spell is ended after its use.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
-              }
+              };
             case 'the-lure':
               return {
                 title: 'The Lure',
@@ -2063,7 +2063,7 @@ import * as m from '../../../../modules.js';
                   'Regarding what occurred in the last 5 segments of the current combat: suspends your withdrawn beings and items, and resets their stats and embedded items; reactivates your withdrawn spells. ' +
                   'This spell is ended after its use, and other uses of it are disabled for the next 5 segments.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per troop the opponent has more than you, until it equals 2.'
-              }
+              };
             case 'the-end':
               return {
                 title: 'The End',
@@ -2073,7 +2073,7 @@ import * as m from '../../../../modules.js';
                   'Ends the round, and sets its winner as the player with the most fate points at the ending time.\n\n' +
                   'If both players have the same number of fate points, a tie is computed.\n\n' +
                   'This spell\'s minimum mana cost decreases by 5 per battle turn ended, until it equals 5.'
-              }
+              };
           }
         } )() );
 
