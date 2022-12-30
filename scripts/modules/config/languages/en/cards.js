@@ -1365,7 +1365,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
-                  'Owner chooses 2 different targets, inclusively.\n\n' +
+                  'Owner chooses 2 distinct targets, inclusively.\n\n' +
                   'The first target transfers their bloodied markers and physical damage so far suffered in the current combat to the second, which is withdrawn if this damage exceeds their current health.\n\n' +
                   'When used, if owner is not the second target, the opponent can spend 1 contestable fate point to make them be.'
               };
@@ -1515,16 +1515,16 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Magical Missile',
                 epigraph:
-                  'The powthe concentrated, and in a short time materialized with his mana blue, ogival projectiles. Driven by his will, they flew over the battlefield until they plunged into their targets.',
+                  'The powthe concentrated, and in a short time materialized with his mana blue, ogival projectiles. Driven by his will, the projectiles flew over the battlefield until they plunged into their targets.',
                 effects:
                   'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 mana damage points.\n\n' +
-                  'Owner, then, shoots each attack at a discrete, but not necessarily distinct target.'
+                  'Owner then shoots each attack at a discrete – but not necessarily distinct – target.'
               };
             case 'mage-armor':
               return {
                 title: 'Mage Armor',
                 epigraph:
-                  'I was enveloped in a shimmering, blue aura. It would not protect me from a sword strike, but I knew that it would dissipate well any shot of mana that hit it.',
+                  'I was enveloped in a blue, shimmering aura. It would not protect me from a sword strike, but I knew that it would dissipate well any shot of mana that hit it.',
                 effects:
                   'Grants target 4 points of natural mana resistance.'
               };
@@ -1536,7 +1536,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost\'s end.\n\n' +
                   'When used, generates 1 attack of 1 point and 4 mana damage points. Each sustaining adds 1 point to this attack.\n\n' +
-                  'When disused, the attack is shot at occupants: of target, if this spell was not prevented; of owner\'s card slot, otherwise.'
+                  'When disused, the attack is shot at the occupants of: owner\'s card slot, if this spell was prevented; target, otherwise.'
               };
             case 'energy-wall':
               return {
@@ -1544,8 +1544,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'As she encircled the camp, the powthe molded with her magic a wall of solid mana. It took an afternoon before this wall surrounded the place, but it protected everyone there during the night.',
                 effects:
-                  'Owner must be in their field grid. This spell affects all card slots: on owner\'s row, if it is B; on owner\'s grid, otherwise.\n\n' +
-                  'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magical shots; the actions "attack", "move", "engage", "intercept" and "disengage"; adjustment placements.'
+                  'Owner must be in your field grid. This spell affects all card slots on: owner\'s row, if it is B; owner\'s grid, otherwise.\n\n' +
+                  'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magical shots; the "attack", "move", "engage", "intercept", and "disengage" actions; adjustment placements.'
               };
             case 'voltaic-outburst':
               return {
@@ -1554,32 +1554,32 @@ import * as m from '../../../../modules.js';
                   'The wolves charged at the powthe, who stared at them calmly. As they got within a few feet of the channeler, they were suddenly electrocuted by several lightning bolts that came out of his chain mail.',
                 effects:
                   'Target\'s card slot must have at least 1 other occupant, and both must have conductivity.\n\n' +
-                  'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining increases this attack\'s damage by 1 point.\n\n' +
+                  'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining adds 1 point to this attack\'s damage.\n\n' +
                   'When disused, if this spell was not prevented its attack is directed to target and all in their card slot with the highest conductivity.'
               };
             case 'charged-aura':
               return {
                 title: 'Charged Aura',
                 epigraph:
-                  'That warrior\'s fellows knew it was not a good idea to fight alongside him. The enemies he faced found out the reason, that shocked them.',
+                  'That warrior\'s companions knew that it was not a good idea to fight alongside him. The enemies he faced found out the reason, which shocked them.',
                 effects:
-                  'In melee combat breaks with target initiated by attacks whose range is less than M5, after assigning its attack points its other participant suffers 1 attack of 1 point and shock damage equal to the combat break\'s attack points minus 2.\n\n' +
-                  'If this spell\'s damage stuns its target, the combat break finishes and: if that target has initiated it, the attack is prevented; otherwise, all attack points are inflicted.'
+                  'In melee combat breaks with target initiated by attacks whose range is less than M5, after its attack points are assigned its other participant suffers 1 attack of 1 point and shock damage equal to the combat break\'s attack points minus 2.\n\n' +
+                  'If this spell\'s damage stuns its target, the combat break ends, and: if this spell\'s target has initiated it, the attack is prevented; otherwise, all attack points are inflicted.'
               };
             case 'thunder-strike':
               return {
                 title: 'Thunder Strike',
                 epigraph:
-                  'The captain was motivating us from the podium, under a clear sky. Then, a sudden flash blinded us, and a thunderous noise deafened us; when we recovered, we saw his toasted body, lying on the ground.',
+                  'The captain was motivating us from the podium, under a cloudless sky. Then a sudden flash blinded us, and a thunderous noise deafened us; as we recovered, we saw his charred body, lying on the ground.',
                 effects:
                   '1 attack of 5 points and 8 shock damage points is shot at the occupant of target with the highest conductivity, or, among these, at the first one who occupied target.\n\n' +
-                  'If the conductivity of the target of this attack: is 0, the attack is negated; is 1, their player can spend 1 incontestable fate point to negate the attack.'
+                  'If the conductivity of this attack\'s target is: 0, the attack is negated; 1, their player can spend 1 incontestable fate point to negate the attack.'
               };
             case 'thunderstorm':
               return {
                 title: 'Thunderstorm',
                 epigraph:
-                  'The enemy army was coming towards ours, when a bolt of lightning struck one of their soldiers. And another. And another. And another. Before the battle began, most of their troops had already fled.',
+                  'The enemy army was coming towards ours, when a bolt of lightning struck one of their soldiers. And another. And another. And another. When the battle started, most of their troops had already fled.',
                 effects:
                   'When used, this spell reproduces the effect of "Thunder Strike", with the difference that its attack has 5 points and 6 shock damage points.\n\n' +
                   'Each sustaining repeats this reproduction, but owner can differ the target card slot.'
@@ -1588,7 +1588,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Whirlwind',
                 epigraph:
-                  'Well, I made a whirlwind nearby, and led it into the center of the battle. And it ended the fight, as you wanted; it\'s not my fault to where its winds took some of ours.',
+                  'Well, I made a whirlwind nearby, and led it into the center of the battle. And it ended the fight, just as you wanted; it\'s not my fault to where the winds took some of ours.',
                 effects:
                   'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of R scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1.\n\n' +
                   'Per target\'s occupant you move, the opponent can spend 1 incontestable fate point to move another, under equal restrictions.'
@@ -1597,7 +1597,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Air Cocoon',
                 epigraph:
-                  'Strong streams of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected incoming arrows.',
+                  'Strong currents of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected incoming arrows.',
                 effects:
                   'During this spell\'s use, target cannot [attack with/be targeted by] "shoot" and "throw".'
               };
@@ -1605,7 +1605,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Miasma',
                 epigraph:
-                  'Some describe it as exuding a faint putrid smell, but most only realize there is something wrong with the air they breathe when it is too late.',
+                  'Some describe it as exuding a faint putrid smell, but most only realize that there is something wrong with the air they breathe when it is too late.',
                 effects:
                   'In combats, biotic beings gain 1 diseased marker at the end of every 5 segments during which they are in target.'
               };
@@ -1616,31 +1616,31 @@ import * as m from '../../../../modules.js';
                   'The wind itself marches with us toward battle, and propels our troops and arrows to victory.',
                 effects:
                   'During this spell\'s use: the range of your troops\' "shoot" attacks increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
-                  'This spell clashes with any spell of the same title, and withdraws "Miasma" cards in use of the opponent as soon as their current potency is equal to or less than this spell\'s usage cost.'
+                  'This spell clashes with any spell of the same title, and withdraws the opponent\'s "Miasma" cards in use as soon as their current potency is equal to or less than this spell\'s usage cost.'
               };
             case 'flaming-darts':
               return {
                 title: 'Flaming Darts',
                 epigraph:
-                  'Distracted by the fight, the soldier was unable to prevent the fire from the projectile that had hit him from spreading across his flank. As he tried to put it out, his opponent fatally speared him.',
+                  'Distracted by the fight, the soldier could not prevent the fire from the projectile that had hit him from spreading across his flank. As he tried to put it out, his opponent fatally speared him.',
                 effects:
                   'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 fire damage points.\n\n' +
-                  'Owner, then, shoots each attack at a discrete, but not necessarily distinct target.'
+                  'Owner then shoots each attack at a discrete – but not necessarily distinct – target.'
               };
             case 'fire-ring':
               return {
                 title: 'Fire Ring',
                 epigraph:
-                  'The goblin thought he would be able to flee after his sneak attack, but he had to halt after flames of magical fire erupted around him, surrounding him until his enemies closed in.',
+                  'The goblin thought that he would be able to run away after his sneak attack, but he had to halt after flames of magical fire erupted around him, surrounding him until his enemies\' arrival.',
                 effects:
-                  'If not levitated, disables for target the actions "retreat", "engage", "intercept" and "disengage". Between target and other physical beings, disables the action “attack” for those not levitated.\n\n' +
-                  'Aside from ranged attacks, beings without will or with fire resistance can still commit these actions, after suffering 1 attack of 10 points and 2 fire damage points when they commit the first. Moreover, if that committer is target, this spell is disused.'
+                  'If not levitated, disables from target the "retreat", "engage", "intercept", and "disengage" actions. Between target and physical beings, disables from those not levitated the “attack” action.\n\n' +
+                  'Aside from ranged attacks, beings without will or with fire resistance can still commit these actions, after suffering 1 attack of 10 points and 2 fire damage points when they commit the first. Moreover, if the committer is target, this spell is disused.'
               };
             case 'fireball':
               return {
                 title: 'Fireball',
                 epigraph:
-                  'The air ignited in a magical fire, which grew by burning oxygen, and in the form of a spinning ball. Hard to contain, this ball exploded before hitting its target, but set everyone nearby on fire.',
+                  'The air ignited into a magical fire, which grew by burning oxygen, and in the form of a spinning ball. Hard to control, this ball exploded before hitting its target, but set everyone nearby on fire.',
                 effects:
                   '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to this shot.\n\n' +
                   'You can spend 1 contestable fate point to have this spell change its target to a physical being and its damage points to 8.'
@@ -1649,9 +1649,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fiery Rain',
                 epigraph:
-                  'Clouds from hell loomed over the battlefield, and showered everyone with drops of fire. A conflagration of bodies formed, whose crackling no scream could muffle. And then, there was only silence.',
+                  'Clouds from hell loomed over the battlefield, and showered drops of fire on it. Everyone was engulfed in flames, the crackling of which no scream could muffle. And then there was only silence.',
                 effects:
-                  'When used, 1 attack of 6 points and 1 fire damage point is for 5 segments shot at all physical beings in the field.\n\n' +
+                  'When used, 1 attack of 6 points and 1 fire damage point is shot at all physical beings in the field for 5 segments.\n\n' +
                   'Each sustaining extends this spell\'s effect by 1 segment.\n\n' +
                   'This spell clashes with any spell of the same title.'
               };

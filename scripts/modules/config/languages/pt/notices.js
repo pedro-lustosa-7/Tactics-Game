@@ -341,7 +341,7 @@ import * as m from '../../../../modules.js';
       case 'failed-request':
         return 'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
       case 'small-screen':
-        return 'Este jogo requer um dispositivo com ao menos 1280 píxeis de largura e 640 píxeis de altura disponíveis.';
+        return 'Este jogo requer uma tela de exibição de ao menos 1360 píxeis de largura e 680 píxeis de altura.';
       case 'no-webgl':
         return 'Este jogo requer um navegador que suporte WebGL.';
       case 'action-no-longer-valid': {

@@ -1534,8 +1534,8 @@ import * as m from '../../../../modules.js';
                   'Quando usado para fins bélicos, o resíduo mânico de um ambiente comumente é ajuntado em uma esfera de energia, movida pela vontade de seu canalizador e a explodir após ele deixar de a estabilizar.',
                 effects:
                   'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-                  'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona a esse ataque 1 ponto.\n\n' +
-                  'Ao ser desusada, o ataque é disparado contra ocupantes: de alvo, se esta magia não foi impedida; da casa de dono, do contrário.'
+                  'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona 1 ponto a esse ataque.\n\n' +
+                  'Ao ser desusada, o ataque é disparado contra os ocupantes: da casa de dono, se esta magia foi impedida; de alvo, do contrário.'
               };
             case 'energy-wall':
               return {
@@ -1543,7 +1543,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Enquanto circundava o acampamento, a powthe moldava com sua magia uma muralha de mana sólido. Passou-se uma tarde até que essa muralha cercasse o local, mas ela protegeu todos lá durante a noite.',
                 effects:
-                  'Dono deve estar em sua grade do campo. Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
+                  'Dono deve estar em tua grade do campo. Esta magia afeta todas as casas na: fileira de dono, se ela for a B; grade de dono, do contrário.\n\n' +
                   'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: disparos mágicos; as ações "atacar", "mover", "engajar", "interceptar" e "desengajar"; posicionamentos de ajuste.'
               };
             case 'voltaic-outburst':
@@ -1553,7 +1553,7 @@ import * as m from '../../../../modules.js';
                   'Os lobos investiram contra o powthe, que os fitava com calma. Ao chegarem a poucos metros do canalizador, de súbito foram eletrocutados por vários raios que se projetaram de sua cota de malhas.',
                 effects:
                   'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
-                  'Ao ser usada, gera 1 ataque de 6 pontos e 1 ponto de dano de choque. Cada sustentação aumenta esse dano em 1 ponto.\n\n' +
+                  'Ao ser usada, gera 1 ataque de 6 pontos e 1 ponto de dano de choque. Cada sustentação adiciona 1 ponto a esse dano.\n\n' +
                   'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade.'
               };
             case 'charged-aura':
@@ -1563,7 +1563,7 @@ import * as m from '../../../../modules.js';
                   'Os companheiros daquele guerreiro sabiam que não era uma boa ideia lutar ao seu lado. Os inimigos que ele enfrentou descobriram o motivo, que os chocou.',
                 effects:
                   'Em paradas de combate próximo com alvo lançadas por ataques de alcance inferior a M5, após a atribuição de seus pontos de ataque seu outro participante sofre 1 ataque de 1 ponto e dano de choque igual aos pontos de ataque da parada menos 2.\n\n' +
-                  'Caso o dano desta magia atordoe seu alvo, a parada de combate é concluída e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos os pontos de ataque são infligidos.'
+                  'Caso o dano desta magia atordoe seu alvo, a parada de combate é concluída e: se o alvo desta magia tiver a iniciado, o ataque é impedido; do contrário, todos os pontos de ataque são infligidos.'
               };
             case 'thunder-strike':
               return {
@@ -1572,13 +1572,13 @@ import * as m from '../../../../modules.js';
                   'O capitão nos motivava do palanque, sob um céu sem nuvens. Eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, vimos seu corpo torrado, caído sobre a terra.',
                 effects:
                   '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo com a maior condutividade, ou, dentre estes, contra o primeiro que ocupou alvo.\n\n' +
-                  'Caso a condutividade do alvo desse ataque: seja 0, ele é negado; seja 1, seu jogador pode gastar 1 ponto de destino incontestável para o negar.'
+                  'Caso a condutividade do alvo desse ataque seja: 0, ele é negado; 1, seu jogador pode gastar 1 ponto de destino incontestável para o negar.'
               };
             case 'thunderstorm':
               return {
                 title: 'Trovoada',
                 epigraph:
-                  'O exército inimigo vinha de encontro ao nosso, quando um raio atingiu um de seus soldados. E outro. E outro. E outro. Antes de a batalha começar, a maioria de suas tropas já havia debandado.',
+                  'O exército inimigo vinha de encontro ao nosso, quando um raio atingiu um de seus soldados. E outro. E outro. E outro. Quando a batalha começou, a maioria de suas tropas já havia debandado.',
                 effects:
                   'Ao ser usada, esta magia reproduz o efeito de "Relâmpago", com a diferença de que seu ataque tem 5 pontos e 6 pontos de dano de choque.\n\n' +
                   'Cada sustentação repete essa reprodução, mas dono pode diferir a casa alvo.'
@@ -1630,7 +1630,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Anel Ígneo',
                 epigraph:
-                  'O goblin achava que conseguiria fugir após seu ataque sorrateiro, mas precisou arretar após labaredas de fogo mágico irromperem ao seu redor, cercando-o até a chegada de seus inimigos.',
+                  'O goblin achava que conseguiria fugir após seu ataque sorrateiro, mas precisou arretar depois que labaredas de fogo mágico irromperam ao seu redor, cercando-o até a chegada de seus inimigos.',
                 effects:
                   'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Entre alvo e outros entes físicos, desabilita dos não levitados a ação “atacar”.\n\n' +
                   'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem acionar essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
@@ -1650,7 +1650,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Nuvens do inferno assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, cujo crepitar nenhum dos gritos pôde abafar. E então, houve apenas silêncio.',
                 effects:
-                  'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
+                  'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é disparado contra todos os entes físicos no campo por 5 segmentos.\n\n' +
                   'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
                   'Esta magia disputa com qualquer magia de mesmo título.'
               };

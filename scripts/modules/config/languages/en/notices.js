@@ -341,7 +341,7 @@ import * as m from '../../../../modules.js';
       case 'failed-request':
         return 'Please, check your Internet connection or try again later.';
       case 'small-screen':
-        return 'This game requires a device that is at least 1280 pixels wide and 640 pixels tall.';
+        return 'This game requires a display screen that is at least 1360 pixels wide and 680 pixels high.';
       case 'no-webgl':
         return 'This game requires a browser that supports WebGL.';
       case 'action-no-longer-valid': {
