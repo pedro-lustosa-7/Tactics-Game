@@ -1498,7 +1498,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'I felt a strong pressure against my body, and each new step took more of my effort. All around me, some were struggling to stand, and others were falling over due to the weight of their armor.',
                 effects:
-                  'For everyone in the field: removes "levitated" condition, and prevents its acquisition; sets agility to 3, when above this value; doubles the weight score of items. ' +
+                  'For everyone on the field: removes "levitated" condition, and prevents its acquisition; sets agility to 3, when above this value; doubles the weight score of items. ' +
                   'When weight counts are adjusted beyond the limit, removes embedded items and suspends external ones, under this precedence: external, embedded; heavy, medium; implement, garment, weapon.\n\n' +
                   'This spell clashes with "Hypogravity".'
               };
@@ -1508,7 +1508,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'As I ran, I realized how easy it was to jump; as I jumped, I realized how easy it was to fly. Soon part of the battle was being fought above ground, over those less fortunate in weight.',
                 effects:
-                  'In the field, all undead and beasts become levitated, as well as humanoids whose current weight count is up to: 2, for those whose size is small; 1, for those whose size is medium; 0, for those whose size is large.\n\n' +
+                  'On the field, all undead and beasts become levitated, as well as humanoids whose current weight count is up to: 2, for those whose size is small; 1, for those whose size is medium; 0, for those whose size is large.\n\n' +
                   'This spell clashes with "Hypergravity".'
               };
             case 'magical-missile':
@@ -1579,7 +1579,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Thunderstorm',
                 epigraph:
-                  'The enemy army was coming towards ours, when a bolt of lightning struck one of their soldiers. And another. And another. And another. When the battle started, most of their troops had already fled.',
+                  'The enemy army was coming toward ours, when a bolt of lightning struck one of their soldiers. And another. And another. And another. When the battle started, most of their troops had already fled.',
                 effects:
                   'When used, this spell reproduces the effect of "Thunder Strike", with the difference that its attack has 5 points and 6 shock damage points.\n\n' +
                   'Each sustaining repeats this reproduction, but owner can differ the target card slot.'
@@ -1649,9 +1649,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fiery Rain',
                 epigraph:
-                  'Clouds from hell loomed over the battlefield, and showered drops of fire on it. Everyone was engulfed in flames, the crackling of which no scream could muffle. And then there was only silence.',
+                  'Clouds from hell loomed over the battlefield, and showered on it drops of fire. Everyone was engulfed in flames, the crackling of which no scream could muffle. And then there was only silence.',
                 effects:
-                  'When used, 1 attack of 6 points and 1 fire damage point is shot at all physical beings in the field for 5 segments.\n\n' +
+                  'When used, 1 attack of 6 points and 1 fire damage point is shot at all physical beings on the field for 5 segments.\n\n' +
                   'Each sustaining extends this spell\'s effect by 1 segment.\n\n' +
                   'This spell clashes with any spell of the same title.'
               };
@@ -1659,10 +1659,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Earth Grip',
                 epigraph:
-                  'The ogre thought he had her cornered, but as he advanced towards the powthe, his feet sank into the earth. As he tried to free them, the channeler, smiling, wished him good luck before leaving.',
+                  'The ogre thought he had her cornered, but as he advanced toward the powthe, his feet sank into the earth. As he tried to free them, the channeler, smiling, wished him good luck before walking away.',
                 effects:
-                  'Target must not be a salamander, and this spell has no effect if they are levitated.\n\n' +
-                  'Target cannot: spend their agility; become levitated; commit "engage", "intercept", "disengage", "relocate", "retreat" and – for melee attacks – "attack".'
+                  'This spell has no effect if target is levitated.\n\n' +
+                  'Target cannot: spend their agility; become levitated; commit "engage", "intercept", "disengage", "relocate", "retreat", and – for dedicated melee attacks – "attack".'
               };
             case 'earth-den':
               return {
@@ -1670,26 +1670,26 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Beneath our feet, the enemy hides. The coward has shaped the earth to burrow into a shelter, but his magic cannot persist for much longer. At some point, he will have to come up.',
                 effects:
-                  'Target must be owner and be in the rearguard.\n\n' +
-                  'In battles, target: for adjustment placements, is regarded as an astral being; cannot be the direct target of [actions/effects]; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
+                  'Target must: be owner; be in the rearguard.\n\n' +
+                  'In battles, target: for adjustment placements, is regarded as an astral being; cannot be the direct target of [actions/effects]; is not affected by attacks; can only commit "channel" – whereby can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat", and "abort".'
               };
             case 'fissure':
               return {
                 title: 'Fissure',
                 epigraph:
-                  'Where until recently the ground was smooth and stiff, a crack of great proportions swallowed him, and buried his body in the depths of the earth.',
+                  'Where until recently the ground had been smooth and stiff, a crack of great proportions swallowed him up, and buried his body in the depths of the earth.',
                 effects:
                   'This spell has no effect if target is levitated.\n\n' +
                   'If able, target spends 2 agility points; otherwise, they are withdrawn.\n\n' +
-                  'You can spend 1 contestable fate point so that, instead, target is withdrawn if they are exhausted.'
+                  'You can spend 1 contestable fate point to, instead, have target withdrawn if they are exhausted.'
               };
             case 'earthquake':
               return {
                 title: 'Earthquake',
                 epigraph:
-                  'Suddenly an earthquake broke out on the battlefield. For a long moment, everyone was forced to stop gladiating to give it their due attention, willingly or not.',
+                  'Suddenly an earthquake erupted on the battlefield. For a long moment, everyone was forced to stop fighting to give it their due attention, willingly or not.',
                 effects:
-                  'During this spell\'s use, all physical beings in the field that are not levitated become incapacitated.\n\n' +
+                  'During this spell\'s use, all physical beings on the field that are not levitated become incapacitated.\n\n' +
                   'This spell clashes with any spell of the same title.'
               };
             case 'telepathy':
@@ -2058,7 +2058,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Lure',
                 epigraph:
-                  'Those who rush into their charge are the most likely to stumble towards the enemy.',
+                  'Those who rush into their charge are the most likely to stumble toward the enemy.',
                 effects:
                   'Regarding what occurred in the last 5 segments of the current combat: suspends your withdrawn beings and items, and resets their stats and embedded items; reactivates your withdrawn spells. ' +
                   'This spell is ended after its use, and other uses of it are disabled for the next 5 segments.\n\n' +

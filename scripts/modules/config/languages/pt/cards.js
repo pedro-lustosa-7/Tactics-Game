@@ -1660,8 +1660,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O ogro pensou que a encurralara, mas, ao avançar contra a powthe, seus pés afundaram na terra. Enquanto ele tentava os libertar, a canalizadora, sorrindo, desejou-lhe boa sorte antes de ir embora.',
                 effects:
-                  'Alvo não deve ser uma salamandra, e esta magia não surte efeito caso ele esteja levitado.\n\n' +
-                  'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".'
+                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
+                  'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos dedicados – "atacar".'
               };
             case 'earth-den':
               return {
@@ -1686,7 +1686,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Terremoto',
                 epigraph:
-                  'Eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos foram forçados a parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.',
+                  'Eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos foram forçados a parar de se digladiar para lhe dar a devida atenção, de boa vontade ou não.',
                 effects:
                   'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
                   'Esta magia disputa com qualquer magia de mesmo título.'
