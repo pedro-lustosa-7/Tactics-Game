@@ -1696,7 +1696,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Telepathy',
                 epigraph:
-                  'The thought of another comes to me as a strong intuition, which uses my own thoughts to conceive its meaning.',
+                  'The thought of other people comes to me as a strong intuition, which uses my own thoughts to conceive its meaning.',
                 effects:
                   'This spell has no effect while target\'s will is greater than owner\'s.\n\n' +
                   'During this spell\'s use, every dedicated action chosen for target to commit is declared to you, and takes 2 segments to start.\n\n' +
@@ -1726,7 +1726,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Awe',
                 epigraph:
-                  'Vothes can bestow even the meanest of creatures with a strong aura of sublimity, so that those around them feel an urge to revere their presence.',
+                  'Vothes can grant even the vilest of creatures a strong aura of sublimity, in such a way that those around them feel an impulse to revere their presence.',
                 effects:
                   'Target must not have the maximum number of awed markers.\n\n' +
                   'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
@@ -1736,17 +1736,17 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Inspiration',
                 epigraph:
-                  'When one is devoted to an activity, they find in itself all the motivation they need to keep doing it.',
+                  'When someone is devoted to an activity, they find in itself all the motivation necessary to keep doing it.',
                 effects:
                   'Target must be exhausted.\n\n' +
-                  'When target\'s will equals at least 10 minus this spell\'s sustaining quantity in its current use, they become reprepared, and this spell is disused.\n\n' +
+                  'When target\'s will equals at least 10 minus the quantity of this spell\'s sustainings in its current use, they become reprepared, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               };
             case 'unliveliness':
               return {
                 title: 'Unliveliness',
                 epigraph:
-                  'Life is futile, and I know that you feel the burden of yours on your shoulders. But you don\'t have to keep dragging it on; let go of that fight, for you will only reach peace by going after your rest.',
+                  'Life is futile, and I know you feel the burden of yours on your shoulders. But you do not have to keep dragging it out; let go of this struggle, for you will only reach peace by going after your rest.',
                 effects:
                   'Target must not have the maximum number of unlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
@@ -1756,7 +1756,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Rage',
                 epigraph:
-                  'Love and pity do you no good when your goal is to eliminate the enemy. If you are not striving for this, you are not working in your fullest potential.',
+                  'Love and pity do no good when your goal is to eliminate the enemy. If you are not striving for this, you are not fighting to your full potential.',
                 effects:
                   'Target must not have the maximum number of enraged markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 enraged marker.\n\n' +
@@ -1766,7 +1766,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fear',
                 epigraph:
-                  'Wherever the old wanderer went, a sense of doom accompanied him. In his travels, he needed no other company for delinquents to leave him alone.',
+                  'Wherever the old wanderer went, a sense of doom accompanied him. In his travels, he needed no other company for thugs to leave him alone.',
                 effects:
                   'Target must not have the maximum number of feared markers.\n\n' +
                   'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
@@ -1776,17 +1776,17 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Submission',
                 epigraph:
-                  'The majority, poorly capable of thinking for themselves, lead a life subservient to the ideas and desires of others. Therefore, let us make good use of these people, directing them to the right cause.',
+                  'The majority, poorly capable of thinking for themselves, lead a life subservient to the ideas and desires of others. Let us thus put these people to good use by directing them to the right cause.',
                 effects:
                   'Aborts target\'s actions, and occupies them during this spell\'s use.\n\n' +
-                  'When target\'s will equals at most 1 plus this spell\'s sustaining quantity in its current use, they become possessed, and this spell is disused.\n\n' +
+                  'When target\'s will equals at most 1 plus the quantity of this spell\'s sustainings in its current use, they become possessed, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               };
             case 'astral-projection':
               return {
                 title: 'Astral Projection',
                 epigraph:
-                  'The material plane is just one of many in the universe. The others, collectively called the astral, contain realities little understood, but accessible by consciousnesses outside a physical body.',
+                  'The material plane is only one of many in the universe. The others, collectively known as the astral, contain realities little understood, but accessible by consciousnesses outside a physical body.',
                 effects:
                   'Target must be owner.\n\n' +
                   'When sustained, this spell is disused, and owner becomes reprepared and projected.'
@@ -1795,7 +1795,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Akashic Borrowing',
                 epigraph:
-                  'It\'s said that, in the astral depths, a library has the history of every particle in the universe. On each visit, it\'s possible to see a bit of the past and future, and borrow part of the experiences.',
+                  'It is said that, deep in the astral, a library stores the history of every particle in the universe. With each visit, one can see a bit of the past and future, and borrow some of the experiences.',
                 effects:
                   'Owner must be projected.\n\n' +
                   'Owner starts the channeling of any spell in the game – chosen by you – that they meet the requirements for.'
@@ -1806,19 +1806,19 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Those who align themselves with the vibrations of the universe are always satiated by its energy.',
                 effects:
-                  'Target must be owner, be projected, and have positive polarity in Voth.\n\n' +
+                  'Target must: be owner; be projected; have positive polarity in Voth.\n\n' +
                   'When [used/sustained], target restores 2 energy points.\n\n' +
-                  'This spell is a partial action, and is disused after restoring a total energy quantity equal to half owner\'s base mana in Voth.'
+                  'This spell is a partial action, and is disused after restoring in total a quantity of energy equal to half owner\'s base mana in Voth.'
               };
             case 'body-takeover':
               return {
                 title: 'Body Takeover',
                 epigraph:
-                  'The physical body is a vehicle for the interaction of a consciousness with the material plane. The unscrupulous to jettison consciousnesses discouraged to fight for theirs dispose of many to drive.',
+                  'Each physical body is a vehicle for a consciousness to interact with the material plane. Those with no scruples to throw away consciousnesses discouraged to fight for theirs dispose of many to drive.',
                 effects:
-                  'Owner must be projected.\n\n' +
-                  'This spell is like the action "possess", with these differences: the energy spent to use it equals the assigned mana; when used, target occupies the card slot of owner, who is suspended and is inactivable during its use; target is possessed in pre-combats.\n\n' +
-                  'This spell\'s minimum mana cost is equal to target\'s stamina.'
+                  'Owner must be able to commit "possess" targeting target.\n\n' +
+                  'Until disused, suspends owner and target. Creates for you a copy of target, in owner\'s former card slot and with only embedded possessions. If it is removed, so is target, and this spell is disused.\n\n' +
+                  'This spell can persist for up to 3 turns, and its minimum mana cost is equal to target\'s stamina.'
               };
             case 'nature-call':
               return {

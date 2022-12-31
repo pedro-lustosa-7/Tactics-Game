@@ -1813,11 +1813,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Usurpação Corporal',
                 epigraph:
-                  'O corpo físico é um veículo para a interação de uma consciência com o plano material. Os sem escrúpulos para alijarem consciências desestimuladas a lutar pelo seu dispõem de muitos para conduzir.',
+                  'Cada corpo físico é um veículo para a interação de uma consciência com o plano material. Os sem escrúpulos para alijarem consciências desestimuladas a lutar pelo seu dispõem de muitos para conduzir.',
                 effects:
-                  'Dono deve estar projetado.\n\n' +
-                  'Esta magia é como a ação "possuir", com estas diferenças: a energia gasta para a usar é igual ao mana atribuído; ao ser usada, alvo ocupa a casa de dono, que é suspenso e inativável durante seu uso; alvo se torna apossado também em pré-combates.\n\n' +
-                  'O custo de mana mínimo desta magia é igual ao vigor de alvo.'
+                  'Dono deve poder mirar alvo via "possuir".\n\n' +
+                  'Até seu desuso, suspende dono e alvo. Gera para ti uma cópia de alvo, na antiga casa de dono e sem pertences não embutidos. Se ela for removida, alvo também o é, e esta magia é desusada.\n\n' +
+                  'Esta magia pode persistir por até 3 turnos, e seu custo de mana mínimo é igual ao vigor de alvo.'
               };
             case 'nature-call':
               return {
