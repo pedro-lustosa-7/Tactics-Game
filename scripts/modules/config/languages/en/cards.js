@@ -145,7 +145,7 @@ import * as m from '../../../../modules.js';
                   'Her wanderings came to an end when she found housing in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, which nicknamed her Great Mother.',
                 effects:
                   'While this commander is in card slots with any of your troops, she cannot be the direct target of the opponent\'s [actions/effects].\n\n' +
-                  'While this commander is in card slots with: any of your halflings, acts [made by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.'
+                  'While this commander is in card slots with: any of your halflings, acts made [by/against] her for which you can spend fate points use them automatically and for free; any of your goblins, her "engage" action has no flow cost, and can target any occupied engagement zone.'
               };
           }
         } )() );
@@ -1824,9 +1824,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Nature Call',
                 epigraph:
-                  'The sanctuary had been enchanted to be guarded by wolves in its forest. Whoever pilgrimaged there would find a pack settled, which, however, was only hostile to thieves, vandals, hunters and the like.',
+                  'The sanctuary was enchanted to be guarded by wolves from its forest. Those who make a pilgrimage there find a settled pack, which, however, is only hostile to thieves, vandals, hunters, and the like.',
                 effects:
-                  'In pre-combats, you choose 1 of 3 options: 1 bear, 3 wolves or 1 swarm. This spell summons the chosen option to an engagement zone also chosen by you.'
+                  'In pre-combats, you choose 1 of 3 options: 1 bear, 3 wolves, or 1 swarm. This spell summons the chosen option to an engagement zone also chosen by you.'
               };
             case 'celestial-appeal':
               return {
@@ -1835,35 +1835,35 @@ import * as m from '../../../../modules.js';
                   'Many pray for celestial help, but the answer comes only to those whose cause is pure, and whose magical power is remarkable.',
                 effects:
                   'Owner must have positive polarity in Voth.\n\n' +
-                  'In redeployments, it is enabled for your channelers with at least 3 positive levels in Voth and no active angel the option "angel" in the action "summon".\n\n' +
-                  'This spell, whether in use or not, is ended after you use a negative spell.'
+                  'In redeployments, your channelers with at least 3 positive levels in Voth and no active angel gain the "angel" option in the "summon" action.\n\n' +
+                  'This spell, whether in use or not, is ended once you use a negative spell.'
               };
             case 'abyssal-evocation':
               return {
                 title: 'Abyssal Evocation',
                 epigraph:
-                  'After being conjured through dark rituals, demons often serve their conjurer with solicitude, as they know that this subordination continues in the afterlife, but with them having power to reverse it.',
+                  'After being summoned via dark rituals, demons tend to serve their summoner willingly, for they know that this subordination continues in the afterlife, but with them having the power to reverse it.',
                 effects:
                   'Owner must have negative polarity in Voth.\n\n' +
-                  'In redeployments, it is enabled for your channelers with at least 2 negative levels in Voth the option "demon" in the action "summon". This option is disabled for one while they have 1 active demon per 2 levels in Voth.'
+                  'In redeployments, your channelers with at least 2 negative levels in Voth gain the "demon" option in the "summon" action. This option is disabled for one while they have 1 active demon per 2 levels in Voth.'
               };
             case 'macabre-communion':
               return {
                 title: 'Macabre Communion',
                 epigraph:
-                  'Those who control both the matter and the mind have little difficulty in enlisting the service of the dead. The ones who pave battlefields are usually a cheap and appreciated labor force.',
+                  'Those who control both matter and mind have little difficulty in enlisting the service of the dead. The ones who pave battlefields are usually a cheap and valued labor force.',
                 effects:
                   'Owner must have at least 1 level in Enoth.\n\n' +
-                  'In pre-combats, per humanoid of yours withdrawn, this spell summons 1 undead token times half owner\'s level in Enoth, which you then distribute into engagement zones chosen by you.'
+                  'In pre-combats, per withdrawn humanoid of yours, this spell summons 1 undead token times half owner\'s level in Enoth, which you then distribute into engagement zones chosen by you.'
               };
             case 'pyrotic-animation':
               return {
                 title: 'Pyrotic Animation',
                 epigraph:
-                  'Fire is a reckless destructive energy. However, vothes can grant it some volition, so as to guide it about what to destroy.',
+                  'Fire is a reckless destructive energy. However, vothes can grant it some volition, in order to guide it on what to destroy.',
                 effects:
                   'Owner must have at least 1 level in Powth.\n\n' +
-                  'In redeployments, it is enabled for your powthe channelers with at least 2 levels in Voth the option "golden salamander" in the action "summon". In addition, for those with also negative polarity in Voth the option "indigo salamander" is enabled. ' +
+                  'In redeployments, your powthe channelers with at least 2 levels in Voth gain the "golden salamander" option in the "summon" action. In addition, those with also negative polarity in Voth gain the "indigo salamander" option. ' +
                   'This spell\'s options are disabled for one while they have 1 active salamander per 2 levels in Voth.'
               };
             case 'the-champion':
@@ -1873,8 +1873,8 @@ import * as m from '../../../../modules.js';
                   'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'If applicable to you, acts [made by/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
-                  'This spell\'s minimum mana cost increases by 2 per battle turn ended, until it equals its maximum cost.'
+                  'When applicable to you, acts made [by/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
+                  'This spell\'s minimum mana cost increases by 2 per ended battle turn, until it equals its maximum cost.'
               };
             case 'the-seeker':
               return {
@@ -1882,18 +1882,18 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fate eventually favors those who seek their aspirations.',
                 effects:
-                  'In pre-combats, if target is active and without an aspirated, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
-                  'If applicable to you, target\'s acts against the aspirated or their possessions use fate points automatically and for free.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
+                  'In pre-combats, if target is active and without an aspiration, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
+                  'When applicable to you, target\'s acts against the aspiration or their possessions use fate points automatically and for free.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 4 per fate point target\'s player spends via them, until it equals 2.'
               };
             case 'the-prey':
               return {
                 title: 'The Prey',
                 epigraph:
-                  'Ah, such a smell of fear you have...',
+                  'Ah, you have such a smell of fear...',
                 effects:
-                  'The opponent cannot spend fate points for acts of yours against target or their possessions.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
+                  'The opponent cannot spend fate points for your acts against target or their possessions.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 4 per fate point target\'s player spends via them, until it equals 2.'
               };
             case 'the-ruler':
               return {
@@ -1902,8 +1902,8 @@ import * as m from '../../../../modules.js';
                   'First they got the deeds of a leader, then they gave the authority to lead.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the action "retreat". While your commander is inactive, target cannot commit "retreat".\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per combat ended in which target was always active, until it equals 2.'
+                  'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the "retreat" action. While your commander is inactive, target cannot commit "retreat".\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per ended combat in which target was always active, until it equals 2.'
               };
             case 'the-hoard':
               return {
@@ -1921,13 +1921,13 @@ import * as m from '../../../../modules.js';
                   'Anyone who does not see a creator directly finds them in their works.',
                 effects:
                   'In pre-combats, you gain 1 intransitive fate point per active relic of yours.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 per combat ended in which at least 1 of your relics was always active, until it equals 4.'
+                  'This spell\'s minimum mana cost decreases by 4 per ended combat in which at least 1 of your relics was always active, until it equals 4.'
               };
             case 'the-host':
               return {
                 title: 'The Host',
                 epigraph:
-                  'The sacrifice of the one below is often what allows the notoriety of the one above.',
+                  'The sacrifice of those below is often what raises those above.',
                 effects:
                   'You gain 1 transitive fate point as soon as a humanoid of yours is withdrawn, also retroactively.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per humanoid of yours that is withdrawn, until it equals 4.'
@@ -1936,27 +1936,27 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Spring',
                 epigraph:
-                  'Whoever sows in the celestial fields reaps fruits of bliss.',
+                  'Whoever sows in the celestial fields reaps the fruits of bliss.',
                 effects:
                   'In pre-combats, you gain 2 intransitive fate points.\n\n' +
-                  'This spell clashes with "The Winter", while in use by the opponent.\n\n' +
+                  'This spell clashes with "The Winter" while in use by the opponent.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per fate point you spend in the current combat, until it equals 3.'
               };
             case 'the-winter':
               return {
                 title: 'The Winter',
                 epigraph:
-                  'Those who do not prepare for the arrival of winter perish from cold and hunger.',
+                  'Those who do not make provisions for the arrival of winter perish from cold and hunger.',
                 effects:
                   'The opponent no longer gains fate points.\n\n' +
-                  'This spell clashes with "The Spring", while in use by the opponent.\n\n' +
+                  'This spell clashes with "The Spring" while in use by the opponent.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per fate point the opponent spends in the current combat, until it equals 3.'
               };
             case 'the-chalice':
               return {
                 title: 'The Chalice',
                 epigraph:
-                  'Magi who drink from the chalice of faothes are blessed when casting their most exquisite spells.',
+                  'Magi who drink from the chalice of faothes are blessed when casting their finest spells.',
                 effects:
                   'In combats, you immediately gain 1 intransitive fate point for every 2 [mana/energy] points spent on the same [channeling/sustaining].\n\n' +
                   'This spell\'s minimum mana cost decreases by 1 per 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
@@ -1967,16 +1967,16 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Why limit your desires when you can desire more desires.',
                 effects:
-                  'Once per pre-combat, you can spend 1 incontestable fate point to suspend 1 spell of yours active or withdrawn.\n\n' +
+                  'Once per pre-combat, you can spend 1 incontestable fate point to suspend 1 of your [active/withdrawn] spells.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per channeling finished by you in combats, until it equals 3.'
               };
             case 'the-daeva':
               return {
                 title: 'The Daeva',
                 epigraph:
-                  'Mana corrupts as well as gold.',
+                  'Mana corrupts just as well as gold.',
                 effects:
-                  'The opponent spends 1 incontestable fate point when they are about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
+                  'In combats, the opponent spends 1 incontestable fate point at the end of the flow cost to channel any of their spells; if they cannot, the channeling is prevented.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per channeling finished by the opponent in combats, until it equals 3.'
               };
             case 'the-feast':
@@ -2147,7 +2147,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Blessed Fate',
             description:
-              'At the beginning of pre-combats, each non-removed halfling gains 1 intransitive fate point, usable in acts [made by/against] them or their possessions, and spent before their player\'s points.'
+              'At the beginning of pre-combats, each non-removed halfling gains 1 intransitive fate point, usable in acts made [by/against] them or their possessions, and spent before their player\'s points.'
           };
         case 'shared-magic':
           return {

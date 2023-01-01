@@ -1823,7 +1823,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Chamado Silvestre',
                 epigraph:
-                  'O santuário fora encantado para ser guardado por lobos de sua floresta. Quem peregrinava até lá encontrava uma alcateia assentada, que, porém, apenas era hostil a ladrões, vândalos, caçadores e afins.',
+                  'O santuário foi encantado para ser guardado por lobos de sua floresta. Quem peregrina até lá encontra uma alcateia assentada, que, porém, apenas é hostil a ladrões, vândalos, caçadores e afins.',
                 effects:
                   'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.'
               };
@@ -1834,17 +1834,17 @@ import * as m from '../../../../modules.js';
                   'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.',
                 effects:
                   'Dono deve ter polaridade positiva em Voth.\n\n' +
-                  'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem nenhum anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
+                  'Em remobilizações, teus canalizadores com ao menos 3 níveis positivos em Voth e sem nenhum anjo ativo ganham a opção "anjo" na ação "convocar".\n\n' +
                   'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.'
               };
             case 'abyssal-evocation':
               return {
                 title: 'Evocação Abissal',
                 epigraph:
-                  'Após conjurados via rituais sombrios, demônios costumam servir a seu conjurador com solicitude, pois sabem que essa subordinação se mantém no pós-vida, mas com eles tendo então poder para a inverter.',
+                  'Após conjurados via rituais sombrios, demônios costumam servir a seu conjurador de bom grado, pois sabem que essa subordinação se mantém no pós-vida, mas com eles tendo então poder para a inverter.',
                 effects:
                   'Dono deve ter polaridade negativa em Voth.\n\n' +
-                  'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
+                  'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
               };
             case 'macabre-communion':
               return {
@@ -1862,7 +1862,7 @@ import * as m from '../../../../modules.js';
                   'O fogo é uma energia destrutiva desnorteada. Entretanto, vothes podem conceder um pouco de volição a ele, no intuito de o orientarem acerca do que destruir.',
                 effects:
                   'Dono deve ter ao menos 1 nível em Powth.\n\n' +
-                  'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Em adição, aos com também polaridade negativa em Voth é habilitada a opção "salamandra anilada". ' +
+                  'Em remobilizações, teus canalizadores powthes com ao menos 2 níveis em Voth ganham a opção "salamandra dourada" na ação "convocar". Em adição, os com também polaridade negativa em Voth ganham a opção "salamandra anilada". ' +
                   'As opções desta magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
               };
             case 'the-champion':
@@ -1926,7 +1926,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'A Hóstia',
                 epigraph:
-                  'O sacrifício de quem está abaixo é frequentemente o que permite a notoriedade de quem está acima.',
+                  'O sacrifício de quem está abaixo é frequentemente o que eleva quem está acima.',
                 effects:
                   'Ganhas 1 ponto de destino transitivo assim que um humanoide teu for afastado, de modo também retroativo.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por humanoide teu que seja afastado, até ser igual a 4.'
@@ -1975,7 +1975,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O mana corrompe tão bem quanto o ouro.',
                 effects:
-                  'O oponente gasta 1 ponto de destino incontestável ao usar qualquer magia em combates; caso não possa, sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
+                  'Em combates, o oponente gasta 1 ponto de destino incontestável ao fim do custo de fluxo para canalização de qualquer magia sua; caso não possa, a canalização é impedida.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 3 por canalização concluída pelo oponente em combates, até ser igual a 3.'
               };
             case 'the-feast':
