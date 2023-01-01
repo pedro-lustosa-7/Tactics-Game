@@ -131,7 +131,7 @@ import * as m from '../../../../modules.js';
                   'Having done so, Wimis was directed to an orc slaver tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
                 effects:
                   'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their possessions.\n\n' +
-                  'When suspended in this way, these humanoids\' stats and embedded items are reset.',
+                  'When suspended in this way, these humanoids\' stats and embedded items are reset to the initial state.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
                   '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures other than ' +
@@ -1983,10 +1983,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Feast',
                 epigraph:
-                  'Fortune smiles upon us, and fills us with plenty. Let us enjoy all my wine, because today it will not run out.',
+                  'Fortune smiles upon us, and fills us with plenty. Let us enjoy all my wine, because today it will not end.',
                 effects:
                   'In fate breaks, you can spend 1 extra fate point to negate a contestation, in response to it.\n\n' +
-                  'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, through another fate point.\n\n' +
+                  'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, via another fate point.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per fate break resolved in your favor, until it equals 2.'
               };
             case 'the-beast':
@@ -1996,16 +1996,16 @@ import * as m from '../../../../modules.js';
                   'There is a beast lurking in the dark. Nobody ever wants to meet it, but optimism is useless: the beast is always hungry.',
                 effects:
                   'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 contestable fate point to negate this act.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per currently suspended being of the opponent, until it equals 2.'
+                  'This spell\'s minimum mana cost decreases by 2 per being of the opponent that is currently suspended, until it equals 2.'
               };
             case 'the-gate':
               return {
                 title: 'The Gate',
                 epigraph:
-                  'Everyone needs the approval of fate to pass through each gate in life.',
+                  'Everyone needs fate\'s approval to pass through each gate in life.',
                 effects:
-                  'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "deploy". If you contest them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per action "deploy" or "retreat" finished by the opponent in combats or redeployments, until it equals 4.'
+                  'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "deploy" and "retreat". If you contest them, for the remainder of the current period the target action is disabled for the being that would commit it.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per action "deploy" and "retreat" finished by the opponent in combats and redeployments, until it equals 4.'
               };
             case 'the-castle':
               return {
@@ -2013,7 +2013,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Let into your castle the righteous you meet, for empty it will not protect you from the vile.',
                 effects:
-                  'Once per defensive combat break of yours, you can spend 1 incontestable fate point for the defender to gain 3 defense bonus points.\n\n' +
+                  'Once per defensive combat break of yours, you can spend 1 incontestable fate point to have the defender gain 3 defense bonus points.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per combat break initiated by the opponent, until it equals 4.'
               };
             case 'the-prison':
@@ -2022,14 +2022,14 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Every soldier is a prisoner, moving through cells while serving their war sentence.',
                 effects:
-                  'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "relocate". If you contest them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per action "relocate" finished by the opponent in combats or redeployments, until it equals 4.'
+                  'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "relocate". If you contest them, for the remainder of the current period this action is disabled for the being that would commit it.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per action "relocate" finished by the opponent in combats and redeployments, until it equals 4.'
               };
             case 'the-plot':
               return {
                 title: 'The Plot',
                 epigraph:
-                  'Fictional characters follow the events of a narrator; real characters, those of a channeler.',
+                  'Fictional characters follow the events of a narrator; real characters follow those of a channeler.',
                 effects:
                   'When greater, this spell\'s potency replaces the potency of your current and future permanent spells in use.\n\n' +
                   'This spell\'s minimum mana cost decreases by 5 per permanent spell currently in use by you, until it equals 5.'
@@ -2040,9 +2040,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'At times, some are abducted by an imagination so real that one wonders if the abductor was the time.',
                 effects:
-                  'Regresses the current combat by 5 segments, or, lacking that quantity, back to its beginning.\n\n' +
+                  'Regresses 5 segments from the current combat, or, lacking that quantity, back to its beginning.\n\n' +
                   'In the new resolution of the regressed segments: the effects from "Alertness Potion" are suppressed; this spell\'s use is disabled.\n\n' +
-                  'This spell is ended after its use.'
+                  'Once used, this spell is ended.'
               };
             case 'the-truce':
               return {
@@ -2050,29 +2050,29 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In peace we find time to prepare new war operations.',
                 effects:
-                  'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots and assets; resets the stats and embedded items of non-removed cards. ' +
-                  'Then, in order starts: one deployment; one allocation; the next battle turn. This spell is ended after its use.\n\n' +
+                  'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots; resets the stats and embedded items of suspended cards to the initial state. ' +
+                  'Then, in order starts: one deployment; one allocation; the next battle turn. Once used, this spell is ended.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
               };
             case 'the-lure':
               return {
                 title: 'The Lure',
                 epigraph:
-                  'Those who rush into their charge are the most likely to stumble toward the enemy.',
+                  'Those who rush into their onslaught are the most likely to stumble toward the enemy.',
                 effects:
-                  'Regarding what occurred in the last 5 segments of the current combat: suspends your withdrawn beings and items, and resets their stats and embedded items; reactivates your withdrawn spells. ' +
-                  'This spell is ended after its use, and other uses of it are disabled for the next 5 segments.\n\n' +
+                  'Concerning your cards withdrawn in the last 5 segments of the current combat: suspends beings and items, and resets their stats and embedded items to the initial state; reactivates spells. ' +
+                  'Once used, this spell is ended, and other uses of it are disabled for the next 5 segments.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per troop the opponent has more than you, until it equals 2.'
               };
             case 'the-end':
               return {
                 title: 'The End',
                 epigraph:
-                  'When the war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
+                  'When war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
                 effects:
-                  'Ends the round, and sets its winner as the player with the most fate points at the ending time.\n\n' +
+                  'Ends the round, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
                   'If both players have the same number of fate points, a tie is computed.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 5 per battle turn ended, until it equals 5.'
+                  'This spell\'s minimum mana cost decreases by 5 per ended battle turn, until it equals 5.'
               };
           }
         } )() );

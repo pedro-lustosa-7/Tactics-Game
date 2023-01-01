@@ -131,7 +131,7 @@ import * as m from '../../../../modules.js';
                   'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
                 effects:
                   'Humanoides de nível 1 teus a serem afastados pelo oponente são, em vez disso, suspensos, conjuntamente com seus pertences.\n\n' +
-                  'Ao serem suspensos desse modo, as estatísticas e os equipamentos embutidos desses humanoides são resetados.',
+                  'Ao serem suspensos desse modo, as estatísticas e os equipamentos embutidos desses humanoides voltam a seu estado inicial.',
                 creaturesConstraint:
                   'Sem ' + ( m.languages.keywords.getRace( 'orc', { plural: true } ) + ' de ' + m.languages.keywords.getExperienceLevel( 1 ) +
                   '; sem criaturas de ' + m.languages.keywords.getExperienceLevel( 3 ) + ' outras que ' +
@@ -2003,8 +2003,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Todos precisam da aprovação do destino para passar por cada portão da vida.',
                 effects:
-                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "mobilizar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ação "mobilizar" ou "recuar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
+                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "mobilizar" e "recuar". Caso o contestes, durante o resto do período atual a ação alvo se torna desabilitada ao ente que a acionaria.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por ação "mobilizar" e "recuar" concluída pelo oponente em combates e remobilizações, até ser igual a 4.'
               };
             case 'the-castle':
               return {
@@ -2022,7 +2022,7 @@ import * as m from '../../../../modules.js';
                   'Todo soldado é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
                 effects:
                   'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "posicionar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ação "posicionar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 2 por ação "posicionar" concluída pelo oponente em combates e remobilizações, até ser igual a 4.'
               };
             case 'the-plot':
               return {
@@ -2039,7 +2039,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o abdutor foi o tempo.',
                 effects:
-                  'Retrocede o combate atual em 5 segmentos, ou, na falta disso, até seu início.\n\n' +
+                  'Retrocede 5 segmentos do combate atual, ou, na falta disso, até seu início.\n\n' +
                   'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados usos desta magia.\n\n' +
                   'Após usada, esta magia é findada.'
               };
@@ -2049,7 +2049,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Na paz encontramos tempo para preparar novas operações de guerra.',
                 effects:
-                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e o mana em casas e ativos; reseta as estatísticas e equipamentos embutidos de cartas não removidas. ' +
+                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e o mana em casas; volta ao estado inicial as estatísticas e equipamentos embutidos de cartas suspensas. ' +
                   'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
               };
@@ -2059,7 +2059,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.',
                 effects:
-                  'Em relação ao ocorrido nos últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e reseta suas estatísticas e equipamentos embutidos; reativa tuas magias afastadas. ' +
+                  'Concernindo a tuas cartas afastadas nos últimos 5 segmentos do combate atual: suspende entes e equipamentos, e volta ao estado inicial suas estatísticas e equipamentos embutidos; reativa magias. ' +
                   'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.'
               };
