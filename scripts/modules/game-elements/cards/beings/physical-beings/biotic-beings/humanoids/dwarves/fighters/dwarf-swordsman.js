@@ -82,8 +82,8 @@ export const DwarfSwordsman = function ( config = {} ) {
         break;
       case 3:
         // Habilidades
-        fighting.increase( 5, 'sword' );
-        fighting.increase( 3, 'shield' );
+        fighting.increase( 4, 'sword' );
+        fighting.increase( 4, 'shield' );
 
         // Armas
         this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
@@ -94,14 +94,15 @@ export const DwarfSwordsman = function ( config = {} ) {
         break;
       case 4:
         // Habilidades
-        fighting.increase( 6, 'sword' );
-        fighting.increase( 4, 'shield' );
+        fighting.increase( 5, 'sword' );
+        fighting.increase( 5, 'shield' );
 
         // Armas
         this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
 
         // Trajes
+        this.equip( new m.GarmentPlateArmor() );
         this.equip( new m.GarmentScaleArmor() );
     }
   }

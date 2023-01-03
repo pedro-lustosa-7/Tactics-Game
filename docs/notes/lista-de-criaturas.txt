@@ -96,12 +96,12 @@ Anões
     1. Gládio + Escutum
     2. Gládio Obra-Prima + Escutum + Armadura Escamada
     3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
-    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
+    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Placas + Armadura Escamada
   Machadeiros
     1. Machado de Guerra + Rodela
-    2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
-    3. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Cota de Malhas
-    4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
+    2. Machado de Guerra Obra-Prima + Rodela
+    3. Machado de Guerra Obra-Prima + Rodela Obra-Prima + Cota de Malhas
+    4. Acha + Rodela Obra-Prima + Cota de Malhas
   Lanceiros
     1. Pique
     2. Pique + Armadura Escamada
@@ -252,7 +252,7 @@ Espadeiros
     1. Gládio + Escutum
     2. Gládio Obra-Prima + Escutum + Armadura Escamada
     3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
-    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
+    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Placas + Armadura Escamada
   Metadílios
     1. Alfange + Broquel + Jaquetão
     2. Alfange + Rodela + Brigantina + Jaquetão
@@ -272,9 +272,9 @@ Machadeiros
     4. Machado de Guerra Obra-Prima + Rodela
   Anões:
     1. Machado de Guerra + Rodela
-    2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
-    3. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Cota de Malhas
-    4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
+    2. Machado de Guerra Obra-Prima + Rodela
+    3. Machado de Guerra Obra-Prima + Rodela Obra-Prima + Cota de Malhas
+    4. Acha + Rodela Obra-Prima + Cota de Malhas
   Goblines
     1. Bardiche
     2. Bardiche + Brigantina

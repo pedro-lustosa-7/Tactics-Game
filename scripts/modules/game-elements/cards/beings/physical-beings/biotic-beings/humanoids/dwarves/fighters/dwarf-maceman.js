@@ -71,7 +71,7 @@ export const DwarfMaceman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 1, 'mace' );
+        fighting.increase( 2, 'mace' );
         fighting.increase( 2, 'shield' );
 
         // Armas
@@ -83,8 +83,8 @@ export const DwarfMaceman = function ( config = {} ) {
         break;
       case 3:
         // Habilidades
-        fighting.increase( 2, 'mace' );
-        fighting.increase( 4, 'shield' );
+        fighting.increase( 3, 'mace' );
+        fighting.increase( 3, 'shield' );
 
         // Armas
         this.equip( new m.WeaponWarHammer( { grade: 'masterpiece' } ) );
@@ -95,8 +95,8 @@ export const DwarfMaceman = function ( config = {} ) {
         break;
       case 4:
         // Habilidades
-        fighting.increase( 3, 'mace' );
-        fighting.increase( 5, 'shield' );
+        fighting.increase( 4, 'mace' );
+        fighting.increase( 4, 'shield' );
 
         // Armas
         this.equip( new m.WeaponWarHammer( { grade: 'masterpiece' } ) );

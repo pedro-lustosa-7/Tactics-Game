@@ -70,23 +70,20 @@ export const DwarfAxeman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 3, 'axe' );
+        fighting.increase( 4, 'axe' );
         fighting.increase( 1, 'shield' );
 
         // Armas
         this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponRondache() );
 
-        // Trajes
-        this.equip( new m.GarmentChainMail() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 4, 'axe' );
+        fighting.increase( 5, 'axe' );
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponPollaxe() );
         this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponRondache( { grade: 'masterpiece' } ) );
 
@@ -95,16 +92,14 @@ export const DwarfAxeman = function ( config = {} ) {
         break;
       case 4:
         // Habilidades
-        fighting.increase( 4, 'axe' );
+        fighting.increase( 6, 'axe' );
         fighting.increase( 3, 'shield' );
 
         // Armas
         this.equip( new m.WeaponPollaxe() );
-        this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponRondache( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.GarmentPlateArmor() );
         this.equip( new m.GarmentChainMail() );
     }
   }

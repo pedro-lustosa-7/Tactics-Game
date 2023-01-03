@@ -407,7 +407,7 @@ import * as m from '../../../../modules.js';
             case 'ogre-maceman':
               return {
                 epigraph:
-                  'Em aldeias ogras, claveiros são geralmente ogros de força mediana. Sobrerrepresentados em exércitos ogros, lá eles normalmente não são munidos com muito mais que porretes.'
+                  'Em aldeias ogras, claveiros são geralmente ogros de força mediana. Sobrerrepresentados em exércitos ogros, lá eles normalmente não são munidos de muito mais que porretes.'
               };
             case 'ogre-axeman':
               return {
