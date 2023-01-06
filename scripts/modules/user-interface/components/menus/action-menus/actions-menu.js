@@ -153,7 +153,8 @@ defineProperties: {
     menu.disposeOnBlur = function ( eventData = {} ) {
       // Identificadores
       var { target: currentTarget, type: eventType } = eventData,
-          subMenuOptions = Object.values( this.options ).filter( option => option.subMenu );
+          subMenuOptions = Object.values( this.options ).filter( option => option.subMenu ),
+          hoverText = m.GameScreen.current.children.find( child => child.name?.endsWith( 'actions-menu-hover-text' ) );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ 'click', 'rightclick' ].includes( eventType ) );
@@ -169,6 +170,9 @@ defineProperties: {
           currentTarget = currentTarget.parent;
         }
       }
+
+      // Remove texto suspenso do menu ou de um de seus submenus, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
 
       // Remove submenus da tela, e os destrói
       for( let option of subMenuOptions ) m.GameScreen.current.removeChild( option.subMenu ).destroy( { children: true } );
@@ -266,16 +270,25 @@ Object.defineProperties( ActionsMenu, {
         // Itera por manobras da fonte alvo
         for( let maneuver of enabledAttacks[ rank ] ) {
           // Identificadores
-          let optionName = `${ maneuver.name }-${ rank }`;
+          let optionName = `${ maneuver.name }-${ rank }`,
+              maneuverSource = enabledAttacks[ rank ].source;
 
-          // Cria opção para a manobra alvo
+          // Montagem da opção
+
+          /// Criação
           menuOptions[ optionName ] = {};
 
-          // Define texto da opção
+          /// Definição do texto
           menuOptions[ optionName ].text = m.languages.keywords.getManeuver( maneuver.name );
 
-          // Define ação da opção
+          /// Definição da ação
           menuOptions[ optionName ].action = makeAttack.bind( action, maneuver );
+
+          /// Havendo uma fonte de manobras, definição do texto suspenso
+          if( maneuverSource ) menuOptions[ optionName ].hoverText =
+            maneuverSource.content.designation.title + ' (' + (
+              maneuverSource.isEmbedded ? m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( maneuverSource.slot.name.replace( /^.+-/, '' ) )
+            ) + ')';
         }
       }
 

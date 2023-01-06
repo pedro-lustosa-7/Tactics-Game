@@ -144,6 +144,18 @@ export const GameMenu = function ( config = {} ) {
         for( let element of [ currentOption, ...subMenuOptions ] ) element.addListener( 'mouseout', this.hideSubmenu.bind( this, currentOption ) );
       }
 
+      /// Para caso opção tenha um texto suspenso
+      if( options[ option ].hoverText ) {
+        // Atribui texto suspenso à opção
+        currentOption.hoverText = options[ option ].hoverText;
+
+        // Atribui nome do texto suspenso à opção
+        currentOption.hoverTextName = this.name + '-hover-text';
+
+        // Adiciona evento para exibição do texto suspenso da opção
+        currentOption.addListener( 'mouseover', m.app.showHoverText );
+      }
+
       /// Para destacar opção alvo, ao pairar cursor sobre ela
       currentOption.addListener( 'mouseover', () => this.drawOption( currentOption, true ), this );
 
@@ -274,13 +286,17 @@ defineProperties: {
     /// Oculta submenu da opção passada
     menu.hideSubmenu = function ( triggerOption, eventData = {} ) {
       // Identificadores
-      var { subMenu } = triggerOption;
+      var { subMenu } = triggerOption,
+          hoverText = m.GameScreen.current.children.find( child => child.name == subMenu.name + '-hover-text' );
 
       // Apenas executa função se submenu estiver visível
       if( !subMenu.visible ) return subMenu;
 
       // Apenas executa função caso cursor não esteja em uma posição na tela relevante para o submenu
       if( [ triggerOption, subMenu ].some( element => element.oCheckCursorOver() ) ) return false;
+
+      // Remove texto suspenso do submenu, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
 
       // Oculta submenu
       subMenu.visible = false;

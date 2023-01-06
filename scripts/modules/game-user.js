@@ -33,7 +33,7 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       firstMainDeck.add( [
-        new m.CommanderTheMagnate(),
+        new m.CommanderGaspar(),
         new m.HumanAxeman( { level: 3 } ),
         new m.HumanWarlock( { level: 3 } ),
         new m.ElfSlingman( { level: 3 } ),

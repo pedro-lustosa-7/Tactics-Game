@@ -105,7 +105,7 @@ defineProperties: {
 
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
-        // Atribui fonte aos ataques habilitados
+        // Atribui ao arranjo de ataques habilitados os da fonte de manobras alvo
         enabledAttacks[ rank ] = committerManeuvers[ rank ].attacks ?? [];
 
         // Caso apenas o acionante esteja no campo, filtra manobras cujo alcance não seja 'G2'
@@ -115,6 +115,9 @@ defineProperties: {
         // Caso o acionante não esteja em uma casa com outras cartas, filtra manobras próximas
         else if( !committer.slot.cards || committer.slot.cards.length < 2 )
           enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => !attack.range.startsWith( 'M' ) );
+
+        // Registra origem da fonte de manobras alvo
+        enabledAttacks[ rank ].source = committerManeuvers[ rank ].source;
       }
 
       // Retorna ataques habilitados

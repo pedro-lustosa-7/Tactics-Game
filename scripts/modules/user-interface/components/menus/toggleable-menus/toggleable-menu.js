@@ -72,7 +72,8 @@ defineProperties: {
 
       // Identificadores
       var { target: currentTarget } = eventData,
-          { triggers } = this;
+          { triggers } = this,
+          hoverText = m.GameScreen.current.children.find( child => child.name?.endsWith( this.name + '-hover-text' ) );
 
       // Itera por alvos clicados
       while( currentTarget ) {
@@ -82,6 +83,9 @@ defineProperties: {
         // Atualiza alvo atual
         currentTarget = currentTarget.parent;
       }
+
+      // Remove texto suspenso do menu, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
 
       // Oculta menu
       this.visible = false;
