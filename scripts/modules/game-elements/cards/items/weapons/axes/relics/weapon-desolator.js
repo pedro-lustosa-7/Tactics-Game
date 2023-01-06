@@ -51,27 +51,23 @@ defineProperties: {
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
-      attacks: [ {
-        name: 'cut',
-        staticModifier: 1,
-        damage: {
-          slash: 10
-        },
-        penetration: 2,
-        recovery: 2,
-        range: 'M3'
-      } ],
+      attacks: [
+        new m.ManeuverCut( {
+          staticModifier: 1,
+          recovery: 2,
+          damage: { slash: 10 },
+          penetration: 2,
+          range: 'M3'
+        } )
+      ],
       // Defesas
-      defenses: [ {
-        name: 'block',
-        staticModifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        staticModifier: 0,
-        recovery: 0
-      } ]
-    }
+      defenses: [
+        new m.ManeuverBlock( {
+          staticModifier: 1
+        } ),
+        new m.ManeuverRepel()
+      ]
+    };
   }
 
   // Ordem inicial das variações desta carta na grade

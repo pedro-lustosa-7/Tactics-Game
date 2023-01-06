@@ -81,15 +81,11 @@ defineProperties: {
     let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'swarm',
-      staticModifier: 0,
-      damage: {
-        pierce: 1
-      },
-      recovery: 0,
-      range: 'M0'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverSwarm( {
+        damage: { pierce: 1 }
+      } )
+    );
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
     let conductivity = content.stats.effectivity.conductivity;

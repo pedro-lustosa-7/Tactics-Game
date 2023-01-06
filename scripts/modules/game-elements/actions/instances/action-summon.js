@@ -77,9 +77,6 @@ defineProperties: {
       // Ativa convocação em casa alvo
       committer.summon( token, target.name );
 
-      // Nulifica ficha da ação
-      this.token = null;
-
       // Aciona ação
       return this.commit();
     }
@@ -203,6 +200,12 @@ defineProperties: {
 
       // Retorna convocações válidas
       return enabledSummons;
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Limpa registro de ficha da ação
+      this.token = null;
     }
 
     // Atribuição de propriedades de 'commitment'

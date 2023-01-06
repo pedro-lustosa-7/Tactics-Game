@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Coletividade Mágica – Implementado via parte do código de 'clearSpellData', em 'action-channel', e 'adjustDisuseActivity', em 'spell'
+      // Coletividade Mágica – Implementado via parte do código de 'clearData', em 'action-channel', e 'adjustDisuseActivity', em 'spell'
       sharedMagic: {
         name: 'shared-magic'
       },
@@ -133,22 +133,15 @@ defineProperties: {
     let currentNaturalManeuvers = gnome.content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'unarmed',
-      staticModifier: 0,
-      damage: {
-        blunt: 1
-      },
-      recovery: 3,
-      range: 'M1'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverUnarmed( {
+        damage: { blunt: 1 },
+        range: 'M1'
+      } )
+    );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( {
-      name: 'dodge',
-      staticModifier: 0,
-      recovery: 0
-    } );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
   }
 
   // Ativação do efeito da característica 'inbredVoth'

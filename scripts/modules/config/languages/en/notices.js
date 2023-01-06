@@ -149,6 +149,8 @@ import * as m from '../../../../modules.js';
         return 'The target\'s usage must be dynamic.';
       case 'target-must-not-be-commander':
         return 'The target must not be a commander.';
+      case 'target-must-be-being':
+        return 'The target must be a being.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
       case 'target-must-be-owned-by-committer':
@@ -183,6 +185,8 @@ import * as m from '../../../../modules.js';
         return 'The main damage of the attacher\'s "shoot" attack must be pierce.';
       case 'attacher-must-have-slash-or-pierce-damage':
         return 'The attacher must have at least one attack with slash or pierce damage.';
+      case 'attack-invalid-range':
+        return `The target must be within the attack's range.`;
       case 'target-must-be-spell':
         return 'The target must be a spell.';
       case 'spell-invalid-target-type':
@@ -269,6 +273,8 @@ import * as m from '../../../../modules.js';
         return 'Choose the target card, with a double-click.';
       case 'choose-target-card-slot':
         return 'Choose the target card slot, with a double-click while holding down "Ctrl".';
+      case 'choose-target-being':
+        return 'Choose the target being, with a double-click.';
       case 'choose-target-item':
         return 'Choose the target item, with a double-click.';
       case 'choose-target-spell':

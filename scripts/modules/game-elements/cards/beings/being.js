@@ -14,6 +14,8 @@ export const Being = function ( config = {} ) {
     m.oAssert( !typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( Object.values( this.content.traits ).every( trait => trait.name && trait.title && trait.description ) );
+    m.oAssert( stats.effectivity.maneuvers.natural.current.attacks.every( attack => attack instanceof m.OffensiveManeuver ) );
+    m.oAssert( stats.effectivity.maneuvers.natural.current.defenses.every( defense => defense instanceof m.DefensiveManeuver ) );
     m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
   }
 
@@ -45,7 +47,7 @@ export const Being = function ( config = {} ) {
     for( let origin of [ 'base', 'current' ] ) effectivity.conductivity.natural[ origin ] = effectivity.conductivity.current;
 
     /// Resistências naturais
-    for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( effectivity.resistances.natural[origin], effectivity.resistances.current );
+    for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( effectivity.resistances.natural[ origin ], effectivity.resistances.current );
   }
 
   // Para comandantes, ajusta ordem da carta em grades

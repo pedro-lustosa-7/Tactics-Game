@@ -47,6 +47,10 @@ export const GameAction = function ( config = {} ) {
 
   // Eventos
 
+  /// Se aplicável, para limpar dados da ação após seu encerramento
+  if( this.clearData )
+    for( let eventName of [ 'complete', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearData );
+
   /// Caso ação seja dedicada e acionante um humano, adiciona eventos relativos à característica 'adaptiveTactics'
   if( this.commitment.type == 'dedicated' && this.committer instanceof m.Human )
     for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerAdaptiveTactics, { context: m.Human } );

@@ -68,15 +68,13 @@ defineProperties: {
     let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'burn',
-      staticModifier: 0,
-      damage: {
-        fire: 10
-      },
-      recovery: 4,
-      range: 'M0'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverBurn( {
+        recovery: 4,
+        damage: { fire: 10 },
+        range: 'M0'
+      } )
+    );
   }
 
   // Ordem inicial das variações desta carta na grade

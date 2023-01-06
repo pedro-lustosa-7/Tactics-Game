@@ -62,19 +62,17 @@ defineProperties: {
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
-      attacks: [ {
-        name: 'shoot',
-        staticModifier: 0,
-        damage: {
-          blunt: 2
-        },
-        penetration: 1,
-        recovery: 4,
-        range: 'R1'
-      } ],
+      attacks: [
+        new m.ManeuverShoot( {
+          recovery: 4,
+          damage: { blunt: 2 },
+          penetration: 1,
+          range: 'R1'
+        } )
+      ],
       // Defesas
       defenses: []
-    }
+    };
   }
 
   // Ordem inicial das variações desta carta na grade

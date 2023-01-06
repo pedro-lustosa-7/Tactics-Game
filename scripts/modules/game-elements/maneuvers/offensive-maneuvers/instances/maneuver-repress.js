@@ -1,0 +1,39 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const ManeuverRepress = function ( config = {} ) {
+  // Iniciação de propriedades
+  ManeuverRepress.init( this );
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( config.range?.startsWith( 'G' ) );
+
+  // Superconstrutor
+  m.OffensiveManeuver.call( this, config );
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Iniciação de propriedades
+  ManeuverRepress.init = function ( maneuver ) {
+    // Chama 'init' ascendente
+    m.OffensiveManeuver.init( maneuver );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( maneuver instanceof ManeuverRepress );
+
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    maneuver.name = 'maneuver-repress';
+  }
+}
+
+/// Propriedades do protótipo
+ManeuverRepress.prototype = Object.create( m.OffensiveManeuver.prototype, {
+  // Construtor
+  constructor: { value: ManeuverRepress }
+} );

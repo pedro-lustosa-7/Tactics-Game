@@ -585,6 +585,7 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 export { GameAction } from './modules/game-elements/actions/game-action.js';
 export { ActionAbort } from './modules/game-elements/actions/instances/action-abort.js';
 export { ActionAbsorb } from './modules/game-elements/actions/instances/action-absorb.js';
+export { ActionAttack } from './modules/game-elements/actions/instances/action-attack.js';
 export { ActionChannel } from './modules/game-elements/actions/instances/action-channel.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
 export { ActionDisengage } from './modules/game-elements/actions/instances/action-disengage.js';
@@ -601,6 +602,31 @@ export { ActionSwap } from './modules/game-elements/actions/instances/action-swa
 export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
 export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';
 export { ActionUnsummon } from './modules/game-elements/actions/instances/action-unsummon.js';
+
+//// Manobras
+export { GameManeuver } from './modules/game-elements/maneuvers/game-maneuver.js';
+
+///// Ataques
+export { OffensiveManeuver } from './modules/game-elements/maneuvers/offensive-maneuvers/offensive-maneuver.js';
+export { ManeuverUnarmed } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-unarmed.js';
+export { ManeuverBash } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-bash.js';
+export { ManeuverCut } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-cut.js';
+export { ManeuverThrust } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-thrust.js';
+export { ManeuverShoot } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-shoot.js';
+export { ManeuverThrow } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-throw.js';
+export { ManeuverScratch } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-scratch.js';
+export { ManeuverBite } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-bite.js';
+export { ManeuverSwarm } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-swarm.js';
+export { ManeuverBurn } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-burn.js';
+export { ManeuverRapture } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-rapture.js';
+export { ManeuverRepress } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-repress.js';
+
+///// Defesas
+export { DefensiveManeuver } from './modules/game-elements/maneuvers/defensive-maneuvers/defensive-maneuver.js';
+export { ManeuverDodge } from './modules/game-elements/maneuvers/defensive-maneuvers/instances/maneuver-dodge.js';
+export { ManeuverBlock } from './modules/game-elements/maneuvers/defensive-maneuvers/instances/maneuver-block.js';
+export { ManeuverRepel } from './modules/game-elements/maneuvers/defensive-maneuvers/instances/maneuver-repel.js';
+export { ManeuverCover } from './modules/game-elements/maneuvers/defensive-maneuvers/instances/maneuver-cover.js';
 
 //// Misturas
 

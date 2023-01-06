@@ -434,8 +434,8 @@ import * as m from '../../../../modules.js';
         var cardRace = card.content.typeset.race,
             cardName = card.name;
 
-        // Se ficha for de um morto-vivo, ajusta seu nome para que desconsidere seu sufixo
-        if( card instanceof m.Undead ) cardName = cardName.slice( 0, cardName.search( '-' ) );
+        // Se ficha for de um morto-vivo, ajusta seu nome para que desconsidere seu prefixo
+        if( card instanceof m.Undead ) cardName = cardName.slice( cardName.search( '-' ) + 1 );
 
         // Atribui à carta dados diversos em função de seu nome
         Object.assign( cardData, ( function () {

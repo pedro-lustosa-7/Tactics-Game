@@ -149,6 +149,8 @@ import * as m from '../../../../modules.js';
         return 'O uso do alvo deve ser dinâmico.';
       case 'target-must-not-be-commander':
         return 'O alvo não deve ser um comandante.';
+      case 'target-must-be-being':
+        return 'O alvo deve ser um ente.';
       case 'target-must-be-humanoid':
         return 'O alvo deve ser um humanoide.';
       case 'target-must-be-owned-by-committer':
@@ -183,6 +185,8 @@ import * as m from '../../../../modules.js';
         return 'Ataque "disparar" do vinculante deve ter um dano principal de perfuração.';
       case 'attacher-must-have-slash-or-pierce-damage':
         return 'O vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
+      case 'attack-invalid-range':
+        return `O alvo deve ser abarcado pelo alcance do ataque.`;
       case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
       case 'spell-invalid-target-type':
@@ -269,6 +273,8 @@ import * as m from '../../../../modules.js';
         return 'Escolhe a carta alvo, com um duplo clique.';
       case 'choose-target-card-slot':
         return 'Escolhe a casa alvo, com um duplo clique e pressionando "Ctrl".';
+      case 'choose-target-being':
+        return 'Escolhe o ente alvo, com um duplo clique.';
       case 'choose-target-item':
         return 'Escolhe o equipamento alvo, com um duplo clique.';
       case 'choose-target-spell':

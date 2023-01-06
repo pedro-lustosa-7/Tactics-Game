@@ -62,31 +62,27 @@ defineProperties: {
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
-      attacks: [ {
-        name: 'bash',
-        staticModifier: -1,
-        damage: {
-          blunt: 1
-        },
-        penetration: 0,
-        recovery: 4,
-        range: 'M0'
-      } ],
+      attacks: [
+        new m.ManeuverBash( {
+          staticModifier: -1,
+          recovery: 4,
+          damage: { blunt: 1 },
+          range: 'M0'
+        } )
+      ],
       // Defesas
-      defenses: [ {
-        name: 'block',
-        staticModifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        staticModifier: 1,
-        recovery: 0
-      }, {
-        name: 'cover',
-        staticModifier: -3,
-        recovery: 0
-      } ]
-    }
+      defenses: [
+        new m.ManeuverBlock( {
+          staticModifier: 1
+        } ),
+        new m.ManeuverRepel( {
+          staticModifier: 1
+        } ),
+        new m.ManeuverCover( {
+          staticModifier: -3
+        } )
+      ]
+    };
   }
 
   // Ordem inicial das variações desta carta na grade

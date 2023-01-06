@@ -109,22 +109,15 @@ defineProperties: {
     let currentNaturalManeuvers = ogre.content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'unarmed',
-      staticModifier: 0,
-      damage: {
-        blunt: 3
-      },
-      recovery: 3,
-      range: 'M3'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverUnarmed( {
+        damage: { blunt: 3 },
+        range: 'M3'
+      } )
+    );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( {
-      name: 'dodge',
-      staticModifier: 0,
-      recovery: 0
-    } );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
   }
 
   // Validação de ações de ogros em remobilizações ante a característica 'stubbornTactics'

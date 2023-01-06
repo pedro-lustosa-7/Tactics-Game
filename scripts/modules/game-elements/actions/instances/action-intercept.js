@@ -107,6 +107,12 @@ defineProperties: {
       return this.currentExecution.next( target );
     }
 
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Limpa arranjo de casas válidas
+      while( this.validSlots.length ) this.validSlots.shift();
+    }
+
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 

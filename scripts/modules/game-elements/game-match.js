@@ -1024,9 +1024,13 @@ defineProperties: {
 
         /// De mudança de atividade
         for( let action of [
-          m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionDeploy, m.ActionRetreat
+          m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionDeploy, m.ActionRetreat
         ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de manobra
+        for( let action of [ m.ActionAttack ] )
+          m.events.cardContentEnd.maneuver.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de equipamento
         for( let action of [ m.ActionHandle ] )
@@ -1055,6 +1059,20 @@ defineProperties: {
 
       // Controla ações de entes preparados
       function controlPreparedActions() {
+        // Controle de 'atacar'
+        attackControl: {
+          // Executa controle de 'Atacar'
+          m.ActionAttack.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Atacar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionAttack.controlAvailability, { context: m.ActionAttack } );
+
+          /// De mudança de manobra
+          m.events.cardContentEnd.maneuver.add( being, m.ActionAttack.controlAvailability, { context: m.ActionAttack } );
+        }
+
         // Controle de 'engajar'
         engageControl: {
           // Caso alvo não seja um ente físico, encerra bloco
@@ -1483,6 +1501,9 @@ defineProperties: {
     flow.progress = function () {
       // Não executa função caso partida lhe relativa não exista mais
       if( GameMatch.current?.flow != this ) return false;
+
+      // Para permitir que fluxo conclua último avanço e evitar erros, atrasa avanço do fluxo caso ele ainda não tenha definido paridade atual como a ativa
+      if( !this.parity.parent.children.active ) return this.advance();
 
       // Identificadores
       var parityTimer = m.GameScreen.current.timers[ this.parity.parity ],

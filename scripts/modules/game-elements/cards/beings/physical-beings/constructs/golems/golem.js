@@ -89,22 +89,16 @@ defineProperties: {
     let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'bash',
-      staticModifier: 0,
-      damage: {
-        blunt: 10
-      },
-      recovery: 2,
-      range: 'M3'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverBash( {
+        recovery: 2,
+        damage: { blunt: 10 },
+        range: 'M3'
+      } )
+    );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( {
-      name: 'dodge',
-      staticModifier: 0,
-      recovery: 0
-    } );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
     let conductivity = content.stats.effectivity.conductivity;

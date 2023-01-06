@@ -15,12 +15,8 @@ export const Weapon = function ( config = {} ) {
     m.oAssert( [ 'mace', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( [ 'melee', 'ranged' ].includes( typeset.role.type ) );
     m.oAssert( typeset.size != 'large' || ![ 'sword', 'bow', 'crossbow' ].includes( typeset.role.name ) );
-    m.oAssert( stats.effectivity.current.attacks.every(
-      attack => [ 'name', 'staticModifier', 'damage', 'penetration', 'recovery', 'range' ].every( value => value in attack )
-    ) );
-    m.oAssert( stats.effectivity.current.defenses.every(
-      defense => [ 'name', 'staticModifier', 'recovery' ].every( value => value in defense )
-    ) );
+    m.oAssert( stats.effectivity.current.attacks.every( attack => attack instanceof m.OffensiveManeuver ) );
+    m.oAssert( stats.effectivity.current.defenses.every( defense => defense instanceof m.DefensiveManeuver ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -56,7 +52,7 @@ export const Weapon = function ( config = {} ) {
       // Alcance
 
       /// Para caso não seja arremessar
-      if( attack.name != 'throw' ) {
+      if( !( attack instanceof m.ManeuverThrow ) ) {
         // Captura o índice de sua extensão
         let digitIndex = attack.range.search( /\d/ );
 

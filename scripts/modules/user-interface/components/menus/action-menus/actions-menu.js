@@ -40,8 +40,30 @@ export const ActionsMenu = function ( config = {} ) {
 
       // Interação da ação
 
+      /// Para 'atacar'
+      if( action instanceof m.ActionAttack ) {
+        // Identificadores
+        let enabledAttacks = action.getEnabledAttacks();
+
+        // Para caso não haja ataques disponíveis
+        if( Object.values( enabledAttacks ).every( attacks => !attacks.length ) ) {
+          // Remove ação alvo das opções de configuração
+          delete config.options.attack;
+
+          // Filtra ação alvo
+          continue;
+        }
+
+        // Monta submenu de ataques habilitados para acionante
+        actionObject.subMenu = new ActionsMenu( {
+          name: 'attacks',
+          options: ActionsMenu.setAttackOptions( action, enabledAttacks ),
+          isSubMenu: true
+        } );
+      }
+
       /// Para 'convocar'
-      if( action instanceof m.ActionSummon ) {
+      else if( action instanceof m.ActionSummon ) {
         // Identificadores
         let enabledSummons = action.getEnabledSummons();
 
@@ -92,6 +114,9 @@ defineProperties: {
 
     /// Exibe menu de ações em posição específica
     menu.showAt = function ( position = {} ) {
+      // Apenas executa função caso menu tenha uma ou mais opções
+      if( !Object.keys( this.options ).length ) return false;
+
       // Posiciona menu
 
       /// Horizontalmente
@@ -227,6 +252,46 @@ ActionsMenu.prototype = Object.create( m.GameMenu.prototype, {
 
 // Métodos não configuráveis de 'ActionsMenu'
 Object.defineProperties( ActionsMenu, {
+  // Define opções do submenu da ação 'atacar'
+  setAttackOptions: {
+    value: function ( action, enabledAttacks ) {
+      // Identificadores
+      var menuOptions = {};
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionAttack );
+
+      // Itera por fontes de manobras
+      for( let rank in enabledAttacks ) {
+        // Itera por manobras da fonte alvo
+        for( let maneuver of enabledAttacks[ rank ] ) {
+          // Identificadores
+          let optionName = `${ maneuver.name }-${ rank }`;
+
+          // Cria opção para a manobra alvo
+          menuOptions[ optionName ] = {};
+
+          // Define texto da opção
+          menuOptions[ optionName ].text = m.languages.keywords.getManeuver( maneuver.name );
+
+          // Define ação da opção
+          menuOptions[ optionName ].action = makeAttack.bind( action, maneuver );
+        }
+      }
+
+      // Retorna opções do menu
+      return menuOptions;
+
+      // Executa ação 'atacar' via uma das opções do menu
+      function makeAttack( maneuver ) {
+        // Define manobra da ação 'atacar'
+        this.maneuver = maneuver;
+
+        // Executa ação 'atacar'
+        return ( this.currentExecution = this.execute() ).next();
+      }
+    }
+  },
   // Define opções do submenu da ação 'convocar'
   setSummonOptions: {
     value: function ( action, enabledSummons ) {

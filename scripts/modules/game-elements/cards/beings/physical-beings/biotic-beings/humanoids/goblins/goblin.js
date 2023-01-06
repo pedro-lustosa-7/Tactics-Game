@@ -112,22 +112,15 @@ defineProperties: {
     let currentNaturalManeuvers = goblin.content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'unarmed',
-      staticModifier: 0,
-      damage: {
-        blunt: 1
-      },
-      recovery: 3,
-      range: 'M1'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverUnarmed( {
+        damage: { blunt: 1 },
+        range: 'M1'
+      } )
+    );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( {
-      name: 'dodge',
-      staticModifier: 0,
-      recovery: 0
-    } );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
   }
 }
 

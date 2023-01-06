@@ -109,22 +109,15 @@ defineProperties: {
     let currentNaturalManeuvers = human.content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'unarmed',
-      staticModifier: 0,
-      damage: {
-        blunt: 2
-      },
-      recovery: 3,
-      range: 'M2'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverUnarmed( {
+        damage: { blunt: 2 },
+        range: 'M2'
+      } )
+    );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( {
-      name: 'dodge',
-      staticModifier: 0,
-      recovery: 0
-    } );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
   }
 
   // Ativação do efeito da característica 'racialMix'

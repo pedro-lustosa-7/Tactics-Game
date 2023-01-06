@@ -10,19 +10,19 @@ Object.defineProperty( Object, 'oAssignByCopy', {
 
     // Itera por propriedades do objeto remetente
     for( let property of parentOwnObjects ) {
-      // Para caso propriedade alvo seja um objeto literal
-      if( parent[ property ]?.constructor == Object ) {
-        // Atribui ao objeto destinatário propriedades do remetente
-        child[ property ] = Object.assign( {}, parent[ property ] );
+      // Para caso propriedade alvo seja um arranjo
+      if( Array.isArray( parent[ property ] ) ) {
+        // Atribui ao objeto destinatário uma cópia do arranjo
+        child[ property ] = parent[ property ].slice();
 
         // Realiza recursão por propriedades do remetente
         Object.oAssignByCopy( child[ property ], parent[ property ] );
       }
 
-      // Para caso propriedade alvo seja um arranjo
-      else if( Array.isArray( parent[ property ] ) ) {
-        // Atribui ao objeto destinatário uma cópia do arranjo
-        child[ property ] = parent[ property ].slice();
+      // Para caso propriedade alvo seja um objeto
+      else if( parent[ property ] && typeof parent[ property ] == 'object' ) {
+        // Atribui ao objeto destinatário propriedades do remetente
+        child[ property ] = Object.assign( Object.create( Object.getPrototypeOf( parent[ property ] ) ), parent[ property ] );
 
         // Realiza recursão por propriedades do remetente
         Object.oAssignByCopy( child[ property ], parent[ property ] );

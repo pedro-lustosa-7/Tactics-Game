@@ -551,37 +551,39 @@ import * as m from '../../../../modules.js';
     keywords.getManeuver = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'unarmed':
+        case 'maneuver-unarmed':
           return 'Desarmado';
-        case 'bash':
+        case 'maneuver-bash':
           return 'Bater';
-        case 'cut':
+        case 'maneuver-cut':
           return 'Cortar';
-        case 'thrust':
+        case 'maneuver-thrust':
           return 'Perfurar';
-        case 'shoot':
+        case 'maneuver-shoot':
           return 'Disparar';
-        case 'throw':
+        case 'maneuver-throw':
           return 'Arremessar';
-        case 'scratch':
+        case 'maneuver-scratch':
           return 'Arranhar';
-        case 'bite':
+        case 'maneuver-bite':
           return 'Morder';
-        case 'swarm':
+        case 'maneuver-swarm':
           return 'Enxamear';
-        case 'burn':
+        case 'maneuver-mana-bolt':
+          return 'Raio de Mana';
+        case 'maneuver-burn':
           return 'Incendiar';
-        case 'rapture':
+        case 'maneuver-rapture':
           return 'Arrebatar';
-        case 'repress':
+        case 'maneuver-repress':
           return 'Reprimir';
-        case 'dodge':
+        case 'maneuver-dodge':
           return 'Esquivar';
-        case 'block':
+        case 'maneuver-block':
           return 'Bloquear';
-        case 'repel':
+        case 'maneuver-repel':
           return 'Repelir';
-        case 'cover':
+        case 'maneuver-cover':
           return 'Cobrir';
         default:
           return m.languages.defaultFallback;

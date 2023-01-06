@@ -25,7 +25,6 @@ export const Humanoid = function ( config = {} ) {
   //// Imagem, se ainda não atribuída
   content.image ||= `${ typeset.race }-${ typeset.role.name }`;
 
-
   //// Tipagem
   typeset: {
     let role = typeset.role;

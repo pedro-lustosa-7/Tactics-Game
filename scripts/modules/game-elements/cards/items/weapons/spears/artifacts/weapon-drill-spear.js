@@ -59,45 +59,33 @@ defineProperties: {
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
-      attacks: [ {
-        name: 'thrust',
-        staticModifier: 0,
-        damage: {
-          pierce: 4
-        },
-        penetration: 3,
-        recovery: 3,
-        range: 'M4'
-      }, {
-        name: 'bash',
-        staticModifier: 1,
-        damage: {
-          blunt: 2
-        },
-        penetration: 0,
-        recovery: 3,
-        range: 'M4'
-      }, {
-        name: 'throw',
-        staticModifier: -1,
-        damage: {
-          pierce: 4
-        },
-        penetration: 3,
-        recovery: 0,
-        range: 'R0'
-      } ],
+      attacks: [
+        new m.ManeuverThrust( {
+          recovery: 3,
+          damage: { pierce: 4 },
+          penetration: 3,
+          range: 'M4'
+        } ),
+        new m.ManeuverBash( {
+          staticModifier: 1,
+          recovery: 3,
+          damage: { blunt: 2 },
+          range: 'M4'
+        } ),
+        new m.ManeuverThrow( {
+          staticModifier: -1,
+          damage: { pierce: 4 },
+          penetration: 3
+        } )
+      ],
       // Defesas
-      defenses: [ {
-        name: 'block',
-        staticModifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        staticModifier: 0,
-        recovery: 0
-      } ]
-    }
+      defenses: [
+        new m.ManeuverBlock( {
+          staticModifier: 1
+        } ),
+        new m.ManeuverRepel()
+      ]
+    };
   }
 
   // Ordem inicial das variações desta carta na grade

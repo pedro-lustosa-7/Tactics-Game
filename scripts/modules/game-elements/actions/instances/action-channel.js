@@ -28,9 +28,6 @@ export const ActionChannel = function ( config = {} ) {
 
   /// Para limpar dados de magias cuja execução foi encerrada antes do uso
   for( let eventName of [ 'interrupt', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearSpellData );
-
-  /// Para zerar custo de fluxo da ação após seu encerramento
-  for( let eventName of [ 'complete', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, () => this.flowCost = 0 );
 }
 
 /// Propriedades do construtor
@@ -344,6 +341,12 @@ defineProperties: {
 
       // Indica que ação foi revalidada com sucesso
       return true;
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Zera custo de fluxo da ação
+      this.flowCost = 0;
     }
 
     /// Limpa dados relativos à magia alvo da ação, para momentos em que sua execução foi encerrada antes do uso

@@ -1308,7 +1308,7 @@ defineProperties: {
             fontSize: componentsFontSize,
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: attack,
-            componentsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
+            componentsFilter: ( name ) => [ 'staticModifier', 'penetration', 'recovery', 'range' ].includes( name ),
             iconsKey: 'stats',
             textsCallback: ( name ) => attack[ name ].toString()
           } ) ) );
@@ -1357,7 +1357,7 @@ defineProperties: {
             fontSize: componentsFontSize,
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: defense,
-            componentsFilter: ( name ) => name != 'name',
+            componentsFilter: ( name ) => [ 'staticModifier', 'recovery' ].includes( name ),
             iconsKey: 'stats',
             textsCallback: ( name ) => defense[ name ].toString()
           } ) ) );
@@ -1615,11 +1615,14 @@ defineProperties: {
 
               // Itera por manobras da categoria alvo
               for( let maneuver of maneuvers ) {
+                // Identificadores
+                let maneuverName = maneuver.name.replace( /^maneuver-/, '' );
+
                 // Filtra "esquivar"
-                if( maneuver.name == 'dodge' ) continue;
+                if( maneuverName == 'dodge' ) continue;
 
                 // Define componente para mostrar manobra
-                let component = { [ maneuver.name ]: maneuver.name != 'rapture' ? cardFighting.weapons[ maneuver.name ].skill.toString() : '—' };
+                let component = { [ maneuverName ]: maneuverName != 'rapture' ? cardFighting.weapons[ maneuverName ].skill.toString() : '—' };
 
                 // Monta componente
                 content.buildMultiComponentSection( {

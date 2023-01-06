@@ -77,32 +77,19 @@ defineProperties: {
     let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
-    currentNaturalManeuvers.attacks.push( {
-      name: 'scratch',
-      staticModifier: 0,
-      damage: {
-        slash: 6
-      },
-      recovery: 3,
-      range: 'M2'
-    } );
-
-    currentNaturalManeuvers.attacks.push( {
-      name: 'bite',
-      staticModifier: 0,
-      damage: {
-        pierce: 8
-      },
-      recovery: 1,
-      range: 'M0'
-    } );
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverScratch( {
+        recovery: 3,
+        damage: { slash: 6 },
+        range: 'M2'
+      } ), new m.ManeuverBite( {
+        recovery: 1,
+        damage: { pierce: 8 }
+      } )
+    );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( {
-      name: 'dodge',
-      staticModifier: 0,
-      recovery: 0
-    } );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
   }
 
   // Ordem inicial das variações desta carta na grade

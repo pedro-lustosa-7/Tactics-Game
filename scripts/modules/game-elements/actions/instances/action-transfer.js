@@ -100,9 +100,6 @@ defineProperties: {
         } ).insert();
       }
 
-      // Limpa arranjo de vinculantes válidos
-      while( this.validAttachers.length ) this.validAttachers.shift();
-
       // Aciona ação
       return this.commit();
     }
@@ -207,6 +204,12 @@ defineProperties: {
 
       // Prossegue com execução da ação
       return this.currentExecution.next();
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Limpa arranjo de vinculantes válidos
+      while( this.validAttachers.length ) this.validAttachers.shift();
     }
 
     // Atribuição de propriedades de 'commitment'
