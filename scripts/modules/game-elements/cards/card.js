@@ -23,9 +23,9 @@ export const Card = function ( config = {} ) {
     ) );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.summoner );
-    m.oAssert( ( ( stats.command || this.isToken ) && !this.coins.current ) || ( this.coins.current >= 5 && this.coins.current <= 200 ) );
+    m.oAssert( ( stats.command || this.isToken ) && !this.coins.current || this.coins.current >= 5 && this.coins.current <= 200 );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
-    m.oAssert( ( typeset.availability >= 1 && typeset.availability <= 4 ) || ( this.isToken && !typeset.availability ) );
+    m.oAssert( this.isToken && !typeset.availability || !this.isToken && typeset.availability >= 1 && typeset.availability <= 4 );
   }
 
   // Superconstrutor
@@ -40,7 +40,7 @@ export const Card = function ( config = {} ) {
   this.body.build();
 
   /// Se existente, adiciona carta ao baralho passado, e lança um erro caso ela não o tenha validado
-  if( deck && !deck.add( [ this ] ).isValid ) throw new Error( `Card "${ this.name }" didn't validate in "${ deck.name }".` );
+  if( deck && !deck.add( [ this ] ).isValid ) throw new Error( `The "${ this.name }" card didn't validate in "${ deck.name }".` );
 
   /// Torna carta interativa
   this.buttonMode = this.interactive = true;

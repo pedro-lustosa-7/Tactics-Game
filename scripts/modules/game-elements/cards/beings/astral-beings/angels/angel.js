@@ -22,15 +22,10 @@ export const Angel = function ( config = {} ) {
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-  }
+  /// Definição dos valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
 }
 
 /// Propriedades do construtor

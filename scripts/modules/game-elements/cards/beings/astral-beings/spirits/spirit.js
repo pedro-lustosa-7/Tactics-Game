@@ -18,41 +18,31 @@ export const Spirit = function ( config = {} ) {
     m.oAssert( !power || ( power >= 1 && power <= 5 ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Conteúdo
+  /// Ajuste nos valores atuais dos atributos
 
-  //// Estatísticas
-  stats: {
-    // Ajuste nos valores atuais dos atributos
+  //// Poder
+  attributes.current.power = power ?? 3;
 
-    /// Poder
-    attributes.current.power = power ?? 3;
-
-    /// Vontade
-    attributes.current.will = summoner.content.stats.attributes.base.will;
-  }
+  //// Vontade
+  attributes.current.will = summoner.content.stats.attributes.base.will;
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Definição dos valores originais dos atributos
 
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
+  //// Energia
+  attributes.base.energy = 20;
 
-    /// Energia
-    attributes.base.energy = 20;
+  //// Outros atributos
+  for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
-    /// Outros atributos
-    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
-
-    // Definição das habilidades de luta
-    m.fighting.addAstralBeingWeapons( this );
-  }
+  /// Definição das habilidades de luta
+  m.fighting.addAstralBeingWeapons( this );
 }
 
 /// Propriedades do construtor

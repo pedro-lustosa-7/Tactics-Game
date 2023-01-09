@@ -6,136 +6,121 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Humanoid = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats } } = this,
-      { attributes } = stats;
+  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( Humanoid.raceNames.includes( typeset.race ) );
-    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( typeset.experience.grade ) );
+    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( experience.grade ) );
     m.oAssert( [
       'civilian', 'maceman', 'swordsman', 'axeman', 'spearman', 'slingman', 'bowman', 'crossbowman', 'theurge', 'warlock', 'wizard', 'sorcerer'
-    ].includes( typeset.role.name ) );
+    ].includes( role.name ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Conteúdo
-
-  //// Imagem, se ainda não atribuída
+  /// Atribuição da imagem, se ainda não atribuída
   content.image ||= `${ typeset.race }-${ typeset.role.name }`;
 
-  //// Tipagem
-  typeset: {
-    let { role } = typeset;
-
-    // Disponibilidade
-    typeset.availability = ( function () {
-      switch( typeset.experience.level ) {
-        case 0:
-        case 1:
-          return 4;
-        case 2:
-          return 3;
-        case 3:
-          return 2;
-        case 4:
-          return 1;
-      }
-    } )();
-
-    // Tipo de atuação
-    role.type = ( function () {
-      switch( role.name ) {
-        case 'civilian':
-        case 'maceman':
-        case 'swordsman':
-        case 'axeman':
-        case 'spearman':
-          return 'melee';
-        case 'slingman':
-        case 'bowman':
-        case 'crossbowman':
-          return 'ranged';
-        case 'theurge':
-        case 'warlock':
-        case 'wizard':
-        case 'sorcerer':
-          return 'magical';
-      }
-    } )();
-  }
-
-  //// Estatísticas
-  stats: {
-    let [ roleType, combativeness ] = [ typeset.role.type, stats.combativeness ];
-
-    // Atributos
-    switch( typeset.experience.level ) {
+  /// Atribuição da disponibilidade
+  typeset.availability = ( function () {
+    switch( experience.level ) {
       case 0:
-        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 2, attribute );
-        break;
       case 1:
-        if( roleType == 'melee' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( 2, attribute );
-        }
-        else if( roleType == 'ranged' ) {
-          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 1, attribute );
-        }
-        else if( roleType == 'magical' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 2, attribute );
-        }
-        break;
+        return 4;
       case 2:
-        if( roleType == 'melee' ) {
-          attributes.increase( 1, 'health' );
-          attributes.decrease( 1, 'initiative' );
-        }
-        else if( roleType == 'magical' ) {
-          attributes.decrease( 1, 'health' );
-          attributes.increase( 1, 'initiative' );
-        }
-        break;
+        return 3;
       case 3:
-        if( roleType == 'melee' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 1, attribute );
-          attributes.decrease( 1, 'will' );
-        }
-        else if( roleType == 'ranged' ) {
-          attributes.increase( 1, 'initiative' );
-        }
-        else if( roleType == 'magical' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 1, attribute );
-          attributes.increase( 2, 'initiative' );
-          attributes.increase( 1, 'will' );
-        }
-        break;
+        return 2;
       case 4:
-        if( roleType == 'melee' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 2, attribute );
-        }
-        else if( roleType == 'ranged' ) {
-          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( 1, attribute );
-        }
-        else if( roleType == 'magical' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( 2, attribute );
-        }
-        break;
-      default:
-        throw new Error( 'Invalid value for content.typeset.experience.level' );
+        return 1;
     }
+  } )();
 
-    // Combatividade
+  /// Atribuição da atuação
+  role.type = ( function () {
+    switch( role.name ) {
+      case 'civilian':
+      case 'maceman':
+      case 'swordsman':
+      case 'axeman':
+      case 'spearman':
+        return 'melee';
+      case 'slingman':
+      case 'bowman':
+      case 'crossbowman':
+        return 'ranged';
+      case 'theurge':
+      case 'warlock':
+      case 'wizard':
+      case 'sorcerer':
+        return 'magical';
+    }
+  } )();
 
-    /// Para canalizadores, adiciona estatísticas de canalização
-    if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
+  /// Atribuição dos atributos
+  switch( experience.level ) {
+    case 0:
+      for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 2, attribute );
+      break;
+    case 1:
+      if( role.type == 'melee' ) {
+        for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( 2, attribute );
+      }
+      else if( role.type == 'ranged' ) {
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 1, attribute );
+      }
+      else if( role.type == 'magical' ) {
+        for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 2, attribute );
+      }
+      break;
+    case 2:
+      if( role.type == 'melee' ) {
+        attributes.increase( 1, 'health' );
+        attributes.decrease( 1, 'initiative' );
+      }
+      else if( role.type == 'magical' ) {
+        attributes.decrease( 1, 'health' );
+        attributes.increase( 1, 'initiative' );
+      }
+      break;
+    case 3:
+      if( role.type == 'melee' ) {
+        for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 1, attribute );
+        attributes.decrease( 1, 'will' );
+      }
+      else if( role.type == 'ranged' ) {
+        attributes.increase( 1, 'initiative' );
+      }
+      else if( role.type == 'magical' ) {
+        for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 1, attribute );
+        attributes.increase( 2, 'initiative' );
+        attributes.increase( 1, 'will' );
+      }
+      break;
+    case 4:
+      if( role.type == 'melee' ) {
+        for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 2, attribute );
+      }
+      else if( role.type == 'ranged' ) {
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( 1, attribute );
+      }
+      else if( role.type == 'magical' ) {
+        for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( 2, attribute );
+      }
+      break;
+    default:
+      throw new Error( 'Invalid value for "content.typeset.experience.level"' );
   }
 
-  /// Características
+  /// Para canalizadores, atribuição das estatísticas de canalização
+  if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
+
+  /// Atribuição das características
   for( let trait in content.traits ) Object.assign( content.traits[ trait ], m.languages.cards.getTrait( content.traits[ trait ].name ) );
 
-  /// Ordem da carta em grades para não comandantes
-  if( !stats.command ) this.gridOrder = this.constructor.gridOrder + typeset.experience.level - 1;
+  /// Para criaturas, atribuição da ordem da carta em grades
+  if( !stats.command ) this.gridOrder = this.constructor.gridOrder + experience.level - 1;
 
   // Superconstrutor
   m.BioticBeing.call( this, config );
@@ -261,33 +246,63 @@ defineProperties: {
       // Sinaliza início da mudança de manobra
       m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
 
-      // Remove equipamento de manobras de humanoide, ou encerra função caso ele não esteja em uso
+      // Remove equipamento da fonte de manobras alvo do humanoide, e ajusta fonte de manobras de suas outras manobras
       switch( rank ) {
+        // Para caso fonte de manobras alvo seja a primária
         case 'primary':
+          // Identifica o que está na outra fonte de manobras
           switch( humanoidManeuvers.secondary.source?.content.typeset.equipage ) {
+            // Para caso uma arma esteja na outra fonte de manobras
             case 'weapon':
+              // Atribui à fonte de manobras primária a arma na fonte de manobras secundária
               humanoidManeuvers.change( 'primary', humanoidManeuvers.secondary.source );
+
+              // Atribui à fonte de manobras secundária manobras naturais
               humanoidManeuvers.change( 'secondary', 'natural' );
+
+              // Encerra operação
               break;
+            // Para caso um apetrecho esteja na outra fonte de manobras
             case 'implement':
+              // Atribui à fonte de manobras primária manobras naturais
               humanoidManeuvers.change( 'primary', 'natural' );
+
+              // Encerra operação
               break;
+            // Para caso manobras naturais estejam na outra fonte de manobras
             default:
+              // Remove manobras naturais da fonte de manobras secundária
               humanoidManeuvers.remove( 'secondary' );
+
+              // Atribui à fonte de manobras primária manobras naturais
               humanoidManeuvers.change( 'primary', 'natural' );
+
+              // Atribui à fonte de manobras secundária manobras naturais, ou nada, se elas tiverem acabado
               humanoidManeuvers.change( 'secondary', 'natural' );
           }
+
+          // Encerra operação
           break;
+        // Para caso fonte de manobras alvo seja a secundária
         case 'secondary':
+          // Para caso um apetrecho esteja na fonte de manobras primária
           if( humanoidManeuvers.primary.source instanceof m.Implement ) {
+            // Atribui à fonte de manobras secundária o apetrecho na fonte de manobras primária
             humanoidManeuvers.change( 'secondary', humanoidManeuvers.primary.source );
+
+            // Atribui à fonte de manobras primária manobras naturais
             humanoidManeuvers.change( 'primary', 'natural' );
           }
           else {
+            // Atribui à fonte de manobras secundária manobras naturais, ou nada, se elas tiverem acabado
             humanoidManeuvers.change( 'secondary', 'natural' );
           }
+
+          // Encerra operação
           break;
+        // Para caso equipamento não esteja em nenhuma fonte de manobras
         default:
+          // Encerra função
           return false;
       }
 

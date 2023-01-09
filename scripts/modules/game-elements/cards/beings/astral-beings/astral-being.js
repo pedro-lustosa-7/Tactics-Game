@@ -16,9 +16,9 @@ export const AstralBeing = function ( config = {} ) {
     m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Indica convocante de ente
+  /// Atribui convocante de ente
   this.summoner = summoner;
 
   // Superconstrutor

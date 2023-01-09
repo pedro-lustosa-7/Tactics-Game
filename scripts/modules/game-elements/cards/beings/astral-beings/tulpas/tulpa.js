@@ -21,20 +21,15 @@ export const Tulpa = function ( config = {} ) {
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Definição dos valores originais dos atributos
 
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
+  //// Energia
+  attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
 
-    /// Energia
-    attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
-
-    /// Outros atributos
-    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
-  }
+  //// Outros atributos
+  for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 }
 
 /// Propriedades do construtor

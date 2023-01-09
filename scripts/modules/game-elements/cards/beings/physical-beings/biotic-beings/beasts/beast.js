@@ -7,8 +7,7 @@ import * as m from '../../../../../../../modules.js';
 export const Beast = function ( config = {} ) {
   // Identificadores
   var { summoner } = config,
-      { content, content: { typeset, stats } } = this,
-      { attributes } = stats;
+      { content, content: { typeset, stats, stats: { attributes } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -16,23 +15,18 @@ export const Beast = function ( config = {} ) {
     m.oAssert( Beast.raceNames.includes( typeset.race ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Indica convocante de ente
+  /// Atribui convocante de ente
   this.summoner = summoner;
 
   // Superconstrutor
   m.BioticBeing.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-  }
+  /// Definição dos valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
 }
 
 /// Propriedades do construtor

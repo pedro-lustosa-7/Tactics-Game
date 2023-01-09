@@ -10,7 +10,9 @@ export const PhysicalBeing = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment )
-    m.oAssert( [ m.Salamander, m.Swarm ].some( constructor => this instanceof constructor ) || [ 'small', 'medium', 'large' ].includes( typeset.size ) );
+    m.oAssert(
+      !typeset.size && [ m.Salamander, m.Swarm ].some( constructor => this instanceof constructor ) || [ 'small', 'medium', 'large' ].includes( typeset.size )
+    );
 
   // Superconstrutor
   m.Being.call( this, config );
