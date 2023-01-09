@@ -32,6 +32,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-thrust';
+
+    /// Defesas válidas
+    maneuver.defenses = [ m.ManeuverRepel, m.ManeuverDodge ];
   }
 }
 

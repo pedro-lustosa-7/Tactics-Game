@@ -26,6 +26,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-repel';
+
+    /// Ataques válidos
+    maneuver.attacks = [ m.ManeuverThrust ];
   }
 }
 

@@ -7,7 +7,7 @@ import * as m from '../../../../../../../modules.js';
 export const Salamander = function ( config = {} ) {
   // Identificadores
   var { summoner } = config,
-      { content, content: { typeset }, content: { stats } } = this,
+      { content, content: { typeset, stats } } = this,
       { attributes, combativeness } = stats;
 
   // Validação
@@ -72,7 +72,7 @@ defineProperties: {
 
     /// Incendiar
     fightingWeapons.burn = {
-      name: 'burn', skill: 3, baseSkill: 3, type: 'melee'
+      name: 'burn', raceSkill: 3, skill: 3, type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'

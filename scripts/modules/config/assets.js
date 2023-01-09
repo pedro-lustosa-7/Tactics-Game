@@ -182,8 +182,8 @@ defineProperties: {
         scratch: 'scratch',
         bite: 'bite',
         swarm: 'swarm',
-        manaBolt: 'mana',
         burn: 'fire',
+        manaBolt: 'mana',
         rapture: 'rapture',
         repress: 'ether',
         dodge: 'agility',
@@ -235,6 +235,25 @@ defineProperties: {
         melee: 'melee-symbol',
         ranged: 'ranged-symbol',
         magical: 'magical-symbol'
+      },
+      // De dados
+      dices: {
+        human: 'human-die',
+        orc: 'orc-die',
+        elf: 'elf-die',
+        dwarf: 'dwarf-die',
+        halfling: 'halfling-die',
+        gnome: 'gnome-die',
+        goblin: 'goblin-die',
+        ogre: 'ogre-die',
+        bear: 'bear-die',
+        wolf: 'wolf-die',
+        swarm: 'bee-die',
+        undead: 'undead-die',
+        salamander: 'salamander-die',
+        golem: 'golem-die',
+        spirit: 'spirit-die',
+        demon: 'demon-die',
       },
       // De botões
       buttons: {

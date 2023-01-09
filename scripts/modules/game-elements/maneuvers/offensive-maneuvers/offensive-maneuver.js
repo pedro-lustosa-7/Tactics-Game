@@ -48,6 +48,9 @@ defineProperties: {
 
     /// Alcance
     maneuver.range = '';
+
+    /// Defesas válidas
+    maneuver.defenses = [];
   }
 }
 

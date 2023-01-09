@@ -41,13 +41,13 @@ defineProperties: {
     /// Usa apetrecho
     implement.use = function() {
       // Identificadores
-      var attacher = this.attacher,
-          wielding = this.content.typeset.wielding;
+      var { attacher } = this,
+          { wielding } = this.content.typeset;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.activity == 'active' );
-        m.oAssert( !this.isToAttach || this.attacher.isInUse );
+        m.oAssert( !this.isToAttach || attacher.isInUse );
       }
 
       // Encerra função caso equipamento já esteja sendo usado
@@ -59,7 +59,7 @@ defineProperties: {
       // Colocação do equipamento em mãos do vinculante, se aplicável
       if( wielding != 'non-handed' ) {
         // Identificadores
-        let attacherManeuvers = this.attacher.content.stats.effectivity.maneuvers,
+        let attacherManeuvers = attacher.content.stats.effectivity.maneuvers,
             rank = !attacherManeuvers.primary.source && attacherManeuvers.secondary.source ? 'primary' : 'secondary';
 
         // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
@@ -79,8 +79,8 @@ defineProperties: {
     /// Desusa apetrecho
     implement.disuse = function() {
       // Identificadores
-      var attacher = this.attacher,
-          wielding = this.content.typeset.wielding;
+      var { attacher } = this,
+          { wielding } = this.content.typeset;
 
       // Encerra função caso equipamento não esteja sendo usado
       if( !this.isInUse ) return false;

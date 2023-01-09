@@ -10,7 +10,7 @@ export const Golem = function ( config = {} ) {
 
   // Identificadores
   var { summoner } = config,
-      { content, content: { typeset }, content: { stats } } = this,
+      { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Validação
@@ -82,7 +82,7 @@ defineProperties: {
 
     /// Bater
     fightingWeapons.bash = {
-      name: 'bash', skill: 5, baseSkill: 5, type: 'melee'
+      name: 'bash', raceSkill: 5, skill: 5, type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

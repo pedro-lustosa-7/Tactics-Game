@@ -13,19 +13,19 @@ export const channeling = function () {
     // Sendas
     paths: {
       metoth: {
-        name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar', spells: []
+        name: 'metoth', raceSkill: 0, skill: 0, polarity: 'apolar', spells: []
       },
       enoth: {
-        name: 'enoth', skill: 0, baseSkill: 0, polarity: '', spells: []
+        name: 'enoth', raceSkill: 0, skill: 0, polarity: '', spells: []
       },
       powth: {
-        name: 'powth', skill: 0, baseSkill: 0, polarity: 'apolar', spells: []
+        name: 'powth', raceSkill: 0, skill: 0, polarity: 'apolar', spells: []
       },
       voth: {
-        name: 'voth', skill: 0, baseSkill: 0, polarity: '', spells: []
+        name: 'voth', raceSkill: 0, skill: 0, polarity: '', spells: []
       },
       faoth: {
-        name: 'faoth', skill: 0, baseSkill: 0, polarity: '', spells: []
+        name: 'faoth', raceSkill: 0, skill: 0, polarity: '', spells: []
       }
     },
     // Mana
@@ -145,11 +145,6 @@ export const channeling = function () {
         // Retorna mana atual das sendas
         return this.current;
       }
-    },
-    // Define valores originais das habilidades de canalização
-    setBaseSkill: function () {
-      // Definição dos valores originais
-      for( let path in this.paths ) this.paths[ path ].baseSkill = this.paths[ path ].skill;
     },
     // Retorna todas as magias pertencidas pela carta alvo
     getOwnedSpells: function () {

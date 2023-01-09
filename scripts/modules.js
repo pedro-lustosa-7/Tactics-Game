@@ -65,6 +65,9 @@ export { ActionsMenu } from './modules/user-interface/components/menus/action-me
 ///// Tabelas
 export { GameTable } from './modules/user-interface/components/tables/game-table.js';
 
+///// Elementos
+export { CombatBreakElement } from './modules/user-interface/components/elements/combat-break-element.js';
+
 //// Molduras
 export { GameFrame } from './modules/user-interface/frames/game-frame.js';
 

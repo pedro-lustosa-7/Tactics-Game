@@ -12,7 +12,7 @@ export const GameManeuver = function ( config = {} ) {
     m.oAssert( !config.recovery || config.recovery >= 0 && config.recovery <= 5 );
   }
 
-  // Atribuição de propriedades
+  // Atribuição do modificador e da recuperação
   for( let property of [ 'staticModifier', 'recovery' ] ) this[ property ] = config[ property ] || this[ property ];
 }
 

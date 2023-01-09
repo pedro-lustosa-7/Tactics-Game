@@ -32,6 +32,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-cut';
+
+    /// Defesas válidas
+    maneuver.defenses = [ m.ManeuverBlock, m.ManeuverDodge ];
   }
 }
 

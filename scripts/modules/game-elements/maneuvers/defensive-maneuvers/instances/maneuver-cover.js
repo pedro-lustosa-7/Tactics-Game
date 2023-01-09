@@ -26,6 +26,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-cover';
+
+    /// Ataques válidos
+    maneuver.attacks = [ m.ManeuverShoot, m.ManeuverThrow ];
   }
 }
 

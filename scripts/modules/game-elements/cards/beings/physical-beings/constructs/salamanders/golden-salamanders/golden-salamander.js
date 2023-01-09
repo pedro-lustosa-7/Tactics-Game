@@ -10,7 +10,7 @@ export const GoldenSalamander = function ( config = {} ) {
 
   // Identificadores
   var { summoner } = config,
-      { content, content: { typeset }, content: { stats } } = this;
+      { content, content: { typeset, stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {

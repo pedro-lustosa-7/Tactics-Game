@@ -65,7 +65,7 @@ defineProperties: {
 
     /// Morder
     fightingWeapons.bite = {
-      name: 'bite', skill: 5, baseSkill: 5, type: 'melee'
+      name: 'bite', raceSkill: 5, skill: 5, type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

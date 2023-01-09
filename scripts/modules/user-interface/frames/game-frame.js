@@ -1209,7 +1209,7 @@ defineProperties: {
             let name = cardStatsSections.fighting.names[i],
                 icon = cardStatsSections.fighting.icons[i],
                 text = cardStatsSections.fighting.texts[i],
-                baseStat = cardFighting.weapons[ name ].baseSkill;
+                baseStat = cardFighting.weapons[ name ].raceSkill;
 
             // Ajuste de cor do texto
             if( text.text > baseStat ) text.tint = m.data.colors.green;
@@ -1602,67 +1602,60 @@ defineProperties: {
         // Iniciação do iterador
         configIterator.next();
 
-        // Para manobras e armas
+        // Para manobras
         maneuverComponents: {
-          // Itera por efetividade da carta
+          // Itera por fontes de manobras da carta
           for( let rank of [ 'primary', 'secondary' ] ) {
-            let source = cardEffectivity.maneuvers[ rank ].source;
+            // Identificadores
+            let { attacks, source, currentPoints } = cardEffectivity.maneuvers[ rank ];
 
-            // Para caso manobras provenham da própria carta
+            // Filtra fontes de manobras sem ataques
+            if( !attacks.length ) continue;
+
+            // Para fontes de manobras naturais
             if( !source ) {
-              // Captura todas as manobras da categoria alvo
-              let maneuvers = Object.values( cardEffectivity.maneuvers[ rank ] ).flat();
+              // Identificadores
+              let attack = attacks[ 0 ],
+                  attackName = attack.name.replace( /^maneuver-/, '' ),
+                  component = {
+                    [ attackName ]: attackName == 'rapture' ? '—' : currentPoints.toString()
+                  };
 
-              // Itera por manobras da categoria alvo
-              for( let maneuver of maneuvers ) {
-                // Identificadores
-                let maneuverName = maneuver.name.replace( /^maneuver-/, '' );
+              // Monta componente
+              content.buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                fontSize: componentsFontSize,
+                isToHaveCaptionAlone: isToHaveCaptionAlone,
+                components: component,
+                iconsKey: 'maneuvers',
+                textsCallback: ( name ) => component[ name ]
+              } );
 
-                // Filtra "esquivar"
-                if( maneuverName == 'dodge' ) continue;
-
-                // Define componente para mostrar manobra
-                let component = { [ maneuverName ]: maneuverName != 'rapture' ? cardFighting.weapons[ maneuverName ].skill.toString() : '—' };
-
-                // Monta componente
-                content.buildMultiComponentSection( {
-                  insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
-                  fontSize: componentsFontSize,
-                  isToHaveCaptionAlone: isToHaveCaptionAlone,
-                  components: component,
-                  iconsKey: 'maneuvers',
-                  textsCallback: ( name ) => component[ name ]
-                } );
-
-                // Configura seção recém-criada
-                configIterator.next( maneuver );
-              }
-
-              // Encerra iteração
-              break;
+              // Configura seção recém-criada
+              configIterator.next( attack );
             }
 
-            // Filtra apetrechos
-            if( source instanceof m.Implement ) continue;
+            // Para fontes de manobras de armas
+            else {
+              // Identificadores
+              let sourceRole = source.content.typeset.role.name,
+                  component = {
+                    [ sourceRole ]: currentPoints.toString()
+                  };
 
-            // Captura atuação da arma
-            let sourceRole = source.content.typeset.role.name;
+              // Monta componente
+              content.buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                fontSize: componentsFontSize,
+                isToHaveCaptionAlone: isToHaveCaptionAlone,
+                components: component,
+                iconsKey: 'weapons',
+                textsCallback: ( name ) => component[ name ]
+              } );
 
-            // Define componente para mostrar habilidade com arma da categoria de manobra alvo
-            let component = { [ sourceRole ]: cardFighting.weapons[ sourceRole ].skill.toString() };
-
-            // Monta componente
-            content.buildMultiComponentSection( {
-              insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
-              fontSize: componentsFontSize,
-              isToHaveCaptionAlone: isToHaveCaptionAlone,
-              components: component,
-              iconsKey: 'weapons',
-              textsCallback: ( name ) => component[ name ]
-            } );
-
-            // Configura seção recém-criada
-            configIterator.next( source );
+              // Configura seção recém-criada
+              configIterator.next( source );
+            }
           }
         }
 
@@ -1764,7 +1757,7 @@ defineProperties: {
         // Configurações pós-montagem
         function * configEffectivitySection() {
           for( let i = 0, target = yield; true; i++, target = yield ) {
-            let icon = effectivitySection.icons[i],
+            let icon = effectivitySection.icons[ i ],
                 isItem = target instanceof m.Item;
 
             // Textos suspensos

@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Elf = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
+  var { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Superconstrutor
@@ -46,10 +46,7 @@ export const Elf = function ( config = {} ) {
     /// De lutador
 
     //// Ajuste de habilidades
-    for( let weapon of [ 'sword', 'bow' ] ) fighting.increase( 1, weapon );
-
-    //// Definição dos valores originais das habilidades de luta
-    fighting.setBaseSkill();
+    for( let weapon of [ 'sword', 'bow' ] ) fighting.increase( 1, weapon, true );
   }
 }
 

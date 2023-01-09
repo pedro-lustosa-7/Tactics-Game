@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Goblin = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
+  var { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Superconstrutor
@@ -48,10 +48,7 @@ export const Goblin = function ( config = {} ) {
       let rangedWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
 
       // Ajuste de habilidades
-      for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon );
-
-      // Definição dos valores originais das habilidades de luta
-      fighting.setBaseSkill();
+      for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon, true );
     }
   }
 }

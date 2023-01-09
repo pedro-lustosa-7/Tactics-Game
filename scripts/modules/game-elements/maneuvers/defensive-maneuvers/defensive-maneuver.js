@@ -18,6 +18,11 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( maneuver instanceof DefensiveManeuver );
+
+    // Atribuição de propriedades iniciais
+
+    /// Ataques válidos
+    maneuver.attacks = [];
   }
 }
 

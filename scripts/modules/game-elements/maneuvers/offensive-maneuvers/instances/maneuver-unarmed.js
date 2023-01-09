@@ -35,6 +35,9 @@ defineProperties: {
 
     /// Recuperação
     maneuver.recovery = 3;
+
+    /// Defesas válidas
+    maneuver.defenses = [ m.ManeuverDodge ];
   }
 }
 

@@ -32,6 +32,9 @@ defineProperties: {
 
     /// Alcance
     maneuver.range = 'R0';
+
+    /// Defesas válidas
+    maneuver.defenses = [ m.ManeuverCover, m.ManeuverDodge ];
   }
 }
 

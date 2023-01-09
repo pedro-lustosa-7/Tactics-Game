@@ -551,10 +551,10 @@ import * as m from '../../../../modules.js';
           return 'Bite';
         case 'maneuver-swarm':
           return 'Swarm';
-        case 'maneuver-mana-bolt':
-          return 'Mana Bolt';
         case 'maneuver-burn':
           return 'Burn';
+        case 'maneuver-mana-bolt':
+          return 'Mana Bolt';
         case 'maneuver-rapture':
           return 'Rapture';
         case 'maneuver-repress':

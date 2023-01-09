@@ -7,7 +7,7 @@ import * as m from '../../../../../../../modules.js';
 export const Beast = function ( config = {} ) {
   // Identificadores
   var { summoner } = config,
-      { content, content: { typeset }, content: { stats } } = this,
+      { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Validação

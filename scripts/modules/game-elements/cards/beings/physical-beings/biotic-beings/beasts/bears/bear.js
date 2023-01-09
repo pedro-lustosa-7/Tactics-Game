@@ -65,12 +65,12 @@ defineProperties: {
 
     /// Arranhar
     fightingWeapons.scratch = {
-      name: 'scratch', skill: 7, baseSkill: 7, type: 'melee'
+      name: 'scratch', raceSkill: 7, skill: 7, type: 'melee'
     };
 
     /// Morder
     fightingWeapons.bite = {
-      name: 'bite', skill: 5, baseSkill: 5, type: 'melee'
+      name: 'bite', raceSkill: 5, skill: 5, type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

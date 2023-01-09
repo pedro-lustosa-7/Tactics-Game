@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Gnome = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
+  var { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Superconstrutor
@@ -49,21 +49,15 @@ export const Gnome = function ( config = {} ) {
       let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
 
       // Ajuste de habilidades
-      for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon );
-
-      // Definição dos valores originais das habilidades de luta
-      fighting.setBaseSkill();
+      for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon, true );
     }
 
     /// De canalizador
     channeling: {
-      let paths = stats.combativeness.channeling.paths;
+      let vothPath = stats.combativeness.channeling.paths.voth;
 
       // Ajuste de habilidades
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-
-      // Definição dos valores originais das habilidades de canalização
-      channeling.setBaseSkill();
+      [ vothPath.polarity, vothPath.raceSkill, vothPath.skill ] = [ 'positive', 1, 1 ];
 
       // Para lutadores, define configurações finais de canalização
       if( roleType != 'magical' ) channeling.close();

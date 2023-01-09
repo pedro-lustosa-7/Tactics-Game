@@ -10,7 +10,7 @@ export const Undead = function ( config = {} ) {
 
   // Identificadores
   var { summoner, being } = config,
-      { content, content: { typeset }, content: { stats } } = this,
+      { content, content: { typeset, stats } } = this,
       { attributes, effectivity: { maneuvers } } = stats;
 
   // Validação
@@ -109,7 +109,7 @@ defineProperties: {
 
     /// Desarmado
     fightingWeapons.unarmed = {
-      name: 'unarmed', skill: 2, baseSkill: 2, type: 'melee'
+      name: 'unarmed', raceSkill: 2, skill: 2, type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'

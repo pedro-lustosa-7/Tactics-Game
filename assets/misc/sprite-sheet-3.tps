@@ -94,7 +94,7 @@
         <key>algorithmSettings</key>
         <struct type="AlgorithmSettings">
             <key>algorithm</key>
-            <enum type="AlgorithmSettings::AlgorithmId">Basic</enum>
+            <enum type="AlgorithmSettings::AlgorithmId">MaxRects</enum>
             <key>freeSizeMode</key>
             <enum type="AlgorithmSettings::AlgorithmFreeSizeMode">Best</enum>
             <key>sizeConstraints</key>
@@ -161,7 +161,7 @@
             <key>trimMargin</key>
             <uint>1</uint>
             <key>trimMode</key>
-            <enum type="SpriteSettings::TrimMode">None</enum>
+            <enum type="SpriteSettings::TrimMode">Trim</enum>
             <key>tracerTolerance</key>
             <int>200</int>
             <key>heuristicMask</key>
@@ -374,6 +374,36 @@
                 <rect>4,8,8,16</rect>
                 <key>scale9Paddings</key>
                 <rect>4,8,8,16</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/dices/bear-die.png</key>
+            <key type="filename">../images/source/icons/dices/bee-die.png</key>
+            <key type="filename">../images/source/icons/dices/demon-die.png</key>
+            <key type="filename">../images/source/icons/dices/dwarf-die.png</key>
+            <key type="filename">../images/source/icons/dices/elf-die.png</key>
+            <key type="filename">../images/source/icons/dices/gnome-die.png</key>
+            <key type="filename">../images/source/icons/dices/goblin-die.png</key>
+            <key type="filename">../images/source/icons/dices/golem-die.png</key>
+            <key type="filename">../images/source/icons/dices/halfling-die.png</key>
+            <key type="filename">../images/source/icons/dices/human-die.png</key>
+            <key type="filename">../images/source/icons/dices/ogre-die.png</key>
+            <key type="filename">../images/source/icons/dices/orc-die.png</key>
+            <key type="filename">../images/source/icons/dices/salamander-die.png</key>
+            <key type="filename">../images/source/icons/dices/spirit-die.png</key>
+            <key type="filename">../images/source/icons/dices/undead-die.png</key>
+            <key type="filename">../images/source/icons/dices/wolf-die.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0,0</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9Paddings</key>
+                <rect>32,32,64,64</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -746,6 +776,22 @@
                     <filename>../images/source/icons/readiness/occupied.png</filename>
                     <filename>../images/source/icons/readiness/prepared.png</filename>
                     <filename>../images/source/icons/readiness/unprepared.png</filename>
+                    <filename>../images/source/icons/dices/bear-die.png</filename>
+                    <filename>../images/source/icons/dices/bee-die.png</filename>
+                    <filename>../images/source/icons/dices/demon-die.png</filename>
+                    <filename>../images/source/icons/dices/dwarf-die.png</filename>
+                    <filename>../images/source/icons/dices/elf-die.png</filename>
+                    <filename>../images/source/icons/dices/gnome-die.png</filename>
+                    <filename>../images/source/icons/dices/goblin-die.png</filename>
+                    <filename>../images/source/icons/dices/golem-die.png</filename>
+                    <filename>../images/source/icons/dices/halfling-die.png</filename>
+                    <filename>../images/source/icons/dices/human-die.png</filename>
+                    <filename>../images/source/icons/dices/ogre-die.png</filename>
+                    <filename>../images/source/icons/dices/orc-die.png</filename>
+                    <filename>../images/source/icons/dices/salamander-die.png</filename>
+                    <filename>../images/source/icons/dices/spirit-die.png</filename>
+                    <filename>../images/source/icons/dices/undead-die.png</filename>
+                    <filename>../images/source/icons/dices/wolf-die.png</filename>
                 </array>
             </struct>
         </map>

@@ -26,6 +26,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-block';
+
+    /// Ataques válidos
+    maneuver.attacks = [ m.ManeuverBash, m.ManeuverCut ];
   }
 }
 

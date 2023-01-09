@@ -26,43 +26,37 @@ export const Weapon = function ( config = {} ) {
   //// Estatísticas
   stats: {
     // Identificadores
-    let [ attacks, defenses ] = [ stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
+    let { attacks, defenses } = stats.effectivity.current,
         masterpieceModifier = typeset.grade == 'masterpiece' ? 1 : 0,
         sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
-    // Efetividade
+    // Itera por arranjos de manobras
+    for( let maneuvers of [ attacks, defenses ] ) {
+      // Itera por manobras
+      for( let maneuver of maneuvers ) {
+        // Adiciona à recuperação modificador de obra-prima
+        maneuver.recovery += masterpieceModifier;
 
-    /// Ajusta ataques
-    for( let attack of attacks ) {
-      // Ajusta danos
-      for( let damageType in attack.damage ) {
-        // Multiplica dano por modificador de tamanho
-        attack.damage[ damageType ] *= sizeModifier;
+        // Filtra defesas
+        if( maneuver instanceof m.DefensiveManeuver ) continue;
 
-        // Adiciona a danos físicos modificador de obra-prima
-        if( [ 'blunt', 'slash', 'pierce' ].includes( damageType ) ) attack.damage[ damageType ] += masterpieceModifier;
-      }
+        // Itera por danos
+        for( let damageType in maneuver.damage ) {
+          // Multiplica dano por modificador de tamanho
+          maneuver.damage[ damageType ] *= sizeModifier;
 
-      // Multiplica penetração pelo modificador de tamanho
-      attack.penetration *= sizeModifier;
+          // Adiciona a danos físicos modificador de obra-prima
+          if( [ 'blunt', 'slash', 'pierce' ].includes( damageType ) ) maneuver.damage[ damageType ] += masterpieceModifier;
+        }
 
-      // Adiciona à recuperação modificador de obra-prima
-      attack.recovery += masterpieceModifier;
+        // Multiplica penetração pelo modificador de tamanho
+        maneuver.penetration *= sizeModifier;
 
-      // Alcance
-
-      /// Para caso não seja arremessar
-      if( !( attack instanceof m.ManeuverThrow ) ) {
-        // Captura o índice de sua extensão
-        let digitIndex = attack.range.search( /\d/ );
-
-        // Adiciona ao alcance modificador de tamanho
-        attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + sizeModifier );
+        // Caso manobra alvo não seja "Arremessar", ajusta alcance
+        if( !( maneuver instanceof m.ManeuverThrow ) )
+          maneuver.range = maneuver.range.replace( /\d+$/, '' ) + ( Number( maneuver.range.replace( /^\D+/, '' ) ) + sizeModifier );
       }
     }
-
-    /// Adiciona à recuperação de defesas modificador de obra-prima, se aplicável
-    if( masterpieceModifier ) for( let defense of defenses ) defense.recovery += masterpieceModifier;
   }
 
   /// Ordem da carta em grades

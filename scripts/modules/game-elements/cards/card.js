@@ -7,7 +7,7 @@ import * as m from '../../../modules.js';
 export const Card = function ( config = {} ) {
   // Identificadores
   var deck = config.deck,
-      { content, content: { designation }, content: { typeset }, content: { stats } } = this;
+      { content, content: { designation, typeset, stats } } = this;
 
   // Atribuição dos dados de localização
   Card.setLocationData( this );

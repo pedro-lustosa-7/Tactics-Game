@@ -32,6 +32,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-bash';
+
+    /// Defesas válidas
+    maneuver.defenses = [ m.ManeuverBlock, m.ManeuverDodge ];
   }
 }
 

@@ -6,7 +6,7 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Construct = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this;
+  var { content, content: { typeset, stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( Construct.raceNames.includes( typeset.race ) );

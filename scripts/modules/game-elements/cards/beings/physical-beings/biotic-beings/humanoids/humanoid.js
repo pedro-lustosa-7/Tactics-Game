@@ -6,7 +6,7 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Humanoid = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
+  var { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Validação
@@ -27,7 +27,7 @@ export const Humanoid = function ( config = {} ) {
 
   //// Tipagem
   typeset: {
-    let role = typeset.role;
+    let { role } = typeset;
 
     // Disponibilidade
     typeset.availability = ( function () {
@@ -127,9 +127,6 @@ export const Humanoid = function ( config = {} ) {
 
     // Combatividade
 
-    /// Para lutadores, adiciona armas de equipamentos à propriedade 'weapons'
-    combativeness.fighting.addItemWeapons();
-
     /// Para canalizadores, adiciona estatísticas de canalização
     if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
   }
@@ -198,7 +195,6 @@ defineProperties: {
     hands.put = function ( item, rank ) {
       // Identificadores
       var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
-          itemEffectivity = item.content.stats.effectivity?.current,
           { wielding } = item.content.typeset,
           wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1;
 
@@ -223,28 +219,23 @@ defineProperties: {
 
       // Ajustes para armas
       if( item instanceof m.Weapon ) {
-        // Reajusta manobras alvo para primária caso não exista nenhum equipamento lá
+        // Reajusta fonte de manobras alvo para primária caso não exista nenhum equipamento lá
         if( !humanoidManeuvers.primary.source ) rank = 'primary';
 
         // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
-        if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.secondary = humanoidManeuvers.primary;
+        if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.change( 'secondary', humanoidManeuvers.primary.source );
       }
 
-      // Adiciona efetividade do equipamento às manobras de humanoide
-      humanoidManeuvers[ rank ] = Object.assign( {}, itemEffectivity ?? {} );
-
-      // Captura equipamento, na categoria alvo
-      humanoidManeuvers[ rank ].source = item;
+      // Altera fonte de manobras alvo para manobras do equipamento passado
+      humanoidManeuvers.change( rank, item );
 
       // Ajuste das manobras naturais de humanoide
 
-      /// Para armas, define-as como manobras secundárias, caso estas não existam
-      if( item instanceof m.Weapon && !humanoidManeuvers.secondary.source )
-        humanoidManeuvers.secondary = Object.assign( {}, humanoidManeuvers.natural.current )
+      /// Para armas passadas, define-as como manobras secundárias, caso não exista um equipamento lá
+      if( item instanceof m.Weapon && !humanoidManeuvers.secondary.source ) humanoidManeuvers.change( 'secondary', 'natural' )
 
-      /// Para apetrechos, define-as como manobras primárias, caso estas não existam
-      else if( item instanceof m.Implement && !humanoidManeuvers.primary.source )
-        humanoidManeuvers.primary = Object.assign( {}, humanoidManeuvers.natural.current );
+      /// Para apetrechos passados, define-as como manobras primárias, caso não exista um equipamento lá
+      else if( item instanceof m.Implement && !humanoidManeuvers.primary.source ) humanoidManeuvers.change( 'primary', 'natural' );
 
       // Atualiza mãos disponíveis de humanoide
       this.available -= wieldingModifier;
@@ -259,10 +250,10 @@ defineProperties: {
     /// Remove equipamento de mãos
     hands.release = function ( item ) {
       // Identificadores
-      var { maneuvers } = humanoid.content.stats.effectivity,
+      var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
           { wielding } = item.content.typeset,
           wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1,
-          rank = Object.keys( maneuvers ).find( rank => maneuvers[ rank ].source == item );
+          rank = [ 'primary', 'secondary' ].find( rank => humanoidManeuvers[ rank ].source == item );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => item instanceof constructor ) );
@@ -273,15 +264,28 @@ defineProperties: {
       // Remove equipamento de manobras de humanoide, ou encerra função caso ele não esteja em uso
       switch( rank ) {
         case 'primary':
-          if( maneuvers.secondary.source?.content.typeset.equipage == 'implement' ) {
-            maneuvers.primary = Object.assign( {}, maneuvers.natural.current );
-          } else {
-            maneuvers.primary = maneuvers.secondary;
-            maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
+          switch( humanoidManeuvers.secondary.source?.content.typeset.equipage ) {
+            case 'weapon':
+              humanoidManeuvers.change( 'primary', humanoidManeuvers.secondary.source );
+              humanoidManeuvers.change( 'secondary', 'natural' );
+              break;
+            case 'implement':
+              humanoidManeuvers.change( 'primary', 'natural' );
+              break;
+            default:
+              humanoidManeuvers.remove( 'secondary' );
+              humanoidManeuvers.change( 'primary', 'natural' );
+              humanoidManeuvers.change( 'secondary', 'natural' );
           }
           break;
         case 'secondary':
-          maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
+          if( humanoidManeuvers.primary.source instanceof m.Implement ) {
+            humanoidManeuvers.change( 'secondary', humanoidManeuvers.primary.source );
+            humanoidManeuvers.change( 'primary', 'natural' );
+          }
+          else {
+            humanoidManeuvers.change( 'secondary', 'natural' );
+          }
           break;
         default:
           return false;
@@ -369,13 +373,39 @@ defineProperties: {
     /// Nível
     experience.level = 0;
 
-    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
-    let fightingWeapons = humanoid.content.stats.combativeness.fighting.weapons;
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = humanoid.content.stats.combativeness.fighting;
 
-    /// Desarmado
-    fightingWeapons.unarmed = {
-      name: 'unarmed', skill: 5, baseSkill: 0, type: 'melee'
-    };
+    /// Adiciona habilidades de luta de humanoides
+    Object.assign( fighting.weapons, {
+      unarmed: {
+        name: 'unarmed', raceSkill: 5, skill: 5, type: 'melee'
+      },
+      mace: {
+        name: 'mace', raceSkill: 4, skill: 4, type: 'melee'
+      },
+      sword: {
+        name: 'sword', raceSkill: 2, skill: 2, type: 'melee'
+      },
+      axe: {
+        name: 'axe', raceSkill: 3, skill: 3, type: 'melee'
+      },
+      spear: {
+        name: 'spear', raceSkill: 4, skill: 4, type: 'melee'
+      },
+      shield: {
+        name: 'shield', raceSkill: 3, skill: 3, type: 'melee'
+      },
+      sling: {
+        name: 'sling', raceSkill: 1, skill: 1, type: 'ranged'
+      },
+      bow: {
+        name: 'bow', raceSkill: 2, skill: 2, type: 'ranged'
+      },
+      crossbow: {
+        name: 'crossbow', raceSkill: 4, skill: 4, type: 'ranged'
+      }
+    } );
   }
 }
 

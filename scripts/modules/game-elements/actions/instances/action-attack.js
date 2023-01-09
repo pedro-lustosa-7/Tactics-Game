@@ -46,7 +46,8 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer, maneuver } = this;
+      var { committer, maneuver } = this,
+          validDefenses = [];
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( maneuver instanceof m.OffensiveManeuver );
@@ -63,6 +64,20 @@ defineProperties: {
 
       // Interrompe execução da função para seleção de seu alvo
       let targetBeing = this.target = yield;
+
+      // Define defesas válidas
+      setValidDefenses: {
+
+
+        // Caso esquiva não seja uma defesa válida, encerra bloco
+        if( !maneuver.defenses.includes( m.ManeuverDodge ) ) break setValidDefenses;
+
+        // Caso defensor não tenha nenhum ponto de agilidade restante, encerra bloco
+        if( !targetBeing.content.stats.attributes.current.agility ) break setValidDefenses;
+
+        // Adiciona 'Esquivar' ao arranjo de defesas válidas
+        validDefenses.push( m.ManeuverDodge );
+      }
 
       // Aciona ação
       return this.commit();

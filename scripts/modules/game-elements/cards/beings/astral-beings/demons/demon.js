@@ -49,7 +49,7 @@ export const Demon = function ( config = {} ) {
     for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
     // Definição das habilidades de luta
-    combativeness.fighting.addAstralBeingWeapons();
+    m.fighting.addAstralBeingWeapons( this );
   }
 }
 

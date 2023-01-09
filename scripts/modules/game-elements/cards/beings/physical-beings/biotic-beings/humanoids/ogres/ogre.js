@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Ogre = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
+  var { content, content: { typeset, stats } } = this,
       { attributes } = stats;
 
   // Superconstrutor
@@ -46,10 +46,7 @@ export const Ogre = function ( config = {} ) {
     /// De lutador
 
     //// Ajuste de habilidades
-    for( let weapon of [ 'unarmed', 'mace' ] ) fighting.increase( 1, weapon );
-
-    //// Definição dos valores originais das habilidades de luta
-    fighting.setBaseSkill();
+    for( let weapon of [ 'unarmed', 'mace' ] ) fighting.increase( 1, weapon, true );
   }
 }
 

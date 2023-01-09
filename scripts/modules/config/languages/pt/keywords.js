@@ -569,10 +569,10 @@ import * as m from '../../../../modules.js';
           return 'Morder';
         case 'maneuver-swarm':
           return 'Enxamear';
-        case 'maneuver-mana-bolt':
-          return 'Raio de Mana';
         case 'maneuver-burn':
           return 'Incendiar';
+        case 'maneuver-mana-bolt':
+          return 'Raio de Mana';
         case 'maneuver-rapture':
           return 'Arrebatar';
         case 'maneuver-repress':

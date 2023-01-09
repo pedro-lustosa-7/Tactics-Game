@@ -26,6 +26,11 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-dodge';
+
+    /// Ataques válidos
+    maneuver.attacks = [
+      m.ManeuverUnarmed, m.ManeuverBash, m.ManeuverCut, m.ManeuverThrust, m.ManeuverThrow, m.ManeuverScratch, m.ManeuverBite, m.ManeuverBurn
+    ];
   }
 }
 

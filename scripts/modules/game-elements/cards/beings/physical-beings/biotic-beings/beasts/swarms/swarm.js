@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Enxamear
     fightingWeapons.swarm = {
-      name: 'swarm', skill: 10, baseSkill: 10, type: 'melee'
+      name: 'swarm', raceSkill: 10, skill: 10, type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

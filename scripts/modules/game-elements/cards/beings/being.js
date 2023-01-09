@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Being = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this;
+  var { content, content: { typeset, stats, stats: { effectivity, effectivity: { maneuvers, conductivity, resistances } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -14,44 +14,46 @@ export const Being = function ( config = {} ) {
     m.oAssert( !typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( Object.values( this.content.traits ).every( trait => trait.name && trait.title && trait.description ) );
-    m.oAssert( stats.effectivity.maneuvers.natural.current.attacks.every( attack => attack instanceof m.OffensiveManeuver ) );
-    m.oAssert( stats.effectivity.maneuvers.natural.current.defenses.every( defense => defense instanceof m.DefensiveManeuver ) );
-    m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
+    m.oAssert( [ 'attacks', 'defenses' ].every( key => maneuvers.natural.current[ key ].length <= 2 ) );
+    m.oAssert( maneuvers.natural.current.attacks.every( attack => attack instanceof m.OffensiveManeuver ) );
+    m.oAssert( maneuvers.natural.current.defenses.every( defense => defense instanceof m.DefensiveManeuver ) );
+    m.oAssert( conductivity.current >= 0 && conductivity.current <= 3 );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Conteúdo
+  /// Para comandantes
+  if( stats.command ) {
+    // Atribui disponibilidade
+    typeset.availability = 1;
 
-  //// Tipagem
+    // Atribui comando
+    Object.oAssignByCopy( stats.command, m.command.call( this ) );
 
-  ///// Disponibilidade
-  if( stats.command ) typeset.availability = 1;
-
-  //// Estatísticas
-  stats: {
-    let effectivity = stats.effectivity;
-
-    // Comando
-    if( stats.command ) Object.oAssignByCopy( stats.command, m.command.call( this ) );
-
-    // Efetividade
-
-    /// Manobras primárias
-    Object.assign( effectivity.maneuvers.primary, effectivity.maneuvers.natural.current );
-
-    /// Manobras originais
-    Object.oAssignByCopy( effectivity.maneuvers.natural.base, effectivity.maneuvers.natural.current );
-
-    /// Condutividade natural
-    for( let origin of [ 'base', 'current' ] ) effectivity.conductivity.natural[ origin ] = effectivity.conductivity.current;
-
-    /// Resistências naturais
-    for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( effectivity.resistances.natural[ origin ], effectivity.resistances.current );
+    // Ajusta ordem da carta em grades
+    this.gridOrder = this.constructor.gridOrder;
   }
 
-  // Para comandantes, ajusta ordem da carta em grades
-  if( stats.command ) this.gridOrder = this.constructor.gridOrder;
+  /// Atribuição de manobras
+
+  //// Primárias e secundárias
+  for( let i = 0, rank = [ 'primary', 'secondary' ]; i < rank.length; i++ ) {
+    // Caso exista uma manobra natural para o tipo de manobra atual, adiciona-a à fonte de manobras pertinente
+    for( let property of [ 'attacks', 'defenses' ] )
+      if( maneuvers.natural.current[ property ][ i ] ) maneuvers[ rank[ i ] ][ property ].push( maneuvers.natural.current[ property ][ i ] );
+  }
+
+  //// Originais
+  Object.oAssignByCopy( maneuvers.natural.base, maneuvers.natural.current );
+
+  //// Definição inicial dos pontos das fontes de manobras
+  maneuvers.setPoints();
+
+  /// Atribuição da condutividade natural
+  for( let origin of [ 'base', 'current' ] ) conductivity.natural[ origin ] = conductivity.current;
+
+  /// Atribuição das resistências naturais
+  for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( resistances.natural[ origin ], resistances.current );
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -67,12 +69,12 @@ export const Being = function ( config = {} ) {
   /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
   m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
 
+  /// Para limpar dados relacionados à agência do ente
+  for( let eventType of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventType ].add( this, this.clearAgencyData );
+
   /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
     for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
-
-  /// Para limpar dados relacionados à agência do ente
-  for( let eventType of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventType ].add( this, this.clearAgencyData );
 }
 
 /// Propriedades do construtor
@@ -369,6 +371,9 @@ defineProperties: {
     /// Habilidade de luta
     combativeness.fighting = {};
 
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    Object.oAssignByCopy( combativeness.fighting, m.fighting.call( being ) );
+
     // Atribuição de propriedades de 'content.stats.effectivity'
     let effectivity = content.stats.effectivity;
 
@@ -380,9 +385,6 @@ defineProperties: {
 
     /// Resistências
     effectivity.resistances = {};
-
-    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
-    Object.oAssignByCopy( combativeness.fighting, m.fighting.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers'
     let maneuvers = effectivity.maneuvers;
@@ -396,11 +398,124 @@ defineProperties: {
     /// Natural
     maneuvers.natural = {};
 
-    // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-    Object.oAssignByCopy( effectivity.conductivity, m.conductivity.call( being ) );
+    /// Altera conteúdo de fonte de manobras alvo
+    maneuvers.change = function ( rank, source ) {
+      // Identificadores
+      var beingFighting = being.content.stats.combativeness.fighting,
+          sourceManeuvers = source == 'natural' ? setNaturalManeuvers.call( this ) : source.content.stats.effectivity?.current ?? {},
+          weaponName = source == 'natural' ? sourceManeuvers.attacks[ 0 ]?.name.replace( /^maneuver-/, '' ) ?? null :
+                       source instanceof m.Weapon ? source.content.typeset.role.name : null;
 
-    // Atribuição de propriedades de 'content.stats.effectivity.resistances'
-    Object.oAssignByCopy( effectivity.resistances, m.resistances.call( being ) );
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
+        m.oAssert( source == 'natural' || [ m.Weapon, m.Implement ].some( constructor => source instanceof constructor ) );
+      }
+
+      // Adiciona manobras à fonte de manobras alvo
+      for( let property of [ 'attacks', 'defenses' ] ) this[ rank ][ property ] = sourceManeuvers[ property ] ?? [];
+
+      // Captura fonte das manobras adicionadas
+      this[ rank ].source = source == 'natural' ? null : source;
+
+      // Define pontos atuais da fonte de manobras
+      this[ rank ].currentPoints = weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
+
+      // Retorna manobras
+      return this;
+
+      // Define manobras naturais alvo
+      function setNaturalManeuvers() {
+        // Identificadores
+        var sourceManeuvers = { attacks: [], defenses: [] },
+            oppositeRank = rank == 'primary' ? 'secondary' : 'primary';
+
+        // Itera por manobras naturais possíveis
+        for( let i = 0; i < 2; i++ ) {
+          // Itera por ataques e defesas
+          for( let property of [ 'attacks', 'defenses' ] ) {
+            // Caso uma manobra do tipo alvo já tenha sido incluída na fonte de manobras, filtra outras
+            if( sourceManeuvers[ property ].length >= 1 ) continue;
+
+            // Identificadores
+            let maneuver = this.natural.current[ property ][ i ];
+
+            // Filtra manobras que não existam
+            if( !maneuver ) continue;
+
+            // Filtra manobras que já existam na outra categoria
+            if( this[ oppositeRank ][ property ].includes( maneuver ) ) continue;
+
+            // Adiciona manobra alvo à fonte de manobras
+            sourceManeuvers[ property ].push( maneuver );
+          }
+        }
+
+        // Retorna manobras naturais alvo
+        return sourceManeuvers;
+      }
+    }
+
+    /// Remove conteúdo de fonte de manobras alvo
+    maneuvers.remove = function ( rank ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
+
+      // Remove manobras da fonte de manobras alvo
+      for( let property of [ 'attacks', 'defenses' ] ) this[ rank ][ property ] = [];
+
+      // Nulifica fonte das manobras
+      this[ rank ].source = null;
+
+      // Zera pontos atuais da fonte de manobras
+      this[ rank ].currentPoints = 0;
+
+      // Retorna manobras
+      return this;
+    }
+
+    /// Define pontos das fontes de manobras
+    maneuvers.setPoints = function () {
+      // Identificadores
+      var beingFighting = being.content.stats.combativeness.fighting;
+
+      // Itera por fontes de manobras
+      for( let rank of [ 'primary', 'secondary' ] ) {
+        // Identificadores
+        let sourceRole = this[ rank ].source?.content.typeset.role?.name;
+
+        // Define pontos de manobras atuais
+        this[ rank ].currentPoints = !this[ rank ].attacks.length ?
+          0 : beingFighting.weapons[ sourceRole ?? this[ rank ].attacks[ 0 ].name.replace(  /^maneuver-/, ''  ) ].skill;
+
+        // Define pontos de manobras gastos
+        this[ rank ].spentPoints = 0;
+      }
+
+      // Retorna manobras
+      return this;
+    }
+
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.primary'
+    let primaryManeuvers = maneuvers.primary;
+
+    /// Ataques
+    primaryManeuvers.attacks = [];
+
+    /// Defesas
+    primaryManeuvers.defenses = [];
+
+    /// Origem
+    primaryManeuvers.source = null;
+
+    /// Pontos atuais
+    primaryManeuvers.currentPoints = 0;
+
+    /// Pontos gastos
+    primaryManeuvers.spentPoints = 0;
+
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.secondary'
+    Object.oAssignByCopy( maneuvers.secondary, maneuvers.primary );
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural'
     let naturalManeuvers = maneuvers.natural;
@@ -419,6 +534,12 @@ defineProperties: {
 
     /// Defesas
     currentNaturalManeuvers.defenses = [];
+
+    // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+    Object.oAssignByCopy( effectivity.conductivity, m.conductivity.call( being ) );
+
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances'
+    Object.oAssignByCopy( effectivity.resistances, m.resistances.call( being ) );
 
     // Atribuição de propriedades de 'actions'
     let actions = being.actions;
