@@ -47,7 +47,8 @@ defineProperties: {
     action.execute = function * () {
       // Identificadores
       var { committer, maneuver } = this,
-          validDefenses = [];
+          validDefenses = [],
+          defense = null;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( maneuver instanceof m.OffensiveManeuver );
@@ -63,21 +64,78 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let targetBeing = this.target = yield;
+      let defender = this.target = yield;
 
       // Define defesas válidas
       setValidDefenses: {
+        // Identificadores
+        let defenderManeuvers = defender.content.stats.effectivity.maneuvers;
 
+        // Itera por fontes de manobras
+        for( let rank of [ 'primary', 'secondary' ] ) {
+          // Filtra fontes de manobras para as que defensor não tenha mais pontos usáveis
+          if( !defenderManeuvers[ rank ].currentPoints ) continue;
 
-        // Caso esquiva não seja uma defesa válida, encerra bloco
+          // Itera por defesas da fonte de manobras alvo
+          for( let defense of defenderManeuvers[ rank ].defenses ) {
+            // Filtra defesa "Equivar"
+            if( defense instanceof m.ManeuverDodge ) continue;
+
+            // Filtra defesas inválidas para o ataque de acionante
+            if( !maneuver.defenses.includes( defense.constructor ) ) continue;
+
+            // Adiciona defesa alvo ao arranjo de defesas válidas
+            validDefenses.push( {
+              maneuver: defense, source: defenderManeuvers[ rank ].source
+            } );
+          }
+        }
+
+        // Caso 'Esquivar' não seja uma defesa válida, encerra bloco
         if( !maneuver.defenses.includes( m.ManeuverDodge ) ) break setValidDefenses;
 
+        // Caso defensor não tenha defesa 'Esquivar', encerra bloco
+        if( !defenderManeuvers.natural.current.defenses.find( defense => defense instanceof m.ManeuverDodge ) ) break setValidDefenses;
+
         // Caso defensor não tenha nenhum ponto de agilidade restante, encerra bloco
-        if( !targetBeing.content.stats.attributes.current.agility ) break setValidDefenses;
+        if( !defender.content.stats.attributes.current.agility ) break setValidDefenses;
 
         // Adiciona 'Esquivar' ao arranjo de defesas válidas
-        validDefenses.push( m.ManeuverDodge );
+        validDefenses.push( {
+          maneuver: defenderManeuvers.natural.current.defenses.find( defense => defense instanceof m.ManeuverDodge ),
+          source: null
+        } );
       }
+
+      // Seleciona defesa para ataque
+      selectDefense: {
+        // Caso não haja defesas válidas, encerra bloco
+        if( !validDefenses.length ) break selectDefense;
+
+        // Para caso haja apenas 1 defesa válida
+        if( validDefenses.length == 1 ) {
+          // Define defesa válida como a escolhida
+          defense = validDefenses[ 0 ];
+
+          // Encerra bloco
+          break selectDefense;
+        }
+
+        // Inseri modal de seleção da defesa contra o ataque da ação
+        defense = yield new m.SelectModal( {
+          text: m.languages.notices.getModalText( 'select-defense-for-attack', { attack: maneuver, attacker: committer } ),
+          inputsArray: validDefenses.map( function ( defense ) {
+            return {
+              text: m.languages.keywords.getManeuver( defense.maneuver.name ) + (
+                defense.source ? ` (${ m.languages.snippets.getSomethingFrom( defense.source.content.designation.title ) })` : ''
+              ),
+              action: () => action.currentExecution.next( defense )
+            }
+          } )
+        } ).insert();
+      }
+
+      console.log( defense );
 
       // Aciona ação
       return this.commit();
@@ -121,7 +179,7 @@ defineProperties: {
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
         // Atribui ao arranjo de ataques habilitados os da fonte de manobras alvo
-        enabledAttacks[ rank ] = committerManeuvers[ rank ].attacks ?? [];
+        enabledAttacks[ rank ] = committerManeuvers[ rank ].attacks;
 
         // Caso apenas o acionante esteja no campo, filtra manobras cujo alcance não seja 'G2'
         if( fieldCards.length < 2 )

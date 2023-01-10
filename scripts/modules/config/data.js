@@ -17,10 +17,17 @@ defineProperties: {
     // Artistas
     artists: [ {
       name: 'Júlio Rocha',
-      cardImages: [ 'dwarf-maceman', 'dwarf-swordsman' ]
+      cardImages: [
+        'dwarf-rookie-maceman', 'dwarf-regular-maceman', 'dwarf-veteran-maceman', 'dwarf-elite-maceman',
+        'dwarf-rookie-swordsman', 'dwarf-regular-swordsman', 'dwarf-veteran-swordsman', 'dwarf-elite-swordsman',
+        'dwarf-rookie-axeman', 'dwarf-regular-axeman', 'dwarf-veteran-axeman', 'dwarf-elite-axeman'
+      ]
     }, {
       name: 'Guilherme Menezes',
-      cardImages: [ 'ogre-axeman' ]
+      cardImages: [
+        'ogre-rookie-maceman', 'ogre-regular-maceman', 'ogre-veteran-maceman', 'ogre-elite-maceman',
+        'ogre-rookie-axeman', 'ogre-regular-axeman', 'ogre-veteran-axeman', 'ogre-elite-axeman'
+      ]
     } ]
   };
 

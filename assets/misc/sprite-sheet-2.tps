@@ -161,7 +161,7 @@
             <key>trimMargin</key>
             <uint>1</uint>
             <key>trimMode</key>
-            <enum type="SpriteSettings::TrimMode">None</enum>
+            <enum type="SpriteSettings::TrimMode">Trim</enum>
             <key>tracerTolerance</key>
             <int>200</int>
             <key>heuristicMask</key>
@@ -189,12 +189,29 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/cards/dwarf-maceman.png</key>
-            <key type="filename">../images/source/cards/dwarf-swordsman.png</key>
-            <key type="filename">../images/source/cards/ogre-axeman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-elite-axeman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-elite-swordsman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-regular-axeman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-regular-swordsman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-rookie-axeman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-rookie-swordsman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-veteran-axeman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-elite-axeman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-regular-axeman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-rookie-axeman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-veteran-axeman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-veteran-maceman.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
+                <point_f>0,0</point_f>
                 <key>spriteScale</key>
                 <double>1</double>
                 <key>scale9Enabled</key>
@@ -215,9 +232,26 @@
                 <array>
                     <filename>../images/source/cards/card-front.jpg</filename>
                     <filename>../images/source/cards/card-back.png</filename>
-                    <filename>../images/source/cards/dwarf-maceman.png</filename>
-                    <filename>../images/source/cards/dwarf-swordsman.png</filename>
-                    <filename>../images/source/cards/ogre-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-swordsman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-swordsman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-swordsman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-swordsman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-elite-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-regular-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-elite-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-regular-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-veteran-maceman.png</filename>
                 </array>
             </struct>
         </map>
@@ -228,6 +262,7 @@
         <key>ignoredWarnings</key>
         <array>
             <string>try-pro-features</string>
+            <string>enable-multipack</string>
         </array>
         <key>commonDivisorX</key>
         <uint>1</uint>

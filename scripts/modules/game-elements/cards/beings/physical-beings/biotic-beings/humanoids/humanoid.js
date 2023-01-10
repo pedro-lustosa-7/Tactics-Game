@@ -20,7 +20,7 @@ export const Humanoid = function ( config = {} ) {
   // Configurações pré-superconstrutor
 
   /// Atribuição da imagem, se ainda não atribuída
-  content.image ||= `${ typeset.race }-${ typeset.role.name }`;
+  content.image ||= this.name;
 
   /// Atribuição da disponibilidade
   typeset.availability = ( function () {

@@ -40,6 +40,8 @@ import * as m from '../../../../modules.js';
         return 'Select the target embedded item.';
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
+      case 'select-defense-for-attack':
+        return `Select a defense for the "${ m.languages.keywords.getManeuver( config.attack.name ) }" attack of ${ config.attacker.content.designation.full }.`;
       case 'exit-match-screen':
         return 'Do you really want to leave the current match?';
       case 'confirm-deck-set-saving': {
