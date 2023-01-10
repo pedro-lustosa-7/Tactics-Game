@@ -6,62 +6,52 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Gnome = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats } } = this,
-      { attributes } = stats;
+  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let [ roleType, fighting, channeling ] = [ typeset.role.type, stats.combativeness.fighting, stats.combativeness.channeling ];
-
-    // Atributos
-
-    /// Ajuste por nível de experiência
-    if( typeset.experience.level == 2 ) {
-      if( roleType == 'melee' ) {
-        attributes.increase( 1, 'stamina' );
-        attributes.decrease( 2, 'will' );
-      }
-      else if( roleType == 'ranged' ) {
-        attributes.decrease( 1, 'stamina' );
-        attributes.decrease( 1, 'will' );
-      }
-      else if( roleType == 'magical' ) {
-        attributes.decrease( 2, 'stamina' );
-        attributes.decrease( 2, 'agility' );
-        attributes.increase( 1, 'will' );
-      }
+  /// Ajusta atributos por nível de experiência e cargo
+  if( experience.level == 2 ) {
+    if( role.type == 'melee' ) {
+      attributes.increase( 1, 'stamina' );
+      attributes.decrease( 2, 'will' );
     }
-
-    /// Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-
-    // Combatividade
-
-    /// De lutador
-    fighting: {
-      let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
-
-      // Ajuste de habilidades
-      for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon, true );
+    else if( role.type == 'ranged' ) {
+      attributes.decrease( 1, 'stamina' );
+      attributes.decrease( 1, 'will' );
     }
-
-    /// De canalizador
-    channeling: {
-      let vothPath = stats.combativeness.channeling.paths.voth;
-
-      // Ajuste de habilidades
-      [ vothPath.polarity, vothPath.raceSkill, vothPath.skill ] = [ 'positive', 1, 1 ];
-
-      // Para lutadores, define configurações finais de canalização
-      if( roleType != 'magical' ) channeling.close();
+    else if( role.type == 'magical' ) {
+      attributes.decrease( 2, 'stamina' );
+      attributes.decrease( 2, 'agility' );
+      attributes.increase( 1, 'will' );
     }
+  }
+
+  /// Define valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
+
+  /// Ajusta habilidades de luta
+  fighting: {
+    // Identificadores
+    let meleeWeapons = Object.values( combativeness.fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
+
+    // Ajuste das habilidades de combate próximo
+    for( let weapon of meleeWeapons ) combativeness.fighting.decrease( 1, weapon, true );
+  }
+
+  /// Ajusta habilidades de canalização
+  channeling: {
+    // Identificadores
+    let vothPath = combativeness.channeling.paths.voth;
+
+    // Ajuste das habilidades de Voth
+    [ vothPath.polarity, vothPath.raceSkill, vothPath.skill ] = [ 'positive', 1, 1 ];
+
+    // Para lutadores, define configurações finais de canalização
+    if( role.type != 'magical' ) m.channeling.close( this );
   }
 }
 

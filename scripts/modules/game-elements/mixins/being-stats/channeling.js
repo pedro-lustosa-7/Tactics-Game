@@ -149,32 +149,33 @@ export const channeling = function () {
     // Retorna todas as magias pertencidas pela carta alvo
     getOwnedSpells: function () {
       return Object.values( this.paths ).flatMap( path => path.spells );
-    },
-    // Define configurações finais de canalização
-    close: function () {
+    }
+  }
+};
+
+// Métodos não configuráveis de 'channeling'
+Object.defineProperties( channeling, {
+  // Define configurações finais de canalização para o canalizador passado
+  close: {
+    value: function ( channeler ) {
       // Identificadores
-      var [ paths, mana, totalMana ] = [ this.paths, this.mana, 0 ];
+      var { paths, mana } = channeler.content.stats.combativeness.channeling;
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( channeler instanceof m.Being );
         m.oAssert( Object.values( paths ).every( path => path.skill >= 0 && path.skill <= 5 ) );
         m.oAssert( Object.values( paths ).every( path => !path.skill || [ 'positive', 'apolar', 'negative' ].includes( path.polarity ) ) );
       }
 
       // Determinação do mana das sendas
-      for( let path in paths ) {
-        // Determina o mana da senda
-        mana.base[ path ] = mana.current[ path ] = paths[ path ].skill * 4;
-
-        // Atualiza variável do mana total
-        totalMana = Math.max( totalMana, mana.base[ path ] );
-      }
+      for( let path in paths ) mana.base[ path ] = mana.current[ path ] = paths[ path ].skill * 4;
 
       // Determinação do mana total
-      mana.base.total = mana.current.total = totalMana;
+      mana.base.total = mana.current.total = Object.values( mana.base ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
 
       // Atribuição da capacidade de convocar, se aplicável
-      if( paths.voth.skill ) Object.oAssignByCopy( sourceCard, m.summonable.call( sourceCard ) );
+      if( paths.voth.skill ) Object.oAssignByCopy( channeler, m.summonable.call( channeler ) );
     }
   }
-};
+} );
