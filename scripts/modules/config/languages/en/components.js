@@ -112,6 +112,15 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para paradas de combate
+    components.combatBreak = function () {
+      return {
+        caption: 'Combat Break',
+        attackModifiers: 'Attack Modifiers',
+        defenseModifiers: 'Defense Modifiers'
+      };
+    }
+
     // Para as listas de cartas
     components.cardsList = function () {
       return {

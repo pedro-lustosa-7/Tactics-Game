@@ -57,7 +57,7 @@ export const CommanderNathera = function ( config = {} ) {
     [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
 
     // Definição de configurações finais de canalização
-    channeling.close();
+    m.channeling.close( this );
   }
 };
 

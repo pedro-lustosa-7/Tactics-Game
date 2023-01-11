@@ -40,8 +40,15 @@ import * as m from '../../../../modules.js';
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
-      case 'select-defense-for-attack':
-        return `Seleciona uma defesa para o ataque "${ m.languages.keywords.getManeuver( config.attack.name ) }" de ${ config.attacker.content.designation.full }.`;
+      case 'select-defense-for-attack': {
+        // Identificadores
+        let attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            sourceName = config.source?.content.designation.title,
+            attackerName = config.attacker.content.designation.full;
+
+        // Retorna texto para a modal
+        return `Seleciona uma defesa para "${ attackName }", desferido por ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
+      }
       case 'exit-match-screen':
         return 'Realmente desejas abandonar a partida atual?';
       case 'confirm-deck-set-saving': {

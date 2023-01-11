@@ -40,18 +40,22 @@ defineProperties: {
     /// Palcos do fluxo
     action.targetStages = [ m.CombatPeriod ];
 
-    /// Manobra a ser acionada
-    action.maneuver = null;
+    /// Ataque a ser acionado
+    action.attack = null;
 
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer, maneuver } = this,
+      var { committer, attack } = this,
           validDefenses = [],
           defense = null;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( maneuver instanceof m.OffensiveManeuver );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( attack.constructor instanceof Object );
+        m.oAssert( attack.maneuver instanceof m.OffensiveManeuver );
+        m.oAssert( [ 'primary', 'secondary' ].some( rank => committer.content.stats.effectivity.maneuvers[ rank ] == attack.maneuverSource ) );
+      }
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
@@ -82,17 +86,17 @@ defineProperties: {
             if( defense instanceof m.ManeuverDodge ) continue;
 
             // Filtra defesas inválidas para o ataque de acionante
-            if( !maneuver.defenses.includes( defense.constructor ) ) continue;
+            if( !attack.maneuver.defenses.includes( defense.constructor ) ) continue;
 
             // Adiciona defesa alvo ao arranjo de defesas válidas
             validDefenses.push( {
-              maneuver: defense, source: defenderManeuvers[ rank ].source
+              maneuver: defense, maneuverSource: defenderManeuvers[ rank ]
             } );
           }
         }
 
         // Caso 'Esquivar' não seja uma defesa válida, encerra bloco
-        if( !maneuver.defenses.includes( m.ManeuverDodge ) ) break setValidDefenses;
+        if( !attack.maneuver.defenses.includes( m.ManeuverDodge ) ) break setValidDefenses;
 
         // Caso defensor não tenha defesa 'Esquivar', encerra bloco
         if( !defenderManeuvers.natural.current.defenses.find( defense => defense instanceof m.ManeuverDodge ) ) break setValidDefenses;
@@ -103,7 +107,7 @@ defineProperties: {
         // Adiciona 'Esquivar' ao arranjo de defesas válidas
         validDefenses.push( {
           maneuver: defenderManeuvers.natural.current.defenses.find( defense => defense instanceof m.ManeuverDodge ),
-          source: null
+          maneuverSource: defenderManeuvers.natural.current
         } );
       }
 
@@ -121,21 +125,32 @@ defineProperties: {
           break selectDefense;
         }
 
-        // Inseri modal de seleção da defesa contra o ataque da ação
-        defense = yield new m.SelectModal( {
-          text: m.languages.notices.getModalText( 'select-defense-for-attack', { attack: maneuver, attacker: committer } ),
+        // Seleção da defesa
+
+        /// Geração da modal
+        let modal = new m.SelectModal( {
+          text: m.languages.notices.getModalText(
+            'select-defense-for-attack', { attack: attack.maneuver, source: attack.maneuverSource.source, attacker: committer }
+          ),
           inputsArray: validDefenses.map( function ( defense ) {
             return {
-              text: m.languages.keywords.getManeuver( defense.maneuver.name ) + (
-                defense.source ? ` (${ m.languages.snippets.getSomethingFrom( defense.source.content.designation.title ) })` : ''
-              ),
+              text: m.languages.keywords.getManeuver( defense.maneuver.name ) + ' (' + (
+                defense.maneuverSource.source ? `${ defense.maneuverSource.source.content.designation.title } – ` : ''
+              ) + ( defense.maneuverSource.currentPoints ?? defender.content.stats.attributes.current.agility ) + 'P)',
               action: () => action.currentExecution.next( defense )
             }
-          } )
-        } ).insert();
+          } ),
+          isToKeepAfterAction: true
+        } );
+
+        /// Inserção da modal, e captura da defesa escolhida
+        defense = yield modal.insert();
+
+        /// Remoção da modal
+        modal.remove()
       }
 
-      console.log( defense );
+      
 
       // Aciona ação
       return this.commit();
@@ -160,7 +175,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-committer' ) );
 
       // Validação do alcance
-      if( !m.GameAction.validateRange( this.committer.slot, target.slot, this.maneuver.range ) )
+      if( !m.GameAction.validateRange( this.committer.slot, target.slot, this.attack.maneuver.range ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-invalid-range' ) );
 
       // Prossegue com execução da ação
@@ -199,8 +214,8 @@ defineProperties: {
 
     /// Limpa dados relativos à ação
     action.clearData = function () {
-      // Limpa registro de manobra da ação
-      this.maneuver = null;
+      // Limpa registro de ataque da ação
+      this.attack = null;
     }
 
     // Atribuição de propriedades de 'commitment'

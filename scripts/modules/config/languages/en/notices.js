@@ -40,8 +40,15 @@ import * as m from '../../../../modules.js';
         return 'Select the target embedded item.';
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
-      case 'select-defense-for-attack':
-        return `Select a defense for the "${ m.languages.keywords.getManeuver( config.attack.name ) }" attack of ${ config.attacker.content.designation.full }.`;
+      case 'select-defense-for-attack': {
+        // Identificadores
+        let attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            sourceName = config.source?.content.designation.title,
+            attackerName = config.attacker.content.designation.full;
+
+        // Retorna texto para a modal
+        return `Select a defense for "${ attackName }", made by ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
+      }
       case 'exit-match-screen':
         return 'Do you really want to leave the current match?';
       case 'confirm-deck-set-saving': {

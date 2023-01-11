@@ -282,7 +282,7 @@ Object.defineProperties( ActionsMenu, {
           menuOptions[ optionName ].text = m.languages.keywords.getManeuver( maneuver.name );
 
           /// Definição da ação
-          menuOptions[ optionName ].action = makeAttack.bind( action, maneuver );
+          menuOptions[ optionName ].action = makeAttack.bind( action, maneuver, action.committer.content.stats.effectivity.maneuvers[ rank ] );
 
           /// Havendo uma fonte de manobras, definição do texto suspenso
           if( maneuverSource ) menuOptions[ optionName ].hoverText =
@@ -296,9 +296,11 @@ Object.defineProperties( ActionsMenu, {
       return menuOptions;
 
       // Executa ação 'atacar' via uma das opções do menu
-      function makeAttack( maneuver ) {
-        // Define manobra da ação 'atacar'
-        this.maneuver = maneuver;
+      function makeAttack( maneuver, maneuverSource ) {
+        // Define ataque da ação 'atacar'
+        this.attack = {
+          maneuver: maneuver, maneuverSource: maneuverSource
+        };
 
         // Executa ação 'atacar'
         return ( this.currentExecution = this.execute() ).next();

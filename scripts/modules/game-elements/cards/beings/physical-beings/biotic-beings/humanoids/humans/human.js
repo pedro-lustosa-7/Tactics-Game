@@ -6,48 +6,34 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Human = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats } } = this,
-      { attributes } = stats;
+  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
-
-    // Atributos
-
-    /// Ajuste por nível de experiência
-    if( typeset.experience.level == 2 ) {
-      if( roleType == 'melee' ) {
-        attributes.increase( 1, 'stamina' );
-        attributes.decrease( 2, 'will' );
-      }
-      else if( roleType == 'ranged' ) {
-        attributes.decrease( 1, 'stamina' );
-        attributes.decrease( 1, 'agility' );
-      }
-      else if( roleType == 'magical' ) {
-        attributes.decrease( 2, 'stamina' );
-        attributes.decrease( 1, 'agility' );
-      }
+  /// Ajusta atributos por nível de experiência e cargo
+  if( experience.level == 2 ) {
+    if( role.type == 'melee' ) {
+      attributes.increase( 1, 'stamina' );
+      attributes.decrease( 2, 'will' );
     }
-
-    /// Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-
-    // Combatividade
-
-    /// De lutador
-
-    //// Ajuste de habilidades
-    for( let weapon of [ 'sword', 'shield' ] ) fighting.increase( 1, weapon, true );
+    else if( role.type == 'ranged' ) {
+      attributes.decrease( 1, 'stamina' );
+      attributes.decrease( 1, 'agility' );
+    }
+    else if( role.type == 'magical' ) {
+      attributes.decrease( 2, 'stamina' );
+      attributes.decrease( 1, 'agility' );
+    }
   }
+
+  /// Define valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
+
+  /// Ajusta habilidades de luta
+  for( let weapon of [ 'sword', 'shield' ] ) combativeness.fighting.increase( 1, weapon, true );
 }
 
 /// Propriedades do construtor

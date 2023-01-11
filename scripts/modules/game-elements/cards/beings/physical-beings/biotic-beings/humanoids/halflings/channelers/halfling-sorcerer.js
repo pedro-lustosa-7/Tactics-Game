@@ -100,7 +100,7 @@ export const HalflingSorcerer = function ( config = {} ) {
     }
 
     // Definição de configurações finais de canalização
-    channeling.close();
+    m.channeling.close( this );
   }
 };
 
