@@ -155,6 +155,35 @@ defineProperties: {
     /// Seções do corpo da parada de combate
     rootBody.sections = {};
 
+    /// Monta um visualizador de pontos de manobras
+    rootBody.buildPointsDisplayer = function ( pointsDisplayer ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section.pointsDisplayer == pointsDisplayer ) );
+
+      // Limpa renderização atual
+      pointsDisplayer.clear();
+
+      // Confecção da nova renderização
+
+      /// Preparação das bordas
+      pointsDisplayer.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );
+
+      /// Preparação do plano de fundo
+      pointsDisplayer.beginFill( m.data.colors.gray );
+
+      /// Renderização
+      pointsDisplayer.drawRect( 0, 0, 328, 40 );
+
+      /// Encerramento
+      pointsDisplayer.endFill();
+
+      // Inseri dados no visualizador
+      pointsDisplayer.dices.forEach( die => this.insertDie( pointsDisplayer, die ) );
+
+      // Retorna visualizador de pontos
+      return pointsDisplayer;
+    }
+
     /// Monta um dado para uma das seções do corpo da parada de combate
     rootBody.buildDie = function ( diePath, dieIconPath ) {
       // Validação
@@ -167,10 +196,10 @@ defineProperties: {
       // Redimensionamentos
 
       /// Do dado
-      die.oScaleByGreaterSize( 32 );
+      die.oScaleByGreaterSize( 25 );
 
       /// De seu ícone
-      dieIcon.oScaleByGreaterSize( 21 );
+      dieIcon.oScaleByGreaterSize( 16 );
 
       // Inserção do ícone no dado
       die.addChild( dieIcon );
@@ -180,6 +209,29 @@ defineProperties: {
 
       // Retorna dado montado
       return die;
+    }
+
+    /// Inseri dado em um visualizador de pontos
+    rootBody.insertDie = function ( pointsDisplayer, die ) {
+      // Identificadores
+      var [ paddingX, marginX ] = [ 12, 6 ],
+          dieIndex = pointsDisplayer.dices.indexOf( die );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.values( this.sections ).some( section => section.pointsDisplayer == pointsDisplayer ) );
+        m.oAssert( dieIndex > -1 );
+        m.oAssert( pointsDisplayer.dices.slice( 0, dieIndex ).every( die => pointsDisplayer.children.includes( die ) ) );
+      }
+
+      // Caso ele ainda não esteja lá, adiciona dado ao visualizador de pontos
+      if( !pointsDisplayer.children.includes( die ) ) pointsDisplayer.addChild( die );
+
+      // Posiciona dado no visualizador, segundo a posição do dado anterior a ele no arranjo de dados
+      die.position.set( paddingX + dieIndex * die.width + dieIndex * marginX, pointsDisplayer.height * .5 - die.height * .5 );
+
+      // Retorna visualizador de dados
+      return pointsDisplayer;
     }
   }
 }
