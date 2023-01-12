@@ -1,24 +1,8 @@
 {"frames": {
 
-"card-back":
-{
-	"frame": {"x":4,"y":4,"w":240,"h":336},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
-	"sourceSize": {"w":240,"h":336}
-},
-"card-front":
-{
-	"frame": {"x":248,"y":4,"w":240,"h":336},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
-	"sourceSize": {"w":240,"h":336}
-},
 "dwarf-elite-axeman":
 {
-	"frame": {"x":492,"y":4,"w":300,"h":420},
+	"frame": {"x":4,"y":4,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -26,7 +10,7 @@
 },
 "dwarf-elite-maceman":
 {
-	"frame": {"x":796,"y":4,"w":300,"h":420},
+	"frame": {"x":4,"y":428,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -34,7 +18,7 @@
 },
 "dwarf-elite-swordsman":
 {
-	"frame": {"x":1100,"y":4,"w":300,"h":420},
+	"frame": {"x":4,"y":852,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -42,7 +26,7 @@
 },
 "dwarf-regular-axeman":
 {
-	"frame": {"x":1404,"y":4,"w":300,"h":420},
+	"frame": {"x":4,"y":1276,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -50,39 +34,39 @@
 },
 "dwarf-regular-maceman":
 {
-	"frame": {"x":1708,"y":4,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":4,"y":1700,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-regular-swordsman":
 {
-	"frame": {"x":4,"y":428,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":428,"y":4,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-rookie-axeman":
 {
-	"frame": {"x":308,"y":428,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":852,"y":4,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-rookie-maceman":
 {
-	"frame": {"x":612,"y":428,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":1276,"y":4,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-rookie-swordsman":
 {
-	"frame": {"x":916,"y":428,"w":300,"h":420},
+	"frame": {"x":1700,"y":4,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -90,7 +74,7 @@
 },
 "dwarf-veteran-axeman":
 {
-	"frame": {"x":1220,"y":428,"w":300,"h":420},
+	"frame": {"x":308,"y":428,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -98,7 +82,7 @@
 },
 "dwarf-veteran-maceman":
 {
-	"frame": {"x":1524,"y":428,"w":300,"h":420},
+	"frame": {"x":308,"y":852,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -106,7 +90,7 @@
 },
 "dwarf-veteran-swordsman":
 {
-	"frame": {"x":4,"y":852,"w":300,"h":420},
+	"frame": {"x":308,"y":1276,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -114,23 +98,31 @@
 },
 "ogre-elite-axeman":
 {
-	"frame": {"x":308,"y":852,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":428,"y":1700,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "ogre-elite-maceman":
 {
-	"frame": {"x":612,"y":852,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":852,"y":308,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"ogre-elite-slingman":
+{
+	"frame": {"x":1276,"y":308,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "ogre-regular-axeman":
 {
-	"frame": {"x":916,"y":852,"w":300,"h":420},
+	"frame": {"x":1700,"y":428,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -138,7 +130,15 @@
 },
 "ogre-regular-maceman":
 {
-	"frame": {"x":1220,"y":852,"w":300,"h":420},
+	"frame": {"x":612,"y":852,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"ogre-regular-slingman":
+{
+	"frame": {"x":612,"y":1276,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -146,15 +146,23 @@
 },
 "ogre-rookie-axeman":
 {
-	"frame": {"x":1524,"y":852,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":852,"y":1700,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "ogre-rookie-maceman":
 {
-	"frame": {"x":4,"y":1276,"w":300,"h":420},
+	"frame": {"x":1276,"y":612,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"ogre-rookie-slingman":
+{
+	"frame": {"x":1700,"y":852,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -162,7 +170,7 @@
 },
 "ogre-veteran-axeman":
 {
-	"frame": {"x":308,"y":1276,"w":300,"h":420},
+	"frame": {"x":916,"y":1276,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -170,8 +178,16 @@
 },
 "ogre-veteran-maceman":
 {
-	"frame": {"x":612,"y":1276,"w":300,"h":420},
+	"frame": {"x":1220,"y":1276,"w":300,"h":420},
 	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"ogre-veteran-slingman":
+{
+	"frame": {"x":1276,"y":1700,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
@@ -183,6 +199,6 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:493653545fac9dfa83ef10368cc5f294:02c7fa50f33d34af57577b2e13cc42a2:8837bd8545112e02791de54c6ab162aa$"
+	"smartupdate": "$TexturePacker:SmartUpdate:40eca6c2d78ee256b1d1cb6cf717e241:f7af88cc61faf90837f44f5cac762569:8837bd8545112e02791de54c6ab162aa$"
 }
 }

@@ -53,27 +53,33 @@ export const CombatBreakElement = function ( config = {} ) {
         caption = elementHeading.caption = elementHeading.addChild( new PIXI.BitmapText( combatBreakTexts.caption, captionStyle ) ),
         sectionObjects = {
           attack: {
-            titleText: m.languages.keywords.getManeuver( attack.maneuver.name ),
-            dieIcon: m.assets.images.icons.dices[ attacker.content.typeset.race ],
+            titleIcon: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
+            diePath: m.assets.images.icons.dices[ attacker.content.typeset.race ],
+            dieIconPath: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
             availablePoints: attack.maneuverSource.currentPoints,
             assignedPoints: 0
           },
           defense: {
-            titleText: m.languages.keywords.getManeuver( defense?.maneuver.name ),
-            dieIcon: m.assets.images.icons.dices[ defender.content.typeset.race ],
+            titleIcon: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
+            diePath: m.assets.images.icons.dices[ defender.content.typeset.race ],
+            dieIconPath: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
             availablePoints: isDodgeDefense ? defenderAttributes.agility : defense?.maneuverSource.currentPoints ?? 0,
             assignedPoints: 0,
             isOutsideBody: !defense
           },
           attackModifiers: {
-            titleText: combatBreakTexts.attackModifiers,
-            dieIcon: m.assets.images.icons.dices[ attacker.content.typeset.race ],
+            titleIcon: m.assets.images.icons.stats.staticModifier,
+            diePath: m.assets.images.icons.dices[ attacker.content.typeset.race ],
+            startingDieIconPath: m.assets.images.icons.stats.staticModifier,
+            dieIconPath: m.assets.images.icons.maneuvers.dodge,
             availablePoints: attackerAttributes.agility,
             assignedPoints: attack.maneuver.staticModifier
           },
           defenseModifiers: {
-            titleText: combatBreakTexts.defenseModifiers,
-            dieIcon: m.assets.images.icons.dices[ defender.content.typeset.race ],
+            titleIcon: m.assets.images.icons.stats.staticModifier,
+            diePath: m.assets.images.icons.dices[ defender.content.typeset.race ],
+            startingDieIconPath: m.assets.images.icons.stats.staticModifier,
+            dieIconPath: m.assets.images.icons.maneuvers.dodge,
             availablePoints: !defense || isDodgeDefense ? 0 : defenderAttributes.agility,
             assignedPoints: defense?.maneuver.staticModifier ?? 0
           }
@@ -84,21 +90,36 @@ export const CombatBreakElement = function ( config = {} ) {
       // Identificadores
       let sectionObject = sectionObjects[ sectionName ],
           bodySection = bodySections[ sectionName ] = sectionObject.isOutsideBody ? new PIXI.Container() : elementBody.addChild( new PIXI.Container() ),
-          sectionTitle = bodySection.title = bodySection.addChild( new PIXI.BitmapText( sectionObject.titleText + ':', titleStyle ) ),
+          sectionTitle = bodySection.title = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ sectionObject.titleIcon ] ) ),
           availablePoints = bodySection.availablePoints = bodySection.addChild( new PIXI.BitmapText( sectionObject.availablePoints.toString(), bodyStyle ) ),
           assignedPoints = bodySection.assignedPoints = bodySection.addChild( new PIXI.BitmapText( sectionObject.assignedPoints.toString(), bodyStyle ) ),
           minusArrow = bodySection.minusArrow = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
-          plusArrow = bodySection.plusArrow = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+          plusArrow = bodySection.plusArrow = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
+          pointsDisplayer = bodySection.pointsDisplayer = bodySection.addChild( new PIXI.Graphics() ),
+          dices = pointsDisplayer.dices = [];
 
-      //
+      // Define os pontos mínimos e máximos que podem haver no visualizador
+      [ bodySection.minPoints, bodySection.maxPoints ] = [ Number( assignedPoints.text ), 10 ];
 
+      // Adiciona pontos iniciais ao contedor de pontos
+      for( let i = 0; i < bodySection.minPoints; i++ )
+        dices.push( pointsDisplayer.addChild( elementBody.buildDie( sectionObject.diePath, sectionObject.startingDieIconPath ?? sectionObject.dieIconPath ) ) );
 
+      // Registra propriedades pertinentes na seção criada
+      for( let key of [ 'diePath', 'dieIconPath' ] ) bodySection[ key ] == sectionObject[ key ];
     }
   }
 
   /// Formatação do elemento
   elementStyle: {
+    // Itera por seções do corpo
+    for(  let sectionName in bodySection ) {
+      // Filtra seções que não estejam inseridas no corpo
+      if( !elementBody.children.includes( bodySection[ sectionName ] ) ) continue;
 
+      // Identificadores
+      let section = bodySection[ sectionName ];
+    }
   }
 
   /// Interatividade do elemento
@@ -133,6 +154,33 @@ defineProperties: {
 
     /// Seções do corpo da parada de combate
     rootBody.sections = {};
+
+    /// Monta um dado para uma das seções do corpo da parada de combate
+    rootBody.buildDie = function ( diePath, dieIconPath ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ diePath, dieIconPath ].every( path => path && typeof path == 'string' ) );
+
+      // Identificadores
+      var die = new PIXI.Sprite( PIXI.utils.TextureCache[ diePath ] ),
+          dieIcon = die.icon = new PIXI.Sprite( PIXI.utils.TextureCache[ dieIconPath ] );
+
+      // Redimensionamentos
+
+      /// Do dado
+      die.oScaleByGreaterSize( 32 );
+
+      /// De seu ícone
+      dieIcon.oScaleByGreaterSize( 21 );
+
+      // Inserção do ícone no dado
+      die.addChild( dieIcon );
+
+      // Posicionamento do ícone do dado
+      dieIcon.position.set( die.width * .5 - dieIcon.width * .5, die.height * .5 - dieIcon.height * .5 );
+
+      // Retorna dado montado
+      return die;
+    }
   }
 }
 

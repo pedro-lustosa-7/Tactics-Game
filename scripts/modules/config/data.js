@@ -26,7 +26,8 @@ defineProperties: {
       name: 'Guilherme Menezes',
       cardImages: [
         'ogre-rookie-maceman', 'ogre-regular-maceman', 'ogre-veteran-maceman', 'ogre-elite-maceman',
-        'ogre-rookie-axeman', 'ogre-regular-axeman', 'ogre-veteran-axeman', 'ogre-elite-axeman'
+        'ogre-rookie-axeman', 'ogre-regular-axeman', 'ogre-veteran-axeman', 'ogre-elite-axeman',
+        'ogre-rookie-slingman', 'ogre-regular-slingman', 'ogre-veteran-slingman', 'ogre-elite-slingman'
       ]
     } ]
   };

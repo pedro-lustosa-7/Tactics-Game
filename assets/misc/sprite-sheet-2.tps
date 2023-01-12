@@ -80,9 +80,9 @@
         <key>maxTextureSize</key>
         <QSize>
             <key>width</key>
-            <int>2048</int>
+            <int>4096</int>
             <key>height</key>
-            <int>2048</int>
+            <int>4096</int>
         </QSize>
         <key>fixedTextureSize</key>
         <QSize>
@@ -94,7 +94,7 @@
         <key>algorithmSettings</key>
         <struct type="AlgorithmSettings">
             <key>algorithm</key>
-            <enum type="AlgorithmSettings::AlgorithmId">Basic</enum>
+            <enum type="AlgorithmSettings::AlgorithmId">MaxRects</enum>
             <key>freeSizeMode</key>
             <enum type="AlgorithmSettings::AlgorithmFreeSizeMode">Best</enum>
             <key>sizeConstraints</key>
@@ -173,22 +173,6 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">../images/source/cards/card-back.png</key>
-            <key type="filename">../images/source/cards/card-front.jpg</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>60,84,120,168</rect>
-                <key>scale9Paddings</key>
-                <rect>60,84,120,168</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-swordsman.png</key>
@@ -203,12 +187,16 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-elite-slingman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-regular-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-regular-slingman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-rookie-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-rookie-slingman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-veteran-slingman.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0,0</point_f>
@@ -230,8 +218,6 @@
             <struct type="SpriteSheet">
                 <key>files</key>
                 <array>
-                    <filename>../images/source/cards/card-front.jpg</filename>
-                    <filename>../images/source/cards/card-back.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-elite-axeman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-elite-maceman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-elite-swordsman.png</filename>
@@ -252,6 +238,10 @@
                     <filename>../images/source/cards/ogres/ogre-regular-maceman.png</filename>
                     <filename>../images/source/cards/ogres/ogre-rookie-maceman.png</filename>
                     <filename>../images/source/cards/ogres/ogre-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-elite-slingman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-regular-slingman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-veteran-slingman.png</filename>
                 </array>
             </struct>
         </map>

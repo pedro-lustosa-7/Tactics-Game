@@ -94,7 +94,7 @@
         <key>algorithmSettings</key>
         <struct type="AlgorithmSettings">
             <key>algorithm</key>
-            <enum type="AlgorithmSettings::AlgorithmId">Basic</enum>
+            <enum type="AlgorithmSettings::AlgorithmId">MaxRects</enum>
             <key>freeSizeMode</key>
             <enum type="AlgorithmSettings::AlgorithmFreeSizeMode">Best</enum>
             <key>sizeConstraints</key>
@@ -220,6 +220,22 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/cards/card-back.png</key>
+            <key type="filename">../images/source/cards/card-front.jpg</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0,0</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>60,84,120,168</rect>
+                <key>scale9Paddings</key>
+                <rect>60,84,120,168</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
         </map>
         <key>fileLists</key>
         <map type="SpriteSheetMap">
@@ -232,6 +248,8 @@
                     <filename>../images/source/backgrounds/the-pool.jpg</filename>
                     <filename>../images/source/backgrounds/card-slots-body.jpg</filename>
                     <filename>../images/source/backgrounds/engagement-zone.png</filename>
+                    <filename>../images/source/cards/card-back.png</filename>
+                    <filename>../images/source/cards/card-front.jpg</filename>
                 </array>
             </struct>
         </map>

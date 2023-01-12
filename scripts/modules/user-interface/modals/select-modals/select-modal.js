@@ -74,7 +74,7 @@ export const SelectModal = function ( config = {} ) {
       button.draw( m.data.colors.darkBlue, largestTextWidth );
 
       // Centraliza texto do botão
-      button.bitmap.x = button.width / 2 - button.bitmap.width / 2;
+      button.bitmap.x = button.width * .5 - button.bitmap.width * .5;
     }
 
     // Posiciona horizontalmente o contedor de botões

@@ -115,9 +115,7 @@ import * as m from '../../../../modules.js';
     // Para paradas de combate
     components.combatBreak = function () {
       return {
-        caption: 'Combat Break',
-        attackModifiers: 'Attack Modifiers',
-        defenseModifiers: 'Defense Modifiers'
+        caption: 'Combat Break'
       };
     }
 
