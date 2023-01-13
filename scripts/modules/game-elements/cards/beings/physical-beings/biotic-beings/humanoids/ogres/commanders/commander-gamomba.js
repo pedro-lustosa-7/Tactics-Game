@@ -8,66 +8,64 @@ export const CommanderGamomba = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderGamomba.init( this );
 
+  // Identificadores
+  var { command, combativeness: { fighting } } = this.content.stats;
+
   // Superconstrutor
   m.Ogre.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command,
-        fighting = this.content.stats.combativeness.fighting;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 6, max: 9 },
-        race: {
-          halfling: { min: 3, max: 6 },
-          goblin: { min: 3, max: 6 }
-        },
-        roleType: {
-          melee: { min: 2, max: 6 },
-          ranged: { max: 3 },
-          magical: { max: 3 }
-        },
-        experienceLevel: {
-          1: { max: 7 },
-          2: { min: 2, max: 9 },
-          3: { max: 7 },
-          4: { max: 7 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 6, max: 9 },
+      race: {
+        halfling: { min: 3, max: 6 },
+        goblin: { min: 3, max: 6 }
       },
-      item: {
-        total: { max: 20 },
-        grade: {
-          ordinary: { max: 20 },
-          artifact: { max: 20 }
-        }
+      roleType: {
+        melee: { min: 2, max: 6 },
+        ranged: { max: 3 },
+        magical: { max: 3 }
       },
-      spell: {
-        total: { max: 20 }
+      experienceLevel: {
+        1: { max: 7 },
+        2: { min: 2, max: 9 },
+        3: { max: 7 },
+        4: { max: 7 }
       }
-    } );
+    },
+    item: {
+      total: { max: 20 },
+      grade: {
+        ordinary: { max: 20 },
+        artifact: { max: 20 }
+      }
+    },
+    spell: {
+      total: { max: 20 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 3500, sideDeck: 1160
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 3500, sideDeck: 1160
+  } );
 
-    // De lutador
+  /// Habilidades de luta
 
-    /// Habilidades
-    fighting.increase( 4, 'axe' );
+  //// Machados
+  fighting.increase( 4, 'axe' );
 
-    /// Armas
-    this.equip( new m.WeaponBardiche( { size: 'large' } ) );
-  }
-};
+  /// Equipamentos
+
+  //// Bardiche
+  this.equip( new m.WeaponBardiche( { size: 'large' } ) );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson( { size: 'large' } ) );
+}
 
 /// Propriedades do construtor
 defineProperties: {

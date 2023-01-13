@@ -8,82 +8,87 @@ export const CommanderGaspar = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderGaspar.init( this );
 
+  // Identificadores
+  var commander = this,
+      { command, combativeness: { fighting } } = this.content.stats;
+
   // Superconstrutor
   m.Human.call( this, config );
 
-  // Testes de estatísticas
-  stats: {
-    let commander = this,
-        command = this.content.stats.command,
-        fighting = this.content.stats.combativeness.fighting;
+  // Configurações pós-superconstrutor
 
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 8, max: 10, constraint: {
-          check: ( ...cards ) => cards.every( card =>
-            card.content.typeset.experience.level != 4 ||
-            ( card.content.typeset.race == 'dwarf' && card.content.typeset.role.type == 'melee' && ( !card.deck || !commander.deck?.cards.some(
-              deckCard => deckCard != card && deckCard.content.typeset.race == 'dwarf' && deckCard.content.typeset.experience.level == 4
-            ) ) ) ||
-            ( card.content.typeset.race == 'elf' && card.content.typeset.role.type == 'magical' && ( !card.deck || !commander.deck?.cards.some(
-              deckCard => deckCard != card && deckCard.content.typeset.race == 'elf' && deckCard.content.typeset.experience.level == 4
-            ) ) )
-          )
-        } },
-        race: {
-          human: { min: 1, max: 3 },
-          elf: { min: 2, max: 4 },
-          dwarf: { min: 2, max: 4 }
-        },
-        roleType: {
-          melee: { min: 2, max: 4 },
-          ranged: { min: 1, max: 4 },
-          magical: { min: 2, max: 4 }
-        },
-        experienceLevel: {
-          1: { max: 8 },
-          2: { max: 8 },
-          3: { max: 8 },
-          4: { min: 2, max: 2 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 8, max: 10, constraint: {
+        check: ( ...cards ) => cards.every( card =>
+          card.content.typeset.experience.level != 4 ||
+          ( card.content.typeset.race == 'dwarf' && card.content.typeset.role.type == 'melee' && ( !card.deck || !commander.deck?.cards.some(
+            deckCard => deckCard != card && deckCard.content.typeset.race == 'dwarf' && deckCard.content.typeset.experience.level == 4
+          ) ) ) ||
+          ( card.content.typeset.race == 'elf' && card.content.typeset.role.type == 'magical' && ( !card.deck || !commander.deck?.cards.some(
+            deckCard => deckCard != card && deckCard.content.typeset.race == 'elf' && deckCard.content.typeset.experience.level == 4
+          ) ) )
+        )
+      } },
+      race: {
+        human: { min: 1, max: 3 },
+        elf: { min: 2, max: 4 },
+        dwarf: { min: 2, max: 4 }
       },
-      item: {
-        total: { min: 4, max: 17 },
-        grade: {
-          ordinary: { max: 17 },
-          masterpiece: { max: 17 },
-          artifact: { max: 17 },
-          relic: { max: 2 }
-        }
+      roleType: {
+        melee: { min: 2, max: 4 },
+        ranged: { min: 1, max: 4 },
+        magical: { min: 2, max: 4 }
       },
-      spell: {
-        total: { min: 4, max: 17 }
+      experienceLevel: {
+        1: { max: 8 },
+        2: { max: 8 },
+        3: { max: 8 },
+        4: { min: 2, max: 2 }
       }
-    } );
+    },
+    item: {
+      total: { min: 4, max: 17 },
+      grade: {
+        ordinary: { max: 17 },
+        masterpiece: { max: 17 },
+        artifact: { max: 17 },
+        relic: { max: 2 }
+      }
+    },
+    spell: {
+      total: { min: 4, max: 17 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 3000, sideDeck: 1000
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 3000, sideDeck: 1000
+  } );
 
-    // De lutador
+  /// Habilidades de luta
 
-    /// Habilidades
-    fighting.increase( 6, 'bow' );
-    fighting.increase( 4, 'sword' );
+  //// Arcos
+  fighting.increase( 6, 'bow' );
 
-    /// Armas
-    this.equip( new m.WeaponLongbow( { grade: 'masterpiece' } ) );
-    this.equip( new m.WeaponBastardSword() );
+  //// Espadas
+  fighting.increase( 4, 'sword' );
 
-    /// Trajes
-    this.equip( new m.GarmentPlateArmor() );
-    this.equip( new m.GarmentGambeson() );
-  }
-};
+  /// Equipamentos
+
+  //// Arco longo
+  this.equip( new m.WeaponLongbow( { grade: 'masterpiece' } ) );
+
+  //// Espada bastarda
+  this.equip( new m.WeaponBastardSword() );
+
+  //// Armadura de placas
+  this.equip( new m.GarmentPlateArmor() );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson() );
+}
 
 /// Propriedades do construtor
 defineProperties: {

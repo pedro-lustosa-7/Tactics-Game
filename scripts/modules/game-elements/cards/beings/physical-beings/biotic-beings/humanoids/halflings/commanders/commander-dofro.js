@@ -8,84 +8,85 @@ export const CommanderDofro = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderDofro.init( this );
 
+  // Identificadores
+  var { command, combativeness: { fighting } } = this.content.stats;
+
   // Superconstrutor
   m.Halfling.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command,
-        fighting = this.content.stats.combativeness.fighting;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 8, max: 8, constraint: {
-          check: ( ...cards ) => cards.every( card =>
-            ( card.content.typeset.race != 'halfling' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
-          )
-        } },
-        race: {
-          human: { max: 1 },
-          orc: { max: 1 },
-          elf: { max: 1 },
-          dwarf: { max: 1 },
-          halfling: { min: 3, max: 3 },
-          gnome: { max: 1 },
-          goblin: { max: 1 },
-          ogre: { max: 1 }
-        },
-        roleType: {
-          melee: { min: 2, max: 4 },
-          ranged: { min: 1, max: 3 },
-          magical: { min: 1, max: 3 }
-        },
-        experienceLevel: {
-          1: { max: 7 },
-          2: { max: 7 },
-          3: { max: 3 },
-          4: { min: 1, max: 1 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 8, max: 8, constraint: {
+        check: ( ...cards ) => cards.every( card =>
+          ( card.content.typeset.race != 'halfling' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
+        )
+      } },
+      race: {
+        human: { max: 1 },
+        orc: { max: 1 },
+        elf: { max: 1 },
+        dwarf: { max: 1 },
+        halfling: { min: 3, max: 3 },
+        gnome: { max: 1 },
+        goblin: { max: 1 },
+        ogre: { max: 1 }
       },
-      item: {
-        total: { min: 5, max: 21 },
-        grade: {
-          ordinary: { max: 21 },
-          masterpiece: { max: 21 },
-          artifact: { max: 21 },
-          relic: { min: 1, max: 1 }
-        }
+      roleType: {
+        melee: { min: 2, max: 4 },
+        ranged: { min: 1, max: 3 },
+        magical: { min: 1, max: 3 }
       },
-      spell: {
-        total: { max: 16 }
+      experienceLevel: {
+        1: { max: 7 },
+        2: { max: 7 },
+        3: { max: 3 },
+        4: { min: 1, max: 1 }
       }
-    } );
+    },
+    item: {
+      total: { min: 5, max: 21 },
+      grade: {
+        ordinary: { max: 21 },
+        masterpiece: { max: 21 },
+        artifact: { max: 21 },
+        relic: { min: 1, max: 1 }
+      }
+    },
+    spell: {
+      total: { max: 16 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 2750, sideDeck: 920
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 2750, sideDeck: 920
+  } );
 
-    // De lutador
+  /// Habilidades de luta
 
-    /// Habilidades
-    fighting.increase( 2, 'sword' );
-    fighting.increase( 1, 'crossbow' );
+  //// Espadas
+  fighting.increase( 2, 'sword' );
 
-    /// Armas
-    this.equip( new m.WeaponLongsword( { size: 'small' } ) );
-    this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+  //// Bestas
+  fighting.increase( 1, 'crossbow' );
 
-    /// Trajes
-    this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-    this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-  }
-};
+  /// Equipamentos
+
+  //// Espada bastarda
+  this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
+
+  //// Besta
+  this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+  //// Brigantina
+  this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+}
 
 /// Propriedades do construtor
 defineProperties: {

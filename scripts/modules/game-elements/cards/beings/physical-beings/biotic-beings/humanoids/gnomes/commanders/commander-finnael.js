@@ -8,73 +8,72 @@ export const CommanderFinnael = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderFinnael.init( this );
 
+  // Identificadores
+  var { command, combativeness: { fighting } } = this.content.stats;
+
   // Superconstrutor
   m.Gnome.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command,
-        fighting = this.content.stats.combativeness.fighting;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 7, max: 9 },
-        race: {
-          dwarf: { min: 4, max: 6 },
-          gnome: { min: 3, max: 5 }
-        },
-        roleType: {
-          melee: { min: 2, max: 4 },
-          ranged: { min: 0, max: 2 },
-          magical: { min: 2, max: 4 }
-        },
-        experienceLevel: {
-          1: { max: 9 },
-          2: { max: 9 },
-          3: { max: 9 },
-          4: { max: 9 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 7, max: 9 },
+      race: {
+        dwarf: { min: 4, max: 6 },
+        gnome: { min: 3, max: 5 }
       },
-      item: {
-        total: { min: 10, max: 12 },
-        grade: {
-          ordinary: { max: 12 },
-          masterpiece: { max: 12 },
-          artifact: { max: 12 },
-          relic: { min: 0, max: 2 }
-        }
+      roleType: {
+        melee: { min: 2, max: 4 },
+        ranged: { min: 0, max: 2 },
+        magical: { min: 2, max: 4 }
       },
-      spell: {
-        total: { min: 10, max: 12 }
+      experienceLevel: {
+        1: { max: 9 },
+        2: { max: 9 },
+        3: { max: 9 },
+        4: { max: 9 }
       }
-    } );
+    },
+    item: {
+      total: { min: 10, max: 12 },
+      grade: {
+        ordinary: { max: 12 },
+        masterpiece: { max: 12 },
+        artifact: { max: 12 },
+        relic: { min: 0, max: 2 }
+      }
+    },
+    spell: {
+      total: { min: 10, max: 12 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 3250, sideDeck: 1080
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 3250, sideDeck: 1080
+  } );
 
-    // De lutador
+  /// Habilidades de luta
 
-    /// Habilidades
-    fighting.increase( 3, 'crossbow' );
-    fighting.increase( 1, 'sword' );
+  //// Bestas
+  fighting.increase( 3, 'crossbow' );
 
-    /// Armas
-    this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
-    this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+  //// Espadas
+  fighting.increase( 1, 'sword' );
 
-    /// Trajes
-    this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-  }
-};
+  /// Equipamentos
+
+  //// Besta
+  this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+  //// Alfange
+  this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+}
 
 /// Propriedades do construtor
 defineProperties: {

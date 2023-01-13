@@ -8,61 +8,57 @@ export const CommanderDummyCommander = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderDummyCommander.init( this );
 
+  // Identificadores
+  var { command } = this.content.stats;
+
   // Superconstrutor
   m.Human.call( this, config );
 
-  // Testes de estatísticas
-  stats: {
-    let command = this.content.stats.command;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { max: Infinity },
-        race: {
-          human: { max: Infinity },
-          orc: { max: Infinity },
-          elf: { max: Infinity },
-          dwarf: { max: Infinity },
-          halfling: { max: Infinity },
-          gnome: { max: Infinity },
-          goblin: { max: Infinity },
-          ogre: { max: Infinity }
-        },
-        roleType: {
-          melee: { max: Infinity },
-          ranged: { max: Infinity },
-          magical: { max: Infinity }
-        },
-        experienceLevel: {
-          1: { max: Infinity },
-          2: { max: Infinity },
-          3: { max: Infinity },
-          4: { max: Infinity }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { max: Infinity },
+      race: {
+        human: { max: Infinity },
+        orc: { max: Infinity },
+        elf: { max: Infinity },
+        dwarf: { max: Infinity },
+        halfling: { max: Infinity },
+        gnome: { max: Infinity },
+        goblin: { max: Infinity },
+        ogre: { max: Infinity }
       },
-      item: {
-        total: { max: Infinity },
-        grade: {
-          ordinary: { max: Infinity },
-          masterpiece: { max: Infinity },
-          artifact: { max: Infinity },
-          relic: { max: Infinity }
-        }
+      roleType: {
+        melee: { max: Infinity },
+        ranged: { max: Infinity },
+        magical: { max: Infinity }
       },
-      spell: {
-        total: { max: Infinity }
+      experienceLevel: {
+        1: { max: Infinity },
+        2: { max: Infinity },
+        3: { max: Infinity },
+        4: { max: Infinity }
       }
-    } );
+    },
+    item: {
+      total: { max: Infinity },
+      grade: {
+        ordinary: { max: Infinity },
+        masterpiece: { max: Infinity },
+        artifact: { max: Infinity },
+        relic: { max: Infinity }
+      }
+    },
+    spell: {
+      total: { max: Infinity }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 3000, sideDeck: 1000
-    } );
-  }
-};
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 3000, sideDeck: 1000
+  } );
+}
 
 /// Propriedades do construtor
 defineProperties: {

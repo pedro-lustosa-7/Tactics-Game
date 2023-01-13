@@ -8,62 +8,56 @@ export const CommanderTheMagnate = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderTheMagnate.init( this );
 
+  // Identificadores
+  var { command } = this.content.stats;
+
   // Superconstrutor
   m.Dwarf.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 5, max: 10 },
-        race: {
-          human: { max: 2 },
-          dwarf: { max: 4 },
-          halfling: { max: 2 },
-          gnome: { max: 2 },
-          goblin: { max: 2 },
-          ogre: { max: 1 }
-        },
-        roleType: {
-          melee: { min: 2, max: 6 },
-          ranged: { max: 4 },
-          magical: { max: 4 }
-        },
-        experienceLevel: {
-          2: { max: 3 },
-          3: { max: 10 },
-          4: { max: 10 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 5, max: 10 },
+      race: {
+        human: { max: 2 },
+        dwarf: { max: 4 },
+        halfling: { max: 2 },
+        gnome: { max: 2 },
+        goblin: { max: 2 },
+        ogre: { max: 1 }
       },
-      item: {
-        total: { min: 6, max: 24 },
-        grade: {
-          ordinary: { max: 24 },
-          masterpiece: { max: 24 },
-          artifact: { max: 24 },
-          relic: { max: 2 }
-        }
+      roleType: {
+        melee: { min: 2, max: 6 },
+        ranged: { max: 4 },
+        magical: { max: 4 }
       },
-      spell: {
-        total: { max: 18 }
+      experienceLevel: {
+        2: { max: 3 },
+        3: { max: 10 },
+        4: { max: 10 }
       }
-    } );
+    },
+    item: {
+      total: { min: 6, max: 24 },
+      grade: {
+        ordinary: { max: 24 },
+        masterpiece: { max: 24 },
+        artifact: { max: 24 },
+        relic: { max: 2 }
+      }
+    },
+    spell: {
+      total: { max: 18 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 4500, sideDeck: 0
-    } );
-  }
-};
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 4500, sideDeck: 0
+  } );
+}
 
 /// Propriedades do construtor
 defineProperties: {

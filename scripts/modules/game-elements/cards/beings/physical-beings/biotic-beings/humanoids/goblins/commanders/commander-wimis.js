@@ -8,80 +8,78 @@ export const CommanderWimis = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderWimis.init( this );
 
+  // Identificadores
+  var { command, combativeness: { fighting, channeling, channeling: { paths } } } = this.content.stats;
+
   // Superconstrutor
   m.Goblin.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command,
-        { fighting, channeling } = this.content.stats.combativeness,
-        { paths } = channeling;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 7, max: 10, constraint: {
-          check: ( ...cards ) => cards.every( card =>
-            ( card.content.typeset.race == 'orc' ? [ 2, 3 ] : [ 1, 2 ] ).includes( card.content.typeset.experience.level )
-          )
-        } },
-        race: {
-          human: { max: 2 },
-          orc: { min: 3, max: 4 },
-          elf: { max: 2 },
-          halfling: { max: 2 },
-          ogre: { max: 1 }
-        },
-        roleType: {
-          melee: { min: 3, max: 6 },
-          ranged: { max: 3 },
-          magical: { max: 3 }
-        },
-        experienceLevel: {
-          1: { min: 3, max: 7 },
-          2: { max: 7 },
-          3: { max: 4 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 7, max: 10, constraint: {
+        check: ( ...cards ) => cards.every( card =>
+          ( card.content.typeset.race == 'orc' ? [ 2, 3 ] : [ 1, 2 ] ).includes( card.content.typeset.experience.level )
+        )
+      } },
+      race: {
+        human: { max: 2 },
+        orc: { min: 3, max: 4 },
+        elf: { max: 2 },
+        halfling: { max: 2 },
+        ogre: { max: 1 }
       },
-      item: {
-        total: { max: 18 },
-        grade: {
-          ordinary: { max: 18 },
-          masterpiece: { max: 18 },
-          artifact: { max: 6 }
-        }
+      roleType: {
+        melee: { min: 3, max: 6 },
+        ranged: { max: 3 },
+        magical: { max: 3 }
       },
-      spell: {
-        total: { min: 4, max: 22 }
+      experienceLevel: {
+        1: { min: 3, max: 7 },
+        2: { max: 7 },
+        3: { max: 4 }
       }
-    } );
+    },
+    item: {
+      total: { max: 18 },
+      grade: {
+        ordinary: { max: 18 },
+        masterpiece: { max: 18 },
+        artifact: { max: 6 }
+      }
+    },
+    spell: {
+      total: { min: 4, max: 22 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 2500, sideDeck: 840
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 2500, sideDeck: 840
+  } );
 
-    // De lutador
+  /// Habilidades de luta
 
-    /// Habilidades
-    fighting.increase( 2, 'sword' );
+  //// Espadas
+  fighting.increase( 2, 'sword' );
 
-    /// Armas
-    this.equip( new m.WeaponGladius( { size: 'small' } ) );
+  /// Equipamentos
 
-    // De canalizador
-    paths.powth.skill = 3;
-    [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
+  //// Gládio
+  this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
-    // Definição de configurações finais de canalização
-    m.channeling.close( this );
-  }
+  /// Habilidades de canalização
+
+  //// Powth
+  paths.powth.skill = 3;
+
+  //// Voth
+  [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
+
+  /// Definição de configurações finais de canalização
+  m.channeling.close( this );
 };
 
 /// Propriedades do construtor

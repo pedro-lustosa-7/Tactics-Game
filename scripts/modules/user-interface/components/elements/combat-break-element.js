@@ -222,6 +222,9 @@ export const CombatBreakElement = function ( config = {} ) {
 
       /// Evento para adicionar pontos a uma seção, e emitir som de clique segundo seu sucesso
       plusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.addNewDie( section ) ? 'click-next' : 'click-deny' ].play() );
+
+      /// Evento para remover pontos de uma seção, e emitir som de clique segundo seu sucesso
+      minusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.removeDie( section ) ? 'click-previous' : 'click-deny' ].play() );
     }
   }
 }
@@ -252,6 +255,39 @@ defineProperties: {
 
     /// Dados de estilo
     rootBody.styleData = {};
+
+    /// Adiciona um novo dado a um visualizador de dados
+    rootBody.addNewDie = function ( bodySection ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+
+      // Identificadores
+      var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
+          { dices } = pointsDisplayer;
+
+      // Não executa função caso quantidade máxima de dados esteja presente
+      if( dices.length >= bodySection.maxPoints ) return false;
+
+      // Não executa função caso não haja mais pontos a serem adicionados
+      if( !Number( availablePoints.text ) ) return false;
+
+      // Gera novo dado, e o adiciona ao arranjo de dados
+      dices.push( this.buildDie( bodySection.diePath, bodySection.dieIconPath ) );
+
+      // Adiciona novo dado ao visualizador de dados
+      this.insertDie( pointsDisplayer, dices.oCycle( -1 ) );
+
+      // Atualiza textos sobre dados
+
+      /// De dados disponíveis
+      availablePoints.text = Number( availablePoints.text ) - 1;
+
+      /// De dados atribuídos
+      assignedPoints.text = Number( assignedPoints.text ) + 1;
+
+      // Retorna seção
+      return bodySection;
+    }
 
     /// Monta um visualizador de pontos de manobras
     rootBody.buildPointsDisplayer = function ( pointsDisplayer ) {
@@ -313,39 +349,6 @@ defineProperties: {
       return dieContainer;
     }
 
-    /// Adiciona um novo dado a um visualizador de dados
-    rootBody.addNewDie = function ( bodySection ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
-
-      // Identificadores
-      var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
-          { dices } = pointsDisplayer;
-
-      // Não executa função caso quantidade máxima de dados esteja presente
-      if( dices.length >= bodySection.maxPoints ) return false;
-
-      // Não executa função caso não haja mais pontos a serem adicionados
-      if( !Number( availablePoints.text ) ) return false;
-
-      // Gera novo dado, e o adiciona ao arranjo de dados
-      dices.push( this.buildDie( bodySection.diePath, bodySection.dieIconPath ) );
-
-      // Adiciona novo dado ao visualizador de dados
-      this.insertDie( pointsDisplayer, dices.oCycle( -1 ) );
-
-      // Atualiza textos sobre dados
-
-      /// De dados disponíveis
-      availablePoints.text = Number( availablePoints.text ) - 1;
-
-      /// De dados atribuídos
-      assignedPoints.text = Number( assignedPoints.text ) + 1;
-
-      // Retorna seção
-      return bodySection;
-    }
-
     /// Inseri dado em um visualizador de pontos
     rootBody.insertDie = function ( pointsDisplayer, die ) {
       // Identificadores
@@ -367,6 +370,36 @@ defineProperties: {
 
       // Retorna visualizador de dados
       return pointsDisplayer;
+    }
+
+    /// Remove último dado de um visualizador de pontos
+    rootBody.removeDie = function ( bodySection ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+
+      // Identificadores
+      var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
+          { dices } = pointsDisplayer;
+
+      // Não executa função caso quantidade mínima de dados esteja presente
+      if( dices.length <= bodySection.minPoints ) return false;
+
+      // Não executa função caso não haja mais pontos a serem removidos
+      if( !Number( assignedPoints.text ) ) return false;
+
+      // Remoção do dado
+      pointsDisplayer.removeChild( dices.pop() ).destroy( { children: true } );
+
+      // Atualiza textos sobre dados
+
+      /// De dados disponíveis
+      availablePoints.text = Number( availablePoints.text ) + 1;
+
+      /// De dados atribuídos
+      assignedPoints.text = Number( assignedPoints.text ) - 1;
+
+      // Retorna seção
+      return bodySection;
     }
 
     // Atribuição de propriedades de 'body.styleData'

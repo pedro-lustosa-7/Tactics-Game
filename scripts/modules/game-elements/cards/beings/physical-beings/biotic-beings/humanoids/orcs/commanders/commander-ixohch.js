@@ -8,78 +8,74 @@ export const CommanderIxohch = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderIxohch.init( this );
 
+  // Identificadores
+  var { command, combativeness: { fighting, channeling, channeling: { paths } } } = this.content.stats;
+
   // Superconstrutor
   m.Orc.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command,
-        { fighting, channeling } = this.content.stats.combativeness,
-        { paths } = channeling;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 9, max: 11, constraint: {
-          check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' )
-        } },
-        race: {
-          orc: { min: 4, max: 8 },
-          goblin: { min: 2, max: 4 },
-          ogre: { min: 1, max: 3 }
-        },
-        roleType: {
-          melee: { min: 4, max: 8 },
-          ranged: { max: 4 },
-          magical: { min: 2, max: 4 }
-        },
-        experienceLevel: {
-          1: { max: 11 },
-          2: { max: 11 },
-          3: { max: 11 },
-          4: { max: 6 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 9, max: 11, constraint: {
+        check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' )
+      } },
+      race: {
+        orc: { min: 4, max: 8 },
+        goblin: { min: 2, max: 4 },
+        ogre: { min: 1, max: 3 }
       },
-      item: {
-        total: { max: 6 },
-        grade: {
-          ordinary: { max: 6 },
-          masterpiece: { max: 6 },
-          artifact: { max: 2 },
-          relic: { max: 1 }
-        }
+      roleType: {
+        melee: { min: 4, max: 8 },
+        ranged: { max: 4 },
+        magical: { min: 2, max: 4 }
       },
-      spell: {
-        total: { min: 12, max: 20 }
+      experienceLevel: {
+        1: { max: 11 },
+        2: { max: 11 },
+        3: { max: 11 },
+        4: { max: 6 }
       }
-    } );
+    },
+    item: {
+      total: { max: 6 },
+      grade: {
+        ordinary: { max: 6 },
+        masterpiece: { max: 6 },
+        artifact: { max: 2 },
+        relic: { max: 1 }
+      }
+    },
+    spell: {
+      total: { min: 12, max: 20 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 3000, sideDeck: 1000
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 3000, sideDeck: 1000
+  } );
 
-    // De lutador
+  /// Habilidades de luta
 
-    /// Habilidades
-    fighting.increase( 4, 'axe' );
+  //// Machados
+  fighting.increase( 4, 'axe' );
 
-    /// Armas
-    this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+  /// Equipamentos
 
-    // De canalizador
-    [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
+  //// Machado de guerra
+  this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
 
-    // Definição de configurações finais de canalização
-    m.channeling.close( this );
-  }
-};
+  /// Habilidades de canalização
+
+  //// Faoth
+  [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
+
+  /// Definição de configurações finais de canalização
+  m.channeling.close( this );
+}
 
 /// Propriedades do construtor
 defineProperties: {

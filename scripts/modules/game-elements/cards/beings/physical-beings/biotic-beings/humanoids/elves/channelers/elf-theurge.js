@@ -9,121 +9,157 @@ export const ElfTheurge = function ( config = {} ) {
   ElfTheurge.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'novice';
-          case 2:
-            return 'disciple';
-          case 3:
-            return 'adept';
-          case 4:
-            return 'master';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting, channeling, channeling: { paths } } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'novice';
+      case 2:
+        return 'disciple';
+      case 3:
+        return 'adept';
+      case 4:
+        return 'master';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Elf.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting,
-        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
+      /// Espadas
+      fighting.increase( 1, 'sword' );
 
-    // De lutador e canalizador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 1, 'sword' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponFalchion() );
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
 
-        // Canalização
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
-        paths.powth.skill = 1;
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 1, 'sword' );
+      // Habilidades de canalização
 
-        // Armas
-        this.equip( new m.WeaponFalchion() );
+      /// Enoth
+      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+      /// Powth
+      paths.powth.skill = 1;
 
-        // Canalização
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
-        paths.powth.skill = 2;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 2, 'sword' );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Armas
-        this.equip( new m.WeaponFalchion() );
-        this.equip( new m.WeaponFalchion() );
+      /// Espadas
+      fighting.increase( 1, 'sword' );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+      // Equipamentos
 
-        // Canalização
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
-        paths.powth.skill = 3;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 2, 'sword' );
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
 
-        // Armas
-        this.equip( new m.WeaponFalchion( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponFalchion( { grade: 'masterpiece' } ) );
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+      // Habilidades de canalização
 
-        // Canalização
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
-        paths.powth.skill = 4;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
-    }
+      /// Enoth
+      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
 
-    // Definição de configurações finais de canalização
-    m.channeling.close( this );
+      /// Powth
+      paths.powth.skill = 2;
+
+      /// Voth
+      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
+
+      /// Espadas
+      fighting.increase( 2, 'sword' );
+
+      // Equipamentos
+
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
+
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      // Habilidades de canalização
+
+      /// Enoth
+      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+
+      /// Powth
+      paths.powth.skill = 3;
+
+      /// Voth
+      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Espadas
+      fighting.increase( 2, 'sword' );
+
+      // Equipamentos
+
+      /// Alfange
+      this.equip( new m.WeaponFalchion( { grade: 'masterpiece' } ) );
+
+      /// Alfange
+      this.equip( new m.WeaponFalchion( { grade: 'masterpiece' } ) );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      // Habilidades de canalização
+
+      /// Enoth
+      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+
+      /// Powth
+      paths.powth.skill = 4;
+
+      /// Voth
+      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
   }
-};
+
+  /// Definição de configurações finais de canalização
+  m.channeling.close( this );
+}
 
 /// Propriedades do construtor
 defineProperties: {

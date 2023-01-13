@@ -8,58 +8,54 @@ export const CommanderNathera = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderNathera.init( this );
 
+  // Identificadores
+  var { command, combativeness: { channeling, channeling: { paths } } } = this.content.stats;
+
   // Superconstrutor
   m.Elf.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let command = this.content.stats.command,
-        { channeling } = this.content.stats.combativeness,
-        { paths } = channeling;
-
-    // De comandante
-
-    /// Escopos do comando
-    command.setScopes( {
-      creature: {
-        total: { min: 5, max: 8 },
-        race: {
-          elf: { min: 5, max: 8 },
-        },
-        roleType: {
-          melee: { min: 1, max: 4 },
-          ranged: { max: 3 },
-          magical: { min: 2, max: 5 }
-        },
-        experienceLevel: {
-          1: { max: 8 },
-          2: { max: 8 },
-          3: { max: 8 },
-          4: { max: 7 }
-        }
+  /// Escopos do comando
+  command.setScopes( {
+    creature: {
+      total: { min: 5, max: 8 },
+      race: {
+        elf: { min: 5, max: 8 },
       },
-      spell: {
-        total: { min: 6, max: 24 }
+      roleType: {
+        melee: { min: 1, max: 4 },
+        ranged: { max: 3 },
+        magical: { min: 2, max: 5 }
+      },
+      experienceLevel: {
+        1: { max: 8 },
+        2: { max: 8 },
+        3: { max: 8 },
+        4: { max: 7 }
       }
-    } );
+    },
+    spell: {
+      total: { min: 6, max: 24 }
+    }
+  } );
 
-    /// Moedas disponíveis
-    Object.assign( command.availableCoins, {
-      mainDeck: 2500, sideDeck: 840
-    } );
+  /// Moedas disponíveis
+  Object.assign( command.availableCoins, {
+    mainDeck: 2500, sideDeck: 840
+  } );
 
-    // De canalizador
-    [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 5 ];
-    [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
+  /// Habilidades de canalização
 
-    // Definição de configurações finais de canalização
-    m.channeling.close( this );
-  }
-};
+  //// Enoth
+  [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 5 ];
+
+  //// Voth
+  [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
+
+  /// Definição de configurações finais de canalização
+  m.channeling.close( this );
+}
 
 /// Propriedades do construtor
 defineProperties: {
