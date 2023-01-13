@@ -26,14 +26,22 @@ export const GameModal = function ( config = {} ) {
   /// Atribuição do nome da modal
   if( name ) this.name = name.endsWith( '-modal' ) ? name : name + '-modal';
 
-  /// Atribuição do texto de bitmap, se existente
-  if( modalText )
+  /// Para caso tenha sido passado um conteúdo textual
+  if( modalText ) {
+    // Atribuição do texto de bitmap
     this.content.body = new PIXI.BitmapText(
       modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, align: 'center', maxWidth: contentWidth }
     );
+  }
 
-  /// Atribuição do componente, se existente
-  if( modalComponent ) this.content.body = modalComponent;
+  /// Para caso tenha sido passado um componente
+  else if( modalComponent ) {
+    // Atribuição do componente
+    this.content.body = modalComponent;
+
+    // Caso largura do componente seja maior que largura passada para o conteúdo da modal, ajusta esta para que equivala àquela
+    contentWidth = Math.max( contentWidth, modalComponent.width );
+  }
 
   /// Inserção dos elementos da modal
   this.addChild( this.content.body, this.content.inputsSet );

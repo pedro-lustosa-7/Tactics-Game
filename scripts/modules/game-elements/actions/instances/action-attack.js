@@ -150,7 +150,16 @@ defineProperties: {
         modal.remove()
       }
 
-      
+      // Lança parada de combate
+      yield new m.AlertModal( {
+        component: new m.CombatBreakElement( {
+          attacker: committer,
+          defender: defender,
+          attack: attack,
+          defense: defense
+        } ),
+        action: () => action.currentExecution.next()
+      } ).insert();
 
       // Aciona ação
       return this.commit();

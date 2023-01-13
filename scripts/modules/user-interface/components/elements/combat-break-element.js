@@ -91,11 +91,12 @@ export const CombatBreakElement = function ( config = {} ) {
       let sectionObject = sectionObjects[ sectionName ],
           bodySection = bodySections[ sectionName ] = sectionObject.isOutsideBody ? new PIXI.Container() : elementBody.addChild( new PIXI.Container() ),
           sectionTitle = bodySection.title = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ sectionObject.titleIcon ] ) ),
-          availablePoints = bodySection.availablePoints = bodySection.addChild( new PIXI.BitmapText( sectionObject.availablePoints.toString(), bodyStyle ) ),
-          assignedPoints = bodySection.assignedPoints = bodySection.addChild( new PIXI.BitmapText( sectionObject.assignedPoints.toString(), bodyStyle ) ),
-          minusArrow = bodySection.minusArrow = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
-          plusArrow = bodySection.plusArrow = bodySection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
-          pointsDisplayer = bodySection.pointsDisplayer = bodySection.addChild( new PIXI.Graphics() ),
+          sectionBody = bodySection.body = bodySection.addChild( new PIXI.Container() ),
+          availablePoints = sectionBody.availablePoints = sectionBody.addChild( new PIXI.BitmapText( sectionObject.availablePoints.toString(), bodyStyle ) ),
+          minusArrow = sectionBody.minusArrow = sectionBody.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
+          pointsDisplayer = sectionBody.pointsDisplayer = sectionBody.addChild( new PIXI.Graphics() ),
+          plusArrow = sectionBody.plusArrow = sectionBody.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
+          assignedPoints = sectionBody.assignedPoints = sectionBody.addChild( new PIXI.BitmapText( sectionObject.assignedPoints.toString(), bodyStyle ) ),
           dices = pointsDisplayer.dices = [];
 
       // Define os pontos mínimos e máximos que podem haver no visualizador
@@ -106,29 +107,123 @@ export const CombatBreakElement = function ( config = {} ) {
         dices.push( pointsDisplayer.addChild( elementBody.buildDie( sectionObject.diePath, sectionObject.startingDieIconPath ?? sectionObject.dieIconPath ) ) );
 
       // Registra propriedades pertinentes na seção criada
-      for( let key of [ 'diePath', 'dieIconPath' ] ) bodySection[ key ] == sectionObject[ key ];
+      for( let key of [ 'diePath', 'dieIconPath' ] ) bodySection[ key ] = sectionObject[ key ];
     }
+
+    // Inserção dos componentes do elemento
+    this.addChild( elementHeading, elementBody );
   }
 
   /// Formatação do elemento
   elementStyle: {
+    // Identificadores
+    let { sectionTitleSize, sectionTitleMarginRight, sectionMarginTop, arrowSize } = elementBody.styleData,
+        headingMarginBottom = 16,
+        componentsMarginLeft = 8,
+        largestAvailablePointsWidth = Object.values( bodySections ).map( section => section.body.availablePoints ).reduce(
+          ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current
+        ).width;
+
     // Itera por seções do corpo
-    for(  let sectionName in bodySection ) {
+    for( let sectionName in bodySections ) {
       // Filtra seções que não estejam inseridas no corpo
-      if( !elementBody.children.includes( bodySection[ sectionName ] ) ) continue;
+      if( !elementBody.children.includes( bodySections[ sectionName ] ) ) continue;
 
       // Identificadores
-      let section = bodySection[ sectionName ];
+      let section = bodySections[ sectionName ],
+          { title: sectionTitle, body: sectionBody } = section,
+          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody;
+
+      // Redimensiona título da seção
+      sectionTitle.oScaleByGreaterSize( sectionTitleSize );
+
+      // Configurações das setas de controle de pontos
+      for( let arrow of [ minusArrow, plusArrow ] ) {
+        // Redimensionamento
+        arrow.oScaleByGreaterSize( arrowSize );
+
+        // Habilitação do modo de botão
+        arrow.buttonMode = true;
+      }
+
+      // Confecciona visualizador de dados
+      elementBody.buildPointsDisplayer( pointsDisplayer );
+
+      // Posicionamentos
+
+      /// Do título da seção
+      sectionTitle.position.set( 0, section.height * .5 - sectionTitle.height * .5 );
+
+      /// Do corpo da seção
+      sectionBody.position.set( sectionTitle.x + sectionTitleSize + sectionTitleMarginRight, section.height * .5 - sectionBody.height * .5 );
+
+      /// Dos componentes do corpo da seção
+      for( let i = 0; i < sectionBody.children.length; i++ ) {
+        // Identificadores
+        let [ currentComponent, previousComponent ] = [ sectionBody.children[ i ], sectionBody.children[ i - 1 ] ],
+            previousComponentWidth = previousComponent == availablePoints ? largestAvailablePointsWidth : previousComponent?.width;
+
+        // Posicionamento do componente alvo
+        currentComponent.position.set(
+          previousComponent ? previousComponent.x + previousComponentWidth + componentsMarginLeft : 0, sectionBody.height * .5 - currentComponent.height * .5
+        );
+      }
+
+      // Configurações da seta de adição de pontos
+
+      /// Rotação
+      plusArrow.angle = 180;
+
+      /// Ajuste do ponto âncora
+      plusArrow.anchor.set( 1 );
+    }
+
+    // Posiciona cabeçalho da parada
+    elementHeading.position.set( this.width * .5 - elementHeading.width * .5, 0 );
+
+    // Posiciona corpo da parada
+
+    /// Posicionamento do corpo inteiro
+    elementBody.position.set( this.width * .5 - elementBody.width * .5, elementHeading.y + elementHeading.height + headingMarginBottom );
+
+    /// Posicionamento entre as seções do corpo
+    for( let i = 0; i < elementBody.children.length; i++ ) {
+      // Identificadores
+      let [ currentSection, previousSection ] = [ elementBody.children[ i ], elementBody.children[ i - 1 ] ];
+
+      // Posicionamento do componente alvo
+      currentSection.position.set( 0, previousSection ? previousSection.y + previousSection.height + sectionMarginTop : 0 );
     }
   }
 
   /// Interatividade do elemento
   elementInteraction: {
+    // Itera por seções do corpo
+    for( let sectionName in bodySections ) {
+      // Filtra seções que não estejam inseridas no corpo
+      if( !elementBody.children.includes( bodySections[ sectionName ] ) ) continue;
 
+      // Identificadores
+      let section = bodySections[ sectionName ],
+          { body: sectionBody } = section,
+          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody,
+          { dices } = pointsDisplayer;
+
+      // Torna componentes interativos
+      for( let component of [ availablePoints, minusArrow, plusArrow, assignedPoints ] ) component.interactive = true;
+
+      // Configura dados
+      for( let die of dices ) {
+        // Torna dado interativo
+        die.interactive = true;
+      }
+
+      // Eventos para as setas de pontos
+
+      /// Evento para adicionar pontos a uma seção, e emitir som de clique segundo seu sucesso
+      plusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.addNewDie( section ) ? 'click-next' : 'click-deny' ].play() );
+    }
   }
-
-  // Inserção dos componentes do elemento
-  this.addChild( elementHeading, elementBody );
 }
 
 /// Propriedades do construtor
@@ -155,10 +250,16 @@ defineProperties: {
     /// Seções do corpo da parada de combate
     rootBody.sections = {};
 
+    /// Dados de estilo
+    rootBody.styleData = {};
+
     /// Monta um visualizador de pontos de manobras
     rootBody.buildPointsDisplayer = function ( pointsDisplayer ) {
+      // Identificadores
+      var { pointsDisplayerPaddingX: paddingX, pointsDisplayerPaddingY: paddingY, dieSize, dieMargin } = this.styleData;
+
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section.pointsDisplayer == pointsDisplayer ) );
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section.body.pointsDisplayer == pointsDisplayer ) );
 
       // Limpa renderização atual
       pointsDisplayer.clear();
@@ -172,7 +273,7 @@ defineProperties: {
       pointsDisplayer.beginFill( m.data.colors.gray );
 
       /// Renderização
-      pointsDisplayer.drawRect( 0, 0, 328, 40 );
+      pointsDisplayer.drawRect( 0, 0, paddingX * 2 + dieSize * 10 + dieMargin * 9, dieSize + paddingY * 2 );
 
       /// Encerramento
       pointsDisplayer.endFill();
@@ -190,36 +291,70 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( [ diePath, dieIconPath ].every( path => path && typeof path == 'string' ) );
 
       // Identificadores
-      var die = new PIXI.Sprite( PIXI.utils.TextureCache[ diePath ] ),
+      var dieContainer = new PIXI.Container(),
+          die = new PIXI.Sprite( PIXI.utils.TextureCache[ diePath ] ),
           dieIcon = die.icon = new PIXI.Sprite( PIXI.utils.TextureCache[ dieIconPath ] );
 
       // Redimensionamentos
 
       /// Do dado
-      die.oScaleByGreaterSize( 25 );
+      die.oScaleByGreaterSize( this.styleData.dieSize );
 
       /// De seu ícone
-      dieIcon.oScaleByGreaterSize( 16 );
+      dieIcon.oScaleByGreaterSize( this.styleData.dieIconSize );
 
-      // Inserção do ícone no dado
-      die.addChild( dieIcon );
+      // Inserção dos componentes do dado em seu contedor
+      dieContainer.addChild( die, dieIcon );
 
       // Posicionamento do ícone do dado
-      dieIcon.position.set( die.width * .5 - dieIcon.width * .5, die.height * .5 - dieIcon.height * .5 );
+      dieIcon.position.set( dieContainer.width * .5 - dieIcon.width * .5, dieContainer.height * .5 - dieIcon.height * .5 );
 
       // Retorna dado montado
-      return die;
+      return dieContainer;
+    }
+
+    /// Adiciona um novo dado a um visualizador de dados
+    rootBody.addNewDie = function ( bodySection ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+
+      // Identificadores
+      var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
+          { dices } = pointsDisplayer;
+
+      // Não executa função caso quantidade máxima de dados esteja presente
+      if( dices.length >= bodySection.maxPoints ) return false;
+
+      // Não executa função caso não haja mais pontos a serem adicionados
+      if( !Number( availablePoints.text ) ) return false;
+
+      // Gera novo dado, e o adiciona ao arranjo de dados
+      dices.push( this.buildDie( bodySection.diePath, bodySection.dieIconPath ) );
+
+      // Adiciona novo dado ao visualizador de dados
+      this.insertDie( pointsDisplayer, dices.oCycle( -1 ) );
+
+      // Atualiza textos sobre dados
+
+      /// De dados disponíveis
+      availablePoints.text = Number( availablePoints.text ) - 1;
+
+      /// De dados atribuídos
+      assignedPoints.text = Number( assignedPoints.text ) + 1;
+
+      // Retorna seção
+      return bodySection;
     }
 
     /// Inseri dado em um visualizador de pontos
     rootBody.insertDie = function ( pointsDisplayer, die ) {
       // Identificadores
-      var [ paddingX, marginX ] = [ 12, 6 ],
+      var { pointsDisplayerPaddingX: paddingX, dieMargin } = this.styleData,
           dieIndex = pointsDisplayer.dices.indexOf( die );
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( Object.values( this.sections ).some( section => section.pointsDisplayer == pointsDisplayer ) );
+        m.oAssert( Object.values( this.sections ).some( section => section.body.pointsDisplayer == pointsDisplayer ) );
         m.oAssert( dieIndex > -1 );
         m.oAssert( pointsDisplayer.dices.slice( 0, dieIndex ).every( die => pointsDisplayer.children.includes( die ) ) );
       }
@@ -228,11 +363,41 @@ defineProperties: {
       if( !pointsDisplayer.children.includes( die ) ) pointsDisplayer.addChild( die );
 
       // Posiciona dado no visualizador, segundo a posição do dado anterior a ele no arranjo de dados
-      die.position.set( paddingX + dieIndex * die.width + dieIndex * marginX, pointsDisplayer.height * .5 - die.height * .5 );
+      die.position.set( paddingX + dieIndex * die.width + dieIndex * dieMargin, pointsDisplayer.height * .5 - die.height * .5 );
 
       // Retorna visualizador de dados
       return pointsDisplayer;
     }
+
+    // Atribuição de propriedades de 'body.styleData'
+    let bodyStyleData = rootBody.styleData;
+
+    /// Registra margem vertical de uma seção
+    bodyStyleData.sectionMarginTop = 12;
+
+    /// Registra tamanho do ícone de título de uma seção
+    bodyStyleData.sectionTitleSize = 25;
+
+    /// Registra margem do título de uma seção
+    bodyStyleData.sectionTitleMarginRight = 20;
+
+    /// Registra espaço horizontal de início e fim de um visualizador de dados
+    bodyStyleData.pointsDisplayerPaddingX = 6;
+
+    /// Registra espaço vertical de início e fim de um visualizador de dados
+    bodyStyleData.pointsDisplayerPaddingY = 5;
+
+    /// Registra tamanho de um dado
+    bodyStyleData.dieSize = 25;
+
+    /// Registra tamanho do ícone de um dado
+    bodyStyleData.dieIconSize = 12;
+
+    /// Registra margem entre dados
+    bodyStyleData.dieMargin = 6;
+
+    /// Registra tamanho das setas de uma seção
+    bodyStyleData.arrowSize = 16;
   }
 }
 
