@@ -72,13 +72,13 @@ defineProperties: {
       // Defesas
       defenses: [
         new m.ManeuverBlock( {
-          staticModifier: 3
+          modifier: 3
         } ),
         new m.ManeuverRepel( {
-          staticModifier: 3
+          modifier: 3
         } ),
         new m.ManeuverCover( {
-          staticModifier: 3
+          modifier: 3
         } )
       ]
     };

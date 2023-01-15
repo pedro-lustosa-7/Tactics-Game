@@ -119,7 +119,15 @@ defineProperties: {
             tint: m.data.colors.black,
             maxWidth: 300
           },
-          hoverText = new PIXI.BitmapText( element.hoverText, textStyle );
+          hoverText = new PIXI.BitmapText( element.hoverText, textStyle ),
+          hoverTextContainerParent = ( function () {
+            // Caso elemento esteja na tela, define-a como seu ascendente
+            for( let elementParent = element.parent; elementParent; elementParent = elementParent.parent )
+              if( elementParent == m.GameScreen.current ) return m.GameScreen.current;
+
+            // Do contrário, define estágio como ascendente
+            return app.pixi.stage;
+          } )();
 
       // Nomeação do contedor do texto suspenso
       textContainer.name = element.hoverTextName || 'hover-text';
@@ -129,8 +137,8 @@ defineProperties: {
       /// Do texto suspenso em seu contedor
       textContainer.addChild( hoverText );
 
-      /// Do contedor do texto suspenso na tela atual
-      m.GameScreen.current.addChild( textContainer );
+      /// Do contedor do texto suspenso em seu ascendente apropriado
+      hoverTextContainerParent.addChild( textContainer );
 
       // Geração do plano de fundo do contedor
       textContainer.beginFill( m.data.colors.beige );
@@ -182,8 +190,8 @@ defineProperties: {
     // Retorna função caso texto suspenso alvo já tenha sido removido
     if( !hoverTextContainer.parent ) return false;
 
-    // Remoção do texto suspenso da tela, e sua destruição
-    m.GameScreen.current.removeChild( hoverTextContainer ).destroy( { children: true } );
+    // Remoção do texto suspenso, e sua destruição
+    hoverTextContainer.parent.removeChild( hoverTextContainer ).destroy( { children: true } );
   }
 
   // Métodos não configuráveis de 'app'

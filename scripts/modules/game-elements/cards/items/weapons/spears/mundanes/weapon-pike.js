@@ -64,7 +64,7 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverThrust( {
-          staticModifier: -1,
+          modifier: -1,
           recovery: 2,
           damage: { pierce: 5 },
           range: 'M5'
@@ -73,10 +73,10 @@ defineProperties: {
       // Defesas
       defenses: [
         new m.ManeuverBlock( {
-          staticModifier: -1
+          modifier: -1
         } ),
         new m.ManeuverRepel( {
-          staticModifier: -1
+          modifier: -1
         } )
       ]
     };

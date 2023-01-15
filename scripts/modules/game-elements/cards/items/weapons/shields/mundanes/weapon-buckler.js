@@ -64,7 +64,7 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverBash( {
-          staticModifier: -1,
+          modifier: -1,
           recovery: 4,
           damage: { blunt: 1 },
           range: 'M0'
@@ -73,13 +73,13 @@ defineProperties: {
       // Defesas
       defenses: [
         new m.ManeuverBlock( {
-          staticModifier: 1
+          modifier: 1
         } ),
         new m.ManeuverRepel( {
-          staticModifier: 1
+          modifier: 1
         } ),
         new m.ManeuverCover( {
-          staticModifier: -3
+          modifier: -3
         } )
       ]
     };

@@ -64,7 +64,7 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverCut( {
-          staticModifier: 2,
+          modifier: 2,
           recovery: 1,
           damage: { slash: 5 },
           penetration: 1,

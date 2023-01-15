@@ -9,7 +9,7 @@ export const CommanderWimis = function ( config = {} ) {
   CommanderWimis.init( this );
 
   // Identificadores
-  var { command, combativeness: { fighting, channeling, channeling: { paths } } } = this.content.stats;
+  var { command, combativeness: { fighting, channeling } } = this.content.stats;
 
   // Superconstrutor
   m.Goblin.call( this, config );
@@ -73,10 +73,10 @@ export const CommanderWimis = function ( config = {} ) {
   /// Habilidades de canalização
 
   //// Powth
-  paths.powth.skill = 3;
+  channeling.paths.powth.skill = 3;
 
   //// Voth
-  [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
+  [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
 
   /// Definição de configurações finais de canalização
   m.channeling.close( this );

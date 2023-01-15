@@ -144,8 +144,6 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Resistances' : 'Resistance';
         case 'modifier':
           return config.plural ? 'Modifiers' : 'Modifier';
-        case 'staticModifier':
-          return config.plural ? 'Static Modifiers' : 'Static Modifier';
         case 'penetration':
           return config.plural ? 'Penetrations' : 'Penetration';
         case 'recovery':

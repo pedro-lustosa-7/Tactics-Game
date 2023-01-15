@@ -1308,7 +1308,7 @@ defineProperties: {
             fontSize: componentsFontSize,
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: attack,
-            componentsFilter: ( name ) => [ 'staticModifier', 'penetration', 'recovery', 'range' ].includes( name ),
+            componentsFilter: ( name ) => [ 'modifier', 'penetration', 'recovery', 'range' ].includes( name ),
             iconsKey: 'stats',
             textsCallback: ( name ) => attack[ name ].toString()
           } ) ) );
@@ -1357,7 +1357,7 @@ defineProperties: {
             fontSize: componentsFontSize,
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: defense,
-            componentsFilter: ( name ) => [ 'staticModifier', 'recovery' ].includes( name ),
+            componentsFilter: ( name ) => [ 'modifier', 'recovery' ].includes( name ),
             iconsKey: 'stats',
             textsCallback: ( name ) => defense[ name ].toString()
           } ) ) );
@@ -1780,7 +1780,7 @@ defineProperties: {
             hoverText += m.languages.keywords.getManeuver( target.name ) + ':';
 
             // Adiciona modificador ao texto suspenso, se existente
-            if( target.staticModifier ) hoverText += `\n  ${ m.languages.keywords.getStat( 'staticModifier' ) }: ${ target.staticModifier }`;
+            if( target.modifier ) hoverText += `\n  ${ m.languages.keywords.getStat( 'modifier' ) }: ${ target.modifier }`;
 
             // Adiciona danos ao texto suspenso
             for( let damageType in target.damage ) hoverText += `\n  ${ m.languages.snippets.getDamageType( damageType ) }: ${ target.damage[ damageType ] }`;

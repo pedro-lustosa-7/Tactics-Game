@@ -162,8 +162,6 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Resistências' : 'Resistência';
         case 'modifier':
           return config.plural ? 'Modificadores' : 'Modificador';
-        case 'staticModifier':
-          return config.plural ? 'Modificadores Estáticos' : 'Modificador Estático';
         case 'penetration':
           return config.plural ? 'Penetrações' : 'Penetração';
         case 'recovery':

@@ -9,7 +9,7 @@ export const CommanderIxohch = function ( config = {} ) {
   CommanderIxohch.init( this );
 
   // Identificadores
-  var { command, combativeness: { fighting, channeling, channeling: { paths } } } = this.content.stats;
+  var { command, combativeness: { fighting, channeling } } = this.content.stats;
 
   // Superconstrutor
   m.Orc.call( this, config );
@@ -71,7 +71,7 @@ export const CommanderIxohch = function ( config = {} ) {
   /// Habilidades de canalização
 
   //// Faoth
-  [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
+  [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
 
   /// Definição de configurações finais de canalização
   m.channeling.close( this );

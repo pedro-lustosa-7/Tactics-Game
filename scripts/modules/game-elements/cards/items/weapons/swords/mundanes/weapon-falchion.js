@@ -64,7 +64,7 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverCut( {
-          staticModifier: 2,
+          modifier: 2,
           recovery: 5,
           damage: { slash: 3 },
           range: 'M1'
@@ -73,10 +73,10 @@ defineProperties: {
       // Defesas
       defenses: [
         new m.ManeuverBlock( {
-          staticModifier: 2
+          modifier: 2
         } ),
         new m.ManeuverRepel( {
-          staticModifier: 1
+          modifier: 1
         } )
       ]
     };

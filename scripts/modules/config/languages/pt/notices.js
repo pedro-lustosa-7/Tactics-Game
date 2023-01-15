@@ -43,11 +43,12 @@ import * as m from '../../../../modules.js';
       case 'select-defense-for-attack': {
         // Identificadores
         let attackName = m.languages.keywords.getManeuver( config.attack.name ),
-            sourceName = config.source?.content.designation.title,
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title,
             attackerName = config.attacker.content.designation.full;
 
         // Retorna texto para a modal
-        return `Seleciona uma defesa para "${ attackName }", desferido por ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
+        return `Seleciona uma defesa para "${ attackName }" (${ attackPoints }P), por ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
       }
       case 'exit-match-screen':
         return 'Realmente desejas abandonar a partida atual?';

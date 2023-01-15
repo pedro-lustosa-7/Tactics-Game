@@ -10,7 +10,7 @@ export const ElfTheurge = function ( config = {} ) {
 
   // Identificadores
   var { level = 2 } = config,
-      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting, channeling, channeling: { paths } } } } } = this;
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting, channeling } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
@@ -61,10 +61,10 @@ export const ElfTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 2 ];
 
       /// Powth
-      paths.powth.skill = 1;
+      channeling.paths.powth.skill = 1;
 
       // Encerra operação
       break;
@@ -86,13 +86,13 @@ export const ElfTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 3 ];
 
       /// Powth
-      paths.powth.skill = 2;
+      channeling.paths.powth.skill = 2;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
 
       // Encerra operação
       break;
@@ -117,13 +117,13 @@ export const ElfTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 4 ];
 
       /// Powth
-      paths.powth.skill = 3;
+      channeling.paths.powth.skill = 3;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
 
       // Encerra operação
       break;
@@ -148,13 +148,13 @@ export const ElfTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 4 ];
 
       /// Powth
-      paths.powth.skill = 4;
+      channeling.paths.powth.skill = 4;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 2 ];
   }
 
   /// Definição de configurações finais de canalização

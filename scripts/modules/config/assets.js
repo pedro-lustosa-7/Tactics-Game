@@ -87,7 +87,8 @@ defineProperties: {
       },
       // De estatísticas diversas
       stats: {
-        staticModifier: 'modifier',
+        modifier: 'bonus',
+        penaltyModifier: 'penalty',
         penetration: 'penetration',
         recovery: 'recovery',
         range: 'range',

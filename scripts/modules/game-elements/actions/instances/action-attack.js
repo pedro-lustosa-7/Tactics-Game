@@ -130,7 +130,7 @@ defineProperties: {
         /// Geração da modal
         let modal = new m.SelectModal( {
           text: m.languages.notices.getModalText(
-            'select-defense-for-attack', { attack: attack.maneuver, source: attack.maneuverSource.source, attacker: committer }
+            'select-defense-for-attack', { attack: attack.maneuver, maneuverSource: attack.maneuverSource, attacker: committer }
           ),
           inputsArray: validDefenses.map( function ( defense ) {
             return {

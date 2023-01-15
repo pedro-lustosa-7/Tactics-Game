@@ -8,12 +8,12 @@ export const GameManeuver = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'maneuver-' ) );
-    m.oAssert( !config.staticModifier || config.staticModifier >= -5 && config.staticModifier <= 5 );
+    m.oAssert( !config.modifier || config.modifier >= -5 && config.modifier <= 5 );
     m.oAssert( !config.recovery || config.recovery >= 0 && config.recovery <= 5 );
   }
 
   // Atribuição do modificador e da recuperação
-  for( let property of [ 'staticModifier', 'recovery' ] ) this[ property ] = config[ property ] || this[ property ];
+  for( let property of [ 'modifier', 'recovery' ] ) this[ property ] = config[ property ] || this[ property ];
 }
 
 /// Propriedades do construtor
@@ -28,8 +28,8 @@ defineProperties: {
     /// Nome
     maneuver.name = '';
 
-    /// Modificador estático
-    maneuver.staticModifier = 0;
+    /// Modificador
+    maneuver.modifier = 0;
 
     /// Recuperação
     maneuver.recovery = 0;

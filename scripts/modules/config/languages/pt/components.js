@@ -117,7 +117,91 @@ import * as m from '../../../../modules.js';
     // Para paradas de combate
     components.combatBreak = function () {
       return {
-        caption: 'Parada de Combate'
+        // Título
+        caption: 'Parada de Combate',
+        // Texto para o texto suspenso do ícone da seção de ataque
+        getAttackHoverText: function ( attack, maneuverSource ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Adiciona texto sobre ataque
+          hoverText += `Ataque "${ m.languages.keywords.getManeuver( attack.name ) }"`;
+
+          // Adiciona arma de origem do ataque, se existente
+          if( maneuverSource.source ) hoverText += `, via ${ maneuverSource.source.content.designation.title }`;
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
+        // Texto para o texto suspenso do ícone da seção de defesa
+        getDefenseHoverText: function ( defense, maneuverSource ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Adiciona texto sobre defesa
+          hoverText += `Defesa "${ m.languages.keywords.getManeuver( defense.name ) }"`;
+
+          // Adiciona arma de origem da defesa, se existente
+          if( maneuverSource.source ) hoverText += `, via ${ maneuverSource.source.content.designation.title }`;
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
+        // Texto para o texto suspenso do ícone da seção de modificadores de ataque
+        getAttackModifiersHoverText: function ( attack ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Adiciona cabeçalho do texto
+          hoverText += `Modificadores de Ataque`;
+
+          // Adiciona modificador do ataque, se existente
+          if( attack.modifier ) hoverText += `\n  ${ attack.modifier } de "${ m.languages.keywords.getManeuver( attack.name ) }"`;
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
+        // Texto para o texto suspenso do ícone da seção de modificadores de defesa
+        getDefenseModifiersHoverText: function ( defense ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Adiciona cabeçalho do texto
+          hoverText += `Modificadores de Defesa`;
+
+          // Adiciona modificador da defesa, se existente
+          if( defense?.modifier ) hoverText += `\n  ${ defense.modifier } de "${ m.languages.keywords.getManeuver( defense.name ) }"`;
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
+        // Texto para o texto suspenso dos textos de pontos disponíveis
+        availablePointsHoverText: 'Pontos disponíveis',
+        // Texto para o texto suspenso dos textos de pontos atribuídos
+        assignedPointsHoverText: 'Pontos atribuídos',
+        // Texto para o texto suspenso dos dados de ataque
+        getDieAttackHoverText: function ( attack ) {
+          // Identificadores
+          var hoverText = '';
+
+          // Adiciona nome do ataque ao texto suspenso
+          hoverText += m.languages.keywords.getManeuver( attack.name );
+
+          // Adiciona danos do ataque ao texto suspenso
+          for( let damageName in attack.damage )
+            hoverText += `\n  ${ m.languages.snippets.getDamageType( damageName ) }: ${ attack.damage[ damageName ] }`;
+
+          // Retorna texto suspenso
+          return hoverText;
+        },
+        // Texto para o texto suspenso dos dados de defesa
+        getDieDefenseHoverText: function ( defense ) {
+          return m.languages.keywords.getManeuver( defense.name );
+        },
+        // Texto para o texto suspenso dos dados de bônus de ataque
+        dieBonusHoverText: 'Bônus',
+        // Texto para o texto suspenso dos dados de penalidades de ataque
+        diePenaltyHoverText: 'Penalidade'
       };
     }
 

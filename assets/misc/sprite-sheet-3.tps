@@ -282,7 +282,6 @@
             <key type="filename">../images/source/icons/damages/ether.png</key>
             <key type="filename">../images/source/icons/maneuvers/bite.png</key>
             <key type="filename">../images/source/icons/maneuvers/throw.png</key>
-            <key type="filename">../images/source/icons/stats/modifier.png</key>
             <key type="filename">../images/source/icons/stats/range.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -594,6 +593,22 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/stats/bonus.png</key>
+            <key type="filename">../images/source/icons/stats/penalty.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0,0</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>8,8,16,16</rect>
+                <key>scale9Paddings</key>
+                <rect>8,8,16,16</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/icons/stats/health.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -719,7 +734,6 @@
                     <filename>../images/source/icons/stats/energy.png</filename>
                     <filename>../images/source/icons/stats/health.png</filename>
                     <filename>../images/source/icons/stats/initiative.png</filename>
-                    <filename>../images/source/icons/stats/modifier.png</filename>
                     <filename>../images/source/icons/stats/power.png</filename>
                     <filename>../images/source/icons/stats/range.png</filename>
                     <filename>../images/source/icons/stats/recovery.png</filename>
@@ -792,6 +806,8 @@
                     <filename>../images/source/icons/dices/spirit-die.png</filename>
                     <filename>../images/source/icons/dices/undead-die.png</filename>
                     <filename>../images/source/icons/dices/wolf-die.png</filename>
+                    <filename>../images/source/icons/stats/bonus.png</filename>
+                    <filename>../images/source/icons/stats/penalty.png</filename>
                 </array>
             </struct>
         </map>

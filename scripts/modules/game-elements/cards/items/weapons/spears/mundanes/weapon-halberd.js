@@ -69,7 +69,7 @@ defineProperties: {
           range: 'M4'
         } ),
         new m.ManeuverCut( {
-          staticModifier: 1,
+          modifier: 1,
           recovery: 3,
           damage: { slash: 4 },
           penetration: 2,

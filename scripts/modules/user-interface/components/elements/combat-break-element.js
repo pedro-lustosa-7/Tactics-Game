@@ -54,34 +54,40 @@ export const CombatBreakElement = function ( config = {} ) {
         sectionObjects = {
           attack: {
             titleIcon: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
-            diePath: m.assets.images.icons.dices[ attacker.content.typeset.race ],
-            dieIconPath: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
+            titleHoverText: combatBreakTexts.getAttackHoverText( attack.maneuver, attack.maneuverSource ),
+            dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
+            dieIconName: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
+            dieHoverText: combatBreakTexts.getDieAttackHoverText( attack.maneuver ),
             availablePoints: attack.maneuverSource.currentPoints,
             assignedPoints: 0
           },
           defense: {
             titleIcon: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
-            diePath: m.assets.images.icons.dices[ defender.content.typeset.race ],
-            dieIconPath: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
+            titleHoverText: defense ? combatBreakTexts.getDefenseHoverText( defense.maneuver, defense.maneuverSource ) : '',
+            dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
+            dieIconName: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
+            dieHoverText: defense ? combatBreakTexts.getDieDefenseHoverText( defense.maneuver ) : '',
             availablePoints: isDodgeDefense ? defenderAttributes.agility : defense?.maneuverSource.currentPoints ?? 0,
             assignedPoints: 0,
             isOutsideBody: !defense
           },
           attackModifiers: {
-            titleIcon: m.assets.images.icons.stats.staticModifier,
-            diePath: m.assets.images.icons.dices[ attacker.content.typeset.race ],
-            startingDieIconPath: m.assets.images.icons.stats.staticModifier,
-            dieIconPath: m.assets.images.icons.maneuvers.dodge,
+            titleIcon: m.assets.images.icons.stats.modifier,
+            titleHoverText: combatBreakTexts.getAttackModifiersHoverText( attack.maneuver ),
+            dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
+            dieIconName: m.assets.images.icons.maneuvers.dodge,
+            dieHoverText: combatBreakTexts.getDieDefenseHoverText( { name: 'maneuver-dodge' } ),
             availablePoints: attackerAttributes.agility,
-            assignedPoints: attack.maneuver.staticModifier
+            assignedPoints: attack.maneuver.modifier
           },
           defenseModifiers: {
-            titleIcon: m.assets.images.icons.stats.staticModifier,
-            diePath: m.assets.images.icons.dices[ defender.content.typeset.race ],
-            startingDieIconPath: m.assets.images.icons.stats.staticModifier,
-            dieIconPath: m.assets.images.icons.maneuvers.dodge,
+            titleIcon: m.assets.images.icons.stats.modifier,
+            titleHoverText: combatBreakTexts.getDefenseModifiersHoverText( defense?.maneuver ),
+            dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
+            dieIconName: m.assets.images.icons.maneuvers.dodge,
+            dieHoverText: combatBreakTexts.getDieDefenseHoverText( { name: 'maneuver-dodge' } ),
             availablePoints: !defense || isDodgeDefense ? 0 : defenderAttributes.agility,
-            assignedPoints: defense?.maneuver.staticModifier ?? 0
+            assignedPoints: defense?.maneuver.modifier ?? 0
           }
         };
 
@@ -102,12 +108,19 @@ export const CombatBreakElement = function ( config = {} ) {
       // Define os pontos mínimos e máximos que podem haver no visualizador
       [ bodySection.minPoints, bodySection.maxPoints ] = [ Number( assignedPoints.text ), 10 ];
 
-      // Adiciona pontos iniciais ao contedor de pontos
-      for( let i = 0; i < bodySection.minPoints; i++ )
-        dices.push( pointsDisplayer.addChild( elementBody.buildDie( sectionObject.diePath, sectionObject.startingDieIconPath ?? sectionObject.dieIconPath ) ) );
+      // Registra propriedades a serem usadas por dados da seção criada
+      for( let key of [ 'dieName', 'dieIconName', 'dieHoverText' ] ) bodySection[ key ] = sectionObject[ key ];
 
-      // Registra propriedades pertinentes na seção criada
-      for( let key of [ 'diePath', 'dieIconPath' ] ) bodySection[ key ] = sectionObject[ key ];
+      // Adiciona dados iniciais ao visualizador de pontos
+      for( let i = 0; i < Math.abs( bodySection.minPoints ); i++ ) dices.push( pointsDisplayer.addChild( elementBody.buildDie( bodySection, true ) ) );
+
+      // Atribuição de textos suspensos
+
+      /// Do título da seção
+      sectionTitle.hoverText = sectionObject.titleHoverText;
+
+      /// Dos pontos disponíveis e atribuídos
+      for( let key of [ 'availablePoints', 'assignedPoints' ] ) sectionBody[ key ].hoverText = combatBreakTexts[ key + 'HoverText' ];
     }
 
     // Inserção dos componentes do elemento
@@ -146,8 +159,8 @@ export const CombatBreakElement = function ( config = {} ) {
         arrow.buttonMode = true;
       }
 
-      // Confecciona visualizador de dados
-      elementBody.buildPointsDisplayer( pointsDisplayer );
+      // Confecciona visualizador de pontos
+      elementBody.buildPointsDisplayer( section );
 
       // Posicionamentos
 
@@ -205,26 +218,25 @@ export const CombatBreakElement = function ( config = {} ) {
 
       // Identificadores
       let section = bodySections[ sectionName ],
-          { body: sectionBody } = section,
-          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody,
-          { dices } = pointsDisplayer;
+          { title: sectionTitle, body: sectionBody } = section,
+          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody;
 
-      // Torna componentes interativos
-      for( let component of [ availablePoints, minusArrow, plusArrow, assignedPoints ] ) component.interactive = true;
+      // Itera por componentes da seção
+      for( let component of [ sectionTitle, availablePoints, minusArrow, plusArrow, assignedPoints ] ) {
+        // Torna componente interativo
+        component.interactive = true;
 
-      // Configura dados
-      for( let die of dices ) {
-        // Torna dado interativo
-        die.interactive = true;
+        // Para componentes com texto suspenso, adiciona evento para sua exibição
+        if( component.hoverText ) component.addListener( 'mouseover', m.app.showHoverText );
       }
 
       // Eventos para as setas de pontos
 
       /// Evento para adicionar pontos a uma seção, e emitir som de clique segundo seu sucesso
-      plusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.addNewDie( section ) ? 'click-next' : 'click-deny' ].play() );
+      plusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.addPoint( section ) ? 'click-next' : 'click-deny' ].play() );
 
       /// Evento para remover pontos de uma seção, e emitir som de clique segundo seu sucesso
-      minusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.removeDie( section ) ? 'click-previous' : 'click-deny' ].play() );
+      minusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.removePoint( section ) ? 'click-previous' : 'click-deny' ].play() );
     }
   }
 }
@@ -256,46 +268,14 @@ defineProperties: {
     /// Dados de estilo
     rootBody.styleData = {};
 
-    /// Adiciona um novo dado a um visualizador de dados
-    rootBody.addNewDie = function ( bodySection ) {
+    /// Monta um visualizador de pontos de manobras
+    rootBody.buildPointsDisplayer = function ( bodySection ) {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
 
       // Identificadores
-      var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
-          { dices } = pointsDisplayer;
-
-      // Não executa função caso quantidade máxima de dados esteja presente
-      if( dices.length >= bodySection.maxPoints ) return false;
-
-      // Não executa função caso não haja mais pontos a serem adicionados
-      if( !Number( availablePoints.text ) ) return false;
-
-      // Gera novo dado, e o adiciona ao arranjo de dados
-      dices.push( this.buildDie( bodySection.diePath, bodySection.dieIconPath ) );
-
-      // Adiciona novo dado ao visualizador de dados
-      this.insertDie( pointsDisplayer, dices.oCycle( -1 ) );
-
-      // Atualiza textos sobre dados
-
-      /// De dados disponíveis
-      availablePoints.text = Number( availablePoints.text ) - 1;
-
-      /// De dados atribuídos
-      assignedPoints.text = Number( assignedPoints.text ) + 1;
-
-      // Retorna seção
-      return bodySection;
-    }
-
-    /// Monta um visualizador de pontos de manobras
-    rootBody.buildPointsDisplayer = function ( pointsDisplayer ) {
-      // Identificadores
-      var { pointsDisplayerPaddingX: paddingX, pointsDisplayerPaddingY: paddingY, dieSize, dieMargin } = this.styleData;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section.body.pointsDisplayer == pointsDisplayer ) );
+      var { pointsDisplayerPaddingX: paddingX, pointsDisplayerPaddingY: paddingY, dieSize, dieMargin } = this.styleData,
+          { pointsDisplayer } = bodySection.body;
 
       // Limpa renderização atual
       pointsDisplayer.clear();
@@ -315,21 +295,26 @@ defineProperties: {
       pointsDisplayer.endFill();
 
       // Inseri dados no visualizador
-      pointsDisplayer.dices.forEach( die => this.insertDie( pointsDisplayer, die ) );
+      pointsDisplayer.dices.forEach( die => this.addDie( bodySection, die ) );
 
-      // Retorna visualizador de pontos
-      return pointsDisplayer;
+      // Retorna seção passada
+      return bodySection;
     }
 
     /// Monta um dado para uma das seções do corpo da parada de combate
-    rootBody.buildDie = function ( diePath, dieIconPath ) {
+    rootBody.buildDie = function ( bodySection, isFirstBuild = false ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ diePath, dieIconPath ].every( path => path && typeof path == 'string' ) );
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
 
       // Identificadores
-      var dieContainer = new PIXI.Container(),
-          die = new PIXI.Sprite( PIXI.utils.TextureCache[ diePath ] ),
-          dieIcon = die.icon = new PIXI.Sprite( PIXI.utils.TextureCache[ dieIconPath ] );
+      var { dieName, dieHoverText } = bodySection,
+          { assignedPoints } = bodySection.body,
+          isBonus = Number( assignedPoints.text ) >= 0,
+          dieIconName = !isBonus ? m.assets.images.icons.stats.penaltyModifier : isFirstBuild ? m.assets.images.icons.stats.modifier : bodySection.dieIconName,
+          dieContainer = new PIXI.Container(),
+          die = new PIXI.Sprite( PIXI.utils.TextureCache[ dieName ] ),
+          dieIcon = die.icon = new PIXI.Sprite( PIXI.utils.TextureCache[ dieIconName ] ),
+          combatBreakTexts = m.languages.components.combatBreak();
 
       // Redimensionamentos
 
@@ -345,35 +330,72 @@ defineProperties: {
       // Posicionamento do ícone do dado
       dieIcon.position.set( dieContainer.width * .5 - dieIcon.width * .5, dieContainer.height * .5 - dieIcon.height * .5 );
 
+      // Interatividade
+
+      /// Torna dado interativo
+      die.interactive = true;
+
+      /// Confere a dado seu texto suspenso
+      die.hoverText =
+        dieIconName == 'penalty' ? combatBreakTexts.diePenaltyHoverText : dieIconName == 'bonus' ? combatBreakTexts.dieBonusHoverText : dieHoverText;
+
+      /// Adiciona evento para exibir texto suspenso do dado
+      die.addListener( 'mouseover', m.app.showHoverText );
+
       // Retorna dado montado
       return dieContainer;
     }
 
-    /// Inseri dado em um visualizador de pontos
-    rootBody.insertDie = function ( pointsDisplayer, die ) {
-      // Identificadores
-      var { pointsDisplayerPaddingX: paddingX, dieMargin } = this.styleData,
-          dieIndex = pointsDisplayer.dices.indexOf( die );
-
+    /// Adiciona dado a um visualizador de pontos
+    rootBody.addDie = function ( bodySection, die ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( Object.values( this.sections ).some( section => section.body.pointsDisplayer == pointsDisplayer ) );
-        m.oAssert( dieIndex > -1 );
-        m.oAssert( pointsDisplayer.dices.slice( 0, dieIndex ).every( die => pointsDisplayer.children.includes( die ) ) );
+        m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+        m.oAssert( !die || bodySection.body.pointsDisplayer.dices.includes( die ) );
       }
 
-      // Caso ele ainda não esteja lá, adiciona dado ao visualizador de pontos
-      if( !pointsDisplayer.children.includes( die ) ) pointsDisplayer.addChild( die );
+      // Identificadores
+      var { pointsDisplayerPaddingX: paddingX, dieMargin } = this.styleData,
+          { pointsDisplayer } = bodySection.body,
+          dieIndex = pointsDisplayer.dices.indexOf( die );
+
+      // Para caso não tenha sido passado um dado
+      if( !die ) {
+        // Monta novo dado, adiciona-o ao visualizador de pontos, e captura seu índice
+        dieIndex = pointsDisplayer.dices.push( pointsDisplayer.addChild( this.buildDie( bodySection ) ) ) - 1;
+
+        // Captura dado recém-adicionado
+        die = pointsDisplayer.dices[ dieIndex ];
+      }
 
       // Posiciona dado no visualizador, segundo a posição do dado anterior a ele no arranjo de dados
       die.position.set( paddingX + dieIndex * die.width + dieIndex * dieMargin, pointsDisplayer.height * .5 - die.height * .5 );
 
-      // Retorna visualizador de dados
-      return pointsDisplayer;
+      // Retorna seção passada
+      return bodySection;
     }
 
-    /// Remove último dado de um visualizador de pontos
+    /// Remove dado de um visualizador de pontos
     rootBody.removeDie = function ( bodySection ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+
+      // Identificadores
+      var { pointsDisplayer } = bodySection.body,
+          { dices } = pointsDisplayer;
+
+      // Não executa função caso não haja nenhum dado para ser removido
+      if( !dices.length ) return false;
+
+      // Remove último dado do visualizador de pontos
+      pointsDisplayer.removeChild( dices.pop() ).destroy( { children: true } );
+
+      // Retorna seção
+      return bodySection;
+    }
+
+    /// Adiciona ponto a um visualizador de pontos
+    rootBody.addPoint = function ( bodySection ) {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
 
@@ -381,25 +403,46 @@ defineProperties: {
       var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
           { dices } = pointsDisplayer;
 
-      // Não executa função caso quantidade mínima de dados esteja presente
-      if( dices.length <= bodySection.minPoints ) return false;
+      // Não executa função caso quantidade máxima de pontos esteja presente
+      if( Number( assignedPoints.text ) >= bodySection.maxPoints ) return false;
 
-      // Não executa função caso não haja mais pontos a serem removidos
-      if( !Number( assignedPoints.text ) ) return false;
+      // Não executa função caso não haja mais pontos a serem adicionados
+      if( !Number( availablePoints.text ) ) return false;
 
-      // Remoção do dado
-      pointsDisplayer.removeChild( dices.pop() ).destroy( { children: true } );
+      // Atualiza textos sobre pontos
 
-      // Atualiza textos sobre dados
+      /// De pontos disponíveis
+      availablePoints.text = Number( availablePoints.text ) - 1;
 
-      /// De dados disponíveis
+      /// De pontos atribuídos
+      assignedPoints.text = Number( assignedPoints.text ) + 1;
+
+      // Controla dados do visualizador de pontos, em função da quantidade atual de pontos atribuídos
+      return Number( assignedPoints.text ) > 0 ? this.addDie( bodySection ) : this.removeDie( bodySection );
+    }
+
+    /// Remove ponto de um visualizador de pontos
+    rootBody.removePoint = function ( bodySection ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+
+      // Identificadores
+      var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
+          { dices } = pointsDisplayer;
+
+      // Não executa função caso quantidade mínima de pontos esteja presente
+      if( Number( assignedPoints.text ) <= bodySection.minPoints ) return false;
+
+      // Atualiza textos sobre pontos
+
+      /// De pontos disponíveis
       availablePoints.text = Number( availablePoints.text ) + 1;
 
-      /// De dados atribuídos
+      /// De pontos atribuídos
       assignedPoints.text = Number( assignedPoints.text ) - 1;
 
-      // Retorna seção
-      return bodySection;
+      // Controla dados do visualizador de pontos, em função da quantidade atual de pontos atribuídos
+      return Number( assignedPoints.text ) < 0 ? this.addDie( bodySection ) : this.removeDie( bodySection );
     }
 
     // Atribuição de propriedades de 'body.styleData'

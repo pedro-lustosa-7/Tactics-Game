@@ -9,7 +9,7 @@ export const CommanderNathera = function ( config = {} ) {
   CommanderNathera.init( this );
 
   // Identificadores
-  var { command, combativeness: { channeling, channeling: { paths } } } = this.content.stats;
+  var { command, combativeness: { channeling } } = this.content.stats;
 
   // Superconstrutor
   m.Elf.call( this, config );
@@ -48,10 +48,10 @@ export const CommanderNathera = function ( config = {} ) {
   /// Habilidades de canalização
 
   //// Enoth
-  [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 5 ];
+  [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 5 ];
 
   //// Voth
-  [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
+  [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 4 ];
 
   /// Definição de configurações finais de canalização
   m.channeling.close( this );
