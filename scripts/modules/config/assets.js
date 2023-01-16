@@ -269,7 +269,8 @@ defineProperties: {
         coin: 'coin',
         moves: 'moves',
         config: 'config',
-        fatePoints: 'fate-points'
+        fatePoints: 'fate-points',
+        fatePointsSymbol: 'fate-points-symbol'
       }
     }
   };

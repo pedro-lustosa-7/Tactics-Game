@@ -593,6 +593,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/misc/fate-points-symbol.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0,0</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>16,15,32,31</rect>
+                <key>scale9Paddings</key>
+                <rect>16,15,32,31</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/icons/stats/bonus.png</key>
             <key type="filename">../images/source/icons/stats/penalty.png</key>
             <struct type="IndividualSpriteSettings">
@@ -808,6 +823,7 @@
                     <filename>../images/source/icons/dices/wolf-die.png</filename>
                     <filename>../images/source/icons/stats/bonus.png</filename>
                     <filename>../images/source/icons/stats/penalty.png</filename>
+                    <filename>../images/source/icons/misc/fate-points-symbol.png</filename>
                 </array>
             </struct>
         </map>

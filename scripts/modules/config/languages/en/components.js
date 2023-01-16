@@ -115,6 +115,7 @@ import * as m from '../../../../modules.js';
     // Para paradas de combate
     components.combatBreak = function () {
       return {
+        // Título
         caption: 'Combat Break',
         // Texto para o texto suspenso do ícone da seção de ataque
         getAttackHoverText: function ( attack, maneuverSource ) {
@@ -145,29 +146,37 @@ import * as m from '../../../../modules.js';
           return hoverText;
         },
         // Texto para o texto suspenso do ícone da seção de modificadores de ataque
-        getAttackModifiersHoverText: function ( attack ) {
+        getAttackModifiersHoverText: function ( attack, dices = [] ) {
           // Identificadores
-          var hoverText = '';
+          var hoverText = '',
+              agilityDices = dices.filter( dieContainer => dieContainer.icon.name == 'agility' );
 
           // Adiciona cabeçalho do texto
           hoverText += `Attack Modifiers`;
 
           // Adiciona modificador do ataque, se existente
-          if( attack.modifier ) hoverText += `\n  ${ attack.modifier } from "${ m.languages.keywords.getManeuver( attack.name ) }"`;
+          if( attack.modifier ) hoverText += `\n  ${ attack.modifier } from "${ m.languages.keywords.getManeuver( attack.name ).toLowerCase() }"`;
+
+          // Adiciona pontos de agilidade, se existentes
+          if( agilityDices.length ) hoverText += `\n  ${ agilityDices.length } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 
           // Retorna texto suspenso
           return hoverText;
         },
         // Texto para o texto suspenso do ícone da seção de modificadores de defesa
-        getDefenseModifiersHoverText: function ( defense ) {
+        getDefenseModifiersHoverText: function ( defense, dices = [] ) {
           // Identificadores
-          var hoverText = '';
+          var hoverText = '',
+              agilityDices = dices.filter( dieContainer => dieContainer.icon.name == 'agility' );
 
           // Adiciona cabeçalho do texto
           hoverText += `Defense Modifiers`;
 
           // Adiciona modificador da defesa, se existente
-          if( defense?.modifier ) hoverText += `\n  ${ defense.modifier } from "${ m.languages.keywords.getManeuver( defense.name ) }"`;
+          if( defense?.modifier ) hoverText += `\n  ${ defense.modifier } from "${ m.languages.keywords.getManeuver( defense.name ).toLowerCase() }"`;
+
+          // Adiciona pontos de agilidade, se existentes
+          if( agilityDices.length ) hoverText += `\n  ${ agilityDices.length } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 
           // Retorna texto suspenso
           return hoverText;
@@ -198,7 +207,12 @@ import * as m from '../../../../modules.js';
         // Texto para o texto suspenso dos dados de bônus de ataque
         dieBonusHoverText: 'Bonus',
         // Texto para o texto suspenso dos dados de penalidades de ataque
-        diePenaltyHoverText: 'Penalty'
+        diePenaltyHoverText: 'Penalty',
+        // Texto para o texto suspenso dos ícones de pontos de destino
+        getFatePointHoverText: function ( parity, isSpent = false ) {
+          return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints' ).toLowerCase() + ': ' +
+                 ( isSpent ? 'spent' : 'not spent' );
+        }
       };
     }
 
