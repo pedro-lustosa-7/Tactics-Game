@@ -175,15 +175,19 @@
         <map type="IndividualSpriteSettingsMap">
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-elite-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-swordsman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-regular-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-regular-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-regular-swordsman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-rookie-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-rookie-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-rookie-swordsman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-maceman.png</key>
@@ -242,6 +246,10 @@
                     <filename>../images/source/cards/ogres/ogre-regular-slingman.png</filename>
                     <filename>../images/source/cards/ogres/ogre-rookie-slingman.png</filename>
                     <filename>../images/source/cards/ogres/ogre-veteran-slingman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-spearman.png</filename>
                 </array>
             </struct>
         </map>

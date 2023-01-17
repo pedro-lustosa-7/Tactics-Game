@@ -1,0 +1,83 @@
+// Módulos
+import * as m from '../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const GameDamage = function ( config = {} ) {
+  // Identificadores
+  var { points: damagePoints } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'damage-' ) );
+    m.oAssert( [ 'physical', 'elemental', 'astral' ].includes( this.type ) );
+    m.oAssert( Number.isInteger( damagePoints ) && damagePoints > 0 );
+  }
+
+  // Atribuição dos pontos de dano
+  this.points = damagePoints;
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Iniciação de propriedades
+  GameDamage.init = function ( damage ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( damage instanceof GameDamage );
+
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    damage.name = '';
+
+    /// Tipo de dano
+    damage.type = '';
+
+    /// Pontos de dano
+    damage.points = 0;
+
+    /// Calcula pontos de dano a serem infligidos em um alvo
+    damage.gaugeInflictedPoints = function ( attackPoints, target, penetration = 0 ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Number.isInteger( attackPoints ) && attackPoints >= 0 && attackPoints <= 10 );
+        m.oAssert( target instanceof m.Being );
+        m.oAssert( Number.isInteger( penetration ) && penetration >= 0 );
+      }
+
+      // Identificadores
+      var damageName = this.name.replace( /^damage-/, '' ),
+          targetNaturalResistances = target.content.stats.effectivity.resistances.natural.current,
+          targetGarments = Object.values( target.garments ?? {} ).filter( garment => garment.resistances ),
+          totalDamage = 0;
+
+      // Itera por pontos de ataque
+      for( let i = 1; i <= attackPoints; i++ ) {
+        // Identificadores
+        let resistanceValue = 0;
+
+        // Adiciona aos pontos de resistência valor da resistência natural alvo
+        resistanceValue += targetNaturalResistances[ damageName ];
+
+        // Itera por trajes do alvo
+        for( let garment of targetGarments ) {
+          // Filtra trajes cuja cobertura é excedida por ponto de ataque atual
+          if( garment.coverage < i ) continue;
+
+          // Adiciona aos pontos de resistência valor do traje alvo
+          resistanceValue += garment.resistances[ damageName ];
+        }
+
+        // Subtrai da resistência valor passado de penetração, sob o valor mínimo de 0
+        resistanceValue = Math.max( resistanceValue - penetration, 0 );
+
+        // Incrementa dano total com dano do ponto de ataque menos resistência aferida, sob o valor mínimo de 0
+        totalDamage += Math.max( this.points - resistanceValue, 0 );
+      }
+
+      // Retorna dano previsto a ser infligido
+      return totalDamage;
+    }
+  }
+}

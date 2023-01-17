@@ -20,7 +20,8 @@ defineProperties: {
       cardImages: [
         'dwarf-rookie-maceman', 'dwarf-regular-maceman', 'dwarf-veteran-maceman', 'dwarf-elite-maceman',
         'dwarf-rookie-swordsman', 'dwarf-regular-swordsman', 'dwarf-veteran-swordsman', 'dwarf-elite-swordsman',
-        'dwarf-rookie-axeman', 'dwarf-regular-axeman', 'dwarf-veteran-axeman', 'dwarf-elite-axeman'
+        'dwarf-rookie-axeman', 'dwarf-regular-axeman', 'dwarf-veteran-axeman', 'dwarf-elite-axeman',
+        'dwarf-rookie-spearman', 'dwarf-regular-spearman', 'dwarf-veteran-spearman', 'dwarf-elite-spearman'
       ]
     }, {
       name: 'Guilherme Menezes',

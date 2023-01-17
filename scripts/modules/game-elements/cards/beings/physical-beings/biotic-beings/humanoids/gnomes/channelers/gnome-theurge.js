@@ -10,7 +10,7 @@ export const GnomeTheurge = function ( config = {} ) {
 
   // Identificadores
   var { level = 2 } = config,
-      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting, channeling } } } } = this;
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { channeling } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
@@ -51,10 +51,10 @@ export const GnomeTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      paths.metoth.skill = 1;
+      channeling.paths.metoth.skill = 1;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 2 ];
 
       // Encerra operação
       break;
@@ -63,13 +63,13 @@ export const GnomeTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      paths.metoth.skill = 1;
+      channeling.paths.metoth.skill = 1;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 3 ];
 
       /// Faoth
-      [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 1 ];
 
       // Encerra operação
       break;
@@ -78,13 +78,13 @@ export const GnomeTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      paths.metoth.skill = 2;
+      channeling.paths.metoth.skill = 2;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 3 ];
 
       /// Faoth
-      [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 2 ];
 
       // Encerra operação
       break;
@@ -93,13 +93,13 @@ export const GnomeTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      paths.metoth.skill = 2;
+      channeling.paths.metoth.skill = 2;
 
       /// Voth
-      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 5 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 5 ];
 
       /// Faoth
-      [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 2 ];
   }
 
   /// Definição de configurações finais de canalização

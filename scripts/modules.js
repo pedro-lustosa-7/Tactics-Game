@@ -631,6 +631,16 @@ export { ManeuverBlock } from './modules/game-elements/maneuvers/defensive-maneu
 export { ManeuverRepel } from './modules/game-elements/maneuvers/defensive-maneuvers/instances/maneuver-repel.js';
 export { ManeuverCover } from './modules/game-elements/maneuvers/defensive-maneuvers/instances/maneuver-cover.js';
 
+//// Danos
+export { GameDamage } from './modules/game-elements/damages/game-damage.js';
+export { DamageBlunt } from './modules/game-elements/damages/instances/damage-blunt.js';
+export { DamageSlash } from './modules/game-elements/damages/instances/damage-slash.js';
+export { DamagePierce } from './modules/game-elements/damages/instances/damage-pierce.js';
+export { DamageFire } from './modules/game-elements/damages/instances/damage-fire.js';
+export { DamageShock } from './modules/game-elements/damages/instances/damage-shock.js';
+export { DamageMana } from './modules/game-elements/damages/instances/damage-mana.js';
+export { DamageEther } from './modules/game-elements/damages/instances/damage-ether.js';
+
 //// Misturas
 
 ///// Estatísticas de cartas

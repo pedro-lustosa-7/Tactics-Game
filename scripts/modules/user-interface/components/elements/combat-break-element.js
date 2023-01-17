@@ -40,6 +40,17 @@ export const CombatBreakElement = function ( config = {} ) {
   // Atribuição de propriedades das configurações à parada
   for( let property of [ 'attacker', 'defender', 'attack', 'defense' ] ) this[ property ] = config[ property ];
 
+  // Geração e captura dos objetos de dano da parada
+  this.damages = Object.entries( attack.maneuver.damage ).map( function ( entry ) {
+    // Identifica construtor alvo
+    var targetConstructor = [ m.DamageBlunt, m.DamageSlash, m.DamagePierce, m.DamageFire, m.DamageShock, m.DamageMana, m.DamageEther ].find(
+          constructor => constructor.name.toLowerCase() == 'damage' + entry[ 0 ]
+        );
+
+    // Retorna objeto de dano
+    return new targetConstructor( { points: entry[ 1 ] } );
+  } );
+
   // Conteúdo do elemento
   elementContent: {
     // Identificadores
@@ -346,41 +357,14 @@ defineProperties: {
     /// Calcula pontos de dano a serem infligidos ao fim da parada
     component.gaugeInflictedDamage = function () {
       // Identificadores
-      var { attack, defender } = this,
+      var { attack: { maneuver }, damages, defender } = this,
           attackPoints = this.gaugeInflictedAttack(),
-          defenderNaturalResistances = defender.content.stats.effectivity.resistances.natural.current,
-          defenderGarments = Object.values( defender.garments ).filter( garment => garment.resistances ),
           totalDamages = {};
 
-      // Itera por danos no ataque alvo
-      for( let damageName in attack.maneuver.damage ) {
-        // Identificadores
-        let totalDamage = 0;
-
-        // Itera por pontos de ataque
-        for( i = 1; i <= attackPoints; i++ ) {
-          // Identificadores
-          let damageValue = attack.maneuver.damage[ damageName ];
-
-          // Subtrai do valor do dano valor da resistência natural alvo
-          damageValue -= defenderNaturalResistances[ damageName ];
-
-          // Itera por trajes do defensor
-          for( let garment of defenderGarments ) {
-            // Filtra trajes cuja cobertura é excedida por ponto de ataque atual
-            if( garment.coverage < i ) continue;
-
-            // Subtrai do valor do dano valor da resistência do traje alvo
-            damageValue -= garment.resistances[ damageName ];
-          }
-
-          // Incrementa dano total com dano do ponto de ataque
-          totalDamage += Math.max( damageValue, 0 );
-        }
-
-        // Registra dano total alvo nos danos totais a serem infligidos
-        totalDamages[ damageName ] = totalDamage;
-      }
+      // Registra dano total previsto para ser infligido, enquanto separado por tipo de dano
+      damages.forEach( ( damage, index ) =>
+        totalDamages[ damage.name.replace( /^damage-/, '' ) ] = damage.gaugeInflictedPoints( attackPoints, defender, index ? 0 : maneuver.penetration )
+      );
 
       // Retorna danos totais a serem infligidos
       return totalDamages;
