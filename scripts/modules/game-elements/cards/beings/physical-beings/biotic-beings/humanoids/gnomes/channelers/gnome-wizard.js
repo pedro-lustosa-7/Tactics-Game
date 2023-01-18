@@ -62,27 +62,27 @@ export const GnomeWizard = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         paths.metoth.skill = 1;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 1 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
         break;
       case 2:
         paths.metoth.skill = 2;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
         break;
       case 3:
         paths.metoth.skill = 3;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 2 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
         break;
       case 4:
         paths.metoth.skill = 3;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
     }
 
     // Definição de configurações finais de canalização

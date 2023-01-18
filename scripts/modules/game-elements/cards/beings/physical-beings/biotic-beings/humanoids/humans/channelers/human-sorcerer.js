@@ -61,23 +61,24 @@ export const HumanSorcerer = function ( config = {} ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        paths.powth.skill = 2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 1 ];
+        paths.powth.skill = 1;
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
         break;
       case 2:
-        paths.metoth.skill = 1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
         paths.powth.skill = 2;
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 2 ];
         break;
       case 3:
-        paths.metoth.skill = 1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
         paths.powth.skill = 3;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 2 ];
         break;
       case 4:
-        paths.metoth.skill = 2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
         paths.powth.skill = 3;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 4 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
     }
 
     // Definição de configurações finais de canalização

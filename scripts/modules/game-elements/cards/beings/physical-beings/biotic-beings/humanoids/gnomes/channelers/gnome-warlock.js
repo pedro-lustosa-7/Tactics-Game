@@ -65,14 +65,15 @@ export const GnomeWarlock = function ( config = {} ) {
         break;
       case 2:
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
         break;
       case 3:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
         break;
       case 4:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 5 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
     }
 
     // Definição de configurações finais de canalização

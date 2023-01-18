@@ -17,27 +17,3 @@ Gno     21        6         7         5         7
 Gob     16        8         4         6         3
 
 Ogr     56        3         5         3         5
-
-------------------
-
-Total de Níveis em Senda por Raça:
-
-        Met       Eno       Pow       Vot       Fao
-
-Hum     16        8         20        22        18
-
-Orq     0         24        0         11        9
-
-Elf     22        16        14        12        12
-
-Ana     0         0         0         0         0
-
-Hal     10        0         12        0         14
-
-Gno     15        11        0         31        12
-
-Gob     3         6         11        0         0
-
-Ogr     10        0         0         0         0
-
-        76        65        57        76        65

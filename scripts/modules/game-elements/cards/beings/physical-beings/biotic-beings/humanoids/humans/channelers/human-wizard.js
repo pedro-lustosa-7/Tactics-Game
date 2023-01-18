@@ -70,12 +70,12 @@ export const HumanWizard = function ( config = {} ) {
       case 3:
         paths.metoth.skill = 3;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+        paths.powth.skill = 1;
         break;
       case 4:
         paths.metoth.skill = 4;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
+        paths.powth.skill = 2;
     }
 
     // Definição de configurações finais de canalização

@@ -79,8 +79,9 @@ export const GoblinSorcerer = function ( config = {} ) {
         this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
         // Canalização
+        paths.metoth.skill = 1;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
-        paths.powth.skill = 3;
+        paths.powth.skill = 2;
         break;
       case 3:
         // Habilidades
@@ -90,7 +91,7 @@ export const GoblinSorcerer = function ( config = {} ) {
         this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
         // Canalização
-        paths.metoth.skill = 1;
+        paths.metoth.skill = 2;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         paths.powth.skill = 3;
         break;
@@ -104,7 +105,7 @@ export const GoblinSorcerer = function ( config = {} ) {
         // Canalização
         paths.metoth.skill = 2;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
-        paths.powth.skill = 3;
+        paths.powth.skill = 4;
     }
 
     // Definição de configurações finais de canalização
