@@ -53,8 +53,8 @@ export const ElfWizard = function ( config = {} ) {
       /// Metoth
       channeling.paths.metoth.skill = 2;
 
-      /// Powth
-      channeling.paths.powth.skill = 1;
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
 
       // Encerra operação
       break;
@@ -65,11 +65,11 @@ export const ElfWizard = function ( config = {} ) {
       /// Metoth
       channeling.paths.metoth.skill = 3;
 
-      /// Enoth
-      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'negative', 1 ];
-
       /// Powth
       channeling.paths.powth.skill = 1;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
 
       // Encerra operação
       break;
@@ -86,8 +86,8 @@ export const ElfWizard = function ( config = {} ) {
       /// Powth
       channeling.paths.powth.skill = 1;
 
-      /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 1 ];
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
 
       // Encerra operação
       break;

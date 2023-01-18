@@ -91,9 +91,6 @@ export const ElfTheurge = function ( config = {} ) {
       /// Powth
       channeling.paths.powth.skill = 2;
 
-      /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
-
       // Encerra operação
       break;
     // Nível 3
@@ -122,9 +119,6 @@ export const ElfTheurge = function ( config = {} ) {
       /// Powth
       channeling.paths.powth.skill = 3;
 
-      /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 1 ];
-
       // Encerra operação
       break;
     // Nível 4
@@ -148,13 +142,10 @@ export const ElfTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 4 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 5 ];
 
       /// Powth
       channeling.paths.powth.skill = 4;
-
-      /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 2 ];
   }
 
   /// Definição de configurações finais de canalização

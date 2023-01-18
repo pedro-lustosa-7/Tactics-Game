@@ -103,7 +103,7 @@ export const CombatBreakElement = function ( config = {} ) {
               dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
-              availablePoints: attackerAttributes.agility,
+              availablePoints: Math.min( attackerAttributes.agility, 5 ),
               assignedPoints: attack.maneuver.modifier
             },
             defenseModifiers: {
@@ -113,7 +113,7 @@ export const CombatBreakElement = function ( config = {} ) {
               dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
-              availablePoints: !defense || isDodgeDefense ? 0 : defenderAttributes.agility,
+              availablePoints: !defense || isDodgeDefense ? 0 : Math.min( defenderAttributes.agility, 5 ),
               assignedPoints: defense?.maneuver.modifier ?? 0
             }
           };
@@ -158,7 +158,16 @@ export const CombatBreakElement = function ( config = {} ) {
     // Rodapé
     footer: {
       // Identificadores
-      let fateIcons = elementFooter.fateIcons = {};
+      let fateIcons = elementFooter.fateIcons = {},
+          damagePreview = elementFooter.damagePreview = {},
+          shortPreview = damagePreview.short = elementFooter.addChild( new PIXI.Container() ),
+          longPreview = damagePreview.long = elementFooter.addChild( new PIXI.Container() ),
+          shortPreviewStyle = {
+            fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -21
+          },
+          longPreviewStyle = {
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -14
+          };
 
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {
@@ -168,6 +177,85 @@ export const CombatBreakElement = function ( config = {} ) {
         // Define texto suspenso do ícone
         fateIcon.hoverText = combatBreakTexts.getFatePointHoverText( parity );
       }
+
+      // Atribui arranjo de danos ao contedor do dano previsto resumido
+      shortPreview.damages = [];
+
+      // Atribui arranjo de modificadores ao contedor do dano previsto extenso
+      longPreview.modifiers = [];
+
+      // Atribui arranjo de separadores aos contedores do dano previsto
+      for( let preview of [ shortPreview, longPreview ] ) preview.separators = [];
+
+      // Itera por danos da parada, para gerar visualizador resumido do dano previsto
+      for( let i = 0; i < this.damages.length; i++ ) {
+        // Caso dano atual não seja o primeiro, cria um separador
+        if( i ) shortPreview.separators.push( shortPreview.addChild( new PIXI.BitmapText( ' + ', shortPreviewStyle ) ) );
+
+        // Gera um indicador de dano
+        shortPreview.damages.push( shortPreview.addChild( new PIXI.BitmapText( '0', shortPreviewStyle ) ) );
+
+        // Registra dano de referência no indicador alvo
+        shortPreview.damages[ i ].source = this.damages[ i ];
+
+        // Captura texto suspenso do dano alvo
+        shortPreview.damages[ i ].hoverText = combatBreakTexts.getTotalDamageHoverText( this.damages[ i ] );
+      }
+
+      // Geração do visualizador extenso do dano previsto
+
+      /// Seta para retornar ao dano resumido
+      longPreview.modifiers.push(
+        longPreview.modifiers.backArrow = longPreview.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) )
+      );
+
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( '( ', longPreviewStyle ) ) );
+
+      /// Dano bruto
+      longPreview.modifiers.push(
+        longPreview.modifiers.rawDamage = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
+
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' - ( ', longPreviewStyle ) ) );
+
+      /// Resistência natural
+      longPreview.modifiers.push(
+        longPreview.modifiers.naturalResistance = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
+
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' + ', longPreviewStyle ) ) );
+
+      /// Resistência do traje primário
+      longPreview.modifiers.push(
+        longPreview.modifiers.primaryGarmentResistance = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
+
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' + ', longPreviewStyle ) ) );
+
+      /// Resistência do traje secundário
+      longPreview.modifiers.push(
+        longPreview.modifiers.secondaryGarmentResistance = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
+
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' - ', longPreviewStyle ) ) );
+
+      /// Penetração
+      longPreview.modifiers.push(
+        longPreview.modifiers.penetration = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
+
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' ) ) * ', longPreviewStyle ) ) );
+
+      /// Pontos de ataque
+      longPreview.modifiers.push(
+        longPreview.modifiers.attackPoints = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
     }
 
     // Inserção dos componentes do elemento
@@ -183,7 +271,7 @@ export const CombatBreakElement = function ( config = {} ) {
         largestAvailablePointsWidth = Object.values( bodySections ).map( section => section.body.availablePoints ).reduce(
           ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current
         ).width,
-        { fateIcons } = elementFooter;
+        { fateIcons, damagePreview } = elementFooter;
 
     // Itera por seções do corpo
     for( let sectionName in bodySections ) {
@@ -265,12 +353,21 @@ export const CombatBreakElement = function ( config = {} ) {
     // Posiciona rodapé da parada
     elementFooter.position.set( 0, elementBody.y + elementBody.height + bodyMarginBottom );
 
+    // Centraliza verticalmente componentes do rodapé
+    for( let child of elementFooter.children ) child.y = elementFooter.height * .5 - child.height * .5;
+
     // Posiciona horizontalmente ícone sobre ponto de destino par
     fateIcons.even.x = elementBody.width - fateIcons.even.width;
+
+    // Por padrão, oculta visualizador de dano previsto extenso
+    damagePreview.long.visible = false;
   }
 
   /// Interatividade do elemento
   elementInteraction: {
+    // Identificadores
+    let { fateIcons: { odd: oddFateIcon, even: evenFateIcon }, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
+
     // Itera por seções do corpo
     for( let sectionName in bodySections ) {
       // Filtra seções que não estejam inseridas no corpo
@@ -279,11 +376,10 @@ export const CombatBreakElement = function ( config = {} ) {
       // Identificadores
       let section = bodySections[ sectionName ],
           { title: sectionTitle, body: sectionBody, footer: sectionFooter } = section,
-          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody,
-          { fateIcons } = elementFooter;
+          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody;
 
       // Itera por componentes da seção
-      for( let component of [ sectionTitle, availablePoints, minusArrow, plusArrow, assignedPoints, fateIcons.odd, fateIcons.even ] ) {
+      for( let component of [ sectionTitle, availablePoints, minusArrow, plusArrow, assignedPoints ] ) {
         // Torna componente interativo
         component.interactive = true;
 
@@ -309,7 +405,19 @@ export const CombatBreakElement = function ( config = {} ) {
           arrow.addListener( 'click', () => sectionTitle.hoverText = section.updateTitleHoverText( pointsDisplayer.dices ) );
       }
     }
+
+    // Itera por componentes do rodapé
+    for( let component of [ oddFateIcon, evenFateIcon, ...shortPreview.damages, ...longPreview.modifiers ] ) {
+      // Torna componente interativo
+      component.interactive = true;
+
+      // Para componentes com texto suspenso, adiciona evento para sua exibição
+      if( component.hoverText ) component.addListener( 'mouseover', m.app.showHoverText );
+    }
   }
+
+  // Define visualização inicial do dano previsto
+  this.gaugeInflictedDamage();
 }
 
 /// Propriedades do construtor
@@ -357,14 +465,33 @@ defineProperties: {
     /// Calcula pontos de dano a serem infligidos ao fim da parada
     component.gaugeInflictedDamage = function () {
       // Identificadores
-      var { attack: { maneuver }, damages, defender } = this,
+      var { attack: { maneuver }, damages, defender, footer: elementFooter } = this,
+          { damagePreview, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter,
           attackPoints = this.gaugeInflictedAttack(),
           totalDamages = {};
 
-      // Registra dano total previsto para ser infligido, enquanto separado por tipo de dano
-      damages.forEach( ( damage, index ) =>
-        totalDamages[ damage.name.replace( /^damage-/, '' ) ] = damage.gaugeInflictedPoints( attackPoints, defender, index ? 0 : maneuver.penetration )
-      );
+      // Itera por danos da parada
+      for( let i = 0; i < damages.length; i++ ) {
+        // Identificadores
+        let damage = damages[ i ],
+            totalDamage = damage.gaugeInflictedPoints( attackPoints, defender, i ? 0 : maneuver.penetration ),
+            previousSeparator = shortPreview.separators[ i - 1 ],
+            [ currentDamage, currentSeparator ] = [ shortPreview.damages[ i ], shortPreview.separators[ i ] ];
+
+        // Atualiza valor exibido do dano previsto atinente
+        currentDamage.text = totalDamage.toString();
+
+        // Atualiza posicionamento horizontal dos componentes atuais do dano resumido
+
+        /// Dano previsto
+        currentDamage.x = previousSeparator ? previousSeparator.x + previousSeparator.width : 0;
+
+        /// Separador, se existente
+        if( currentSeparator ) currentSeparator.x = currentDamage.x + currentDamage.width;
+      }
+
+      // Centraliza horizontalmente visualizadores de dano previsto
+      for( let preview of [ shortPreview, longPreview ] ) preview.x = elementFooter.width * .5 - preview.width * .5;
 
       // Retorna danos totais a serem infligidos
       return totalDamages;
@@ -421,7 +548,7 @@ defineProperties: {
       var { dieName, dieHoverText } = bodySection,
           { assignedPoints } = bodySection.body,
           isBonus = Number( assignedPoints.text ) >= 0,
-          dieIconName = !isModifier ? bodySection.dieIconName : isBonus ? m.assets.images.icons.stats.modifier : m.assets.images.icons.stats.penaltyModifier,
+          dieIconName = !isBonus ? m.assets.images.icons.stats.penaltyModifier : isModifier ? m.assets.images.icons.stats.modifier : bodySection.dieIconName,
           dieContainer = new PIXI.Container(),
           die = dieContainer.die = new PIXI.Sprite( PIXI.utils.TextureCache[ dieName ] ),
           dieIcon = dieContainer.icon = new PIXI.Sprite( PIXI.utils.TextureCache[ dieIconName ] ),
@@ -447,7 +574,7 @@ defineProperties: {
       die.interactive = true;
 
       /// Confere a dado seu texto suspenso
-      die.hoverText = !isModifier ? dieHoverText : isBonus ? combatBreakTexts.dieBonusHoverText : combatBreakTexts.diePenaltyHoverText;
+      die.hoverText = !isBonus ? combatBreakTexts.diePenaltyHoverText : isModifier ? combatBreakTexts.dieBonusHoverText : dieHoverText;
 
       /// Adiciona evento para exibir texto suspenso do dado
       die.addListener( 'mouseover', m.app.showHoverText );

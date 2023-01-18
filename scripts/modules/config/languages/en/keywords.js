@@ -530,40 +530,40 @@ import * as m from '../../../../modules.js';
     // Para manobras
     keywords.getManeuver = function ( string ) {
       // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'maneuver-unarmed':
+      switch( string?.replace( /^maneuver-/, '' ) ) {
+        case 'unarmed':
           return 'Unarmed';
-        case 'maneuver-bash':
+        case 'bash':
           return 'Bash';
-        case 'maneuver-cut':
+        case 'cut':
           return 'Cut';
-        case 'maneuver-thrust':
+        case 'thrust':
           return 'Thrust';
-        case 'maneuver-shoot':
+        case 'shoot':
           return 'Shoot';
-        case 'maneuver-throw':
+        case 'throw':
           return 'Throw';
-        case 'maneuver-scratch':
+        case 'scratch':
           return 'Scratch';
-        case 'maneuver-bite':
+        case 'bite':
           return 'Bite';
-        case 'maneuver-swarm':
+        case 'swarm':
           return 'Swarm';
-        case 'maneuver-burn':
+        case 'burn':
           return 'Burn';
-        case 'maneuver-mana-bolt':
+        case 'mana-bolt':
           return 'Mana Bolt';
-        case 'maneuver-rapture':
+        case 'rapture':
           return 'Rapture';
-        case 'maneuver-repress':
+        case 'repress':
           return 'Repress';
-        case 'maneuver-dodge':
+        case 'dodge':
           return 'Dodge';
-        case 'maneuver-block':
+        case 'block':
           return 'Block';
-        case 'maneuver-repel':
+        case 'repel':
           return 'Repel';
-        case 'maneuver-cover':
+        case 'cover':
           return 'Cover';
         default:
           return m.languages.defaultFallback;
@@ -573,7 +573,7 @@ import * as m from '../../../../modules.js';
     // Para danos
     keywords.getDamage = function ( string ) {
       // Retorna texto equivalente a 'string'
-      switch( string ) {
+      switch( string?.replace( /^damage-/, '' ) ) {
         case 'blunt':
           return 'Blunt';
         case 'slash':
@@ -729,76 +729,76 @@ import * as m from '../../../../modules.js';
     // Para ações
     keywords.getAction = function ( string ) {
       // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'action-abort':
+      switch( string?.replace( /^action-/, '' ) ) {
+        case 'abort':
           return 'Abort';
-        case 'action-absorb':
+        case 'absorb':
           return 'Absorb';
-        case 'action-activate':
+        case 'activate':
           return 'Activate';
-        case 'action-attack':
+        case 'attack':
           return 'Attack';
-        case 'action-banish':
+        case 'banish':
           return 'Banish';
-        case 'action-channel':
+        case 'channel':
           return 'Channel';
-        case 'action-consume':
+        case 'consume':
           return 'Consume';
-        case 'action-defend':
+        case 'defend':
           return 'Defend';
-        case 'action-deploy':
+        case 'deploy':
           return 'Deploy';
-        case 'action-disengage':
+        case 'disengage':
           return 'Disengage';
-        case 'action-end':
+        case 'end':
           return 'End';
-        case 'action-energize':
+        case 'energize':
           return 'Energize';
-        case 'action-engage':
+        case 'engage':
           return 'Engage';
-        case 'action-equip':
+        case 'equip':
           return 'Equip';
-        case 'action-ether-blast':
+        case 'ether-blast':
           return 'Ether Blast';
-        case 'action-expel':
+        case 'expel':
           return 'Expel';
-        case 'action-fire-bolt':
+        case 'fire-bolt':
           return 'Fire Bolt';
-        case 'action-guard':
+        case 'guard':
           return 'Guard';
-        case 'action-handle':
+        case 'handle':
           return 'Handle';
-        case 'action-intercept':
+        case 'intercept':
           return 'Intercept';
-        case 'action-mana-bolt':
+        case 'mana-bolt':
           return 'Mana Bolt';
-        case 'action-move':
+        case 'move':
           return 'Move';
-        case 'action-possess':
+        case 'possess':
           return 'Possess';
-        case 'action-prepare':
+        case 'prepare':
           return 'Prepare';
-        case 'action-relocate':
+        case 'relocate':
           return 'Relocate';
-        case 'action-retreat':
+        case 'retreat':
           return 'Retreat';
-        case 'action-summon':
+        case 'summon':
           return 'Summon';
-        case 'action-suspend':
+        case 'suspend':
           return 'Suspend';
-        case 'action-sustain':
+        case 'sustain':
           return 'Sustain';
-        case 'action-swap':
+        case 'swap':
           return 'Swap';
-        case 'action-tear':
+        case 'tear':
           return 'Tear';
-        case 'action-transfer':
+        case 'transfer':
           return 'Transfer';
-        case 'action-unequip':
+        case 'unequip':
           return 'Unequip';
-        case 'action-unsummon':
+        case 'unsummon':
           return 'Unsummon';
-        case 'action-vampirize':
+        case 'vampirize':
           return 'Vampirize';
         default:
           return m.languages.defaultFallback;

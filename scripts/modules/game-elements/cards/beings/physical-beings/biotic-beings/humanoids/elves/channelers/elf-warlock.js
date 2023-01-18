@@ -50,14 +50,8 @@ export const ElfWarlock = function ( config = {} ) {
     case 1:
       // Habilidades de canalização
 
-      /// Metoth
-      channeling.paths.metoth.skill = 1;
-
-      /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 1 ];
-
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 1 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
 
       // Encerra operação
       break;
@@ -66,13 +60,13 @@ export const ElfWarlock = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      channeling.paths.metoth.skill = 2;
+      channeling.paths.metoth.skill = 1;
 
       /// Voth
       [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 1 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
 
       // Encerra operação
       break;
@@ -87,7 +81,7 @@ export const ElfWarlock = function ( config = {} ) {
       [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 2 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 4 ];
 
       // Encerra operação
       break;
@@ -102,7 +96,7 @@ export const ElfWarlock = function ( config = {} ) {
       [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 4 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 5 ];
   }
 
   /// Definição de configurações finais de canalização

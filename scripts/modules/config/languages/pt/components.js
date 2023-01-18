@@ -210,6 +210,11 @@ import * as m from '../../../../modules.js';
         dieBonusHoverText: 'Bônus',
         // Texto para o texto suspenso dos dados de penalidades de ataque
         diePenaltyHoverText: 'Penalidade',
+        // Texto para o texto suspenso dos textos de dano total
+        getTotalDamageHoverText: function ( damage ) {
+          return `Dano total de ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } a ser infligido\n` +
+                 `Clica para ver sua fórmula`
+        },
         // Texto para o texto suspenso dos ícones de pontos de destino
         getFatePointHoverText: function ( parity, isSpent = false ) {
           return m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints' ).slice( 1 ).toLowerCase() + ' ' +
