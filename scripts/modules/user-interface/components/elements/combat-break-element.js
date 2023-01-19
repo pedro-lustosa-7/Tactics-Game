@@ -428,8 +428,8 @@ export const CombatBreakElement = function ( config = {} ) {
       /// Evento para remover pontos de uma seção, e emitir som de clique segundo seu sucesso
       minusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.removePoint( section ) ? 'click-previous' : 'click-deny' ].play() );
 
-      /// Evento para atualizar dano previsto a ser infligido
-      for( let arrow of [ plusArrow, minusArrow ] ) arrow.addListener( 'click', this.gaugeInflictedDamage, this );
+      /// Evento para atualizar visualização do dano previsto a ser infligido
+      for( let arrow of [ plusArrow, minusArrow ] ) arrow.addListener( 'click', this.updateDamagePreview, this );
 
       /// Para seções com função de atualização do título
       if( section.updateTitleHoverText ) {
@@ -447,10 +447,21 @@ export const CombatBreakElement = function ( config = {} ) {
       // Para componentes com texto suspenso, adiciona evento para sua exibição
       if( component.hoverText ) component.addListener( 'mouseover', m.app.showHoverText );
     }
+
+    // Itera por danos do visualizador de dano resumido, e por seta do visualizador de dano extenso
+    for( let component of [ ...shortPreview.damages, longPreview.modifiers.backArrow ] ) {
+      // Adiciona som de clique ao componente alvo, em função do visualizador em que está
+      component.addListener( 'click', eventData =>
+        m.assets.audios.soundEffects[ eventData.currentTarget == longPreview.modifiers.backArrow ? 'click-previous' : 'click-next' ].play()
+      );
+
+      // Adiciona evento para para exibir o visualizador de dano atualmente oculto
+      component.addListener( 'click', this.toggleVisibleDamagePreview, this );
+    }
   }
 
   // Define visualização inicial do dano previsto
-  this.gaugeInflictedDamage();
+  this.updateDamagePreview();
 }
 
 /// Propriedades do construtor
@@ -495,8 +506,45 @@ defineProperties: {
       return inflictedPoints;
     }
 
-    /// Calcula pontos de dano a serem infligidos ao fim da parada
-    component.gaugeInflictedDamage = function () {
+    /// Alterna visualização de componentes, entre os visualizadores de dano resumido e extenso
+    component.toggleVisibleDamagePreview = function ( eventData = {} ) {
+      // Identificadores
+      var clickedComponent = eventData.currentTarget,
+          elementFooter = this.footer,
+          { damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
+
+      // Alterna visualização em função do componente atualmente visível
+      return shortPreview.visible ? showLongPreview.call( this ) : showShortPreview.call( this );
+
+      // Exibe visualizador resumido de dano
+      function showShortPreview() {
+        // Atualiza visualizador resumido de dano
+        this.updateDamageShortPreview();
+
+        // Revela visualizador resumido de dano, e oculta o extenso
+        [ shortPreview.visible, longPreview.visible ] = [ true, false ];
+      }
+
+      // Exibe visualizador extenso de dano
+      function showLongPreview() {
+        // Define dano de referência do visualizador extenso como igual ao que foi clicado
+        longPreview.sourceDamage = clickedComponent.source;
+
+        // Atualiza visualizador extenso de dano
+        this.updateDamageLongPreview();
+
+        // Oculta visualizador resumido de dano, e revela o extenso
+        [ shortPreview.visible, longPreview.visible ] = [ false, true ];
+      }
+    }
+
+    /// Atualiza visualizador de dano visível
+    component.updateDamagePreview = function () {
+      return this.footer.damagePreview.short.visible ? this.updateDamageShortPreview() : this.updateDamageLongPreview();
+    }
+
+    /// Atualiza visualizador resumido de dano
+    component.updateDamageShortPreview = function () {
       // Identificadores
       var { attack: { maneuver }, damages, defender, footer: elementFooter } = this,
           { damagePreview, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter,
@@ -528,6 +576,11 @@ defineProperties: {
 
       // Retorna danos totais a serem infligidos
       return totalDamages;
+    }
+
+    /// Atualiza visualizador extenso de dano
+    component.updateDamageLongPreview = function () {
+      console.count();
     }
 
     // Atribuição de propriedades de 'body'
