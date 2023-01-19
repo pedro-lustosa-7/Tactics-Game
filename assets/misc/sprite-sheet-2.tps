@@ -189,9 +189,13 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-adept-wizard.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-disciple-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-maceman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-slingman.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-master-wizard.png</key>
+            <key type="filename">../images/source/cards/ogres/ogre-novice-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-regular-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-regular-maceman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-regular-slingman.png</key>
@@ -250,6 +254,10 @@
                     <filename>../images/source/cards/dwarves/dwarf-regular-spearman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-rookie-spearman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-adept-wizard.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-disciple-wizard.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-master-wizard.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-novice-wizard.png</filename>
                 </array>
             </struct>
         </map>

@@ -256,6 +256,31 @@ export const CombatBreakElement = function ( config = {} ) {
       longPreview.modifiers.push(
         longPreview.modifiers.attackPoints = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
       );
+
+      // Definição dos textos suspensos do visualizador extenso do dano previsto
+
+      /// Da seta para retornar ao dano resumido
+      longPreview.modifiers.backArrow.hoverText = combatBreakTexts.totalDamageArrowHoverText;
+
+      /// Do dano bruto
+      longPreview.modifiers.rawDamage.hoverText = combatBreakTexts.rawDamageHoverText;
+
+      /// Da resistência natural
+      longPreview.modifiers.naturalResistance.hoverText = combatBreakTexts.naturalResistanceHoverText;
+
+      /// Da resistência do traje primário
+      longPreview.modifiers.primaryGarmentResistance.hoverText =
+        combatBreakTexts.getPrimaryGarmentResistanceHoverText( defender.garments?.primary?.coverage ?? 0 );
+
+      /// Da resistência do traje secundário
+      longPreview.modifiers.secondaryGarmentResistance.hoverText =
+        combatBreakTexts.getSecondaryGarmentResistanceHoverText( defender.garments?.secondary?.coverage ?? 0 );
+
+      /// Da penetração
+      longPreview.modifiers.penetration = combatBreakTexts.penetrationHoverText;
+
+      /// Dos pontos de ataque
+      longPreview.modifiers.attackPoints = combatBreakTexts.attackPointsHoverText;
     }
 
     // Inserção dos componentes do elemento
@@ -271,7 +296,7 @@ export const CombatBreakElement = function ( config = {} ) {
         largestAvailablePointsWidth = Object.values( bodySections ).map( section => section.body.availablePoints ).reduce(
           ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current
         ).width,
-        { fateIcons, damagePreview } = elementFooter;
+        { fateIcons, damagePreview, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
 
     // Itera por seções do corpo
     for( let sectionName in bodySections ) {
@@ -329,9 +354,17 @@ export const CombatBreakElement = function ( config = {} ) {
 
     // Configurações dos ícones de pontos de destino
     for( let icon of [ fateIcons.odd, fateIcons.even ] ) {
-      // Redimensiona ícone
+      // Redimensionamento
       icon.oScaleByGreaterSize( 22 );
     }
+
+    // Configuração da seta do visualizador de dano previsto extenso
+
+    /// Redimensionamento
+    longPreview.modifiers.backArrow.oScaleByGreaterSize( arrowSize );
+
+    /// Modo de botão
+    longPreview.modifiers.backArrow.buttonMode = true;
 
     // Posiciona cabeçalho da parada
     elementHeading.position.set( this.width * .5 - elementHeading.width * .5, 0 );
@@ -360,7 +393,7 @@ export const CombatBreakElement = function ( config = {} ) {
     fateIcons.even.x = elementBody.width - fateIcons.even.width;
 
     // Por padrão, oculta visualizador de dano previsto extenso
-    damagePreview.long.visible = false;
+    longPreview.visible = false;
   }
 
   /// Interatividade do elemento

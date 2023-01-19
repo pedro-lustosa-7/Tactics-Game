@@ -28,7 +28,8 @@ defineProperties: {
       cardImages: [
         'ogre-rookie-maceman', 'ogre-regular-maceman', 'ogre-veteran-maceman', 'ogre-elite-maceman',
         'ogre-rookie-axeman', 'ogre-regular-axeman', 'ogre-veteran-axeman', 'ogre-elite-axeman',
-        'ogre-rookie-slingman', 'ogre-regular-slingman', 'ogre-veteran-slingman', 'ogre-elite-slingman'
+        'ogre-rookie-slingman', 'ogre-regular-slingman', 'ogre-veteran-slingman', 'ogre-elite-slingman',
+        'ogre-novice-wizard', 'ogre-disciple-wizard', 'ogre-adept-wizard', 'ogre-master-wizard'
       ]
     } ]
   };

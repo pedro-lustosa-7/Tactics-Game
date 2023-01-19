@@ -119,7 +119,7 @@ import * as m from '../../../../modules.js';
       return {
         // Título
         caption: 'Parada de Combate',
-        // Texto para o texto suspenso do ícone da seção de ataque
+        // Para o texto suspenso do ícone da seção de ataque
         getAttackHoverText: function ( attack, maneuverSource ) {
           // Identificadores
           var hoverText = '';
@@ -133,7 +133,7 @@ import * as m from '../../../../modules.js';
           // Retorna texto suspenso
           return hoverText;
         },
-        // Texto para o texto suspenso do ícone da seção de defesa
+        // Para o texto suspenso do ícone da seção de defesa
         getDefenseHoverText: function ( defense, maneuverSource ) {
           // Identificadores
           var hoverText = '';
@@ -147,7 +147,7 @@ import * as m from '../../../../modules.js';
           // Retorna texto suspenso
           return hoverText;
         },
-        // Texto para o texto suspenso do ícone da seção de modificadores de ataque
+        // Para o texto suspenso do ícone da seção de modificadores de ataque
         getAttackModifiersHoverText: function ( attack, dices = [] ) {
           // Identificadores
           var hoverText = '',
@@ -165,7 +165,7 @@ import * as m from '../../../../modules.js';
           // Retorna texto suspenso
           return hoverText;
         },
-        // Texto para o texto suspenso do ícone da seção de modificadores de defesa
+        // Para o texto suspenso do ícone da seção de modificadores de defesa
         getDefenseModifiersHoverText: function ( defense, dices = [] ) {
           // Identificadores
           var hoverText = '',
@@ -183,11 +183,11 @@ import * as m from '../../../../modules.js';
           // Retorna texto suspenso
           return hoverText;
         },
-        // Texto para o texto suspenso dos textos de pontos disponíveis
+        // Para o texto suspenso dos textos de pontos disponíveis
         availablePointsHoverText: 'Pontos disponíveis',
-        // Texto para o texto suspenso dos textos de pontos atribuídos
+        // Para o texto suspenso dos textos de pontos atribuídos
         assignedPointsHoverText: 'Pontos atribuídos',
-        // Texto para o texto suspenso dos dados de ataque
+        // Para o texto suspenso dos dados de ataque
         getDieAttackHoverText: function ( attack ) {
           // Identificadores
           var hoverText = '';
@@ -202,20 +202,42 @@ import * as m from '../../../../modules.js';
           // Retorna texto suspenso
           return hoverText;
         },
-        // Texto para o texto suspenso dos dados de defesa
+        // Para o texto suspenso dos dados de defesa
         getDieDefenseHoverText: function ( defense ) {
           return m.languages.keywords.getManeuver( defense.name );
         },
-        // Texto para o texto suspenso dos dados de bônus de ataque
+        // Para o texto suspenso dos dados de bônus de ataque
         dieBonusHoverText: 'Bônus',
-        // Texto para o texto suspenso dos dados de penalidades de ataque
+        // Para o texto suspenso dos dados de penalidades de ataque
         diePenaltyHoverText: 'Penalidade',
-        // Texto para o texto suspenso dos textos de dano total
+        // Para o texto suspenso dos textos de dano total
         getTotalDamageHoverText: function ( damage ) {
           return `Dano total de ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } a ser infligido\n` +
-                 `Clica para ver sua fórmula`
+                 `Clica para ver sua fórmula`;
         },
-        // Texto para o texto suspenso dos ícones de pontos de destino
+        // Para o texto suspenso da seta de retorno ao dano total
+        totalDamageArrowHoverText: 'Voltar ao dano total',
+        // Para o texto suspenso do dano bruto
+        rawDamageHoverText: 'Dano bruto por ponto de ataque',
+        // Para o texto suspenso da resistência natural
+        naturalResistanceHoverText: 'Resistência natural do defensor',
+        // Para o texto suspenso da resistência do traje primário
+        getPrimaryGarmentResistanceHoverText: function ( garmentCoverage ) {
+          return 'Resistência do traje primário do defensor' + ( garmentCoverage ?
+                 `\nApenas aplicada ${ garmentCoverage == 1 ? 'ao primeiro ponto' : 'aos ' + garmentCoverage + ' primeiros pontos' } de ataque` : ''
+          );
+        },
+        // Para o texto suspenso da resistência do traje secundário
+        getSecondaryGarmentResistanceHoverText: function ( garmentCoverage ) {
+          return 'Resistência do traje secundário do defensor' + ( garmentCoverage ?
+                 `\nApenas aplicada ${ garmentCoverage == 1 ? 'ao primeiro ponto' : 'aos ' + garmentCoverage + ' primeiros pontos' } de ataque` : ''
+          );
+        },
+        // Para o texto suspenso sobre a penetração
+        penetrationHoverText: 'Penetração do ataque',
+        // Para o texto suspenso sobre os pontos de ataque
+        attackPointsHoverText: 'Pontos de ataque a serem infligidos',
+        // Para o texto suspenso dos ícones de pontos de destino
         getFatePointHoverText: function ( parity, isSpent = false ) {
           return m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints' ).slice( 1 ).toLowerCase() + ' ' +
                  m.languages.keywords.getParity( parity ).toLowerCase() + ': ' + ( isSpent ? 'gasto' : 'não gasto' );
