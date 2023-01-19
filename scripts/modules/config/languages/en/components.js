@@ -216,7 +216,9 @@ import * as m from '../../../../modules.js';
         // Para o texto suspenso da seta de retorno ao dano total
         totalDamageArrowHoverText: 'Back to total damage',
         // Para o texto suspenso do dano bruto
-        rawDamageHoverText: 'Raw damage per attack point',
+        getRawDamageHoverText: function ( damage ) {
+          return `Raw ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } damage per attack point`;
+        },
         // Para o texto suspenso da resistência natural
         naturalResistanceHoverText: 'Defender\'s natural resistance',
         // Para o texto suspenso da resistência do traje primário

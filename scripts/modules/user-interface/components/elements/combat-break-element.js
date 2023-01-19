@@ -166,7 +166,7 @@ export const CombatBreakElement = function ( config = {} ) {
             fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -21
           },
           longPreviewStyle = {
-            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -14
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -18
           };
 
       // Itera por paridades
@@ -210,7 +210,7 @@ export const CombatBreakElement = function ( config = {} ) {
       );
 
       /// Separador
-      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( '( ', longPreviewStyle ) ) );
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' ( ', longPreviewStyle ) ) );
 
       /// Dano bruto
       longPreview.modifiers.push(
@@ -263,7 +263,7 @@ export const CombatBreakElement = function ( config = {} ) {
       longPreview.modifiers.backArrow.hoverText = combatBreakTexts.totalDamageArrowHoverText;
 
       /// Do dano bruto
-      longPreview.modifiers.rawDamage.hoverText = combatBreakTexts.rawDamageHoverText;
+      longPreview.modifiers.rawDamage.hoverText = combatBreakTexts.getRawDamageHoverText( this.damages[ 0 ] );
 
       /// Da resistência natural
       longPreview.modifiers.naturalResistance.hoverText = combatBreakTexts.naturalResistanceHoverText;
@@ -277,10 +277,10 @@ export const CombatBreakElement = function ( config = {} ) {
         combatBreakTexts.getSecondaryGarmentResistanceHoverText( defender.garments?.secondary?.coverage ?? 0 );
 
       /// Da penetração
-      longPreview.modifiers.penetration = combatBreakTexts.penetrationHoverText;
+      longPreview.modifiers.penetration.hoverText = combatBreakTexts.penetrationHoverText;
 
       /// Dos pontos de ataque
-      longPreview.modifiers.attackPoints = combatBreakTexts.attackPointsHoverText;
+      longPreview.modifiers.attackPoints.hoverText = combatBreakTexts.attackPointsHoverText;
     }
 
     // Inserção dos componentes do elemento
@@ -389,10 +389,13 @@ export const CombatBreakElement = function ( config = {} ) {
     // Centraliza verticalmente componentes do rodapé
     for( let child of elementFooter.children ) child.y = elementFooter.height * .5 - child.height * .5;
 
+    // No visualizador extenso de dano previsto, centraliza verticalmente seta de retorno ao dano total
+    longPreview.modifiers.backArrow.y = longPreview.height * .5 - longPreview.modifiers.backArrow.height * .5;
+
     // Posiciona horizontalmente ícone sobre ponto de destino par
     fateIcons.even.x = elementBody.width - fateIcons.even.width;
 
-    // Por padrão, oculta visualizador de dano previsto extenso
+    // Por padrão, oculta visualizador extenso de dano previsto
     longPreview.visible = false;
   }
 
@@ -444,8 +447,14 @@ export const CombatBreakElement = function ( config = {} ) {
       // Torna componente interativo
       component.interactive = true;
 
-      // Para componentes com texto suspenso, adiciona evento para sua exibição
-      if( component.hoverText ) component.addListener( 'mouseover', m.app.showHoverText );
+      // Para componentes com texto suspenso
+      if( component.hoverText ) {
+        // Atribui um nome ao texto suspenso
+        component.hoverTextName = 'combat-break-footer-hover-text';
+
+        // Adiciona evento para exibição do texto suspenso
+        component.addListener( 'mouseover', m.app.showHoverText );
+      }
     }
 
     // Itera por danos do visualizador de dano resumido, e por seta do visualizador de dano extenso
@@ -511,7 +520,11 @@ defineProperties: {
       // Identificadores
       var clickedComponent = eventData.currentTarget,
           elementFooter = this.footer,
-          { damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
+          { damagePreview: { short: shortPreview, long: longPreview } } = elementFooter,
+          hoverText = m.app.pixi.stage.children.find( child => child.name == 'combat-break-footer-hover-text' );
+
+      // Caso exista um texto suspenso do rodapé da parada de combate, remove-o
+      if( hoverText ) m.app.removeHoverText( hoverText );
 
       // Alterna visualização em função do componente atualmente visível
       return shortPreview.visible ? showLongPreview.call( this ) : showShortPreview.call( this );
@@ -540,6 +553,7 @@ defineProperties: {
 
     /// Atualiza visualizador de dano visível
     component.updateDamagePreview = function () {
+      // Delega atualização para a função pertinente do visualizador atualmente visível
       return this.footer.damagePreview.short.visible ? this.updateDamageShortPreview() : this.updateDamageLongPreview();
     }
 
@@ -547,9 +561,8 @@ defineProperties: {
     component.updateDamageShortPreview = function () {
       // Identificadores
       var { attack: { maneuver }, damages, defender, footer: elementFooter } = this,
-          { damagePreview, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter,
-          attackPoints = this.gaugeInflictedAttack(),
-          totalDamages = {};
+          { damagePreview: { short: shortPreview } } = elementFooter,
+          attackPoints = this.gaugeInflictedAttack();
 
       // Itera por danos da parada
       for( let i = 0; i < damages.length; i++ ) {
@@ -571,16 +584,68 @@ defineProperties: {
         if( currentSeparator ) currentSeparator.x = currentDamage.x + currentDamage.width;
       }
 
-      // Centraliza horizontalmente visualizadores de dano previsto
-      for( let preview of [ shortPreview, longPreview ] ) preview.x = elementFooter.width * .5 - preview.width * .5;
-
-      // Retorna danos totais a serem infligidos
-      return totalDamages;
+      // Centraliza horizontalmente visualizador
+      shortPreview.x = elementFooter.width * .5 - shortPreview.width * .5;
     }
 
     /// Atualiza visualizador extenso de dano
     component.updateDamageLongPreview = function () {
-      console.count();
+      // Identificadores
+      var { attack: { maneuver }, damages, defender, footer: elementFooter } = this,
+          { damagePreview: { long: longPreview } } = elementFooter,
+          targetDamage = longPreview.sourceDamage,
+          damageName = targetDamage.name.replace( /^damage-/, '' ),
+          defenderNaturalResistances = defender.content.stats.effectivity.resistances.natural.current,
+          defenderGarments = defender.garments ?? {},
+          attackPoints = this.gaugeInflictedAttack(),
+          combatBreakTexts = m.languages.components.combatBreak();
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( damages.includes( targetDamage ) );
+
+      // Atualização de textos
+
+      /// Dano bruto
+      longPreview.modifiers.rawDamage.text = targetDamage.points.toString();
+
+      /// Texto suspenso do dano bruto
+      longPreview.modifiers.rawDamage.hoverText = combatBreakTexts.getRawDamageHoverText( targetDamage );
+
+      /// Resistência natural
+      longPreview.modifiers.naturalResistance.text =
+        defenderNaturalResistances[ damageName ] == Infinity ? '∞' : defenderNaturalResistances[ damageName ].toString();
+
+      /// Resistência do traje primário
+      longPreview.modifiers.primaryGarmentResistance.text =
+        defenderGarments.primary?.resistances?.[ damageName ] == Infinity ? '∞' : defenderGarments.primary?.resistances?.[ damageName ].toString() ?? '0';
+
+      /// Resistência do traje secundário
+      longPreview.modifiers.secondaryGarmentResistance.text =
+        defenderGarments.secondary?.resistances?.[ damageName ] == Infinity ? '∞' : defenderGarments.secondary?.resistances?.[ damageName ].toString() ?? '0';
+
+      /// Penetração
+      longPreview.modifiers.penetration.text = damages[ 0 ] == targetDamage ? maneuver.penetration.toString() : '0';
+
+      /// Dos pontos de ataque
+      longPreview.modifiers.attackPoints.text = attackPoints.toString();
+
+      // Itera por modificadores do visualizador extenso de dano
+      for( let i = 0; i < longPreview.modifiers.length; i++ ) {
+        // Identificadores
+        let previousSeparator = longPreview.separators[ i - 1 ],
+            [ currentModifier, currentSeparator ] = [ longPreview.modifiers[ i ], longPreview.separators[ i ] ];
+
+        // Atualiza posicionamento dos componentes
+
+        /// Modificador atual
+        currentModifier.x = previousSeparator ? previousSeparator.x + previousSeparator.width : 0;
+
+        /// Separador, se existente
+        if( currentSeparator ) currentSeparator.x = currentModifier.x + currentModifier.width;
+      }
+
+      // Centraliza horizontalmente visualizador
+      longPreview.x = elementFooter.width * .5 - longPreview.width * .5;
     }
 
     // Atribuição de propriedades de 'body'
