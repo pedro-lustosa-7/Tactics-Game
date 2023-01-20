@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const command = function () {
+export const mixinCommand = function () {
   // Captura carta alvo
   var sourceCard = this;
 

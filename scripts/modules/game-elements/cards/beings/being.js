@@ -28,7 +28,7 @@ export const Being = function ( config = {} ) {
     typeset.availability = 1;
 
     // Atribui comando
-    Object.oAssignByCopy( stats.command, m.command.call( this ) );
+    Object.oAssignByCopy( stats.command, m.mixinCommand.call( this ) );
 
     // Ajusta ordem da carta em grades
     this.gridOrder = this.constructor.gridOrder;
@@ -363,7 +363,7 @@ defineProperties: {
     stats.effectivity = {};
 
     // Atribuição de propriedades de 'content.stats.attributes'
-    Object.oAssignByCopy( stats.attributes, m.attributes.call( being ) );
+    Object.oAssignByCopy( stats.attributes, m.mixinAttributes.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.combativeness'
     let combativeness = content.stats.combativeness;
@@ -372,7 +372,7 @@ defineProperties: {
     combativeness.fighting = {};
 
     // Atribuição de propriedades de 'content.stats.combativeness.fighting'
-    Object.oAssignByCopy( combativeness.fighting, m.fighting.call( being ) );
+    Object.oAssignByCopy( combativeness.fighting, m.mixinFighting.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity'
     let effectivity = content.stats.effectivity;
@@ -536,10 +536,10 @@ defineProperties: {
     currentNaturalManeuvers.defenses = [];
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-    Object.oAssignByCopy( effectivity.conductivity, m.conductivity.call( being ) );
+    Object.oAssignByCopy( effectivity.conductivity, m.mixinConductivity.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances'
-    Object.oAssignByCopy( effectivity.resistances, m.resistances.call( being ) );
+    Object.oAssignByCopy( effectivity.resistances, m.mixinResistances.call( being ) );
 
     // Atribuição de propriedades de 'actions'
     let actions = being.actions;

@@ -644,15 +644,15 @@ export { DamageEther } from './modules/game-elements/damages/instances/damage-et
 //// Misturas
 
 ///// Estatísticas de cartas
-export { command } from './modules/game-elements/mixins/being-stats/command.js';
-export { attributes } from './modules/game-elements/mixins/being-stats/attributes.js';
-export { fighting } from './modules/game-elements/mixins/being-stats/fighting.js';
-export { channeling } from './modules/game-elements/mixins/being-stats/channeling.js';
-export { conductivity } from './modules/game-elements/mixins/being-stats/conductivity.js';
-export { resistances } from './modules/game-elements/mixins/being-stats/resistances.js';
+export { mixinCommand } from './modules/game-elements/mixins/being-stats/mixin-command.js';
+export { mixinAttributes } from './modules/game-elements/mixins/being-stats/mixin-attributes.js';
+export { mixinFighting } from './modules/game-elements/mixins/being-stats/mixin-fighting.js';
+export { mixinChanneling } from './modules/game-elements/mixins/being-stats/mixin-channeling.js';
+export { mixinConductivity } from './modules/game-elements/mixins/being-stats/mixin-conductivity.js';
+export { mixinResistances } from './modules/game-elements/mixins/being-stats/mixin-resistances.js';
 
 ///// Extensões
-export { attachable } from './modules/game-elements/mixins/general-extensions/attachable.js';
-export { equipable } from './modules/game-elements/mixins/general-extensions/equipable.js';
-export { summonable } from './modules/game-elements/mixins/general-extensions/summonable.js';
-export { durationable } from './modules/game-elements/mixins/general-extensions/durationable.js';
+export { mixinAttachable } from './modules/game-elements/mixins/general-extensions/mixin-attachable.js';
+export { mixinEquipable } from './modules/game-elements/mixins/general-extensions/mixin-equipable.js';
+export { mixinSummonable } from './modules/game-elements/mixins/general-extensions/mixin-summonable.js';
+export { mixinDurationable } from './modules/game-elements/mixins/general-extensions/mixin-durationable.js';

@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const attachable = function () {
+export const mixinAttachable = function () {
   // Captura componente alvo
   var sourceCard = this;
 

@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const fighting = function () {
+export const mixinFighting = function () {
   // Identificadores
   var sourceCard = this,
       fightingObject = {};
@@ -63,8 +63,8 @@ export const fighting = function () {
   return fightingObject;
 };
 
-// Métodos não configuráveis de 'fighting'
-Object.defineProperties( fighting, {
+// Métodos não configuráveis de 'mixinFighting'
+Object.defineProperties( mixinFighting, {
   // Adiciona armas de entes astral passado à propriedade 'weapons'
   addAstralBeingWeapons: {
     value: function ( astralBeing ) {
@@ -90,10 +90,10 @@ Object.defineProperties( fighting, {
         astralBeing.content.stats.fighting.weapons[ weapon ] = astralBeingWeapons[ weapon ];
 
       // Define valor inicial da habilidade de reprimir
-      fighting.updateRepressSkill( { eventTarget: astralBeing } );
+      mixinFighting.updateRepressSkill( { eventTarget: astralBeing } );
 
       // Evento para atualizar habilidade de reprimir conforme variação da energia de seu lutador
-      m.events.cardContentEnd.energy.add( astralBeing, fighting.updateRepressSkill );
+      m.events.cardContentEnd.energy.add( astralBeing, mixinFighting.updateRepressSkill );
 
       // Adição de ataques das habilidades às manobras do lutador alvo
       for( let attack of astralAttacks ) {

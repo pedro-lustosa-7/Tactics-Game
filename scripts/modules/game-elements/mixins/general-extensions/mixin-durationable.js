@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const durationable = function () {
+export const mixinDurationable = function () {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( this instanceof m.Spell );
 

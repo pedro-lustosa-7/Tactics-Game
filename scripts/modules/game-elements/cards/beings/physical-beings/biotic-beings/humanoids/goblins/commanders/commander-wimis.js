@@ -79,7 +79,7 @@ export const CommanderWimis = function ( config = {} ) {
   [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
 
   /// Definição de configurações finais de canalização
-  m.channeling.close( this );
+  m.mixinChanneling.close( this );
 };
 
 /// Propriedades do construtor

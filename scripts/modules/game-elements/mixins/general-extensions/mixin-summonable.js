@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const summonable = function () {
+export const mixinSummonable = function () {
   // Captura carta alvo
   var sourceCard = this;
 

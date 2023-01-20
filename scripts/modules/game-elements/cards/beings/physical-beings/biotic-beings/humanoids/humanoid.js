@@ -114,7 +114,7 @@ export const Humanoid = function ( config = {} ) {
   }
 
   /// Para canalizadores, atribuição das estatísticas de canalização
-  if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
+  if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.mixinChanneling.call( this ) );
 
   /// Atribuição das características
   for( let trait in content.traits ) Object.assign( content.traits[ trait ], m.languages.cards.getTrait( content.traits[ trait ].name ) );

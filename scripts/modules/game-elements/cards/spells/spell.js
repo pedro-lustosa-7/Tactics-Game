@@ -9,7 +9,7 @@ export const Spell = function ( config = {} ) {
   var { content, content: { typeset }, content: { stats } } = this;
 
   // Adiciona propriedades dependentes da duração da magia
-  m.durationable.call( this );
+  m.mixinDurationable.call( this );
 
   // Validação
   if( m.app.isInDevelopment ) {

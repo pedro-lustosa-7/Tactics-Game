@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const channeling = function () {
+export const mixinChanneling = function () {
   // Captura carta alvo
   var sourceCard = this;
 
@@ -153,8 +153,8 @@ export const channeling = function () {
   }
 };
 
-// Métodos não configuráveis de 'channeling'
-Object.defineProperties( channeling, {
+// Métodos não configuráveis de 'mixinChanneling'
+Object.defineProperties( mixinChanneling, {
   // Define configurações finais de canalização para o canalizador passado
   close: {
     value: function ( channeler ) {
@@ -175,7 +175,7 @@ Object.defineProperties( channeling, {
       mana.base.total = mana.current.total = Object.values( mana.base ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
 
       // Atribuição da capacidade de convocar, se aplicável
-      if( paths.voth.skill ) Object.oAssignByCopy( channeler, m.summonable.call( channeler ) );
+      if( paths.voth.skill ) Object.oAssignByCopy( channeler, m.mixinSummonable.call( channeler ) );
     }
   }
 } );

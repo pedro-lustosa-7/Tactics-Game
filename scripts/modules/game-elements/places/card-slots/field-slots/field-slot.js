@@ -44,7 +44,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Vinculatividade
-    Object.oAssignByCopy( slot, m.attachable.call( slot ) );
+    Object.oAssignByCopy( slot, m.mixinAttachable.call( slot ) );
 
     /// Retorna casa situada em uma certa fileira e coluna em relação a esta
     slot.getSlotAt = function ( row, column ) {

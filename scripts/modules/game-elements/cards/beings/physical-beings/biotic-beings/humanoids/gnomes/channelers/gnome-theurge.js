@@ -100,7 +100,7 @@ export const GnomeTheurge = function ( config = {} ) {
   }
 
   /// Definição de configurações finais de canalização
-  m.channeling.close( this );
+  m.mixinChanneling.close( this );
 };
 
 /// Propriedades do construtor

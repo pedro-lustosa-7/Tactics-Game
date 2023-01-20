@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const resistances = function () {
+export const mixinResistances = function () {
   // Captura carta alvo
   var sourceCard = this;
 
@@ -43,7 +43,7 @@ export const resistances = function () {
       this.sources.push( { source: source, value: value } );
 
       // Atualiza resistências atuais de alvo
-      return resistances.updateResistances( sourceCard, source, value );
+      return mixinResistances.updateResistances( sourceCard, source, value );
     },
     // Remove fonte de resistências
     remove: function ( source ) {
@@ -63,13 +63,13 @@ export const resistances = function () {
       this.sources.splice( sourceIndex, 1 );
 
       // Atualiza resistências atuais de alvo
-      return resistances.updateResistances( sourceCard, source, value, true );
+      return mixinResistances.updateResistances( sourceCard, source, value, true );
     }
   }
 };
 
-// Métodos não configuráveis de 'resistances'
-Object.defineProperties( resistances, {
+// Métodos não configuráveis de 'mixinResistances'
+Object.defineProperties( mixinResistances, {
   // Atualiza resistências de alvo
   updateResistances: {
     value: function ( sourceCard, targetSource, targetResistances, isReduction = false ) {

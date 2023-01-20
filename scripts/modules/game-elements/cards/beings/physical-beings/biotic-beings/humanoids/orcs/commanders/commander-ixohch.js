@@ -74,7 +74,7 @@ export const CommanderIxohch = function ( config = {} ) {
   [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
 
   /// Definição de configurações finais de canalização
-  m.channeling.close( this );
+  m.mixinChanneling.close( this );
 }
 
 /// Propriedades do construtor

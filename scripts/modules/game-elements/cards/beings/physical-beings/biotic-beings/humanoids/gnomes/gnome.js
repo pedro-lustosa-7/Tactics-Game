@@ -51,7 +51,7 @@ export const Gnome = function ( config = {} ) {
     [ vothPath.polarity, vothPath.raceSkill, vothPath.skill ] = [ 'positive', 1, 1 ];
 
     // Para lutadores, define configurações finais de canalização
-    if( role.type != 'magical' ) m.channeling.close( this );
+    if( role.type != 'magical' ) m.mixinChanneling.close( this );
   }
 }
 

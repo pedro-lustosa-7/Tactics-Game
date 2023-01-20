@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const conductivity = function () {
+export const mixinConductivity = function () {
   // Captura carta alvo
   var sourceCard = this;
 
@@ -36,7 +36,7 @@ export const conductivity = function () {
       this.sources.push( { source: source, value: value } );
 
       // Atualiza condutividade atual de alvo
-      return conductivity.updateConductivity( sourceCard );
+      return mixinConductivity.updateConductivity( sourceCard );
     },
     // Remove fonte de condutividade
     remove: function ( source ) {
@@ -53,13 +53,13 @@ export const conductivity = function () {
       this.sources.splice( sourceIndex, 1 );
 
       // Atualiza condutividade atual de alvo
-      return conductivity.updateConductivity( sourceCard );
+      return mixinConductivity.updateConductivity( sourceCard );
     }
   }
 };
 
-// Métodos não configuráveis de 'conductivity'
-Object.defineProperties( conductivity, {
+// Métodos não configuráveis de 'mixinConductivity'
+Object.defineProperties( mixinConductivity, {
   // Atualiza condutividade de alvo
   updateConductivity: {
     value: function ( sourceCard ) {

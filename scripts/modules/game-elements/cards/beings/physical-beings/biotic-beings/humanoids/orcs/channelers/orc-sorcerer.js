@@ -82,7 +82,7 @@ export const OrcSorcerer = function ( config = {} ) {
     }
 
     // Definição de configurações finais de canalização
-    m.channeling.close( this );
+    m.mixinChanneling.close( this );
   }
 };
 

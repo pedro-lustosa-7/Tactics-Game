@@ -42,7 +42,7 @@ export const Spirit = function ( config = {} ) {
   for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
   /// Definição das habilidades de luta
-  m.fighting.addAstralBeingWeapons( this );
+  m.mixinFighting.addAstralBeingWeapons( this );
 }
 
 /// Propriedades do construtor
