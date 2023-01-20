@@ -35,7 +35,7 @@ defineProperties: {
     // Validação para execução do jogo
 
     /// Verifica se tamanho de tela do dispositivo atende requisitos mínimos
-    if( screen.availWidth - ( window.outerWidth - window.innerWidth ) < 1360 || screen.availHeight - ( window.outerHeight - window.innerHeight ) < 680 ) {
+    if( screen.availWidth - ( window.outerWidth - window.innerWidth ) < 1240 || screen.availHeight - ( window.outerHeight - window.innerHeight ) < 620 ) {
       alert( m.languages.notices.getMiscText( 'small-screen' ) );
       throw new Error( 'User device does not have enough screen size.' );
     }
