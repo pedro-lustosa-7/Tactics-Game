@@ -45,6 +45,8 @@ import * as m from '../../../../modules.js';
           return 'Rename';
         case 'remove':
           return 'Remove';
+        case 'cancel':
+          return 'Cancel';
         case 'back':
           return 'Back';
         default:

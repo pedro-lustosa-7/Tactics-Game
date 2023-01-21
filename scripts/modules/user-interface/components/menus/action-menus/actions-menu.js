@@ -221,7 +221,7 @@ defineProperties: {
     if( !m.GameMatch.current.flow.isSuspended ) return;
 
     // Não executa função caso barra sobre ações esteja sendo exibida
-    if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
+    if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
 
     // Identificadores
     var { target: card, type: eventType } = eventData,

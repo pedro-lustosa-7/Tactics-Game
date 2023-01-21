@@ -58,10 +58,12 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção de alvo
-      let actionTargetBar = new m.RemovableBar( {
+      let actionTargetBar = new m.StaticBar( {
         name: this.name,
         barText: m.languages.notices.getChoiceText( 'choose-target-spell' ),
-        cancelAction: this.cancel.bind( this )
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo
@@ -76,10 +78,12 @@ defineProperties: {
       // Para caso magia tenha um alvo
       if( targetSpell.content.typeset.attachability ) {
         // Monta barra sobre notificação de seleção do alvo da magia
-        let spellTargetBar = new m.RemovableBar( {
+        let spellTargetBar = new m.StaticBar( {
           name: this.name,
           barText: m.languages.notices.getChoiceText( 'choose-target-for-spell' ),
-          cancelAction: this.cancel.bind( this )
+          isRemovable: true,
+          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+          removeAction: this.cancel.bind( this )
         } );
 
         // Interrompe execução da função para seleção do alvo de sua magia

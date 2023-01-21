@@ -37,7 +37,7 @@ defineProperties: {
     /// Pontos de dano
     damage.points = 0;
 
-    /// Calcula pontos de dano a serem infligidos em um alvo
+    /// Calcula pontos de dano a serem infligidos a um alvo
     damage.gaugeInflictedPoints = function ( attackPoints, target, penetration = 0 ) {
       // Validação
       if( m.app.isInDevelopment ) {
@@ -78,6 +78,29 @@ defineProperties: {
 
       // Retorna dano previsto a ser infligido
       return totalDamage;
+    }
+
+    /// Inflige pontos de dano a um alvo
+    damage.inflictPoints = function ( damagePoints, target, isToEnd = false ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
+        m.oAssert( target instanceof m.Being );
+        m.oAssert( target.activity == 'active' );
+      }
+
+      // Identificadores
+      var beingAttributes = target.content.stats.attributes,
+          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy';
+
+      // Reduz pontos de vida do alvo
+      beingAttributes.reduce( damagePoints, targetAttribute );
+
+      // Caso vida do alvo tenha sido zerada, remove-o
+      if( !beingAttributes.current[ targetAttribute ] ) target.inactivate( isToEnd ? 'ended' : 'withdrawn' );
+
+      // Retorna alvo do dano
+      return target;
     }
   }
 }

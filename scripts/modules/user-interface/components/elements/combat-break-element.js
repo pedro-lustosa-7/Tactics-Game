@@ -257,6 +257,14 @@ export const CombatBreakElement = function ( config = {} ) {
         longPreview.modifiers.attackPoints = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
       );
 
+      /// Separador
+      longPreview.separators.push( longPreview.addChild( new PIXI.BitmapText( ' = ', longPreviewStyle ) ) );
+
+      /// Dano resultante
+      longPreview.modifiers.push(
+        longPreview.modifiers.resultingDamage = longPreview.addChild( new PIXI.BitmapText( '0', longPreviewStyle ) )
+      );
+
       // Definição dos textos suspensos do visualizador extenso do dano previsto
 
       /// Da seta para retornar ao dano resumido
@@ -281,6 +289,9 @@ export const CombatBreakElement = function ( config = {} ) {
 
       /// Dos pontos de ataque
       longPreview.modifiers.attackPoints.hoverText = combatBreakTexts.attackPointsHoverText;
+
+      /// Do dano resultante
+      longPreview.modifiers.resultingDamage.hoverText = combatBreakTexts.resultingDamageHoverText;
     }
 
     // Inserção dos componentes do elemento
@@ -598,6 +609,7 @@ defineProperties: {
           defenderNaturalResistances = defender.content.stats.effectivity.resistances.natural.current,
           defenderGarments = defender.garments ?? {},
           attackPoints = this.gaugeInflictedAttack(),
+          totalDamage = targetDamage.gaugeInflictedPoints( attackPoints, defender, damages[ 0 ] == targetDamage ? maneuver.penetration : 0 ),
           combatBreakTexts = m.languages.components.combatBreak();
 
       // Validação
@@ -628,6 +640,9 @@ defineProperties: {
 
       /// Dos pontos de ataque
       longPreview.modifiers.attackPoints.text = attackPoints.toString();
+
+      /// Do dano resultante
+      longPreview.modifiers.resultingDamage.text = totalDamage.toString();
 
       // Itera por modificadores do visualizador extenso de dano
       for( let i = 0; i < longPreview.modifiers.length; i++ ) {

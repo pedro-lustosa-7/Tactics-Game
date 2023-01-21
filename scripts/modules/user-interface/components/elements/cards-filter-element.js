@@ -4,9 +4,9 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CardsFilter = function ( config = {} ) {
+export const CardsFilterElement = function ( config = {} ) {
   // Iniciação de propriedades
-  CardsFilter.init( this );
+  CardsFilterElement.init( this );
 
   // Identificadores
   var { name, type } = config,
@@ -76,20 +76,20 @@ export const CardsFilter = function ( config = {} ) {
       case 'command':
       case 'creature':
         // Filtros de raça
-        filterBody.sections.race = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.race = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: m.Humanoid.raceNames,
           iconsKey: 'races',
           hoverTextMethod: 'getRace'
         } ) );
         // Filtros de atuações
-        filterBody.sections.roleType = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.roleType = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'melee', 'ranged', 'magical' ],
           iconsKey: 'roleTypes',
           hoverTextMethod: 'getRoleType',
           hoverTextConfig: { plural: true, person: true }
         } ) );
         // Filtros de experiência
-        filterBody.sections.experienceLevel = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.experienceLevel = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ '1', '2', '3', '4' ],
           iconsKey: 'experienceLevels',
           hoverTextMethod: 'getExperienceLevel',
@@ -98,19 +98,19 @@ export const CardsFilter = function ( config = {} ) {
         break;
       case 'item':
         // Filtros de equipagem
-        filterBody.sections.equipage = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.equipage = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'weapon', 'garment', 'implement' ],
           iconsKey: 'equipages',
           hoverTextMethod: 'getEquipage'
         } ) );
         // Filtros de tamanho
-        filterBody.sections.size = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.size = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'null', 'small', 'medium', 'large' ],
           iconsKey: 'sizes',
           hoverTextMethod: 'getSize'
         } ) );
         // Filtros de categoria de equipamentos
-        filterBody.sections.grade = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.grade = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'ordinary', 'masterpiece', 'artifact', 'relic' ],
           iconsKey: 'itemsGrade',
           hoverTextMethod: 'getItemGrade',
@@ -119,19 +119,19 @@ export const CardsFilter = function ( config = {} ) {
         break;
       case 'spell':
         // Filtros de senda
-        filterBody.sections.path = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.path = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ],
           iconsKey: 'paths',
           hoverTextMethod: 'getPath'
         } ) );
         // Filtros de polaridade
-        filterBody.sections.polarity = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.polarity = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'negative', 'apolar', 'positive' ],
           iconsKey: 'polarities',
           hoverTextMethod: 'getPolarity'
         } ) );
         // Filtros de duração
-        filterBody.sections.duration = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
+        filterBody.sections.duration = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'immediate', 'sustained', 'persistent', 'permanent' ],
           iconsKey: 'durations',
           hoverTextMethod: 'getDuration',
@@ -150,9 +150,9 @@ export const CardsFilter = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  CardsFilter.init = function ( component ) {
+  CardsFilterElement.init = function ( component ) {
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( component instanceof CardsFilter );
+    if( m.app.isInDevelopment ) m.oAssert( component instanceof CardsFilterElement );
 
     // Atribuição de propriedades iniciais
 
@@ -361,13 +361,13 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-CardsFilter.prototype = Object.create( PIXI.Container.prototype, {
+CardsFilterElement.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
-  constructor: { value: CardsFilter }
+  constructor: { value: CardsFilterElement }
 } );
 
-// Métodos não configuráveis de 'CardsFilter'
-Object.defineProperties( CardsFilter, {
+// Métodos não configuráveis de 'CardsFilterElement'
+Object.defineProperties( CardsFilterElement, {
   // Monta conjunto de filtros
   buildFiltersSet: {
     value: function ( config ) {
@@ -432,7 +432,7 @@ Object.defineProperties( CardsFilter, {
         filter.addListener( 'click', this.sections.body.activateUntargetedFilters.bind( this.sections.body, filter ) );
 
         /// Para emissão de som ao clicar em filtro
-        filter.addListener( 'click', () => CardsFilter.playFilterClickSound( filter ) );
+        filter.addListener( 'click', () => CardsFilterElement.playFilterClickSound( filter ) );
 
         /// Para exibição de texto suspenso
         filter.addListener( 'mouseover', m.app.showHoverText );
@@ -442,7 +442,7 @@ Object.defineProperties( CardsFilter, {
       filtersContainer.x = previousFiltersSet ? previousFiltersSet.x + previousFiltersSet.width + separatorMarginX : separatorMarginX;
 
       // Retorna contedor do filtro, ou, caso não seja o último, adiciona a ele separador de conjunto de filtros
-      return config.last ? filtersContainer : CardsFilter.buildSeparator.call( this, filtersContainer );
+      return config.last ? filtersContainer : CardsFilterElement.buildSeparator.call( this, filtersContainer );
     }
   },
   // Adiciona separador

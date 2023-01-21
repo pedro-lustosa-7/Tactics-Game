@@ -59,10 +59,12 @@ defineProperties: {
       // Para caso haja mais de casa válida
       else {
         // Monta barra sobre notificação de seleção de alvo
-        new m.RemovableBar( {
+        new m.StaticBar( {
           name: this.name,
           barText: m.languages.notices.getChoiceText( 'choose-target-card-slot' ),
-          cancelAction: this.cancel.bind( this )
+          isRemovable: true,
+          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+          removeAction: this.cancel.bind( this )
         } );
 
         // Interrompe execução da função para seleção de seu alvo

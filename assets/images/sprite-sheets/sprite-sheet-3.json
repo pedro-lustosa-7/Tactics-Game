@@ -120,7 +120,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":11,"h":32},
 	"sourceSize": {"w":11,"h":32}
 },
-"cancel-button":
+"close-button":
 {
 	"frame": {"x":136,"y":136,"w":128,"h":128},
 	"rotated": false,
@@ -1074,6 +1074,6 @@
 	"format": "RGBA8888",
 	"size": {"w":1024,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:20cda2ef72eda58b7b45cbedc07c512c:6af1a18d0a6583b6b6cdf813e62ab12d:cf85ad6e68899502ac746391a7b92a61$"
+	"smartupdate": "$TexturePacker:SmartUpdate:f107b1f3044a2a83a543ff8413293a2e:6af1a18d0a6583b6b6cdf813e62ab12d:cf85ad6e68899502ac746391a7b92a61$"
 }
 }

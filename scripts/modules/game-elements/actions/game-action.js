@@ -132,7 +132,7 @@ defineProperties: {
       // Para caso ação tenha custo de fluxo e período atual seja o do combate
       if( this.flowCost && isCombatPeriod ) {
         // Remove barra sobre a ação, caso exista
-        m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' )?.remove();
+        m.GameScreen.current.children.find( child => child.name == this.name + '-static-bar' )?.remove();
 
         // Altera disponibilidade do acionante para ocupado
         committer.readiness.change( 'occupied' );
@@ -264,7 +264,7 @@ defineProperties: {
     action.dispose = function ( eventData = {} ) {
       // Identificadores
       var actionIndex = GameAction.currents.indexOf( this ),
-          actionBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );
+          actionBar = m.GameScreen.current.children.find( child => child.name == this.name + '-static-bar' );
 
       // Remove barra sobre a ação, quando existir
       actionBar?.remove();
@@ -301,7 +301,7 @@ defineProperties: {
     var { currentTarget } = eventData;
 
     // Não executa função caso não haja uma barra sobre ações sendo exibida
-    if( !m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
+    if( !m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( GameAction.currents.length );

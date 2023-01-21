@@ -56,10 +56,12 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção do equipamento alvo
-      let itemBar = new m.RemovableBar( {
+      let itemBar = new m.StaticBar( {
         name: this.name,
         barText: m.languages.notices.getChoiceText( 'choose-target-item' ),
-        cancelAction: this.cancel.bind( this )
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu equipamento
@@ -69,10 +71,12 @@ defineProperties: {
       itemBar.remove();
 
       // Monta barra sobre notificação de seleção de novo dono do equipamento, e interrompe execução da função para sua seleção
-      yield new m.RemovableBar( {
+      yield new m.StaticBar( {
         name: this.name,
         barText: m.languages.notices.getChoiceText( 'choose-new-owner' ),
-        cancelAction: this.cancel.bind( this )
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this )
       } );
 
       // Caso só haja um vinculante possível para o equipamento alvo, vincula-o a esse vinculante

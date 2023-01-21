@@ -505,16 +505,16 @@ defineProperties: {
     let cardFilterBars = cardFilters.bars;
 
     /// Comando
-    cardFilterBars.command = new m.CardsFilter( { type: 'command' } );
+    cardFilterBars.command = new m.CardsFilterElement( { type: 'command' } );
 
     /// Criaturas
-    cardFilterBars.creatures = new m.CardsFilter( { type: 'creature' } );
+    cardFilterBars.creatures = new m.CardsFilterElement( { type: 'creature' } );
 
     /// Equipamentos
-    cardFilterBars.items = new m.CardsFilter( { type: 'item' } );
+    cardFilterBars.items = new m.CardsFilterElement( { type: 'item' } );
 
     /// Magias
-    cardFilterBars.spells = new m.CardsFilter( { type: 'spell' } );
+    cardFilterBars.spells = new m.CardsFilterElement( { type: 'spell' } );
 
     // Atribuição de propriedades de 'cardLists'
     let cardLists = deckBuildingScreen.cardLists;

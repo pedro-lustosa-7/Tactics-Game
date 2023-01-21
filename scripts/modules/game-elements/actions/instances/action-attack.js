@@ -61,10 +61,12 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção de alvo
-      new m.RemovableBar( {
+      new m.StaticBar( {
         name: this.name,
         barText: m.languages.notices.getChoiceText( 'choose-target-being' ),
-        cancelAction: this.cancel.bind( this )
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo
@@ -151,18 +153,61 @@ defineProperties: {
       }
 
       // Lança parada de combate
-      yield new m.AlertModal( {
-        component: new m.CombatBreakElement( {
-          attacker: committer,
-          defender: defender,
-          attack: attack,
-          defense: defense
-        } ),
-        action: () => action.currentExecution.next()
-      } ).insert();
+      initiateCombatBreak: {
+        // Identificadores
+        let combatBreakExecution = progressCombatBreak(),
+            modal = new m.InteractionModal( {
+              name: 'combat-break',
+              component: new m.CombatBreakElement( {
+                attacker: committer,
+                defender: defender,
+                attack: attack,
+                defense: defense
+              } ),
+              action: () => combatBreakExecution.next(),
+              isToKeepAfterAction: true,
+              isValid: true
+            } );
+
+        // Inseri modal na tela
+        modal.insert();
+
+        // Monta barra sobre notificação da escolha dos pontos de ataque
+        yield new m.StaticBar( {
+          name: 'combat-break',
+          barText: m.languages.notices.getChoiceText( 'choose-attack-points' ),
+          isStageChild: true,
+          isRemovable: true,
+          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+          removeAction: cancelCombatBreak.bind( this )
+        } );
+
+        // Remove modal
+        modal.remove();
+      }
 
       // Aciona ação
       return this.commit();
+
+      // Funções
+
+      /// Para progredir parada de combate
+      function * progressCombatBreak() {
+        // Prossegue com execução da ação
+        return action.currentExecution.next();
+      }
+
+      /// Para cancelar parada de combate
+      function cancelCombatBreak() {
+        // Identificadores
+        var combatBreakModal = m.app.pixi.stage.children.find( child => child.name.startsWith( 'combat-break' ) && child.name.endsWith( 'modal' ) );
+
+        // Remove modal da parada de combate
+        combatBreakModal.remove();
+
+        // Cancela ação
+        return this.cancel();
+      }
     }
 
     /// Valida alvo da ação

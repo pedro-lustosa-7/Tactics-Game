@@ -260,7 +260,7 @@ defineProperties: {
       buttons: {
         roundGray: 'round-button-gray',
         roundRed: 'round-button-red',
-        cancelButton: 'cancel-button'
+        closeButton: 'close-button'
       },
       // Miscelânia
       misc: {

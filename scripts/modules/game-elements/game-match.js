@@ -1559,7 +1559,7 @@ defineProperties: {
       if( event.key != 'Enter' ) return;
 
       // Não executa função caso haja uma barra sobre ações sendo exibida
-      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
+      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
 
       // Não executa suspensão do fluxo caso período atual não seja o do combate
       if( !( flow.period instanceof m.CombatPeriod ) && !flow.isSuspended ) return;

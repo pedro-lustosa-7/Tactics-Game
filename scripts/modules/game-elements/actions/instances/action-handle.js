@@ -56,10 +56,12 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção de alvo
-      new m.RemovableBar( {
+      new m.StaticBar( {
         name: this.name,
         barText: m.languages.notices.getChoiceText( 'choose-target-item-or-committer' ),
-        cancelAction: this.cancel.bind( this )
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo

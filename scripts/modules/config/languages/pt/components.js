@@ -239,6 +239,8 @@ import * as m from '../../../../modules.js';
         penetrationHoverText: 'Penetração do ataque',
         // Para o texto suspenso sobre os pontos de ataque
         attackPointsHoverText: 'Pontos de ataque a serem infligidos',
+        // Para o texto suspenso sobre o dano resultante
+        resultingDamageHoverText: 'Dano resultante',
         // Para o texto suspenso dos ícones de pontos de destino
         getFatePointHoverText: function ( parity, isSpent = false ) {
           return m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints' ).slice( 1 ).toLowerCase() + ' ' +

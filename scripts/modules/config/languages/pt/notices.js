@@ -299,6 +299,14 @@ import * as m from '../../../../modules.js';
         return 'Escolhe a casa da ficha, com um duplo clique e pressionando "Ctrl".';
       case 'choose-target-for-golem':
         return 'Escolhe a tropa a ser findada para a convocação, com um duplo clique.';
+      case 'choose-attack-points':
+        return 'Atribui os pontos de ataque da parada de combate.';
+      case 'choose-defense-points':
+        return 'Atribui os pontos de defesa da parada de combate.';
+      case 'choose-attack-modifiers-points':
+        return 'Atribui os modificadores de ataque da parada de combate.';
+      case 'choose-defense-modifiers-points':
+        return 'Atribui os modificadores de defesa da parada de combate.';
       default:
         return m.languages.defaultFallback;
     }

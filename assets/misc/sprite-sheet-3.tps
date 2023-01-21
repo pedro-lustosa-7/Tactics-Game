@@ -196,7 +196,6 @@
             <key type="filename">../images/source/icons/beings/tulpa.png</key>
             <key type="filename">../images/source/icons/beings/undead.png</key>
             <key type="filename">../images/source/icons/beings/wolf.png</key>
-            <key type="filename">../images/source/icons/buttons/cancel-button.png</key>
             <key type="filename">../images/source/icons/engagement-zones/dwarf-background.png</key>
             <key type="filename">../images/source/icons/engagement-zones/elf-background.png</key>
             <key type="filename">../images/source/icons/engagement-zones/gnome-background.png</key>
@@ -249,6 +248,37 @@
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9Paddings</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/buttons/close-button.png</key>
+            <key type="filename">../images/source/icons/dices/bear-die.png</key>
+            <key type="filename">../images/source/icons/dices/bee-die.png</key>
+            <key type="filename">../images/source/icons/dices/demon-die.png</key>
+            <key type="filename">../images/source/icons/dices/dwarf-die.png</key>
+            <key type="filename">../images/source/icons/dices/elf-die.png</key>
+            <key type="filename">../images/source/icons/dices/gnome-die.png</key>
+            <key type="filename">../images/source/icons/dices/goblin-die.png</key>
+            <key type="filename">../images/source/icons/dices/golem-die.png</key>
+            <key type="filename">../images/source/icons/dices/halfling-die.png</key>
+            <key type="filename">../images/source/icons/dices/human-die.png</key>
+            <key type="filename">../images/source/icons/dices/ogre-die.png</key>
+            <key type="filename">../images/source/icons/dices/orc-die.png</key>
+            <key type="filename">../images/source/icons/dices/salamander-die.png</key>
+            <key type="filename">../images/source/icons/dices/spirit-die.png</key>
+            <key type="filename">../images/source/icons/dices/undead-die.png</key>
+            <key type="filename">../images/source/icons/dices/wolf-die.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0,0</point_f>
                 <key>spriteScale</key>
                 <double>1</double>
                 <key>scale9Enabled</key>
@@ -373,36 +403,6 @@
                 <rect>4,8,8,16</rect>
                 <key>scale9Paddings</key>
                 <rect>4,8,8,16</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">../images/source/icons/dices/bear-die.png</key>
-            <key type="filename">../images/source/icons/dices/bee-die.png</key>
-            <key type="filename">../images/source/icons/dices/demon-die.png</key>
-            <key type="filename">../images/source/icons/dices/dwarf-die.png</key>
-            <key type="filename">../images/source/icons/dices/elf-die.png</key>
-            <key type="filename">../images/source/icons/dices/gnome-die.png</key>
-            <key type="filename">../images/source/icons/dices/goblin-die.png</key>
-            <key type="filename">../images/source/icons/dices/golem-die.png</key>
-            <key type="filename">../images/source/icons/dices/halfling-die.png</key>
-            <key type="filename">../images/source/icons/dices/human-die.png</key>
-            <key type="filename">../images/source/icons/dices/ogre-die.png</key>
-            <key type="filename">../images/source/icons/dices/orc-die.png</key>
-            <key type="filename">../images/source/icons/dices/salamander-die.png</key>
-            <key type="filename">../images/source/icons/dices/spirit-die.png</key>
-            <key type="filename">../images/source/icons/dices/undead-die.png</key>
-            <key type="filename">../images/source/icons/dices/wolf-die.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0,0</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>32,32,64,64</rect>
-                <key>scale9Paddings</key>
-                <rect>32,32,64,64</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -786,7 +786,6 @@
                     <filename>../images/source/icons/activities/suspended.png</filename>
                     <filename>../images/source/icons/activities/withdrawn.png</filename>
                     <filename>../images/source/icons/activities/in-use.png</filename>
-                    <filename>../images/source/icons/buttons/cancel-button.png</filename>
                     <filename>../images/source/icons/misc/moves.png</filename>
                     <filename>../images/source/icons/misc/star.png</filename>
                     <filename>../images/source/icons/engagement-zones/dwarf-background.png</filename>
@@ -824,6 +823,7 @@
                     <filename>../images/source/icons/stats/bonus.png</filename>
                     <filename>../images/source/icons/stats/penalty.png</filename>
                     <filename>../images/source/icons/misc/fate-points-symbol.png</filename>
+                    <filename>../images/source/icons/buttons/close-button.png</filename>
                 </array>
             </struct>
         </map>

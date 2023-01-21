@@ -45,6 +45,8 @@ import * as m from '../../../../modules.js';
           return 'Renomear';
         case 'remove':
           return 'Remover';
+        case 'cancel':
+          return 'Cancelar';
         case 'back':
           return 'Voltar';
         default:

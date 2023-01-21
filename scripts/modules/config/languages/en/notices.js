@@ -299,6 +299,14 @@ import * as m from '../../../../modules.js';
         return 'Choose the token\'s card slot, with a double-click while holding down "Ctrl".';
       case 'choose-target-for-golem':
         return 'Choose the troop to be ended for the summoning, with a double-click.';
+      case 'choose-attack-points':
+        return 'Assign the combat break\'s attack points.';
+      case 'choose-defense-points':
+        return 'Assign the combat break\'s defense points.';
+      case 'choose-attack-modifiers-points':
+        return 'Assign the combat break\'s attack modifiers.';
+      case 'choose-defense-modifiers-points':
+        return 'Assign the combat break\'s defense modifiers.';
       default:
         return m.languages.defaultFallback;
     }

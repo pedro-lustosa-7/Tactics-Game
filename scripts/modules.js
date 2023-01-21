@@ -48,8 +48,7 @@ import './modules/config/languages/pt/snippets.js';
 
 ///// Barras
 export { noticeBar } from './modules/user-interface/components/bars/notice-bar.js';
-export { RemovableBar } from './modules/user-interface/components/bars/removable-bar.js';
-export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
+export { StaticBar } from './modules/user-interface/components/bars/static-bar.js';
 export { ProgressBar } from './modules/user-interface/components/bars/progress-bars/progress-bar.js';
 export { ManualProgressBar } from './modules/user-interface/components/bars/progress-bars/manual-progress-bars/manual-progress-bar.js';
 export { AutomaticProgressBar } from './modules/user-interface/components/bars/progress-bars/automatic-progress-bars/automatic-progress-bar.js';
@@ -66,6 +65,7 @@ export { ActionsMenu } from './modules/user-interface/components/menus/action-me
 export { GameTable } from './modules/user-interface/components/tables/game-table.js';
 
 ///// Elementos
+export { CardsFilterElement } from './modules/user-interface/components/elements/cards-filter-element.js';
 export { CombatBreakElement } from './modules/user-interface/components/elements/combat-break-element.js';
 
 //// Molduras
@@ -85,6 +85,7 @@ export { AlertModal } from './modules/user-interface/modals/alert-modals/alert-m
 export { ConfirmationModal } from './modules/user-interface/modals/confirmation-modals/confirmation-modal.js';
 export { PromptModal } from './modules/user-interface/modals/prompt-modals/prompt-modal.js';
 export { SelectModal } from './modules/user-interface/modals/select-modals/select-modal.js';
+export { InteractionModal } from './modules/user-interface/modals/interaction-modals/interaction-modal.js';
 
 /// Elementos do jogo
 
