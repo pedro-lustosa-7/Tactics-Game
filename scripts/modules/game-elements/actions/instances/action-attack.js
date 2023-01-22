@@ -172,15 +172,8 @@ defineProperties: {
         // Inseri modal na tela
         modal.insert();
 
-        // Monta barra sobre notificação da escolha dos pontos de ataque
-        yield new m.StaticBar( {
-          name: 'combat-break',
-          barText: m.languages.notices.getChoiceText( 'choose-attack-points' ),
-          isStageChild: true,
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: cancelCombatBreak.bind( this )
-        } );
+        // Inicia execução da parada de combate
+        yield combatBreakExecution.next();
 
         // Remove modal
         modal.remove();
@@ -193,6 +186,112 @@ defineProperties: {
 
       /// Para progredir parada de combate
       function * progressCombatBreak() {
+        // Identificadores
+        var { players } = m.GameMatch.current,
+            combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
+            { attack: { maneuver }, attacker, defender } = combatBreak,
+            bodySections = Object.values( combatBreak.body.sections ),
+            barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ],
+            attackPoints = 0,
+            inflictedDamages = {},
+            bar;
+
+        // Itera por seções do corpo da parada de combate
+        for( let i = 0; i <= bodySections.length; i++ ) {
+          // Identificadores
+          let [ previousSection, currentSection ] = [ bodySections[ i - 1 ], bodySections[ i ] ?? {} ],
+              { availablePoints } = currentSection.body ?? {};
+
+          // Caso exista uma seção anterior, desabilita-a
+          if( previousSection ) previousSection.isEnabled = false;
+
+          // Filtra seções que não estejam inseridas, ou não existam
+          if( !currentSection.parent ) continue;
+
+          // Filtra seções sem pontos disponíveis
+          if( !Number( availablePoints.text ) ) continue;
+
+          // Habilita seção alvo
+          currentSection.isEnabled = true;
+
+          // Captura e exibe barra alvo
+          yield bar = new m.StaticBar( {
+            name: 'combat-break',
+            barText: m.languages.notices.getChoiceText( barTextNames[ i ] ),
+            isStageChild: true,
+            isRemovable: i ? false : true,
+            removeHoverText: i ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+            removeAction: i ? null : cancelCombatBreak.bind( this )
+          } );
+
+          // Remove barra alvo
+          bar.remove();
+        }
+
+        // Captura pontos de ataque a serem infligidos
+        attackPoints = combatBreak.gaugeInflictedAttack();
+
+        // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate
+        if( !attackPoints ) return action.currentExecution.next();
+
+        // Itera por danos a serem infligidos
+        for( let i = 0; i < combatBreak.damages.length; i++ ) {
+          // Identificadores
+          let currentDamage = combatBreak.damages[ i ],
+              inflictedDamage = currentDamage.gaugeInflictedPoints( attackPoints, defender, i ? 0 : maneuver.penetration );
+
+          // Filtra danos zerados
+          if( !inflictedDamage ) continue;
+
+          // Registra dano a ser infligido
+          inflictedDamages[ currentDamage.name.replace( /^damage-/, '' ) ] = inflictedDamage;
+        }
+
+        // Caso não haja pontos de dano a serem infligidos, encerra parada de combate
+        if( !Object.keys( inflictedDamages ).length ) return action.currentExecution.next();
+
+        // Fase da delonga
+        overtime: {
+          // Identificadores
+          let { fateIcons } = combatBreak.footer,
+              attackerParity = ( attacker.deck ?? attacker.summoner.deck ).owner.parity,
+              opponentParity = attackerParity == 'odd' ? 'even' : 'odd';
+
+          // Encerra bloco caso nenhum dos jogadores tenha pontos de destino
+          if( Object.values( players ).every( player => !player.fatePoints.current.get() ) ) break overtime;
+
+          // Indica que rodapé pode ser modificado no momento
+          combatBreak.footer.isEnabled = true;
+
+          // Revela e captura barra sobre atribuição de pontos de destino
+          yield bar = new m.StaticBar( {
+              name: 'combat-break',
+              barText: m.languages.notices.getChoiceText( 'choose-fate-point-assignment' ),
+              isStageChild: true
+          } );
+
+          // Remove barra sobre atribuição de pontos de destino
+          bar.remove();
+
+          // Para caso jogador do atacante tenha atribuído um ponto de destino
+          if( fateIcons[ attackerParity ].isToUseFatePoint ) {
+            // Remove 1 ponto de destino do jogador do atacante
+            players[ attackerParity ].fatePoints.decrease( 1 );
+
+            // Dobra danos a serem infligidos
+            Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] *= 2 );
+          }
+
+          // Para caso oponente do atacante tenha atribuído um ponto de destino
+          if( fateIcons[ opponentParity ].isToUseFatePoint ) {
+            // Remove 1 ponto de destino do oponente do atacante
+            players[ opponentParity ].fatePoints.decrease( 1 );
+
+            // Reduz pela metade danos a serem infligidos
+            Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] /= 2 );
+          }
+        }
+
         // Prossegue com execução da ação
         return action.currentExecution.next();
       }

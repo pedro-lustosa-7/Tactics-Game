@@ -307,6 +307,8 @@ import * as m from '../../../../modules.js';
         return 'Assign the combat break\'s attack modifiers.';
       case 'choose-defense-modifiers-points':
         return 'Assign the combat break\'s defense modifiers.';
+      case 'choose-fate-point-assignment':
+        return 'Choose whether you want to assign 1 fate point to the combat break.';
       default:
         return m.languages.defaultFallback;
     }

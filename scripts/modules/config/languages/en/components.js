@@ -214,7 +214,7 @@ import * as m from '../../../../modules.js';
                  `Click on it to see the formula`;
         },
         // Para o texto suspenso da seta de retorno ao dano total
-        totalDamageArrowHoverText: 'Back to total damage',
+        shortDamageArrowHoverText: 'Back to compressed damage',
         // Para o texto suspenso do dano bruto
         getRawDamageHoverText: function ( damage ) {
           return `Raw ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } damage per attack point`;
@@ -240,9 +240,9 @@ import * as m from '../../../../modules.js';
         // Para o texto suspenso sobre o dano resultante
         resultingDamageHoverText: 'Resulting damage',
         // Para o texto suspenso dos ícones de pontos de destino
-        getFatePointHoverText: function ( parity, isSpent = false ) {
+        getFatePointHoverText: function ( parity, isAssigned = false ) {
           return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints' ).toLowerCase() + ': ' +
-                 ( isSpent ? 'spent' : 'not spent' );
+                 ( isAssigned ? 'assigned' : 'not assigned' );
         }
       };
     }

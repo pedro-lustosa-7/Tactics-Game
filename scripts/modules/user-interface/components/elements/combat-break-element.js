@@ -103,7 +103,7 @@ export const CombatBreakElement = function ( config = {} ) {
               dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
-              availablePoints: Math.min( attackerAttributes.agility, 5 ),
+              availablePoints: attack.maneuver.range.startsWith( 'M' ) ? Math.min( attackerAttributes.agility, 5 ) : 0,
               assignedPoints: attack.maneuver.modifier
             },
             defenseModifiers: {
@@ -113,7 +113,7 @@ export const CombatBreakElement = function ( config = {} ) {
               dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
-              availablePoints: !defense || isDodgeDefense ? 0 : Math.min( defenderAttributes.agility, 5 ),
+              availablePoints: !attack.maneuver.range.startsWith( 'M' ) || !defense || isDodgeDefense ? 0 : Math.min( defenderAttributes.agility, 5 ),
               assignedPoints: defense?.maneuver.modifier ?? 0
             }
           };
@@ -176,6 +176,9 @@ export const CombatBreakElement = function ( config = {} ) {
 
         // Define texto suspenso do ícone
         fateIcon.hoverText = combatBreakTexts.getFatePointHoverText( parity );
+
+        // Adiciona propriedade para armazenamento de filtros
+        fateIcon.filters = [];
       }
 
       // Atribui arranjo de danos ao contedor do dano previsto resumido
@@ -268,7 +271,7 @@ export const CombatBreakElement = function ( config = {} ) {
       // Definição dos textos suspensos do visualizador extenso do dano previsto
 
       /// Da seta para retornar ao dano resumido
-      longPreview.modifiers.backArrow.hoverText = combatBreakTexts.totalDamageArrowHoverText;
+      longPreview.modifiers.backArrow.hoverText = combatBreakTexts.shortDamageArrowHoverText;
 
       /// Do dano bruto
       longPreview.modifiers.rawDamage.hoverText = combatBreakTexts.getRawDamageHoverText( this.damages[ 0 ] );
@@ -367,6 +370,12 @@ export const CombatBreakElement = function ( config = {} ) {
     for( let icon of [ fateIcons.odd, fateIcons.even ] ) {
       // Redimensionamento
       icon.oScaleByGreaterSize( 22 );
+
+      // Habilitação do modo de botão
+      icon.buttonMode = true;
+
+      // Aplica ao ícone alvo filtro para escurecimento
+      this.toggleFateIconFilter( icon );
     }
 
     // Configuração da seta do visualizador de dano previsto extenso
@@ -412,71 +421,94 @@ export const CombatBreakElement = function ( config = {} ) {
 
   /// Interatividade do elemento
   elementInteraction: {
-    // Identificadores
-    let { fateIcons: { odd: oddFateIcon, even: evenFateIcon }, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
+    // Corpo
+    body: {
+      // Itera por seções do corpo
+      for( let sectionName in bodySections ) {
+        // Filtra seções que não estejam inseridas no corpo
+        if( !elementBody.children.includes( bodySections[ sectionName ] ) ) continue;
 
-    // Itera por seções do corpo
-    for( let sectionName in bodySections ) {
-      // Filtra seções que não estejam inseridas no corpo
-      if( !elementBody.children.includes( bodySections[ sectionName ] ) ) continue;
+        // Identificadores
+        let section = bodySections[ sectionName ],
+            { title: sectionTitle, body: sectionBody, footer: sectionFooter } = section,
+            { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody;
 
+        // Itera por componentes da seção
+        for( let component of [ sectionTitle, availablePoints, minusArrow, plusArrow, assignedPoints ] ) {
+          // Torna componente interativo
+          component.interactive = true;
+
+          // Para componentes com texto suspenso, adiciona evento para sua exibição
+          if( component.hoverText ) component.addListener( 'mouseover', m.app.showHoverText );
+        }
+
+        // Por padrão, indica que seção alvo não pode ser modificada no momento
+        section.isEnabled = false;
+
+        // Eventos para as setas de pontos
+
+        /// Evento para adicionar pontos a uma seção, e emitir som de clique segundo seu sucesso
+        plusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.addPoint( section ) ? 'click-next' : 'click-deny' ].play() );
+
+        /// Evento para remover pontos de uma seção, e emitir som de clique segundo seu sucesso
+        minusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.removePoint( section ) ? 'click-previous' : 'click-deny' ].play() );
+
+        /// Evento para atualizar visualização do dano previsto a ser infligido
+        for( let arrow of [ plusArrow, minusArrow ] ) arrow.addListener( 'click', () => this.updateDamagePreview( section ) );
+
+        /// Para seções com função de atualização do título
+        if( section.updateTitleHoverText ) {
+          // Evento para atualizar texto suspenso do título da seção
+          for( let arrow of [ plusArrow, minusArrow ] )
+            arrow.addListener( 'click', () => sectionTitle.hoverText = section.updateTitleHoverText( pointsDisplayer.dices ) );
+        }
+      }
+    }
+
+    // Rodapé
+    footer: {
       // Identificadores
-      let section = bodySections[ sectionName ],
-          { title: sectionTitle, body: sectionBody, footer: sectionFooter } = section,
-          { availablePoints, minusArrow, pointsDisplayer, plusArrow, assignedPoints } = sectionBody;
+      let { fateIcons: { odd: oddFateIcon, even: evenFateIcon }, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
 
-      // Itera por componentes da seção
-      for( let component of [ sectionTitle, availablePoints, minusArrow, plusArrow, assignedPoints ] ) {
+      // Por padrão, indica que rodapé não pode ser modificado no momento
+      elementFooter.isEnabled = false;
+
+      // Itera por componentes do rodapé
+      for( let component of [ oddFateIcon, evenFateIcon, ...shortPreview.damages, ...longPreview.modifiers ] ) {
         // Torna componente interativo
         component.interactive = true;
 
-        // Para componentes com texto suspenso, adiciona evento para sua exibição
-        if( component.hoverText ) component.addListener( 'mouseover', m.app.showHoverText );
+        // Para componentes com texto suspenso
+        if( component.hoverText ) {
+          // Atribui um nome ao texto suspenso
+          component.hoverTextName = 'combat-break-footer-hover-text';
+
+          // Adiciona evento para exibição do texto suspenso
+          component.addListener( 'mouseover', m.app.showHoverText );
+        }
       }
 
-      // Eventos para as setas de pontos
+      // Itera por danos do visualizador de dano resumido, e por seta do visualizador de dano extenso
+      for( let component of [ ...shortPreview.damages, longPreview.modifiers.backArrow ] ) {
+        // Adiciona som de clique ao componente alvo, em função do visualizador em que está
+        component.addListener( 'click', eventData =>
+          m.assets.audios.soundEffects[ eventData.currentTarget == longPreview.modifiers.backArrow ? 'click-previous' : 'click-next' ].play()
+        );
 
-      /// Evento para adicionar pontos a uma seção, e emitir som de clique segundo seu sucesso
-      plusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.addPoint( section ) ? 'click-next' : 'click-deny' ].play() );
-
-      /// Evento para remover pontos de uma seção, e emitir som de clique segundo seu sucesso
-      minusArrow.addListener( 'click', () => m.assets.audios.soundEffects[ elementBody.removePoint( section ) ? 'click-previous' : 'click-deny' ].play() );
-
-      /// Evento para atualizar visualização do dano previsto a ser infligido
-      for( let arrow of [ plusArrow, minusArrow ] ) arrow.addListener( 'click', this.updateDamagePreview, this );
-
-      /// Para seções com função de atualização do título
-      if( section.updateTitleHoverText ) {
-        // Evento para atualizar texto suspenso do título da seção
-        for( let arrow of [ plusArrow, minusArrow ] )
-          arrow.addListener( 'click', () => sectionTitle.hoverText = section.updateTitleHoverText( pointsDisplayer.dices ) );
+        // Adiciona evento para para exibir o visualizador de dano atualmente oculto
+        component.addListener( 'click', this.toggleVisibleDamagePreview, this );
       }
-    }
 
-    // Itera por componentes do rodapé
-    for( let component of [ oddFateIcon, evenFateIcon, ...shortPreview.damages, ...longPreview.modifiers ] ) {
-      // Torna componente interativo
-      component.interactive = true;
+      // Itera por ícones de ponto de destino
+      for( let icon of [ oddFateIcon, evenFateIcon ] ) {
+        // Adiciona propriedade para identificar se ponto de destino vinculado ao ícone alvo será ou não usado
+        icon.isToUseFatePoint = false;
 
-      // Para componentes com texto suspenso
-      if( component.hoverText ) {
-        // Atribui um nome ao texto suspenso
-        component.hoverTextName = 'combat-break-footer-hover-text';
-
-        // Adiciona evento para exibição do texto suspenso
-        component.addListener( 'mouseover', m.app.showHoverText );
+        // Adiciona a ícone alvo evento para alternar uso de um ponto de destino de seu jogador, e emitir som de clique segundo habilitação da operação
+        icon.addListener( 'click', eventData =>
+          m.assets.audios.soundEffects[ this.toggleFatePointUsage( eventData.currentTarget ) ? 'click-next' : 'click-deny' ].play()
+        );
       }
-    }
-
-    // Itera por danos do visualizador de dano resumido, e por seta do visualizador de dano extenso
-    for( let component of [ ...shortPreview.damages, longPreview.modifiers.backArrow ] ) {
-      // Adiciona som de clique ao componente alvo, em função do visualizador em que está
-      component.addListener( 'click', eventData =>
-        m.assets.audios.soundEffects[ eventData.currentTarget == longPreview.modifiers.backArrow ? 'click-previous' : 'click-next' ].play()
-      );
-
-      // Adiciona evento para para exibir o visualizador de dano atualmente oculto
-      component.addListener( 'click', this.toggleVisibleDamagePreview, this );
     }
   }
 
@@ -563,7 +595,10 @@ defineProperties: {
     }
 
     /// Atualiza visualizador de dano visível
-    component.updateDamagePreview = function () {
+    component.updateDamagePreview = function ( bodySection ) {
+      // Não executa função caso uma seção tenha sido passada e ela esteja desabilitada
+      if( bodySection && !bodySection.isEnabled ) return false;
+
       // Delega atualização para a função pertinente do visualizador atualmente visível
       return this.footer.damagePreview.short.visible ? this.updateDamageShortPreview() : this.updateDamageLongPreview();
     }
@@ -661,6 +696,81 @@ defineProperties: {
 
       // Centraliza horizontalmente visualizador
       longPreview.x = elementFooter.width * .5 - longPreview.width * .5;
+    }
+
+    /// Alterna uso de ponto de destino para a parada
+    component.toggleFatePointUsage = function ( fateIcon ) {
+      // Identificadores
+      var { fateIcons } = this.footer,
+          targetParity = [ 'odd', 'even' ].find( parity => fateIcons[ parity ] == fateIcon ),
+          targetPlayer = m.GameMatch.current.players[ targetParity ],
+          combatBreakTexts = m.languages.components.combatBreak(),
+          hoverText = m.app.pixi.stage.children.find( child => child.name == 'combat-break-footer-hover-text' );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetPlayer instanceof m.Player );
+
+      // Não executa função caso rodapé esteja desabilitado
+      if( !this.footer.isEnabled ) return false;
+
+      // Não executa função caso jogador alvo não tenha pontos de destino
+      if( !targetPlayer.fatePoints.current.get() ) return false;
+
+      // Alterna uso previsto do ponto de destino
+      fateIcon.isToUseFatePoint = !fateIcon.isToUseFatePoint;
+
+      // Alterna uso do filtro para escurecimento do ícone
+      this.toggleFateIconFilter( fateIcon );
+
+      // Atualiza texto suspenso do ícone alvo
+      fateIcon.hoverText = combatBreakTexts.getFatePointHoverText( targetParity, fateIcon.isToUseFatePoint );
+
+      // Para caso cursor esteja sobre ícone alvo e um texto suspenso já exista no rodapé
+      if( fateIcon.oCheckCursorOver() && hoverText ) {
+        // Remove texto suspenso existente
+        m.app.removeHoverText( hoverText );
+
+        // Exibe texto suspenso atualizado do ícone alvo
+        m.app.showHoverText.call( fateIcon );
+      }
+
+      // Retorna ícone passado
+      return fateIcon;
+    }
+
+    /// Alterna uso do filtro para escurecimento do ícone
+    component.toggleFateIconFilter = function ( fateIcon ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].some( parity => this.footer.fateIcons[ parity ] == fateIcon ) );
+
+      // Identificadores
+      var currentFilter = fateIcon.filters.find( filter => filter.name == 'darken-filter' );
+
+      // Varia operação de alternamento em função de se filtro atualmente existe no ícone
+      return currentFilter ? removeFilter() : applyFilter();
+
+      // Aplica filtro de escurecimento ao ícone alvo
+      function applyFilter() {
+        // Gera filtro para escurecimento
+        var darkenFilter = new PIXI.filters.ColorMatrixFilter();
+
+        // Configurações do filtro
+
+        /// Nomeação
+        darkenFilter.name = 'darken-filter';
+
+        /// Brilho
+        darkenFilter.brightness( .6 );
+
+        // Adiciona filtro ao ícone
+        fateIcon.filters.push( darkenFilter );
+      }
+
+      // Remove filtro de escurecimento do ícone alvo
+      function removeFilter() {
+        // Remoção do filtro
+        fateIcon.filters.splice( fateIcon.filters.indexOf( currentFilter ), 1 ).pop().destroy( { children: true } );
+      }
     }
 
     // Atribuição de propriedades de 'body'
@@ -809,6 +919,9 @@ defineProperties: {
       var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
           { dices } = pointsDisplayer;
 
+      // Não executa função caso seção esteja desabilitada
+      if( !bodySection.isEnabled ) return false;
+
       // Não executa função caso quantidade máxima de pontos esteja presente
       if( Number( assignedPoints.text ) >= bodySection.maxPoints ) return false;
 
@@ -835,6 +948,9 @@ defineProperties: {
       // Identificadores
       var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
           { dices } = pointsDisplayer;
+
+      // Não executa função caso seção esteja desabilitada
+      if( !bodySection.isEnabled ) return false;
 
       // Não executa função caso quantidade mínima de pontos esteja presente
       if( Number( assignedPoints.text ) <= bodySection.minPoints ) return false;

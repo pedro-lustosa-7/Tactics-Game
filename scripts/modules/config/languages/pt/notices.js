@@ -307,6 +307,8 @@ import * as m from '../../../../modules.js';
         return 'Atribui os modificadores de ataque da parada de combate.';
       case 'choose-defense-modifiers-points':
         return 'Atribui os modificadores de defesa da parada de combate.';
+      case 'choose-fate-point-assignment':
+        return 'Escolhe se desejas atribuir 1 ponto de destino à parada de combate.';
       default:
         return m.languages.defaultFallback;
     }
