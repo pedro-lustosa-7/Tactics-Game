@@ -17,7 +17,7 @@ export const CardGrid = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( [ name, namePrefix ].every( value => !value || typeof value == 'string' ) );
     m.oAssert( [ m.Field, m.Table, m.Reserve ].some( constructor => environment instanceof constructor ) );
-    m.oAssert( !owner || owner instanceof m.Player );
+    m.oAssert( !owner || owner instanceof m.GamePlayer );
     m.oAssert( [ rows, columns ].every( number => Number.isInteger( number ) && number >= 1 && number <= 6 ) );
   }
 

@@ -93,7 +93,7 @@ export { InteractionModal } from './modules/user-interface/modals/interaction-mo
 export { GameMatch } from './modules/game-elements/game-match.js';
 
 //// Jogadores
-export { Player } from './modules/game-elements/players/player.js';
+export { GamePlayer } from './modules/game-elements/players/game-player.js';
 
 //// Cartas
 export { Card } from './modules/game-elements/cards/card.js';

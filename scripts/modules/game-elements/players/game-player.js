@@ -4,9 +4,9 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Player = function ( config = {} ) {
+export const GamePlayer = function ( config = {} ) {
   // Iniciação de propriedades
-  Player.init( this );
+  GamePlayer.init( this );
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -17,24 +17,24 @@ export const Player = function ( config = {} ) {
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = config.parity + '-player';
 
-  /// Paridade, usuário
+  /// Atribuição da paridade e do usuário
   for( let property of [ 'parity', 'user' ] ) this[ property ] = config[ property ];
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Jogador atual
-  Player.current = null;
+  GamePlayer.current = null;
 
   // Iniciação de propriedades
-  Player.init = function ( player ) {
+  GamePlayer.init = function ( player ) {
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( player instanceof Player );
+    if( m.app.isInDevelopment ) m.oAssert( player instanceof GamePlayer );
 
     // Atribuição de propriedades iniciais
 
@@ -71,11 +71,12 @@ defineProperties: {
     /// Concede ao jogador pontos de destino
     fatePoints.increase = function ( number, type = 'intransitive' ) {
       // Identificadores
-      var currentFatePoints = this.current.get();
+      var currentFatePoints = this.current.get(),
+          currentNumber = number;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( [ 'intransitive', 'transitive' ].includes( type ) );
       }
 
@@ -86,52 +87,49 @@ defineProperties: {
       m.events.fatePointsChangeStart.increase.emit( player, { number: number, type: type } );
 
       // Adição dos pontos de destino
-      while( number && this.max >= ++currentFatePoints ) {
+      do {
         // Incrementa pontos de destino atuais
         this.current[ type ]++;
 
         // Decrementa pontos de destino a serem adicionados
-        number--;
-      }
+        currentNumber--;
+      } while( currentNumber && this.max > ++currentFatePoints )
 
       // Sinaliza fim do aumento de pontos de destino
-      m.events.fatePointsChangeEnd.increase.emit( player );
+      m.events.fatePointsChangeEnd.increase.emit( player, { number: number, type: type } );
 
       // Retorna pontos de destino atuais
       return this.current;
     }
 
     /// Reduz do jogador pontos de destino
-    fatePoints.decrease = function ( number = Infinity, type = 'intransitive' ) {
+    fatePoints.decrease = function ( number ) {
       // Identificadores
-      var targetTypes = type == 'all' ? [ 'intransitive', 'transitive' ] : [ type ];
+      var currentNumber = number;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( number >= 0 );
-        m.oAssert( [ 'all', 'intransitive', 'transitive' ].includes( type ) );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( number ) && number >= 0 );
 
       // Não executa função caso não haja pontos de destino reduzíveis
-      if( !number || targetTypes.every( type => !this.current[ type ] ) ) return this.current;
+      if( !number || !this.current.get() ) return this.current;
 
       // Sinaliza início da redução de pontos de destino
-      m.events.fatePointsChangeStart.decrease.emit( player, { number: number, type: type } );
+      m.events.fatePointsChangeStart.decrease.emit( player, { number: number } );
 
       // Itera por tipos de pontos de destino alvos da redução
-      for( let type of targetTypes ) {
+      for( let type of [ 'intransitive', 'transitive' ] ) {
         // Redução dos pontos de destino
-        while( number && this.current[ type ] ) {
+        while( currentNumber && this.current[ type ] ) {
           // Decrementa pontos de destino atuais
           this.current[ type ]--;
 
           // Decrementa pontos de destino a serem reduzidos
-          number--;
+          currentNumber--;
         }
       }
 
       // Sinaliza fim da redução de pontos de destino
-      m.events.fatePointsChangeEnd.decrease.emit( player );
+      m.events.fatePointsChangeEnd.decrease.emit( player, { number: number } );
 
       // Retorna pontos de destino atuais
       return this.current;
@@ -148,13 +146,13 @@ defineProperties: {
 
     /// Pontos de destino totais
     currentFatePoints.get = function () {
-      return [ this.intransitive, this.transitive ].reduce( ( accumulator, current ) => accumulator + current );
+      return this.intransitive + this.transitive;
     }
   }
 }
 
 /// Propriedades do protótipo
-Player.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+GamePlayer.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
   // Construtor
-  constructor: { value: Player }
+  constructor: { value: GamePlayer }
 } );

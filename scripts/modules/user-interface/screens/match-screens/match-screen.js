@@ -513,7 +513,7 @@ defineProperties: {
           { fateData } = this.sections[ player.parity ].sections;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( player instanceof m.Player );
+      if( m.app.isInDevelopment ) m.oAssert( player instanceof m.GamePlayer );
 
       // Atualiza texto sobre pontos de destino do jogador alvo
       fateData.bitmap.text = currentFate.intransitive && currentFate.transitive ?

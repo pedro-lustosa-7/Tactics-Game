@@ -14,7 +14,7 @@ export const FlowMove = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( parent instanceof m.FlowParity );
-    m.oAssert( [ m.Player, m.Being ].some( constructor => source instanceof constructor ) );
+    m.oAssert( [ m.GamePlayer, m.Being ].some( constructor => source instanceof constructor ) );
     m.oAssert( !config.requiredMessage || config.isRequired );
     m.oAssert( !this.children.length );
   }
@@ -27,7 +27,7 @@ export const FlowMove = function ( config = {} ) {
     let moveParity = parent.parity;
 
     // Para caso jogada esteja vinculada a um jogador
-    if( source instanceof m.Player ) {
+    if( source instanceof m.GamePlayer ) {
       // Atribuição do nome
       this.name = moveParity + '-' + this.name;
 

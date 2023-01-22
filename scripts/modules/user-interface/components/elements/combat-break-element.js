@@ -537,6 +537,27 @@ defineProperties: {
     /// Rodapé da parada de combate
     component.footer = new PIXI.Container();
 
+    /// Retorna pontos atribuídos à parada
+    component.getAssignedPoints = function () {
+      // Identificadores
+      var bodySections = this.body.sections,
+          assignedPoints = {};
+
+      // Itera por propriedades de ataque e defesa
+      for( let key of [ 'attack', 'defense' ] ) {
+        // Captura pontos de ataque e de defesa atribuídos
+        assignedPoints[ key ] = Number( bodySections[ key ].body.assignedPoints.text );
+
+        // Captura modificadores de agilidade atribuídos
+        assignedPoints[ key + 'AgilityModifiers' ] = bodySections[ key + 'Modifiers' ].body.pointsDisplayer.dices.filter( container =>
+          container.icon.name == 'agility'
+        ).length;
+      }
+
+      // Retorna pontos atribuídos
+      return assignedPoints;
+    }
+
     /// Calcula pontos de ataque a serem infligidos ao fim da parada
     component.gaugeInflictedAttack = function () {
       // Identificadores
@@ -708,7 +729,7 @@ defineProperties: {
           hoverText = m.app.pixi.stage.children.find( child => child.name == 'combat-break-footer-hover-text' );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetPlayer instanceof m.Player );
+      if( m.app.isInDevelopment ) m.oAssert( targetPlayer instanceof m.GamePlayer );
 
       // Não executa função caso rodapé esteja desabilitado
       if( !this.footer.isEnabled ) return false;

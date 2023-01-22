@@ -14,7 +14,7 @@ export const PoolSlot = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ m.Table, m.Reserve ].some( constructor => environment instanceof constructor ) );
-    m.oAssert( owner instanceof m.Player );
+    m.oAssert( owner instanceof m.GamePlayer );
   }
 
   // Superconstrutor

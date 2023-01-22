@@ -12,7 +12,7 @@ export const Field = function ( config = {} ) {
   var { owners } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( Object.values( owners ).every( owner => owner instanceof m.Player ) );
+  if( m.app.isInDevelopment ) m.oAssert( Object.values( owners ).every( owner => owner instanceof m.GamePlayer ) );
 
   // Superconstrutor
   m.Environment.call( this, config );

@@ -93,10 +93,10 @@ defineProperties: {
       var beingAttributes = target.content.stats.attributes,
           targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy';
 
-      // Reduz pontos de vida do alvo
+      // Reduz pontos de [vida/energia] do alvo
       beingAttributes.reduce( damagePoints, targetAttribute );
 
-      // Caso vida do alvo tenha sido zerada, remove-o
+      // Caso [vida/energia] do alvo tenha sido zerada, remove-o
       if( !beingAttributes.current[ targetAttribute ] ) target.inactivate( isToEnd ? 'ended' : 'withdrawn' );
 
       // Retorna alvo do dano

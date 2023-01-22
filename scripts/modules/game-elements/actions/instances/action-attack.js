@@ -189,9 +189,10 @@ defineProperties: {
         // Identificadores
         var { players } = m.GameMatch.current,
             combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
-            { attack: { maneuver }, attacker, defender } = combatBreak,
+            { attack, attack: { maneuver }, defense, attacker, defender } = combatBreak,
             bodySections = Object.values( combatBreak.body.sections ),
             barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ],
+            assignedPoints = {},
             attackPoints = 0,
             inflictedDamages = {},
             bar;
@@ -221,12 +222,15 @@ defineProperties: {
             isStageChild: true,
             isRemovable: i ? false : true,
             removeHoverText: i ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-            removeAction: i ? null : cancelCombatBreak.bind( this )
+            removeAction: i ? null : cancelCombatBreak.bind( action )
           } );
 
           // Remove barra alvo
           bar.remove();
         }
+
+        // Captura pontos atribuídos à parada de combate
+        Object.assign( assignedPoints, combatBreak.getAssignedPoints() );
 
         // Captura pontos de ataque a serem infligidos
         attackPoints = combatBreak.gaugeInflictedAttack();
@@ -270,6 +274,9 @@ defineProperties: {
               isStageChild: true
           } );
 
+          // Indica que rodapé não pode mais ser modificado no momento
+          combatBreak.footer.isEnabled = false;
+
           // Remove barra sobre atribuição de pontos de destino
           bar.remove();
 
@@ -288,12 +295,22 @@ defineProperties: {
             players[ opponentParity ].fatePoints.decrease( 1 );
 
             // Reduz pela metade danos a serem infligidos
-            Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] /= 2 );
+            Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] = Math.round( inflictedDamages[ key ] / 2 ) );
           }
         }
 
+        // Adiciona evento para aplicar dano do ataque após conclusão de sua ação
+        m.events.actionChangeEnd.finish.add( action, applyDamage, { once: true } );
+
         // Prossegue com execução da ação
         return action.currentExecution.next();
+
+        // Aplica dano da parada de combate
+        function applyDamage() {
+          // Aplicação do dano
+          for( let damageName in inflictedDamages )
+            combatBreak.damages.find( damage => damage.name.endsWith( '-' + damageName ) ).inflictPoints( inflictedDamages[ damageName ], defender );
+        }
       }
 
       /// Para cancelar parada de combate

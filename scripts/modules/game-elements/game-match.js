@@ -28,8 +28,8 @@ export const GameMatch = function ( config = {} ) {
 
   /// Jogadores
   Object.assign( this.players, {
-    odd: new m.Player( { parity: 'odd', user: decks.odd.owner } ),
-    even: new m.Player( { parity: 'even', user: decks.even.owner } )
+    odd: new m.GamePlayer( { parity: 'odd', user: decks.odd.owner } ),
+    even: new m.GamePlayer( { parity: 'even', user: decks.even.owner } )
   } );
 
   /// Baralhos
@@ -191,7 +191,7 @@ defineProperties: {
       GameMatch.current = this;
 
       // Define jogador atual como o igual ao usuário atual
-      m.Player.current = Object.values( this.players ).find( player => player.user == m.GameUser.current );
+      m.GamePlayer.current = Object.values( this.players ).find( player => player.user == m.GameUser.current );
 
       // Dispõe ambientes
       this.environments.arrange();
@@ -238,7 +238,7 @@ defineProperties: {
       for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
 
       // Nulifica jogador e partida atual
-      GameMatch.current = m.Player.current = null;
+      GameMatch.current = m.GamePlayer.current = null;
 
       // Retorna partida
       return this;
@@ -317,7 +317,7 @@ defineProperties: {
       if( eventData.method != 'start' ) return false;
 
       // Para partidas em 'hotseat', define jogador atual como o cuja paridade corresponder com a do estágio atual
-      if( match.isHotseat ) m.Player.current = this[ eventData.stage.parity ];
+      if( match.isHotseat ) m.GamePlayer.current = this[ eventData.stage.parity ];
     }
 
     /// Adiciona pontos de destino intransitivos pré-definidos
@@ -331,11 +331,15 @@ defineProperties: {
 
     /// Limpa pontos de destino
     players.clearFatePoints = function ( eventData = {} ) {
+      // Identificadores
+      var { eventType } = eventData;
+
       // Apenas executa função ao fim do estágio alvo
       if( eventData.method != 'end' ) return false;
 
       // Zera pontos de destino de jogadores
-      for( let parity of [ 'odd', 'even' ] ) this[ parity ].fatePoints.decrease( Infinity, eventData.eventType == 'round' ? 'all' : 'intransitive' );
+      for( let parity of [ 'odd', 'even' ] )
+        this[ parity ].fatePoints.decrease( eventType == 'round' ? this[ parity ].fatePoints.max : this[ parity ].fatePoints.current.intransitive );
     }
 
     // Atribuição de propriedades de 'decks'
@@ -1245,7 +1249,7 @@ defineProperties: {
       if( eventData.method != 'start' ) return false;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.moves.every( move => move.source instanceof m.Player ) );
+      if( m.app.isInDevelopment ) m.oAssert( this.moves.every( move => move.source instanceof m.GamePlayer ) );
 
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {

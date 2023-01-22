@@ -12,7 +12,7 @@ export const MainDeck = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( config.name || config.displayName );
     m.oAssert( !config.displayName || typeof config.displayName == 'string' );
-    m.oAssert( [ m.GameUser, m.Player ].some( constructor => config.owner instanceof constructor ) );
+    m.oAssert( [ m.GameUser, m.GamePlayer ].some( constructor => config.owner instanceof constructor ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -24,7 +24,7 @@ export const MainDeck = function ( config = {} ) {
   this.owner = config.owner;
 
   /// Caso dono seja um jogador, define este baralho como o seu do jogo
-  if( this.owner instanceof m.Player ) this.owner.gameDeck = this;
+  if( this.owner instanceof m.GamePlayer ) this.owner.gameDeck = this;
 
   /// Atribuição das datas de criação e modificação
   this.modifiedDate = this.createdDate = new Date().toISOString();
