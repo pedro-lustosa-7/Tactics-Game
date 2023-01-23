@@ -9,99 +9,109 @@ export const HalflingSorcerer = function ( config = {} ) {
   HalflingSorcerer.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'novice';
-          case 2:
-            return 'disciple';
-          case 3:
-            return 'adept';
-          case 4:
-            return 'master';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { channeling } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'novice';
+      case 2:
+        return 'disciple';
+      case 3:
+        return 'adept';
+      case 4:
+        return 'master';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Halfling.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Equipamentos
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting,
-        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
+      /// Besta
+      this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
-    // De lutador e canalizador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+      // Habilidades de canalização
 
-        // Canalização
-        paths.powth.skill = 1;
-        break;
-      case 2:
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+      /// Powth
+      channeling.paths.powth.skill = 1;
 
-        // Apetrechos
-        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Equipamentos
 
-        // Canalização
-        paths.powth.skill = 2;
-        break;
-      case 3:
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+      /// Besta
+      this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
-        // Apetrechos
-        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+      /// Pavês
+      this.equip( new m.ImplementPavise( { size: 'small' } ) );
 
-        // Canalização
-        paths.powth.skill = 4;
-        break;
-      case 4:
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+      // Habilidades de canalização
 
-        // Apetrechos
-        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+      /// Powth
+      channeling.paths.powth.skill = 2;
 
-        // Canalização
-        paths.powth.skill = 5;
-    }
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Equipamentos
 
-    // Definição de configurações finais de canalização
-    m.mixinChanneling.close( this );
+      /// Besta
+      this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+      /// Pavês
+      this.equip( new m.ImplementPavise( { size: 'small' } ) );
+
+      // Habilidades de canalização
+
+      /// Powth
+      channeling.paths.powth.skill = 4;
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Equipamentos
+
+      /// Besta
+      this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+      /// Pavês
+      this.equip( new m.ImplementPavise( { size: 'small' } ) );
+
+      // Habilidades de canalização
+
+      /// Powth
+      channeling.paths.powth.skill = 5;
   }
+
+  /// Definição de configurações finais de canalização
+  m.mixinChanneling.close( this );
 };
 
 /// Propriedades do construtor
