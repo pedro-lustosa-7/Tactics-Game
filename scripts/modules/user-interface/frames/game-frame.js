@@ -1607,7 +1607,7 @@ defineProperties: {
           // Itera por fontes de manobras da carta
           for( let rank of [ 'primary', 'secondary' ] ) {
             // Identificadores
-            let { attacks, source, currentPoints } = cardEffectivity.maneuvers[ rank ];
+            let { attacks, source, currentPoints, spentPoints } = cardEffectivity.maneuvers[ rank ];
 
             // Filtra fontes de manobras sem ataques
             if( !attacks.length ) continue;
@@ -1655,6 +1655,18 @@ defineProperties: {
 
               // Configura seção recém-criada
               configIterator.next( source );
+            }
+
+            // Para caso haja pontos gastos com a fonte de manobras
+            if( spentPoints ) {
+              // Identificadores
+              let maneuverText = effectivitySection.texts.oCycle( -1 );
+
+              // Ajusta cor do texto da fonte de manobras
+              maneuverText.tint = m.data.colors.red;
+
+              // Mostra pontos já gastos
+              maneuverText.hoverText = frameTexts.spentPoints + ': ' + spentPoints.toString();
             }
           }
         }
@@ -2041,7 +2053,7 @@ defineProperties: {
         // Limpa registro das seções do componente
         cardInfo[ componentName ].sections = {};
 
-        // Limpa registro de fileiras dos componentes que o tem
+        // Limpa registro de fileiras dos componentes que o têm
         cardInfo[ componentName ].rows &&= [];
       }
 

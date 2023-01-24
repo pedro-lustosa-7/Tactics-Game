@@ -193,8 +193,8 @@ defineProperties: {
       // Não coloca equipamento em mãos caso ele já esteja lá
       if( [ humanoidManeuvers.primary.source, humanoidManeuvers.secondary.source ].includes( item ) ) return false;
 
-      // Sinaliza início da mudança de manobra
-      m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
+      // Sinaliza início da mudança de fonte de manobras
+      m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
 
       // Libera mão da categoria alvo
       humanoidManeuvers[ rank ].source?.disuse();
@@ -225,8 +225,8 @@ defineProperties: {
       // Atualiza mãos disponíveis de humanoide
       this.available -= wieldingModifier;
 
-      // Sinaliza fim da mudança de manobra
-      m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
+      // Sinaliza fim da mudança de fonte de manobras
+      m.events.cardContentEnd.maneuverSource.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
 
       // Retorna equipamento
       return item;
@@ -243,8 +243,8 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => item instanceof constructor ) );
 
-      // Sinaliza início da mudança de manobra
-      m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
+      // Sinaliza início da mudança de fonte de manobras
+      m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
 
       // Remove equipamento da fonte de manobras alvo do humanoide, e ajusta fonte de manobras de suas outras manobras
       switch( rank ) {
@@ -309,8 +309,8 @@ defineProperties: {
       // Atualiza mãos disponíveis de humanoide
       this.available += wieldingModifier;
 
-      // Sinaliza fim da mudança de manobra
-      m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
+      // Sinaliza fim da mudança de fonte de manobras
+      m.events.cardContentEnd.maneuverSource.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
 
       // Retorna equipamento
       return item;
@@ -325,8 +325,8 @@ defineProperties: {
     /// Contagem máxima
     weightCount.max = 5;
 
-    /// Ajusta agilidade de seu humanoide
-    weightCount.adjustAgility = function ( eventData ) {
+    /// Ajusta agilidade de humanoide para que releve sua contagem de peso
+    weightCount.adjustAgility = function ( eventData = {} ) {
       // Identificadores
       var { eventType, item } = eventData,
           weightScore = m.Item.getWeightScore( item ),

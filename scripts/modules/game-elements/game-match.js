@@ -88,16 +88,6 @@ export const GameMatch = function ( config = {} ) {
       m.events.flowChangeStart[ flowEvent ].add( this, this.flow.clearActionData, { context: this.flow } );
   }
 
-  /// Relacionados a pontos de destino
-  fateEvents: {
-    // Adição dos pontos de destino intransitivos pré-definidos
-    m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
-
-    // Limpeza dos pontos de destino
-    for( let flowEvent of [ 'round', 'battleTurn' ] )
-      m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
-  }
-
   /// Específicos à fase da batalha
   battleEvents: {
     // Geração dos símbolos dos entes nos baralhos principais
@@ -106,8 +96,14 @@ export const GameMatch = function ( config = {} ) {
 
   /// Específicos ao pré-combate
   preCombatEvents: {
+    // Restauração de estatísticas de entes no campo
+    m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.flow.restoreFieldBeingStats, { context: this.flow } );
+
     // Aplicação do efeito da característica 'inbredVoth', de gnomos
     m.events.flowChangeEnd.preCombatBreakPeriod.add( this, m.Gnome.triggerInbredVoth, { context: m.Gnome } );
+
+    // Adição dos pontos de destino intransitivos pré-definidos
+    m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
     // Aplicação dos posicionamentos de ajuste
     m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.environments.field.applyAdjustmentPlacements, { context: this.environments.field } );
@@ -123,6 +119,13 @@ export const GameMatch = function ( config = {} ) {
   redeploymentEvents: {
     // Configura cada novo período da remobilização para que se conforme com característica 'adaptiveTactics', de humanos
     m.events.flowChangeEnd.redeploymentPeriod.add( this, m.Human.setupAdaptiveTactics, { context: m.Human } );
+  }
+
+  /// Ao início ou fim de um turno da batalha
+  battleTurnEvents: {
+    // Limpeza dos pontos de destino
+    for( let flowEvent of [ 'round', 'battleTurn' ] )
+      m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
   }
 
   /// Relacionados ao controle do fluxo
@@ -1241,6 +1244,19 @@ defineProperties: {
           m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
         }
       }
+    }
+
+    /// Restaura estatísticas de entes no campo
+    flow.restoreFieldBeingStats = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Identificadores
+      var { field } = match.environments,
+          targetBeings = [ ...field.grids.odd.cards, ...field.divider.cards, ...field.grids.even.cards ];
+
+      // Restaura estatísticas de entes alvo
+      for( let being of targetBeing ) targetBeing.resetDynamicStats();
     }
 
     /// Ajusta nomes de jogadas vinculadas a jogadores

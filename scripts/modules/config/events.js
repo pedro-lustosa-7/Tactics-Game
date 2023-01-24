@@ -603,15 +603,39 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-effectivity', target, handler, config )
     };
 
-    // Mudança de manobra
+    // Mudança de manobras
     cardContentStart.maneuver = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'card-content-start-maneuver', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-maneuver', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-maneuver', target, handler, config )
+    };
+
+    // Mudança de fonte de manobras
+    cardContentStart.maneuverSource = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-maneuver-source', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-maneuver-source', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-maneuver', 'card-content-start-effectivity', 'card-content-start-any' );
+        return events.emitEvents(
+          target, eventData, 'card-content-start-maneuver-source', 'card-content-start-maneuver', 'card-content-start-effectivity', 'card-content-start-any'
+        );
+      }
+    };
+
+    // Mudança de pontos de manobra
+    cardContentStart.maneuverPoints = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-maneuver-points', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-maneuver-points', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'card-content-start-maneuver-points', 'card-content-start-maneuver', 'card-content-start-effectivity', 'card-content-start-any'
+        );
       }
     };
 
@@ -865,15 +889,39 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-effectivity', target, handler, config )
     };
 
-    // Mudança de manobra
+    // Mudança de manobras
     cardContentEnd.maneuver = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'card-content-end-maneuver', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-maneuver', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-maneuver', target, handler, config )
+    };
+
+    // Mudança de fonte de manobras
+    cardContentEnd.maneuverSource = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-maneuver-source', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-maneuver-source', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-maneuver', 'card-content-end-effectivity', 'card-content-end-any' );
+        return events.emitEvents(
+          target, eventData, 'card-content-end-maneuver-source', 'card-content-end-maneuver', 'card-content-end-effectivity', 'card-content-end-any'
+        );
+      }
+    };
+
+    // Mudança de pontos de manobra
+    cardContentEnd.maneuverPoints = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-maneuver-points', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-maneuver-points', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'card-content-end-maneuver-points', 'card-content-end-maneuver', 'card-content-end-effectivity', 'card-content-end-any'
+        );
       }
     };
 

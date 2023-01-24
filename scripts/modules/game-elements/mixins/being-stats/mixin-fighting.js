@@ -118,14 +118,11 @@ Object.defineProperties( mixinFighting, {
       var { eventTarget: astralBeing } = eventData,
           weaponRepress = astralBeing.content.stats.combativeness.fighting.weapons.repress;
 
-      // Sinaliza início da mudança de manobra
-      m.events.cardContentStart.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
-
       // Define novo valor da habilidade de reprimir
       weaponRepress.skill = Math.ceil( astralBeing.content.stats.attributes.current.energy / 4 );
 
-      // Sinaliza fim da mudança de manobra
-      m.events.cardContentEnd.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
+      // Reajusta pontos das manobras do ente
+      astralBeing.content.stats.effectivity.maneuvers.setPoints();
     }
   }
 } );

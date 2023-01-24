@@ -204,6 +204,25 @@ defineProperties: {
       throw new Error( 'Unpredicted being to copy.' );
     }
 
+    /// Restaura para o valor original estatísticas de entes que são por padrão passíveis dessa restauração
+    being.resetDynamicStats = function () {
+      // Identificadores
+      var beingAttributes = this.content.stats.attributes,
+          beingManeuvers = this.content.stats.effectivity.maneuvers;
+
+      // Redefinição dos atributos
+      beingAttributes.reset( ...Object.keys( beingAttributes.current ).filter( attribute => ![ 'health', 'energy' ].includes( attribute ) ) );
+
+      // Ajusta agilidade do ente para que releve sua pontuação de peso, se aplicável
+      this.weightCount?.adjustAgility();
+
+      // Redefinição dos pontos de manobras
+      beingManeuvers.setPoints();
+
+      // Retorna ente
+      return this;
+    }
+
     /// Para entes inativados ou alheados, limpa dados relacionados à agência do ente
     being.clearAgencyData = function ( eventData = {} ) {
       // Identificadores
@@ -230,6 +249,9 @@ defineProperties: {
           matchFlow.moves.filter( move => move.source == this ).forEach( move => move.remove() );
         }
       }
+
+      // Restaura para o valor original estatísticas de entes que são por padrão passíveis dessa restauração
+      this.resetDynamicStats();
 
       // Para entes removidos
       if( this.activity != 'suspended' ) {
@@ -479,6 +501,9 @@ defineProperties: {
       // Identificadores
       var beingFighting = being.content.stats.combativeness.fighting;
 
+      // Sinaliza início da mudança de pontos de manobra
+      if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'setPoints' } );
+
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
         // Identificadores
@@ -491,6 +516,39 @@ defineProperties: {
         // Define pontos de manobras gastos
         this[ rank ].spentPoints = 0;
       }
+
+      // Sinaliza fim da mudança de pontos de manobra
+      if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'setPoints' } );
+
+      // Retorna manobras
+      return this;
+    }
+
+    /// Reduz pontos da fonte de manobras alvo
+    maneuvers.reducePoints = function ( maneuverSource, number ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'primary', 'secondary' ].some( rank => this[ rank ] == maneuverSource ) );
+        m.oAssert( Number.isInteger( number ) && number >= 0 );
+      }
+
+      // Ajusta pontos a serem reduzidos para que não sejam maiores que pontos atuais da fonte de manobras passada
+      number = Math.min( number, maneuverSource.currentPoints );
+
+      // Apenas executa função caso haja pontos a serem reduzidos
+      if( !number ) return this;
+
+      // Sinaliza início da mudança de pontos de manobra
+      if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'reducePoints' } );
+
+      // Diminui pontos da fonte de manobras passada
+      maneuverSource.currentPoints -= number;
+
+      // Adiciona pontos diminuídos aos gastos com a fonte de manobras passada
+      maneuverSource.spentPoints += number;
+
+      // Sinaliza fim da mudança de pontos de manobra
+      if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'reducePoints' } );
 
       // Retorna manobras
       return this;

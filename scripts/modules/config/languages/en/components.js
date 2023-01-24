@@ -349,6 +349,9 @@ import * as m from '../../../../modules.js';
         frameData.manaQuantity = {
           path: 'Path\'s Mana', total: 'Total Mana'
         };
+
+        // Texto suspenso para pontos gastos de manobras
+        frameData.spentPoints = 'Spent points';
       }
 
       // Retorna dados de equipamentos

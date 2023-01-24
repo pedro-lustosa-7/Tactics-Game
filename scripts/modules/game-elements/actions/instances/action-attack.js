@@ -9,12 +9,13 @@ export const ActionAttack = function ( config = {} ) {
   ActionAttack.init( this );
 
   // Identificadores
-  var { committer } = config;
+  var { committer } = config,
+      committerManeuvers = committer.content.stats.effectivity.maneuvers;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.Being );
-    m.oAssert( [ 'primary', 'secondary' ].some( rank => committer.content.stats.effectivity.maneuvers[ rank ].attacks?.length ) );
+    m.oAssert( [ 'primary', 'secondary' ].some( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ) );
     m.oAssert( committer.activity == 'active' );
   }
 
@@ -189,7 +190,9 @@ defineProperties: {
         // Identificadores
         var { players } = m.GameMatch.current,
             combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
-            { attack, attack: { maneuver }, defense, attacker, defender } = combatBreak,
+            { attack, defense, attacker, defender } = combatBreak,
+            [ attackerManeuvers, defenderManeuvers ] = [ attacker.content.stats.effectivity.maneuvers, defender.content.stats.effectivity.maneuvers ],
+            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ],
             bodySections = Object.values( combatBreak.body.sections ),
             barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ],
             assignedPoints = {},
@@ -232,6 +235,20 @@ defineProperties: {
         // Captura pontos atribuídos à parada de combate
         Object.assign( assignedPoints, combatBreak.getAssignedPoints() );
 
+        // Reduz pontos de ataque atribuídos dos pontos da fonte de manobras do atacante
+        attackerManeuvers.reducePoints( attack.maneuverSource, assignedPoints.attack );
+
+        // Caso exista uma defesa, reduz pontos de defesa atribuídos dos pontos da fonte de manobras do defensor, ou de sua agilidade
+        if( defense )
+          defense.maneuver instanceof m.ManeuverDodge ?
+            defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.reducePoints( defense.maneuverSource, assignedPoints.defense );
+
+        // Reduz pontos de agilidade usados nos modificadores de ataque
+        attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );
+
+        // Reduz pontos de agilidade usados nos modificadores de defesa
+        defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
+
         // Captura pontos de ataque a serem infligidos
         attackPoints = combatBreak.gaugeInflictedAttack();
 
@@ -242,7 +259,7 @@ defineProperties: {
         for( let i = 0; i < combatBreak.damages.length; i++ ) {
           // Identificadores
           let currentDamage = combatBreak.damages[ i ],
-              inflictedDamage = currentDamage.gaugeInflictedPoints( attackPoints, defender, i ? 0 : maneuver.penetration );
+              inflictedDamage = currentDamage.gaugeInflictedPoints( attackPoints, defender, i ? 0 : attack.maneuver.penetration );
 
           // Filtra danos zerados
           if( !inflictedDamage ) continue;
@@ -363,6 +380,9 @@ defineProperties: {
 
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
+        // Filtra fontes de manobras sem pontos
+        if( !committerManeuvers[ rank ].currentPoints ) continue;
+
         // Atribui ao arranjo de ataques habilitados os da fonte de manobras alvo
         enabledAttacks[ rank ] = committerManeuvers[ rank ].attacks;
 
@@ -403,7 +423,8 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-attack' ),
-        isWithAttacks = [ 'primary', 'secondary' ].some( rank => card.content.stats.effectivity.maneuvers[ rank ].attacks?.length );
+        cardManeuvers = card.content.stats.effectivity.maneuvers,
+        isWithUsableAttacks = [ 'primary', 'secondary' ].some( rank => cardManeuvers[ rank ].attacks.length && cardManeuvers[ rank ].currentPoints );
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -411,8 +432,8 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'card-content' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa e tenha 1 ou mais ataques habilitados
-    if( card.activity == 'active' && isWithAttacks ) {
+    // Para caso carta esteja ativa e tenha 1 ou mais ataques habilitados em uma fonte de manobras com pontos
+    if( card.activity == 'active' && isWithUsableAttacks ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionAttack( { committer: card } ) );
     }
