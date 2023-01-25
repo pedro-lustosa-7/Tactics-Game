@@ -38,7 +38,7 @@ export const Demon = function ( config = {} ) {
   for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
   /// Definição das habilidades de luta
-  m.mixinFighting.addAstralBeingWeapons( this );
+  m.mixinFighting.configAstralBeingManeuvers( this );
 }
 
 /// Propriedades do construtor
@@ -79,6 +79,34 @@ defineProperties: {
 
     /// Poder
     currentAttributes.power = 5;
+
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+    let fightingWeapons = content.stats.combativeness.fighting.weapons;
+
+    /// Arrebatar
+    fightingWeapons.rapture = {
+      name: 'rapture', raceSkill: 10, skill: 0, type: 'global'
+    };
+
+    /// Reprimir
+    fightingWeapons.repress = {
+      name: 'repress', raceSkill: 5, skill: 0, type: 'global'
+    };
+
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
+
+    /// Ataques
+    currentNaturalManeuvers.attacks.push(
+      new m.ManeuverRapture( {
+        damage: { ether: 0 },
+        range: 'G1'
+      } ),
+      new m.ManeuverRepress( {
+        damage: { ether: 0 },
+        range: 'G1'
+      } )
+    );
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
     let currentResistances = content.stats.effectivity.resistances.current;

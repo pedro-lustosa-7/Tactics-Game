@@ -1256,7 +1256,7 @@ defineProperties: {
           targetBeings = [ ...field.grids.odd.cards, ...field.divider.cards, ...field.grids.even.cards ];
 
       // Restaura estatísticas de entes alvo
-      for( let being of targetBeing ) targetBeing.resetDynamicStats();
+      for( let being of targetBeings ) being.resetDynamicStats();
     }
 
     /// Ajusta nomes de jogadas vinculadas a jogadores

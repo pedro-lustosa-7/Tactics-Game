@@ -191,9 +191,6 @@ defineProperties: {
       // Para humanoides
       if( this instanceof m.Humanoid ) return new this.constructor( { level: this.content.typeset.experience.level } );
 
-      // Para espíritos
-      if( this instanceof m.Spirit ) return new this.constructor( { summoner: this.summoner, power: this.content.stats.attributes.base.power } );
-
       // Para mortos-vivos
       if( this instanceof m.Undead ) return new this.constructor( { summoner: this.summoner, being: this.sourceBeing } );
 
@@ -208,13 +205,15 @@ defineProperties: {
     being.resetDynamicStats = function () {
       // Identificadores
       var beingAttributes = this.content.stats.attributes,
-          beingManeuvers = this.content.stats.effectivity.maneuvers;
+          beingManeuvers = this.content.stats.effectivity.maneuvers,
+          beingItems = being.getAllCardAttachments().filter( attachment => attachment instanceof m.Item );
 
       // Redefinição dos atributos
       beingAttributes.reset( ...Object.keys( beingAttributes.current ).filter( attribute => ![ 'health', 'energy' ].includes( attribute ) ) );
 
-      // Ajusta agilidade do ente para que releve sua pontuação de peso, se aplicável
-      this.weightCount?.adjustAgility();
+      // Reajuste da agilidade de ente para que releve sua contagem de peso, se aplicável
+      if( 'weightCount' in this )
+        for( let item of beingItems ) this.weightCount.adjustAgility( { item: item, eventType: 'item-in' } );
 
       // Redefinição dos pontos de manobras
       beingManeuvers.setPoints();
