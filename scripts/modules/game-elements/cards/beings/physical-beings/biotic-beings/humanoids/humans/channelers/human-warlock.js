@@ -9,77 +9,92 @@ export const HumanWarlock = function ( config = {} ) {
   HumanWarlock.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'novice';
-          case 2:
-            return 'disciple';
-          case 3:
-            return 'adept';
-          case 4:
-            return 'master';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { channeling } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'novice';
+      case 2:
+        return 'disciple';
+      case 3:
+        return 'adept';
+      case 4:
+        return 'master';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Human.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de canalização
 
-  //// Estatísticas
-  stats: {
-    let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
+      /// Powth
+      channeling.paths.powth.skill = 1;
 
-    // De canalizador
-    switch( typeset.experience.level ) {
-      case 1:
-        paths.powth.skill = 1;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
-        break;
-      case 2:
-        paths.powth.skill = 2;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
-        break;
-      case 3:
-        paths.powth.skill = 3;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
-        break;
-      case 4:
-        paths.powth.skill = 4;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
-    }
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 1 ];
 
-    // Definição de configurações finais de canalização
-    m.mixinChanneling.close( this );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de canalização
+
+      /// Powth
+      channeling.paths.powth.skill = 2;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 2 ];
+
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de canalização
+
+      /// Powth
+      channeling.paths.powth.skill = 3;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de canalização
+
+      /// Powth
+      channeling.paths.powth.skill = 4;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 4 ];
   }
+
+  /// Definição de configurações finais de canalização
+  m.mixinChanneling.close( this );
 };
 
 /// Propriedades do construtor
