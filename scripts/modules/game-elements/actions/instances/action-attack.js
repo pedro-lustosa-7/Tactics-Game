@@ -232,8 +232,8 @@ defineProperties: {
           bar.remove();
         }
 
-        // Captura pontos atribuídos à parada de combate
-        Object.assign( assignedPoints, combatBreak.getAssignedPoints() );
+        // Captura pontos atribuídos à parada de combate por jogadores
+        Object.assign( assignedPoints, combatBreak.getPlayerAssignedPoints() );
 
         // Reduz pontos de ataque atribuídos dos pontos da fonte de manobras do atacante
         attackerManeuvers.reducePoints( attack.maneuverSource, assignedPoints.attack );
@@ -390,9 +390,9 @@ defineProperties: {
         if( fieldCards.length < 2 )
           enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => attack.range == 'G2' )
 
-        // Caso o acionante não esteja em uma casa com outras cartas, filtra manobras próximas
+        // Caso o acionante não esteja em uma casa com outras cartas, filtra manobras próximas e as de alcance 'R0'
         else if( !committer.slot.cards || committer.slot.cards.length < 2 )
-          enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => !attack.range.startsWith( 'M' ) );
+          enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => !attack.range.startsWith( 'M' ) && attack.range != 'R0' );
 
         // Registra origem da fonte de manobras alvo
         enabledAttacks[ rank ].source = committerManeuvers[ rank ].source;

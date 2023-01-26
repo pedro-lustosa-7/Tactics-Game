@@ -90,7 +90,8 @@ defineProperties: {
     /// Usa arma
     weapon.use = function() {
       // Identificadores
-      var rank = !this.attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary';
+      var attacherManeuvers = this.attacher.content.stats.effectivity.maneuvers,
+          rank = attacherManeuvers.primary.source && !attacherManeuvers.secondary.source ? 'secondary' : 'primary';
 
       // Validação
       if( m.app.isInDevelopment ) {

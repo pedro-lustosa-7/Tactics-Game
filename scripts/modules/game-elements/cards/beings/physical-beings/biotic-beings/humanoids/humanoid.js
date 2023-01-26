@@ -180,6 +180,8 @@ defineProperties: {
     hands.put = function ( item, rank ) {
       // Identificadores
       var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
+          humanoidItems = Object.fromEntries( [ 'primary', 'secondary' ].map( rank => [ rank, humanoidManeuvers[ rank ].source ] ) ),
+          preferredRank = item instanceof m.Weapon ? 'primary' : 'secondary',
           { wielding } = item.content.typeset,
           wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1;
 
@@ -191,27 +193,25 @@ defineProperties: {
       }
 
       // Não coloca equipamento em mãos caso ele já esteja lá
-      if( [ humanoidManeuvers.primary.source, humanoidManeuvers.secondary.source ].includes( item ) ) return false;
+      if( Object.values( humanoidItems ).includes( item ) ) return false;
 
       // Sinaliza início da mudança de fonte de manobras
       m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
 
       // Libera mão da categoria alvo
-      humanoidManeuvers[ rank ].source?.disuse();
+      humanoidItems[ rank ]?.disuse();
 
       // Libera mão da outra categoria, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
-      if( this.available - wieldingModifier < 0 ) humanoidManeuvers[ rank == 'primary' ? 'secondary' : 'primary' ].source.disuse();
+      if( this.available - wieldingModifier < 0 ) humanoidItems[ rank == 'primary' ? 'secondary' : 'primary' ].disuse();
 
-      // Ajustes para armas
-      if( item instanceof m.Weapon ) {
-        // Reajusta fonte de manobras alvo para primária caso não exista nenhum equipamento lá
-        if( !humanoidManeuvers.primary.source ) rank = 'primary';
+      // Ajusta categoria passada para a preferencial do equipamento caso não haja nenhum equipamento lá
+      if( !humanoidManeuvers[ preferredRank ].source ) rank = preferredRank;
 
-        // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
-        if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.change( 'secondary', humanoidManeuvers.primary.source );
-      }
+      // Reajusta posição de equipamento ainda usado por humanoide para que ele não seja sobrescrito pelo novo
+      if( rank == preferredRank && humanoidManeuvers[ rank ].source )
+        humanoidManeuvers.change( rank == 'primary' ? 'secondary' : 'primary', humanoidManeuvers[ rank ].source );
 
-      // Altera fonte de manobras alvo para manobras do equipamento passado
+      // Altera fonte de manobras alvo para que contenha manobras do equipamento passado
       humanoidManeuvers.change( rank, item );
 
       // Ajuste das manobras naturais de humanoide

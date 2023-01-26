@@ -60,7 +60,7 @@ defineProperties: {
       if( wielding != 'non-handed' ) {
         // Identificadores
         let attacherManeuvers = attacher.content.stats.effectivity.maneuvers,
-            rank = !attacherManeuvers.primary.source && attacherManeuvers.secondary.source ? 'primary' : 'secondary';
+            rank = attacherManeuvers.secondary.source && !attacherManeuvers.primary.source ? 'primary' : 'secondary';
 
         // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
         if( !attacher.hands.put( this, rank ) ) return false;

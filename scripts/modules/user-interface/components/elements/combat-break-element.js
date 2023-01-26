@@ -98,23 +98,23 @@ export const CombatBreakElement = function ( config = {} ) {
             },
             attackModifiers: {
               titleIcon: m.assets.images.icons.stats.modifier,
-              titleHoverText: combatBreakTexts.getAttackModifiersHoverText( attack.maneuver ),
-              updateTitleHoverText: ( dices ) => combatBreakTexts.getAttackModifiersHoverText( attack.maneuver, dices ),
+              titleHoverText: combatBreakTexts.getCombatModifiersHoverText( this.getCombatModifiers( attacker ) ),
+              updateTitleHoverText: () => combatBreakTexts.getCombatModifiersHoverText( this.getCombatModifiers( attacker ) ),
               dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
               availablePoints: attack.maneuver.range.startsWith( 'M' ) ? Math.min( attackerAttributes.agility, 5 ) : 0,
-              assignedPoints: attack.maneuver.modifier
+              assignedPoints: this.getCombatModifiers( attacker ).final
             },
             defenseModifiers: {
               titleIcon: m.assets.images.icons.stats.modifier,
-              titleHoverText: combatBreakTexts.getDefenseModifiersHoverText( defense?.maneuver ),
-              updateTitleHoverText: ( dices ) => combatBreakTexts.getDefenseModifiersHoverText( defense?.maneuver, dices ),
+              titleHoverText: combatBreakTexts.getCombatModifiersHoverText( this.getCombatModifiers( defender ) ),
+              updateTitleHoverText: () => combatBreakTexts.getCombatModifiersHoverText( this.getCombatModifiers( defender ) ),
               dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
               availablePoints: !attack.maneuver.range.startsWith( 'M' ) || !defense || isDodgeDefense ? 0 : Math.min( defenderAttributes.agility, 5 ),
-              assignedPoints: defense?.maneuver.modifier ?? 0
+              assignedPoints: this.getCombatModifiers( defender ).final
             }
           };
 
@@ -459,8 +459,7 @@ export const CombatBreakElement = function ( config = {} ) {
         /// Para seções com função de atualização do título
         if( section.updateTitleHoverText ) {
           // Evento para atualizar texto suspenso do título da seção
-          for( let arrow of [ plusArrow, minusArrow ] )
-            arrow.addListener( 'click', () => sectionTitle.hoverText = section.updateTitleHoverText( pointsDisplayer.dices ) );
+          for( let arrow of [ plusArrow, minusArrow ] ) arrow.addListener( 'click', () => sectionTitle.hoverText = section.updateTitleHoverText() );
         }
       }
     }
@@ -537,8 +536,55 @@ defineProperties: {
     /// Rodapé da parada de combate
     component.footer = new PIXI.Container();
 
-    /// Retorna pontos atribuídos à parada
-    component.getAssignedPoints = function () {
+    /// Retorna modificadores estáticos de ataque ou defesa da parada
+    component.getCombatModifiers = function ( being ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'attacker', 'defender' ].some( key => this[ key ] == being ) );
+
+      // Identificadores
+      var { maneuver, maneuverSource } = being == this.attacker ? this.attack : ( this.defense ?? {} ),
+          modifierDices = this.body.sections[ being == this.attacker ? 'attackModifiers' : 'defenseModifiers' ]?.body.pointsDisplayer.dices,
+          beingManeuvers = being.content.stats.effectivity.maneuvers,
+          maneuverRank = [ 'primary', 'secondary' ].find( rank => beingManeuvers[ rank ] == maneuverSource ),
+          modifiers = {};
+
+      // Captura modificador da manobra, quando existente
+      modifiers.maneuver = maneuver?.modifier ?? 0;
+
+      // Penalidades relativas à empunhadura
+      wieldingPenalties: {
+        // Não executa bloco caso manobra alvo não provenha de uma arma
+        if( !( maneuverSource?.source instanceof m.Weapon ) ) break wieldingPenalties;
+
+        // Não executa bloco caso ente alvo seja um elfo
+        if( being instanceof m.Elf ) break wieldingPenalties;
+
+        // Captura penalidade da mão inábil, quando aplicável
+        if( maneuverRank == 'secondary' ) modifiers.offHandWeapon = -2;
+
+        // Captura penalidade da arma multimanual, quando aplicável
+        if( maneuverSource.source.content.typeset.wielding == 'multi-handed' && !being.hands.available ) modifiers.multiHandedWeapon = -2;
+      }
+
+      // Caso manobra seja um ataque distante, captura penalidade de alcance efetivo
+      if( maneuver?.range?.startsWith( 'R' ) )
+        modifiers.effectiveRange = Number( m.GameAction.validateRange( this.attacker.slot, this.defender.slot, maneuver.range ).replace( /\D/, '' ) ) * -1;
+
+      // Caso dados existam, captura modificador de agilidade
+      if( modifierDices ) modifiers.agility = modifierDices.filter( dieContainer => dieContainer.icon.name == 'agility' ).length;
+
+      // Calcula e captura modificador final
+      modifiers.final = Object.values( modifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 );
+
+      // Adiciona informação sobre se modificadores são relativos à ataque ou defesa
+      modifiers.type = being == this.attacker ? 'attack' : 'defense';
+
+      // Retorna modificadores da manobra
+      return modifiers;
+    }
+
+    /// Retorna pontos atribuídos à parada por jogadores
+    component.getPlayerAssignedPoints = function () {
       // Identificadores
       var bodySections = this.body.sections,
           assignedPoints = {};

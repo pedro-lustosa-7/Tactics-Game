@@ -147,38 +147,28 @@ import * as m from '../../../../modules.js';
           // Retorna texto suspenso
           return hoverText;
         },
-        // Para o texto suspenso do ícone da seção de modificadores de ataque
-        getAttackModifiersHoverText: function ( attack, dices = [] ) {
+        // Para os textos suspensos dos ícones das seções de modificadores de combate
+        getCombatModifiersHoverText: function ( modifiers ) {
           // Identificadores
-          var hoverText = '',
-              agilityDices = dices.filter( dieContainer => dieContainer.icon.name == 'agility' );
+          var hoverText = '';
 
           // Adiciona cabeçalho do texto
-          hoverText += `Modificadores de Ataque`;
+          hoverText += `Modificadores de ${ modifiers.type == 'attack' ? 'Ataque' : 'Defesa' }`;
 
-          // Adiciona modificador do ataque, se existente
-          if( attack.modifier ) hoverText += `\n  ${ attack.modifier } de "${ m.languages.keywords.getManeuver( attack.name ).toLowerCase() }"`;
+          // Adiciona modificador da manobra, se existente
+          if( modifiers.maneuver ) hoverText += `\n  ${ modifiers.maneuver } da manobra`;
 
-          // Adiciona pontos de agilidade, se existentes
-          if( agilityDices.length ) hoverText += `\n  ${ agilityDices.length } de ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
+          // Adiciona modificador da mão inábil, se existente
+          if( modifiers.offHandWeapon ) hoverText += `\n  ${ modifiers.offHandWeapon } da mão inábil`;
 
-          // Retorna texto suspenso
-          return hoverText;
-        },
-        // Para o texto suspenso do ícone da seção de modificadores de defesa
-        getDefenseModifiersHoverText: function ( defense, dices = [] ) {
-          // Identificadores
-          var hoverText = '',
-              agilityDices = dices.filter( dieContainer => dieContainer.icon.name == 'agility' );
+          // Adiciona modificador da arma multimanual, se existente
+          if( modifiers.multiHandedWeapon ) hoverText += `\n  ${ modifiers.multiHandedWeapon } da arma multimanual`;
 
-          // Adiciona cabeçalho do texto
-          hoverText += `Modificadores de Defesa`;
+          // Adiciona modificador de alcance efetivo, se existente
+          if( modifiers.effectiveRange ) hoverText += `\n  ${ modifiers.effectiveRange } do alcance efetivo`;
 
-          // Adiciona modificador da defesa, se existente
-          if( defense?.modifier ) hoverText += `\n  ${ defense.modifier } de "${ m.languages.keywords.getManeuver( defense.name ).toLowerCase() }"`;
-
-          // Adiciona pontos de agilidade, se existentes
-          if( agilityDices.length ) hoverText += `\n  ${ agilityDices.length } de ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
+          // Adiciona modificador de agilidade, se existente
+          if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } da agilidade`;
 
           // Retorna texto suspenso
           return hoverText;

@@ -64,7 +64,7 @@ defineProperties: {
       arcaneMastery: {
         name: 'arcane-mastery'
       },
-      // Empunhadura Exímia
+      // Empunhadura Exímia – Implementado via parte do código de 'getCombatModifiers', em 'combat-break-element'
       dexterousWielding: {
        name: 'dexterous-wielding'
       }
