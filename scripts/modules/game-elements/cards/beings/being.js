@@ -440,7 +440,9 @@ defineProperties: {
       this[ rank ].source = source == 'natural' ? null : source;
 
       // Define pontos atuais da fonte de manobras
-      this[ rank ].currentPoints = weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
+      this[ rank ].currentPoints =
+        weaponName == 'mana-bolt' ? Math.max( 0, Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth - this[ rank ].spentPoints ) ) :
+        weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
 
       // Retorna manobras
       return this;
@@ -506,11 +508,13 @@ defineProperties: {
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
         // Identificadores
-        let sourceRole = this[ rank ].source?.content.typeset.role?.name;
+        let sourceRole = this[ rank ].source?.content.typeset.role?.name,
+            firstAttack = this[ rank ].attacks[ 0 ];
 
         // Define pontos de manobras atuais
-        this[ rank ].currentPoints = !this[ rank ].attacks.length ?
-          0 : beingFighting.weapons[ sourceRole ?? this[ rank ].attacks[ 0 ].name.replace(  /^maneuver-/, ''  ) ].skill;
+        this[ rank ].currentPoints =
+          firstAttack?.name == 'maneuver-mana-bolt' ? Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth ) :
+          firstAttack ? beingFighting.weapons[ sourceRole ?? firstAttack.name.replace(  /^maneuver-/, ''  ) ].skill : 0;
 
         // Define pontos de manobras gastos
         this[ rank ].spentPoints = 0;
@@ -545,6 +549,9 @@ defineProperties: {
 
       // Adiciona pontos diminuídos aos gastos com a fonte de manobras passada
       maneuverSource.spentPoints += number;
+
+      // Para fonte de manobras que tenha raio de mana, reduz pontos de mana de Powth de seu canalizador
+      if( maneuverSource.attacks[ 0 ]?.name == 'maneuver-mana-bolt' ) being.content.stats.combativeness.channeling.mana.reduce( number, 'powth' );
 
       // Sinaliza fim da mudança de pontos de manobra
       if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'reducePoints' } );

@@ -159,8 +159,6 @@ import * as m from '../../../../modules.js';
         return 'The target\'s usage must be dynamic.';
       case 'target-must-not-be-commander':
         return 'The target must not be a commander.';
-      case 'target-must-be-being':
-        return 'The target must be a being.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
       case 'target-must-be-owned-by-committer':
@@ -195,8 +193,6 @@ import * as m from '../../../../modules.js';
         return 'The main damage of the attacher\'s "shoot" attack must be pierce.';
       case 'attacher-must-have-slash-or-pierce-damage':
         return 'The attacher must have at least one attack with slash or pierce damage.';
-      case 'attack-invalid-range':
-        return `The target must be within the attack's range.`;
       case 'target-must-be-spell':
         return 'The target must be a spell.';
       case 'spell-invalid-target-type':
@@ -248,6 +244,10 @@ import * as m from '../../../../modules.js';
         return 'The summoner must not exceed the limit of their currently active angels.';
       case 'salamanders-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active salamanders.';
+      case 'attack-invalid-target-type':
+        return `This attack can only target ${ config.targetType }.`;
+      case 'attack-invalid-range':
+        return `The target must be within the attack's range.`;
       case 'target-occupant-able-to-commit-relocate':
         return 'The target\'s current occupant must be able to commit "relocate".';
       case 'target-occupant-able-to-do-distinct-move':

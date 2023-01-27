@@ -9,7 +9,7 @@ export const ManeuverRapture = function ( config = {} ) {
   ManeuverRapture.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( config.range?.startsWith( 'G' ) );
+  if( m.app.isInDevelopment ) m.oAssert( !config.range || config.range == 'G1' );
 
   // Superconstrutor
   m.OffensiveManeuver.call( this, config );
@@ -29,6 +29,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-rapture';
+
+    /// Alcance
+    maneuver.range = 'G1';
   }
 }
 

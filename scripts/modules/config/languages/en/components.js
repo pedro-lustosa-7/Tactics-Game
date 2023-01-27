@@ -148,13 +148,14 @@ import * as m from '../../../../modules.js';
         // Para os textos suspensos dos ícones das seções de modificadores de combate
         getCombatModifiersHoverText: function ( modifiers ) {
           // Identificadores
-          var hoverText = '';
+          var hoverText = '',
+              isAttack = modifiers.type == 'attack';
 
           // Adiciona cabeçalho do texto
-          hoverText += `${ modifiers.type == 'attack' ? 'Attack' : 'Defense' } Modifiers`;
+          hoverText += `${ isAttack ? 'Attack' : 'Defense' } Modifiers`;
 
           // Adiciona modificador da manobra, se existente
-          if( modifiers.maneuver ) hoverText += `\n  ${ modifiers.maneuver } from maneuver`;
+          if( modifiers.maneuver ) hoverText += `\n  ${ modifiers.maneuver } from the maneuver\'s modifier`;
 
           // Adiciona modificador da mão inábil, se existente
           if( modifiers.offHandWeapon ) hoverText += `\n  ${ modifiers.offHandWeapon } from off-hand`;
@@ -165,8 +166,11 @@ import * as m from '../../../../modules.js';
           // Adiciona modificador de alcance efetivo, se existente
           if( modifiers.effectiveRange ) hoverText += `\n  ${ modifiers.effectiveRange } from effective range`;
 
+          // Adiciona modificador de 'Esquivar' ante 'Arremessar', se existente
+          if( modifiers.throwPenalty ) hoverText += `\n  ${ modifiers.throwPenalty } from "${ m.languages.keywords.getManeuver( 'throw' ).toLowerCase() }" maneuver`;
+
           // Adiciona modificador de agilidade, se existente
-          if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } from agility`;
+          if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 
           // Retorna texto suspenso
           return hoverText;
@@ -328,6 +332,9 @@ import * as m from '../../../../modules.js';
           `Summoned by ${ sourceComponent.summoner.content.designation.title } in ${ sourceComponent.summoner.slot.name }` +
           ( sourceComponent.isOwned ? ' (Owned)' : '' ) : '';
 
+        // Texto suspenso para pontos gastos de manobras
+        frameData.spentPoints = 'Spent points';
+
         // Encerra execução da função caso ente não seja um humanoide
         if( !( sourceComponent instanceof m.Humanoid ) ) return;
 
@@ -339,9 +346,6 @@ import * as m from '../../../../modules.js';
         frameData.manaQuantity = {
           path: 'Path\'s Mana', total: 'Total Mana'
         };
-
-        // Texto suspenso para pontos gastos de manobras
-        frameData.spentPoints = 'Spent points';
       }
 
       // Retorna dados de equipamentos

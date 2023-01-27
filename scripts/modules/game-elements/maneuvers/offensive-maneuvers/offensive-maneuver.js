@@ -25,7 +25,7 @@ export const OffensiveManeuver = function ( config = {} ) {
   // Configurações pós-superconstrutor
 
   /// Atribuição de propriedades
-  for( let property of [ 'damage', 'penetration', 'range' ] ) this[ property ] = config[ property ] || this[ property ];
+  for( let property of [ 'damage', 'penetration', 'range' ] ) this[ property ] = config[ property ] ?? this[ property ];
 }
 
 /// Propriedades do construtor
@@ -48,6 +48,9 @@ defineProperties: {
 
     /// Alcance
     maneuver.range = '';
+
+    /// Tipo de alvo válido
+    maneuver.targetType = m.PhysicalBeing;
 
     /// Defesas válidas
     maneuver.defenses = [];

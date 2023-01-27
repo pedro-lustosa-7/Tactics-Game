@@ -99,12 +99,10 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverRapture( {
-        damage: { ether: 0 },
-        range: 'G1'
+        damage: { ether: 0 }
       } ),
       new m.ManeuverRepress( {
-        damage: { ether: 0 },
-        range: 'G1'
+        damage: { ether: 0 }
       } )
     );
 

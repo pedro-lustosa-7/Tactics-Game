@@ -159,8 +159,6 @@ import * as m from '../../../../modules.js';
         return 'O uso do alvo deve ser dinâmico.';
       case 'target-must-not-be-commander':
         return 'O alvo não deve ser um comandante.';
-      case 'target-must-be-being':
-        return 'O alvo deve ser um ente.';
       case 'target-must-be-humanoid':
         return 'O alvo deve ser um humanoide.';
       case 'target-must-be-owned-by-committer':
@@ -195,8 +193,6 @@ import * as m from '../../../../modules.js';
         return 'Ataque "disparar" do vinculante deve ter um dano principal de perfuração.';
       case 'attacher-must-have-slash-or-pierce-damage':
         return 'O vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
-      case 'attack-invalid-range':
-        return `O alvo deve ser abarcado pelo alcance do ataque.`;
       case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
       case 'spell-invalid-target-type':
@@ -248,6 +244,10 @@ import * as m from '../../../../modules.js';
         return 'O convocante não deve exceder o limite de anjos seus atualmente ativos.';
       case 'salamanders-above-summoner-limit':
         return 'O convocante não deve exceder o limite de salamandras suas atualmente ativas.';
+      case 'attack-invalid-target-type':
+        return `Esse ataque apenas pode mirar ${ config.targetType }.`;
+      case 'attack-invalid-range':
+        return `O alvo deve ser abarcado pelo alcance do ataque.`;
       case 'target-occupant-able-to-commit-relocate':
         return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
       case 'target-occupant-able-to-do-distinct-move':

@@ -8,6 +8,7 @@ export { GameUser } from './modules/game-user.js';
 //// Utilitários
 export { oAssert } from './modules/config/vendors/utils/assert.js';
 import './modules/config/vendors/utils/object-assign-by-copy.js';
+import './modules/config/vendors/utils/kebad-to-camel.js';
 import './modules/config/vendors/utils/array-cycle.js';
 import './modules/config/vendors/utils/array-chunk.js';
 
@@ -622,6 +623,7 @@ export { ManeuverScratch } from './modules/game-elements/maneuvers/offensive-man
 export { ManeuverBite } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-bite.js';
 export { ManeuverSwarm } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-swarm.js';
 export { ManeuverBurn } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-burn.js';
+export { ManeuverManaBolt } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-mana-bolt.js';
 export { ManeuverRapture } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-rapture.js';
 export { ManeuverRepress } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-repress.js';
 

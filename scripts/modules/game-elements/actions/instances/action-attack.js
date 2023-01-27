@@ -243,11 +243,11 @@ defineProperties: {
           defense.maneuver instanceof m.ManeuverDodge ?
             defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.reducePoints( defense.maneuverSource, assignedPoints.defense );
 
-        // Reduz pontos de agilidade usados nos modificadores de ataque
-        attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );
+        // Reduz pontos de agilidade usados nos modificadores de ataque, se aplicável
+        if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );
 
-        // Reduz pontos de agilidade usados nos modificadores de defesa
-        defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
+        // Reduz pontos de agilidade usados nos modificadores de defesa, se aplicável
+        if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
 
         // Captura pontos de ataque a serem infligidos
         attackPoints = combatBreak.gaugeInflictedAttack();
@@ -347,15 +347,18 @@ defineProperties: {
     action.validateTarget = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck ?? this.committer.summoner.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ];
+          [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ],
+          { targetType } = this.attack.maneuver;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
-      // Validação do tipo primitivo
-      if( !( target instanceof m.Being ) )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-being' ) );
+      // Validação do tipo do alvo
+      if( !( target instanceof targetType ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText(
+          'attack-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
+        ) );
 
       // Validação da distinção de alvo
       if( this.committer == target )

@@ -9,7 +9,7 @@ export const ManeuverRepress = function ( config = {} ) {
   ManeuverRepress.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( config.range?.startsWith( 'G' ) );
+  if( m.app.isInDevelopment ) m.oAssert( !config.range || config.range == 'G1' );
 
   // Superconstrutor
   m.OffensiveManeuver.call( this, config );
@@ -29,6 +29,12 @@ defineProperties: {
 
     /// Nome
     maneuver.name = 'maneuver-repress';
+
+    /// Alcance
+    maneuver.range = 'G1';
+
+    /// Tipo de alvo válido
+    maneuver.targetType = m.AstralBeing;
   }
 }
 

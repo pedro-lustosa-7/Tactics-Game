@@ -174,8 +174,29 @@ Object.defineProperties( mixinChanneling, {
       // Determinação do mana total
       mana.base.total = mana.current.total = Object.values( mana.base ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
 
-      // Atribuição da capacidade de convocar, se aplicável
+      // Encerra função caso canalizador não seja um humanoide
+      if( !( channeler instanceof m.Humanoid ) ) return;
+
+      // Caso canalizador seja um vothe, atribui capacidade de convocar
       if( paths.voth.skill ) Object.oAssignByCopy( channeler, m.mixinSummonable.call( channeler ) );
+
+      // Para caso canalizador seja um powthe
+      if( paths.powth.skill ) {
+        // Identificadores
+        let channelerManeuvers = channeler.content.stats.effectivity.maneuvers;
+
+        // Atribuição de manobra 'Raio de Mana' às manobras naturais do canalizador
+        for( let key of [ 'base', 'current' ] ) channelerManeuvers.natural[ key ].attacks.unshift( new m.ManeuverManaBolt() );
+
+        // Atualização das fontes de manobras do canalizador, para que possivelmente contemplem manobra adicionada
+        for( let rank of [ 'primary', 'secondary' ] ) {
+          // Filtra fontes de manobras com equipamentos
+          if( channelerManeuvers[ rank ].source ) continue;
+
+          // Atualiza fonte de manobras alvo
+          channelerManeuvers.change( rank, 'natural' );
+        }
+      }
     }
   }
 } );

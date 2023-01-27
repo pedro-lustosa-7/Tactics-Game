@@ -13,7 +13,7 @@ export const GameManeuver = function ( config = {} ) {
   }
 
   // Atribuição do modificador e da recuperação
-  for( let property of [ 'modifier', 'recovery' ] ) this[ property ] = config[ property ] || this[ property ];
+  for( let property of [ 'modifier', 'recovery' ] ) this[ property ] = config[ property ] ?? this[ property ];
 }
 
 /// Propriedades do construtor

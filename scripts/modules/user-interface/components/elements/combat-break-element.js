@@ -78,10 +78,10 @@ export const CombatBreakElement = function ( config = {} ) {
           },
           sectionObjects = {
             attack: {
-              titleIcon: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
+              titleIcon: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ).oKebadToCamel() ],
               titleHoverText: combatBreakTexts.getAttackHoverText( attack.maneuver, attack.maneuverSource ),
               dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
-              dieIconName: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ) ],
+              dieIconName: m.assets.images.icons.maneuvers[ attack.maneuver.name.replace( /^maneuver-/, '' ).oKebadToCamel() ],
               dieHoverText: combatBreakTexts.getDieAttackHoverText( attack.maneuver ),
               availablePoints: attack.maneuverSource.currentPoints - 1,
               assignedPoints: 1
@@ -569,6 +569,10 @@ defineProperties: {
       // Caso manobra seja um ataque distante, captura penalidade de alcance efetivo
       if( maneuver?.range?.startsWith( 'R' ) )
         modifiers.effectiveRange = Number( m.GameAction.validateRange( this.attacker.slot, this.defender.slot, maneuver.range ).replace( /\D/, '' ) ) * -1;
+
+      // Caso manobra seja 'Esquivar' e ela esteja sendo usada contra ataque 'Arremessar', captura penalidade atribuída por 'Arremessar'
+      if( maneuver instanceof m.ManeuverDodge && this.attack.maneuver instanceof m.ManeuverThrow )
+        modifiers.throwPenalty = -2;
 
       // Caso dados existam, captura modificador de agilidade
       if( modifierDices ) modifiers.agility = modifierDices.filter( dieContainer => dieContainer.icon.name == 'agility' ).length;
