@@ -6,20 +6,10 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const AstralBeing = function ( config = {} ) {
   // Identificadores
-  var { summoner } = config,
-      { content, content: { typeset, stats } } = this;
+  var { content: { typeset } } = this;
 
   // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.deck instanceof m.MainDeck );
-    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
-    m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
-  }
-
-  // Configurações pré-superconstrutor
-
-  /// Atribui convocante de ente
-  this.summoner = summoner;
+  if( m.app.isInDevelopment ) m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
 
   // Superconstrutor
   m.Being.call( this, config );
@@ -31,17 +21,26 @@ defineProperties: {
   AstralBeing.raceNames = [ 'tulpa', 'spirit', 'demon', 'angel' ];
 
   // Iniciação de propriedades
-  AstralBeing.init = function ( astralBeing ) {
+  AstralBeing.init = function ( astralBeing, summoner ) {
     // Chama 'init' ascendente
     m.Being.init( astralBeing );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof AstralBeing );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( astralBeing instanceof AstralBeing );
+      m.oAssert( summoner instanceof m.Humanoid );
+      m.oAssert( summoner.deck instanceof m.MainDeck );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
+      m.oAssert( summoner.summons );
+    }
 
     // Atribuição de propriedades iniciais
 
     /// Indica se carta é uma ficha
     astralBeing.isToken = true;
+
+    /// Indica convocante da carta
+    astralBeing.summoner = summoner;
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
     astralBeing.isOwned = true;
@@ -77,6 +76,47 @@ defineProperties: {
       // Elementais
       fire: Infinity, shock: Infinity
     } );
+  }
+
+  // Atualiza habilidades e manobras de ente astral
+  AstralBeing.updateManeuvers = function ( eventData = {} ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( [ m.Spirit, m.Demon ].some( constructor => eventData.eventTarget instanceof constructor ) );
+      m.oAssert( eventData.eventType == 'energy' );
+    }
+
+    // Identificadores
+    var { eventTarget: astralBeing } = eventData,
+        beingWeapons = astralBeing.content.stats.combativeness.fighting.weapons,
+        beingManeuvers = astralBeing.content.stats.effectivity.maneuvers;
+
+    // Define novos valores de habilidades
+
+    /// Arrebatar
+    beingWeapons.rapture.skill = Math.floor( astralBeing.content.stats.attributes.current.energy / 2 );
+
+    /// Reprimir
+    beingWeapons.repress.skill = Math.ceil( astralBeing.content.stats.attributes.current.energy / 4 );
+
+    // Redefine pontos das manobras do ente
+    beingManeuvers.setPoints();
+  }
+
+  // Atualiza danos de ente astral
+  AstralBeing.updateDamages = function ( eventData = {} ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( [ m.Spirit, m.Demon ].some( constructor => eventData.eventTarget instanceof constructor ) );
+      m.oAssert( eventData.eventType == 'power' );
+    }
+
+    // Identificadores
+    var { eventTarget: astralBeing } = eventData,
+        beingAttacks = [ 'base', 'current' ].flatMap( key => astralBeing.content.stats.effectivity.maneuvers.natural[ key ].attacks );
+
+    // Ajusta dano dos ataques do ente astral
+    for( let attack of beingAttacks ) attack.damage.ether = astralBeing.content.stats.attributes.current.power;
   }
 }
 

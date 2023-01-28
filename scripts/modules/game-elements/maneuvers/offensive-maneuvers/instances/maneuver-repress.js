@@ -9,7 +9,10 @@ export const ManeuverRepress = function ( config = {} ) {
   ManeuverRepress.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !config.range || config.range == 'G1' );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( config.damage?.ether > 0 );
+    m.oAssert( !config.range || config.range == 'G1' );
+  }
 
   // Superconstrutor
   m.OffensiveManeuver.call( this, config );

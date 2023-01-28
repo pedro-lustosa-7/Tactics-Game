@@ -1617,9 +1617,7 @@ defineProperties: {
               // Identificadores
               let attack = attacks[ 0 ],
                   attackName = attack.name.replace( /^maneuver-/, '' ).oKebadToCamel(),
-                  component = {
-                    [ attackName ]: attackName == 'rapture' ? '—' : currentPoints.toString()
-                  };
+                  component = { [ attackName ]: currentPoints.toString() };
 
               // Monta componente
               content.buildMultiComponentSection( {

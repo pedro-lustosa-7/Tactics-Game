@@ -6,19 +6,10 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Beast = function ( config = {} ) {
   // Identificadores
-  var { summoner } = config,
-      { content, content: { typeset, stats, stats: { attributes } } } = this;
+  var { content: { typeset, stats: { attributes } } } = this;
 
   // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.deck instanceof m.MainDeck );
-    m.oAssert( Beast.raceNames.includes( typeset.race ) );
-  }
-
-  // Configurações pré-superconstrutor
-
-  /// Atribui convocante de ente
-  this.summoner = summoner;
+  if( m.app.isInDevelopment ) m.oAssert( Beast.raceNames.includes( typeset.race ) );
 
   // Superconstrutor
   m.BioticBeing.call( this, config );
@@ -35,17 +26,25 @@ defineProperties: {
   Beast.raceNames = [ 'bear', 'wolf', 'swarm' ];
 
   // Iniciação de propriedades
-  Beast.init = function ( beast ) {
+  Beast.init = function ( beast, summoner ) {
     // Chama 'init' ascendente
     m.BioticBeing.init( beast );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( beast instanceof Beast );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( beast instanceof Beast );
+      m.oAssert( summoner instanceof m.Card );
+      m.oAssert( summoner.deck instanceof m.MainDeck );
+      m.oAssert( summoner.summons );
+    }
 
     // Atribuição de propriedades iniciais
 
     /// Indica se carta é uma ficha
     beast.isToken = true;
+
+    /// Indica convocante da carta
+    beast.summoner = summoner;
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
     beast.isOwned = true;

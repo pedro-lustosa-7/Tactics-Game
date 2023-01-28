@@ -550,9 +550,6 @@ defineProperties: {
       // Adiciona pontos diminuídos aos gastos com a fonte de manobras passada
       maneuverSource.spentPoints += number;
 
-      // Para fonte de manobras que tenha raio de mana, reduz pontos de mana de Powth de seu canalizador
-      if( maneuverSource.attacks[ 0 ]?.name == 'maneuver-mana-bolt' ) being.content.stats.combativeness.channeling.mana.reduce( number, 'powth' );
-
       // Sinaliza fim da mudança de pontos de manobra
       if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'reducePoints' } );
 

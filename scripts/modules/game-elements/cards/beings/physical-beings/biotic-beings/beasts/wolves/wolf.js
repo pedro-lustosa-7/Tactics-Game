@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Wolf = function ( config = {} ) {
   // Iniciação de propriedades
-  Wolf.init( this );
+  Wolf.init( this, config.summoner );
 
   // Superconstrutor
   m.Beast.call( this, config );
@@ -15,9 +15,9 @@ export const Wolf = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Wolf.init = function ( wolf ) {
+  Wolf.init = function ( wolf, summoner ) {
     // Chama 'init' ascendente
-    m.Beast.init( wolf );
+    m.Beast.init( wolf, summoner );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( wolf instanceof Wolf );
@@ -65,7 +65,10 @@ defineProperties: {
 
     /// Morder
     fightingWeapons.bite = {
-      name: 'bite', raceSkill: 5, skill: 5, type: 'melee'
+      name: 'bite',
+      raceSkill: 5,
+      skill: 5,
+      type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

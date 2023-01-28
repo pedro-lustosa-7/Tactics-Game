@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Bear = function ( config = {} ) {
   // Iniciação de propriedades
-  Bear.init( this );
+  Bear.init( this, config.summoner );
 
   // Superconstrutor
   m.Beast.call( this, config );
@@ -15,9 +15,9 @@ export const Bear = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Bear.init = function ( bear ) {
+  Bear.init = function ( bear, summoner ) {
     // Chama 'init' ascendente
-    m.Beast.init( bear );
+    m.Beast.init( bear, summoner );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( bear instanceof Bear );
@@ -65,12 +65,18 @@ defineProperties: {
 
     /// Arranhar
     fightingWeapons.scratch = {
-      name: 'scratch', raceSkill: 7, skill: 7, type: 'melee'
+      name: 'scratch',
+      raceSkill: 7,
+      skill: 7,
+      type: 'melee'
     };
 
     /// Morder
     fightingWeapons.bite = {
-      name: 'bite', raceSkill: 5, skill: 5, type: 'melee'
+      name: 'bite',
+      raceSkill: 5,
+      skill: 5,
+      type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

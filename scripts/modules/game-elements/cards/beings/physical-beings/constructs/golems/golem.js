@@ -6,41 +6,26 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Golem = function ( config = {} ) {
   // Iniciação de propriedades
-  Golem.init( this );
+  Golem.init( this, config.summoner );
 
   // Identificadores
-  var { summoner } = config,
-      { content, content: { typeset, stats } } = this,
-      { attributes } = stats;
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( summoner?.deck instanceof m.MainDeck );
-
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Indica convocante de ente
-  this.summoner = summoner;
+  var { attributes } = this.content.stats;
 
   // Superconstrutor
   m.Construct.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-  }
+  /// Definição dos valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Golem.init = function ( golem ) {
+  Golem.init = function ( golem, summoner ) {
     // Chama 'init' ascendente
-    m.Construct.init( golem );
+    m.Construct.init( golem, summoner );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( golem instanceof Golem );
@@ -82,7 +67,10 @@ defineProperties: {
 
     /// Bater
     fightingWeapons.bash = {
-      name: 'bash', raceSkill: 5, skill: 5, type: 'melee'
+      name: 'bash',
+      raceSkill: 5,
+      skill: 5,
+      type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

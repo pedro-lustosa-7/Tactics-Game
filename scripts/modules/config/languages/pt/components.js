@@ -92,7 +92,7 @@ import * as m from '../../../../modules.js';
         },
         // Texto sobre quantidade de cartas por estado de preparo
         getCardsByReadinessValue: function ( cards ) {
-          return cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (Em ${ current.slot.name })\n`, '' );
+          return cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (Em ${ current.slot?.name })\n`, '' );
         },
         // Texto para ícone de pontos de destino de dado jogador
         getFatePointsDescription: function ( parity ) {

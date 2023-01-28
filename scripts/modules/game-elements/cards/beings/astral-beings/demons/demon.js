@@ -6,23 +6,10 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Demon = function ( config = {} ) {
   // Iniciação de propriedades
-  Demon.init( this );
+  Demon.init( this, config.summoner );
 
   // Identificadores
-  var { summoner } = config,
-      { attributes, combativeness } = this.content.stats;
-
-  // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summons );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
-  }
-
-  // Configurações pré-superconstrutor
-
-  /// Ajuste na vontade atual
-  attributes.current.will = summoner.content.stats.attributes.base.will;
+  var { attributes } = this.content.stats;
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
@@ -37,19 +24,28 @@ export const Demon = function ( config = {} ) {
   //// Outros atributos
   for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
-  /// Definição das habilidades de luta
-  m.mixinFighting.configAstralBeingManeuvers( this );
+  // Eventos
+
+  /// Para atualizar habilidades e manobras do ente astral conforme variação de sua energia
+  m.events.cardContentEnd.energy.add( this, m.AstralBeing.updateManeuvers, { context: m.AstralBeing } );
+
+  /// Para atualizar danos do ente astral conforme variação de seu poder
+  m.events.cardContentEnd.power.add( this, m.AstralBeing.updateDamages, { context: m.AstralBeing } );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Demon.init = function ( astralBeing ) {
+  Demon.init = function ( astralBeing, summoner ) {
     // Chama 'init' ascendente
-    m.AstralBeing.init( astralBeing );
+    m.AstralBeing.init( astralBeing, summoner );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Demon );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( astralBeing instanceof Demon );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.polarity == 'negative' );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill >= 2 );
+    }
 
     // Atribuição de propriedades iniciais
 
@@ -80,17 +76,26 @@ defineProperties: {
     /// Poder
     currentAttributes.power = 5;
 
+    /// Vontade
+    currentAttributes.will = summoner.content.stats.attributes.base.will;
+
     // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
     let fightingWeapons = content.stats.combativeness.fighting.weapons;
 
     /// Arrebatar
     fightingWeapons.rapture = {
-      name: 'rapture', raceSkill: 10, skill: 0, type: 'global'
+      name: 'rapture',
+      raceSkill: 10,
+      skill: Math.floor( currentAttributes.energy / 2 ),
+      type: 'global'
     };
 
     /// Reprimir
     fightingWeapons.repress = {
-      name: 'repress', raceSkill: 5, skill: 0, type: 'global'
+      name: 'repress',
+      raceSkill: 5,
+      skill: Math.ceil( currentAttributes.energy / 4 ),
+      type: 'global'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
@@ -99,10 +104,10 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverRapture( {
-        damage: { ether: 0 }
+        damage: { ether: currentAttributes.power }
       } ),
       new m.ManeuverRepress( {
-        damage: { ether: 0 }
+        damage: { ether: currentAttributes.power }
       } )
     );
 

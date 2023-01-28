@@ -6,37 +6,30 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const IndigoSalamander = function ( config = {} ) {
   // Iniciação de propriedades
-  IndigoSalamander.init( this );
-
-  // Identificadores
-  var { summoner } = config,
-      { content, content: { typeset, stats } } = this;
-
-  // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summons );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
-  }
+  IndigoSalamander.init( this, config.summoner );
 
   // Superconstrutor
   m.Salamander.call( this, config );
 
-  // Configurações da carta
+  // Configurações pós-superconstrutor
 
   /// Adiciona evento que torna salamandra incontrolável caso seu convocante seja inativado
-  m.events.cardActivityEnd.inactive.add( summoner, this.uncontrol, { context: this } );
+  m.events.cardActivityEnd.inactive.add( config.summoner, this.uncontrol, { context: this } );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  IndigoSalamander.init = function ( salamander ) {
+  IndigoSalamander.init = function ( salamander, summoner ) {
     // Chama 'init' ascendente
-    m.Salamander.init( salamander );
+    m.Salamander.init( salamander, summoner );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( salamander instanceof IndigoSalamander );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( salamander instanceof IndigoSalamander );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.polarity == 'negative' );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill >= 2 );
+    }
 
     // Atribuição de propriedades iniciais
 
@@ -44,7 +37,7 @@ defineProperties: {
     salamander.name = 'indigo-salamander';
 
     // Torna salamandra incontrolável
-    salamander.uncontrol = function ( eventData ) {
+    salamander.uncontrol = function ( eventData = {} ) {
       // Não executa função caso salamandra não esteja ativa
       if( this.activity != 'active' ) return false;
 

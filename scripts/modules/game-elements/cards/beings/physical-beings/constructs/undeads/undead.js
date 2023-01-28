@@ -6,68 +6,52 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Undead = function ( config = {} ) {
   // Iniciação de propriedades
-  Undead.init( this );
+  Undead.init( this, config.summoner );
 
   // Identificadores
   var { summoner, being } = config,
-      { content, content: { typeset, stats } } = this,
-      { attributes, effectivity: { maneuvers } } = stats;
+      { content: { typeset, stats, stats: { attributes, effectivity: { maneuvers } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.deck instanceof m.MainDeck );
     m.oAssert( being instanceof m.Being );
-    m.oAssert( being.activity == 'withdrawn' );
-    m.oAssert( being.content.stats.attributes.base.stamina && !being.isToken );
     m.oAssert( being.deck == summoner.deck );
+    m.oAssert( being.activity == 'withdrawn' );
+    m.oAssert( being.content.stats.attributes.base.stamina );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${ being.content.typeset.race }-undead`;
 
-  /// Indica convocante de ente
-  this.summoner = summoner;
-
-  /// Indica ente modelo do morto-vivo
+  /// Atribuição do ente modelo do morto-vivo
   this.sourceBeing = being;
 
-  //// Tipagem
-  typeset: {
-    // Tamanho
-    typeset.size = being.content.typeset.size;
-  }
+  /// Atribuição do tamanho
+  typeset.size = being.content.typeset.size;
 
-  //// Estatísticas
-  stats: {
-    // Ajuste na vida
-    attributes.current.health = being.content.stats.attributes.base.health;
+  /// Atribuição da vida
+  attributes.current.health = being.content.stats.attributes.base.health;
 
-    // Atribuição de ataques
-    Object.oAssignByCopy( maneuvers.natural.current.attacks, being.content.stats.effectivity.maneuvers.natural.base.attacks );
-  }
+  /// Atribuição de ataques
+  Object.oAssignByCopy( maneuvers.natural.current.attacks, being.content.stats.effectivity.maneuvers.natural.base.attacks );
 
   // Superconstrutor
   m.Construct.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-  }
+  /// Definição dos valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Undead.init = function ( undead ) {
+  Undead.init = function ( undead, summoner ) {
     // Chama 'init' ascendente
-    m.Construct.init( undead );
+    m.Construct.init( undead, summoner );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( undead instanceof Undead );
@@ -109,7 +93,10 @@ defineProperties: {
 
     /// Desarmado
     fightingWeapons.unarmed = {
-      name: 'unarmed', raceSkill: 2, skill: 2, type: 'melee'
+      name: 'unarmed',
+      raceSkill: 2,
+      skill: 2,
+      type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'

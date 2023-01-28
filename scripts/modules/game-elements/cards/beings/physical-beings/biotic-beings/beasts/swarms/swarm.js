@@ -6,7 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const Swarm = function ( config = {} ) {
   // Iniciação de propriedades
-  Swarm.init( this );
+  Swarm.init( this, config.summoner );
 
   // Superconstrutor
   m.Beast.call( this, config );
@@ -15,9 +15,9 @@ export const Swarm = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Swarm.init = function ( swarm ) {
+  Swarm.init = function ( swarm, summoner ) {
     // Chama 'init' ascendente
-    m.Beast.init( swarm );
+    m.Beast.init( swarm, summoner );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( swarm instanceof Swarm );
@@ -74,7 +74,10 @@ defineProperties: {
 
     /// Enxamear
     fightingWeapons.swarm = {
-      name: 'swarm', raceSkill: 10, skill: 10, type: 'melee'
+      name: 'swarm',
+      raceSkill: 10,
+      skill: 10,
+      type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'

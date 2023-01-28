@@ -6,17 +6,11 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Tulpa = function ( config = {} ) {
   // Iniciação de propriedades
-  Tulpa.init( this );
+  Tulpa.init( this, config.summoner );
 
   // Identificadores
   var { summoner } = config,
       { attributes } = this.content.stats;
-
-  // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summons );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.metoth.skill );
-  }
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
@@ -35,12 +29,15 @@ export const Tulpa = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Tulpa.init = function ( astralBeing ) {
+  Tulpa.init = function ( astralBeing, summoner ) {
     // Chama 'init' ascendente
-    m.AstralBeing.init( astralBeing );
+    m.AstralBeing.init( astralBeing, summoner );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Tulpa );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( astralBeing instanceof Tulpa );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.metoth.skill );
+    }
 
     // Atribuição de propriedades iniciais
 

@@ -6,17 +6,7 @@ import * as m from '../../../../../../../../modules.js';
 /// Base do módulo
 export const GoldenSalamander = function ( config = {} ) {
   // Iniciação de propriedades
-  GoldenSalamander.init( this );
-
-  // Identificadores
-  var { summoner } = config,
-      { content, content: { typeset, stats } } = this;
-
-  // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summons );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
-  }
+  GoldenSalamander.init( this, config.summoner );
 
   // Superconstrutor
   m.Salamander.call( this, config );
@@ -25,12 +15,15 @@ export const GoldenSalamander = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  GoldenSalamander.init = function ( salamander ) {
+  GoldenSalamander.init = function ( salamander, summoner ) {
     // Chama 'init' ascendente
-    m.Salamander.init( salamander );
+    m.Salamander.init( salamander, summoner );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( salamander instanceof GoldenSalamander );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( salamander instanceof GoldenSalamander );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill >= 2 );
+    }
 
     // Atribuição de propriedades iniciais
 

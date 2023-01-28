@@ -6,48 +6,31 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Salamander = function ( config = {} ) {
   // Identificadores
-  var { summoner } = config,
-      { content, content: { typeset, stats } } = this,
-      { attributes, combativeness } = stats;
-
-  // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.deck instanceof m.MainDeck );
-    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
-    m.oAssert( summoner.content.stats.combativeness.channeling.paths.powth.skill );
-  }
-
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Indica convocante de ente
-  this.summoner = summoner;
+  var { attributes } = this.content.stats;
 
   // Superconstrutor
   m.Construct.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
-
-    // Ajuste na habilidade de luta
-    combativeness.fighting.increase( summoner.content.stats.combativeness.channeling.paths.powth.skill, 'burn' );
-  }
+  /// Definição dos valores originais dos atributos
+  Object.oAssignByCopy( attributes.base, attributes.current );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Salamander.init = function ( salamander ) {
+  Salamander.init = function ( salamander, summoner ) {
     // Chama 'init' ascendente
-    m.Construct.init( salamander );
+    m.Construct.init( salamander, summoner );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( salamander instanceof Salamander );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( salamander instanceof Salamander );
+      m.oAssert( summoner instanceof m.Humanoid );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
+      m.oAssert( summoner.content.stats.combativeness.channeling.paths.powth.skill );
+    }
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = salamander.content.typeset;
@@ -72,7 +55,10 @@ defineProperties: {
 
     /// Incendiar
     fightingWeapons.burn = {
-      name: 'burn', raceSkill: 3, skill: 3, type: 'melee'
+      name: 'burn',
+      raceSkill: 3,
+      skill: 3 + summoner.content.stats.combativeness.channeling.paths.powth.skill,
+      type: 'melee'
     };
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'

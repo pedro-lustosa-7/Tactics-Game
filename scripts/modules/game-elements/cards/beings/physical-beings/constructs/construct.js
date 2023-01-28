@@ -6,7 +6,7 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Construct = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats } } = this;
+  var { content: { typeset } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( Construct.raceNames.includes( typeset.race ) );
@@ -21,17 +21,25 @@ defineProperties: {
   Construct.raceNames = [ 'undead', 'salamander', 'golem' ];
 
   // Iniciação de propriedades
-  Construct.init = function ( construct ) {
+  Construct.init = function ( construct, summoner ) {
     // Chama 'init' ascendente
     m.PhysicalBeing.init( construct );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( construct instanceof Construct );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( construct instanceof Construct );
+      m.oAssert( summoner instanceof m.Card );
+      m.oAssert( summoner.deck instanceof m.MainDeck );
+      m.oAssert( summoner.summons );
+    }
 
     // Atribuição de propriedades iniciais
 
     /// Indica se carta é uma ficha
     construct.isToken = true;
+
+    /// Indica convocante da carta
+    construct.summoner = summoner;
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = construct.content.stats.attributes.current;

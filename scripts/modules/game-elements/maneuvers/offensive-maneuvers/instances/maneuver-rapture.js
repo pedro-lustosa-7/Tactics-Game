@@ -9,7 +9,10 @@ export const ManeuverRapture = function ( config = {} ) {
   ManeuverRapture.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !config.range || config.range == 'G1' );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( config.damage?.ether > 0 );
+    m.oAssert( !config.range || config.range == 'G1' );
+  }
 
   // Superconstrutor
   m.OffensiveManeuver.call( this, config );
@@ -32,6 +35,27 @@ defineProperties: {
 
     /// Alcance
     maneuver.range = 'G1';
+  }
+
+  // Aplica dano colateral da manobra
+  ManeuverRapture.applyCollateralDamage = function ( being, spentPoints ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( being instanceof m.Being );
+      m.oAssert( being.content.stats.effectivity.maneuvers.natural.current.attacks.some( attack => attack instanceof ManeuverRapture ) );
+      m.oAssert( Number.isInteger( spentPoints ) && spentPoints >= 0 );
+    }
+
+    // Identificadores
+    var beingAttack = m.GameAction.currents.find( action => action instanceof m.ActionAttack && action.committer == being );
+
+    // Não executa função caso ente não esteja cometendo um ataque
+    if( !beingAttack ) return false;
+
+    // Adiciona evento para reduzir energia de ente astral após término de seu ataque
+    m.events.actionChangeEnd.complete.add(
+      beingAttack, () => ( new m.DamageEther( { points: 2 } ) ).inflictPoints( spentPoints * 2, being ), { once: true }
+    );
   }
 }
 

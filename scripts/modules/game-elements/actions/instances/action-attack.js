@@ -235,19 +235,31 @@ defineProperties: {
         // Captura pontos atribuídos à parada de combate por jogadores
         Object.assign( assignedPoints, combatBreak.getPlayerAssignedPoints() );
 
-        // Reduz pontos de ataque atribuídos dos pontos da fonte de manobras do atacante
-        attackerManeuvers.reducePoints( attack.maneuverSource, assignedPoints.attack );
+        // Redução de pontos atribuídos
+        assignedPointsReduction: {
+          // Não executa bloco caso ataque da parada tenha sido 'Arrebatar' ou 'Reprimir'
+          if( [ m.ManeuverRapture, m.ManeuverRepress ].some( constructor => attack.maneuver instanceof constructor ) ) break assignedPointsReduction;
 
-        // Caso exista uma defesa, reduz pontos de defesa atribuídos dos pontos da fonte de manobras do defensor, ou de sua agilidade
-        if( defense )
-          defense.maneuver instanceof m.ManeuverDodge ?
-            defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.reducePoints( defense.maneuverSource, assignedPoints.defense );
+          // Reduz pontos de ataque atribuídos dos pontos da fonte de manobras do atacante
+          attackerManeuvers.reducePoints( attack.maneuverSource, assignedPoints.attack );
 
-        // Reduz pontos de agilidade usados nos modificadores de ataque, se aplicável
-        if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );
+          // Caso exista uma defesa, reduz pontos de defesa atribuídos dos pontos da fonte de manobras do defensor, ou de sua agilidade
+          if( defense )
+            defense.maneuver instanceof m.ManeuverDodge ?
+              defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.reducePoints( defense.maneuverSource, assignedPoints.defense );
 
-        // Reduz pontos de agilidade usados nos modificadores de defesa, se aplicável
-        if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
+          // Reduz pontos de agilidade usados nos modificadores de ataque, se aplicável
+          if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );
+
+          // Reduz pontos de agilidade usados nos modificadores de defesa, se aplicável
+          if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
+        }
+
+        // Caso ataque da parada tenha sido 'raio de mana', reduz pontos de mana de Powth de seu canalizador
+        if( attack.maneuver instanceof m.ManeuverManaBolt ) m.ManeuverManaBolt.reduceManaPoints( attacker, assignedPoints.attack )
+
+        // Caso ataque da parada tenha sido 'arrebatar', programa aplicação de seu dano colateral
+        else if( attack.maneuver instanceof m.ManeuverRapture ) m.ManeuverRapture.applyCollateralDamage( attacker, assignedPoints.attack );
 
         // Captura pontos de ataque a serem infligidos
         attackPoints = combatBreak.gaugeInflictedAttack();
