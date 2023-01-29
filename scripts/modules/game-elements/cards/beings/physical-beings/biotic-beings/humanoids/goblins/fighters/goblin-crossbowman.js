@@ -73,6 +73,7 @@ export const GoblinCrossbowman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponFlangedMace( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
@@ -80,13 +81,22 @@ export const GoblinCrossbowman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponFlangedMace( { size: 'small' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 4, 'crossbow' );
+        fighting.increase( 1, 'sword' );
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponFlangedMace( { size: 'small' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
     }
   }
 };

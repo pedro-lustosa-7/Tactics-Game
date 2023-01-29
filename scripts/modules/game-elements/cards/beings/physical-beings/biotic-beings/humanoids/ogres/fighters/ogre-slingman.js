@@ -87,6 +87,9 @@ export const OgreSlingman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
     }
   }
 };

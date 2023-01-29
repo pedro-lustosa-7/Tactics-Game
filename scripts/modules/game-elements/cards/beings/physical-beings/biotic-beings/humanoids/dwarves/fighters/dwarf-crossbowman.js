@@ -71,15 +71,12 @@ export const DwarfCrossbowman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 2, 'crossbow' );
+        fighting.increase( 3, 'crossbow' );
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.WeaponDefaultCrossbow() );
+        this.equip( new m.WeaponDefaultCrossbow( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponGladius() );
-
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
         break;
       case 3:
         // Habilidades
@@ -87,11 +84,8 @@ export const DwarfCrossbowman = function ( config = {} ) {
         fighting.increase( 4, 'sword' );
 
         // Armas
-        this.equip( new m.WeaponDefaultCrossbow() );
+        this.equip( new m.WeaponDefaultCrossbow( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponGladius() );
-
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
 
         // Trajes
         this.equip( new m.GarmentBrigandine() );
@@ -105,7 +99,7 @@ export const DwarfCrossbowman = function ( config = {} ) {
         this.equip( new m.WeaponDefaultCrossbow( { grade: 'masterpiece' } ) );
         this.equip( new m.WeaponGladius() );
 
-        /// Apetrechos
+        // Apetrechos
         this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
 
         // Trajes

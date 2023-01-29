@@ -66,9 +66,6 @@ export const HalflingBowman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponShortbow( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
@@ -76,9 +73,6 @@ export const HalflingBowman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponShortbow( { size: 'small' } ) );
-
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPitch() );
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );

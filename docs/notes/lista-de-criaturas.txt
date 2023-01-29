@@ -24,8 +24,8 @@ Humanos
   Fundeiros
     1. Funda + Porrete Liso
     2. Funda + Maça Flangeada
-    3. Funda + Maça Flangeada + Jaquetão
-    4. Funda + Maça Flangeada + Jaquetão
+    3. Funda + Maça Flangeada + Armadura Escamada
+    4. Funda + Maça Flangeada + Armadura Escamada
   Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange
@@ -109,8 +109,8 @@ Anões
     4. Pique Obra-Prima + Armadura Escamada
   Besteiros
     1. Besta + Gládio
-    2. Besta + Gládio + Piche
-    3. Besta + Gládio + Brigantina + Piche
+    2. Besta Obra-Prima + Gládio
+    3. Besta Obra-Prima + Gládio + Brigantina
     4. Besta Obra-Prima + Gládio + Brigantina + Piche
 
 Metadílios
@@ -126,19 +126,19 @@ Metadílios
     4. Ranseur + Escutum + Cota de Malhas + Jaquetão
   Fundeiros
     1. Funda + Jaquetão
-    2. Funda Obra-Prima + Jaquetão
-    3. Funda Obra-Prima + Cota de Malhas + Jaquetão
-    4. Funda Obra-Prima + Cota de Malhas + Jaquetão
+    2. Funda + Jaquetão + Pavês
+    3. Funda Obra-Prima + Jaquetão + Pavês
+    4. Funda Obra-Prima + Jaquetão + Pavês
   Arqueiros
-    1. Arco Curto + Jaquetão
-    2. Arco Curto + Jaquetão + Piche
+    1. Arco Curto
+    2. Arco Curto + Jaquetão
     3. Arco Curto + Brigantina + Jaquetão + Piche
     4. Arco Longo + Brigantina + Jaquetão + Piche
   Besteiros
     1. Besta
-    2. Besta + Cota de Malhas + Jaquetão
-    3. Besta + Cota de Malhas + Jaquetão
-    4. Besta + Cota de Malhas + Jaquetão
+    2. Besta
+    3. Besta + Jaquetão
+    4. Besta + Jaquetão
   Feiticeiros
     1. Besta
     2. Besta + Pavês
@@ -157,10 +157,10 @@ Gnomos
     3. Funda + Pavês
     4. Funda + Pavês
   Besteiros
-    1. Besta
-    2. Besta + Jaquetão
-    3. Besta + Jaquetão
-    4. Besta Obra-Prima + Jaquetão
+    1. Besta + Jaquetão
+    2. Besta + Armadura Escamada + Jaquetão
+    3. Besta + Armadura Escamada + Jaquetão
+    4. Besta Obra-Prima + Armadura Escamada + Jaquetão
 
 Goblines
   Claveiros
@@ -175,9 +175,9 @@ Goblines
     4. Bardiche Obra-Prima + Brigantina + Veneno
   Besteiros
     1. Besta
-    2. Besta
-    3. Besta
-    4. Besta
+    2. Besta + Maça Flangeada
+    3. Besta + Maça Flangeada + Cota de Malhas
+    4. Besta + Maça Flangeada + Cota de Malhas
   Feiticeiros
     1. Gládio
     2. Gládio
@@ -199,7 +199,7 @@ Ogros
     1. Funda
     2. Funda
     3. Funda Obra-Prima
-    4. Funda Obra-Prima
+    4. Funda Obra-Prima + Jaquetão
   Magos
     1. Berrante
     2. Berrante
@@ -322,8 +322,8 @@ Fundeiros
   Humanos
     1. Funda + Porrete Liso
     2. Funda + Maça Flangeada
-    3. Funda + Maça Flangeada + Jaquetão
-    4. Funda + Maça Flangeada + Jaquetão
+    3. Funda + Maça Flangeada + Armadura Escamada
+    4. Funda + Maça Flangeada + Armadura Escamada
   Elfos
     1. Funda
     2. Funda + Jaquetão
@@ -331,19 +331,19 @@ Fundeiros
     4. Funda + Jaquetão
   Metadílios
     1. Funda + Jaquetão
-    2. Funda Obra-Prima + Jaquetão
-    3. Funda Obra-Prima + Cota de Malhas + Jaquetão
-    4. Funda Obra-Prima + Cota de Malhas + Jaquetão
+    2. Funda + Jaquetão + Pavês
+    3. Funda Obra-Prima + Jaquetão + Pavês
+    4. Funda Obra-Prima + Jaquetão + Pavês
   Gnomos
     1. Funda
-    2. Funda + Pavês
-    3. Funda + Pavês
-    4. Funda + Pavês
+    2. Funda
+    3. Funda
+    4. Funda
   Ogros
     1. Funda
     2. Funda
     3. Funda Obra-Prima
-    4. Funda Obra-Prima
+    4. Funda Obra-Prima + Jaquetão
 
 Arqueiros
   Humanos
@@ -362,8 +362,8 @@ Arqueiros
     3. Arco Curto + Alfange + Jaquetão + Veneno
     4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
   Metadílios
-    1. Arco Curto + Jaquetão
-    2. Arco Curto + Jaquetão + Piche
+    1. Arco Curto
+    2. Arco Curto + Jaquetão
     3. Arco Curto + Brigantina + Jaquetão + Piche
     4. Arco Longo + Brigantina + Jaquetão + Piche
 
@@ -375,24 +375,24 @@ Besteiros
     4. Besta + Jaquetão + Pavês
   Anões
     1. Besta + Gládio
-    2. Besta + Gládio + Piche
-    3. Besta + Gládio + Brigantina + Piche
+    2. Besta Obra-Prima + Gládio
+    3. Besta Obra-Prima + Gládio + Brigantina
     4. Besta Obra-Prima + Gládio + Brigantina + Piche
   Metadílios
     1. Besta
-    2. Besta + Cota de Malhas + Jaquetão
-    3. Besta + Cota de Malhas + Jaquetão
-    4. Besta + Cota de Malhas + Jaquetão
-  Gnomos
-    1. Besta
-    2. Besta + Jaquetão
+    2. Besta
     3. Besta + Jaquetão
-    4. Besta Obra-Prima + Jaquetão
+    4. Besta + Jaquetão
+  Gnomos
+    1. Besta + Jaquetão
+    2. Besta + Armadura Escamada + Jaquetão
+    3. Besta + Armadura Escamada + Jaquetão
+    4. Besta Obra-Prima + Armadura Escamada + Jaquetão
   Goblines
     1. Besta
-    2. Besta
-    3. Besta
-    4. Besta
+    2. Besta + Maça Flangeada
+    3. Besta + Maça Flangeada + Cota de Malhas
+    4. Besta + Maça Flangeada + Cota de Malhas
 
 Teurgos
   Elfos

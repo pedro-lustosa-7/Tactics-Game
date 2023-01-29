@@ -62,40 +62,46 @@ export const GnomeCrossbowman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
+        fighting.increase( 1, 'crossbow' );
+
+        // Armas
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        break;
+      case 2:
+        // Habilidades
         fighting.increase( 2, 'crossbow' );
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 3, 'crossbow' );
-
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentScaleArmor( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 5, 'crossbow' );
+        fighting.increase( 4, 'crossbow' );
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentScaleArmor( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 6, 'crossbow' );
+        fighting.increase( 5, 'crossbow' );
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentScaleArmor( { size: 'small' } ) );
     }
   }
 };

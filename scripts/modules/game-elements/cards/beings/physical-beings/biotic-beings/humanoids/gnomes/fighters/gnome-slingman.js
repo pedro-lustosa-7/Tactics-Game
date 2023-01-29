@@ -69,33 +69,24 @@ export const GnomeSlingman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 4, 'sling' );
+        fighting.increase( 5, 'sling' );
 
         // Armas
         this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
-
-        // Apetrechos
-        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 6, 'sling' );
+        fighting.increase( 7, 'sling' );
 
         // Armas
         this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
-
-        // Apetrechos
-        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 8, 'sling' );
+        fighting.increase( 9, 'sling' );
 
         // Armas
         this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
-
-        // Apetrechos
-        this.equip( new m.ImplementPavise( { size: 'small' } ) );
     }
   }
 };

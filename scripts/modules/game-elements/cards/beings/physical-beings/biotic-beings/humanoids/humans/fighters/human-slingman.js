@@ -85,7 +85,7 @@ export const HumanSlingman = function ( config = {} ) {
         this.equip( new m.WeaponFlangedMace() );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 4:
         // Habilidades
@@ -97,7 +97,7 @@ export const HumanSlingman = function ( config = {} ) {
         this.equip( new m.WeaponFlangedMace() );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentScaleArmor() );
     }
   }
 };

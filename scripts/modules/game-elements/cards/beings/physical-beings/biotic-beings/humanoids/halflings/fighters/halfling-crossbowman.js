@@ -69,35 +69,29 @@ export const HalflingCrossbowman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 1, 'crossbow' );
-
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 2, 'crossbow' );
-
-        // Armas
-        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-        break;
-      case 4:
-        // Habilidades
         fighting.increase( 3, 'crossbow' );
 
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+        break;
+      case 3:
+        // Habilidades
+        fighting.increase( 4, 'crossbow' );
+
+        // Armas
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        break;
+      case 4:
+        // Habilidades
+        fighting.increase( 5, 'crossbow' );
+
+        // Armas
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+        // Trajes
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }

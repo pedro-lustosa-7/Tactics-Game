@@ -72,6 +72,19 @@ export const HalflingSlingman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
+        fighting.increase( 4, 'sling' );
+
+        // Armas
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+        break;
+      case 3:
+        // Habilidades
         fighting.increase( 5, 'sling' );
 
         // Armas
@@ -79,28 +92,22 @@ export const HalflingSlingman = function ( config = {} ) {
 
         // Trajes
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 6, 'sling' );
 
-        // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 8, 'sling' );
+        fighting.increase( 7, 'sling' );
 
         // Armas
         this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
         this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
     }
   }
 };
