@@ -40,6 +40,19 @@ import * as m from '../../../../modules.js';
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
+      case 'confirm-free-attack-at-melee-attacker': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full,
+            defenderName = config.defender.content.designation.full,
+            attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title;
+
+        // Retorna texto para a modal
+        return `${ attackerName } atacará ${ defenderName } com "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Desejas antes lhe desferir um ataque livre?`;
+      }
+      case 'select-maneuver-for-free-attack':
+        return 'Seleciona uma manobra para o ataque livre.';
       case 'select-defense-for-attack': {
         // Identificadores
         let attackName = m.languages.keywords.getManeuver( config.attack.name ),
@@ -248,6 +261,8 @@ import * as m from '../../../../modules.js';
         return `Esse ataque apenas pode mirar ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `O alvo deve ser abarcado pelo alcance do ataque.`;
+      case 'attack-prevented-by-lack-of-points':
+        return `O ataque de ${ config.attacker.content.designation.title } foi impedido devido à falta de pontos para seu acionamento.`;
       case 'target-occupant-able-to-commit-relocate':
         return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
       case 'target-occupant-able-to-do-distinct-move':

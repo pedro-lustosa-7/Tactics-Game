@@ -40,6 +40,19 @@ import * as m from '../../../../modules.js';
         return 'Select the target embedded item.';
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
+      case 'confirm-free-attack-at-melee-attacker': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full,
+            defenderName = config.defender.content.designation.full,
+            attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title;
+
+        // Retorna texto para a modal
+        return `${ attackerName } will attack ${ defenderName } with "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Do you want to make a free attack against them before?`;
+      }
+      case 'select-maneuver-for-free-attack':
+        return 'Select a maneuver for the free attack.';
       case 'select-defense-for-attack': {
         // Identificadores
         let attackName = m.languages.keywords.getManeuver( config.attack.name ),
@@ -248,6 +261,8 @@ import * as m from '../../../../modules.js';
         return `This attack can only target ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `The target must be within the attack's range.`;
+      case 'attack-prevented-by-lack-of-points':
+        return `The attack of ${ config.attacker.content.designation.title } was prevented due to the lack of points for its commitment.`;
       case 'target-occupant-able-to-commit-relocate':
         return 'The target\'s current occupant must be able to commit "relocate".';
       case 'target-occupant-able-to-do-distinct-move':

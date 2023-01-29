@@ -9,7 +9,7 @@ export const ActionAttack = function ( config = {} ) {
   ActionAttack.init( this );
 
   // Identificadores
-  var { committer } = config,
+  var { committer, isFree = false } = config,
       committerManeuvers = committer.content.stats.effectivity.maneuvers;
 
   // Validação
@@ -18,6 +18,14 @@ export const ActionAttack = function ( config = {} ) {
     m.oAssert( [ 'primary', 'secondary' ].some( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ) );
     m.oAssert( committer.activity == 'active' );
   }
+
+  // Configurações pré-superconstrutor
+
+  /// Atribui alvo do ataque, caso ele já tenha sido definido
+  this.target = config.target ?? this.target;
+
+  /// Caso ataque deva ser livre, ajusta seu acionamento
+  if( isFree ) [ this.commitment.type, this.commitment.subtype ] = [ 'free', '' ];
 
   // Superconstrutor
   m.GameAction.call( this, config );
@@ -47,7 +55,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer, attack } = this,
+      var { committer, target: defender, attack } = this,
           validDefenses = [],
           defense = null;
 
@@ -56,22 +64,123 @@ defineProperties: {
         m.oAssert( attack.constructor instanceof Object );
         m.oAssert( attack.maneuver instanceof m.OffensiveManeuver );
         m.oAssert( [ 'primary', 'secondary' ].some( rank => committer.content.stats.effectivity.maneuvers[ rank ] == attack.maneuverSource ) );
+        m.oAssert( !defender || defender instanceof attack.maneuver.targetType );
       }
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
-      new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-target-being' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
+      // Escolha do alvo
+      targetChoice: {
+        // Não executa bloco caso ação já tenha um alvo
+        if( defender ) break targetChoice;
 
-      // Interrompe execução da função para seleção de seu alvo
-      let defender = this.target = yield;
+        // Monta barra sobre notificação de seleção de alvo
+        new m.StaticBar( {
+          name: this.name,
+          barText: m.languages.notices.getChoiceText( 'choose-target-being' ),
+          isRemovable: true,
+          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+          removeAction: this.cancel.bind( this )
+        } );
+
+        // Interrompe execução da função para seleção de seu alvo
+        defender = this.target = yield;
+      }
+
+      // Verificação de possibilidade de ataque livre
+      checkFreeAttack: {
+        // Identificadores
+        let attackScope = attack.maneuver.range.replace( /\d/g, '' ),
+            attackExtension = attack.maneuver.range.replace( /\D/g, '' ),
+            modal;
+
+        // Não executa bloco caso escopo do ataque atual seja o global
+        if( attackScope == 'G' ) break checkFreeAttack;
+
+        // Para caso escopo do ataque atual seja o próximo
+        if( attackScope == 'M' ) {
+          // Não executa bloco caso defensor já esteja cometendo um ataque
+          if( m.GameAction.currents.some( action => action instanceof m.ActionAttack && action.committer == defender ) ) break checkFreeAttack;
+
+          // Identificadores
+          let defenderManeuvers = defender.content.stats.effectivity.maneuvers,
+              validRanks = [ 'primary', 'secondary' ].filter( rank => defenderManeuvers[ rank ].currentPoints ),
+              validAttacks = validRanks.flatMap( rank => defenderManeuvers[ rank ].attacks.filter( attack =>
+                attack.range.replace( /\d/g, '' ) == attackScope && attack.range.replace( /\D/g, '' ) > attackExtension
+              ).map( function ( attack ) {
+                return { maneuver: attack, maneuverSource: defenderManeuvers[ rank ] }
+              } ) );
+
+          // Encerra bloco caso não haja ataques livres que defensor possa desferir
+          if( !validAttacks.length ) break checkFreeAttack;
+
+          // Gera modal para decisão sobre ataque livre
+          modal = new m.ConfirmationModal( {
+            text: m.languages.notices.getModalText( 'confirm-free-attack-at-melee-attacker', {
+              attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
+            } ),
+            acceptAction: () => action.currentExecution.next( true ),
+            declineAction: () => action.currentExecution.next( false ),
+            isToKeepAfterAction: true
+          } ).insert();
+
+          // Captura decisão sobre desferimento do ataque livre
+          let isToMakeFreeAttack = yield;
+
+          // Remove modal de decisão sobre ataque livre
+          modal.remove();
+
+          // Caso defensor tenha optado por não desferir ataque livre, encerra bloco
+          if( !isToMakeFreeAttack ) break checkFreeAttack;
+
+          // Gera ataque livre para o defensor
+          let defenderAttack = new m.ActionAttack( {
+            committer: defender, target: committer, isFree: true
+          } );
+
+          // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
+          if( validAttacks.length == 1 ) defenderAttack.attack = validAttacks[ 0 ]
+          // Do contrário
+          else {
+            // Geração e inserção da modal de escolha do ataque
+            modal = new m.SelectModal( {
+              text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
+              inputsArray: validAttacks.map( function ( attack ) {
+                return {
+                  text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
+                    attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
+                  ) + attack.maneuverSource.currentPoints + 'P)',
+                  action: () => action.currentExecution.next( attack )
+                }
+              } ),
+              isToKeepAfterAction: true
+            } ).insert();
+
+            // Captura do ataque escolhido
+            defenderAttack.attack = yield;
+
+            // Remoção da modal
+            modal.remove();
+          }
+
+          // Adiciona eventos para prosseguir com execução deste ataque após o fim do ataque livre
+          for( let eventName of [ 'complete', 'cancel' ] )
+            m.events.actionChangeEnd[ eventName ].add( defenderAttack, () => action.currentExecution?.next() );
+
+          // Inicia execução do ataque livre, e aguarda seu término
+          yield ( defenderAttack.currentExecution = defenderAttack.execute() ).next();
+        }
+
+        // Para caso atacante original não tenha mais pontos para desferir seu ataque
+        if( !attack.maneuverSource.currentPoints ) {
+          // Notifica usuário sobre impedimento do ataque
+          m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ) );
+
+          // Impedi prosseguimento do ataque
+          return this.complete( 'prevent' );
+        }
+      }
 
       // Define defesas válidas
       setValidDefenses: {
@@ -130,7 +239,7 @@ defineProperties: {
 
         // Seleção da defesa
 
-        /// Geração da modal
+        /// Geração e inserção da modal
         let modal = new m.SelectModal( {
           text: m.languages.notices.getModalText(
             'select-defense-for-attack', { attack: attack.maneuver, maneuverSource: attack.maneuverSource, attacker: committer }
@@ -144,10 +253,10 @@ defineProperties: {
             }
           } ),
           isToKeepAfterAction: true
-        } );
+        } ).insert();
 
-        /// Inserção da modal, e captura da defesa escolhida
-        defense = yield modal.insert();
+        /// Captura da defesa escolhida
+        defense = yield;
 
         /// Remoção da modal
         modal.remove()

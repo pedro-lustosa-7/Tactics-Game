@@ -102,12 +102,12 @@ defineProperties: {
             adjustedMana = {
               min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
             },
-            manaModal;
+            modal;
 
         // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
         [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
           manaToAssign = manaCost.min :
-          yield manaModal = new m.PromptModal( {
+          yield modal = new m.PromptModal( {
             name: 'mana-cost-modal',
             text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
             inputConfig: configManaCostModal.bind( this ),
@@ -116,7 +116,7 @@ defineProperties: {
           } ).insert();
 
         // Remove modal de inserção do mana, se existente
-        manaModal?.remove();
+        modal?.remove();
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
         if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
@@ -125,13 +125,25 @@ defineProperties: {
         // Captura mana a ser atribuído após aplicação do ônus de polaridade
         let manaToSpend = targetSpell.applyPolarityBurden( manaToAssign, committer );
 
-        // Caso mana a ser atribuído seja modificável pelo ônus de polaridade, explicita valor final do mana a ser gasto, e permite que usuário cancele a ação
-        if( manaToAssign != manaToSpend )
-          yield new m.ConfirmationModal( {
+        // Para caso mana a ser atribuído seja modificável pelo ônus de polaridade
+        if( manaToAssign != manaToSpend ) {
+          // Gera modal explicitando valor final do mana a ser gasto, e confirmando se jogador deseja prosseguir ação
+          modal = new m.ConfirmationModal( {
             text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
-            acceptAction: () => action.currentExecution.next(),
-            declineAction: this.cancel.bind( this )
+            acceptAction: () => action.currentExecution.next( true ),
+            declineAction: () => action.currentExecution.next( false ),
+            isToKeepAfterAction: true
           } ).insert();
+
+          // Captura decisão do jogador
+          let isToProgressAction = yield;
+
+          // Remove modal de confirmação
+          modal.remove();
+
+          // Caso jogador não deseje prosseguir ação, cancela-a
+          if( !isToProgressAction ) return this.cancel();
+        }
       }
 
       // Ativa magia, caso ela ainda não o tenha sido

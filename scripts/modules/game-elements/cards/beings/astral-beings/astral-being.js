@@ -113,7 +113,7 @@ defineProperties: {
 
     // Identificadores
     var { eventTarget: astralBeing } = eventData,
-        beingAttacks = [ 'base', 'current' ].flatMap( key => astralBeing.content.stats.effectivity.maneuvers.natural[ key ].attacks );
+        beingAttacks = astralBeing.content.stats.effectivity.maneuvers.natural.current.attacks;
 
     // Ajusta dano dos ataques do ente astral
     for( let attack of beingAttacks ) attack.damage.ether = astralBeing.content.stats.attributes.current.power;
