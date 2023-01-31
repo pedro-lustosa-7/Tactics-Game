@@ -113,7 +113,7 @@ export const ElfWizard = function ( config = {} ) {
 
   /// Definição de configurações finais de canalização
   m.mixinChanneling.close( this );
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {

@@ -98,7 +98,7 @@ export const HumanWizard = function ( config = {} ) {
 
   /// Definição de configurações finais de canalização
   m.mixinChanneling.close( this );
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {
