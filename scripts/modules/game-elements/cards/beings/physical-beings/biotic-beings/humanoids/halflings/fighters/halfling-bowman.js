@@ -9,104 +9,119 @@ export const HalflingBowman = function ( config = {} ) {
   HalflingBowman.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'rookie';
-          case 2:
-            return 'regular';
-          case 3:
-            return 'veteran';
-          case 4:
-            return 'elite';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'rookie';
+      case 2:
+        return 'regular';
+      case 3:
+        return 'veteran';
+      case 4:
+        return 'elite';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Halfling.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+      /// Arcos
+      fighting.increase( 3, 'bow' );
 
-    // De lutador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 3, 'bow' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponShortbow( { size: 'small' } ) );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 4, 'bow' );
+      /// Arco curto
+      this.equip( new m.WeaponShortbow( { size: 'small' } ) );
 
-        // Armas
-        this.equip( new m.WeaponShortbow( { size: 'small' } ) );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Trajes
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 5, 'bow' );
+      /// Arcos
+      fighting.increase( 4, 'bow' );
 
-        // Armas
-        this.equip( new m.WeaponShortbow( { size: 'small' } ) );
+      // Equipamentos
 
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPitch() );
+      /// Arco curto
+      this.equip( new m.WeaponShortbow( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 6, 'bow' );
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson( { size: 'small' } ) );
 
-        // Armas
-        this.equip( new m.WeaponLongbow( { size: 'small' } ) );
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
 
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponLongbow ).equip( new m.ImplementPitch() );
+      /// Arcos
+      fighting.increase( 5, 'bow' );
 
-        // Trajes
-        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
-    }
+      // Equipamentos
+
+      /// Arco curto
+      this.equip( new m.WeaponShortbow( { size: 'small' } ) );
+
+      /// Brigantina
+      this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+
+      /// Piche
+      this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPitch() );
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Arcos
+      fighting.increase( 6, 'bow' );
+
+      // Equipamentos
+
+      /// Arco longo
+      this.equip( new m.WeaponLongbow( { size: 'small' } ) );
+
+      /// Brigantina
+      this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+
+      /// Piche
+      this.attachments.embedded.find( attachment => attachment instanceof m.WeaponLongbow ).equip( new m.ImplementPitch() );
   }
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {

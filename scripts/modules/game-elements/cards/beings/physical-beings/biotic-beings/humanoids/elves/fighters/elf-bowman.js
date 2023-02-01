@@ -9,108 +9,131 @@ export const ElfBowman = function ( config = {} ) {
   ElfBowman.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'rookie';
-          case 2:
-            return 'regular';
-          case 3:
-            return 'veteran';
-          case 4:
-            return 'elite';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'rookie';
+      case 2:
+        return 'regular';
+      case 3:
+        return 'veteran';
+      case 4:
+        return 'elite';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Elf.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+      /// Arcos
+      fighting.increase( 3, 'bow' );
 
-    // De lutador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 3, 'bow' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponShortbow() );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 4, 'bow' );
-        fighting.increase( 2, 'sword' );
+      /// Arco curto
+      this.equip( new m.WeaponShortbow() );
 
-        // Armas
-        this.equip( new m.WeaponShortbow() );
-        this.equip( new m.WeaponFalchion() );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 6, 'bow' );
-        fighting.increase( 2, 'sword' );
+      /// Arcos
+      fighting.increase( 4, 'bow' );
 
-        // Armas
-        this.equip( new m.WeaponShortbow() );
-        this.equip( new m.WeaponFalchion() );
+      /// Espadas
+      fighting.increase( 2, 'sword' );
 
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
+      // Equipamentos
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 7, 'bow' );
-        fighting.increase( 3, 'sword' );
+      /// Arco curto
+      this.equip( new m.WeaponShortbow() );
 
-        // Armas
-        this.equip( new m.WeaponShortbow( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponFalchion() );
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
 
-        /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-    }
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
+
+      /// Arcos
+      fighting.increase( 6, 'bow' );
+
+      /// Espadas
+      fighting.increase( 2, 'sword' );
+
+      // Equipamentos
+
+      /// Arco curto
+      this.equip( new m.WeaponShortbow() );
+
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      /// Veneno
+      this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Arcos
+      fighting.increase( 7, 'bow' );
+
+      /// Espadas
+      fighting.increase( 3, 'sword' );
+
+      // Equipamentos
+
+      /// Arco curto
+      this.equip( new m.WeaponShortbow( { grade: 'masterpiece' } ) );
+
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      /// Veneno
+      this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
   }
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {

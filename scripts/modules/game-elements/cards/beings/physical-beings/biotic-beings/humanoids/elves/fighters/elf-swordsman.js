@@ -9,100 +9,119 @@ export const ElfSwordsman = function ( config = {} ) {
   ElfSwordsman.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'rookie';
-          case 2:
-            return 'regular';
-          case 3:
-            return 'veteran';
-          case 4:
-            return 'elite';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'rookie';
+      case 2:
+        return 'regular';
+      case 3:
+        return 'veteran';
+      case 4:
+        return 'elite';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Elf.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+      /// Espadas
+      fighting.increase( 2, 'sword' );
 
-    // De lutador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 2, 'sword' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponGladius() );
-        this.equip( new m.WeaponFalchion() );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 3, 'sword' );
+      /// Gládio
+      this.equip( new m.WeaponGladius() );
 
-        // Armas
-        this.equip( new m.WeaponGladius() );
-        this.equip( new m.WeaponFalchion() );
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 4, 'sword' );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Armas
-        this.equip( new m.WeaponBastardSword() );
-        this.equip( new m.WeaponBastardSword() );
+      /// Espadas
+      fighting.increase( 3, 'sword' );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 6, 'sword' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
+      /// Gládio
+      this.equip( new m.WeaponGladius() );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-    }
+      /// Alfange
+      this.equip( new m.WeaponFalchion() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
+
+      /// Espadas
+      fighting.increase( 4, 'sword' );
+
+      // Equipamentos
+
+      /// Espada bastarda
+      this.equip( new m.WeaponBastardSword() );
+
+      /// Espada bastarda
+      this.equip( new m.WeaponBastardSword() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Espadas
+      fighting.increase( 6, 'sword' );
+
+      // Equipamentos
+
+      /// Espada bastarda
+      this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
+
+      /// Espada bastarda
+      this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
   }
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {
