@@ -510,7 +510,7 @@ defineProperties: {
         let adjacentGridSlots = engagementZone.getAdjacentGridSlots();
 
         // Adiciona eventos para verificações de disponibilidade de ações em função de mudanças de ocupantes na zona de engajamento alvo
-        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionChannel, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.any.add( engagementZone, action.checkAvailability, { context: action } );
 
         // Para casas da grade do campo adjacentes à zona de engajamento alvo, adiciona verificação para 'Desengajar'
@@ -565,7 +565,7 @@ defineProperties: {
         let adjacentGridSlots = engagementZone.getAdjacentGridSlots();
 
         // Remove eventos para verificações de disponibilidade de ações em função de mudanças de ocupantes na zona de engajamento alvo
-        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionDisengage, m.ActionChannel, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, action.checkAvailability, { context: action } );
 
         // Para casas da grade do campo adjacentes à zona de engajamento alvo, remove verificação para 'Desengajar'
@@ -1044,7 +1044,7 @@ defineProperties: {
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
-        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionExpel, m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionChannel, m.ActionExpel, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de mana
@@ -1156,8 +1156,13 @@ defineProperties: {
           // Executa controle de 'Canalizar'
           m.ActionChannel.controlAvailability( { eventTarget: being } );
 
-          // Adiciona evento para o controle da disponibilidade de ação 'Canalizar'
+          // Adiciona eventos para o controle da disponibilidade de ação 'Canalizar'
+
+          /// De mudança de atividade
           m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
         }
 
         // Controle de 'expelir'

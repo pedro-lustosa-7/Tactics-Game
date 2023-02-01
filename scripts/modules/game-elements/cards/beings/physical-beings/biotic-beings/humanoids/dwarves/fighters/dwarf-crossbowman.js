@@ -23,13 +23,13 @@ export const DwarfCrossbowman = function ( config = {} ) {
   experience.grade = ( function () {
     switch( level ) {
       case 1:
-        return 'novice';
+        return 'rookie';
       case 2:
-        return 'disciple';
+        return 'regular';
       case 3:
-        return 'adept';
+        return 'veteran';
       case 4:
-        return 'master';
+        return 'elite';
     }
   } )();
 

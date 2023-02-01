@@ -2170,7 +2170,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Recuo Matreiro',
             description:
-              'Em combates, cada criatura goblin na zona de controle de seu jogador ganha a ação "recuar".'
+              'Em combates, cada criatura goblin na zona de controle de seu jogador ganha a ação "recuar", enquanto com custo de fluxo igual a 2.'
           };
         case 'slow-pace':
           return {

@@ -21,6 +21,16 @@ export const ActionRetreat = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Caso se esteja no período do combate, concede custo de fluxo à ação
+  if( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) this.flowCost = 2;
+
+  // Eventos
+
+  /// Para realizar recuo após conclusão da ação
+  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionCommitter.inactivate( 'suspended' ) );
 }
 
 /// Propriedades do construtor
@@ -49,11 +59,33 @@ defineProperties: {
       // Identificadores
       var { committer } = this;
 
-      // Suspende acionante
-      committer.inactivate( 'suspended' );
+      // Adiciona esta ação ao arranjo de ações em andamento
+      m.GameAction.currents.unshift( this );
+
+      // Validação padrão do custo de fluxo de ações
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
       // Aciona ação
       return this.commit();
+    }
+
+    /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
+    action.revalidate = function () {
+      // Identificadores
+      var { committer } = this,
+          committerOwner = committer.deck.owner;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( m.GameAction.currents.some( action => action == this ) );
+        m.oAssert( committer.readiness.status == 'occupied' );
+      }
+
+      // Invalida ação caso casa de acionante não seja mais controlada por seu jogador
+      if( committer.slot.getController() != committerOwner ) return false;
+
+      // Indica que ação foi revalidada com sucesso
+      return true;
     }
 
     // Atribuição de propriedades de 'commitment'
@@ -82,7 +114,7 @@ defineProperties: {
     }
 
     // Para caso carta esteja ativa e, no caso de períodos do combate, esteja em uma casa controlada por seu jogador
-    if( card.activity == 'active' && ( !isCombatPeriod || card.slot instanceof m.FieldGridSlot || card.slot.getController() == card.deck.owner ) ) {
+    if( card.activity == 'active' && ( !isCombatPeriod || card.slot.getController() == card.deck.owner ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { committer: card } ) );
     }

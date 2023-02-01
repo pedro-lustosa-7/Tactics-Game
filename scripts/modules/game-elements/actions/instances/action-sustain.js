@@ -85,6 +85,9 @@ defineProperties: {
       // Invalida ação caso magia alvo não esteja ativa
       if( targetSpell.activity != 'active' ) return false;
 
+      // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
+      if( committer.slot.getController() != committerOwner ) return false;
+
       // Invalida ação caso acionante não possa pagar custo de mana atribuído para a sustentação da magia
       if( !m.Spell.validateManaCost( targetSpell, committer, 'toSustain' ) ) return false;
 

@@ -28,7 +28,7 @@ export const ActionEngage = function ( config = {} ) {
 
   // Eventos
 
-  /// Para realizar engajamento após conclusão de sua ação
+  /// Para realizar engajamento após conclusão da ação
   m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
     // Posiciona acionante em casa alvo
     eventData.actionTarget.environment.put( eventData.actionCommitter, eventData.actionTarget.name );
@@ -72,7 +72,7 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Validação padrão do custo de fluxo de ações
-      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return false;
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
       // Caso haja apenas 1 zona de engajamento adjacente a acionante, define-a como o alvo
       if( adjacentEngagementZones.length == 1 ) this.target = adjacentEngagementZones[0]
@@ -137,8 +137,8 @@ defineProperties: {
         m.oAssert( committer.readiness.status == 'occupied' );
       }
 
-      // Se acionante estiver em zona de engajamento, invalida ação caso ela não seja mais controlada por seu jogador
-      if( committer.slot instanceof m.EngagementZone && committer.slot.getController() != committerOwner ) return false;
+      // Invalida ação caso casa de acionante não seja mais controlada por seu jogador
+      if( committer.slot.getController() != committerOwner ) return false;
 
       // Invalida ação caso seu alvo tenha atingido o limite de cartas para jogador do acionante
       if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards ) return false;
@@ -175,7 +175,7 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa e na vanguarda ou em uma zona de engajamento
+    // Para caso carta esteja ativa e na vanguarda ou em uma zona de engajamento controlada por seu jogador
     if( card.activity == 'active' && ( isInEngagementZone && card.slot.getController() == cardOwner || isInVanguard ) && validSlots?.length ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionEngage( { committer: card } ) );

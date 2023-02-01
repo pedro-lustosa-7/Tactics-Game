@@ -9,7 +9,7 @@ export const EngagementZone = function ( config = {} ) {
   EngagementZone.init( this );
 
   // Identificadores
-  var { owner } = config;
+  var { owner = null } = config;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( owner === null );

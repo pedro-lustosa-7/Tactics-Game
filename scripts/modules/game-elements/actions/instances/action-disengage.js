@@ -65,7 +65,7 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Validação padrão do custo de fluxo de ações
-      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return false;
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
       // Define alvo da ação como casa do jogador do acionante adjacente à zona de engajamento
       this.target = committer.slot.getAdjacentGridSlots( ( committer.deck ?? committer.summoner.deck ).owner.parity );

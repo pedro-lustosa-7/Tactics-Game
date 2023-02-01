@@ -331,6 +331,9 @@ defineProperties: {
       // Invalida ação caso magia alvo já esteja em uso
       if( targetSpell.isInUse ) return false;
 
+      // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
+      if( committer.slot.getController() != committerOwner ) return false;
+
       // Invalida ação caso acionante não possa mais pagar custo de mana atribuído para a canalização da magia
       if( !m.Spell.validateManaCost( targetSpell, committer, 'assigned' ) ) return false;
 
@@ -400,17 +403,18 @@ defineProperties: {
   ActionChannel.controlAvailability = function ( eventData = {} ) {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-channel' );
+        actionIndex = card.actions.findIndex( action => action.name == 'action-channel' ),
+        cardOwner = ( card.deck ?? card.summoner.deck ).owner;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( card.content.stats.combativeness.channeling );
-      m.oAssert( !eventCategory || eventCategory == 'card-activity' );
+      m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa
-    if( card.activity == 'active' ) {
+    // Para caso carta esteja ativa e em uma casa controlada por seu jogador
+    if( card.activity == 'active' && card.slot.getController() == cardOwner ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionChannel( { committer: card } ) );
     }
@@ -419,6 +423,27 @@ defineProperties: {
       // Remove ação, caso ela exista no arranjo de ações da carta
       if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
     }
+  }
+
+  // Realiza verificações de disponibilidade de ação para suas cartas alvo
+  ActionChannel.checkAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: slot, eventCategory } = eventData,
+        targetCards = slot.cards.filter(
+          card => card.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == this.controlAvailability )
+        );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'field-slot-card-change' );
+      m.oAssert( slot instanceof m.EngagementZone );
+    }
+
+    // Apenas executa função caso período atual seja o do combate
+    if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return;
+
+    // Realiza o controle da ação para as cartas que a podem acionar
+    for( let card of targetCards ) this.controlAvailability( { eventTarget: card } );
   }
 }
 

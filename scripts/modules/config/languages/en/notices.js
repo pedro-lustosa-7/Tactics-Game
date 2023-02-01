@@ -40,7 +40,7 @@ import * as m from '../../../../modules.js';
         return 'Select the target embedded item.';
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
-      case 'confirm-free-attack-at-melee-attacker': {
+      case 'confirm-free-attack-at-attacker': {
         // Identificadores
         let attackerName = config.attacker.content.designation.full,
             defenderName = config.defender.content.designation.full,

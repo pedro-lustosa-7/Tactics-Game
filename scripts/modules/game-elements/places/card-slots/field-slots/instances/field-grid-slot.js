@@ -66,6 +66,12 @@ defineProperties: {
       for( let engagementZone of field.divider.slots )
         if( engagementZone.name.slice( -1 ) == slotNumber ) return engagementZone;
     }
+
+    /// Retorna jogador que controla casa
+    slot.getController = function () {
+      // Retorna dono da casa
+      return this.owner;
+    }
   }
 }
 

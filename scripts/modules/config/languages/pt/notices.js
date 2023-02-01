@@ -40,7 +40,7 @@ import * as m from '../../../../modules.js';
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
-      case 'confirm-free-attack-at-melee-attacker': {
+      case 'confirm-free-attack-at-attacker': {
         // Identificadores
         let attackerName = config.attacker.content.designation.full,
             defenderName = config.defender.content.designation.full,

@@ -2171,7 +2171,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Skittering Retreat',
             description:
-              'In combats, each goblin creature in their player\'s control zone gains the "retreat" action.'
+              'In combats, each goblin creature in their player\'s control zone gains the "retreat" action, while having a flow cost equal to 2.'
           };
         case 'slow-pace':
           return {

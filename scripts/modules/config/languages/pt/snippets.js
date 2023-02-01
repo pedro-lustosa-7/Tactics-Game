@@ -68,6 +68,8 @@ import * as m from '../../../../modules.js';
           return `Engajando em ${ action.target.name }` + finishmentText;
         case 'action-disengage':
           return `Desengajando para ${ action.target.name.replace( /^.+-/, '' ) }` + finishmentText;
+        case 'action-retreat':
+          return 'Recuando' + finishmentText;
         case 'action-channel': {
           // Identificadores
           let [ spell, spellTarget ] = [ action.target, action.target.target ];
