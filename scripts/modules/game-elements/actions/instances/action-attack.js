@@ -96,12 +96,10 @@ defineProperties: {
         if( attackScope != 'M' ) break preventActions;
 
         // Identificadores
-        let targetConstructors = [ m.ActionAttack, m.ActionEngage, m.ActionDisengage, m.ActionChannel, m.ActionSustain, m.ActionRetreat ],
-            defenderAction = m.GameAction.currents.find( action => action.committer == defender ),
-            isMeleeAttack = defenderAction instanceof m.ActionAttack && defenderAction.attack.maneuver.range.startsWith( 'M' );
+        let defenderAction = m.GameAction.currents.find( action => action.committer == defender && action.flowCost );
 
-        // Não executa bloco caso defensor não esteja acionando ações pertinentes
-        if( isMeleeAttack || !targetConstructors.some( constructor => defenderAction instanceof constructor ) ) break preventActions;
+        // Não executa bloco caso defensor não esteja acionando uma ação com custo de fluxo
+        if( !defenderAction ) break preventActions;
 
         // Impedi ação do defensor
         defenderAction.complete( 'prevent' );

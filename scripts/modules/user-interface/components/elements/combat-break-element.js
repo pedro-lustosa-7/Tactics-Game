@@ -536,7 +536,7 @@ defineProperties: {
     /// Rodapé da parada de combate
     component.footer = new PIXI.Container();
 
-    /// Retorna modificadores estáticos de ataque ou defesa da parada
+    /// Retorna modificadores de ataque ou defesa da parada
     component.getCombatModifiers = function ( being ) {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ 'attacker', 'defender' ].some( key => this[ key ] == being ) );

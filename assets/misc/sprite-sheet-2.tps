@@ -4,7 +4,7 @@
         <key>fileFormatVersion</key>
         <int>6</int>
         <key>texturePackerVersion</key>
-        <string>7.0.0</string>
+        <string>7.0.1</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -173,6 +173,7 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
+            <key type="filename">../images/source/cards/dwarves/commander-the-magnate.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-crossbowman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-maceman.png</key>
@@ -266,6 +267,7 @@
                     <filename>../images/source/cards/dwarves/dwarf-regular-crossbowman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-rookie-crossbowman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-crossbowman.png</filename>
+                    <filename>../images/source/cards/dwarves/commander-the-magnate.png</filename>
                 </array>
             </struct>
         </map>

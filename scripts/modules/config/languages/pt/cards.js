@@ -69,7 +69,7 @@ import * as m from '../../../../modules.js';
                   'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
                 effects:
                   'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.',
+                  'Paradas de combate ofensivas tuas têm um modificador de ataque igual à diferença entre os pontos de destino atuais teus e do oponente.',
                 creaturesConstraint:
                   'Sem criaturas de ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' outras que ' +
                   m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
@@ -682,7 +682,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fáceis de produzir e fáceis de usar, poucos são os exércitos que não fazem de lanças sua arma branca principal.',
                 effects:
-                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo.'
               };
             case 'ranseur':
               return {
@@ -714,7 +714,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Com o devido impulso, esta lança abre caminho até o corpo de inimigos protegidos mesmo por armaduras pesadas.',
                 effects:
-                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo.'
               };
             case 'buckler':
               return {
@@ -1562,7 +1562,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os companheiros daquele guerreiro sabiam que não era uma boa ideia lutar ao seu lado. Os inimigos que ele enfrentou descobriram o motivo, que os chocou.',
                 effects:
-                  'Em paradas de combate próximo com alvo lançadas por ataques de alcance inferior a M5, após a atribuição de seus pontos de ataque seu outro participante sofre 1 ataque de 1 ponto e dano de choque igual aos pontos de ataque da parada menos 2.\n\n' +
+                  'Em paradas de combate próximo com alvo iniciadas por ataques de alcance inferior a M5, após a atribuição de seus pontos de ataque seu outro participante sofre 1 ataque de 1 ponto e dano de choque igual aos pontos de ataque da parada menos 2.\n\n' +
                   'Caso o dano desta magia atordoe seu alvo, a parada de combate é concluída e: se o alvo desta magia tiver a iniciado, o ataque é impedido; do contrário, todos os pontos de ataque são infligidos.'
               };
             case 'thunder-strike':
@@ -2013,7 +2013,7 @@ import * as m from '../../../../modules.js';
                   'Mostra teu castelo aos justos que encontrar, pois vazio ele não te protegerá dos vis.',
                 effects:
                   '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 2 por parada de combate iniciada pelo oponente, até ser igual a 4.'
               };
             case 'the-prison':
               return {
@@ -2050,7 +2050,7 @@ import * as m from '../../../../modules.js';
                   'Na paz encontramos tempo para preparar novas operações de guerra.',
                 effects:
                   'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e o mana em casas; volta ao estado inicial as estatísticas e equipamentos embutidos de cartas suspensas. ' +
-                  'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
+                  'Então, em ordem inicia: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
               };
             case 'the-lure':

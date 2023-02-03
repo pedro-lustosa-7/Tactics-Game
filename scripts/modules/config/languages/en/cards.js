@@ -69,7 +69,7 @@ import * as m from '../../../../modules.js';
                   'He then managed to enlist neighboring tribes for a march into civilized lands, under an army dubbed The Great Horde.',
                 effects:
                   'For each opponent\'s humanoid you remove, you gain 1 fate point: intransitive, if that humanoid is an orc, goblin, or ogre; transitive, otherwise.\n\n' +
-                  'Your offensive combat breaks have a static attack modifier equal to the difference between your and the opponent\'s current fate points.',
+                  'Your offensive combat breaks have an attack modifier equal to the difference between your and the opponent\'s current fate points.',
                 creaturesConstraint:
                   'No ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' creatures other than ' +
                   m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
@@ -682,7 +682,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Easy to produce and easy to use, few are the armies that do not make spears their main melee weapon.',
                 effects:
-                  'Its "throw" attack withdraws this weapon if it does not remove its target, or if the owner\'s card slot is controlled by the opponent.'
+                  'Its "throw" attack withdraws this weapon if it does not remove its target.'
               };
             case 'ranseur':
               return {
@@ -714,7 +714,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'If thrust properly, this spear makes its way into the body of enemies protected even by heavy armor.',
                 effects:
-                  'Its "throw" attack withdraws this weapon if it does not remove its target, or if the owner\'s card slot is controlled by the opponent.'
+                  'Its "throw" attack withdraws this weapon if it does not remove its target.'
               };
             case 'buckler':
               return {
