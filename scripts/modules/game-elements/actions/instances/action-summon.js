@@ -13,7 +13,7 @@ export const ActionSummon = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( committer instanceof m.Being );
+    m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
   }
@@ -228,12 +228,12 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-summon' ),
-        isVothe = Boolean( card.content.stats?.combativeness?.channeling?.paths.voth.skill ),
+        isVothe = Boolean( card.content.stats.combativeness.channeling?.paths.voth.skill ),
         isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( card instanceof m.Being );
+      m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
       m.oAssert( !eventCategory || [ 'card-activity', 'card-use' ].includes( eventCategory ) );
     }

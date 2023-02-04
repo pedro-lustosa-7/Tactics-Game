@@ -542,8 +542,9 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( [ 'attacker', 'defender' ].some( key => this[ key ] == being ) );
 
       // Identificadores
-      var { maneuver, maneuverSource } = being == this.attacker ? this.attack : ( this.defense ?? {} ),
-          modifierDices = this.body.sections[ being == this.attacker ? 'attackModifiers' : 'defenseModifiers' ]?.body.pointsDisplayer.dices,
+      var { attacker, defender } = this,
+          { maneuver, maneuverSource } = being == attacker ? this.attack : ( this.defense ?? {} ),
+          modifierDices = this.body.sections[ being == attacker ? 'attackModifiers' : 'defenseModifiers' ]?.body.pointsDisplayer.dices,
           beingManeuvers = being.content.stats.effectivity.maneuvers,
           maneuverRank = [ 'primary', 'secondary' ].find( rank => beingManeuvers[ rank ] == maneuverSource ),
           modifiers = {};
@@ -568,7 +569,14 @@ defineProperties: {
 
       // Caso manobra seja um ataque distante, captura penalidade de alcance efetivo
       if( maneuver?.range?.startsWith( 'R' ) )
-        modifiers.effectiveRange = Number( m.GameAction.validateRange( this.attacker.slot, this.defender.slot, maneuver.range ).replace( /\D/, '' ) ) * -1;
+        modifiers.effectiveRange = Number( ( function () {
+          // Caso defensor seja um ente astral acionando uma ação que mire o atacante, retorna sempre 'R0'
+          if( defender instanceof m.AstralBeing && m.GameAction.currents.some( action => action.committer == defender && action.target == attacker ) )
+            return 'R0';
+
+          // Do contrário, retorna alcance esperado
+          return m.GameAction.validateRange( attacker.slot, defender.slot, maneuver.range );
+        } )().replace( /\D/, '' ) ) * -1;
 
       // Caso manobra seja 'Esquivar' e ela esteja sendo usada contra ataque 'Arremessar', captura penalidade atribuída por 'Arremessar'
       if( maneuver instanceof m.ManeuverDodge && this.attack.maneuver instanceof m.ManeuverThrow )
@@ -581,7 +589,7 @@ defineProperties: {
       modifiers.final = Object.values( modifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 );
 
       // Adiciona informação sobre se modificadores são relativos à ataque ou defesa
-      modifiers.type = being == this.attacker ? 'attack' : 'defense';
+      modifiers.type = being == attacker ? 'attack' : 'defense';
 
       // Retorna modificadores da manobra
       return modifiers;

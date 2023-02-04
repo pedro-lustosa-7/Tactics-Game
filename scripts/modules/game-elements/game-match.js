@@ -674,6 +674,9 @@ defineProperties: {
 
           // Controle de 'convocar'
           summonControl: {
+            // Caso carta alvo não seja um humanoide, encerra bloco
+            if( !( card instanceof m.Humanoid ) ) break summonControl;
+
             // Executa controle da ação 'Convocar'
             m.ActionSummon.controlAvailability( { eventTarget: card } );
 
@@ -814,37 +817,6 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
           }
 
-          // Controle de 'convocar'
-          summonControl: {
-            // Executa controle da ação 'Convocar'
-            m.ActionSummon.controlAvailability( { eventTarget: card } );
-
-            // Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
-
-            /// De mudança de atividade
-            m.events.cardActivityEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
-
-            /// De mudança de uso
-            m.events.cardUseEnd.useInOut.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
-          }
-
-          // Controle de 'absorver'
-          absorbControl: {
-            // Executa controle da ação 'Absorver'
-            m.ActionAbsorb.controlAvailability( { eventTarget: card } );
-
-            // Adiciona eventos para o controle da disponibilidade de ação 'Absorver'
-
-            /// De mudança de atividade
-            m.events.cardActivityEnd.any.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
-
-            /// De mudança de uso
-            m.events.cardUseEnd.useInOut.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
-
-            /// De entrada em casa do campo
-            m.events.fieldSlotCardChangeEnd.enter.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
-          }
-
           // Encerra definição de ações para não humanoides
           if( !( card instanceof m.Humanoid ) ) continue;
 
@@ -890,6 +862,37 @@ defineProperties: {
 
             // Adiciona evento para o controle da disponibilidade de ação 'Transferir'
             m.events.cardContentEnd.item.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
+          }
+
+          // Controle de 'convocar'
+          summonControl: {
+            // Executa controle da ação 'Convocar'
+            m.ActionSummon.controlAvailability( { eventTarget: card } );
+
+            // Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
+
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+
+            /// De mudança de uso
+            m.events.cardUseEnd.useInOut.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+          }
+
+          // Controle de 'absorver'
+          absorbControl: {
+            // Executa controle da ação 'Absorver'
+            m.ActionAbsorb.controlAvailability( { eventTarget: card } );
+
+            // Adiciona eventos para o controle da disponibilidade de ação 'Absorver'
+
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
+
+            /// De mudança de uso
+            m.events.cardUseEnd.useInOut.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
+
+            /// De entrada em casa do campo
+            m.events.fieldSlotCardChangeEnd.enter.add( card, m.ActionAbsorb.controlAvailability, { context: m.ActionAbsorb } );
           }
         }
       }
@@ -1167,8 +1170,11 @@ defineProperties: {
 
         // Controle de 'expelir'
         expelControl: {
+          // Caso ente alvo não seja um humanoide, encerra bloco
+          if( !( being instanceof m.Humanoid ) ) break expelControl;
+
           // Caso ente alvo não seja um metothe, encerra bloco
-          if( !being.content.stats?.combativeness?.channeling?.paths.metoth.skill ) break expelControl;
+          if( !being.content.stats.combativeness.channeling?.paths.metoth.skill ) break expelControl;
 
           // Executa controle de 'Expelir'
           m.ActionExpel.controlAvailability( { eventTarget: being } );

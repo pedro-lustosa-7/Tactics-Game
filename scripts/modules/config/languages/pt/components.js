@@ -343,6 +343,13 @@ import * as m from '../../../../modules.js';
         frameData.traitCaption =
           `${ m.languages.keywords.getMisc( 'trait', { plural: true } ) } de ${ m.languages.keywords.getRace( cardTypeset.race, { plural: true } ) }`;
 
+        // Texto suspenso para ocupação de mãos
+        frameData.hands = {
+          primary: 'Mão hábil com ',
+          off: 'Mão inábil com ',
+          all: 'Ambas as mãos com '
+        };
+
         // Texto suspenso para valores do mana de sendas
         frameData.manaQuantity = {
           path: 'Mana da Senda', total: 'Mana Total'

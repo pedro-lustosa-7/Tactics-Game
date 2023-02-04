@@ -13,7 +13,7 @@ export const ActionExpel = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( committer instanceof m.Being );
+    m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( committer.content.stats.combativeness.channeling?.mana.current.metoth );
     m.oAssert( committer.slot.attachments.mana < committer.slot.maxAttachments.mana );
     m.oAssert( committer.activity == 'active' );
@@ -115,17 +115,18 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-expel' ),
-        cardMana = card.content.stats?.combativeness?.channeling?.mana;
+        cardMana = card.content.stats.combativeness.channeling?.mana,
+        isInFieldGrid = card.slot instanceof m.FieldGridSlot;
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( card instanceof m.Being );
+      m.oAssert( card instanceof m.Humanoid );
       m.oAssert( card.content.stats.combativeness.channeling?.paths.metoth.skill );
       m.oAssert( !eventCategory || [ 'card-activity', 'card-content', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa, tenha mana de Metoth disponível e sua casa ainda possa ser vinculada a pontos de mana
-    if( card.activity == 'active' && cardMana.current.metoth && card.slot.attachments.mana < card.slot.maxAttachments.mana ) {
+    // Para caso carta esteja ativa, esteja em uma grade do campo, tenha mana de Metoth disponível e sua casa ainda possa ser vinculada a pontos de mana
+    if( card.activity == 'active' && isInFieldGrid && cardMana.current.metoth && card.slot.attachments.mana < card.slot.maxAttachments.mana ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionExpel( { committer: card } ) );
     }

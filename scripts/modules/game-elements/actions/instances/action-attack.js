@@ -58,6 +58,7 @@ defineProperties: {
       var { committer, target: defender, attack } = this,
           attackScope = attack.maneuver.range.replace( /\d/g, '' ),
           attackExtension = attack.maneuver.range.replace( /\D/g, '' ),
+          isCancelableAttack = true,
           validDefenses = [],
           defense = null;
 
@@ -103,24 +104,36 @@ defineProperties: {
 
         // Impedi ação do defensor
         defenderAction.complete( 'prevent' );
+
+        // Indica que ataque não pode ser cancelado
+        isCancelableAttack = false;
       }
 
       // Verificação de possibilidade de ataque livre
       checkFreeAttack: {
-        // Não executa bloco caso escopo do ataque atual não seja o próximo
-        if( attackScope != 'M' ) break checkFreeAttack;
-
         // Não executa bloco caso defensor já esteja cometendo um ataque
         if( m.GameAction.currents.some( action => action.committer == defender && action instanceof m.ActionAttack ) ) break checkFreeAttack;
 
-        // Captura ataques livres válidos
+        // Identificadores
         let defenderManeuvers = defender.content.stats.effectivity.maneuvers,
             validRanks = [ 'primary', 'secondary' ].filter( rank => defenderManeuvers[ rank ].currentPoints ),
-            validAttacks = validRanks.flatMap( rank => defenderManeuvers[ rank ].attacks.filter( attack =>
-              attack.range.replace( /\d/g, '' ) == attackScope && attack.range.replace( /\D/g, '' ) > attackExtension
-            ).map( function ( attack ) {
-              return { maneuver: attack, maneuverSource: defenderManeuvers[ rank ] }
-            } ) );
+            validAttacks = [];
+
+        // Captura ataques livres válidos para ataques originais de escopo próximo
+        if( attackScope == 'M' )
+          validAttacks = validAttacks.concat( validRanks.flatMap( rank => defenderManeuvers[ rank ].attacks.filter( attack =>
+            attack.range.replace( /\d/g, '' ) == attackScope && attack.range.replace( /\D/g, '' ) > attackExtension
+          ).map( function ( attack ) {
+            return { maneuver: attack, maneuverSource: defenderManeuvers[ rank ] }
+          } ) ) )
+
+        // Captura ataques livres válidos para ataque 'Arrebatar'
+        else if( attack.maneuver instanceof m.ManeuverRapture )
+          validAttacks = validAttacks.concat( validRanks.flatMap( rank => defenderManeuvers[ rank ].attacks.filter( attack =>
+            attack instanceof m.ManeuverManaBolt
+          ).map( function ( attack ) {
+            return { maneuver: attack, maneuverSource: defenderManeuvers[ rank ] }
+          } ) ) );
 
         // Encerra bloco caso não haja ataques livres que defensor possa desferir
         if( !validAttacks.length ) break checkFreeAttack;
@@ -341,9 +354,9 @@ defineProperties: {
             name: 'combat-break',
             barText: m.languages.notices.getChoiceText( barTextNames[ i ] ),
             isStageChild: true,
-            isRemovable: i ? false : true,
-            removeHoverText: i ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-            removeAction: i ? null : cancelCombatBreak.bind( action )
+            isRemovable: i || !isCancelableAttack ? false : true,
+            removeHoverText: i || !isCancelableAttack ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+            removeAction: i || !isCancelableAttack ? null : cancelCombatBreak.bind( action )
           } );
 
           // Remove barra alvo

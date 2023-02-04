@@ -526,7 +526,27 @@ defineProperties: {
           cardDataSections.hands = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getMisc( 'hands' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: sourceCard.hands.available.toString() }
+            text: {
+              value: sourceCard.hands.available.toString(),
+              hoverText: ( function () {
+                // Identificadores
+                var hoverText = '',
+                    beingManeuvers = sourceCard.content.stats.effectivity.maneuvers,
+                    twoHandedItemRank = [ 'primary', 'secondary' ].find( rank => beingManeuvers[ rank ].source?.content.typeset.wielding == 'two-handed' );
+
+                // Caso exista um equipamento bimanual, retorna texto o indicando
+                if( twoHandedItemRank ) return frameTexts.hands.all + beingManeuvers[ twoHandedItemRank ].source.content.designation.title;
+
+                // Caso exista, acrescenta ao texto suspenso equipamento na mão hábil
+                if( beingManeuvers.primary.source ) hoverText += frameTexts.hands.primary + beingManeuvers.primary.source.content.designation.title;
+
+                // Caso exista, acrescenta ao texto suspenso equipamento na mão inábil
+                if( beingManeuvers.secondary.source ) hoverText += '\n' + frameTexts.hands.off + beingManeuvers.secondary.source.content.designation.title;
+
+                // Retorna texto suspenso
+                return hoverText.trimStart();
+              } )()
+            }
           } )
         );
 

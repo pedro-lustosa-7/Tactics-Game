@@ -13,7 +13,7 @@ export const ActionAbsorb = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( committer instanceof m.Being );
+    m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
   }
@@ -154,7 +154,7 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( card instanceof m.Being );
+      m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
       m.oAssert( !eventCategory || [ 'card-activity', 'card-use', 'field-slot-card-change' ].includes( eventCategory ) );
     }
