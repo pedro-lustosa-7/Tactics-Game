@@ -34,8 +34,8 @@ export const Weapon = function ( config = {} ) {
     for( let maneuvers of [ attacks, defenses ] ) {
       // Itera por manobras
       for( let maneuver of maneuvers ) {
-        // Adiciona à recuperação modificador de obra-prima
-        maneuver.recovery += masterpieceModifier;
+        // Adiciona à recuperação modificador de obra-prima, quando resultado não ultrapassar 5
+        maneuver.recovery = Math.min( maneuver.recovery + masterpieceModifier, 5 );
 
         // Filtra defesas
         if( maneuver instanceof m.DefensiveManeuver ) continue;

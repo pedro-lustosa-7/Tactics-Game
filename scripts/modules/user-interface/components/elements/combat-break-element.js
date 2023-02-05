@@ -552,6 +552,9 @@ defineProperties: {
       // Captura modificador da manobra, quando existente
       modifiers.maneuver = maneuver?.modifier ?? 0;
 
+      // Captura bônus de recuperação, quando existente
+      modifiers.recoveryBonus = maneuverSource?.recoveryBonus ?? 0;
+
       // Penalidades relativas à empunhadura
       wieldingPenalties: {
         // Não executa bloco caso manobra alvo não provenha de uma arma
@@ -585,8 +588,11 @@ defineProperties: {
       // Caso dados existam, captura modificador de agilidade
       if( modifierDices ) modifiers.agility = modifierDices.filter( dieContainer => dieContainer.icon.name == 'agility' ).length;
 
+      // Trata modificadores para que estejam dentro de suas delimitações mínima e máxima
+      for( let modifier in modifiers ) modifiers[ modifier ] = Math.max( -5, Math.min( 5, modifiers[ modifier ] ) );
+
       // Calcula e captura modificador final
-      modifiers.final = Object.values( modifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 );
+      modifiers.final = Math.max( -10, Math.min( 10, Object.values( modifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 ) ) );
 
       // Adiciona informação sobre se modificadores são relativos à ataque ou defesa
       modifiers.type = being == attacker ? 'attack' : 'defense';

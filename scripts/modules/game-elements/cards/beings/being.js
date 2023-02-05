@@ -419,7 +419,7 @@ defineProperties: {
     /// Natural
     maneuvers.natural = {};
 
-    /// Altera conteúdo de fonte de manobras alvo
+    /// Altera origem de fonte de manobras alvo
     maneuvers.change = function ( rank, source ) {
       // Identificadores
       var beingFighting = being.content.stats.combativeness.fighting,
@@ -436,13 +436,16 @@ defineProperties: {
       // Adiciona manobras à fonte de manobras alvo
       for( let property of [ 'attacks', 'defenses' ] ) this[ rank ][ property ] = sourceManeuvers[ property ] ?? [];
 
-      // Captura fonte das manobras adicionadas
+      // Captura nova origem da fonte de manobras
       this[ rank ].source = source == 'natural' ? null : source;
 
       // Define pontos atuais da fonte de manobras
       this[ rank ].currentPoints =
         weaponName == 'mana-bolt' ? Math.max( 0, Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth - this[ rank ].spentPoints ) ) :
         weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
+
+      // Zera bônus de recuperação
+      this[ rank ].recoveryBonus = 0;
 
       // Retorna manobras
       return this;
@@ -487,11 +490,11 @@ defineProperties: {
       // Remove manobras da fonte de manobras alvo
       for( let property of [ 'attacks', 'defenses' ] ) this[ rank ][ property ] = [];
 
-      // Nulifica fonte das manobras
+      // Nulifica origem da fonte de manobras alvo
       this[ rank ].source = null;
 
-      // Zera pontos atuais da fonte de manobras
-      this[ rank ].currentPoints = 0;
+      // Zera pontos atuais e bônus de recuperação da fonte de manobras alvo
+      for( let property of [ 'currentPoints', 'recoveryBonus' ] ) this[ rank ][ property ] = 0;
 
       // Retorna manobras
       return this;
@@ -502,7 +505,7 @@ defineProperties: {
       // Identificadores
       var beingFighting = being.content.stats.combativeness.fighting;
 
-      // Sinaliza início da mudança de pontos de manobra
+      // Sinaliza início da mudança de pontos de fonte de manobras
       if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'setPoints' } );
 
       // Itera por fontes de manobras
@@ -511,47 +514,54 @@ defineProperties: {
         let sourceRole = this[ rank ].source?.content.typeset.role?.name,
             firstAttack = this[ rank ].attacks[ 0 ];
 
-        // Define pontos de manobras atuais
+        // Define pontos atuais da fonte de manobras alvo
         this[ rank ].currentPoints =
           firstAttack?.name == 'maneuver-mana-bolt' ? Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth ) :
           firstAttack ? beingFighting.weapons[ sourceRole ?? firstAttack.name.replace(  /^maneuver-/, ''  ) ].skill : 0;
 
-        // Define pontos de manobras gastos
-        this[ rank ].spentPoints = 0;
+        // Zera pontos gastos e bônus de recuperação da fonte de manobras alvo
+        for( let property of [ 'spentPoints', 'recoveryBonus' ] ) this[ rank ][ property ] = 0;
       }
 
-      // Sinaliza fim da mudança de pontos de manobra
+      // Sinaliza fim da mudança de pontos de fonte de manobras
       if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'setPoints' } );
 
       // Retorna manobras
       return this;
     }
 
-    /// Reduz pontos da fonte de manobras alvo
-    maneuvers.reducePoints = function ( maneuverSource, number ) {
+    /// Gasta pontos com a manobra alvo
+    maneuvers.spendPoints = function ( maneuver, number ) {
+      // Identificadores
+      var maneuverSource = [ this.primary, this.secondary ].find( source => [ ...source.attacks, ...source.defenses ].includes( maneuver ) );
+
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ 'primary', 'secondary' ].some( rank => this[ rank ] == maneuverSource ) );
+        m.oAssert( maneuver instanceof m.GameManeuver );
+        m.oAssert( maneuverSource );
         m.oAssert( Number.isInteger( number ) && number >= 0 );
       }
 
-      // Ajusta pontos a serem reduzidos para que não sejam maiores que pontos atuais da fonte de manobras passada
+      // Ajusta pontos a serem gastos para que não sejam maiores que pontos atuais da fonte de manobras passada
       number = Math.min( number, maneuverSource.currentPoints );
 
-      // Apenas executa função caso haja pontos a serem reduzidos
+      // Apenas executa função caso haja pontos a serem gastos
       if( !number ) return this;
 
       // Sinaliza início da mudança de pontos de manobra
-      if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'reducePoints' } );
+      if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'spendPoints' } );
 
-      // Diminui pontos da fonte de manobras passada
+      // Diminui pontos disponíveis da fonte de manobras passada
       maneuverSource.currentPoints -= number;
 
       // Adiciona pontos diminuídos aos gastos com a fonte de manobras passada
       maneuverSource.spentPoints += number;
 
+      // Define bônus de recuperação da fonte de manobras como igual ao menor valor entre recuperação da manobra passada e pontos gastos
+      maneuverSource.recoveryBonus = Math.min( maneuver.recovery, number );
+
       // Sinaliza fim da mudança de pontos de manobra
-      if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'reducePoints' } );
+      if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'spendPoints' } );
 
       // Retorna manobras
       return this;
@@ -574,6 +584,9 @@ defineProperties: {
 
     /// Pontos gastos
     primaryManeuvers.spentPoints = 0;
+
+    /// Bônus de recuperação
+    primaryManeuvers.recoveryBonus = 0;
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.secondary'
     Object.oAssignByCopy( maneuvers.secondary, maneuvers.primary );

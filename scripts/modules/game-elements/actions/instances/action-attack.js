@@ -15,8 +15,9 @@ export const ActionAttack = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.Being );
-    m.oAssert( [ 'primary', 'secondary' ].some( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ) );
     m.oAssert( committer.activity == 'active' );
+    m.oAssert( !isFree || committer.readiness.status != 'occupied' );
+    m.oAssert( [ 'primary', 'secondary' ].some( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ) );
   }
 
   // Configurações pré-superconstrutor
@@ -111,6 +112,9 @@ defineProperties: {
 
       // Verificação de possibilidade de ataque livre
       checkFreeAttack: {
+        // Não executa bloco caso defensor esteja ocupado
+        if( defender.readiness.status == 'occupied' ) break checkFreeAttack;
+
         // Não executa bloco caso defensor já esteja cometendo um ataque
         if( m.GameAction.currents.some( action => action.committer == defender && action instanceof m.ActionAttack ) ) break checkFreeAttack;
 
@@ -372,12 +376,12 @@ defineProperties: {
           if( [ m.ManeuverRapture, m.ManeuverRepress ].some( constructor => attack.maneuver instanceof constructor ) ) break assignedPointsReduction;
 
           // Reduz pontos de ataque atribuídos dos pontos da fonte de manobras do atacante
-          attackerManeuvers.reducePoints( attack.maneuverSource, assignedPoints.attack );
+          attackerManeuvers.spendPoints( attack.maneuver, assignedPoints.attack );
 
           // Caso exista uma defesa, reduz pontos de defesa atribuídos dos pontos da fonte de manobras do defensor, ou de sua agilidade
           if( defense )
             defense.maneuver instanceof m.ManeuverDodge ?
-              defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.reducePoints( defense.maneuverSource, assignedPoints.defense );
+              defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.spendPoints( defense.maneuver, assignedPoints.defense );
 
           // Reduz pontos de agilidade usados nos modificadores de ataque, se aplicável
           if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );

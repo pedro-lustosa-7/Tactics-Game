@@ -159,6 +159,9 @@ import * as m from '../../../../modules.js';
           // Adiciona modificador da manobra, se existente
           if( modifiers.maneuver ) hoverText += `\n  ${ modifiers.maneuver } do modificador da manobra`;
 
+          // Adiciona modificador de recuperação, se existente
+          if( modifiers.recoveryBonus ) hoverText += `\n  ${ modifiers.recoveryBonus } da recuperação`;
+
           // Adiciona modificador da mão inábil, se existente
           if( modifiers.offHandWeapon ) hoverText += `\n  ${ modifiers.offHandWeapon } da mão inábil`;
 

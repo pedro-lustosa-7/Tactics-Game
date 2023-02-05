@@ -182,6 +182,8 @@ defineProperties: {
       var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
           humanoidItems = Object.fromEntries( [ 'primary', 'secondary' ].map( rank => [ rank, humanoidManeuvers[ rank ].source ] ) ),
           preferredRank = item instanceof m.Weapon ? 'primary' : 'secondary',
+          unpreferredRank = preferredRank == 'primary' ? 'secondary' : 'primary',
+          recoveryBonusToKeep = humanoidManeuvers[ unpreferredRank ].recoveryBonus,
           { wielding } = item.content.typeset,
           wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1;
 
@@ -207,9 +209,14 @@ defineProperties: {
       // Ajusta categoria passada para a preferencial do equipamento caso não haja nenhum equipamento lá
       if( !humanoidManeuvers[ preferredRank ].source ) rank = preferredRank;
 
-      // Reajusta posição de equipamento ainda usado por humanoide para que ele não seja sobrescrito pelo novo
-      if( rank == preferredRank && humanoidManeuvers[ rank ].source )
-        humanoidManeuvers.change( rank == 'primary' ? 'secondary' : 'primary', humanoidManeuvers[ rank ].source );
+      // Para caso ajustes ao liberar as mãos tenham levado um equipamento para a fonte de manobras alvo
+      if( rank == preferredRank && humanoidManeuvers[ rank ].source ) {
+        // Reajusta posição de equipamento na fonte de manobras alvo para que ele não seja sobrescrito pelo novo
+        humanoidManeuvers.change( unpreferredRank, humanoidManeuvers[ rank ].source );
+
+        // Restaura bônus de recuperação do equipamento, quando existente
+        humanoidManeuvers[ unpreferredRank ].recoveryBonus = recoveryBonusToKeep;
+      }
 
       // Altera fonte de manobras alvo para que contenha manobras do equipamento passado
       humanoidManeuvers.change( rank, item );
@@ -242,6 +249,9 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => item instanceof constructor ) );
+
+      // Não executa função caso equipamento não esteja em nenhuma fonte de manobras
+      if( !rank ) return false;
 
       // Sinaliza início da mudança de fonte de manobras
       m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
@@ -297,13 +307,6 @@ defineProperties: {
             // Atribui à fonte de manobras secundária manobras naturais, ou nada, se elas tiverem acabado
             humanoidManeuvers.change( 'secondary', 'natural' );
           }
-
-          // Encerra operação
-          break;
-        // Para caso equipamento não esteja em nenhuma fonte de manobras
-        default:
-          // Encerra função
-          return false;
       }
 
       // Atualiza mãos disponíveis de humanoide
