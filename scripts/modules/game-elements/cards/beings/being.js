@@ -433,6 +433,12 @@ defineProperties: {
         m.oAssert( source == 'natural' || [ m.Weapon, m.Implement ].some( constructor => source instanceof constructor ) );
       }
 
+      // Não executa função caso manobra natural alvo seja a mesma na fonte de manobras alvo
+      if( source == 'natural' && this[ rank ].attacks[ 0 ] == sourceManeuvers.attacks[ 0 ] ) return this;
+
+      // Não executa função caso equipamento alvo seja o mesmo na fonte de manobras alvo
+      if( source != 'natural' && this[ rank ].source == source ) return this;
+
       // Adiciona manobras à fonte de manobras alvo
       for( let property of [ 'attacks', 'defenses' ] ) this[ rank ][ property ] = sourceManeuvers[ property ] ?? [];
 
