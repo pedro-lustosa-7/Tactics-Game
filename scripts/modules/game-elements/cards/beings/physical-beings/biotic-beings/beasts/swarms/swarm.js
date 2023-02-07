@@ -27,9 +27,6 @@ defineProperties: {
     /// Nome
     swarm.name = 'swarm';
 
-    /// Indica se ente está levitado
-    swarm.isLevitated = true;
-
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = swarm.maxAttachments;
 

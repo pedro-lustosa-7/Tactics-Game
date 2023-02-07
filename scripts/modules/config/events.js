@@ -86,6 +86,12 @@ defineProperties: {
   // Para fim de mudanças em ações
   events.actionChangeEnd = {};
 
+  // Para início de mudanças em condições
+  events.conditionChangeStart = {};
+
+  // Para fim de mudanças em condições
+  events.conditionChangeEnd = {};
+
   // Métodos não configuráveis de 'events'
   Object.defineProperties( events, {
     // Adiciona evento
@@ -2654,6 +2660,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'conditionChangeStart'
+  conditionChangeStart: {
+    // Identificadores
+    let conditionChangeStart = events.conditionChangeStart;
+
+    // Qualquer mudança de condição
+    conditionChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-any', target, handler, config )
+    };
+
+    // Aplicação de condição
+    conditionChangeStart.apply = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-apply', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-apply', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-start-apply', 'condition-change-start-any' );
+      }
+    };
+
+    // Remoção de condição
+    conditionChangeStart.drop = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-drop', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-drop', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-start-drop', 'condition-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'conditionChangeEnd'
+  conditionChangeEnd: {
+    // Identificadores
+    let conditionChangeEnd = events.conditionChangeEnd;
+
+    // Qualquer mudança de condição
+    conditionChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-any', target, handler, config )
+    };
+
+    // Aplicação de condição
+    conditionChangeEnd.apply = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-apply', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-apply', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-end-apply', 'condition-change-end-any' );
+      }
+    };
+
+    // Remoção de condição
+    conditionChangeEnd.drop = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-drop', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-drop', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-end-drop', 'condition-change-end-any' );
       }
     };
   }

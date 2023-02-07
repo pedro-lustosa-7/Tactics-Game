@@ -210,6 +210,9 @@ defineProperties: {
 
       // Define defesas válidas
       setValidDefenses: {
+        // Não executa bloco caso defensor esteja indefeso
+        if( defender.conditions.some( condition => condition instanceof m.ConditionIncapacited ) ) break setValidDefenses;
+
         // Identificadores
         let defenderManeuvers = defender.content.stats.effectivity.maneuvers;
 

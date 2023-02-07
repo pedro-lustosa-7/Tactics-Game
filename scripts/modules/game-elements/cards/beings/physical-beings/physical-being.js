@@ -28,11 +28,6 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( physicalBeing instanceof PhysicalBeing );
 
-    // Atribuição de propriedades iniciais
-
-    /// Indica se ente está levitado
-    physicalBeing.isLevitated = false;
-
     // Atribuição de propriedades de 'content.typeset'
     let typeset = physicalBeing.content.typeset;
 

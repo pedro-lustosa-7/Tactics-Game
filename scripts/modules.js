@@ -644,6 +644,11 @@ export { DamageShock } from './modules/game-elements/damages/instances/damage-sh
 export { DamageMana } from './modules/game-elements/damages/instances/damage-mana.js';
 export { DamageEther } from './modules/game-elements/damages/instances/damage-ether.js';
 
+//// Condições
+export { GameCondition } from './modules/game-elements/conditions/game-condition.js';
+export { BinaryCondition } from './modules/game-elements/conditions/binary-conditions/binary-condition.js';
+export { GradualCondition } from './modules/game-elements/conditions/gradual-conditions/gradual-condition.js';
+
 //// Misturas
 
 ///// Estatísticas de cartas

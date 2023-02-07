@@ -104,6 +104,9 @@ defineProperties: {
     /// Nome do texto suspenso sobre estado atual do preparo do ente
     being.hoverTextName = 'being-readiness-hover-text';
 
+    /// Condições
+    being.conditions = [];
+
     /// Ativa ente
     being.activate = function ( slotName ) {
       // Identificadores
@@ -207,6 +210,9 @@ defineProperties: {
       var beingAttributes = this.content.stats.attributes,
           beingManeuvers = this.content.stats.effectivity.maneuvers,
           beingItems = being.getAllCardAttachments().filter( attachment => attachment instanceof m.Item );
+
+      // Remoção das condições do ente
+      while( this.conditions.length ) this.conditions[ 0 ].drop();
 
       // Redefinição dos atributos
       beingAttributes.reset( ...Object.keys( beingAttributes.current ).filter( attribute => ![ 'health', 'energy' ].includes( attribute ) ) );
@@ -664,6 +670,11 @@ defineProperties: {
 
       // Retorna ente
       return being;
+    }
+
+    /// Atualiza estado de preparo do ente segundo convenções do combate
+    readiness.update = function () {
+
     }
   }
 

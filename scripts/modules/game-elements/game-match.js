@@ -292,7 +292,7 @@ defineProperties: {
             [ moveParityIndex, currentParityIndex ] = [ moveSegment.children.indexOf( moveParity ), moveSegment.children.indexOf( matchFlow.parity ) ];
 
         // Gera jogada para a ficha, e a adiciona ao palco do fluxo atual
-        new m.FlowMove( { parent: moveParity, source: token } ).add();
+        let move = new m.FlowMove( { parent: moveParity, source: token } ).add();
 
         // Para caso segmento de preparo da ficha já tenha se passado ou seja o atual
         if( moveSegmentIndex < currentSegmentIndex || moveSegmentIndex == currentSegmentIndex && moveParityIndex <= currentParityIndex ) {

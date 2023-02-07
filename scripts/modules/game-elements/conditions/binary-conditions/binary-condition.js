@@ -1,0 +1,28 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const BinaryCondition = function ( config = {} ) {
+  // Superconstrutor
+  m.GameCondition.call( this, config );
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Iniciação de propriedades
+  BinaryCondition.init = function ( condition ) {
+    // Chama 'init' ascendente
+    m.GameCondition.init( condition );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( condition instanceof BinaryCondition );
+  }
+}
+
+/// Propriedades do protótipo
+BinaryCondition.prototype = Object.create( m.GameCondition.prototype, {
+  // Construtor
+  constructor: { value: BinaryCondition }
+} );
