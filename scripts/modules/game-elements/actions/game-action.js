@@ -98,8 +98,7 @@ defineProperties: {
     /// Aciona ação
     action.commit = function () {
       // Identificadores
-      var gameMatch = m.GameMatch.current,
-          matchFlow = gameMatch.flow,
+      var matchFlow = m.GameMatch.current.flow,
           isCombatPeriod = matchFlow.period instanceof m.CombatPeriod,
           { committer, target } = this;
 
@@ -137,8 +136,8 @@ defineProperties: {
         // Altera disponibilidade do acionante para ocupado
         committer.readiness.change( 'occupied' );
 
-        // Adiciona evento para progredir ação
-        m.events.flowChangeEnd.parity.add( gameMatch, this.progress, { context: this } );
+        // Programa progressão da ação na próxima paridade do jogador alvo, quando aplicável
+        this.programProgress();
       }
 
       // Caso ação não atenda condição acima, conclui-a imediatamente
@@ -155,19 +154,28 @@ defineProperties: {
       return this;
     }
 
+    /// Progama progressão da ação em períodos do combate
+    action.programProgress = function () {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          playerParities = matchFlow.period.getPlayerParities( ( this.committer.deck ?? this.committer.summoner.deck ).owner ),
+          nextParity = playerParities[ playerParities.indexOf( matchFlow.parity ) + 1 ];
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( matchFlow.period instanceof m.CombatPeriod );
+
+      // Caso haja uma próxima paridade válida, adiciona evento para progredir ação
+      if( nextParity ) m.events.flowChangeEnd.begin.add( nextParity, this.progress, { context: this, once: true } );
+    }
+
     // Progride execução da ação
     action.progress = function ( eventData = {} ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
-      // Apenas executa função ao início do estágio alvo
-      if( eventData.method != 'start' ) return false;
-
-      // Apenas executa função ao início da mesma paridade do acionante
-      if( ( this.committer.deck ?? this.committer.summoner.deck ).owner.parity != eventData.stage.parity ) return false;
-
       // Identificadores
-      var { committer } = this;
+      var { committer } = this,
+          { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -175,14 +183,14 @@ defineProperties: {
         m.oAssert( this.flowCost > 0 );
         m.oAssert( committer.readiness.status == 'occupied' );
         m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
-        m.oAssert( eventData.stage instanceof m.FlowParity );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
       }
 
       // Incrementa em 1 custo de fluxo já gasto do acionante com ação alvo
       committer.actions.spentFlowCost++;
 
-      // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, encerra função
-      if( committer.actions.spentFlowCost < this.flowCost ) return;
+      // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, programa próxima progressão da ação e encerra função
+      if( committer.actions.spentFlowCost < this.flowCost ) return this.programProgress();
 
       // Se revalidada, para caso ação não seja mais válida
       if( this.revalidate && !this.revalidate() ) {
@@ -201,6 +209,9 @@ defineProperties: {
 
       // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
       m.Being.updateReadinessText( { currentTarget: committer } );
+
+      // Programa próxima progressão da ação
+      this.programProgress();
     }
 
     // Completa ação
@@ -274,9 +285,6 @@ defineProperties: {
 
       // Indica que execução atual da ação foi encerrada, e nulifica seu alvo
       this.currentExecution = this.target = null;
-
-      // Remove evento para progredir ação, quando existir
-      m.events.flowChangeEnd.parity.remove( m.GameMatch.current, this.progress, { context: this } );
 
       // Retorna ação
       return this;
@@ -398,6 +406,31 @@ defineProperties: {
 
     // Indica que custo de fluxo é válido
     return true;
+  }
+
+  // Limpa informações relativas a ações de cartas
+  GameAction.clearCardsData = function ( eventData = {} ) {
+    // Identificadores
+    var targetCards = m.GameMatch.current.decks.getAllCards(),
+        { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment )
+      m.oAssert(
+        eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowStep, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor )
+      );
+
+    // Itera por cartas alvo
+    for( let card of targetCards ) {
+      // Remove registro de ações singulares da carta alvo
+      while( card.actions.singleCommitments.length ) card.actions.singleCommitments.shift();
+
+      // Para entes, limpa custo de fluxo gasto com ações
+      if( card instanceof m.Being ) card.actions.spentFlowCost = 0;
+    }
+
+    // Impede ações em andamento
+    while( this.currents.length ) this.currents[ 0 ].complete( 'prevent' );
   }
 }
 

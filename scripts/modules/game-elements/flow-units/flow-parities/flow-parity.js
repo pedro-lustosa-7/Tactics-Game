@@ -14,22 +14,30 @@ export const FlowParity = function ( config = {} ) {
     m.oAssert( [ m.SetupTurn, m.FlowSegment, m.RedeploymentPeriod ].some( flowUnit => config.parent instanceof flowUnit ) );
   }
 
-  // Definição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${config.parity}-${this.name}`;
 
-  /// Nome de exibição
+  /// Atribuição do nome de exibição
   this.displayName = m.languages.keywords.getFlow( this.name );
 
-  /// Evento relacionado
-  this.flowEvent = config.parity + 'Parity';
-
-  /// Paridade
+  /// Atribuição da paridade
   this.parity = config.parity;
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
+
+  // Eventos
+
+  /// Abertura de jogadas, e preparo dos entes
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.openMoves( eventData ) );
+
+  /// Avanço do fluxo
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.advance( eventData ) );
+
+  /// Controle do jogador atual
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.controlCurrent( eventData ) );
 }
 
 /// Propriedades do construtor

@@ -14,19 +14,39 @@ export const BreakPeriod = function ( config = {} ) {
     m.oAssert( config.parent instanceof m.BattleTurn );
   }
 
-  // Definição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${ config.name }-${ this.name }`;
 
-  /// Nome de exibição
+  /// Atribuição do nome de exibição
   this.displayName = m.languages.keywords.getFlow( this.name );
-
-  /// Evento relacionado
-  this.flowEvent = config.name.split( '-' ).map( ( name, index ) => index ? name[0].toUpperCase() + name.slice( 1 ) : name ).join( '' ) + 'BreakPeriod';
 
   // Superconstrutor
   m.FlowPeriod.call( this, config );
+
+  // Eventos
+
+  /// Para o pré-combate
+  if( this.name.startsWith( 'pre-combat' ) ) {
+    // Restauração de estatísticas de entes
+    m.events.flowChangeEnd.begin.add( this, m.Being.restoreStats, { context: m.Being } );
+
+    // Aplicação do efeito da característica 'inbredVoth', de gnomos
+    m.events.flowChangeEnd.begin.add( this, m.Gnome.triggerInbredVoth, { context: m.Gnome } );
+
+    // Adição dos pontos de destino intransitivos pré-definidos
+    m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.addDefaultFatePoints( eventData ) );
+
+    // Aplicação dos posicionamentos de ajuste
+    m.events.flowChangeEnd.finish.add( this, () => m.GameMatch.current.environments.field.applyAdjustmentPlacements() );
+  }
+
+  /// Para o pós-combate
+  else if( this.name.startsWith( 'post-combat' ) ) {
+    // Verificação das condições para o fim da etapa atual
+    m.events.flowChangeStart.finish.add( this, eventData => m.GameMatch.current.flow.step.checkEndConditions( eventData ) );
+  }
 }
 
 /// Propriedades do construtor
@@ -51,11 +71,20 @@ defineProperties: {
       new m.FlowBlock( { name: 'spell-block', parent: period, segments: 20 } )
     );
 
-    /// Gera as jogadas do palco
-    period.setMoves = function () {};
+    /// Retorna paridades do período
+    period.getParities = function () {
+      // Identificadores
+      var paritiesArray = [];
 
-    /// Remove as jogadas do palco, quando concluído
-    period.unsetMoves = function () {};
+      // Itera por blocos do período
+      for( let block of this.children ) {
+        // Itera por segmentos do período, e captura suas paridades
+        for( let segment of block.children ) paritiesArray.push( segment.children );
+      }
+
+      // Retorna arranjo de paridades
+      return paritiesArray;
+    }
   }
 }
 

@@ -130,18 +130,14 @@ defineProperties: {
 
   // Ativação do efeito da característica 'inbredVoth'
   Gnome.triggerInbredVoth = function ( eventData = {} ) {
-    // Apenas executa função ao início do estágio alvo
-    if( eventData.method != 'start' ) return false;
-
     // Identificadores
-    var { decks: matchDecks } = m.GameMatch.current,
-        targetGnomes = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } ).filter( card =>
+    var targetGnomes = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } ).filter( card =>
           card instanceof Gnome && [ 'active', 'suspended' ].includes( card.activity )
         ),
-        { eventCategory, eventType } = eventData;
+        { eventCategory, eventType, eventTarget } = eventData;
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'pre-combat-break-period' );
+    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget.name.startsWith( 'pre-combat' ) );
 
     // Restaura mana de gnomos alvo
     for( let gnome of targetGnomes ) gnome.content.stats.combativeness.channeling.mana.restore( 2, 'voth' );

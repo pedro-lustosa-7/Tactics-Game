@@ -268,10 +268,7 @@ defineProperties: {
     }
 
     /// Aplica posicionamentos de ajuste
-    field.applyAdjustmentPlacements = function ( eventData = {} ) {
-      // Caso provenha de um evento, apenas executa função ao fim do estágio alvo
-      if( eventData.method && eventData.method != 'end' ) return;
-
+    field.applyAdjustmentPlacements = function () {
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {
         // Identificadores

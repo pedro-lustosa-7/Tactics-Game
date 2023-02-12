@@ -94,46 +94,35 @@ export const mixinDurationable = function () {
 
     /// Aplica custo de persistência da magia
     this.applyToPersistCost = function ( eventData = {} ) {
-      // Apenas executa função ao fim de estágios
-      if( eventData.method != 'end' ) return;
-
-      // Apenas executa função caso segmento alvo seja o de uso da magia
-      if( this.usageSegment != eventData.stage ) return;
+      // Apenas executa função caso um segmento de uso ainda exista
+      if( !this.usageSegment ) return;
 
       // Identificadores
       var { usageSegment } = this,
           spellStats = this.content.stats,
-          { flowEvent } = usageSegment,
-          { eventCategory, eventType, stage: endedSegment } = eventData;
+          { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'flow-change' );
-        m.oAssert( eventType.endsWith( 'segment' ) );
-        m.oAssert( endedSegment instanceof m.FlowSegment );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == usageSegment );
 
       // Ajusta potência da magia para que de seu valor atual seja reduzido seu custo de persistência
       this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
 
       // Caso potência atual da magia ainda não tenha chegado a 0
       if( spellStats.current.potency ) {
-        // Caso segmento de uso seja um de um período intersticial, atualiza-o ao fim do turno da batalha atual
-        if( flowEvent == 'breakSegment' )
-          m.events.flowChangeEnd.postCombatBreakPeriod.add( m.GameMatch.current, updateUsageSegment, { context: this, once: true } );
+        // Caso período atual seja um intersticial, atualiza segmento de uso ao seu fim
+        if( m.GameMatch.current.flow.period instanceof m.BreakPeriod )
+          return m.events.flowChangeEnd.finish.add( m.GameMatch.current.flow.period, updateUsageSegment, { context: this, once: true } );
 
-        // Encerra função
-        return;
+        // Do contrário, apenas programa novo evento para redução da potência da magia via seu custo de persistência
+        return m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } );
       }
 
       // Desusa magia
       this.disuse();
 
-      // Remove evento de redução da potência da magia
-      m.events.flowChangeEnd[ flowEvent ].remove( m.GameMatch.current, this.applyToPersistCost, { context: this } );
-
       // Atualiza segmento de uso de um período intersticial
-      function updateUsageSegment( eventData ) {
+      function updateUsageSegment( eventData = {} ) {
         // Apenas executa função caso um segmento de uso ainda exista
         if( !this.usageSegment ) return;
 
@@ -147,6 +136,9 @@ export const mixinDurationable = function () {
 
         // Atualização do segmento de uso nas molduras que atualmente exibem a carta
         framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
+
+        // Atualização do evento para redução da potência da magia via seu custo de persistência
+        m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } );
       }
     }
 

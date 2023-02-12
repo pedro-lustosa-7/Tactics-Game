@@ -5,8 +5,16 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const FlowPeriod = function ( config = {} ) {
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( typeof this.getParities == 'function' );
+
   // Superconstrutor
   m.FlowUnit.call( this, config );
+
+  // Eventos
+
+  /// Para limpeza de informações relativas a ações de cartas
+  m.events.flowChangeStart.finish.add( this, m.GameAction.clearCardsData, { context: m.GameAction } );
 }
 
 /// Propriedades do construtor
@@ -24,8 +32,17 @@ defineProperties: {
     /// Tipo de fluxo
     period.flowType = 'period';
 
-    /// Indica que períodos são palcos do fluxo
-    period.isRostrum = true;
+    /// Retorna um arranjo com apenas as paridades de um jogador específico
+    period.getPlayerParities = function ( player ) {
+      // Identificadores
+      var periodParities = this.getParities().flat();
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( player instanceof m.GamePlayer );
+
+      // Retorna paridades do período que sejam do jogador passado
+      return periodParities.filter( parityStage => parityStage.parity == player.parity );
+    }
   }
 }
 

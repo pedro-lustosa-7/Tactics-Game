@@ -33,13 +33,72 @@ defineProperties: {
     /// Nome de exibição
     step.displayName = m.languages.keywords.getFlow( step.name );
 
-    /// Evento relacionado
-    step.flowEvent = 'arrangementStep';
-
     /// Estágios descendentes
     step.children.push(
       new m.SetupTurn( { parent: step } )
     );
+
+    /// Gera as ações da etapa, por turno do preparo
+    step.setActions = function ( targetCards ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !targetCards || targetCards.every( card => card instanceof m.Card ) );
+
+      // Define cartas a terem suas ações configuradas, caso cartas específicas não tenham sido passadas
+      targetCards ||= m.GameMatch.current.decks.getAllCards( { skipTokens: true } );
+
+      // Itera por cartas a se conceder ações
+      for( let card of targetCards ) {
+        // Filtra comandantes
+        if( card.content.stats.command ) continue;
+
+        // Controle de 'trocar'
+        swapControl: {
+          // Executa controle da ação 'Trocar'
+          m.ActionSwap.controlAvailability( { eventTarget: card } );
+
+         // Adiciona evento para o controle da disponibilidade de ação 'Trocar'
+         m.events.deckChangeEnd.any.add( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
+        }
+      }
+    }
+
+    /// Remove as ações da etapa, por turno do preparo
+    step.unsetActions = function ( targetCards ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !targetCards || targetCards.every( card => card instanceof m.Card ) );
+
+      // Define cartas a terem suas ações desconfiguradas, caso cartas específicas não tenham sido passadas
+      targetCards ||= m.GameMatch.current.decks.getAllCards( { skipTokens: true } );
+
+      // Itera por cartas a se remover ações
+      for( let card of targetCards ) {
+        // Remove ações da carta alvo
+        while( card.actions.length ) card.actions.shift();
+
+        // Quando existente, remove evento para o controle da disponibilidade de ação 'Trocar'
+        m.events.deckChangeEnd.any.remove( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
+      }
+    }
+
+    /// Verifica condições para o fim da etapa
+    step.checkEndConditions = function ( eventData = {} ) {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          finishStep = () => m.events.flowChangeEnd.finish.add( matchFlow.turn, matchFlow.step.progress, { context: matchFlow.step, once: true } ),
+          { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert(
+          eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowTurn, m.BreakPeriod ].some( constructor => eventTarget instanceof constructor )
+        );
+
+      // Avança fluxo caso seu turno tenha se encerrado sem que ao menos 1 de suas jogadas tenha sido concluída
+      if( matchFlow.moves.every( move => move.development < 1 ) ) return finishStep();
+
+      // Avança fluxo caso turno concluído tenha sido o 5
+      if( matchFlow.turn.counter >= 5 ) return finishStep();
+    }
   }
 }
 

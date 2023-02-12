@@ -14,23 +14,20 @@ export const FlowSegment = function ( config = {} ) {
     m.oAssert( config.parent instanceof m.FlowBlock );
   }
 
-  // Definição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = config.name;
 
-  /// Nome de exibição
+  /// Atribuição do nome de exibição
   this.displayName = config.displayName;
-
-  /// Evento relacionado
-  this.flowEvent = config.parent.getParentStage( m.FlowPeriod ) instanceof m.CombatPeriod ? 'combatSegment' : 'breakSegment';
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
 
-  // Definição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Estágios descendentes
+  /// Atribuição dos estágios descendentes
   this.children.push(
     new m.FlowParity( { parent: this, parity: 'odd' } ),
     new m.FlowParity( { parent: this, parity: 'even' } )

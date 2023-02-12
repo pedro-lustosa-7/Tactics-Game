@@ -5,13 +5,16 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const FlowTurn = function ( config = {} ) {
-  // Definição de propriedades pré-superconstrutor
-
-  /// Nome de exibição
-  this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.counter }`;
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( typeof this.getParities == 'function' );
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
+
+  // Eventos
+
+  /// Para verificar condições para o fim da etapa atual
+  m.events.flowChangeStart.finish.add( this, eventData => m.GameMatch.current.flow.step.checkEndConditions( eventData ) );
 }
 
 /// Propriedades do construtor
@@ -26,11 +29,14 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome de exibição
+    turn.displayName = m.languages.keywords.getFlow( turn.name );
+
     /// Tipo de fluxo
     turn.flowType = 'turn';
 
     /// Contador de turnos
-    turn.counter = 1;
+    turn.counter = 0;
 
     /// Prepara novo turno
     turn.setNewTurn = function () {
@@ -38,43 +44,46 @@ defineProperties: {
       if( !this.isActive ) return false;
 
       // Sinaliza início da mudança de fluxo
-      m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
-
-      // Se turno for um palco do fluxo, remove suas jogadas
-      if( this.isRostrum ) this.unsetMoves();
+      m.events.flowChangeStart.finish.emit( this );
 
       // Sinaliza fim da mudança de fluxo
-      m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
+      m.events.flowChangeEnd.finish.emit( this );
 
       // Encerra função caso turno não esteja mais ativo
       if( !this.isActive ) return this;
 
       // Sinaliza início da mudança de fluxo
-      m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
-
-      // Incrementa contador do turno, e atualiza seu nome de exibição
-      this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
+      m.events.flowChangeStart.begin.emit( this );
 
       // Para caso turno seja um da batalha
       if( this instanceof m.BattleTurn ) {
         // Captura paridades do turno
-        var paritiesArray = this.getParities();
+        let paritiesArray = this.getParities();
 
         // Alterna posição de todas as paridades do turno
         for( let parities of paritiesArray ) parities.push( parities.shift() );
       }
 
       // Redefine estágio descendente ativo do turno
-      this.children.active = this.children[0];
-
-      // Se turno for um palco do fluxo, gera suas jogadas
-      if( this.isRostrum ) this.setMoves();
+      this.children.active = this.children[ 0 ];
 
       // Sinaliza fim da mudança de fluxo
-      m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
+      m.events.flowChangeEnd.begin.emit( this );
 
       // Retorna turno
       return this;
+    }
+
+    /// Atualiza contagem do turno
+    turn.incrementCounter = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+
+      // Incremento do contador, e atualização do nome
+      return this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
     }
 
     /// Redefine contador do turno
@@ -88,8 +97,8 @@ defineProperties: {
         for( let parities of paritiesArray ) parities.push( parities.shift() );
       }
 
-      // Redefine contador para 1
-      this.counter = 1;
+      // Redefine contador para 0
+      this.counter = 0;
 
       // Ajusta nome de exibição
       this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.counter }`;

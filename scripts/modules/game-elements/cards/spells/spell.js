@@ -260,8 +260,8 @@ defineProperties: {
         framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
 
         // Programa evento de redução da potência da magia via seu custo de persistência
-        m.events.flowChangeEnd.battleTurn.add( m.GameMatch.current,
-          () => m.events.flowChangeEnd[ this.usageSegment.flowEvent ].add( m.GameMatch.current, this.applyToPersistCost, { context: this } ),
+        m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'battle-turn' ),
+          () => this.usageSegment ? m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } ) : null,
         { context: this, once: true } );
       }
 

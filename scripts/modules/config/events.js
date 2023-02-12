@@ -80,6 +80,12 @@ defineProperties: {
   // Para fim de mudanças em fluxo
   events.flowChangeEnd = {};
 
+  // Para início de mudanças em jogadas
+  events.moveChangeStart = {};
+
+  // Para fim de mudanças em jogadas
+  events.moveChangeEnd = {};
+
   // Para início de mudanças em ações
   events.actionChangeStart = {};
 
@@ -1845,311 +1851,47 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-any', target, handler, config )
     };
 
-    // Para rodadas
-    flowChangeStart.round = {
+    // Para progressão de estágios
+    flowChangeStart.progress = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-round', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-progress', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-round', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-progress', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-round', 'flow-change-start-any' );
+        return events.emitEvents( target, eventData, 'flow-change-start-progress', 'flow-change-start-any' );
       }
     };
 
-    // Para fases
-    flowChangeStart.phase = {
+    // Entrada ou saída de estágios
+    flowChangeStart.transit = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-phase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-transit', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-phase', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-transit', target, handler, config )
     };
 
-    // Para fases do preparo
-    flowChangeStart.setupPhase = {
+    // Para início de estágios
+    flowChangeStart.begin = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-setup-phase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-begin', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-setup-phase', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-begin', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-setup-phase', 'flow-change-start-phase', 'flow-change-start-any' );
+        return events.emitEvents( target, eventData, 'flow-change-start-begin', 'flow-change-start-transit', 'flow-change-start-any' );
       }
     };
 
-    // Para fases da batalha
-    flowChangeStart.battlePhase = {
+    // Para conclusão de estágios
+    flowChangeStart.finish = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-battle-phase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-finish', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-battle-phase', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-finish', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-battle-phase', 'flow-change-start-phase', 'flow-change-start-any' );
-      }
-    };
-
-    // Para etapas
-    flowChangeStart.step = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-step', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-step', target, handler, config )
-    };
-
-    // Para etapas do arranjo
-    flowChangeStart.arrangementStep = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-arrangement-step', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-arrangement-step', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-arrangement-step', 'flow-change-start-step', 'flow-change-start-any' );
-      }
-    };
-
-    // Para etapas da mobilização
-    flowChangeStart.deploymentStep = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-deployment-step', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-deployment-step', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-deployment-step', 'flow-change-start-step', 'flow-change-start-any' );
-      }
-    };
-
-    // Para etapas da alocação
-    flowChangeStart.allocationStep = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-allocation-step', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-allocation-step', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-allocation-step', 'flow-change-start-step', 'flow-change-start-any' );
-      }
-    };
-
-    // Para etapas da batalha
-    flowChangeStart.battleStep = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-battle-step', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-battle-step', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-battle-step', 'flow-change-start-step', 'flow-change-start-any' );
-      }
-    };
-
-    // Para turnos
-    flowChangeStart.turn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-turn', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-turn', target, handler, config )
-    };
-
-    // Para turnos do preparo
-    flowChangeStart.setupTurn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-setup-turn', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-setup-turn', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-setup-turn', 'flow-change-start-turn', 'flow-change-start-any' );
-      }
-    };
-
-    // Para turnos da batalha
-    flowChangeStart.battleTurn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-battle-turn', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-battle-turn', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-battle-turn', 'flow-change-start-turn',  'flow-change-start-any' );
-      }
-    };
-
-    // Para períodos
-    flowChangeStart.period = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-period', target, handler, config )
-    };
-
-    // Para períodos intersticiais
-    flowChangeStart.breakPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-break-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-break-period', target, handler, config )
-    };
-
-    // Para períodos de pré-combates
-    flowChangeStart.preCombatBreakPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-pre-combat-break-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-pre-combat-break-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'flow-change-start-pre-combat-break-period', 'flow-change-start-break-period', 'flow-change-start-period', 'flow-change-start-any'
-        );
-      }
-    };
-
-    // Para períodos de pós-combates
-    flowChangeStart.postCombatBreakPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-post-combat-break-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-post-combat-break-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'flow-change-start-post-combat-break-period', 'flow-change-start-break-period', 'flow-change-start-period', 'flow-change-start-any'
-        );
-      }
-    };
-
-    // Para períodos de combates
-    flowChangeStart.combatPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-combat-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-combat-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-combat-period', 'flow-change-start-period', 'flow-change-start-any' );
-      }
-    };
-
-    // Para períodos de remobilizações
-    flowChangeStart.redeploymentPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-redeployment-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-redeployment-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-redeployment-period', 'flow-change-start-period', 'flow-change-start-any' );
-      }
-    };
-
-    // Para blocos
-    flowChangeStart.block = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-block', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-block', target, handler, config )
-    };
-
-    // Para blocos de períodos intersticiais
-    flowChangeStart.breakBlock = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-break-block', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-break-block', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-break-block', 'flow-change-start-block', 'flow-change-start-any' );
-      }
-    };
-
-    // Para blocos de combates
-    flowChangeStart.combatBlock = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-combat-block', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-combat-block', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-combat-block', 'flow-change-start-block', 'flow-change-start-any' );
-      }
-    };
-
-    // Para segmentos
-    flowChangeStart.segment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-segment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-segment', target, handler, config )
-    };
-
-    // Para segmentos de períodos intersticiais
-    flowChangeStart.breakSegment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-break-segment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-break-segment', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-break-segment', 'flow-change-start-segment', 'flow-change-start-any' );
-      }
-    };
-
-    // Para segmentos de combates
-    flowChangeStart.combatSegment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-combat-segment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-combat-segment', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-combat-segment', 'flow-change-start-segment', 'flow-change-start-any' );
-      }
-    };
-
-    // Para paridades
-    flowChangeStart.parity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-parity', target, handler, config )
-    };
-
-    // Para paridades ímpares
-    flowChangeStart.oddParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-odd-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-odd-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-odd-parity', 'flow-change-start-parity', 'flow-change-start-any' );
-      }
-    };
-
-    // Para paridades pares
-    flowChangeStart.evenParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-even-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-even-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-even-parity', 'flow-change-start-parity', 'flow-change-start-any' );
-      }
-    };
-
-    // Para jogadas
-    flowChangeStart.move = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-move', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-move', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-move', 'flow-change-start-any' );
+        return events.emitEvents( target, eventData, 'flow-change-start-finish', 'flow-change-start-transit', 'flow-change-start-any' );
       }
     };
   }
@@ -2167,311 +1909,147 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-any', target, handler, config )
     };
 
-    // Para rodadas
-    flowChangeEnd.round = {
+    // Para progressão de estágios
+    flowChangeEnd.progress = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-round', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-progress', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-round', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-progress', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-round', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'flow-change-end-progress', 'flow-change-end-any' );
       }
     };
 
-    // Para fases
-    flowChangeEnd.phase = {
+    // Entrada ou saída de estágios
+    flowChangeEnd.transit = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-phase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-transit', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-phase', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-transit', target, handler, config )
     };
 
-    // Para fases do preparo
-    flowChangeEnd.setupPhase = {
+    // Para início de estágios
+    flowChangeEnd.begin = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-setup-phase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-begin', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-setup-phase', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-begin', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-setup-phase', 'flow-change-end-phase', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'flow-change-end-begin', 'flow-change-end-transit', 'flow-change-end-any' );
       }
     };
 
-    // Para fases da batalha
-    flowChangeEnd.battlePhase = {
+    // Para conclusão de estágios
+    flowChangeEnd.finish = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-battle-phase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-finish', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-battle-phase', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-finish', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-battle-phase', 'flow-change-end-phase', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'flow-change-end-finish', 'flow-change-end-transit', 'flow-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'moveChangeStart'
+  moveChangeStart: {
+    // Identificadores
+    let moveChangeStart = events.moveChangeStart;
+
+    // Qualquer mudança de jogada
+    moveChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'move-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-start-any', target, handler, config )
+    };
+
+    // Para a adição de jogadas
+    moveChangeStart.add = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'move-change-start-add', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-start-add', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'move-change-start-add', 'move-change-start-any' );
       }
     };
 
-    // Para etapas
-    flowChangeEnd.step = {
+    // Para o desenvolvimento de jogadas
+    moveChangeStart.develop = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-step', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'move-change-start-develop', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-step', target, handler, config )
-    };
-
-    // Para etapas do arranjo
-    flowChangeEnd.arrangementStep = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-arrangement-step', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-arrangement-step', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-start-develop', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-arrangement-step', 'flow-change-end-step', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'move-change-start-develop', 'move-change-start-any' );
       }
     };
 
-    // Para etapas da mobilização
-    flowChangeEnd.deploymentStep = {
+    // Para a remoção de jogadas
+    moveChangeStart.remove = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-deployment-step', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'move-change-start-remove', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-deployment-step', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-start-remove', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-deployment-step', 'flow-change-end-step', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'move-change-start-remove', 'move-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'moveChangeEnd'
+  moveChangeEnd: {
+    // Identificadores
+    let moveChangeEnd = events.moveChangeEnd;
+
+    // Qualquer mudança de jogada
+    moveChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'move-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-end-any', target, handler, config )
+    };
+
+    // Para a adição de jogadas
+    moveChangeEnd.add = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'move-change-end-add', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-end-add', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'move-change-end-add', 'move-change-end-any' );
       }
     };
 
-    // Para etapas da alocação
-    flowChangeEnd.allocationStep = {
+    // Para o desenvolvimento de jogadas
+    moveChangeEnd.develop = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-allocation-step', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'move-change-end-develop', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-allocation-step', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-end-develop', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-allocation-step', 'flow-change-end-step', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'move-change-end-develop', 'move-change-end-any' );
       }
     };
 
-    // Para etapas da batalha
-    flowChangeEnd.battleStep = {
+    // Para a remoção de jogadas
+    moveChangeEnd.remove = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-battle-step', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'move-change-end-remove', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-battle-step', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'move-change-end-remove', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-battle-step', 'flow-change-end-step', 'flow-change-end-any' );
-      }
-    };
-
-    // Para turnos
-    flowChangeEnd.turn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-turn', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-turn', target, handler, config )
-    };
-
-    // Para turnos do preparo
-    flowChangeEnd.setupTurn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-setup-turn', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-setup-turn', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-setup-turn', 'flow-change-end-turn', 'flow-change-end-any' );
-      }
-    };
-
-    // Para turnos da batalha
-    flowChangeEnd.battleTurn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-battle-turn', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-battle-turn', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-battle-turn', 'flow-change-end-turn',  'flow-change-end-any' );
-      }
-    };
-
-    // Para períodos
-    flowChangeEnd.period = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-period', target, handler, config )
-    };
-
-    // Para períodos intersticiais
-    flowChangeEnd.breakPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-break-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-break-period', target, handler, config )
-    };
-
-    // Para períodos de pré-combates
-    flowChangeEnd.preCombatBreakPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-pre-combat-break-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-pre-combat-break-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'flow-change-end-pre-combat-break-period', 'flow-change-end-break-period', 'flow-change-end-period', 'flow-change-end-any'
-        );
-      }
-    };
-
-    // Para períodos de pós-combates
-    flowChangeEnd.postCombatBreakPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-post-combat-break-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-post-combat-break-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'flow-change-end-post-combat-break-period', 'flow-change-end-break-period', 'flow-change-end-period', 'flow-change-end-any'
-        );
-      }
-    };
-
-    // Para períodos de combates
-    flowChangeEnd.combatPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-combat-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-combat-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-combat-period', 'flow-change-end-period', 'flow-change-end-any' );
-      }
-    };
-
-    // Para períodos de remobilizações
-    flowChangeEnd.redeploymentPeriod = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-redeployment-period', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-redeployment-period', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-redeployment-period', 'flow-change-end-period', 'flow-change-end-any' );
-      }
-    };
-
-    // Para blocos
-    flowChangeEnd.block = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-block', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-block', target, handler, config )
-    };
-
-    // Para blocos de períodos intersticiais
-    flowChangeEnd.breakBlock = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-break-block', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-break-block', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-break-block', 'flow-change-end-block', 'flow-change-end-any' );
-      }
-    };
-
-    // Para blocos de combates
-    flowChangeEnd.combatBlock = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-combat-block', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-combat-block', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-combat-block', 'flow-change-end-block', 'flow-change-end-any' );
-      }
-    };
-
-    // Para segmentos
-    flowChangeEnd.segment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-segment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-segment', target, handler, config )
-    };
-
-    // Para segmentos de períodos intersticiais
-    flowChangeEnd.breakSegment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-break-segment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-break-segment', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-break-segment', 'flow-change-end-segment', 'flow-change-end-any' );
-      }
-    };
-
-    // Para segmentos de combates
-    flowChangeEnd.combatSegment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-combat-segment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-combat-segment', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-combat-segment', 'flow-change-end-segment', 'flow-change-end-any' );
-      }
-    };
-
-    // Para paridades
-    flowChangeEnd.parity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-parity', target, handler, config )
-    };
-
-    // Para paridades ímpares
-    flowChangeEnd.oddParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-odd-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-odd-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-odd-parity', 'flow-change-end-parity', 'flow-change-end-any' );
-      }
-    };
-
-    // Para paridades pares
-    flowChangeEnd.evenParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-even-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-even-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-even-parity', 'flow-change-end-parity', 'flow-change-end-any' );
-      }
-    };
-
-    // Para jogadas
-    flowChangeEnd.move = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-move', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-move', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-move', 'flow-change-end-any' );
+        return events.emitEvents( target, eventData, 'move-change-end-remove', 'move-change-end-any' );
       }
     };
   }

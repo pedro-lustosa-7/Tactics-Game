@@ -71,12 +71,16 @@ defineProperties: {
 
     /// Controla visibilidade de molduras
     frames.controlVisibility = function ( eventData = {} ) {
-      // Apenas executa função caso evento concerna à etapa do arranjo
-      if( eventData.eventType != 'arrangement-step' ) return false;
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.ArrangementStep );
 
       // Altera visibilidade de molduras em função de se etapa do arranjo foi iniciada ou encerrada
-      switch( eventData.method ) {
-        case 'start':
+      switch( eventType ) {
+        case 'begin':
           // Oculta molduras das reservas
           for( let frame of [ 0, 1 ] ) this[ frame ].hide();
 
@@ -85,17 +89,12 @@ defineProperties: {
 
           // Encerra operação
           break;
-        case 'end':
+        case 'finish':
           // Oculta molduras campo
           for( let frame of [ 2, 3 ] ) this[ frame ].hide();
 
           // Exibe molduras das reservas
           for( let frame of [ 0, 1 ] ) this[ frame ].show();
-
-          // Encerra operação
-          break;
-        default:
-          return false;
       }
     }
 
@@ -242,14 +241,15 @@ defineProperties: {
 
     /// Atualiza exibidor do estágio atual
     infoBar.updateDisplayedStage = function ( eventData = {} ) {
-      // Apenas executa função ao início de estágios
-      if( eventData.method != 'start' ) return false;
-
       // Identificadores
       var matchFlow = matchScreen.match.flow,
           flowText = this.sections.general.flow.bitmap,
           currentStage = matchFlow[ flowText.flowType ] ?? matchFlow.period ?? matchFlow.step ?? matchFlow.round,
-          flowMenu = matchScreen.children.find( child => child.name == 'flow-toggleable-menu' );
+          flowMenu = matchScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
+          { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowUnit );
 
       // Oculta menu de seleção de fluxo, quando existente
       if( flowMenu ) flowMenu.visible = false;
@@ -259,14 +259,15 @@ defineProperties: {
     }
 
     /// Controla determinação de dados da seção de jogadas segundo atividade de entes
-    infoBar.controlMovesData = function ( eventData ) {
+    infoBar.controlMovesData = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType } = eventData,
+      var { eventCategory, eventType, eventTarget } = eventData,
           targetCards = matchScreen.match.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
-          targetMethod = eventData.method == 'start' ? 'add' : 'remove';
+          targetMethod = eventType == 'begin' ? 'add' : 'remove';
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'combat-period' );
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.CombatPeriod );
 
       // Configura eventos de atividade para cartas alvo
       for( let card of targetCards ) m.events.cardActivityEnd.any[ targetMethod ]( card, this.updateMovesData, { context: this } );
@@ -274,13 +275,10 @@ defineProperties: {
 
     /// Atualiza seção de jogadas
     infoBar.updateMovesData = function ( eventData = {} ) {
-       // Para execuções via eventos de mudança de fluxo
-      if( eventData.eventCategory == 'flow-change' ) {
-        // Para estágios que não sejam jogadas, apenas executa função ao início do estágio
-        if( !( eventData.stage instanceof m.FlowMove ) && eventData.method != 'start' ) return false;
-
-        // Não executa função para jogadas de entes incontroláveis
-        if( eventData.stage instanceof m.FlowMove && eventData.stage.source.isUncontrollable ) return false;
+       // Para execuções via mudanças de jogadas
+      if( eventData.eventCategory == 'move-change' ) {
+        // Apenas executa função para entes controláveis
+        if( eventData.move.source.isUncontrollable ) return false;
       }
 
       // Para execuções via eventos de mudança de atividade
@@ -291,15 +289,25 @@ defineProperties: {
 
       // Identificadores
       var matchFlow = matchScreen.match.flow,
-          { stage, eventTarget } = eventData,
+          { eventCategory, eventType, eventTarget, move } = eventData,
           targetParities = [],
           matchScreenTexts = m.languages.components.matchScreen();
 
-      // Caso função tenha sido acionada via uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
-      if( stage instanceof m.FlowMove ) targetParities.push( stage.source.parity ?? ( stage.source.deck ?? stage.source.summoner.deck ).owner.parity )
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'flow-change', 'move-change', 'card-activity' ].includes( eventCategory ) );
+        m.oAssert(
+          eventCategory != 'flow-change' || eventType == 'begin' && [ m.SetupTurn, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor )
+        );
+        m.oAssert( eventCategory != 'move-change' || eventType == 'develop' && eventTarget.setMoves && move instanceof m.FlowMove );
+        m.oAssert( eventCategory != 'card-activity' || eventTarget instanceof m.Being );
+      }
 
-      // Caso função tenha sido acionada via um ente, adiciona ao arranjo de paridades a do jogador desse ente
-      else if( eventTarget instanceof m.Being ) targetParities.push( ( eventTarget.deck ?? eventTarget.summoner?.deck ).owner.parity )
+      // Caso função tenha sido acionada via o desenvolvimento de uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
+      if( eventCategory == 'move-change' ) targetParities.push( move.source.parity ?? ( move.source.deck ?? move.source.summoner.deck ).owner.parity )
+
+      // Caso função tenha sido acionada via uma mudança de atividade, adiciona ao arranjo de paridades a do jogador do ente alvo
+      else if( eventCategory == 'card-activity' ) targetParities.push( ( eventTarget.deck ?? eventTarget.summoner?.deck ).owner.parity )
 
       // Do contrário, adiciona ambas as paridades ao arranjo de paridades
       else targetParities.push( 'odd', 'even' );
@@ -401,22 +409,23 @@ defineProperties: {
     }
 
     /// Controla determinação de dados da seção de estado de preparo dos entes do jogo
-    infoBar.controlReadinessData = function ( eventData ) {
+    infoBar.controlReadinessData = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType } = eventData,
+      var { eventCategory, eventType, eventTarget } = eventData,
           targetCards = matchScreen.match.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
-          targetMethod = eventData.method == 'start' ? 'add' : 'remove';
+          targetMethod = eventType == 'begin' ? 'add' : 'remove';
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'combat-period' );
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.CombatPeriod );
 
       // Realiza ajuste inicial ou final da seção de dados de preparo de entes para o período do combate atual
-      this.updateReadinessData( { isToReset: eventData.method == 'end' } );
+      this.updateReadinessData( { isToReset: eventType == 'finish' } );
 
       // Itera por eventos a serem configurados
-      for( let eventCategory of [ 'cardActivityEnd', 'beingReadinessEnd' ] ) {
+      for( let eventName of [ 'cardActivityEnd', 'beingReadinessEnd' ] ) {
         // Configura eventos para cartas alvo
-        for( let card of targetCards ) m.events[ eventCategory ].any[ targetMethod ]( card, this.updateReadinessData, { context: this } );
+        for( let card of targetCards ) m.events[ eventName ].any[ targetMethod ]( card, this.updateReadinessData, { context: this } );
       }
     }
 
@@ -600,6 +609,7 @@ Object.defineProperties( MatchScreen, {
           } ),
           { players: matchPlayers, decks: matchDecks, flow: matchFlow } = gameMatch,
           { field, pools } = gameMatch.environments,
+          matchStages = m.FlowUnit.getAllStages(),
           matchScreenTexts = m.languages.components.matchScreen();
 
       // Monta molduras da tela
@@ -629,7 +639,7 @@ Object.defineProperties( MatchScreen, {
         // Eventos
 
         /// Para controlar visibilidade de molduras segundo se fluxo está ou não na etapa do arranjo
-        m.events.flowChangeEnd.arrangementStep.add( gameMatch, this.frames.controlVisibility, { context: this.frames } );
+        m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'arrangement-step' ), this.frames.controlVisibility, { context: this.frames } );
       }
 
       // Monta barra de informações
@@ -706,7 +716,7 @@ Object.defineProperties( MatchScreen, {
           this );
 
           /// Para atualizar indicador do estágio atual
-          m.events.flowChangeEnd.any.add( gameMatch, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
+          for( let stage of matchStages ) m.events.flowChangeEnd.begin.add( stage, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
         }
 
         /// De paridades
@@ -787,12 +797,23 @@ Object.defineProperties( MatchScreen, {
 
               // Evento para, na barra de informações, atualizar jogadas do jogador alvo
 
-              /// Via mudanças de fluxo
-              for( let flowEvent of [ 'setupTurn', 'period', 'move' ] )
-                m.events.flowChangeEnd[ flowEvent ].add( gameMatch, infoBar.updateMovesData, { context: infoBar } );
+              /// Itera por estágios da partida
+              for( let stage of matchStages ) {
+                // Filtra estágios que não sejam períodos e turnos do preparo
+                if( ![ m.SetupTurn, m.FlowPeriod ].some( constructor => stage instanceof constructor ) ) continue;
+
+                // Evento para atualizar jogadas ao início do turno ou período alvo
+                m.events.flowChangeEnd.begin.add( stage, infoBar.updateMovesData, { context: infoBar } );
+
+                // Filtra estágios que não gerem jogadas
+                if( !stage.setMoves ) continue;
+
+                // Evento para atualizar jogadas ao fim do desenvolvimento de uma
+                m.events.moveChangeEnd.develop.add( stage, infoBar.updateMovesData, { context: infoBar } );
+              }
 
               /// Via mudanças de atividade
-              m.events.flowChangeEnd.combatPeriod.add( gameMatch, infoBar.controlMovesData, { context: infoBar } );
+              m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'combat-period' ), infoBar.controlMovesData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de dados do baralho
@@ -900,7 +921,7 @@ Object.defineProperties( MatchScreen, {
               // Eventos
 
               /// Para controlar atualização dos dados da seção segundo mudanças de preparo
-              m.events.flowChangeEnd.combatPeriod.add( gameMatch, infoBar.controlReadinessData, { context: infoBar } );
+              m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'combat-period' ), infoBar.controlReadinessData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de pontos de destino
@@ -990,8 +1011,8 @@ Object.defineProperties( MatchScreen, {
         this.addChild( infoBar );
 
         // Adiciona evento para no período do combate controlar visibilidade das seções de atividade e estado de preparo
-        m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) =>
-          infoBar.changeCardSections( eventData.method == 'start' ? 'readinessData' : 'deckData' )
+        m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'combat-period' ), eventData =>
+          infoBar.changeCardSections( eventData.eventType == 'begin' ? 'readinessData' : 'deckData' )
         );
       }
 
@@ -1117,32 +1138,36 @@ Object.defineProperties( MatchScreen, {
       /// Eventos relacionados à execução de músicas da tela
       soundTracksEvents: {
         // Controla execução de música de combates
-        m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) =>
-          eventData.method == 'start' ? this.playSoundtrack( this.soundTracks[ 'good-day-to-die' ] ) :
-          eventData.method == 'end' ? this.stopSoundtrack() : false,
+        m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'combat-period' ), eventData =>
+          eventData.eventType == 'begin' ? this.playSoundtrack( this.soundTracks[ 'good-day-to-die' ] ) :
+          eventData.eventType == 'finish' ? this.stopSoundtrack() : false,
         { context: this } );
 
         // Controla execução de música de mobilizações
-        m.events.flowChangeEnd.deploymentStep.add( gameMatch, ( eventData ) =>
-          eventData.method == 'start' ? this.playSoundtrack( this.soundTracks[ 'goliath' ] ) : false,
+        m.events.flowChangeEnd.begin.add( matchFlow.round.getChild( 'deployment-step' ), eventData =>
+          this.playSoundtrack( this.soundTracks[ 'goliath' ] ),
         { context: this } );
 
         // Controla execução de música de alocações
-        m.events.flowChangeEnd.allocationStep.add( gameMatch, ( eventData ) =>
-          eventData.method == 'end' ? this.stopSoundtrack() : false,
+        m.events.flowChangeEnd.finish.add( matchFlow.round.getChild( 'allocation-step' ), eventData =>
+          this.stopSoundtrack(),
         { context: this } );
 
         // Controla execução de música de remobilizações
-        m.events.flowChangeEnd.redeploymentPeriod.add( gameMatch, ( eventData ) =>
-          eventData.method == 'start' ? this.playSoundtrack( this.soundTracks[ 'goliath' ] ) :
-          eventData.method == 'end' ? this.stopSoundtrack() : false,
+        m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'redeployment-period' ), eventData =>
+          eventData.eventType == 'begin' ? this.playSoundtrack( this.soundTracks[ 'goliath' ] ) :
+          eventData.eventType == 'finish' ? this.stopSoundtrack() : false,
         { context: this } );
       }
 
-      /// Quando visível, força ocultamento do menu de ações ao fim de cada paridade
-      m.events.flowChangeEnd.parity.add( gameMatch, ( eventData ) =>
-        eventData.method == 'end' ? m.GameScreen.current.children.find( child => child.name?.endsWith( '-actions-menu' ) && !child.isSubMenu )?.hide() : null
-      );
+      /// Itera por estágios da partida
+      for( let stage of matchStages ) {
+        // Quando visível, força ocultamento do menu de ações ao fim de cada paridade
+        if( stage instanceof m.FlowParity )
+          m.events.flowChangeEnd.finish.add( stage, () =>
+            m.GameScreen.current.children.find( child => child.name?.endsWith( '-actions-menu' ) && !child.isSubMenu )?.hide()
+          );
+      }
 
       // Variáveis globais, para depuração
       if( m.app.isInDevelopment ) {
@@ -1174,7 +1199,7 @@ Object.defineProperties( MatchScreen, {
         for( let key of [ 'gameMatch', 'matchPlayers', 'matchDecks', 'matchFlow', 'field', 'pools', 'infoBar', 'timers' ] ) delete window[ key ];
 
       // Encerra partida atual, caso exista
-      this.match?.end();
+      this.match?.finish();
     }
   },
   // Controla estágio sendo exibido no contedor do fluxo

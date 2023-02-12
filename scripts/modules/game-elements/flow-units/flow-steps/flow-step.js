@@ -5,8 +5,16 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const FlowStep = function ( config = {} ) {
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( typeof this.checkEndConditions == 'function' );
+
   // Superconstrutor
   m.FlowUnit.call( this, config );
+
+  // Eventos
+
+  /// Para limpeza de informações relativas a ações de cartas
+  m.events.flowChangeStart.finish.add( this, m.GameAction.clearCardsData, { context: m.GameAction } );
 }
 
 /// Propriedades do construtor

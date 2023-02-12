@@ -13,6 +13,11 @@ export const BattlePhase = function ( config = {} ) {
 
   // Superconstrutor
   m.FlowPhase.call( this, config );
+
+  // Eventos
+
+  /// Para geração dos símbolos dos entes nos baralhos principais
+  m.events.flowChangeEnd.begin.add( this, m.Being.buildDeckSymbols, { context: m.Being } );
 }
 
 /// Propriedades do construtor
@@ -32,9 +37,6 @@ defineProperties: {
 
     /// Nome de exibição
     phase.displayName = m.languages.keywords.getFlow( phase.name );
-
-    /// Evento relacionado
-    phase.flowEvent = 'battlePhase';
 
     /// Estágios descendentes
     phase.children.push(

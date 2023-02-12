@@ -1122,7 +1122,7 @@ defineProperties: {
                     if( sourceCard.usageSegment )
                       hoverText +=
                         `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingFrom(
-                          sourceCard.usageSegment.getParentStage( m.FlowBlock ).displayName, sourceCard.usageSegment.displayName
+                          sourceCard.usageSegment.getParent( 'block' ).displayName, sourceCard.usageSegment.displayName
                         ) + '\n';
 
                     // Exibição do custo de persistência

@@ -33,9 +33,6 @@ defineProperties: {
     /// Nome de exibição
     phase.displayName = m.languages.keywords.getFlow( phase.name );
 
-    /// Evento relacionado
-    phase.flowEvent = 'setupPhase';
-
     /// Estágios descendentes
     phase.children.push(
       new m.ArrangementStep( { parent: phase } ),

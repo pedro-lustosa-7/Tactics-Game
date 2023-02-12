@@ -13,6 +13,20 @@ export const CombatPeriod = function ( config = {} ) {
 
   // Superconstrutor
   m.FlowPeriod.call( this, config );
+
+  // Eventos
+
+  /// Para geração de ações
+  m.events.flowChangeStart.begin.add( this, this.setActions );
+
+  /// Para remoção de ações
+  m.events.flowChangeEnd.finish.add( this, this.unsetActions );
+
+  /// Para controle dos textos suspensos
+  m.events.flowChangeStart.transit.add( this, m.Being.controlReadinessText, { context: m.Being } );
+
+  /// Para despreparo dos entes, e definição de entes adiantados
+  m.events.flowChangeStart.finish.add( this, m.Being.resetReadiness, { context: m.Being } );
 }
 
 /// Propriedades do construtor
@@ -33,9 +47,6 @@ defineProperties: {
     /// Nome de exibição
     period.displayName = m.languages.keywords.getFlow( period.name );
 
-    /// Evento relacionado
-    period.flowEvent = 'combatPeriod';
-
     /// Estágios descendentes
     period.children.push(
       new m.FlowBlock( { name: 'block-3', parent: period, segments: 10 } ),
@@ -43,11 +54,15 @@ defineProperties: {
       new m.FlowBlock( { name: 'block-1', parent: period, segments: 10 } )
     );
 
-    /// Gera as jogadas do palco
-    period.setMoves = function () {
+    /// Gera as jogadas do período
+    period.setMoves = function ( eventData = {} ) {
       // Identificadores
-      var matchDecks = m.GameMatch.current.decks,
-          beings = {};
+      var beings = {},
+          matchDecks = m.GameMatch.current.decks,
+          { eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
 
       // Captura entes a receberem jogadas
       for( let parity of [ 'odd', 'even' ] )
@@ -92,16 +107,315 @@ defineProperties: {
       return this;
     }
 
-    /// Remove as jogadas do palco, quando concluído
-    period.unsetMoves = function () {
+    /// Remove as jogadas do período, quando concluído
+    period.unsetMoves = function ( eventData = {} ) {
       // Identificadores
-      var matchFlow = m.GameMatch.current.flow;
+      var matchFlow = m.GameMatch.current.flow,
+          { eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
 
       // Remoção das jogadas
       while( matchFlow.moves.length ) matchFlow.moves[0].remove();
 
       // Retorna período
       return this;
+    }
+
+    /// Configura geração das ações do período
+    period.setActions = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, targetCards: targetBeings } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' );
+        m.oAssert( !targetBeings || Array.isArray( targetBeings ) && targetBeings.every( being => being instanceof m.Being ) );
+      }
+
+      // Define entes a terem suas ações configuradas, caso entes específicos não tenham sido passados
+      targetBeings ||= m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } );
+
+      // Adiciona evento para controlar ações do ente alvo em função de sua disponibilidade
+      for( let being of targetBeings ) m.events.beingReadinessEnd.any.add( being, this.controlActions, { context: this } );
+    }
+
+    /// Desconfigura geração das ações do período
+    period.unsetActions = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, targetCards: targetBeings } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( !targetBeings || Array.isArray( targetBeings ) && targetBeings.every( being => being instanceof m.Being ) );
+      }
+
+      // Define entes a terem suas ações desconfiguradas, caso entes específicos não tenham sido passados
+      targetBeings ||= m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } );
+
+      // Remove evento para controlar ações do ente alvo em função de sua disponibilidade
+      for( let being of targetBeings ) m.events.beingReadinessEnd.any.remove( being, this.controlActions, { context: this } );
+    }
+
+    /// Controla ações do período
+    period.controlActions = function ( eventData = {} ) {
+      // Identificadores
+      var { eventTarget: being, eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( being instanceof m.Being );
+        m.oAssert( eventCategory == 'being-readiness' );
+        m.oAssert( eventType == being.readiness.status );
+      }
+
+      // Limpa ações atuais de ente
+      clearCurrentActions: {
+        // Remove ações atuais de ente
+        while( being.actions.length ) being.actions.shift();
+
+        // Remove eventuais eventos atuais de ente
+
+        /// De mudança de atividade
+        for( let action of [
+          m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionDeploy, m.ActionRetreat
+        ] )
+          m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de manobra
+        for( let action of [ m.ActionAttack ] )
+          m.events.cardContentEnd.maneuver.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de equipamento
+        for( let action of [ m.ActionHandle ] )
+          m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
+
+        /// De entrada em casa do campo
+        for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionChannel, m.ActionExpel, m.ActionRetreat ] )
+          m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de mana
+        for( let action of [ m.ActionExpel ] )
+          m.events.cardContentEnd.mana.remove( being, action.controlAvailability, { context: action } );
+      }
+
+      // Identifica estado de preparo atual do ente alvo, e quando aplicável executa função lhe atinente
+      switch( eventType ) {
+        case 'prepared':
+          return controlPreparedActions();
+        case 'occupied':
+          return controlOccupiedActions();
+        case 'exhausted':
+          return controlExhaustedActions();
+        default:
+          return;
+      }
+
+      // Controla ações de entes preparados
+      function controlPreparedActions() {
+        // Controle de 'atacar'
+        attackControl: {
+          // Executa controle de 'Atacar'
+          m.ActionAttack.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Atacar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionAttack.controlAvailability, { context: m.ActionAttack } );
+
+          /// De mudança de manobra
+          m.events.cardContentEnd.maneuver.add( being, m.ActionAttack.controlAvailability, { context: m.ActionAttack } );
+        }
+
+        // Controle de 'engajar'
+        engageControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break engageControl;
+
+          // Executa controle de 'Engajar'
+          m.ActionEngage.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Engajar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionEngage.controlAvailability, { context: m.ActionEngage } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionEngage.controlAvailability, { context: m.ActionEngage } );
+        }
+
+        // Controle de 'interceptar'
+        interceptControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break interceptControl;
+
+          // Executa controle de 'Interceptar'
+          m.ActionIntercept.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Interceptar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
+        }
+
+        // Controle de 'desengajar'
+        disengageControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break disengageControl;
+
+          // Executa controle de 'Desengajar'
+          m.ActionDisengage.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Desengajar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionDisengage.controlAvailability, { context: m.ActionDisengage } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionDisengage.controlAvailability, { context: m.ActionDisengage } );
+        }
+
+        // Controle de 'manejar'
+        handleControl: {
+          // Caso ente alvo não seja um humanoide, encerra bloco
+          if( !( being instanceof m.Humanoid ) ) break handleControl;
+
+          // Executa controle de 'Manejar'
+          m.ActionHandle.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Manejar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+
+          /// De mudança de equipamento
+          m.events.cardContentEnd.item.add( being, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+        }
+
+        // Controle de 'canalizar'
+        channelControl: {
+          // Caso ente alvo não seja um canalizador, encerra bloco
+          if( !being.content.stats.combativeness.channeling ) break channelControl;
+
+          // Executa controle de 'Canalizar'
+          m.ActionChannel.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Canalizar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+        }
+
+        // Controle de 'expelir'
+        expelControl: {
+          // Caso ente alvo não seja um humanoide, encerra bloco
+          if( !( being instanceof m.Humanoid ) ) break expelControl;
+
+          // Caso ente alvo não seja um metothe, encerra bloco
+          if( !being.content.stats.combativeness.channeling?.paths.metoth.skill ) break expelControl;
+
+          // Executa controle de 'Expelir'
+          m.ActionExpel.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Expelir'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
+
+          /// De mudança de mana
+          m.events.cardContentEnd.mana.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
+        }
+
+        // Controle de 'mobilizar'
+        deployControl: {
+          // Caso ente alvo não seja um goblin, encerra bloco
+          if( !( being instanceof m.Goblin ) ) break deployControl;
+
+          // Executa controle de 'Mobilizar'
+          m.ActionDeploy.controlAvailability( { eventTarget: being } );
+
+          // Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
+          m.events.cardActivityEnd.any.add( being, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+        }
+
+        // Controle de 'recuar'
+        retreatControl: {
+          // Caso ente alvo não seja um goblin, encerra bloco
+          if( !( being instanceof m.Goblin ) ) break retreatControl;
+
+          // Caso ente alvo seja um comandante, encerra bloco
+          if( being.content.stats.command ) break retreatControl;
+
+          // Executa controle de 'Recuar'
+          m.ActionRetreat.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Recuar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
+        }
+      }
+
+      // Controla ações de entes ocupados
+      function controlOccupiedActions() {
+        // Controle de 'abortar'
+        abortControl: {
+          // Caso ente alvo não esteja acionando nenhuma ação, encerra bloco
+          if( !m.GameAction.currents.some( action => action.committer == being ) ) break abortControl;
+
+          // Executa controle de 'Abortar'
+          m.ActionAbort.controlAvailability( { eventTarget: being } );
+        }
+      }
+
+      // Controla ações de entes esgotados
+      function controlExhaustedActions() {
+        // Controle de 'interceptar'
+        interceptControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break interceptControl;
+
+          // Executa controle de 'Interceptar'
+          m.ActionIntercept.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Interceptar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionIntercept.controlAvailability, { context: m.ActionIntercept } );
+        }
+      }
+    }
+
+    /// Retorna paridades do período
+    period.getParities = function () {
+      // Identificadores
+      var paritiesArray = [];
+
+      // Itera por blocos do período
+      for( let block of this.children ) {
+        // Itera por segmentos do período, e captura suas paridades
+        for( let segment of block.children ) paritiesArray.push( segment.children );
+      }
+
+      // Retorna arranjo de paridades
+      return paritiesArray;
     }
   }
 }

@@ -66,11 +66,11 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Emboscada Oportuna – Implementado via parte do código dos arquivos 'action-deploy', 'game-match' e 'combat-period'
+      // Emboscada Oportuna – Implementado via parte do código dos arquivos 'action-deploy' e 'combat-period'
       timelyAmbush: {
         name: 'timely-ambush'
       },
-      // Recuo Matreiro – Implementado via parte do código dos arquivos 'action-retreat' e 'game-match'
+      // Recuo Matreiro – Implementado via parte do código dos arquivos 'action-retreat' e 'combat-period'
       skitteringRetreat: {
        name: 'skittering-retreat'
       }

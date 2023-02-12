@@ -31,11 +31,12 @@ defineProperties: {
     condition.begin = function ( eventData = {} ) {
       // Identificadores
       var { target } = this,
+          combatPeriod = m.GameMatch.current.flow.period,
           currentAction;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
+        m.oAssert( combatPeriod instanceof m.CombatPeriod );
         m.oAssert( eventCategory == 'condition-change' );
         m.oAssert( eventType == 'apply' );
       }
@@ -47,7 +48,7 @@ defineProperties: {
       target.readiness.change( 'occupied' );
 
       // Adiciona evento para remoção padrão da condição
-      m.events.flowChangeStart.combatPeriod.add( m.GameMatch.current, this.drop, { context: this } );
+      m.events.flowChangeStart.finish.add( combatPeriod, this.drop, { context: this } );
 
       // Retorna condição
       return this;
@@ -56,10 +57,12 @@ defineProperties: {
     /// Encerra efeitos da condição
     condition.end = function ( eventData = {} ) {
       // Identificadores
-      var { target, eventCategory, eventType } = eventData;
+      var { target, eventCategory, eventType } = eventData,
+          combatPeriod = m.GameMatch.current.flow.period;
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( combatPeriod instanceof m.CombatPeriod );
         m.oAssert( eventCategory == 'condition-change' );
         m.oAssert( eventType == 'drop' );
       }
@@ -68,7 +71,7 @@ defineProperties: {
       target.readiness.update();
 
       // Remove evento para remoção padrão da condição
-      m.events.flowChangeStart.combatPeriod.remove( m.GameMatch.current, this.drop, { context: this } );
+      m.events.flowChangeStart.finish.remove( combatPeriod, this.drop, { context: this } );
 
       // Retorna condição
       return this;

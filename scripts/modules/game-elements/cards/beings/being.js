@@ -678,6 +678,51 @@ defineProperties: {
     }
   }
 
+  // Gera símbolos dos entes nos baralhos principais
+  Being.buildDeckSymbols = function ( eventData = {} ) {
+    // Identificadores
+    var { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.BattlePhase );
+
+    // Gera símbolos dos entes nos baralhos principais dos jogadores
+    for( let parity of [ 'odd', 'even' ] ) m.GameMatch.current.decks[ parity ].cards.beings.forEach( being => being.body.buildSymbol() );
+  }
+
+  // Restaura estatísticas de todos os entes não alheados
+  Being.restoreStats = function ( eventData = {} ) {
+    // Identificadores
+    var targetBeings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+        { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget.name.startsWith( 'pre-combat' ) );
+
+    // Restaura estatísticas de entes alvo
+    for( let being of targetBeings ) being.resetDynamicStats();
+  }
+
+  // Desprepara entes, e define os a serem considerados adiantados no próximo combate
+  Being.resetReadiness = function ( eventData = {} ) {
+    // Identificadores
+    var matchBeings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+        { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.CombatPeriod );
+
+    // Itera por entes da partida
+    for( let being of matchBeings ) {
+      // Desprepara ente
+      being.readiness.change( 'unprepared' );
+
+      // Para criaturas, define adiantamento do ente para o próximo combate
+      if( !being.content.stats.command )
+        being.readiness.isForwarded = m.GameMatch.current.flow.moves.some( move => move.source == being && move.development == 0 );
+    }
+  }
+
   // Atualiza texto sobre estado de preparo atual do ente passado
   Being.updateReadinessText = function ( eventData = {} ) {
     // Identificadores
@@ -710,6 +755,63 @@ defineProperties: {
 
     // Exibe texto sobre estado de preparo atual do ente
     m.app.showHoverText.call( being );
+  }
+
+  // Controla texto sobre disponibilidade de entes
+  Being.controlReadinessText = function ( eventData = {} ) {
+    // Identificadores
+    var { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( [ 'flow-change', 'being-readiness' ].includes( eventCategory ) );
+      m.oAssert( eventCategory != 'flow-change' || [ 'begin', 'finish' ].includes( eventType ) );
+      m.oAssert( eventCategory != 'flow-change' || eventTarget instanceof m.CombatPeriod );
+      m.oAssert( eventCategory != 'being-readiness' || eventTarget instanceof m.Being );
+    }
+
+    // Delega execução da operação em função do tipo do evento
+    return eventCategory == 'flow-change' ? controlTextByFlow.call( this ) : this.updateReadinessText( { currentTarget: eventTarget } );
+
+    // Controle da exibição do texto suspenso para eventos de fluxo
+    function controlTextByFlow() {
+      // Identificadores
+      var matchDecks = m.GameMatch.current.decks,
+          matchBeings = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+          targetBeing = matchBeings.find( being => being.oCheckCursorOver() );
+
+      // Controle para o início de períodos do combate
+      if( eventType == 'begin' ) {
+        // Para caso haja um ente sobre que cursor esteja e ele esteja no campo
+        if( targetBeing?.slot instanceof m.FieldSlot ) {
+          // Atualiza texto sobre seu estado de preparo
+          targetBeing.hoverText = m.languages.keywords.getReadiness( targetBeing.readiness.status );
+
+          // Exibe texto sobre seu estado de preparo
+          m.app.showHoverText.call( targetBeing );
+        }
+
+        // Adiciona evento de controle do texto suspenso de entes em função de seu preparo
+        for( let being of matchBeings ) m.events.beingReadinessEnd.any.add( being, this.controlReadinessText, { context: this } );
+      }
+      // Controle para o fim de períodos do combate
+      else if( eventType == 'finish' ) {
+        // Para caso haja um ente sobre que cursor esteja
+        if( targetBeing ) {
+          // Cancela eventual exibição programada do texto suspenso do ente
+          m.app.hoverTextTimeout &&= clearTimeout( m.app.hoverTextTimeout ) ?? null;
+
+          // Captura texto suspenso do ente, se existente
+          let readinessHoverText = m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' );
+
+          // Remove texto suspenso do ente, caso exista
+          if( readinessHoverText ) m.app.removeHoverText( readinessHoverText );
+        }
+
+        // Remove evento de controle do texto suspenso de entes em função de seu preparo
+        for( let being of matchBeings ) m.events.beingReadinessEnd.any.remove( being, this.controlReadinessText, { context: this } );
+      }
+    }
   }
 
   // Atualiza eventual conteúdo em molduras de vinculados e pertences de um ente quando ele altera sua posição no campo

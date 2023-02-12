@@ -13,6 +13,11 @@ export const BattleTurn = function ( config = {} ) {
 
   // Superconstrutor
   m.FlowTurn.call( this, config );
+
+  // Eventos
+
+  /// Para limpeza dos pontos de destino
+  m.events.flowChangeEnd.finish.add( this, eventData => m.GameMatch.current.players.clearFatePoints( eventData ) );
 }
 
 /// Propriedades do construtor
@@ -30,9 +35,6 @@ defineProperties: {
     /// Nome
     turn.name = 'battle-turn';
 
-    /// Evento relacionado
-    turn.flowEvent = 'battleTurn';
-
     /// Estágios descendentes
     turn.children.push(
       new m.BreakPeriod( { name: 'pre-combat', parent: turn } ),
@@ -43,29 +45,8 @@ defineProperties: {
 
     // Retorna paridades do turno
     turn.getParities = function () {
-      // Identificadores
-      var paritiesArray = [],
-          breakPeriods = this.children.filter( period => period instanceof m.BreakPeriod ),
-          combatPeriod = this.children.find( period => period instanceof m.CombatPeriod ),
-          redeploymentPeriod = this.children.find( period => period instanceof m.RedeploymentPeriod );
-
-      // Captura das paridades dos períodos intersticiais
-      for( let breakPeriod of breakPeriods ) {
-        for( let block of breakPeriod.children ) {
-          for( let segment of block.children ) paritiesArray.push( segment.children );
-        }
-      }
-
-      // Captura das paridades do período do combate
-      for( let block of combatPeriod.children ) {
-        for( let segment of block.children ) paritiesArray.push( segment.children );
-      }
-
-      // Captura das paridades do período da mobilização
-      paritiesArray.push( redeploymentPeriod.children );
-
-      // Retorna arranjo com as paridades
-      return paritiesArray;
+      // Retorna arranjo com as paridades de todos os períodos
+      return this.children.flatMap( period => period.getParities() );
     }
   }
 }

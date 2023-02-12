@@ -19,9 +19,9 @@ export const FlowMove = function ( config = {} ) {
     m.oAssert( !this.children.length );
   }
 
-  // Definição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome e nome de exibição
+  /// Atribuição dos nomes
   assignNames: {
     // Identificadores
     let moveParity = parent.parity;
@@ -61,7 +61,7 @@ export const FlowMove = function ( config = {} ) {
     }
   }
 
-  /// Origem, obrigatoriedade, mensagem de obrigatoriedade
+  /// Atribuição da origem, obrigatoriedade e mensagem de obrigatoriedade
   for( let property of [ 'source', 'isRequired', 'requiredMessage' ] ) this[ property ] = config[ property ] || this[ property ];
 
   // Superconstrutor
@@ -86,9 +86,6 @@ defineProperties: {
     /// Tipo de fluxo
     move.flowType = 'move';
 
-    /// Evento relacionado
-    move.flowEvent = 'move';
-
     /// Origem
     move.source = null;
 
@@ -108,13 +105,24 @@ defineProperties: {
     move.add = function () {
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
-          parityStage = move.parent;
+          parityStage = move.parent,
+          flowRostrum = parityStage.getParent( 'period' ) ?? parityStage.getParent( 'turn' ),
+          eventTargets = [ this, flowRostrum ];
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( parityStage instanceof m.FlowParity );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( parityStage instanceof m.FlowParity );
+        m.oAssert( [ 'setMoves', 'unsetMoves' ].every( key => typeof flowRostrum[ key ] == 'function' ) );
+      }
+
+      // Sinaliza início da adição da jogada
+      for( let eventTarget of eventTargets ) m.events.moveChangeStart.add.emit( eventTarget, { move: this } );
 
       // Inseri jogada em arranjos pertinentes
       for( let movesArray of [ matchFlow.moves, matchFlow.moves[ parityStage.parity ], parityStage.children ] ) movesArray.push( move );
+
+      // Sinaliza fim da adição da jogada
+      for( let eventTarget of eventTargets ) m.events.moveChangeEnd.add.emit( eventTarget, { move: this } );
 
       // Retorna jogada
       return this;
@@ -123,7 +131,8 @@ defineProperties: {
     /// Desenvolve jogada
     move.develop = function ( action ) {
       // Identificadores
-      var gameMatch = m.GameMatch.current;
+      var flowRostrum = this.getParent( 'period' ) ?? this.getParent( 'turn' ),
+          eventTargets = [ this, flowRostrum ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -131,10 +140,11 @@ defineProperties: {
         m.oAssert( action instanceof m.GameAction );
         m.oAssert( action.commitment.type == 'dedicated' );
         m.oAssert( [ action.committer, ( action.committer.deck ?? action.committer.summoner.deck ).owner ].includes( move.source ) );
+        m.oAssert( [ 'setMoves', 'unsetMoves' ].every( key => typeof flowRostrum[ key ] == 'function' ) );
       }
 
-      // Sinaliza início da mudança de fluxo
-      m.events.flowChangeStart.move.emit( gameMatch, { stage: this } );
+      // Sinaliza início do desenvolvimento da jogada
+      for( let eventTarget of eventTargets ) m.events.moveChangeStart.develop.emit( eventTarget, { move: this } );
 
       // Desenvolve jogada
       this.development += Math.min( this.development + action.commitment.degree, 1 );
@@ -142,8 +152,8 @@ defineProperties: {
       // Caso desenvolvimento da jogada seja [igual a/maior que] 1, indica que ela está fechada
       if( this.development >= 1 ) this.isOpen = false;
 
-      // Sinaliza fim da mudança de fluxo
-      m.events.flowChangeEnd.move.emit( gameMatch, { stage: this } );
+      // Sinaliza fim do desenvolvimento da jogada
+      for( let eventTarget of eventTargets ) m.events.moveChangeEnd.develop.emit( eventTarget, { move: this } );
 
       // Retorna jogada
       return this;
@@ -155,7 +165,12 @@ defineProperties: {
       var matchFlow = m.GameMatch.current.flow,
           moveParity = move.source.parity ?? ( move.source.deck ?? move.source.summoner.deck ).owner.parity,
           moveGeneralIndex = matchFlow.moves.indexOf( move ),
-          moveParityIndex = matchFlow.moves[ moveParity ].indexOf( move );
+          moveParityIndex = matchFlow.moves[ moveParity ].indexOf( move ),
+          flowRostrum = this.getParent( 'period' ) ?? this.getParent( 'turn' ),
+          eventTargets = [ this, flowRostrum ].filter( stage => stage );
+
+      // Sinaliza início do desenvolvimento da jogada
+      for( let eventTarget of eventTargets ) m.events.moveChangeStart.remove.emit( eventTarget, { move: this } );
 
       // Caso jogada atualmente exista no arranjo de jogadas, remove-a de lá
       if( moveGeneralIndex != -1 ) matchFlow.moves.splice( moveGeneralIndex, 1 );
@@ -169,8 +184,41 @@ defineProperties: {
       // Desvincula jogada de estágio ascendente
       move.parent = null;
 
+      // Sinaliza fim do desenvolvimento da jogada
+      for( let eventTarget of eventTargets ) m.events.moveChangeEnd.remove.emit( eventTarget, { move: this } );
+
       // Retorna jogada
       return this;
+    }
+  }
+
+  // Ajusta nomes de jogadas vinculadas a jogadores
+  FlowMove.adjustPlayerMoveNames = function ( eventData = {} ) {
+    // Identificadores
+    var matchMoves = m.GameMatch.current.flow.moves,
+        { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment )
+      m.oAssert(
+        eventCategory == 'flow-change' && eventType == 'begin' && [m.SetupTurn, m.RedeploymentPeriod].some( constructor => eventTarget instanceof constructor )
+      );
+
+    // Itera por paridades
+    for( let parity of [ 'odd', 'even' ] ) {
+      // Itera por jogadas da paridade alvo
+      for( let i = 0; i < matchMoves[ parity ].length; i++ ) {
+        // Identificadores
+        let move = matchMoves[ parity ][ i ];
+
+        // Adiciona contagem da jogada a seus nomes
+
+        /// Nome
+        move.name += '-' + ( i + 1 );
+
+        /// Nome de exibição
+        move.displayName += ' ' + ( i + 1 );
+      }
     }
   }
 }

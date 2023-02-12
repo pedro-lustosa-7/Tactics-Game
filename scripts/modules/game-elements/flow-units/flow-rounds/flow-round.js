@@ -11,13 +11,13 @@ export const FlowRound = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( !config.parent );
 
-  // Definição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = config.name || this.name;
-
   // Superconstrutor
   m.FlowUnit.call( this, config );
+
+  // Eventos
+
+  /// Para limpeza dos pontos de destino
+  m.events.flowChangeEnd.finish.add( this, eventData => m.GameMatch.current.players.clearFatePoints( eventData ) );
 }
 
 /// Propriedades do construtor
@@ -41,9 +41,6 @@ defineProperties: {
     /// Tipo de fluxo
     round.flowType = 'round';
 
-    /// Evento relacionado
-    round.flowEvent = 'round';
-
     /// Contador de rodadas
     round.counter = 0;
 
@@ -52,6 +49,18 @@ defineProperties: {
       new m.SetupPhase( { parent: round } ),
       new m.BattlePhase( { parent: round } )
     );
+
+    /// Atualiza contagem da rodada
+    round.incrementCounter = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+
+      // Incremento do contador, e atualização do nome
+      return this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
+    }
   }
 }
 

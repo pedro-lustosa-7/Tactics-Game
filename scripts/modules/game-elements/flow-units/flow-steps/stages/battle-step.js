@@ -33,13 +33,14 @@ defineProperties: {
     /// Nome de exibição
     step.displayName = m.languages.keywords.getFlow( step.name );
 
-    /// Evento relacionado
-    step.flowEvent = 'battleStep';
-
     /// Estágios descendentes
     step.children.push(
       new m.BattleTurn( { parent: step } )
     );
+
+    /// Verifica condições para o fim da etapa
+    step.checkEndConditions = function ( eventData = {} ) {
+    }
   }
 }
 
