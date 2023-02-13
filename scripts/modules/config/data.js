@@ -26,6 +26,16 @@ defineProperties: {
         'commander-the-magnate'
       ]
     }, {
+      name: 'Felipe Cavalcanti',
+      cardImages: [
+        'halfling-rookie-slingman', 'halfling-regular-slingman', 'halfling-veteran-slingman', 'halfling-elite-slingman'
+      ]
+    }, {
+      name: 'Rafael Antônio',
+      cardImages: [
+        'goblin-rookie-crossbowman', 'goblin-regular-crossbowman', 'goblin-veteran-crossbowman', 'goblin-elite-crossbowman'
+      ]
+    }, {
       name: 'Guilherme Menezes',
       cardImages: [
         'ogre-rookie-maceman', 'ogre-regular-maceman', 'ogre-veteran-maceman', 'ogre-elite-maceman',

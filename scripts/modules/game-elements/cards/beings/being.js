@@ -642,6 +642,9 @@ defineProperties: {
     /// Indica se ente está adiantado
     readiness.isForwarded = false;
 
+    /// Efeitos que estão afetando a disponbilidade
+    readiness.relatedEffects = {};
+
     /// Altera estado de preparo do ente
     readiness.change = function ( newReadiness ) {
       // Identificadores
@@ -674,8 +677,15 @@ defineProperties: {
 
     /// Atualiza estado de preparo do ente segundo convenções do combate
     readiness.update = function () {
-
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow;
     }
+
+    // Atribuição de propriedades de 'readiness.relatedEffects'
+    let readinessEffects = readiness.relatedEffects;
+
+    /// Efeitos que tornam ente ocupado
+    readinessEffects.occupied = [];
   }
 
   // Gera símbolos dos entes nos baralhos principais

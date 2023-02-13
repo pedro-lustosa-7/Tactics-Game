@@ -47,6 +47,9 @@ defineProperties: {
       // Torna ente ocupado
       target.readiness.change( 'occupied' );
 
+      // Adiciona condição ao arranjo de efeitos que tornam ente ocupado
+      target.readiness.relatedEffects.occupied.unshift( this );
+
       // Adiciona evento para remoção padrão da condição
       m.events.flowChangeStart.finish.add( combatPeriod, this.drop, { context: this } );
 
@@ -57,15 +60,19 @@ defineProperties: {
     /// Encerra efeitos da condição
     condition.end = function ( eventData = {} ) {
       // Identificadores
-      var { target, eventCategory, eventType } = eventData,
-          combatPeriod = m.GameMatch.current.flow.period;
+      var { eventCategory, eventType, conditionTarget: target } = eventData,
+          combatPeriod = m.GameMatch.current.flow.period,
+          conditionIndex = target.readiness.relatedEffects.occupied.indexOf( this );
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && conditionTarget instanceof m.Being );
         m.oAssert( combatPeriod instanceof m.CombatPeriod );
-        m.oAssert( eventCategory == 'condition-change' );
-        m.oAssert( eventType == 'drop' );
+        m.oAssert( conditionIndex > -1 );
       }
+
+      // Remove condição do arranjo de efeitos que tornam ente ocupado
+      target.readiness.relatedEffects.occupied.splice( conditionIndex, 1 );
 
       // Atualiza disponibilidade do ente alvo da condição
       target.readiness.update();

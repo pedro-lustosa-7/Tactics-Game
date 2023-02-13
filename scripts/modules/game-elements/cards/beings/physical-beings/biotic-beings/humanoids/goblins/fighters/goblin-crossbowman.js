@@ -130,14 +130,8 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinCrossbowman );
 
-    // Atribuição de propriedades de 'content'
-    let content = creature.content;
-
-    /// Imagem
-    content.image = 'card-front';
-
     // Atribuição de propriedades de 'content.typeset.role'
-    let role = content.typeset.role;
+    let role = creature.content.typeset.role;
 
     /// Nome
     role.name = 'crossbowman';

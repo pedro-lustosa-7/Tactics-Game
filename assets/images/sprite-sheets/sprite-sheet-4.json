@@ -1,0 +1,45 @@
+{"frames": {
+
+"halfling-elite-slingman":
+{
+	"frame": {"x":308,"y":308,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"halfling-regular-slingman":
+{
+	"frame": {"x":308,"y":4,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"halfling-rookie-slingman":
+{
+	"frame": {"x":4,"y":428,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"halfling-veteran-slingman":
+{
+	"frame": {"x":4,"y":4,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.1",
+	"image": "sprite-sheet-4.webp",
+	"format": "RGBA8888",
+	"size": {"w":1024,"h":1024},
+	"scale": "1",
+	"related_multi_packs": [ "sprite-sheet-3.json" ],
+	"smartupdate": "$TexturePacker:SmartUpdate:5248b79df944fac7258052718309afbd:a19b720b62b34d85a4f74ac6b3fc3b2f:45e244bc9db246496b1bba8db95340a2$"
+}
+}

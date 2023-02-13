@@ -37,6 +37,9 @@ defineProperties: {
 
     // Aplica condição a um ente
     condition.apply = function ( target ) {
+      // Identificadores
+      var eventTargets = [ this, target ];
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof m.Being );
@@ -45,7 +48,7 @@ defineProperties: {
       }
 
       // Sinaliza aos alvos pertinentes início da aplicação da condição
-      for( let eventTarget of [ this, target ] ) m.events.conditionChangeStart.apply.emit( eventTarget, { condition: this, target: target } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeStart.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
 
       // Inseri condição no arranjo de condições do alvo passado
       target.conditions.push( this );
@@ -54,7 +57,7 @@ defineProperties: {
       this.target = target;
 
       // Sinaliza aos alvos pertinentes fim da aplicação da condição
-      for( let eventTarget of [ this, target ] ) m.events.conditionChangeEnd.apply.emit( eventTarget, { condition: this, target: target } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
 
       // Retorna condição
       return this;
@@ -64,7 +67,8 @@ defineProperties: {
     condition.drop = function () {
       // Identificadores
       var { target } = this,
-          conditionIndex = target?.conditions.indexOf( this );
+          conditionIndex = target?.conditions.indexOf( this ),
+          eventTargets = [ this, target ];
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( !target || conditionIndex > -1 );
@@ -73,7 +77,7 @@ defineProperties: {
       if( !target ) return this;
 
       // Sinaliza aos alvos pertinentes início da remoção da condição
-      for( let eventTarget of [ this, target ] ) m.events.conditionChangeStart.drop.emit( eventTarget, { condition: this, target: target } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeStart.drop.emit( eventTarget, { condition: this, conditionTarget: target } );
 
       // Remove condição do arranjo de condições de seu alvo
       target.conditions.splice( conditionIndex, 1 );
@@ -82,7 +86,7 @@ defineProperties: {
       this.target = null;
 
       // Sinaliza aos alvos pertinentes fim da remoção da condição
-      for( let eventTarget of [ this, target ] ) m.events.conditionChangeEnd.drop.emit( eventTarget, { condition: this, target: target } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.drop.emit( eventTarget, { condition: this, conditionTarget: target } );
 
       // Retorna condição
       return this;

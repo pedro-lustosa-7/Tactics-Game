@@ -210,8 +210,8 @@ defineProperties: {
           // Abre jogada da ficha
           move.isOpen = true;
 
-          // Prepara ficha
-          token.readiness.change( 'prepared' );
+          // Atualiza disponibilidade da ficha
+          token.readiness.update();
         }
       }
     }
@@ -582,8 +582,8 @@ defineProperties: {
         // Abre jogada alvo
         move.isOpen = true;
 
-        // Caso se esteja no período do combate, prepara seu ente
-        if( this.period instanceof m.CombatPeriod ) move.source.readiness.change( 'prepared' );
+        // Caso se esteja no período do combate, atualiza disponibilidade de seu ente
+        if( this.period instanceof m.CombatPeriod ) move.source.readiness.update();
       }
     }
 
