@@ -125,7 +125,7 @@ defineProperties: {
               matchFlow.moves.find( move => move.source == ( committer.deck ?? committer.summoner.deck ).owner && move.isOpen );
 
         // Desenvolve jogada alvo
-        targetMove.develop( this );
+        targetMove.develop( this.commitment.degree );
       }
 
       // Para caso ação tenha custo de fluxo e período atual seja o do combate
@@ -239,12 +239,8 @@ defineProperties: {
       // Sinaliza fim do término da ação
       m.events.actionChangeEnd[ eventType ].emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
-      // Caso período atual seja o do combate, altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
-      if( isCombatPeriod )
-        actionCommitter.readiness.change(
-          GameAction.currents.some( action => action.committer == actionCommitter ) ? 'occupied' :
-          matchFlow.moves.some( move => move.source == actionCommitter && move.isOpen ) ? 'prepared' : 'exhausted'
-        );
+      // Caso período atual seja o do combate, atualiza disponibilidade do acionante
+      if( isCombatPeriod ) actionCommitter.readiness.update();
 
       // Retorna ação
       return this;

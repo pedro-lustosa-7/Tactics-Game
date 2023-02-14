@@ -245,17 +245,17 @@ defineProperties: {
 
       // Para caso se esteja no período do combate
       if( matchFlow.period instanceof m.CombatPeriod ) {
-        // Para caso ente não seja um goblin, ou não esteja suspenso
-        if( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) {
-          // Desprepara ente
-          this.readiness.change( 'unprepared' );
-
+        // Para caso ente não esteja suspenso, ou não seja um goblin
+        if( this.activity != 'suspended' || !( this instanceof m.Goblin ) ) {
           // Remove jogadas vinculadas ao ente
           matchFlow.moves.filter( move => move.source == this ).forEach( move => move.remove() );
+
+          // Atualiza disponibilidade do ente
+          this.readiness.update();
         }
       }
 
-      // Restaura para o valor original estatísticas de entes que são por padrão passíveis dessa restauração
+      // Restaura para o valor original estatísticas do ente que são por padrão passíveis dessa restauração
       this.resetDynamicStats();
 
       // Para entes removidos
@@ -678,7 +678,28 @@ defineProperties: {
     /// Atualiza estado de preparo do ente segundo convenções do combate
     readiness.update = function () {
       // Identificadores
-      var matchFlow = m.GameMatch.current.flow;
+      var beingMoves = m.GameMatch.current.flow.moves.filter( move => move.source == being );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
+
+      // Caso o ente esteja inativo e não seja um goblin suspenso, desprepara-o
+      if( being.activity != 'active' && ( being.activity != 'suspended' || !( being instanceof m.Goblin ) ) ) return this.change( 'unprepared' );
+
+      // Caso o ente esteja com alguma ação em andamento, ocupa-o
+      if( m.GameAction.currents.some( action => action.committer == being ) ) return this.change( 'occupied' );
+
+      // Caso o ente esteja sob um efeito que o torna ocupado, ocupa-o
+      if( this.relatedEffects.occupied.length ) return this.change( 'occupied' );
+
+      // Caso o ente esteja com jogadas abertas, prepara-o
+      if( beingMoves.some( move => move.isOpen ) ) return this.change( 'prepared' );
+
+      // Caso o ente esteja com todas suas jogadas concluídas, esgota-o
+      if( beingMoves.length && beingMoves.every( move => move.development >= 1 ) ) return this.change( 'exhausted' );
+
+      // Não altera disponibilidade de ente
+      return being;
     }
 
     // Atribuição de propriedades de 'readiness.relatedEffects'

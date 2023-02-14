@@ -108,7 +108,7 @@ Object.defineProperties( LoadingScreen, {
       // Eventos
 
       /// Para mudança de tela
-      startText.addListener( 'click', function() {
+      startText.addListener( 'click', function () {
         // Emissão do som de avançar
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
@@ -117,7 +117,7 @@ Object.defineProperties( LoadingScreen, {
       } );
 
       /// Para atualizar indicador de progressão do carregamento
-      loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
+      loader.onProgress.add( loader => loadingProgress.text = Math.round( loader.progress ) + '%' );
 
       // Definição de ativos a serem carregados
 

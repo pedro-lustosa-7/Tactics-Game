@@ -17,7 +17,7 @@ export const GameCondition = function ( config = {} ) {
   if( this.begin ) m.events.conditionChangeEnd.apply.add( this, this.begin );
 
   /// Se aplicável, para executar efeitos de saída da condição
-  if( this.end ) m.events.conditionChangeEnd.drop.add( this, this.end );
+  if( this.finish ) m.events.conditionChangeEnd.drop.add( this, this.finish );
 }
 
 /// Propriedades do construtor
@@ -35,16 +35,20 @@ defineProperties: {
     /// Ente alvo da condição
     condition.target = null;
 
+    /// Estágio em que condição é antecipadamente removida
+    condition.expireStage = null;
+
     // Aplica condição a um ente
-    condition.apply = function ( target ) {
+    condition.apply = function ( target, expireStage ) {
       // Identificadores
       var eventTargets = [ this, target ];
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( target instanceof m.Being );
-        m.oAssert( !this.target );
         m.oAssert( m.GameMatch.current.flow.phase instanceof m.BattlePhase );
+        m.oAssert( !this.target );
+        m.oAssert( target instanceof m.Being );
+        m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
 
       // Sinaliza aos alvos pertinentes início da aplicação da condição
@@ -55,6 +59,15 @@ defineProperties: {
 
       // Registra alvo da condição
       this.target = target;
+
+      // Para caso exista um estágio para expiração antecipada da condição
+      if( expireStage ) {
+        // Registra estágio
+        this.expireStage = expireStage;
+
+        // Programa remoção da condição para o fim desse estágio
+        m.events.flowChangeEnd.finish.add( expireStage, this.drop, { context: this, once: true } );
+      }
 
       // Sinaliza aos alvos pertinentes fim da aplicação da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
@@ -82,8 +95,8 @@ defineProperties: {
       // Remove condição do arranjo de condições de seu alvo
       target.conditions.splice( conditionIndex, 1 );
 
-      // Nulifica alvo da condição
-      this.target = null;
+      // Nulifica alvo da condição e estágio de expiração
+      this.expireStage = this.target = null;
 
       // Sinaliza aos alvos pertinentes fim da remoção da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.drop.emit( eventTarget, { condition: this, conditionTarget: target } );

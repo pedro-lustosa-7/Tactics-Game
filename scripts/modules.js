@@ -646,7 +646,13 @@ export { DamageEther } from './modules/game-elements/damages/instances/damage-et
 
 //// Condições
 export { GameCondition } from './modules/game-elements/conditions/game-condition.js';
+
+///// Condições Binárias
 export { BinaryCondition } from './modules/game-elements/conditions/binary-conditions/binary-condition.js';
+export { ConditionIncapacitated } from './modules/game-elements/conditions/binary-conditions/instances/condition-incapacitated.js';
+export { ConditionStunned } from './modules/game-elements/conditions/binary-conditions/instances/condition-stunned.js';
+
+///// Condições Graduais
 export { GradualCondition } from './modules/game-elements/conditions/gradual-conditions/gradual-condition.js';
 
 //// Misturas

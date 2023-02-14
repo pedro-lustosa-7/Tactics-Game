@@ -129,17 +129,15 @@ defineProperties: {
     }
 
     /// Desenvolve jogada
-    move.develop = function ( action ) {
+    move.develop = function ( degree ) {
       // Identificadores
       var flowRostrum = this.getParent( 'period' ) ?? this.getParent( 'turn' ),
           eventTargets = [ this, flowRostrum ];
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( degree >= 0 && degree <= 1 );
         m.oAssert( this.isOpen );
-        m.oAssert( action instanceof m.GameAction );
-        m.oAssert( action.commitment.type == 'dedicated' );
-        m.oAssert( [ action.committer, ( action.committer.deck ?? action.committer.summoner.deck ).owner ].includes( move.source ) );
         m.oAssert( [ 'setMoves', 'unsetMoves' ].every( key => typeof flowRostrum[ key ] == 'function' ) );
       }
 
@@ -147,7 +145,7 @@ defineProperties: {
       for( let eventTarget of eventTargets ) m.events.moveChangeStart.develop.emit( eventTarget, { move: this } );
 
       // Desenvolve jogada
-      this.development += Math.min( this.development + action.commitment.degree, 1 );
+      this.development += Math.min( this.development + degree, 1 );
 
       // Caso desenvolvimento da jogada seja [igual a/maior que] 1, indica que ela está fechada
       if( this.development >= 1 ) this.isOpen = false;
