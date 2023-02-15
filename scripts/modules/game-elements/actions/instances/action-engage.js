@@ -28,17 +28,8 @@ export const ActionEngage = function ( config = {} ) {
 
   // Eventos
 
-  /// Para realizar engajamento após conclusão da ação
-  m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
-    // Posiciona acionante em casa alvo
-    eventData.actionTarget.environment.put( eventData.actionCommitter, eventData.actionTarget.name );
-
-    // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
-    eventData.actionTarget.pullBeings();
-  } );
-
   /// Para reverificar disponibilidade de ações 'interceptar' após término desta ação
-  m.events.actionChangeEnd.complete.add( this, ( eventData ) => m.ActionIntercept.checkAvailability( eventData.actionCommitter ) );
+  m.events.actionChangeEnd.complete.add( this, eventData => m.ActionIntercept.checkAvailability( eventData.actionCommitter ) );
 }
 
 /// Propriedades do construtor
@@ -96,7 +87,16 @@ defineProperties: {
       m.ActionIntercept.checkAvailability( this.committer );
 
       // Aciona ação
-      return this.commit();
+      yield this.commit();
+
+      // Posiciona acionante em casa alvo
+      this.target.environment.put( committer, this.target.name );
+
+      // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
+      this.target.pullBeings();
+
+      // Retorna ação
+      return this;
     }
 
     /// Valida alvo da ação

@@ -34,6 +34,9 @@ export const ActionAttack = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Execução atual de 'ActionAttack.executeFreeAttack'
+  ActionAttack.freeAttackExecution = null;
+
   // Iniciação de propriedades
   ActionAttack.init = function ( action ) {
     // Chama 'init' ascendente
@@ -112,91 +115,45 @@ defineProperties: {
 
       // Verificação de possibilidade de ataque livre
       checkFreeAttack: {
-        // Não executa bloco caso defensor esteja ocupado
-        if( defender.readiness.status == 'occupied' ) break checkFreeAttack;
-
         // Não executa bloco caso defensor já esteja cometendo um ataque
         if( m.GameAction.currents.some( action => action.committer == defender && action instanceof m.ActionAttack ) ) break checkFreeAttack;
 
-        // Identificadores
-        let defenderManeuvers = defender.content.stats.effectivity.maneuvers,
-            validRanks = [ 'primary', 'secondary' ].filter( rank => defenderManeuvers[ rank ].currentPoints ),
-            validAttacks = [];
+        // Define função para capturar ataques válidos
+        let getValidAttacks = ( function () {
+          // Identificadores
+          var targetAction;
 
-        // Captura ataques livres válidos para ataques originais de escopo próximo
-        if( attackScope == 'M' )
-          validAttacks = validAttacks.concat( validRanks.flatMap( rank => defenderManeuvers[ rank ].attacks.filter( attack =>
-            attack.range.replace( /\d/g, '' ) == attackScope && attack.range.replace( /\D/g, '' ) > attackExtension
-          ).map( function ( attack ) {
-            return { maneuver: attack, maneuverSource: defenderManeuvers[ rank ] }
-          } ) ) )
+          // Para caso escopo atual seja o próximo
+          if( attackScope == 'M' ) {
+            // Atribui ação de validação de ataques
+            targetAction = ( attackExtension, attack ) => attack.range.replace( /\d/g, '' ) == 'M' && attack.range.replace( /\D/g, '' ) > attackExtension;
 
-        // Captura ataques livres válidos para ataque 'Arrebatar'
-        else if( attack.maneuver instanceof m.ManeuverRapture )
-          validAttacks = validAttacks.concat( validRanks.flatMap( rank => defenderManeuvers[ rank ].attacks.filter( attack =>
-            attack instanceof m.ManeuverManaBolt
-          ).map( function ( attack ) {
-            return { maneuver: attack, maneuverSource: defenderManeuvers[ rank ] }
-          } ) ) );
+            // Inseri na ação de validação argumentos não passados pela função em que será passada
+            targetAction = targetAction.bind( null, attackExtension );
+          }
 
-        // Encerra bloco caso não haja ataques livres que defensor possa desferir
-        if( !validAttacks.length ) break checkFreeAttack;
+          // Para caso defensor seja mirado por 'Arrebatar'
+          else if( attack.maneuver instanceof m.ManeuverRapture ) {
+            // Atribui ação de validação de ataques
+            targetAction = ( attack ) => attack instanceof m.ManeuverManaBolt;
+          }
 
-        // Gera modal para decisão sobre ataque livre
-        let modal = new m.ConfirmationModal( {
-          text: m.languages.notices.getModalText( 'confirm-free-attack-at-attacker', {
-            attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
-          } ),
-          acceptAction: () => action.currentExecution.next( true ),
-          declineAction: () => action.currentExecution.next( false ),
-          isToKeepAfterAction: true
-        } ).insert();
+          // Retorna ação alvo
+          return targetAction;
+        } )();
 
-        // Captura decisão sobre desferimento do ataque livre
-        let isToMakeFreeAttack = yield;
+        // Encerra bloco caso não haja possibilidade de defensor desferir ataques livres
+        if( !getValidAttacks ) break checkFreeAttack;
 
-        // Remove modal de decisão sobre ataque livre
-        modal.remove();
-
-        // Caso defensor tenha optado por não desferir ataque livre, encerra bloco
-        if( !isToMakeFreeAttack ) break checkFreeAttack;
-
-        // Gera ataque livre para o defensor
-        let defenderAttack = new m.ActionAttack( {
-          committer: defender, target: committer, isFree: true
-        } );
-
-        // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
-        if( validAttacks.length == 1 ) defenderAttack.attack = validAttacks[ 0 ]
-        // Do contrário
-        else {
-          // Geração e inserção da modal de escolha do ataque
-          modal = new m.SelectModal( {
-            text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
-            inputsArray: validAttacks.map( function ( attack ) {
-              return {
-                text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
-                  attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
-                ) + attack.maneuverSource.currentPoints + 'P)',
-                action: () => action.currentExecution.next( attack )
-              }
-            } ),
-            isToKeepAfterAction: true
-          } ).insert();
-
-          // Captura do ataque escolhido
-          defenderAttack.attack = yield;
-
-          // Remoção da modal
-          modal.remove();
-        }
-
-        // Adiciona eventos para prosseguir com execução deste ataque após o fim do ataque livre
-        for( let eventName of [ 'complete', 'cancel' ] )
-          m.events.actionChangeEnd[ eventName ].add( defenderAttack, () => action.currentExecution?.next() );
+        // Define entradas da modal de confirmação do ataque livre
+        let confirmModalArguments = [ 'confirm-free-attack-at-attacker', {
+              attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
+            } ];
 
         // Inicia execução do ataque livre, e aguarda seu término
-        yield ( defenderAttack.currentExecution = defenderAttack.execute() ).next();
+        yield ( ActionAttack.freeAttackExecution = ActionAttack.executeFreeAttack(
+          defender, getValidAttacks, () => action.currentExecution?.next(), confirmModalArguments, committer
+        ) ).next();
 
         // Para caso atacante original não tenha mais pontos para desferir seu ataque
         if( !attack.maneuverSource.currentPoints ) {
@@ -541,6 +498,12 @@ defineProperties: {
       return true;
     }
 
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Limpa registro de ataque da ação
+      this.attack = null;
+    }
+
     /// Determina ataques habilitados para o acionante
     action.getEnabledAttacks = function () {
       // Identificadores
@@ -579,12 +542,6 @@ defineProperties: {
       return enabledAttacks;
     }
 
-    /// Limpa dados relativos à ação
-    action.clearData = function () {
-      // Limpa registro de ataque da ação
-      this.attack = null;
-    }
-
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
@@ -618,6 +575,96 @@ defineProperties: {
     else {
       // Remove ação, caso ela exista no arranjo de ações da carta
       if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
+    }
+  }
+
+  // Executa eventual ataque livre
+  ActionAttack.executeFreeAttack = function * ( committer, getValidAttacks, finishAction, confirmModalArguments, defender = null ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( committer instanceof m.Being );
+      m.oAssert( [ getValidAttacks, finishAction ].every( value => typeof value == 'function' ) );
+      m.oAssert( Array.isArray( confirmModalArguments ) );
+      m.oAssert( confirmModalArguments[ 0 ] && typeof confirmModalArguments[ 0 ] == 'string' );
+      m.oAssert( !confirmModalArguments[ 1 ] || confirmModalArguments[ 1 ].constructor == Object );
+      m.oAssert( !defender || defender instanceof m.Being );
+      m.oAssert( ActionAttack.freeAttackExecution );
+    }
+
+    // Não aciona ataque livre caso acionante esteja ocupado
+    if( committer.readiness.status == 'occupied' ) return finishAttack();
+
+    // Identificadores
+    var committerManeuvers = committer.content.stats.effectivity.maneuvers,
+        validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].currentPoints ),
+        validAttacks = validRanks.flatMap( rank => committerManeuvers[ rank ].attacks.filter( getValidAttacks ).map( function ( attack ) {
+          return { maneuver: attack, maneuverSource: committerManeuvers[ rank ] }
+        } ) );
+
+    // Encerra função caso não haja ataques livres que acionante possa desferir
+    if( !validAttacks.length ) return finishAttack();
+
+    // Gera modal para decisão sobre ataque livre
+    let modal = new m.ConfirmationModal( {
+      text: m.languages.notices.getModalText( ...confirmModalArguments ),
+      acceptAction: () => ActionAttack.freeAttackExecution.next( true ),
+      declineAction: () => ActionAttack.freeAttackExecution.next( false ),
+      isToKeepAfterAction: true
+    } ).insert();
+
+    // Captura decisão sobre desferimento do ataque livre
+    let isToMakeFreeAttack = yield;
+
+    // Remove modal de decisão sobre ataque livre
+    modal.remove();
+
+    // Caso acionante tenha optado por não desferir ataque livre, encerra função
+    if( !isToMakeFreeAttack ) return finishAttack();
+
+    // Gera ataque livre para o acionante
+    let committerAttack = new ActionAttack( {
+      committer: committer, target: defender, isFree: true
+    } );
+
+    // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
+    if( validAttacks.length == 1 ) committerAttack.attack = validAttacks[ 0 ]
+    // Do contrário
+    else {
+      // Geração e inserção da modal de escolha do ataque
+      modal = new m.SelectModal( {
+        text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
+        inputsArray: validAttacks.map( function ( attack ) {
+          return {
+            text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
+              attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
+            ) + attack.maneuverSource.currentPoints + 'P)',
+            action: () => ActionAttack.freeAttackExecution.next( attack )
+          }
+        } ),
+        isToKeepAfterAction: true
+      } ).insert();
+
+      // Captura do ataque escolhido
+      committerAttack.attack = yield;
+
+      // Remoção da modal
+      modal.remove();
+    }
+
+    // Adiciona eventos para executar função de conclusão do ataque após seu fim
+    for( let eventName of [ 'complete', 'cancel' ] )
+      m.events.actionChangeEnd[ eventName ].add( committerAttack, eventData => finishAttack( eventData.eventType == 'finish' ) );
+
+    // Inicia execução do ataque livre, e aguarda seu término
+    yield ( committerAttack.currentExecution = committerAttack.execute() ).next();
+
+    // Encerra execução do ataque livre atual
+    function finishAttack( wasCommited = false ) {
+      // Nulifica iterador do ataque
+      ActionAttack.freeAttackExecution = null;
+
+      // Retorna função de conclusão passada, com indicação de se ataque livre foi acionado ou não
+      return setTimeout( finishAction, 0, wasCommited );
     }
   }
 }

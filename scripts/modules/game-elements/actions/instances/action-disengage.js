@@ -25,14 +25,6 @@ export const ActionDisengage = function ( config = {} ) {
 
   /// Caso acionante seja um ogro, ajusta custo de fluxo da ação, segundo característica 'slowPace'
   if( this.committer instanceof m.Ogre ) this.flowCost = 4;
-
-  // Eventos
-
-  /// Para realizar engajamento após conclusão de sua ação
-  m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
-    // Posiciona acionante em casa alvo
-    eventData.actionTarget.environment.put( eventData.actionCommitter, eventData.actionTarget.name );
-  } );
 }
 
 /// Propriedades do construtor
@@ -71,7 +63,13 @@ defineProperties: {
       this.target = committer.slot.getAdjacentGridSlots( ( committer.deck ?? committer.summoner.deck ).owner.parity );
 
       // Aciona ação
-      return this.commit();
+      yield this.commit();
+
+      // Posiciona acionante em casa alvo
+      this.target.environment.put( committer, this.target.name );
+
+      // Retorna ação
+      return this;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
