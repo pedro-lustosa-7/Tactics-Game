@@ -40,7 +40,7 @@ import * as m from '../../../../modules.js';
         return 'Select the target embedded item.';
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
-      case 'confirm-free-attack-at-attacker': {
+      case 'confirm-free-attack-by-melee-range': {
         // Identificadores
         let attackerName = config.attacker.content.designation.full,
             defenderName = config.defender.content.designation.full,
@@ -50,6 +50,15 @@ import * as m from '../../../../modules.js';
 
         // Retorna texto para a modal
         return `${ attackerName } will attack ${ defenderName } with "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Do you want to make a free attack against them before?`;
+      }
+      case 'confirm-free-attack-by-engage-action': {
+        // Identificadores
+        let engagerName = config.engager.content.designation.full,
+            attackerName = config.attacker.content.designation.full,
+            cardSlotName = config.slot.name;
+
+        // Retorna texto para a modal
+        return `${ engagerName } has just engaged in ${ cardSlotName }. Do you want to have ${ attackerName } make a free attack against them?`;
       }
       case 'select-maneuver-for-free-attack':
         return 'Select a maneuver for the free attack.';

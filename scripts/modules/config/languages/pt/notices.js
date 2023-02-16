@@ -40,7 +40,7 @@ import * as m from '../../../../modules.js';
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
-      case 'confirm-free-attack-at-attacker': {
+      case 'confirm-free-attack-by-melee-range': {
         // Identificadores
         let attackerName = config.attacker.content.designation.full,
             defenderName = config.defender.content.designation.full,
@@ -50,6 +50,15 @@ import * as m from '../../../../modules.js';
 
         // Retorna texto para a modal
         return `${ attackerName } atacará ${ defenderName } com "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Desejas antes lhe desferir um ataque livre?`;
+      }
+      case 'confirm-free-attack-by-engage-action': {
+        // Identificadores
+        let engagerName = config.engager.content.designation.full,
+            attackerName = config.attacker.content.designation.full,
+            cardSlotName = config.slot.name;
+
+        // Retorna texto para a modal
+        return `${ engagerName } acaba de engajar em ${ cardSlotName }. Desejas lhe desferir um ataque livre com ${ attackerName }?`;
       }
       case 'select-maneuver-for-free-attack':
         return 'Seleciona uma manobra para o ataque livre.';

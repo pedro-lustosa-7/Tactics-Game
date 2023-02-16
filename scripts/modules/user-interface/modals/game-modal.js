@@ -98,6 +98,9 @@ defineProperties: {
       // Não executa função caso uma modal já esteja no canvas
       if( m.app.pixi.stage.children.some( child => child instanceof GameModal ) ) return false;
 
+      // Caso exista uma partida em andamento, suspende seu fluxo, para quando ainda não estiver suspenso
+      m.GameMatch.current?.flow.suspend();
+
       // Para caso esteja visível, oculta barra de notificações
       m.noticeBar.hide();
 

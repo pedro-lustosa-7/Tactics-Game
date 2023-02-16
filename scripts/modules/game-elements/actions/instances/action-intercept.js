@@ -74,10 +74,10 @@ defineProperties: {
       // Posiciona acionante em casa alvo
       this.target.environment.put( committer, this.target.name );
 
-      // Conclui ação engajar de ente adversário que mirava zona de engajamento alvo desta ação
+      // Progride para conclusão ação engajar de ente adversário que mirava zona de engajamento alvo desta ação
       m.GameAction.currents.find( action =>
         action instanceof m.ActionEngage && action.target == this.target && ( action.committer.deck ?? action.committer.summoner.deck ).owner != committer.owner
-      ).complete( 'finish' );
+      ).currentExecution.next();
 
       // Aciona ação
       return this.commit();

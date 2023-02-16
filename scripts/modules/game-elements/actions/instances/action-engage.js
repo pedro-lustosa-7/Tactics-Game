@@ -84,7 +84,7 @@ defineProperties: {
       }
 
       // Verifica disponibilidade de ações 'interceptar', em resposta a esta ação
-      m.ActionIntercept.checkAvailability( this.committer );
+      m.ActionIntercept.checkAvailability( committer );
 
       // Aciona ação
       yield this.commit();
@@ -92,8 +92,34 @@ defineProperties: {
       // Posiciona acionante em casa alvo
       this.target.environment.put( committer, this.target.name );
 
+      // Verifica se é possível realizar um ataque livre
+      checkFreeAttack: {
+        // Identificadores
+        let oppositeParity = ( committer.deck ?? committer.summoner.deck ).owner.parity == 'odd' ? 'even' : 'odd',
+            opponentBeing = this.target.getAdjacentGridSlots( oppositeParity ).card;
+
+        // Encerra bloco caso ente adversário adjacente à nova zona de engajamento do acionante não exista ou não seja um ente físico
+        if( !( opponentBeing instanceof m.PhysicalBeing ) ) break checkFreeAttack;
+
+        // Define função a filtrar manobras inválidas para o ataque de oportunidade
+        let getValidAttacks = ( attack ) => attack.range.replace( /\d/g, '' ) == 'R' && attack.range.replace( /\D/g, '' ) >= 1;
+
+        // Define argumentos da modal de confirmação do ataque livre
+        let confirmModalArguments = [ 'confirm-free-attack-by-engage-action', {
+              engager: committer, attacker: opponentBeing, slot: this.target
+            } ];
+
+        // Inicia execução do ataque livre, e aguarda seu término
+        yield ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack(
+          opponentBeing, getValidAttacks, () => action.currentExecution?.next(), confirmModalArguments, committer
+        ) ).next();
+      }
+
       // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
       this.target.pullBeings();
+
+      // Força conclusão da ação
+      this.complete( 'finish' );
 
       // Retorna ação
       return this;

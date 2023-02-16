@@ -145,8 +145,8 @@ defineProperties: {
         // Encerra bloco caso não haja possibilidade de defensor desferir ataques livres
         if( !getValidAttacks ) break checkFreeAttack;
 
-        // Define entradas da modal de confirmação do ataque livre
-        let confirmModalArguments = [ 'confirm-free-attack-at-attacker', {
+        // Define argumentos da modal de confirmação do ataque livre
+        let confirmModalArguments = [ 'confirm-free-attack-by-melee-range', {
               attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
             } ];
 
