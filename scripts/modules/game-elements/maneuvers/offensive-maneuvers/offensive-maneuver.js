@@ -24,8 +24,18 @@ export const OffensiveManeuver = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição de propriedades
-  for( let property of [ 'damage', 'penetration', 'range' ] ) this[ property ] = config[ property ] ?? this[ property ];
+  /// Itera por dano, penetração e alcance
+  for( let property of [ 'damage', 'penetration', 'range' ] ) {
+    // Atribui à manobra valor passado da propriedade alvo
+    this[ property ] = config[ property ] ?? this[ property ];
+
+    // Adiciona propriedade alvo ao objeto de alterações
+    this.changes[ property ] = property == 'damage' ? {} : [];
+
+    // Caso propriedade seja o dano, adiciona suas subpropriedades ao registro de alterações
+    if( property == 'damage' )
+      Object.assign( this.changes.damage, Object.fromEntries( Object.entries( this.damage ).map( damage => [ damage[ 0 ], [] ] ) ) );
+  }
 }
 
 /// Propriedades do construtor

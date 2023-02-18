@@ -270,6 +270,8 @@ import * as m from '../../../../modules.js';
         return `This attack can only target ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `The target must be within the attack's range.`;
+      case 'attack-rapture-too-high-health':
+        return `This being needs to have at most ${ config.maxHealth } health point${ config.maxHealth == 1 ? '' : 's' } to be targetable by this maneuver.`;
       case 'attack-prevented-by-lack-of-points':
         return `The attack of ${ config.attacker.content.designation.title } was prevented due to the lack of points for its commitment.`;
       case 'target-occupant-able-to-commit-relocate':

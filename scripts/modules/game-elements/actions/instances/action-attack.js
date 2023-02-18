@@ -366,7 +366,7 @@ defineProperties: {
         for( let i = 0; i < combatBreak.damages.length; i++ ) {
           // Identificadores
           let currentDamage = combatBreak.damages[ i ],
-              inflictedDamage = currentDamage.gaugeInflictedPoints( attackPoints, defender, i ? 0 : attack.maneuver.penetration );
+              inflictedDamage = currentDamage.gaugePoints( defender, attackPoints, i ? 0 : attack.maneuver.penetration );
 
           // Filtra danos zerados
           if( !inflictedDamage ) continue;
@@ -388,6 +388,20 @@ defineProperties: {
           // Encerra bloco caso nenhum dos jogadores tenha pontos de destino
           if( Object.values( players ).every( player => !player.fatePoints.current.get() ) ) break overtime;
 
+          // Para caso ataque da parada seja 'Arrebatar'
+          if( attack.maneuver instanceof m.ManeuverRapture ) {
+            // Identificadores
+            let etherDamage = combatBreak.damages.find( damage => damage instanceof m.DamageEther ),
+                { validateInfliction } = etherDamage,
+                damageAmount = inflictedDamages.ether,
+                isSpirit = attacker instanceof m.Spirit,
+                isWithFatePoints = Boolean( players[ attackerParity ].fatePoints.current.get() );
+
+            // Encerra bloco caso dano não possa ser infligido
+            if( !validateInfliction( defender, damageAmount ) && ( isSpirit || !validateInfliction( defender, damageAmount * 2 ) || !isWithFatePoints ) )
+              break overtime;
+          }
+
           // Indica que rodapé pode ser modificado no momento
           combatBreak.footer.isEnabled = true;
 
@@ -404,19 +418,37 @@ defineProperties: {
           // Remove barra sobre atribuição de pontos de destino
           bar.remove();
 
-          // Para caso jogador do atacante tenha atribuído um ponto de destino
-          if( fateIcons[ attackerParity ].isToUseFatePoint ) {
+          // Operações para o ponto de destino do atacante
+          attakerFatePoint: {
+            // Não executa bloco caso jogador do atacante não tenha atribuído um ponto de destino
+            if( !fateIcons[ attackerParity ].isToUseFatePoint ) break attakerFatePoint;
+
             // Remove 1 ponto de destino do jogador do atacante
             players[ attackerParity ].fatePoints.decrease( 1 );
+
+            // Encerra bloco caso atacante seja um espírito e manobra seja arrebatar
+            if( attacker instanceof m.Spirit && attack.maneuver instanceof m.ManeuverRapture ) break attakerFatePoint;
 
             // Dobra danos a serem infligidos
             Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] *= 2 );
           }
 
-          // Para caso oponente do atacante tenha atribuído um ponto de destino
-          if( fateIcons[ opponentParity ].isToUseFatePoint ) {
+          // Operações para o ponto de destino do oponente
+          opponentFatePoint: {
+            // Não executa bloco caso oponente não tenha atribuído um ponto de destino
+            if( !fateIcons[ opponentParity ].isToUseFatePoint ) break opponentFatePoint;
+
             // Remove 1 ponto de destino do oponente do atacante
             players[ opponentParity ].fatePoints.decrease( 1 );
+
+            // Para caso atacante seja um espírito e manobra seja arrebatar
+            if( attacker instanceof m.Spirit && attack.maneuver instanceof m.ManeuverRapture ) {
+              // Caso jogador do atacante não tenha gasto 1 ponto de destino, zera dano de éter a ser infligido
+              if( !fateIcons[ attackerParity ].isToUseFatePoint ) inflictedDamages.ether = 0;
+
+              // Encerra bloco
+              break opponentFatePoint;
+            }
 
             // Reduz pela metade danos a serem infligidos
             Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] = Math.round( inflictedDamages[ key ] / 2 ) );
@@ -433,7 +465,7 @@ defineProperties: {
         function applyDamage() {
           // Aplicação do dano
           for( let damageName in inflictedDamages )
-            combatBreak.damages.find( damage => damage.name.endsWith( '-' + damageName ) ).inflictPoints( inflictedDamages[ damageName ], defender );
+            combatBreak.damages.find( damage => damage.name.endsWith( '-' + damageName ) ).inflictPoints( defender, inflictedDamages[ damageName ] );
         }
       }
 
@@ -453,9 +485,9 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ committerDeck, targetDeck ] = [ this.committer.deck ?? this.committer.summoner.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ],
-          { targetType } = this.attack.maneuver;
+      var { committer, attack: { maneuver, maneuver: { targetType } } } = this,
+          [ committerDeck, targetDeck ] = [ committer.deck ?? committer.summoner.deck, target.deck ?? target.summoner?.deck ],
+          [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ];
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -468,12 +500,15 @@ defineProperties: {
         ) );
 
       // Validação da distinção de alvo
-      if( this.committer == target )
+      if( committer == target )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-committer' ) );
 
       // Validação do alcance
-      if( !m.GameAction.validateRange( this.committer.slot, target.slot, this.attack.maneuver.range ) )
+      if( !m.GameAction.validateRange( committer.slot, target.slot, maneuver.range ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-invalid-range' ) );
+
+      // Validação da manobra, se aplicável
+      if( maneuver.validateTarget && !maneuver.validateTarget( committer, target ) ) return false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

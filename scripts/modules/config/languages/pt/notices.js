@@ -270,6 +270,8 @@ import * as m from '../../../../modules.js';
         return `Esse ataque apenas pode mirar ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `O alvo deve ser abarcado pelo alcance do ataque.`;
+      case 'attack-rapture-too-high-health':
+        return `Esse ente precisa estar com no máximo ${ config.maxHealth } ponto${ config.maxHealth == 1 ? '' : 's' } de vida para ser mirável por essa manobra.`;
       case 'attack-prevented-by-lack-of-points':
         return `O ataque de ${ config.attacker.content.designation.title } foi impedido devido à falta de pontos para seu acionamento.`;
       case 'target-occupant-able-to-commit-relocate':

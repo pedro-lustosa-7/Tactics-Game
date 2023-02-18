@@ -15,7 +15,12 @@ export const GameDamage = function ( config = {} ) {
     m.oAssert( Number.isInteger( damagePoints ) && damagePoints > 0 );
   }
 
-  // Atribuição dos pontos de dano
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos pontos de dano
   this.points = damagePoints;
 }
 
@@ -38,11 +43,11 @@ defineProperties: {
     damage.points = 0;
 
     /// Calcula pontos de dano a serem infligidos a um alvo
-    damage.gaugeInflictedPoints = function ( attackPoints, target, penetration = 0 ) {
+    damage.gaugePoints = function ( target, attackPoints, penetration = 0 ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( Number.isInteger( attackPoints ) && attackPoints >= 0 && attackPoints <= 10 );
         m.oAssert( target instanceof m.Being );
+        m.oAssert( Number.isInteger( attackPoints ) && attackPoints >= 0 && attackPoints <= 10 );
         m.oAssert( Number.isInteger( penetration ) && penetration >= 0 );
       }
 
@@ -81,17 +86,23 @@ defineProperties: {
     }
 
     /// Inflige pontos de dano a um alvo
-    damage.inflictPoints = function ( damagePoints, target, isToEnd = false ) {
+    damage.inflictPoints = function ( target, damagePoints, isToEnd = false ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
         m.oAssert( target instanceof m.Being );
         m.oAssert( target.activity == 'active' );
+        m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
       }
 
       // Identificadores
       var beingAttributes = target.content.stats.attributes,
           targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy';
+
+      // Não executa função caso infligimento do dano seja invalidado
+      if( this.validateInfliction && !this.validateInfliction( target, damagePoints ) ) return false;
+
+      // Sinaliza início do infligimento do dano
+      m.events.damageChangeStart.inflict.emit( this, { damageTarget: target, damagePoints: damagePoints } );
 
       // Reduz pontos de [vida/energia] do alvo
       beingAttributes.reduce( damagePoints, targetAttribute );
@@ -99,8 +110,17 @@ defineProperties: {
       // Caso [vida/energia] do alvo tenha sido zerada, remove-o
       if( !beingAttributes.current[ targetAttribute ] ) target.inactivate( isToEnd ? 'ended' : 'withdrawn' );
 
+      // Sinaliza fim do infligimento do dano
+      m.events.damageChangeEnd.inflict.emit( this, { damageTarget: target, damagePoints: damagePoints } );
+
       // Retorna alvo do dano
       return target;
     }
   }
 }
+
+/// Propriedades do protótipo
+GameDamage.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: GameDamage }
+} );

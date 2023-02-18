@@ -515,7 +515,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que eles não sejam visíveis à maioria dos entes físicos, interações mentais entre ambos são comuns.',
                 effects:
-                  'Seu ataque "arrebatar" apenas mira os cuja vida atual não seja maior que metade da vida base.\n\n' +
+                  'Seu ataque "arrebatar" apenas mira os cuja vida atual seja [igual a/menor que] metade da vida base.\n\n' +
                   'Na delonga de seu ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0, ao passo que o ponto de destino usável por ti apenas anula esse eventual efeito.'
               };
             case 'demon':
@@ -525,7 +525,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Demônios são nativos do Abismo, um plano de alta negatividade. Lá, eles escravizam espíritos, para mormente usufruírem de sua energia e os usarem em conflitos internos ou em operações no plano etéreo.',
                 effects:
-                  'Seu ataque "arrebatar" apenas mira os cuja vida atual não seja maior que 3/4 da vida base.'
+                  'Seu ataque "arrebatar" apenas mira os cuja vida atual seja [igual a/menor que] 3/4 da vida base.'
               };
             case 'angel':
               return {
@@ -2110,7 +2110,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Disparos Poderosos',
             description:
-              'O alcance dos ataques "disparar" de arcos em uso por orques aumenta em 1, até R5.'
+              'A penetração e o alcance dos ataques "disparar" de arcos em uso por orques aumentam em 1, até, respectivamente, 10 e R5.'
           };
         case 'arcane-mastery':
           return {

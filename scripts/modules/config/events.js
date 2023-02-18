@@ -92,6 +92,12 @@ defineProperties: {
   // Para fim de mudanças em ações
   events.actionChangeEnd = {};
 
+  // Para início de mudanças de danos
+  events.damageChangeStart = {};
+
+  // Para fim de mudanças de danos
+  events.damageChangeEnd = {};
+
   // Para início de mudanças em condições
   events.conditionChangeStart = {};
 
@@ -2238,6 +2244,58 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'damageChangeStart'
+  damageChangeStart: {
+    // Identificadores
+    let damageChangeStart = events.damageChangeStart;
+
+    // Qualquer mudança de dano
+    damageChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'damage-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'damage-change-start-any', target, handler, config )
+    };
+
+    // Infligimento de dano
+    damageChangeStart.inflict = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'damage-change-start-inflict', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'damage-change-start-inflict', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'damage-change-start-inflict', 'damage-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'damageChangeEnd'
+  damageChangeEnd: {
+    // Identificadores
+    let damageChangeEnd = events.damageChangeEnd;
+
+    // Qualquer mudança de dano
+    damageChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'damage-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'damage-change-end-any', target, handler, config )
+    };
+
+    // Infligimento de dano
+    damageChangeEnd.inflict = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'damage-change-end-inflict', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'damage-change-end-inflict', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'damage-change-end-inflict', 'damage-change-end-any' );
       }
     };
   }

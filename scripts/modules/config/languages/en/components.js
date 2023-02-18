@@ -206,9 +206,15 @@ import * as m from '../../../../modules.js';
         // Para o texto suspenso dos dados de penalidades de ataque
         diePenaltyHoverText: 'Penalty',
         // Para o texto suspenso dos textos de dano total
-        getTotalDamageHoverText: function ( damage ) {
-          return `Total ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } damage to be inflicted\n` +
-                 `Click on it to see the formula`;
+        getTotalDamageHoverText: function ( damage, points = 0 ) {
+          // Identificadores
+          var { getDamage } = m.languages.keywords,
+              headingText = points ?
+                `The ${ getDamage( damage.name ).toLowerCase() } damage must have at least ${ points } point${ points == 1 ? '' : 's' } to be inflicted` :
+                `Total ${ getDamage( damage.name ).toLowerCase() } damage to be inflicted`;
+
+          // Retorna texto sobre dano total
+          return headingText + '\nClick on it to see the formula';
         },
         // Para o texto suspenso da seta de retorno ao dano total
         shortDamageArrowHoverText: 'Back to compressed damage',

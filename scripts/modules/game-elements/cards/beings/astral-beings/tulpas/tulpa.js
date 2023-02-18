@@ -10,7 +10,8 @@ export const Tulpa = function ( config = {} ) {
 
   // Identificadores
   var { summoner } = config,
-      { attributes } = this.content.stats;
+      { attributes } = this.content.stats,
+      postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
@@ -24,6 +25,11 @@ export const Tulpa = function ( config = {} ) {
 
   //// Outros atributos
   for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
+
+  // Eventos
+
+  /// Para restaurar energia em pós-combates
+  m.events.flowChangeEnd.finish.add( postCombat.getChild( 'being-block' ), () => attributes.restore( 2, 'energy' ) );
 }
 
 /// Propriedades do construtor

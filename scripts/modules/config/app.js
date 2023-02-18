@@ -119,7 +119,7 @@ defineProperties: {
             tint: m.data.colors.black,
             maxWidth: 300
           },
-          hoverText = new PIXI.BitmapText( element.hoverText, textStyle ),
+          hoverText = textContainer.bitmap = new PIXI.BitmapText( element.hoverText, textStyle ),
           hoverTextContainerParent = ( function () {
             // Caso elemento esteja na tela, define-a como seu ascendente
             for( let elementParent = element.parent; elementParent; elementParent = elementParent.parent )

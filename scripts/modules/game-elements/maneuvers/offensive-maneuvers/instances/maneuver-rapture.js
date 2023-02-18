@@ -35,6 +35,29 @@ defineProperties: {
 
     /// Alcance
     maneuver.range = 'G1';
+
+    /// Validação do alvo
+    maneuver.validateTarget = function ( committer, target ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ m.Spirit, m.Demon ].some( constructor => committer instanceof constructor ) );
+        m.oAssert( committer.content.stats.effectivity.maneuvers.natural.current.attacks.some( attack => attack == this ) );
+        m.oAssert( target instanceof m.PhysicalBeing );
+      }
+
+      // Identificadores
+      var targetAttributes = target.content.stats.attributes,
+          maxHealth = Math.round( targetAttributes.base.health * ( committer instanceof m.Spirit ? .5 : .75 ) );
+
+      // Invalida alvo da manobra caso sua vida atual seja maior que a máxima permitida
+      if( targetAttributes.current.health > maxHealth )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText(
+          'attack-rapture-too-high-health', { maxHealth: maxHealth }
+        ) );
+
+      // Indica que alvo da manobra é válido
+      return true;
+    }
   }
 
   // Aplica dano colateral da manobra
@@ -54,7 +77,7 @@ defineProperties: {
 
     // Adiciona evento para reduzir energia de ente astral após término de seu ataque
     m.events.actionChangeEnd.complete.add(
-      beingAttack, () => ( new m.DamageEther( { points: 2 } ) ).inflictPoints( spentPoints * 2, being ), { once: true }
+      beingAttack, () => ( new m.DamageEther( { points: 2 } ) ).inflictPoints( being, spentPoints * 2 ), { once: true }
     );
   }
 }

@@ -515,7 +515,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Spirits are the consciousnesses of the [unawakened/deceased], who wander the ethereal plane. Even though they are not visible to most physical beings, mental interactions between the two are common.',
                 effects:
-                  'Its "rapture" attack only targets those whose current health is not greater than half of their base health.\n\n' +
+                  'Its "rapture" attack only targets those whose current health is [equal to/less than] half of their base health.\n\n' +
                   'In the overtime of its "rapture" attack, the fate point usable by the opponent reduces this attack\'s damage to 0, whereas the fate point usable by you only negates this possible effect.'
               };
             case 'demon':
@@ -525,7 +525,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Demons are native to the Abyss, a plane of high negativity. There, they enslave spirits, mainly to enjoy their energy and use them in internal conflicts or in operations on the ethereal plane.',
                 effects:
-                  'Its "rapture" attack only targets those whose current health is not greater than 3/4 of their base health.'
+                  'Its "rapture" attack only targets those whose current health is [equal to/less than] 3/4 of their base health.'
               };
             case 'angel':
               return {
@@ -2111,7 +2111,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Powerful Shots',
             description:
-              'The range of "shoot" attacks from bows in use by orcs increases by 1, up to R5.'
+              'The penetration and range of "shoot" attacks from bows in use by orcs increase by 1, up to, respectively, 10 and R5.'
           };
         case 'arcane-mastery':
           return {

@@ -693,18 +693,26 @@ defineProperties: {
       // Identificadores
       var { attack: { maneuver }, damages, defender, footer: elementFooter } = this,
           { damagePreview: { short: shortPreview } } = elementFooter,
-          attackPoints = this.gaugeInflictedAttack();
+          attackPoints = this.gaugeInflictedAttack(),
+          combatBreakTexts = m.languages.components.combatBreak();
 
       // Itera por danos da parada
       for( let i = 0; i < damages.length; i++ ) {
         // Identificadores
         let damage = damages[ i ],
-            totalDamage = damage.gaugeInflictedPoints( attackPoints, defender, i ? 0 : maneuver.penetration ),
+            totalDamage = damage.gaugePoints( defender, attackPoints, i ? 0 : maneuver.penetration ),
             previousSeparator = shortPreview.separators[ i - 1 ],
-            [ currentDamage, currentSeparator ] = [ shortPreview.damages[ i ], shortPreview.separators[ i ] ];
+            [ currentDamage, currentSeparator ] = [ shortPreview.damages[ i ], shortPreview.separators[ i ] ],
+            isValidInfliction = !damage.validateInfliction || damage.validateInfliction( defender, totalDamage );
 
         // Atualiza valor exibido do dano previsto atinente
         currentDamage.text = totalDamage.toString();
+
+        // Tinge texto em função de se infligimento do dano atinente é válido ou não
+        currentDamage.tint = isValidInfliction ? m.data.colors.white : m.data.colors.red;
+
+        // Atualiza texto suspenso sobre o dano atinente
+        currentDamage.hoverText = combatBreakTexts.getTotalDamageHoverText( damage, isValidInfliction ? 0 : defender.content.stats.attributes.current.health );
 
         // Atualiza posicionamento horizontal dos componentes atuais do dano resumido
 
@@ -729,7 +737,7 @@ defineProperties: {
           defenderNaturalResistances = defender.content.stats.effectivity.resistances.natural.current,
           defenderGarments = defender.garments ?? {},
           attackPoints = this.gaugeInflictedAttack(),
-          totalDamage = targetDamage.gaugeInflictedPoints( attackPoints, defender, damages[ 0 ] == targetDamage ? maneuver.penetration : 0 ),
+          totalDamage = targetDamage.gaugePoints( defender, attackPoints, damages[ 0 ] == targetDamage ? maneuver.penetration : 0 ),
           combatBreakTexts = m.languages.components.combatBreak();
 
       // Validação

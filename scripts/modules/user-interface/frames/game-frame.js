@@ -396,6 +396,37 @@ defineProperties: {
         displayCard.componentsMenu.x = frame.width - displayCard.x * 2 - displayCard.componentsMenu.width;
       }
 
+      // Atualização do texto suspenso
+      updateHoverText: {
+        // Apenas executa bloco caso moldura tenha sido atualizada
+        if( !isUpdate ) break updateHoverText;
+
+        // Captura eventual texto suspenso
+        let hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( frame.name + '-' ) && child.name?.endsWith( '-hover-text' ) );
+
+        // Apenas executa bloco caso haja um texto suspenso
+        if( !hoverText ) break updateHoverText;
+
+        // Captura componentes da moldura
+        let componentsMenuOptions = displayCard.componentsMenu.options,
+            visibleComponent = Object.values( componentsMenuOptions ).find( option => option.source.visible )?.source;
+
+        // Apenas executa bloco caso texto suspenso não provenha de uma das opções do menu de componentes
+        if( Object.values( componentsMenuOptions ).some( option => option.oCheckCursorOver() ) ) break updateHoverText;
+
+        // Identifica se texto suspenso provém ou não do cabeçalho
+        let isHeadingHoverText = hoverText.bitmap.text.includes( '-fixedContent-' );
+
+        // Não executa bloco caso texto suspenso provenha do cabeçalho e ele não tenha sido atualizado
+        if( isHeadingHoverText && !componentsToUpdate.includes( 'cardHeading' ) ) break updateHoverText;
+
+        // Não executa bloco caso texto suspenso não provenha do cabeçalho e seu componente não tenha sido atualizado
+        if( !isHeadingHoverText && !componentsToUpdate.includes( visibleComponent.name ) ) break updateHoverText;
+
+        // Remove texto suspenso da moldura
+        m.app.removeHoverText( hoverText );
+      }
+
       // Retorna conteúdo da moldura
       return this;
 

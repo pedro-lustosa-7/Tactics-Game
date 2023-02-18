@@ -12,8 +12,14 @@ export const GameManeuver = function ( config = {} ) {
     m.oAssert( !config.recovery || config.recovery >= 0 && config.recovery <= 5 );
   }
 
-  // Atribuição do modificador e da recuperação
-  for( let property of [ 'modifier', 'recovery' ] ) this[ property ] = config[ property ] ?? this[ property ];
+  // Itera por modificador e recuperação
+  for( let property of [ 'modifier', 'recovery' ] ) {
+    // Atribui à manobra valor passado da propriedade alvo
+    this[ property ] = config[ property ] ?? this[ property ];
+
+    // Adiciona propriedade alvo ao objeto de alterações
+    this.changes[ property ] = [];
+  }
 }
 
 /// Propriedades do construtor
@@ -33,5 +39,8 @@ defineProperties: {
 
     /// Recuperação
     maneuver.recovery = 0;
+
+    /// Para registro de mudanças na manobra
+    maneuver.changes = {};
   }
 }
