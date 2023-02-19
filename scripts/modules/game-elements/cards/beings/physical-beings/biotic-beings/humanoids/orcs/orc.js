@@ -131,54 +131,28 @@ defineProperties: {
     function increaseStats() {
       // Identificadores
       var shootAttack = item.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot ),
-          rangeScope = shootAttack.range.replace( /\d/g, '' ),
-          rangeExtension = Number( shootAttack.range.replace( /\D/g, '' ) );
+          rangeExtension = shootAttack?.range.replace( /\D/g, '' );
 
-      // Para caso penetração seja menor que 10
-      if( shootAttack.penetration < 10 ) {
-        // Aumenta penetração
-        shootAttack.penetration += 1;
+      // Não executa função caso manobra 'disparar' não exista
+      if( !shootAttack ) return;
 
-        // Registra aumento da penetração
-        shootAttack.changes.penetration.push( { name: 'orc-powerful-shots', value: 1 } );
-      }
+      // Caso penetração seja menor que 10, aumenta-a em 1
+      if( shootAttack.penetration < 10 ) shootAttack.applyModifier( 'penetration', 1, 'orc-powerful-shots' );
 
-      // Para caso extensão do alcance seja menor que 5
-      if( rangeExtension < 5 ) {
-        // Aumenta alcance
-        shootAttack.range = rangeScope + ++rangeExtension;
-
-        // Registra aumento do alcance
-        shootAttack.changes.range.push( { name: 'orc-powerful-shots', value: 1 } );
-      }
+      // Caso extensão do alcance seja menor que 5, aumenta-a em 1
+      if( rangeExtension < 5 ) shootAttack.applyModifier( 'range', 1, 'orc-powerful-shots' );
     }
 
     // Reduz estatísticas atinentes de manobra 'disparar'
     function decreaseStats() {
       // Identificadores
-      var shootAttack = item.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot ),
-          rangeScope = shootAttack.range.replace( /\d/g, '' ),
-          rangeExtension = Number( shootAttack.range.replace( /\D/g, '' ) ),
-          penetrationChangeIndex = shootAttack.changes.penetration.findIndex( change => change.name == 'orc-powerful-shots' ),
-          rangeChangeIndex = shootAttack.changes.range.findIndex( change => change.name == 'orc-powerful-shots' );
+      var shootAttack = item.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot );
 
-      // Caso tenha havido uma alteração na penetração
-      if( penetrationChangeIndex >= 0 ) {
-        // Reduz penetração
-        shootAttack.penetration -= 1;
+      // Não executa função caso manobra 'disparar' não exista
+      if( !shootAttack ) return;
 
-        // Remove registro do aumento da penetração
-        shootAttack.changes.penetration.splice( penetrationChangeIndex, 1 );
-      }
-
-      // Caso tenha havido uma alteração no alcance
-      if( rangeChangeIndex >= 0 ) {
-        // Reduz alcance
-        shootAttack.range = rangeScope + --rangeExtension;
-
-        // Remove registro do aumento do alcance
-        shootAttack.changes.range.splice( rangeChangeIndex, 1 );
-      }
+      // Remove modificadores pertinentes, quando existentes
+      for( let stat of [ 'penetration', 'range' ] ) shootAttack.dropModifier( stat, 'orc-powerful-shots' );
     }
   }
 }
