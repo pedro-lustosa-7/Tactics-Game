@@ -90,19 +90,22 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof m.Being );
-        m.oAssert( target.activity == 'active' );
         m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
       }
 
       // Identificadores
       var beingAttributes = target.content.stats.attributes,
-          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy';
+          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
+          eventTargets = [ this, target ];
+
+      // Não executa função caso ente não esteja ativo
+      if( !target.activity == 'active' ) return false;
 
       // Não executa função caso infligimento do dano seja invalidado
       if( this.validateInfliction && !this.validateInfliction( target, damagePoints ) ) return false;
 
       // Sinaliza início do infligimento do dano
-      m.events.damageChangeStart.inflict.emit( this, { damageTarget: target, damagePoints: damagePoints } );
+      for( let eventTarget of eventTargets ) m.events.damageChangeStart.inflict.emit( eventTarget, { damageTarget: target, damagePoints: damagePoints } );
 
       // Reduz pontos de [vida/energia] do alvo
       beingAttributes.reduce( damagePoints, targetAttribute );
@@ -111,7 +114,7 @@ defineProperties: {
       if( !beingAttributes.current[ targetAttribute ] ) target.inactivate( isToEnd ? 'ended' : 'withdrawn' );
 
       // Sinaliza fim do infligimento do dano
-      m.events.damageChangeEnd.inflict.emit( this, { damageTarget: target, damagePoints: damagePoints } );
+      for( let eventTarget of eventTargets ) m.events.damageChangeEnd.inflict.emit( eventTarget, { damageTarget: target, damagePoints: damagePoints } );
 
       // Retorna alvo do dano
       return target;

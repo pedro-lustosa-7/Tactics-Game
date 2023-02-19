@@ -463,9 +463,24 @@ defineProperties: {
 
         // Aplica dano da parada de combate
         function applyDamage() {
-          // Aplicação do dano
-          for( let damageName in inflictedDamages )
-            combatBreak.damages.find( damage => damage.name.endsWith( '-' + damageName ) ).inflictPoints( defender, inflictedDamages[ damageName ] );
+          // Identificadores
+          var inflictedDamage = 0;
+
+          // Itera por danos a serem infligidos
+          for( let damageName in inflictedDamages ) {
+            // Identificadores
+            let currentDamage = combatBreak.damages.find( damage => damage.name.endsWith( '-' + damageName ) ),
+                damagePoints = inflictedDamages[ damageName ];
+
+            // Tenta infligir dano ao defensor, e filtra danos que não foram infligidos
+            if( !currentDamage.inflictPoints( defender, damagePoints ) ) continue;
+
+            // Soma pontos de dano atuais aos pontos de dano infligido
+            inflictedDamage += damagePoints;
+          }
+
+          // Verifica se ações do defensor devem ser impedidas devido ao dano infligido
+          defender.preventActionsOnDamage( inflictedDamage );
         }
       }
 
@@ -617,13 +632,13 @@ defineProperties: {
   ActionAttack.executeFreeAttack = function * ( committer, getValidAttacks, finishAction, confirmModalArguments, defender = null ) {
     // Validação
     if( m.app.isInDevelopment ) {
+      m.oAssert( this.freeAttackExecution );
       m.oAssert( committer instanceof m.Being );
       m.oAssert( [ getValidAttacks, finishAction ].every( value => typeof value == 'function' ) );
       m.oAssert( Array.isArray( confirmModalArguments ) );
       m.oAssert( confirmModalArguments[ 0 ] && typeof confirmModalArguments[ 0 ] == 'string' );
       m.oAssert( !confirmModalArguments[ 1 ] || confirmModalArguments[ 1 ].constructor == Object );
       m.oAssert( !defender || defender instanceof m.Being );
-      m.oAssert( ActionAttack.freeAttackExecution );
     }
 
     // Não aciona ataque livre caso acionante esteja ocupado

@@ -12,8 +12,42 @@ import * as m from '../../../../modules.js';
   notices.getModalText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'deck-set-limit-reached':
-        return 'Alcançaste o limite de baralhos montados. Para montares um baralho novo, deves primeiro remover um baralho atual teu.';
+      case 'select-defense-for-attack': {
+        // Identificadores
+        let attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title,
+            attackerName = config.attacker.content.designation.full;
+
+        // Retorna texto para a modal
+        return `Seleciona uma defesa para "${ attackName }" (${ attackPoints }P), por ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
+      };
+      case 'confirm-free-attack-by-melee-range': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full,
+            defenderName = config.defender.content.designation.full,
+            attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title;
+
+        // Retorna texto para a modal
+        return `${ attackerName } atacará ${ defenderName } com "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Desejas antes lhe desferir um ataque livre?`;
+      };
+      case 'confirm-free-attack-by-engage-action': {
+        // Identificadores
+        let engagerName = config.engager.content.designation.full,
+            attackerName = config.attacker.content.designation.full,
+            cardSlotName = config.slot.name;
+
+        // Retorna texto para a modal
+        return `${ engagerName } acaba de engajar em ${ cardSlotName }. Desejas lhe desferir um ataque livre com ${ attackerName }?`;
+      };
+      case 'select-maneuver-for-free-attack':
+        return 'Seleciona uma manobra para o ataque livre.';
+      case 'select-embedded-item':
+        return 'Seleciona o equipamento embutido alvo.';
+      case 'select-item-attacher':
+        return 'Seleciona o vinculante para o equipamento alvo.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Atribui o mana para a canalização da magia';
@@ -36,44 +70,30 @@ import * as m from '../../../../modules.js';
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
-      case 'select-embedded-item':
-        return 'Seleciona o equipamento embutido alvo.';
-      case 'select-item-attacher':
-        return 'Seleciona o vinculante para o equipamento alvo.';
-      case 'confirm-free-attack-by-melee-range': {
+      case 'fate-break-contested':
+        return 'Teu ponto de destino usado foi contestado.';
+      case 'fate-break-keep-actions-in-progress': {
         // Identificadores
-        let attackerName = config.attacker.content.designation.full,
-            defenderName = config.defender.content.designation.full,
-            attackName = m.languages.keywords.getManeuver( config.attack.name ),
-            attackPoints = config.maneuverSource.currentPoints,
-            sourceName = config.maneuverSource.source?.content.designation.title;
+        let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `${ attackerName } atacará ${ defenderName } com "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Desejas antes lhe desferir um ataque livre?`;
-      }
-      case 'confirm-free-attack-by-engage-action': {
+        return `Desejas gastar 1 ponto de destino contestável para que ${ committerName } não tenha suas ações em andamento impedidas?`;
+      };
+      case 'fate-break-keep-actions-in-progress-contestation': {
         // Identificadores
-        let engagerName = config.engager.content.designation.full,
-            attackerName = config.attacker.content.designation.full,
-            cardSlotName = config.slot.name;
+        let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `${ engagerName } acaba de engajar em ${ cardSlotName }. Desejas lhe desferir um ataque livre com ${ attackerName }?`;
-      }
-      case 'select-maneuver-for-free-attack':
-        return 'Seleciona uma manobra para o ataque livre.';
-      case 'select-defense-for-attack': {
-        // Identificadores
-        let attackName = m.languages.keywords.getManeuver( config.attack.name ),
-            attackPoints = config.maneuverSource.currentPoints,
-            sourceName = config.maneuverSource.source?.content.designation.title,
-            attackerName = config.attacker.content.designation.full;
-
-        // Retorna texto para a modal
-        return `Seleciona uma defesa para "${ attackName }" (${ attackPoints }P), por ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
-      }
+        return `O oponente gastou 1 ponto de destino para que ${ committerName } não tenha suas ações em andamento impedidas. Desejas o contestar?`;
+      };
       case 'exit-match-screen':
         return 'Realmente desejas abandonar a partida atual?';
+      case 'name-deck-set':
+        return `Nomeia este ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
+      case 'name-deck-set-placeholder':
+        return `Apenas letras latinas e dígitos`;
+      case 'alert-deck-set-editing':
+        return 'Ao salvar a edição de um baralho, suas estatísticas sobre partidas são zeradas. Caso não desejes isso, deves cancelar esta edição e editar uma cópia desse baralho.';
       case 'confirm-deck-set-saving': {
         // Identificadores
         let { decksSet, isNewDeck } = config,
@@ -99,10 +119,6 @@ import * as m from '../../../../modules.js';
         // Retorna texto de confirmação
         return confirmationText;
       };
-      case 'name-deck-set':
-        return `Nomeia este ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
-      case 'name-deck-set-placeholder':
-        return `Apenas letras latinas e dígitos`;
       case 'deck-set-saved': {
         // Identificadores
         let modalText = config.isDeckSet ? 'Conjunto de baralhos ' : 'Baralho ';
@@ -114,8 +130,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
-      case 'alert-deck-set-editing':
-        return 'Ao salvar a edição de um baralho, suas estatísticas sobre partidas são zeradas. Caso não desejes isso, deves cancelar esta edição e editar uma cópia desse baralho.';
+      case 'deck-set-limit-reached':
+        return 'Alcançaste o limite de baralhos montados. Para montares um baralho novo, deves primeiro remover um baralho atual teu.';
       case 'confirm-deck-set-removal':
         return 'Realmente desejas remover esse baralho de teus baralhos montados?';
       default:

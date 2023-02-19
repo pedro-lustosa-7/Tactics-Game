@@ -12,8 +12,42 @@ import * as m from '../../../../modules.js';
   notices.getModalText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'deck-set-limit-reached':
-        return 'You have reached the limit of decks you can have. To build a new deck, you must first remove a current deck of yours.';
+      case 'select-defense-for-attack': {
+        // Identificadores
+        let attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title,
+            attackerName = config.attacker.content.designation.full;
+
+        // Retorna texto para a modal
+        return `Select a defense for "${ attackName }" (${ attackPoints }P), by ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
+      };
+      case 'confirm-free-attack-by-melee-range': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full,
+            defenderName = config.defender.content.designation.full,
+            attackName = m.languages.keywords.getManeuver( config.attack.name ),
+            attackPoints = config.maneuverSource.currentPoints,
+            sourceName = config.maneuverSource.source?.content.designation.title;
+
+        // Retorna texto para a modal
+        return `${ attackerName } will attack ${ defenderName } with "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Do you want to make a free attack against them before?`;
+      };
+      case 'confirm-free-attack-by-engage-action': {
+        // Identificadores
+        let engagerName = config.engager.content.designation.full,
+            attackerName = config.attacker.content.designation.full,
+            cardSlotName = config.slot.name;
+
+        // Retorna texto para a modal
+        return `${ engagerName } has just engaged in ${ cardSlotName }. Do you want to have ${ attackerName } make a free attack against them?`;
+      };
+      case 'select-maneuver-for-free-attack':
+        return 'Select a maneuver for the free attack.';
+      case 'select-embedded-item':
+        return 'Select the target embedded item.';
+      case 'select-item-attacher':
+        return 'Select the attacher for the target item.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Assign the mana for the spell\'s channeling';
@@ -36,44 +70,30 @@ import * as m from '../../../../modules.js';
         return 'Assign the mana to be absorbed.';
       case 'assign-mana-to-absorb-placeholder':
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
-      case 'select-embedded-item':
-        return 'Select the target embedded item.';
-      case 'select-item-attacher':
-        return 'Select the attacher for the target item.';
-      case 'confirm-free-attack-by-melee-range': {
+      case 'fate-break-contested':
+        return 'Your used fate point was contested.';
+      case 'fate-break-keep-actions-in-progress': {
         // Identificadores
-        let attackerName = config.attacker.content.designation.full,
-            defenderName = config.defender.content.designation.full,
-            attackName = m.languages.keywords.getManeuver( config.attack.name ),
-            attackPoints = config.maneuverSource.currentPoints,
-            sourceName = config.maneuverSource.source?.content.designation.title;
+        let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `${ attackerName } will attack ${ defenderName } with "${ attackName }" (${ attackPoints }P)${ sourceName ? ', via ' + sourceName : '' }. Do you want to make a free attack against them before?`;
-      }
-      case 'confirm-free-attack-by-engage-action': {
+        return `Do you want to spend 1 contestable fate point to not have the actions in progress of ${ committerName } prevented?`;
+      };
+      case 'fate-break-keep-actions-in-progress-contestation': {
         // Identificadores
-        let engagerName = config.engager.content.designation.full,
-            attackerName = config.attacker.content.designation.full,
-            cardSlotName = config.slot.name;
+        let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `${ engagerName } has just engaged in ${ cardSlotName }. Do you want to have ${ attackerName } make a free attack against them?`;
-      }
-      case 'select-maneuver-for-free-attack':
-        return 'Select a maneuver for the free attack.';
-      case 'select-defense-for-attack': {
-        // Identificadores
-        let attackName = m.languages.keywords.getManeuver( config.attack.name ),
-            attackPoints = config.maneuverSource.currentPoints,
-            sourceName = config.maneuverSource.source?.content.designation.title,
-            attackerName = config.attacker.content.designation.full;
-
-        // Retorna texto para a modal
-        return `Select a defense for "${ attackName }" (${ attackPoints }P), by ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
-      }
+        return `The opponent has spent 1 fate point to not have the actions in progress of ${ committerName } prevented. Do you want to contest it?`;
+      };
       case 'exit-match-screen':
         return 'Do you really want to leave the current match?';
+      case 'name-deck-set':
+        return `Name this ${ config.isDeckSet ? 'deck set' : 'deck' }.`;
+      case 'name-deck-set-placeholder':
+        return `Latin letters and digits only`;
+      case 'alert-deck-set-editing':
+        return 'When saving the edition of a deck, its statistics about matches are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
       case 'confirm-deck-set-saving': {
         // Identificadores
         let { decksSet, isNewDeck } = config,
@@ -99,10 +119,6 @@ import * as m from '../../../../modules.js';
         // Retorna texto de confirmação
         return confirmationText;
       };
-      case 'name-deck-set':
-        return `Name this ${ config.isDeckSet ? 'deck set' : 'deck' }.`;
-      case 'name-deck-set-placeholder':
-        return `Latin letters and digits only`;
       case 'deck-set-saved': {
         // Identificadores
         let modalText = config.isDeckSet ? 'Deck set ' : 'Deck ';
@@ -114,8 +130,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
-      case 'alert-deck-set-editing':
-        return 'When saving the edition of a deck, its statistics about matches are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
+      case 'deck-set-limit-reached':
+        return 'You have reached the limit of decks you can have. To build a new deck, you must first remove a current deck of yours.';
       case 'confirm-deck-set-removal':
         return 'Do you really want to remove this deck from your built decks?';
       default:

@@ -77,6 +77,9 @@ defineProperties: {
   // Partida atual
   GameMatch.current = null;
 
+  // Execução atual de 'GameMatch.executeFateBreak'
+  GameMatch.fateBreakExecution = null;
+
   // Iniciação de propriedades
   GameMatch.init = function ( match ) {
     // Validação
@@ -621,6 +624,9 @@ defineProperties: {
       // Não executa função caso partida lhe relativa não exista mais
       if( GameMatch.current?.flow != this ) return false;
 
+      // Não progride fluxo caso uma modal esteja inserida
+      if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return false;
+
       // Para permitir que fluxo conclua último avanço e evitar erros, atrasa avanço do fluxo caso ele ainda não tenha definido paridade atual como a ativa
       if( !this.parity.parent.children.active ) return this.advance();
 
@@ -714,6 +720,102 @@ defineProperties: {
 
     /// Jogadas do jogador par
     moves.even = [];
+  }
+
+  // Executa uma parada de destino
+  GameMatch.executeFateBreak = function * ( player, config = {} ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( this.current && this.fateBreakExecution );
+      m.oAssert( player instanceof m.GamePlayer );
+      m.oAssert( Object.keys( config ).every( key => [ 'successAction', 'failureAction', 'playerModalArguments', 'opponentModalArguments' ].includes( key ) ) );
+      m.oAssert( [ 'successAction', 'failureAction' ].some( key => config[ key ] && typeof config[ key ] == 'function' ) );
+      m.oAssert( Array.isArray( config.playerModalArguments ) );
+      m.oAssert( config.playerModalArguments[ 0 ] && typeof config.playerModalArguments[ 0 ] == 'string' );
+      m.oAssert( !config.playerModalArguments[ 1 ] || config.playerModalArguments[ 1 ].constructor == Object );
+    }
+
+    // Identificadores
+    var { parity: playerParity, fatePoints: playerFatePoints } = player,
+        { successAction, failureAction, playerModalArguments, opponentModalArguments } = config,
+        opponentParity = playerParity == 'odd' ? 'even' : 'odd',
+        opponent = this.current.players[ opponentParity ],
+        opponentFatePoints = opponent.fatePoints,
+        modal;
+
+    // Caso jogador alvo não tenha pontos de destino, encerra função
+    if( !playerFatePoints.current.get() ) return finishExecution();
+
+    // Gera modal para decisão sobre uso do ponto de destino
+    modal = new m.ConfirmationModal( {
+      text: m.languages.notices.getModalText( ...playerModalArguments ),
+      acceptAction: () => GameMatch.fateBreakExecution.next( true ),
+      declineAction: () => GameMatch.fateBreakExecution.next( false ),
+      isToKeepAfterAction: true
+    } ).insert();
+
+    // Captura decisão sobre uso do ponto de destino
+    let isToUseFatePoint = yield;
+
+    // Remove modal de decisão sobre uso do ponto de destino
+    modal.remove();
+
+    // Caso jogador tenha optado por não usar ponto de destino, encerra função
+    if( !isToUseFatePoint ) return finishExecution();
+
+    // Gasta 1 ponto de destino do jogador
+    playerFatePoints.decrease( 1 );
+
+    // Caso ponto de destino não seja contestável, encerra função
+    if( !opponentModalArguments ) return finishExecution( true );
+
+    // Caso oponente não tenha pontos de destino, encerra função
+    if( !opponentFatePoints.current.get() ) return finishExecution( true );
+
+    // Gera modal para decisão do oponente sobre uso do ponto de destino
+    modal = new m.ConfirmationModal( {
+      text: m.languages.notices.getModalText( ...opponentModalArguments ),
+      acceptAction: () => GameMatch.fateBreakExecution.next( true ),
+      declineAction: () => GameMatch.fateBreakExecution.next( false ),
+      isToKeepAfterAction: true
+    } ).insert();
+
+    // Captura decisão do oponente sobre uso do ponto de destino
+    isToUseFatePoint = yield;
+
+    // Remove modal de decisão sobre uso do ponto de destino
+    modal.remove();
+
+    // Caso oponente tenha optado por não usar ponto de destino, encerra função
+    if( !isToUseFatePoint ) return finishExecution( true );
+
+    // Gasta 1 ponto de destino do oponente
+    opponentFatePoints.decrease( 1 );
+
+    // Notifica a jogador sobre contestação de seu ponto de destino
+    yield modal = new m.AlertModal( {
+      text: m.languages.notices.getModalText( 'fate-break-contested' ),
+      action: () => GameMatch.fateBreakExecution.next( true ),
+      isToKeepAfterAction: true
+    } ).insert();
+
+    // Remove modal de notificação sobre contestação
+    modal.remove();
+
+    // Encerra função com o contestamento do uso do ponto de destino do jogador original
+    return finishExecution();
+
+    // Encerra execução da parada de destino atual
+    function finishExecution( wasUsed = false ) {
+      // Nulifica iterador da parada de destino
+      GameMatch.fateBreakExecution = null;
+
+      // Caso ponto de destino tenha sido usado de modo não contestado, retorna ação de sucesso, caso exista
+      if( wasUsed ) return successAction ? setTimeout( successAction, 0 ) : true;
+
+      // Caso ponto de destino não tenha sido usado ou tenha sido constestado, retorna ação de fracasso, caso exista
+      return failureAction ? setTimeout( failureAction, 0 ) : false;
+    }
   }
 }
 

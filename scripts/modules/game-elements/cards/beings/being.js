@@ -74,7 +74,7 @@ export const Being = function ( config = {} ) {
 
   /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
-    for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
+    for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, eventData => eventData.deck.setMaxCoins() );
 }
 
 /// Propriedades do construtor
@@ -202,6 +202,33 @@ defineProperties: {
 
       // Lança erro, para casos não previstos
       throw new Error( 'Unpredicted being to copy.' );
+    }
+
+    /// Previne eventuais ações de ente após ele sofrer dano
+    being.preventActionsOnDamage = function ( damagePoints ) {
+      // Identificadores
+      var beingAttributes = this.content.stats.attributes,
+          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
+          beingActions = m.GameAction.currents.filter( action => action.committer == this );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
+
+      // Não executa função caso não tenha havido dano
+      if( !damagePoints ) return;
+
+      // Não executa função caso ente não tenha ações em andamento
+      if( !beingActions.length ) return;
+
+      // Caso dano tenha sido maior que 1/4 da [vida/energia] base do ente, encerra função impedindo suas ações em andamento
+      if( damagePoints > beingAttributes.base[ targetAttribute ] * .25 ) return beingActions.forEach( action => action.complete( 'prevent' ) );
+
+      // Inicia parada de destino para decidir se ações do ente serão impedidas
+      return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( ( this.deck ?? this.summoner.deck ).owner, {
+        failureAction: () => beingActions.forEach( action => action.complete( 'prevent' ) ),
+        playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ],
+        opponentModalArguments: [ 'fate-break-keep-actions-in-progress-contestation', { committer: this } ]
+      } ) ).next();
     }
 
     /// Restaura para o valor original estatísticas de entes que são por padrão passíveis dessa restauração
