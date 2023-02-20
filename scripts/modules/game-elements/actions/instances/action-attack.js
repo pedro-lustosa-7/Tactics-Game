@@ -160,8 +160,8 @@ defineProperties: {
           // Notifica usuário sobre impedimento do ataque
           m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ) );
 
-          // Impedi prosseguimento do ataque
-          return this.complete( 'prevent' );
+          // Aciona ação enquanto impedindo prosseguimento do ataque
+          return this.commit( 'prevent' );
         }
       }
 
@@ -226,7 +226,7 @@ defineProperties: {
         // Seleção da defesa
 
         /// Geração e inserção da modal
-        let modal = new m.SelectModal( {
+        new m.SelectModal( {
           text: m.languages.notices.getModalText(
             'select-defense-for-attack', { attack: attack.maneuver, maneuverSource: attack.maneuverSource, attacker: committer }
           ),
@@ -237,15 +237,11 @@ defineProperties: {
               ) + ( defense.maneuverSource.currentPoints ?? defender.content.stats.attributes.current.agility ) + 'P)',
               action: () => action.currentExecution.next( defense )
             }
-          } ),
-          isToKeepAfterAction: true
+          } )
         } ).insert();
 
         /// Captura da defesa escolhida
         defense = yield;
-
-        /// Remoção da modal
-        modal.remove()
       }
 
       // Lança parada de combate
@@ -263,15 +259,12 @@ defineProperties: {
               action: () => combatBreakExecution.next(),
               isToKeepAfterAction: true,
               isValid: true
-            } );
-
-        // Inseri modal na tela
-        modal.insert();
+            } ).insert();
 
         // Inicia execução da parada de combate
         yield combatBreakExecution.next();
 
-        // Remove modal
+        // Remove modal da parada de combate
         modal.remove();
       }
 
@@ -655,18 +648,14 @@ defineProperties: {
     if( !validAttacks.length ) return finishAttack();
 
     // Gera modal para decisão sobre ataque livre
-    let modal = new m.ConfirmationModal( {
+    new m.ConfirmationModal( {
       text: m.languages.notices.getModalText( ...confirmModalArguments ),
       acceptAction: () => ActionAttack.freeAttackExecution.next( true ),
-      declineAction: () => ActionAttack.freeAttackExecution.next( false ),
-      isToKeepAfterAction: true
+      declineAction: () => ActionAttack.freeAttackExecution.next( false )
     } ).insert();
 
     // Captura decisão sobre desferimento do ataque livre
     let isToMakeFreeAttack = yield;
-
-    // Remove modal de decisão sobre ataque livre
-    modal.remove();
 
     // Caso acionante tenha optado por não desferir ataque livre, encerra função
     if( !isToMakeFreeAttack ) return finishAttack();
@@ -681,7 +670,7 @@ defineProperties: {
     // Do contrário
     else {
       // Geração e inserção da modal de escolha do ataque
-      modal = new m.SelectModal( {
+      new m.SelectModal( {
         text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
         inputsArray: validAttacks.map( function ( attack ) {
           return {
@@ -690,15 +679,11 @@ defineProperties: {
             ) + attack.maneuverSource.currentPoints + 'P)',
             action: () => ActionAttack.freeAttackExecution.next( attack )
           }
-        } ),
-        isToKeepAfterAction: true
+        } )
       } ).insert();
 
       // Captura do ataque escolhido
       committerAttack.attack = yield;
-
-      // Remoção da modal
-      modal.remove();
     }
 
     // Adiciona eventos para executar função de conclusão do ataque após seu fim

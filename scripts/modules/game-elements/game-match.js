@@ -740,25 +740,20 @@ defineProperties: {
         { successAction, failureAction, playerModalArguments, opponentModalArguments } = config,
         opponentParity = playerParity == 'odd' ? 'even' : 'odd',
         opponent = this.current.players[ opponentParity ],
-        opponentFatePoints = opponent.fatePoints,
-        modal;
+        opponentFatePoints = opponent.fatePoints;
 
     // Caso jogador alvo não tenha pontos de destino, encerra função
     if( !playerFatePoints.current.get() ) return finishExecution();
 
     // Gera modal para decisão sobre uso do ponto de destino
-    modal = new m.ConfirmationModal( {
+    new m.ConfirmationModal( {
       text: m.languages.notices.getModalText( ...playerModalArguments ),
       acceptAction: () => GameMatch.fateBreakExecution.next( true ),
-      declineAction: () => GameMatch.fateBreakExecution.next( false ),
-      isToKeepAfterAction: true
+      declineAction: () => GameMatch.fateBreakExecution.next( false )
     } ).insert();
 
     // Captura decisão sobre uso do ponto de destino
     let isToUseFatePoint = yield;
-
-    // Remove modal de decisão sobre uso do ponto de destino
-    modal.remove();
 
     // Caso jogador tenha optado por não usar ponto de destino, encerra função
     if( !isToUseFatePoint ) return finishExecution();
@@ -773,18 +768,14 @@ defineProperties: {
     if( !opponentFatePoints.current.get() ) return finishExecution( true );
 
     // Gera modal para decisão do oponente sobre uso do ponto de destino
-    modal = new m.ConfirmationModal( {
+    new m.ConfirmationModal( {
       text: m.languages.notices.getModalText( ...opponentModalArguments ),
       acceptAction: () => GameMatch.fateBreakExecution.next( true ),
-      declineAction: () => GameMatch.fateBreakExecution.next( false ),
-      isToKeepAfterAction: true
+      declineAction: () => GameMatch.fateBreakExecution.next( false )
     } ).insert();
 
     // Captura decisão do oponente sobre uso do ponto de destino
     isToUseFatePoint = yield;
-
-    // Remove modal de decisão sobre uso do ponto de destino
-    modal.remove();
 
     // Caso oponente tenha optado por não usar ponto de destino, encerra função
     if( !isToUseFatePoint ) return finishExecution( true );
@@ -793,14 +784,10 @@ defineProperties: {
     opponentFatePoints.decrease( 1 );
 
     // Notifica a jogador sobre contestação de seu ponto de destino
-    yield modal = new m.AlertModal( {
+    yield new m.AlertModal( {
       text: m.languages.notices.getModalText( 'fate-break-contested' ),
-      action: () => GameMatch.fateBreakExecution.next( true ),
-      isToKeepAfterAction: true
+      action: () => GameMatch.fateBreakExecution.next( true )
     } ).insert();
-
-    // Remove modal de notificação sobre contestação
-    modal.remove();
 
     // Encerra função com o contestamento do uso do ponto de destino do jogador original
     return finishExecution();

@@ -57,7 +57,8 @@ defineProperties: {
     action.execute = function * () {
       // Identificadores
       var { committer } = this,
-          adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone );
+          adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone ),
+          engagementZone;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
@@ -66,7 +67,7 @@ defineProperties: {
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
       // Caso haja apenas 1 zona de engajamento adjacente a acionante, define-a como o alvo
-      if( adjacentEngagementZones.length == 1 ) this.target = adjacentEngagementZones[0]
+      if( adjacentEngagementZones.length == 1 ) engagementZone = this.target = adjacentEngagementZones[0]
 
       // Para caso haja mais de 1 zona de engajamento adjacente a acionante
       else {
@@ -80,7 +81,7 @@ defineProperties: {
         } );
 
         // Interrompe execução da função para seleção de seu alvo
-        this.target = yield;
+        engagementZone = this.target = yield;
       }
 
       // Verifica disponibilidade de ações 'interceptar', em resposta a esta ação
@@ -90,13 +91,16 @@ defineProperties: {
       yield this.commit();
 
       // Posiciona acionante em casa alvo
-      this.target.environment.put( committer, this.target.name );
+      engagementZone.environment.put( committer, engagementZone.name );
+
+      // Força conclusão da ação
+      this.complete( 'finish' );
 
       // Verifica se é possível realizar um ataque livre
       checkFreeAttack: {
         // Identificadores
         let oppositeParity = ( committer.deck ?? committer.summoner.deck ).owner.parity == 'odd' ? 'even' : 'odd',
-            opponentBeing = this.target.getAdjacentGridSlots( oppositeParity ).card;
+            opponentBeing = engagementZone.getAdjacentGridSlots( oppositeParity ).card;
 
         // Encerra bloco caso ente adversário adjacente à nova zona de engajamento do acionante não exista ou não seja um ente físico
         if( !( opponentBeing instanceof m.PhysicalBeing ) ) break checkFreeAttack;
@@ -106,20 +110,17 @@ defineProperties: {
 
         // Define argumentos da modal de confirmação do ataque livre
         let confirmModalArguments = [ 'confirm-free-attack-by-engage-action', {
-              engager: committer, attacker: opponentBeing, slot: this.target
+              engager: committer, attacker: opponentBeing, slot: engagementZone
             } ];
 
         // Inicia execução do ataque livre, e aguarda seu término
         yield ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack(
-          opponentBeing, getValidAttacks, () => action.currentExecution?.next(), confirmModalArguments, committer
+          opponentBeing, getValidAttacks, () => committer.slot?.pullBeings?.(), confirmModalArguments, committer
         ) ).next();
       }
 
       // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
-      this.target.pullBeings();
-
-      // Força conclusão da ação
-      this.complete( 'finish' );
+      engagementZone.pullBeings();
 
       // Retorna ação
       return this;

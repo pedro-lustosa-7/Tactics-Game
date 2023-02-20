@@ -95,13 +95,13 @@ defineProperties: {
 
     /// Inseri modal no canvas
     gameModal.insert = function () {
-      // Não executa função caso uma modal já esteja no canvas
-      if( m.app.pixi.stage.children.some( child => child instanceof GameModal ) ) return false;
+      // Remove da tela modal atual, quando existente
+      m.app.pixi.stage.children.find( child => child instanceof GameModal )?.remove();
 
-      // Caso exista uma partida em andamento, suspende seu fluxo, para quando ainda não estiver suspenso
+      // Caso exista uma partida em andamento, suspende seu fluxo, quando ainda não estiver suspenso
       m.GameMatch.current?.flow.suspend();
 
-      // Para caso esteja visível, oculta barra de notificações
+      // Oculta barra de notificações, quando estiver visível
       m.noticeBar.hide();
 
       // Tratamento da tela

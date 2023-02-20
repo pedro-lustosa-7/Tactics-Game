@@ -101,22 +101,17 @@ defineProperties: {
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
               min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
-            },
-            modal;
+            };
 
         // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
         [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
           manaToAssign = manaCost.min :
-          yield modal = new m.PromptModal( {
+          yield new m.PromptModal( {
             name: 'mana-cost-modal',
             text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
             inputConfig: configManaCostModal.bind( this ),
-            action: assignMana.bind( this ),
-            isToKeepAfterAction: true
+            action: assignMana.bind( this )
           } ).insert();
-
-        // Remove modal de inserção do mana, se existente
-        modal?.remove();
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
         if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
@@ -128,18 +123,14 @@ defineProperties: {
         // Para caso mana a ser atribuído seja modificável pelo ônus de polaridade
         if( manaToAssign != manaToSpend ) {
           // Gera modal explicitando valor final do mana a ser gasto, e confirmando se jogador deseja prosseguir ação
-          modal = new m.ConfirmationModal( {
+          new m.ConfirmationModal( {
             text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
             acceptAction: () => action.currentExecution.next( true ),
-            declineAction: () => action.currentExecution.next( false ),
-            isToKeepAfterAction: true
+            declineAction: () => action.currentExecution.next( false )
           } ).insert();
 
           // Captura decisão do jogador
           let isToProgressAction = yield;
-
-          // Remove modal de confirmação
-          modal.remove();
 
           // Caso jogador não deseje prosseguir ação, cancela-a
           if( !isToProgressAction ) return this.cancel();

@@ -96,7 +96,7 @@ defineProperties: {
     action.superActionName = '';
 
     /// Aciona ação
-    action.commit = function () {
+    action.commit = function ( completeType = 'finish' ) {
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
           isCombatPeriod = matchFlow.period instanceof m.CombatPeriod,
@@ -140,8 +140,8 @@ defineProperties: {
         this.programProgress();
       }
 
-      // Caso ação não atenda condição acima, conclui-a imediatamente
-      else this.complete( 'finish' );
+      // Caso ação não atenda condição acima, completa-a imediatamente
+      else this.complete( completeType );
 
       // Sinaliza fim do acionamento da ação
       m.events.actionChangeEnd.commit.emit( this, { actionCommitter: committer, actionTarget: target } );

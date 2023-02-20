@@ -326,32 +326,22 @@ defineProperties: {
       // Apenas executa função caso conjunto de baralhos esteja válido
       if( !deckBuildingScreen.infoContainer.sections.middleFrame.content.container?.components?.validation.sections.body.isValidDeck ) return false;
 
-      // Para caso conjunto de baralhos ainda possa receber cartas
-      if( decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) ) {
-        // Retorna uma modal de confirmação da operação de salvar
+      // Caso conjunto de baralhos ainda possa receber cartas, retorna uma modal de confirmação da operação de salvar
+      if( decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
         yield new m.ConfirmationModal( {
           text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
-          acceptAction: () => decks.saveDecksSetExecution.next(),
-          isToKeepAfterAction: true
+          acceptAction: () => decks.saveDecksSetExecution.next()
         } ).insert();
-
-        // Remove modal de confirmação
-        m.app.pixi.stage.removeChild( m.app.pixi.stage.children.find( child => child instanceof m.GameModal ) ).destroy( { children: true } );
-      }
 
       // Para caso conjunto de baralhos seja um novo
       if( !deckBuildingScreen.isToEdit ) {
-        // Mostra modal de submissão do nome do conjunto de baralhos
+        // Inseri modal de submissão do nome do conjunto de baralhos
         yield new m.PromptModal( {
           name: 'decks-name-modal',
           text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
           inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( decks.main, targetModal, targetInput ),
-          action: setDeckNames.bind( this ),
-          isToKeepAfterAction: true
+          action: setDeckNames.bind( this )
         } ).insert();
-
-        // Remove modal de submissão
-        m.app.pixi.stage.removeChild( m.app.pixi.stage.children.find( child => child instanceof m.GameModal ) ).destroy( { children: true } );
 
         // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
         m.GameUser.current.decks.unshift( this.main );

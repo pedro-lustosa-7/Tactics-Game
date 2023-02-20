@@ -209,7 +209,8 @@ defineProperties: {
       // Identificadores
       var beingAttributes = this.content.stats.attributes,
           targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
-          beingActions = m.GameAction.currents.filter( action => action.committer == this );
+          beingActions = m.GameAction.currents.filter( action => action.committer == this ),
+          completeCallback = ( action ) => action.flowCost ? action.complete( 'prevent' ) : action.commit( 'prevent' );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
@@ -221,11 +222,11 @@ defineProperties: {
       if( !beingActions.length ) return;
 
       // Caso dano tenha sido maior que 1/4 da [vida/energia] base do ente, encerra função impedindo suas ações em andamento
-      if( damagePoints > beingAttributes.base[ targetAttribute ] * .25 ) return beingActions.forEach( action => action.complete( 'prevent' ) );
+      if( damagePoints > beingAttributes.base[ targetAttribute ] * .25 ) return beingActions.forEach( completeCallback );
 
       // Inicia parada de destino para decidir se ações do ente serão impedidas
       return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( ( this.deck ?? this.summoner.deck ).owner, {
-        failureAction: () => beingActions.forEach( action => action.complete( 'prevent' ) ),
+        failureAction: () => beingActions.forEach( completeCallback ),
         playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ],
         opponentModalArguments: [ 'fate-break-keep-actions-in-progress-contestation', { committer: this } ]
       } ) ).next();
