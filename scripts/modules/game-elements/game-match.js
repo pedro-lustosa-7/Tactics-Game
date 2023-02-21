@@ -728,7 +728,10 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( this.current && this.fateBreakExecution );
       m.oAssert( player instanceof m.GamePlayer );
-      m.oAssert( Object.keys( config ).every( key => [ 'successAction', 'failureAction', 'playerModalArguments', 'opponentModalArguments' ].includes( key ) ) );
+      m.oAssert( Object.keys( config ).every( key => [
+        'name', 'successAction', 'failureAction', 'playerModalArguments', 'opponentModalArguments'
+      ].includes( key ) ) );
+      m.oAssert( !config.name || typeof config.name == 'string' );
       m.oAssert( [ 'successAction', 'failureAction' ].some( key => config[ key ] && typeof config[ key ] == 'function' ) );
       m.oAssert( Array.isArray( config.playerModalArguments ) );
       m.oAssert( config.playerModalArguments[ 0 ] && typeof config.playerModalArguments[ 0 ] == 'string' );
@@ -742,8 +745,23 @@ defineProperties: {
         opponent = this.current.players[ opponentParity ],
         opponentFatePoints = opponent.fatePoints;
 
+    // Registra nome da parada de destino, caso tenha sido passado
+    this.fateBreakExecution.name = config.name ?? '';
+
     // Caso jogador alvo não tenha pontos de destino, encerra função
-    if( !playerFatePoints.current.get() ) return finishExecution();
+    if( !playerFatePoints.current.get() ) return finishExecution( false, true );
+
+    // Sinaliza início da entrada na parada de destino
+    m.events.fateBreakChangeStart.begin.emit( this.current, { player: player, opponent: opponent, isContestable: Boolean( opponentModalArguments ) } );
+
+    // Para caso evento deva ser previnido
+    if( m.events.isToPrevent ) {
+      // Previne evento
+      m.events.prevent();
+
+      // Encerra função
+      return finishExecution( false, true );
+    }
 
     // Gera modal para decisão sobre uso do ponto de destino
     new m.ConfirmationModal( {
@@ -751,6 +769,9 @@ defineProperties: {
       acceptAction: () => GameMatch.fateBreakExecution.next( true ),
       declineAction: () => GameMatch.fateBreakExecution.next( false )
     } ).insert();
+
+    // Sinaliza fim da entrada na parada de destino
+    m.events.fateBreakChangeEnd.begin.emit( this.current, { player: player, opponent: opponent, isContestable: Boolean( opponentModalArguments ) } );
 
     // Captura decisão sobre uso do ponto de destino
     let isToUseFatePoint = yield;
@@ -793,15 +814,24 @@ defineProperties: {
     return finishExecution();
 
     // Encerra execução da parada de destino atual
-    function finishExecution( wasUsed = false ) {
+    function finishExecution( wasUsed = false, isToSkipEvent = false ) {
+      // Sinaliza início da saída da parada de destino, quando aplicável
+      if( !isToSkipEvent )
+        m.events.fateBreakChangeStart.finish.emit( GameMatch.current, {
+          player: player, opponent: opponent, isContestable: Boolean( opponentModalArguments ), wasSuccess: wasUsed
+        } );
+
       // Nulifica iterador da parada de destino
       GameMatch.fateBreakExecution = null;
 
-      // Caso ponto de destino tenha sido usado de modo não contestado, retorna ação de sucesso, caso exista
-      if( wasUsed ) return successAction ? setTimeout( successAction, 0 ) : true;
+      // Quando existirem, executa função de sucesso ou fracasso da parada, segundo uso bem-sucedido ou não de seu ponto de destino
+      wasUsed ? successAction?.() : failureAction?.();
 
-      // Caso ponto de destino não tenha sido usado ou tenha sido constestado, retorna ação de fracasso, caso exista
-      return failureAction ? setTimeout( failureAction, 0 ) : false;
+      // Sinaliza fim da saída da parada de destino, quando aplicável
+      if( !isToSkipEvent )
+        m.events.fateBreakChangeEnd.finish.emit( GameMatch.current, {
+          player: player, opponent: opponent, isContestable: Boolean( opponentModalArguments ), wasSuccess: wasUsed
+        } );
     }
   }
 }

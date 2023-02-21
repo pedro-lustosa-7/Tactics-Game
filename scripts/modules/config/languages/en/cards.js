@@ -1987,7 +1987,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In fate breaks, you can spend 1 extra fate point to negate a contestation, in response to it.\n\n' +
                   'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, via another fate point.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per fate break resolved in your favor, until it equals 2.'
+                  'This spell\'s minimum mana cost decreases by 2 per contestable fate break resolved in your favor, until it equals 2.'
               };
             case 'the-beast':
               return {

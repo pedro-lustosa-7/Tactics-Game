@@ -150,19 +150,23 @@ defineProperties: {
               attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
             } ];
 
+        // Caso ataque livre a ser iniciado resulte na parada de destino para impedimento do ataque original, cancela-a caso ele já seria impedido
+        m.events.fateBreakChangeStart.begin.add( m.GameMatch.current, validateFateBreakStart );
+
         // Inicia execução do ataque livre, e aguarda seu término
         yield ( ActionAttack.freeAttackExecution = ActionAttack.executeFreeAttack(
           defender, getValidAttacks, () => action.currentExecution?.next(), confirmModalArguments, committer
         ) ).next();
 
-        // Para caso atacante original não tenha mais pontos para desferir seu ataque
-        if( !attack.maneuverSource.currentPoints ) {
-          // Notifica usuário sobre impedimento do ataque
-          m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ) );
+        // Remove evento para cancelamento circunstancial de parada de destino
+        m.events.fateBreakChangeStart.begin.remove( m.GameMatch.current, validateFateBreakStart );
 
-          // Aciona ação enquanto impedindo prosseguimento do ataque
-          return this.commit( 'prevent' );
-        }
+        // Caso uma parada de destino tenha sido iniciada, aguarda sua resolução para prosseguir ação
+        if( m.GameMatch.fateBreakExecution )
+          yield m.events.fateBreakChangeEnd.finish.add( m.GameMatch.current, () => action.currentExecution?.next(), { once: true } );
+
+        // Caso ação tenha sido impedida por falta de pontos de ataque, encerra sua execução
+        if( preventAttackOnLackOfPoints() ) return;
       }
 
       // Define defesas válidas
@@ -487,6 +491,26 @@ defineProperties: {
 
         // Cancela ação
         return this.cancel();
+      }
+
+      /// Verifica pontos de manobra atuais, impedindo ação caso ataque não possa mais ser desferido
+      function preventAttackOnLackOfPoints() {
+        if( !attack.maneuverSource.currentPoints ) {
+          // Notifica usuário sobre impedimento do ataque
+          m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ) );
+
+          // Aciona ação, enquanto impedindo prosseguimento do ataque
+          return action.commit( 'prevent' );
+        }
+      }
+
+      /// Valida início de eventual parada de destino a ser iniciada por força de um ataque livre
+      function validateFateBreakStart() {
+        // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
+        if( m.GameMatch.fateBreakExecution?.name != 'prevent-actions-on-damage' ) return;
+
+        // Não inicia parada de destino caso ataque original tenha sido impedido por falta de pontos
+        if( preventAttackOnLackOfPoints() ) m.events.isToPrevent = true;
       }
     }
 

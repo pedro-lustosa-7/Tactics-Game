@@ -31,8 +31,7 @@ defineProperties: {
     condition.begin = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, conditionTarget: target } = eventData,
-          combatPeriod = m.GameMatch.current.flow.period,
-          currentAction;
+          combatPeriod = m.GameMatch.current.flow.period;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -41,7 +40,7 @@ defineProperties: {
       }
 
       // Impede ações em andamento do ente
-      while( currentAction = m.GameAction.currents.find( action => action.committer == target ) ) currentAction.complete( 'prevent' );
+      m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
 
       // Adiciona condição ao arranjo de efeitos que tornam o ente ocupado
       target.readiness.relatedEffects.occupied.unshift( this );

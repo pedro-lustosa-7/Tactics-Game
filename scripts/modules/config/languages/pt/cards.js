@@ -1986,7 +1986,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em paradas de destino, podes gastar 1 ponto de destino extra para negar uma contestação, em resposta a ela.\n\n' +
                   'Porém, se o oponente tiver uma magia de mesmo título em uso, ele pode, então, recontestar a parada, via outro ponto de destino.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por parada de destino resolvida em teu favor, até ser igual a 2.'
+                  'O custo de mana mínimo desta magia diminui em 2 por parada de destino contestável resolvida em teu favor, até ser igual a 2.'
               };
             case 'the-beast':
               return {

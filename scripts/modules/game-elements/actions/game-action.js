@@ -97,6 +97,9 @@ defineProperties: {
 
     /// Aciona ação
     action.commit = function ( completeType = 'finish' ) {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
           isCombatPeriod = matchFlow.period instanceof m.CombatPeriod,
@@ -323,6 +326,40 @@ defineProperties: {
     validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 
+  // Impede todas as ações passadas
+  GameAction.preventAllActions = function ( actions = [] ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( actions.every( action => action instanceof this ) );
+
+    // Executa prevenção das ações segundo se cada uma tem ou não um custo de fluxo
+    actions.forEach( action => action.flowCost ? action.complete( 'prevent' ) : action.commit( 'prevent' ) );
+  }
+
+  // Limpa informações relativas a ações de cartas
+  GameAction.clearCardsData = function ( eventData = {} ) {
+    // Identificadores
+    var targetCards = m.GameMatch.current.decks.getAllCards(),
+        { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment )
+      m.oAssert(
+        eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowStep, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor )
+      );
+
+    // Itera por cartas alvo
+    for( let card of targetCards ) {
+      // Remove registro de ações singulares da carta alvo
+      while( card.actions.singleCommitments.length ) card.actions.singleCommitments.shift();
+
+      // Para entes, limpa custo de fluxo gasto com ações
+      if( card instanceof m.Being ) card.actions.spentFlowCost = 0;
+    }
+
+    // Impede ações em andamento
+    this.preventAllActions( this.currents.slice() );
+  }
+
   // Valida se alvo está dentro do alcance passado, e retorna alcance efetivo
   GameAction.validateRange = function ( sourceSlot, targetSlot, maxRange ) {
     // Validação
@@ -402,31 +439,6 @@ defineProperties: {
 
     // Indica que custo de fluxo é válido
     return true;
-  }
-
-  // Limpa informações relativas a ações de cartas
-  GameAction.clearCardsData = function ( eventData = {} ) {
-    // Identificadores
-    var targetCards = m.GameMatch.current.decks.getAllCards(),
-        { eventCategory, eventType, eventTarget } = eventData;
-
-    // Validação
-    if( m.app.isInDevelopment )
-      m.oAssert(
-        eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowStep, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor )
-      );
-
-    // Itera por cartas alvo
-    for( let card of targetCards ) {
-      // Remove registro de ações singulares da carta alvo
-      while( card.actions.singleCommitments.length ) card.actions.singleCommitments.shift();
-
-      // Para entes, limpa custo de fluxo gasto com ações
-      if( card instanceof m.Being ) card.actions.spentFlowCost = 0;
-    }
-
-    // Impede ações em andamento
-    while( this.currents.length ) this.currents[ 0 ].complete( 'prevent' );
   }
 }
 
