@@ -823,6 +823,47 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para condições
+    keywords.getCondition = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string?.replace( /^condition-/, '' ) ) {
+        case 'incapacitated':
+          return 'Indefeso';
+        case 'stunned':
+          return 'Atordoado';
+        case 'levitated':
+          return 'Levitado';
+        case 'possessed':
+          return 'Apossado';
+        case 'projected':
+          return 'Projetado';
+        case 'ignited':
+          return 'Incendiado';
+        case 'strengthened':
+          return 'Fortalecido';
+        case 'weakened':
+          return 'Enfraquecido';
+        case 'enlivened':
+          return 'Alentado';
+        case 'unlivened':
+          return 'Desalentado';
+        case 'bloodied':
+          return 'Ensanguentado';
+        case 'emboldened':
+          return 'Encorajado';
+        case 'enraged':
+          return 'Enfurecido';
+        case 'diseased':
+          return 'Enfermo';
+        case 'awed':
+          return 'Admirável';
+        case 'feared':
+          return 'Temível';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
     // Para telas
     keywords.getScreen = function ( string ) {
       // Retorna texto equivalente a 'string'

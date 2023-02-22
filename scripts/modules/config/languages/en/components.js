@@ -336,6 +336,9 @@ import * as m from '../../../../modules.js';
         // Identificadores
         var cardTypeset = sourceComponent.content.typeset;
 
+        // Texto suspenso para condições
+        frameData.conditions = 'Being\'s Conditions';
+
         // Texto suspenso para seção de ambientes
         frameData.environment = sourceComponent.summoner ?
           `Summoned by ${ sourceComponent.summoner.content.designation.title } in ${ sourceComponent.summoner.slot.name }` +

@@ -293,7 +293,7 @@ defineProperties: {
         displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
 
         /// Adiciona eventos de atualização de dados da carta
-        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
+        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'conditionChangeEnd' ] )
           m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
 
         // Inserção de elementos
@@ -459,6 +459,57 @@ defineProperties: {
 
         // Posicionamento do texto
         titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
+
+        // Elaboração do texto suspenso do ícone do título
+        iconHoverText: {
+          // Não executa bloco caso carta alvo não tenha condições
+          if( !sourceCard.conditions?.length ) break iconHoverText;
+
+          // Identificadores
+          let hoverText = '',
+              distinctConditions = sourceCard.conditions.filter( ( condition, index, array ) =>
+                array.findIndex( innerCondition => innerCondition.name == condition.name ) == index
+              ),
+              binaryConditions = distinctConditions.filter( condition => condition instanceof m.BinaryCondition ),
+              gradualConditions = distinctConditions.filter( condition => condition instanceof m.GradualCondition );
+
+          // Adiciona cabeçalho do texto suspenso
+          hoverText += frameTexts.conditions + ':\n';
+
+          // Itera por grupo de condições
+          for( let conditionsSet of [ binaryConditions, gradualConditions ] ) {
+            // Alfabeta grupo de condições
+            conditionsSet.sort( ( a, b ) =>
+              m.languages.keywords.getCondition( a.name ).localeCompare( m.languages.keywords.getCondition( b.name ), m.languages.current )
+            );
+
+            // Itera por condições do grupo
+            for( let condition of conditionsSet ) {
+              // Adiciona ao texto suspenso nome da condição
+              hoverText += `  ${ m.languages.keywords.getCondition( condition.name ) }`;
+
+              // Caso exista, adiciona ao texto suspenso quantidade de marcadores da condição
+              if( condition.markers ) hoverText += ` (${ condition.markers })`;
+
+              // Adiciona ao texto suspenso quebra de linha
+              hoverText += '\n';
+            }
+          }
+
+          // Configurações do ícone
+
+          /// Interatividade
+          titleIcon.interactive = true;
+
+          /// Definição do texto suspenso
+          titleIcon.hoverText = hoverText.trimEnd();
+
+          /// Nome do texto suspenso
+          titleIcon.hoverTextName = `${ frame.name }-fixedContent-hover-text`;
+
+          /// Evento para exibição do texto suspenso
+          titleIcon.addListener( 'mouseover', m.app.showHoverText );
+        }
 
         // Retorna contedor do título
         return titleContainer;
@@ -2957,7 +3008,7 @@ defineProperties: {
       switch( this.type ) {
         case 'card':
           // Remove eventos de atualização de dados da carta
-          for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
+          for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'conditionChangeEnd' ] )
             m.events[ scopeName ].any.remove( this.container.source, this.updateCard, { context: this } );
 
           // Encerra operação

@@ -76,9 +76,9 @@ defineProperties: {
     if( !beingAttack ) return false;
 
     // Adiciona evento para reduzir energia de ente astral após término de seu ataque
-    m.events.actionChangeEnd.complete.add(
-      beingAttack, () => ( new m.DamageEther( { points: 2 } ) ).inflictPoints( being, spentPoints * 2 ), { once: true }
-    );
+    m.events.actionChangeEnd.complete.add( beingAttack, () =>
+      ( new m.DamageEther( { singlePoints: 2, totalPoints: spentPoints * 2 } ) ).inflictPoints( being ),
+    { once: true } );
   }
 }
 

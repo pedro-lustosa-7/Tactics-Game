@@ -32,7 +32,7 @@ defineProperties: {
       // Identificadores
       var { eventCategory, eventType, conditionTarget: target } = eventData,
           combatPeriod = m.GameMatch.current.flow.period,
-          targetMoves = m.GameMatch.current.flow.moves.filter( move => move.source == being );
+          targetMoves = m.GameMatch.current.flow.moves.filter( move => move.source == target );
 
       // Validação
       if( m.app.isInDevelopment ) {

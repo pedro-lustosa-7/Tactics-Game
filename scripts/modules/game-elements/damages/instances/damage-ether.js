@@ -30,19 +30,19 @@ defineProperties: {
     /// Tipo de dano
     damage.type = 'astral';
 
-    /// Valida infligimento do dano
-    damage.validateInfliction = function ( target, damagePoints ) {
+    /// Valida infligimento de dano
+    damage.validateInfliction = function ( being, damagePoints = this.totalPoints ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( target instanceof m.Being );
+        m.oAssert( being instanceof m.Being );
         m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
       }
 
       // Caso alvo seja um ente astral, sempre valida infligimento do dano
-      if( target instanceof m.AstralBeing ) return true;
+      if( being instanceof m.AstralBeing ) return true;
 
       // Caso dano não reduziria vida de alvo para 0 ou menos, invalida seu infligimento
-      if( target.content.stats.attributes.current.health - damagePoints > 0 ) return false;
+      if( being.content.stats.attributes.current.health - damagePoints > 0 ) return false;
 
       // Indica que infligimento do dano é válido
       return true;

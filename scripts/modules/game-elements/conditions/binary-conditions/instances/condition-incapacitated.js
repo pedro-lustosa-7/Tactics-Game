@@ -25,7 +25,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Nome
-    condition.name = 'condition-incapacited';
+    condition.name = 'condition-incapacitated';
 
     /// Inicia efeitos da condição
     condition.begin = function ( eventData = {} ) {

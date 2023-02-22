@@ -51,6 +51,9 @@ defineProperties: {
         m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
 
+      // Não executa função caso ente alvo não esteja ativo
+      if( target.activity != 'active' ) return false;
+
       // Sinaliza aos alvos pertinentes início da aplicação da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeStart.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
 

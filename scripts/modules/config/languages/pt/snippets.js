@@ -56,8 +56,8 @@ import * as m from '../../../../modules.js';
 
     // Ação atual que ente está acionando
     snippets.getBeingCurrentAction = function ( action ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.GameAction );
+      // Caso não tenha sido passada uma ação, retorna um texto vazio
+      if( !action ) return '';
 
       // Captura adendo sobre previsão de [conclusão/sustentação] da ação alvo
       var finishmentText = getFinishmentText();

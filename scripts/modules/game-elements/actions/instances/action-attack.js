@@ -282,55 +282,69 @@ defineProperties: {
         // Identificadores
         var { players } = m.GameMatch.current,
             combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
-            { attack, defense, attacker, defender } = combatBreak,
+            { attack, defense, attacker, defender, damages } = combatBreak,
             [ attackerManeuvers, defenderManeuvers ] = [ attacker.content.stats.effectivity.maneuvers, defender.content.stats.effectivity.maneuvers ],
-            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ],
-            bodySections = Object.values( combatBreak.body.sections ),
-            barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ],
-            assignedPoints = {},
-            attackPoints = 0,
-            inflictedDamages = {},
-            bar;
+            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ];
 
-        // Itera por seções do corpo da parada de combate
-        for( let i = 0; i <= bodySections.length; i++ ) {
+        // Condução da parada de combate
+        combatBreakFlow: {
           // Identificadores
-          let [ previousSection, currentSection ] = [ bodySections[ i - 1 ], bodySections[ i ] ?? {} ],
-              { availablePoints } = currentSection.body ?? {};
+          let bodySections = Object.values( combatBreak.body.sections ),
+              barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ],
+              bar;
 
-          // Caso exista uma seção anterior, desabilita-a
-          if( previousSection ) previousSection.isEnabled = false;
+          // Itera por seções do corpo da parada de combate
+          for( let i = 0; i <= bodySections.length; i++ ) {
+            // Identificadores
+            let [ previousSection, currentSection ] = [ bodySections[ i - 1 ], bodySections[ i ] ?? {} ],
+                { availablePoints } = currentSection.body ?? {};
 
-          // Filtra seções que não estejam inseridas, ou não existam
-          if( !currentSection.parent ) continue;
+            // Caso exista uma seção anterior, desabilita-a
+            if( previousSection ) previousSection.isEnabled = false;
 
-          // Filtra seções sem pontos disponíveis
-          if( !Number( availablePoints.text ) ) continue;
+            // Filtra seções que não estejam inseridas, ou não existam
+            if( !currentSection.parent ) continue;
 
-          // Habilita seção alvo
-          currentSection.isEnabled = true;
+            // Filtra seções sem pontos disponíveis
+            if( !Number( availablePoints.text ) ) continue;
 
-          // Captura e exibe barra alvo
-          yield bar = new m.StaticBar( {
-            name: 'combat-break',
-            barText: m.languages.notices.getChoiceText( barTextNames[ i ] ),
-            isStageChild: true,
-            isRemovable: i || !isCancelableAttack ? false : true,
-            removeHoverText: i || !isCancelableAttack ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-            removeAction: i || !isCancelableAttack ? null : cancelCombatBreak.bind( action )
-          } );
+            // Habilita seção alvo
+            currentSection.isEnabled = true;
 
-          // Remove barra alvo
-          bar.remove();
+            // Captura e exibe barra alvo
+            yield bar = new m.StaticBar( {
+              name: 'combat-break',
+              barText: m.languages.notices.getChoiceText( barTextNames[ i ] ),
+              isStageChild: true,
+              isRemovable: i || !isCancelableAttack ? false : true,
+              removeHoverText: i || !isCancelableAttack ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+              removeAction: i || !isCancelableAttack ? null : cancelCombatBreak.bind( action )
+            } );
+
+            // Remove barra alvo
+            bar.remove();
+          }
         }
-
-        // Captura pontos atribuídos à parada de combate por jogadores
-        Object.assign( assignedPoints, combatBreak.getPlayerAssignedPoints() );
 
         // Redução de pontos atribuídos
         assignedPointsReduction: {
-          // Não executa bloco caso ataque da parada tenha sido 'Arrebatar' ou 'Reprimir'
-          if( [ m.ManeuverRapture, m.ManeuverRepress ].some( constructor => attack.maneuver instanceof constructor ) ) break assignedPointsReduction;
+          // Identificadores
+          let assignedPoints = {};
+
+          // Não executa bloco caso ataque da parada seja 'Reprimir'
+          if( attack.maneuver instanceof m.ManeuverRepress ) break assignedPointsReduction;
+
+          // Captura pontos atribuídos à parada de combate por jogadores
+          Object.assign( assignedPoints, combatBreak.getPlayerAssignedPoints() );
+
+          // Para caso ataque da parada seja 'Arrebatar'
+          if( attack.maneuver instanceof m.ManeuverRapture ) {
+            // Programa aplicação do dano colateral do ataque
+            m.ManeuverRapture.applyCollateralDamage( attacker, assignedPoints.attack );
+
+            // Encerra bloco
+            break assignedPointsReduction;
+          }
 
           // Reduz pontos de ataque atribuídos dos pontos da fonte de manobras do atacante
           attackerManeuvers.spendPoints( attack.maneuver, assignedPoints.attack );
@@ -345,42 +359,25 @@ defineProperties: {
 
           // Reduz pontos de agilidade usados nos modificadores de defesa, se aplicável
           if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
+
+          // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
+          if( attack.maneuver instanceof m.ManeuverManaBolt ) m.ManeuverManaBolt.reduceManaPoints( attacker, assignedPoints.attack );
         }
-
-        // Caso ataque da parada tenha sido 'raio de mana', reduz pontos de mana de Powth de seu canalizador
-        if( attack.maneuver instanceof m.ManeuverManaBolt ) m.ManeuverManaBolt.reduceManaPoints( attacker, assignedPoints.attack )
-
-        // Caso ataque da parada tenha sido 'arrebatar', programa aplicação de seu dano colateral
-        else if( attack.maneuver instanceof m.ManeuverRapture ) m.ManeuverRapture.applyCollateralDamage( attacker, assignedPoints.attack );
-
-        // Captura pontos de ataque a serem infligidos
-        attackPoints = combatBreak.gaugeInflictedAttack();
 
         // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate
-        if( !attackPoints ) return action.currentExecution.next();
-
-        // Itera por danos a serem infligidos
-        for( let i = 0; i < combatBreak.damages.length; i++ ) {
-          // Identificadores
-          let currentDamage = combatBreak.damages[ i ],
-              inflictedDamage = currentDamage.gaugePoints( defender, attackPoints, i ? 0 : attack.maneuver.penetration );
-
-          // Filtra danos zerados
-          if( !inflictedDamage ) continue;
-
-          // Registra dano a ser infligido
-          inflictedDamages[ currentDamage.name.replace( /^damage-/, '' ) ] = inflictedDamage;
-        }
+        if( !combatBreak.gaugeInflictedAttack() ) return action.currentExecution.next();
 
         // Caso não haja pontos de dano a serem infligidos, encerra parada de combate
-        if( !Object.keys( inflictedDamages ).length ) return action.currentExecution.next();
+        if( !damages.filter( damage => damage.totalPoints ).length ) return action.currentExecution.next();
 
         // Fase da delonga
         overtime: {
           // Identificadores
           let { fateIcons } = combatBreak.footer,
               attackerParity = ( attacker.deck ?? attacker.summoner.deck ).owner.parity,
-              opponentParity = attackerParity == 'odd' ? 'even' : 'odd';
+              opponentParity = attackerParity == 'odd' ? 'even' : 'odd',
+              fateResult = 0,
+              bar;
 
           // Encerra bloco caso nenhum dos jogadores tenha pontos de destino
           if( Object.values( players ).every( player => !player.fatePoints.current.get() ) ) break overtime;
@@ -388,15 +385,13 @@ defineProperties: {
           // Para caso ataque da parada seja 'Arrebatar'
           if( attack.maneuver instanceof m.ManeuverRapture ) {
             // Identificadores
-            let etherDamage = combatBreak.damages.find( damage => damage instanceof m.DamageEther ),
-                { validateInfliction } = etherDamage,
-                damageAmount = inflictedDamages.ether,
+            let etherDamage = damages.find( damage => damage instanceof m.DamageEther ),
+                { totalPoints, validateInfliction } = etherDamage,
                 isSpirit = attacker instanceof m.Spirit,
                 isWithFatePoints = Boolean( players[ attackerParity ].fatePoints.current.get() );
 
             // Encerra bloco caso dano não possa ser infligido
-            if( !validateInfliction( defender, damageAmount ) && ( isSpirit || !validateInfliction( defender, damageAmount * 2 ) || !isWithFatePoints ) )
-              break overtime;
+            if( !validateInfliction( defender ) && ( isSpirit || !validateInfliction( defender, totalPoints * 2 ) || !isWithFatePoints ) ) break overtime;
           }
 
           // Indica que rodapé pode ser modificado no momento
@@ -415,7 +410,7 @@ defineProperties: {
           // Remove barra sobre atribuição de pontos de destino
           bar.remove();
 
-          // Operações para o ponto de destino do atacante
+          // Para o uso do ponto de destino pelo atacante
           attakerFatePoint: {
             // Não executa bloco caso jogador do atacante não tenha atribuído um ponto de destino
             if( !fateIcons[ attackerParity ].isToUseFatePoint ) break attakerFatePoint;
@@ -423,14 +418,11 @@ defineProperties: {
             // Remove 1 ponto de destino do jogador do atacante
             players[ attackerParity ].fatePoints.decrease( 1 );
 
-            // Encerra bloco caso atacante seja um espírito e manobra seja arrebatar
-            if( attacker instanceof m.Spirit && attack.maneuver instanceof m.ManeuverRapture ) break attakerFatePoint;
-
-            // Dobra danos a serem infligidos
-            Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] *= 2 );
+            // Incrementa resultado da parada de destino
+            fateResult++;
           }
 
-          // Operações para o ponto de destino do oponente
+          // Para o uso do ponto de destino pelo oponente
           opponentFatePoint: {
             // Não executa bloco caso oponente não tenha atribuído um ponto de destino
             if( !fateIcons[ opponentParity ].isToUseFatePoint ) break opponentFatePoint;
@@ -438,17 +430,47 @@ defineProperties: {
             // Remove 1 ponto de destino do oponente do atacante
             players[ opponentParity ].fatePoints.decrease( 1 );
 
-            // Para caso atacante seja um espírito e manobra seja arrebatar
+            // Decrementa resultado da parada de destino
+            fateResult--;
+          }
+
+          // Operações resultantes da parada de destino
+          fateResult: {
+            // Encerra bloco caso resultado da parada de destino tenha sido neutro
+            if( !fateResult ) break fateResult;
+
+            // Para caso atacante seja um espírito e manobra seja 'Arrebatar'
             if( attacker instanceof m.Spirit && attack.maneuver instanceof m.ManeuverRapture ) {
-              // Caso jogador do atacante não tenha gasto 1 ponto de destino, zera dano de éter a ser infligido
-              if( !fateIcons[ attackerParity ].isToUseFatePoint ) inflictedDamages.ether = 0;
+              // Caso oponente tenha gasto pontos de destino, zera dano de éter a ser infligido
+              if( fateResult < 0 ) damages.find( damage => damage instanceof m.DamageEther ).totalPoints = 0;
 
               // Encerra bloco
-              break opponentFatePoint;
+              break fateResult;
             }
 
-            // Reduz pela metade danos a serem infligidos
-            Object.keys( inflictedDamages ).forEach( key => inflictedDamages[ key ] = Math.round( inflictedDamages[ key ] / 2 ) );
+            // Para caso jogador do atacante tenha gasto pontos de destino
+            if( fateResult > 0 ) {
+              // Itera por danos
+              for( let damage of damages ) {
+                // Dobra dano a ser infligido
+                damage.totalPoints *= 2;
+
+                // Indica que dano a ser infligido é um crítico
+                damage.isCritical = true;
+              }
+            }
+
+            // Para caso oponente tenha gasto pontos de destino
+            else {
+              // Itera por danos
+              for( let damage of damages ) {
+                // Reduz pela metade dano a ser infligido
+                damage.totalPoints = Math.round( damage.totalPoints * .5 );
+
+                // Indica que dano a ser infligido é uma escoriação
+                damage.isGraze = true;
+              }
+            }
           }
         }
 
@@ -464,16 +486,12 @@ defineProperties: {
           var inflictedDamage = 0;
 
           // Itera por danos a serem infligidos
-          for( let damageName in inflictedDamages ) {
-            // Identificadores
-            let currentDamage = combatBreak.damages.find( damage => damage.name.endsWith( '-' + damageName ) ),
-                damagePoints = inflictedDamages[ damageName ];
-
+          for( let damage of damages ) {
             // Tenta infligir dano ao defensor, e filtra danos que não foram infligidos
-            if( !currentDamage.inflictPoints( defender, damagePoints ) ) continue;
+            if( !damage.inflictPoints( defender ) ) continue;
 
-            // Soma pontos de dano atuais aos pontos de dano infligido
-            inflictedDamage += damagePoints;
+            // Soma pontos de dano atuais aos pontos de dano infligidos
+            inflictedDamage += damage.totalPoints;
           }
 
           // Verifica se ações do defensor devem ser impedidas devido ao dano infligido

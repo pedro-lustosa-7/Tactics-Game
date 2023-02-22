@@ -48,7 +48,7 @@ export const CombatBreakElement = function ( config = {} ) {
         );
 
     // Retorna objeto de dano
-    return new targetConstructor( { points: entry[ 1 ] } );
+    return new targetConstructor( { singlePoints: entry[ 1 ] } );
   } );
 
   // Conteúdo do elemento
@@ -700,10 +700,10 @@ defineProperties: {
       for( let i = 0; i < damages.length; i++ ) {
         // Identificadores
         let damage = damages[ i ],
-            totalDamage = damage.gaugePoints( defender, attackPoints, i ? 0 : maneuver.penetration ),
+            totalDamage = damage.setTotalPoints( defender, attackPoints, i ? 0 : maneuver.penetration ).totalPoints,
             previousSeparator = shortPreview.separators[ i - 1 ],
             [ currentDamage, currentSeparator ] = [ shortPreview.damages[ i ], shortPreview.separators[ i ] ],
-            isValidInfliction = !damage.validateInfliction || damage.validateInfliction( defender, totalDamage );
+            isValidInfliction = !damage.validateInfliction || damage.validateInfliction( defender );
 
         // Atualiza valor exibido do dano previsto atinente
         currentDamage.text = totalDamage.toString();
@@ -737,7 +737,7 @@ defineProperties: {
           defenderNaturalResistances = defender.content.stats.effectivity.resistances.natural.current,
           defenderGarments = defender.garments ?? {},
           attackPoints = this.gaugeInflictedAttack(),
-          totalDamage = targetDamage.gaugePoints( defender, attackPoints, damages[ 0 ] == targetDamage ? maneuver.penetration : 0 ),
+          totalDamage = targetDamage.setTotalPoints( defender, attackPoints, damages[ 0 ] == targetDamage ? maneuver.penetration : 0 ).totalPoints,
           combatBreakTexts = m.languages.components.combatBreak();
 
       // Validação
