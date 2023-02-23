@@ -9,94 +9,119 @@ export const OrcAxeman = function ( config = {} ) {
   OrcAxeman.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'rookie';
-          case 2:
-            return 'regular';
-          case 3:
-            return 'veteran';
-          case 4:
-            return 'elite';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'rookie';
+      case 2:
+        return 'regular';
+      case 3:
+        return 'veteran';
+      case 4:
+        return 'elite';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Orc.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+      /// Machados
+      fighting.increase( 2, 'axe' );
 
-    // De lutador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 2, 'axe' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponBattleAxe() );
-        this.equip( new m.WeaponBuckler() );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 3, 'axe' );
-        fighting.increase( 1, 'shield' );
+      /// Machado de Guerra
+      this.equip( new m.WeaponBattleAxe() );
 
-        // Armas
-        this.equip( new m.WeaponBattleAxe() );
-        this.equip( new m.WeaponBuckler() );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 4, 'axe' );
-        fighting.increase( 2, 'shield' );
+      /// Broquel
+      this.equip( new m.WeaponBuckler() );
 
-        // Armas
-        this.equip( new m.WeaponBattleAxe() );
-        this.equip( new m.WeaponRondache() );
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 6, 'axe' );
-        fighting.increase( 2, 'shield' );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Armas
-        this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponRondache() );
-    }
+      /// Machados
+      fighting.increase( 3, 'axe' );
+
+      /// Escudos
+      fighting.increase( 1, 'shield' );
+
+      // Equipamentos
+
+      /// Machado de Guerra
+      this.equip( new m.WeaponBattleAxe() );
+
+      /// Broquel
+      this.equip( new m.WeaponBuckler() );
+
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
+
+      /// Machados
+      fighting.increase( 4, 'axe' );
+
+      /// Escudos
+      fighting.increase( 2, 'shield' );
+
+      // Equipamentos
+
+      /// Machado de Guerra
+      this.equip( new m.WeaponBattleAxe() );
+
+      /// Rodela
+      this.equip( new m.WeaponRondache() );
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Machados
+      fighting.increase( 6, 'axe' );
+
+      /// Escudos
+      fighting.increase( 2, 'shield' );
+
+      // Equipamentos
+
+      /// Machado de Guerra
+      this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+
+      /// Rodela
+      this.equip( new m.WeaponRondache() );
   }
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {

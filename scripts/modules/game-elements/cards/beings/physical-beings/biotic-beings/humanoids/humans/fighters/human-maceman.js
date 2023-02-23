@@ -9,104 +9,131 @@ export const HumanMaceman = function ( config = {} ) {
   HumanMaceman.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'rookie';
-          case 2:
-            return 'regular';
-          case 3:
-            return 'veteran';
-          case 4:
-            return 'elite';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'rookie';
+      case 2:
+        return 'regular';
+      case 3:
+        return 'veteran';
+      case 4:
+        return 'elite';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Human.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+      /// Clavas
+      fighting.increase( 1, 'mace' );
 
-    // De lutador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 1, 'mace' );
-        fighting.increase( 1, 'shield' );
+      /// Escudos
+      fighting.increase( 1, 'shield' );
 
-        // Armas
-        this.equip( new m.WeaponFlangedMace() );
-        this.equip( new m.WeaponBuckler() );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 2, 'mace' );
-        fighting.increase( 1, 'shield' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponFlangedMace() );
-        this.equip( new m.WeaponBuckler() );
+      /// Maça Flangeada
+      this.equip( new m.WeaponFlangedMace() );
 
-        // Trajes
-        this.equip( new m.GarmentBrigandine() );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 3, 'mace' );
-        fighting.increase( 3, 'shield' );
+      /// Broquel
+      this.equip( new m.WeaponBuckler() );
 
-        // Armas
-        this.equip( new m.WeaponFlangedMace() );
-        this.equip( new m.WeaponRondache() );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Trajes
-        this.equip( new m.GarmentBrigandine() );
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 4, 'mace' );
-        fighting.increase( 3, 'shield' );
+      /// Clavas
+      fighting.increase( 2, 'mace' );
 
-        // Armas
-        this.equip( new m.WeaponFlangedMace( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponRondache() );
+      /// Escudos
+      fighting.increase( 1, 'shield' );
 
-        // Trajes
-        this.equip( new m.GarmentBrigandine() );
-    }
+      // Equipamentos
+
+      /// Maça Flangeada
+      this.equip( new m.WeaponFlangedMace() );
+
+      /// Broquel
+      this.equip( new m.WeaponBuckler() );
+
+      /// Brigantina
+      this.equip( new m.GarmentBrigandine() );
+
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
+
+      /// Clavas
+      fighting.increase( 3, 'mace' );
+
+      /// Escudos
+      fighting.increase( 3, 'shield' );
+
+      // Equipamentos
+
+      /// Maça Flangeada
+      this.equip( new m.WeaponFlangedMace() );
+
+      /// Rodela
+      this.equip( new m.WeaponRondache() );
+
+      /// Brigantina
+      this.equip( new m.GarmentBrigandine() );
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Clavas
+      fighting.increase( 4, 'mace' );
+
+      /// Escudos
+      fighting.increase( 3, 'shield' );
+
+      // Equipamentos
+
+      /// Maça Flangeada
+      this.equip( new m.WeaponFlangedMace( { grade: 'masterpiece' } ) );
+
+      /// Rodela
+      this.equip( new m.WeaponRondache() );
+
+      /// Brigantina
+      this.equip( new m.GarmentBrigandine() );
   }
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {

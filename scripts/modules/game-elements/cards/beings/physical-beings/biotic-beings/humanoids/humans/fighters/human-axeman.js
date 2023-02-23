@@ -9,104 +9,125 @@ export const HumanAxeman = function ( config = {} ) {
   HumanAxeman.init( this );
 
   // Identificadores
-  var level = config.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      grade = ( function() {
-        switch( level ) {
-          case 1:
-            return 'rookie';
-          case 2:
-            return 'regular';
-          case 3:
-            return 'veteran';
-          case 4:
-            return 'elite';
-        }
-      } )();
+  var { level = 2 } = config,
+      { content, content: { typeset, typeset: { role, experience }, stats, stats: { combativeness: { fighting } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
+
+  /// Experiência
+
+  //// Categoria
+  experience.grade = ( function () {
+    switch( level ) {
+      case 1:
+        return 'rookie';
+      case 2:
+        return 'regular';
+      case 3:
+        return 'veteran';
+      case 4:
+        return 'elite';
+    }
+  } )();
+
+  //// Nível
+  experience.level = level;
 
   /// Nome
-  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Experiência
-  experience: {
-    let experience = typeset.experience;
-
-    // Categoria
-    experience.grade = grade;
-
-    // Nível
-    experience.level = level;
-  }
+  this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
   // Superconstrutor
   m.Human.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
+  /// Combatividade
+  switch( experience.level ) {
+    // Nível 1
+    case 1:
+      // Habilidades de luta
 
-  //// Estatísticas
-  stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+      /// Machados
+      fighting.increase( 1, 'axe' );
 
-    // De lutador
-    switch( typeset.experience.level ) {
-      case 1:
-        // Habilidades
-        fighting.increase( 1, 'axe' );
+      // Equipamentos
 
-        // Armas
-        this.equip( new m.WeaponPollaxe() );
+      /// Acha
+      this.equip( new m.WeaponPollaxe() );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 2:
-        // Habilidades
-        fighting.increase( 2, 'axe' );
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
 
-        // Armas
-        this.equip( new m.WeaponPollaxe() );
+      // Encerra operação
+      break;
+    // Nível 2
+    case 2:
+      // Habilidades de luta
 
-        // Trajes
-        this.equip( new m.GarmentBrigandine() );
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 3:
-        // Habilidades
-        fighting.increase( 3, 'axe' );
+      /// Machados
+      fighting.increase( 2, 'axe' );
 
-        // Armas
-        this.equip( new m.WeaponPollaxe() );
+      // Equipamentos
 
-        // Trajes
-        this.equip( new m.GarmentPlateArmor() );
-        this.equip( new m.GarmentGambeson() );
-        break;
-      case 4:
-        // Habilidades
-        fighting.increase( 4, 'axe' );
-        fighting.increase( 1, 'crossbow' );
+      /// Acha
+      this.equip( new m.WeaponPollaxe() );
 
-        // Armas
-        this.equip( new m.WeaponPollaxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponDefaultCrossbow() );
+      /// Brigantina
+      this.equip( new m.GarmentBrigandine() );
 
-        // Trajes
-        this.equip( new m.GarmentPlateArmor() );
-        this.equip( new m.GarmentGambeson() );
-    }
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      // Encerra operação
+      break;
+    // Nível 3
+    case 3:
+      // Habilidades de luta
+
+      /// Machados
+      fighting.increase( 3, 'axe' );
+
+      // Equipamentos
+
+      /// Acha
+      this.equip( new m.WeaponPollaxe() );
+
+      /// Armadura de Placas
+      this.equip( new m.GarmentPlateArmor() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
+
+      // Encerra operação
+      break;
+    // Nível 4
+    case 4:
+      // Habilidades de luta
+
+      /// Machados
+      fighting.increase( 4, 'axe' );
+
+      /// Bestas
+      fighting.increase( 1, 'crossbow' );
+
+      // Equipamentos
+
+      /// Acha
+      this.equip( new m.WeaponPollaxe( { grade: 'masterpiece' } ) );
+
+      /// Besta
+      this.equip( new m.WeaponDefaultCrossbow() );
+
+      /// Armadura de Placas
+      this.equip( new m.GarmentPlateArmor() );
+
+      /// Jaquetão
+      this.equip( new m.GarmentGambeson() );
   }
-};
+}
 
 /// Propriedades do construtor
 defineProperties: {
