@@ -596,7 +596,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'If its "bash" attack inflicts on its target at least 1 damage point, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.'
+                  'If its "bash" attack inflicts critical damage, its target is stunned for the remainder of the current parity.'
               };
             case 'flail':
               return {
@@ -612,8 +612,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'If its "bash" attack inflicts on its target at least 1 damage point, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.\n\n' +
-                  'Its "bash" attack withdraws targets attached to "Stoneskin" when it inflicts on them critical damage.'
+                  'If its "bash" attack inflicts critical damage, its target: is withdrawn, if they are attached to "Stoneskin"; otherwise, is stunned for the remainder of the current parity.'
               };
             case 'gladius':
               return {
@@ -1366,8 +1365,8 @@ import * as m from '../../../../modules.js';
                   'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
                   'Owner chooses 2 distinct targets, inclusively.\n\n' +
-                  'The first target transfers their bloodied markers and physical damage so far suffered in the current combat to the second, which is withdrawn if this damage exceeds their current health.\n\n' +
-                  'When used, if owner is not the second target, the opponent can spend 1 contestable fate point to make them be.'
+                  'The first target transfers the physical damage they have suffered so far in the current combat to the second target, which is withdrawn if this damage exceeds their current health.\n\n' +
+                  'When used, if owner is not the second target, the opponent can spend 1 contestable fate point to have them be.'
               };
             case 'weakness':
               return {

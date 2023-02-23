@@ -10,6 +10,11 @@ export const DamageMana = function ( config = {} ) {
 
   // Superconstrutor
   m.GameDamage.call( this, config );
+
+  // Eventos
+
+  /// Para vincular parte do mana infligido à casa em que o alvo estiver
+  m.events.damageChangeEnd.inflict.add( this, this.attachMana );
 }
 
 /// Propriedades do construtor
@@ -29,6 +34,22 @@ defineProperties: {
 
     /// Tipo de dano
     damage.type = 'elemental';
+
+    /// Vincula parte do mana infligido à casa em que o alvo estiver
+    damage.attachMana = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, damageTarget: being } = eventData,
+          manaToAttach = Math.floor( this.totalPoints * .5 );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'damage-change' && eventType == 'inflict' );
+        m.oAssert( being instanceof m.Being );
+      }
+
+      // Vincula mana oriundo do dano à casa em que alvo estiver
+      being.slot.attach( manaToAttach, 'mana' );
+    };
   }
 }
 

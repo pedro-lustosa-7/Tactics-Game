@@ -847,8 +847,6 @@ import * as m from '../../../../modules.js';
           return 'Alentado';
         case 'unlivened':
           return 'Desalentado';
-        case 'bloodied':
-          return 'Ensanguentado';
         case 'emboldened':
           return 'Encorajado';
         case 'enraged':

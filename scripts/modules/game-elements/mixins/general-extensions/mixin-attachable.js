@@ -30,7 +30,7 @@ export const mixinAttachable = function () {
         m.oAssert( [ 'embedded', 'external', 'mana' ].includes( attachmentType ) );
         m.oAssert(
           [ 'external', 'embedded' ].includes( attachmentType ) && attachment instanceof m.Card && this instanceof attachment.content.typeset.attachability ||
-          attachmentType == 'mana' && attachment >= 0 && Number.isInteger( attachment )
+          attachmentType == 'mana' && Number.isInteger( attachment ) && attachment >= 0
         );
       }
 
@@ -71,6 +71,9 @@ export const mixinAttachable = function () {
         // Encerra função se não houver mana a ser vinculado
         if( !attachment ) return;
 
+        // Encerra função caso casa já esteja com quantidade máxima de mana lhe vinculável
+        if( this.attachments.mana >= this.maxAttachments.mana ) return;
+
         // Sinaliza início da mudança de vinculado
         for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
           m.events.attachabilityChangeStart.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
@@ -90,7 +93,7 @@ export const mixinAttachable = function () {
         m.oAssert( [ 'embedded', 'external', 'mana' ].includes( attachmentType ) );
         m.oAssert(
           [ 'external', 'embedded' ].includes( attachmentType ) && attachment instanceof m.Card ||
-          attachmentType == 'mana' && attachment >= 0 && Number.isInteger( attachment )
+          attachmentType == 'mana' && Number.isInteger( attachment ) && attachment >= 0
         );
       }
 
@@ -133,6 +136,9 @@ export const mixinAttachable = function () {
       function detachMana() {
         // Encerra função se não houver mana a ser desvinculado
         if( !attachment ) return;
+
+        // Encerra função caso casa esteja sem mana
+        if( !this.attachments.mana ) return;
 
         // Sinaliza início da mudança de vinculado
         for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )

@@ -596,7 +596,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, empregados desde os primórdios de muitas civilizações, continuam sendo armas eficazes, mas apenas quando usados por combatentes com a força adequada.',
                 effects:
-                  'Se seu ataque "bater" infligir a seu alvo ao menos 1 ponto de dano, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.'
+                  'Caso seu ataque "bater" inflija um dano crítico, seu alvo é atordoado durante o resto da paridade em que se estiver.'
               };
             case 'flail':
               return {
@@ -612,8 +612,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Destemido, o anão desferiu com seu malho encantado uma poderosa pancada contra o busto do inimigo. Após o impacto, de seu corpo rochoso não restou nada senão ruína e pó.',
                 effects:
-                  'Se seu ataque "bater" infligir a seu alvo ao menos 1 ponto de dano, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
-                  'Seu ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.'
+                  'Caso seu ataque "bater" inflija um dano crítico, seu alvo: é afastado, caso esteja vinculado a "Pele Rochosa"; do contrário, é atordoado durante o resto da paridade em que se estiver.'
               };
             case 'gladius':
               return {
@@ -1365,7 +1364,7 @@ import * as m from '../../../../modules.js';
                   'Em grandes batalhas, às vezes enothes ladeiam escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes que retornam da vanguarda. Quando tudo dá certo.',
                 effects:
                   'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
-                  'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
+                  'O primeiro alvo transfere o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
                   'Ao ser usada, caso dono não seja o segundo alvo, o oponente pode gastar 1 ponto de destino contestável para que ele o seja.'
               };
             case 'weakness':
