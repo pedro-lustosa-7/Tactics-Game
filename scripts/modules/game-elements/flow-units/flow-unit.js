@@ -219,6 +219,22 @@ defineProperties: {
       return targetChild;
     }
 
+    /// Indica se estágio está após estágio passado
+    flowUnit.checkIfIsAfter = function ( stage ) {
+      // Identificadores
+      var matchStages = FlowUnit.getAllStages(),
+          [ firstIndex, secondIndex ] = [ matchStages.indexOf( this ), matchStages.indexOf( stage ) ];
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( stage instanceof FlowUnit );
+        m.oAssert( [ firstIndex, secondIndex ].every( index => index != -1 ) );
+      }
+
+      // Retorna se estágio alvo está após o passado ou não
+      return firstIndex > secondIndex ? true : false;
+    }
+
     // Atribuição de propriedades de 'children'
     let children = flowUnit.children;
 

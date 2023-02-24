@@ -44,12 +44,12 @@ defineProperties: {
     maneuver.changes = {};
 
     /// Adiciona a uma estatística da manobra um modificador
-    maneuver.applyModifier = function ( statName, amount, modifierName ) {
+    maneuver.applyModifier = function ( statName, number, modifierName ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ statName, modifierName ].every( value => value && typeof value == 'string' ) );
         m.oAssert( statName.split( '-' ).reduce( ( accumulator, current ) => accumulator = accumulator[ current ], this.changes ) );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Identificadores
@@ -64,13 +64,13 @@ defineProperties: {
       if( currentModifierIndex != -1 ) this.dropModifier( statName, modifierName );
 
       // Caso estatística alvo seja o alcance, realiza alteração adaptada
-      if( statName == 'range' ) statHeading[ lastKey ] = this.range.replace( /\d/g, '' ) + ( Number( this.range.replace( /\D/g, '' ) ) + amount )
+      if( statName == 'range' ) statHeading[ lastKey ] = this.range.replace( /\d/g, '' ) + ( Number( this.range.replace( /\D/g, '' ) ) + number )
 
       // Do contrário, realiza alteração padrão
-      else statHeading[ lastKey ] += amount;
+      else statHeading[ lastKey ] += number;
 
       // Adiciona modificador passado à manobra
-      modifiersArray.push( { name: modifierName, value: amount } );
+      modifiersArray.push( { name: modifierName, value: number } );
 
       // Retorna manobra
       return this;
@@ -91,16 +91,16 @@ defineProperties: {
           statHeading = firstKeys.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], this ),
           modifiersArray = statPath.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], this.changes ),
           currentModifierIndex = modifiersArray.findIndex( modifierObject => modifierObject.name == modifierName ),
-          amount = modifiersArray[ currentModifierIndex ]?.value ?? 0;
+          number = modifiersArray[ currentModifierIndex ]?.value ?? 0;
 
       // Caso modificador passado não exista, encerra função
       if( currentModifierIndex == -1 ) return this;
 
       // Caso estatística alvo seja o alcance, realiza alteração adaptada
-      if( statName == 'range' ) statHeading[ lastKey ] = this.range.replace( /\d/g, '' ) + ( Number( this.range.replace( /\D/g, '' ) ) - amount )
+      if( statName == 'range' ) statHeading[ lastKey ] = this.range.replace( /\d/g, '' ) + ( Number( this.range.replace( /\D/g, '' ) ) - number )
 
       // Do contrário, realiza alteração padrão
-      else statHeading[ lastKey ] -= amount;
+      else statHeading[ lastKey ] -= number;
 
       // Remove modificador passado da manobra
       modifiersArray.splice( currentModifierIndex, 1 );

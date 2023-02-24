@@ -2408,6 +2408,14 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-any', target, handler, config )
     };
 
+    // Aplicação ou remoção da condição
+    conditionChangeStart.transit = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-transit', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-transit', target, handler, config )
+    };
+
     // Aplicação de condição
     conditionChangeStart.apply = {
       // Adiciona evento
@@ -2416,7 +2424,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-apply', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'condition-change-start-apply', 'condition-change-start-any' );
+        return events.emitEvents( target, eventData, 'condition-change-start-apply', 'condition-change-start-transit', 'condition-change-start-any' );
       }
     };
 
@@ -2428,7 +2436,39 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-drop', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'condition-change-start-drop', 'condition-change-start-any' );
+        return events.emitEvents( target, eventData, 'condition-change-start-drop', 'condition-change-start-transit', 'condition-change-start-any' );
+      }
+    };
+
+    // Alteração em marcadores da condição
+    conditionChangeStart.markers = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-markers', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-markers', target, handler, config )
+    };
+
+    // Incremento de marcadores da condição
+    conditionChangeStart.increase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-increase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-increase', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-start-increase', 'condition-change-start-markers', 'condition-change-start-any' );
+      }
+    };
+
+    // Decremento de marcadores da condição
+    conditionChangeStart.decrease = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-start-decrease', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-start-decrease', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-start-decrease', 'condition-change-start-markers', 'condition-change-start-any' );
       }
     };
   }
@@ -2446,6 +2486,14 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-any', target, handler, config )
     };
 
+    // Aplicação ou remoção da condição
+    conditionChangeEnd.transit = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-transit', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-transit', target, handler, config )
+    };
+
     // Aplicação de condição
     conditionChangeEnd.apply = {
       // Adiciona evento
@@ -2454,7 +2502,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-apply', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'condition-change-end-apply', 'condition-change-end-any' );
+        return events.emitEvents( target, eventData, 'condition-change-end-apply', 'condition-change-end-transit', 'condition-change-end-any' );
       }
     };
 
@@ -2466,7 +2514,39 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-drop', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'condition-change-end-drop', 'condition-change-end-any' );
+        return events.emitEvents( target, eventData, 'condition-change-end-drop', 'condition-change-end-transit', 'condition-change-end-any' );
+      }
+    };
+
+    // Alteração em marcadores da condição
+    conditionChangeEnd.markers = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-markers', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-markers', target, handler, config )
+    };
+
+    // Incremento de marcadores da condição
+    conditionChangeEnd.increase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-increase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-increase', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-end-increase', 'condition-change-end-markers', 'condition-change-end-any' );
+      }
+    };
+
+    // Decremento de marcadores da condição
+    conditionChangeEnd.decrease = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'condition-change-end-decrease', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'condition-change-end-decrease', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'condition-change-end-decrease', 'condition-change-end-markers', 'condition-change-end-any' );
       }
     };
   }

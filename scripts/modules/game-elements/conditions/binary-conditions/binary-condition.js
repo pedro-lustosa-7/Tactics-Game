@@ -5,6 +5,9 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const BinaryCondition = function ( config = {} ) {
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( [ 'increase', 'decrease' ].every( key => !this[ key ] ) );
+
   // Superconstrutor
   m.GameCondition.call( this, config );
 }

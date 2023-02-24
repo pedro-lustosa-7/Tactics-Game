@@ -467,11 +467,8 @@ defineProperties: {
 
           // Identificadores
           let hoverText = '',
-              distinctConditions = sourceCard.conditions.filter( ( condition, index, array ) =>
-                array.findIndex( innerCondition => innerCondition.name == condition.name ) == index
-              ),
-              binaryConditions = distinctConditions.filter( condition => condition instanceof m.BinaryCondition ),
-              gradualConditions = distinctConditions.filter( condition => condition instanceof m.GradualCondition );
+              binaryConditions = sourceCard.conditions.filter( condition => condition instanceof m.BinaryCondition ),
+              gradualConditions = sourceCard.conditions.filter( condition => condition instanceof m.GradualCondition );
 
           // Adiciona cabeçalho do texto suspenso
           hoverText += frameTexts.conditions + ':\n';

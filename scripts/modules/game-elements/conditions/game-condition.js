@@ -40,9 +40,6 @@ defineProperties: {
 
     // Aplica condição a um ente
     condition.apply = function ( target, expireStage ) {
-      // Identificadores
-      var eventTargets = [ this, target ];
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( m.GameMatch.current.flow.phase instanceof m.BattlePhase );
@@ -51,8 +48,15 @@ defineProperties: {
         m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
 
+      // Identificadores
+      var currentCondition = target.conditions.find( condition => condition.name == this.name ),
+          eventTargets = [ this, target ];
+
       // Não executa função caso ente alvo não esteja ativo
       if( target.activity != 'active' ) return false;
+
+      // Caso ente alvo já tenha condição, apenas atualiza seus dados
+      if( currentCondition ) return updateData.call( currentCondition );
 
       // Sinaliza aos alvos pertinentes início da aplicação da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeStart.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
@@ -63,23 +67,74 @@ defineProperties: {
       // Registra alvo da condição
       this.target = target;
 
-      // Para caso exista um estágio para expiração antecipada da condição
-      if( expireStage ) {
-        // Registra estágio
-        this.expireStage = expireStage;
-
-        // Programa remoção da condição para o fim desse estágio
-        m.events.flowChangeEnd.finish.add( expireStage, this.drop, { context: this, once: true } );
-      }
+      // Atualiza dados da condição
+      updateData.call( this );
 
       // Sinaliza aos alvos pertinentes fim da aplicação da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
 
       // Retorna condição
       return this;
+
+      // Atualiza dados da condição
+      function updateData() {
+        // Atualiza marcadores da condição, caso ela seja uma condição gradativa
+        this.increase?.();
+
+        // Atualiza estágio de término da condição
+        return this.updateStage( expireStage );
+      }
     }
 
-    // Remove condição de seu alvo
+    // Atualiza estágio de término da condição
+    condition.updateStage = function ( expireStage ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.target instanceof m.Being );
+        m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
+      }
+
+      // Para caso ainda não exista um estágio de término atual e tenha sido passado um estágio de término
+      if( !this.expireStage && expireStage ) {
+        // Define estágio de término
+        this.expireStage = expireStage;
+
+        // Programa remoção da condição para o fim desse estágio
+        m.events.flowChangeEnd.finish.add( expireStage, this.drop, { context: this, once: true } );
+      }
+
+      // Para caso exista um estágio de término atual e não tenha sido passado um novo estágio de término
+      else if( this.expireStage && !expireStage ) {
+        // Remove evento para remoção da condição no estágio de término atual
+        m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this, once: true } );
+
+        // Nulifica estágio de término da condição
+        this.expireStage = null;
+      }
+
+      // Para caso exista tanto um estágio de término atual quanto tenha sido passado um novo estágio de término
+      else if( this.expireStage && expireStage ) {
+        // Identifica se estágio de término atual deve ou não ser sobrescrito pelo novo
+        let isToOverride = expireStage.checkIfIsAfter( this.expireStage );
+
+        // Para caso estágio atual deva ser sobrescrito pelo novo
+        if( isToOverride ) {
+          // Remove evento para remoção da condição no estágio de término atual
+          m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this, once: true } );
+
+          // Atualiza estágio de término
+          this.expireStage = expireStage;
+
+          // Programa remoção da condição para o fim desse estágio
+          m.events.flowChangeEnd.finish.add( expireStage, this.drop, { context: this, once: true } );
+        }
+      }
+
+      // Retorna condição
+      return this;
+    }
+
+    // Remove condição de seu ente
     condition.drop = function () {
       // Identificadores
       var { target } = this,
