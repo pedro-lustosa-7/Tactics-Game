@@ -110,8 +110,14 @@ defineProperties: {
       // Não executa função caso ente não esteja ativo
       if( !being.activity == 'active' ) return false;
 
-      // Não executa função caso infligimento do dano seja invalidado
-      if( this.validateInfliction && !this.validateInfliction( being ) ) return false;
+      // Para caso infligimento do dano seja invalidado
+      if( this.validateInfliction && !this.validateInfliction( being ) ) {
+        // Caso dano seja de fogo, executa função de infligimento própria
+        if( this instanceof m.DamageFire ) this.burn( being );
+
+        // Encerra função
+        return false;
+      }
 
       // Sinaliza início do infligimento do dano
       for( let eventTarget of eventTargets ) m.events.damageChangeStart.inflict.emit( eventTarget, { damage: this, damageTarget: being } );

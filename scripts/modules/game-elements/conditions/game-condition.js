@@ -106,7 +106,7 @@ defineProperties: {
       // Para caso exista um estágio de término atual e não tenha sido passado um novo estágio de término
       else if( this.expireStage && !expireStage ) {
         // Remove evento para remoção da condição no estágio de término atual
-        m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this, once: true } );
+        m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this } );
 
         // Nulifica estágio de término da condição
         this.expireStage = null;
@@ -120,7 +120,7 @@ defineProperties: {
         // Para caso estágio atual deva ser sobrescrito pelo novo
         if( isToOverride ) {
           // Remove evento para remoção da condição no estágio de término atual
-          m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this, once: true } );
+          m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this } );
 
           // Atualiza estágio de término
           this.expireStage = expireStage;
@@ -155,6 +155,9 @@ defineProperties: {
 
       // Nulifica alvo da condição e estágio de expiração
       this.expireStage = this.target = null;
+
+      // Zera marcadores de condições graduais
+      this.markers &&= 0;
 
       // Sinaliza aos alvos pertinentes fim da remoção da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.drop.emit( eventTarget, { condition: this, conditionTarget: target } );

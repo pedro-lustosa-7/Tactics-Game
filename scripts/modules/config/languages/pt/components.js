@@ -208,15 +208,34 @@ import * as m from '../../../../modules.js';
         // Para o texto suspenso dos dados de penalidades de ataque
         diePenaltyHoverText: 'Penalidade',
         // Para o texto suspenso dos textos de dano total
-        getTotalDamageHoverText: function ( damage, points = 0 ) {
+        getTotalDamageHoverText: function ( damage, isInvalid = false, being ) {
           // Identificadores
-          var { getDamage } = m.languages.keywords,
-              headingText = points ?
-                `O dano de ${ getDamage( damage.name ).toLowerCase() } precisa ter no mínimo ${ points } ponto${ points == 1 ? '' : 's' } para ser infligido` :
-                `Dano total de ${ getDamage( damage.name ).toLowerCase() } a ser infligido`;
+          var textEnding = '\nClica para ver sua fórmula';
 
-          // Retorna texto sobre dano total
-          return headingText + '\nClica para ver sua fórmula';
+          // Mensagem para caso seja previsto infligimento direto do dano
+          if( !isInvalid )
+            return `Dano total de ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } a ser infligido` + textEnding;
+
+          // Para caso dano seja de fogo
+          if( damage instanceof m.DamageFire ) {
+            // Identificadores
+            let beingSize = being.content.typeset.size,
+                sizeScore = beingSize == 'large' ? 3 : beingSize == 'medium' ? 2 : 1,
+                messageBody = sizeScore == 1 ? 'O dano de fogo apenas será infligido ao fim deste segmento' :
+                  `O dano de fogo será rateado e infligido ao fim dos próximos ${ sizeScore } segmentos, inclusivamente`;
+
+            // Retorna mensagem própria do dano de fogo invalidado
+            return messageBody + textEnding;
+          }
+
+          // Para caso dano seja de éter
+          if( damage instanceof m.DamageEther ) {
+            // Identificadores
+            let points = being.content.stats.attributes.current.health;
+
+            // Retorna mensagem própria do dano de éter invalidado
+            return `O dano de éter precisa ter no mínimo ${ points } ponto${ points == 1 ? '' : 's' } para ser infligido` + textEnding;
+          }
         },
         // Para o texto suspenso da seta de retorno ao dano total
         shortDamageArrowHoverText: 'Voltar ao dano resumido',

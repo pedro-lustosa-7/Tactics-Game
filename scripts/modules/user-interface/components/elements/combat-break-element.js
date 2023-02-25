@@ -712,7 +712,7 @@ defineProperties: {
         currentDamage.tint = isValidInfliction ? m.data.colors.white : m.data.colors.red;
 
         // Atualiza texto suspenso sobre o dano atinente
-        currentDamage.hoverText = combatBreakTexts.getTotalDamageHoverText( damage, isValidInfliction ? 0 : defender.content.stats.attributes.current.health );
+        currentDamage.hoverText = combatBreakTexts.getTotalDamageHoverText( damage, !isValidInfliction, defender );
 
         // Atualiza posicionamento horizontal dos componentes atuais do dano resumido
 

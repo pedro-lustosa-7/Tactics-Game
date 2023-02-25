@@ -262,7 +262,7 @@ import * as m from '../../../../modules.js';
             case 'elf-swordsman':
               return {
                 epigraph:
-                  'Elfos que habitam uma floresta costumam patrulhar os arredores de sua comunidade com espadeiros. Quando necessário, esses espadeiros também são enviados para emboscadas, escaramuças, escoltas e afins.'
+                  'Elfos que habitam florestas costumam patrulhar os arredores de sua comunidade com espadeiros. Quando necessário, esses espadeiros também são enviados para emboscadas, escaramuças, escoltas e afins.'
               };
             case 'elf-spearman':
               return {

@@ -262,7 +262,7 @@ import * as m from '../../../../modules.js';
             case 'elf-swordsman':
               return {
                 epigraph:
-                  'Elves who inhabit a forest often patrol the outskirts of their community with swordsmen. When necessary, these swordsmen are also sent out for ambushes, skirmishes, escorts, and the like.'
+                  'Elves who inhabit forests often patrol the outskirts of their community with swordsmen. When necessary, these swordsmen are also sent out for ambushes, skirmishes, escorts, and the like.'
               };
             case 'elf-spearman':
               return {
