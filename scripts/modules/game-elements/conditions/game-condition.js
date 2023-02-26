@@ -43,7 +43,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( m.GameMatch.current.flow.phase instanceof m.BattlePhase );
-        m.oAssert( !this.target );
+        m.oAssert( !this.target || this.target == target );
         m.oAssert( target instanceof m.Being );
         m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
@@ -115,7 +115,7 @@ defineProperties: {
       // Para caso exista tanto um estágio de término atual quanto tenha sido passado um novo estágio de término
       else if( this.expireStage && expireStage ) {
         // Identifica se estágio de término atual deve ou não ser sobrescrito pelo novo
-        let isToOverride = expireStage.checkIfIsAfter( this.expireStage );
+        let isToOverride = this.expireStage.getChild( expireStage.name ) != expireStage && expireStage.checkIfIsAfter( this.expireStage );
 
         // Para caso estágio atual deva ser sobrescrito pelo novo
         if( isToOverride ) {

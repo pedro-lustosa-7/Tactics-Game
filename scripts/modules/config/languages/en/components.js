@@ -219,8 +219,8 @@ import * as m from '../../../../modules.js';
             // Identificadores
             let beingSize = being.content.typeset.size,
                 sizeScore = beingSize == 'large' ? 3 : beingSize == 'medium' ? 2 : 1,
-                messageBody = sizeScore == 1 ? 'The fire damage will only be inflicted at the end of this segment' :
-                  `The fire damage will be prorated and inflicted at the end of the next ${ sizeScore } segments, inclusively`;
+                messageBody = sizeScore == 1 ? 'This damage will be inflicted at this segment\'s end' :
+                  `This damage will be prorated and inflicted over ${ sizeScore } segments`;
 
             // Retorna mensagem própria do dano de fogo invalidado
             return messageBody + textEnding;
@@ -232,7 +232,7 @@ import * as m from '../../../../modules.js';
             let points = being.content.stats.attributes.current.health;
 
             // Retorna mensagem própria do dano de éter invalidado
-            return `The ether damage must have at least ${ points } point${ points == 1 ? '' : 's' } to be inflicted` + textEnding;
+            return `This damage must have at least ${ points } point${ points == 1 ? '' : 's' } to be inflicted` + textEnding;
           }
         },
         // Para o texto suspenso da seta de retorno ao dano total

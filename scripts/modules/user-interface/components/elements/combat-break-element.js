@@ -746,7 +746,7 @@ defineProperties: {
       // Atualização de textos
 
       /// Dano bruto
-      longPreview.modifiers.rawDamage.text = targetDamage.points.toString();
+      longPreview.modifiers.rawDamage.text = targetDamage.singlePoints.toString();
 
       /// Texto suspenso do dano bruto
       longPreview.modifiers.rawDamage.hoverText = combatBreakTexts.getRawDamageHoverText( targetDamage );

@@ -39,7 +39,7 @@ defineProperties: {
     condition.damageToInflict = 0;
 
     /// Inicia efeitos da condição
-    condition.begin = function () {
+    condition.begin = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, conditionTarget: target } = eventData,
           matchFlow = m.GameMatch.current.flow;
@@ -121,19 +121,24 @@ defineProperties: {
       // Atualiza estágio de término da condição de indefeso
       updateIncapacitatedStage: {
         // Identificadores
-        let incapacitatedCondition = this.target.conditions.find( condition => condition instanceof m.ConditionIncapacitated );
+        let incapacitatedCondition = this.target.conditions.find( condition => condition instanceof m.ConditionIncapacitated ),
+            incapacitatedStage = incapacitatedCondition?.expireStage;
 
         // Encerra bloco caso alvo da condição de incendiado não seja um ente biótico
         if( !( this.target instanceof m.BioticBeing ) ) break updateIncapacitatedStage;
 
         // Encerra bloco caso condição de indefeso ainda não exista ou não tenha um estágio de término
-        if( !incapacitatedCondition?.expireStage ) break updateIncapacitatedStage;
+        if( !incapacitatedStage ) break updateIncapacitatedStage;
 
-        // Encerra bloco caso exista um estágio de término atual de incendiado e ele não seja posterior ao atual da condição de indefeso
-        if( newExpireStage && !newExpireStage.checkIfIsAfter( incapacitatedCondition.expireStage ) ) break updateIncapacitatedStage;
+        // Para caso exista um estágio de término atual
+        if( newExpireStage ) {
+          // Encerra bloco caso estágio de término atual de incendiado não seja posterior ao atual da condição de indefeso
+          if( incapacitatedStage.getChild( newExpireStage.name ) == newExpireStage || !newExpireStage.checkIfIsAfter( incapacitatedStage ) )
+            break updateIncapacitatedStage;
+        }
 
         // Remove evento para remoção da condição de indefeso em seu estágio de término atual
-        m.events.flowChangeEnd.finish.remove( incapacitatedCondition.expireStage, incapacitatedCondition.drop, { context: incapacitatedCondition } );
+        m.events.flowChangeEnd.finish.remove( incapacitatedStage, incapacitatedCondition.drop, { context: incapacitatedCondition } );
 
         // Atualiza novo estágio de término da condição de indefeso
         incapacitatedCondition.expireStage = newExpireStage ?? null;
@@ -153,7 +158,7 @@ defineProperties: {
           flowSegments = matchFlow.period.children.flatMap( block => block.children ),
           currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
           nextSegment = flowSegments[ currentSegmentIndex + 1 ],
-          damageSum = nextSegment ? Math.round( this.damageToInflict / this.markers + 1 ) : this.damageToInflict,
+          damageSum = nextSegment ? Math.round( this.damageToInflict / ( this.markers + 1 ) ) : this.damageToInflict,
           { eventCategory, eventType } = eventData;
 
       // Validação

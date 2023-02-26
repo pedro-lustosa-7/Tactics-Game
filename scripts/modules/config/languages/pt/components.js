@@ -221,8 +221,8 @@ import * as m from '../../../../modules.js';
             // Identificadores
             let beingSize = being.content.typeset.size,
                 sizeScore = beingSize == 'large' ? 3 : beingSize == 'medium' ? 2 : 1,
-                messageBody = sizeScore == 1 ? 'O dano de fogo apenas será infligido ao fim deste segmento' :
-                  `O dano de fogo será rateado e infligido ao fim dos próximos ${ sizeScore } segmentos, inclusivamente`;
+                messageBody = sizeScore == 1 ? 'Este dano será infligido ao fim deste segmento' :
+                  `Este dano será rateado e infligido ao longo de ${ sizeScore } segmentos`;
 
             // Retorna mensagem própria do dano de fogo invalidado
             return messageBody + textEnding;
@@ -234,7 +234,7 @@ import * as m from '../../../../modules.js';
             let points = being.content.stats.attributes.current.health;
 
             // Retorna mensagem própria do dano de éter invalidado
-            return `O dano de éter precisa ter no mínimo ${ points } ponto${ points == 1 ? '' : 's' } para ser infligido` + textEnding;
+            return `Este dano precisa ter no mínimo ${ points } ponto${ points == 1 ? '' : 's' } para ser infligido` + textEnding;
           }
         },
         // Para o texto suspenso da seta de retorno ao dano total
