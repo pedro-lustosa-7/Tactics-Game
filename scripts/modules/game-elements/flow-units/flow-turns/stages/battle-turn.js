@@ -48,6 +48,15 @@ defineProperties: {
       // Retorna arranjo com as paridades de todos os períodos
       return this.children.flatMap( period => period.getParities() );
     }
+
+    // Troca posição de paridades do turno
+    turn.swapParities = function () {
+      // Identificadores
+      var paritiesArray = this.getParities();
+
+      // Troca da posição das paridades
+      for( let parities of paritiesArray ) parities.push( parities.shift() );
+    }
   }
 }
 

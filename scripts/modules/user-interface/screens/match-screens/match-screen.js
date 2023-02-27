@@ -69,10 +69,10 @@ defineProperties: {
       function leaveScreen() {
         // Identificadores
         var { match } = this,
-            matchPlayer = Object.values( match?.players ?? {} ).find( player => player.user == m.GameUser.current );
+            matchPlayers = Object.values( match?.players ?? {} ).filter( player => player.user == m.GameUser.current );
 
         // Caso usuário que saiu tenha sido um jogador da eventual partida atual, indica que esse jogador agora é controlado pela IA
-        if( matchPlayer ) matchPlayer.isAi = true;
+        if( matchPlayers.length ) matchPlayers.forEach( player => player.isAi = true );
 
         // Altera tela da partida para a de abertura
         return m.GameScreen.change( new m.OpeningScreen() );

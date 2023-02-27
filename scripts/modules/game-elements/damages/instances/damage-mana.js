@@ -47,8 +47,8 @@ defineProperties: {
         m.oAssert( being instanceof m.Being );
       }
 
-      // Vincula mana oriundo do dano à casa em que alvo estiver, quando aplicável
-      being.slot.attach?.( manaToAttach, 'mana' );
+      // Vincula mana oriundo do dano à casa em que alvo estiver
+      being.slot.attach( manaToAttach, 'mana' );
     };
   }
 }

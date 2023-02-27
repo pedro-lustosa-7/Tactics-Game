@@ -55,14 +55,8 @@ defineProperties: {
       // Sinaliza início da mudança de fluxo
       m.events.flowChangeStart.begin.emit( this );
 
-      // Para caso turno seja um da batalha
-      if( this instanceof m.BattleTurn ) {
-        // Captura paridades do turno
-        let paritiesArray = this.getParities();
-
-        // Alterna posição de todas as paridades do turno
-        for( let parities of paritiesArray ) parities.push( parities.shift() );
-      }
+      // Troca posição de paridades do turno, quando aplicável
+      this.swapParities?.();
 
       // Redefine estágio descendente ativo do turno
       this.children.active = this.children[ 0 ];
@@ -88,20 +82,14 @@ defineProperties: {
 
     /// Redefine contador do turno
     turn.resetCounter = function () {
-      // Se turno for um da batalha e contador for um número par, redefine ordem das paridades
-      if( this instanceof m.BattleTurn && this.counter % 2 == 0 ) {
-        // Captura paridades do turno
-        let paritiesArray = this.getParities();
+      // Se contador for um número par, redefine ordem das paridades, quando aplicável
+      if( this.counter % 2 == 0 ) this.swapParities?.();
 
-        // Alterna posição de todas as paridades do turno
-        for( let parities of paritiesArray ) parities.push( parities.shift() );
-      }
+      // Redefine nome de exibição
+      this.displayName = m.languages.keywords.getFlow( this.flowType );
 
-      // Redefine contador para 0
+      // Zera contador
       this.counter = 0;
-
-      // Ajusta nome de exibição
-      this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.counter }`;
 
       // Retorna turno
       return this;
