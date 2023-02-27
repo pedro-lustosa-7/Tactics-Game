@@ -86,6 +86,10 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `The opponent has spent 1 fate point to not have the actions in progress of ${ committerName } prevented. Do you want to contest it?`;
       };
+      case 'notify-round-winner':
+        return `This round was finished. Its winner is ${ config.winner.user.account.displayName }.`;
+      case 'notify-round-draw':
+        return `This round was finished, having ended in a draw.`;
       case 'exit-match-screen':
         return 'Do you really want to leave the current match?';
       case 'name-deck-set':

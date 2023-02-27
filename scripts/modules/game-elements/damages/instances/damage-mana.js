@@ -14,7 +14,7 @@ export const DamageMana = function ( config = {} ) {
   // Eventos
 
   /// Para vincular parte do mana infligido à casa em que o alvo estiver
-  m.events.damageChangeEnd.inflict.add( this, this.attachMana );
+  m.events.damageChangeStart.inflict.add( this, this.attachMana );
 }
 
 /// Propriedades do construtor
@@ -47,8 +47,8 @@ defineProperties: {
         m.oAssert( being instanceof m.Being );
       }
 
-      // Vincula mana oriundo do dano à casa em que alvo estiver
-      being.slot.attach( manaToAttach, 'mana' );
+      // Vincula mana oriundo do dano à casa em que alvo estiver, quando aplicável
+      being.slot.attach?.( manaToAttach, 'mana' );
     };
   }
 }

@@ -45,8 +45,8 @@ export const GameMatch = function ( config = {} ) {
     // Adição de cartas ao baralho do jogo
     this.decks[ parity ].add( decks[ parity ].cards.map( card => card.copy() ), true );
 
-    // Atualização dos dados sobre partidas
-    decks[ parity ].matches.total++, decks[ parity ].matches.unfinished++;
+    // Atualização da quantidade total de partidas
+    decks[ parity ].matches.total++;
 
     // Captura dos dados sobre baralho
     for( let key of [ 'createdDate', 'modifiedDate', 'matches' ] ) this.decks[ parity ][ key ] = decks[ parity ][ key ];
@@ -624,7 +624,10 @@ defineProperties: {
       // Não executa função caso partida lhe relativa não exista mais
       if( GameMatch.current?.flow != this ) return false;
 
-      // Não progride fluxo caso uma modal esteja inserida
+      // Não executa função caso partida não esteja ativa
+      if( !this.parity ) return false;
+
+      // Não executa função caso uma modal esteja inserida
       if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return false;
 
       // Para permitir que fluxo conclua último avanço e evitar erros, atrasa avanço do fluxo caso ele ainda não tenha definido paridade atual como a ativa
@@ -653,6 +656,9 @@ defineProperties: {
 
     /// Suspende fluxo
     flow.suspend = function () {
+      // Não executa função caso partida não esteja ativa
+      if( !this.parity ) return false;
+
       // Não executa função caso fluxo já esteja suspenso
       if( this.isSuspended ) return false;
 

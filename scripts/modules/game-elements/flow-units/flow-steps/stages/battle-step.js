@@ -40,6 +40,35 @@ defineProperties: {
 
     /// Verifica condições para o fim da etapa
     step.checkEndConditions = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData,
+          { players: matchPlayers, flow: matchFlow } = m.GameMatch.current,
+          finishStep = () => m.events.flowChangeEnd.finish.add( eventTarget, matchFlow.step.progress, { context: matchFlow.step, once: true } );
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert(
+          eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowTurn, m.BreakPeriod ].some( constructor => eventTarget instanceof constructor )
+        );
+
+      // Verifica comandantes inativos
+      checkInactiveCommanders: {
+        // Itera por paridades
+        for( let parity of [ 'odd', 'even' ] ) {
+          // Identificadores
+          let { commander } = matchPlayers[ parity ].gameDeck.cards,
+              oppositeParity = parity == 'odd' ? 'even' : 'odd';
+
+          // Caso comandante do jogador alvo não esteja ativo, habilita vitória para jogador oposto
+          if( commander.activity != 'active' ) matchPlayers[ oppositeParity ].isToWin = true;
+        }
+      }
+
+      // Avança fluxo caso ao menos um dos jogadores tenha alcançado uma condição de vitória
+      if( Object.values( matchPlayers ).some( player => player.isToWin ) ) return finishStep();
+
+      // Avança fluxo caso turno concluído tenha sido o 10
+      if( matchFlow.turn.counter >= 10 ) return finishStep();
     }
   }
 }

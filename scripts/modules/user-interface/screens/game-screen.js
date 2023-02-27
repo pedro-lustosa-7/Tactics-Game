@@ -178,13 +178,9 @@ defineProperties: {
         event.preventDefault();
       }
 
-      // Obtém tabela com atalhos da tela atual
-      var shortcutsTable = m.GameScreen.getScreenShortcuts( gameScreen.name );
-
       // Inseri modal mostrando atalhos da tela atual
-      new m.AlertModal( {
-        contentWidth: shortcutsTable.width,
-        component: shortcutsTable
+      return new m.AlertModal( {
+        component: m.GameScreen.getScreenShortcuts( gameScreen.name )
       } ).insert();
     }
   }

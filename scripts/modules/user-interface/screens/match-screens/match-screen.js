@@ -59,11 +59,24 @@ defineProperties: {
       // Valida execução da função se via evento de teclado
       if( event?.type == 'keydown' && event.key != 'Escape' ) return;
 
-      // Retorna modal confirmando sobre saída da partida
+      // Retorna modal confirmando sobre saída da tela
       return new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( 'exit-match-screen' ),
-        acceptAction: () => m.GameScreen.change( new m.OpeningScreen() )
+        acceptAction: () => leaveScreen.call( matchScreen )
       } ).insert();
+
+      // Executa procedimentos para a saída provocada da tela
+      function leaveScreen() {
+        // Identificadores
+        var { match } = this,
+            matchPlayer = Object.values( match?.players ?? {} ).find( player => player.user == m.GameUser.current );
+
+        // Caso usuário que saiu tenha sido um jogador da eventual partida atual, indica que esse jogador agora é controlado pela IA
+        if( matchPlayer ) matchPlayer.isAi = true;
+
+        // Altera tela da partida para a de abertura
+        return m.GameScreen.change( new m.OpeningScreen() );
+      }
     }
 
     // Atribuição de propriedades de 'frames'

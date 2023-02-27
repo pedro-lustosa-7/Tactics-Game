@@ -86,6 +86,10 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `O oponente gastou 1 ponto de destino para que ${ committerName } não tenha suas ações em andamento impedidas. Desejas o contestar?`;
       };
+      case 'notify-round-winner':
+        return `Esta rodada foi concluída. Seu vencedor é ${ config.winner.user.account.displayName }.`;
+      case 'notify-round-draw':
+        return `Esta rodada foi concluída, tendo terminado em empate.`;
       case 'exit-match-screen':
         return 'Realmente desejas abandonar a partida atual?';
       case 'name-deck-set':

@@ -44,6 +44,12 @@ defineProperties: {
     /// Paridade
     player.parity = '';
 
+    /// Indica se jogador é uma inteligência artificial
+    player.isAi = false;
+
+    /// Indica se jogador atendeu uma condição de vitória ou não
+    player.isToWin = false;
+
     /// Pontos de destino
     player.fatePoints = {};
 
