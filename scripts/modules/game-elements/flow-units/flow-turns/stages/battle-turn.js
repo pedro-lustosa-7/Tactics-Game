@@ -16,8 +16,11 @@ export const BattleTurn = function ( config = {} ) {
 
   // Eventos
 
-  /// Para limpeza dos pontos de destino
+  /// Para limpeza dos pontos de destino dos jogadores
   m.events.flowChangeEnd.finish.add( this, eventData => m.GameMatch.current.players.clearFatePoints( eventData ) );
+
+  /// Para limpeza dos pontos de destino dos metadílios
+  m.events.flowChangeEnd.finish.add( this, m.Halfling.controlFatePoints, { context: m.Halfling } );
 }
 
 /// Propriedades do construtor

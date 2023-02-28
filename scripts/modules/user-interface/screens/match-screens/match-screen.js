@@ -69,7 +69,7 @@ defineProperties: {
       function leaveScreen() {
         // Identificadores
         var { match } = this,
-            matchPlayers = Object.values( match?.players ?? {} ).filter( player => player.user == m.GameUser.current );
+            matchPlayers = [ match?.players.odd, match?.players.even ].filter( player => player?.user == m.GameUser.current );
 
         // Caso usuário que saiu tenha sido um jogador da eventual partida atual, indica que esse jogador agora é controlado pela IA
         if( matchPlayers.length ) matchPlayers.forEach( player => player.isAi = true );

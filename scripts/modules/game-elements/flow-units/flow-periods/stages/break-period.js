@@ -38,6 +38,9 @@ export const BreakPeriod = function ( config = {} ) {
     // Adição dos pontos de destino intransitivos pré-definidos
     m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.addDefaultFatePoints( eventData ) );
 
+    // Adição dos pontos de destino dos metadílios
+    m.events.flowChangeEnd.begin.add( this, m.Halfling.controlFatePoints, { context: m.Halfling } );
+
     // Aplicação dos posicionamentos de ajuste
     m.events.flowChangeEnd.finish.add( this, () => m.GameMatch.current.environments.field.applyAdjustmentPlacements() );
   }

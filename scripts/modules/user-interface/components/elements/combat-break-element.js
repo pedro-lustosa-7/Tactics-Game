@@ -794,9 +794,11 @@ defineProperties: {
     /// Alterna uso de ponto de destino para a parada
     component.toggleFatePointUsage = function ( fateIcon ) {
       // Identificadores
-      var { fateIcons } = this.footer,
+      var { attacker, defender, footer: { fateIcons } } = this,
           targetParity = [ 'odd', 'even' ].find( parity => fateIcons[ parity ] == fateIcon ),
           targetPlayer = m.GameMatch.current.players[ targetParity ],
+          attackerPlayer = ( attacker.deck ?? attacker.summoner.deck ).owner,
+          targetBeing = targetPlayer == attackerPlayer ? attacker : defender,
           combatBreakTexts = m.languages.components.combatBreak(),
           hoverText = m.app.pixi.stage.children.find( child => child.name == 'combat-break-footer-hover-text' );
 
@@ -806,8 +808,8 @@ defineProperties: {
       // Não executa função caso rodapé esteja desabilitado
       if( !this.footer.isEnabled ) return false;
 
-      // Não executa função caso jogador alvo não tenha pontos de destino
-      if( !targetPlayer.fatePoints.current.get() ) return false;
+      // Não executa função caso jogador alvo não possa usar pontos de destino
+      if( !targetPlayer.fatePoints.current.get() && !targetBeing.content.stats.fatePoints ) return false;
 
       // Alterna uso previsto do ponto de destino
       fateIcon.isToUseFatePoint = !fateIcon.isToUseFatePoint;
@@ -816,7 +818,7 @@ defineProperties: {
       this.toggleFateIconFilter( fateIcon );
 
       // Atualiza texto suspenso do ícone alvo
-      fateIcon.hoverText = combatBreakTexts.getFatePointHoverText( targetParity, fateIcon.isToUseFatePoint );
+      fateIcon.hoverText = combatBreakTexts.getFatePointHoverText( targetParity, fateIcon.isToUseFatePoint, Boolean( targetBeing.content.stats.fatePoints ) );
 
       // Para caso cursor esteja sobre ícone alvo e um texto suspenso já exista no rodapé
       if( fateIcon.oCheckCursorOver() && hoverText ) {

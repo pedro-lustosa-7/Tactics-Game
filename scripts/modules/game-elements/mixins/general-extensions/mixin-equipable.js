@@ -29,7 +29,7 @@ export const mixinEquipable = function () {
         m.oAssert( item instanceof m.Item );
         m.oAssert( !item.isEmbedded );
         m.oAssert( [ 'embedded', 'external' ].includes( attachmentType ) );
-        m.oAssert( itemOwner );
+        m.oAssert( itemOwner instanceof m.Being );
 
         // Para vinculados externos
         if( attachmentType == 'external' ) {
@@ -57,8 +57,11 @@ export const mixinEquipable = function () {
       // Vincula equipamento a novo vinculante
       this.attach( item, attachmentType );
 
+      // Registra dono do equipamento
+      item.owner = itemOwner;
+
       // Adiciona pontuação de peso do equipamento à contagem de peso de seu dono
-      itemOwner.weightCount.current += m.Item.getWeightScore( item );
+      item.owner.weightCount.current += m.Item.getWeightScore( item );
 
       // Para caso equipamento seja um vinculado embutido
       if( attachmentType == 'embedded' ) {
@@ -66,7 +69,7 @@ export const mixinEquipable = function () {
         item.isEmbedded = true;
 
         // Define convocante enquanto ente a que equipamento se vincula, ou, se aplicável, a seu convocante
-        item.summoner = itemOwner.summoner ?? itemOwner;
+        item.summoner = item.owner.summoner ?? item.owner;
       }
 
       // Sinaliza fim da mudança de equipamento
@@ -78,24 +81,11 @@ export const mixinEquipable = function () {
     },
     // Desequipa alvo
     unequip: function ( item ) {
-      // Identificadores
-      var itemOwner = ( function () {
-        // Identificadores
-        var itemOwner = this;
-
-        // Busca dono do equipamento
-        while( itemOwner && !( itemOwner instanceof m.Being ) ) itemOwner = itemOwner.attacher;
-
-        // Retorna dono do equipamento
-        return itemOwner;
-      } ).call( this );
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( item instanceof m.Item );
         m.oAssert( !item.isEmbedded );
         m.oAssert( ( this.deck ?? this.summoner.deck ) == item.deck );
-        m.oAssert( itemOwner );
       }
 
       // Encerra função caso equipamento não esteja em vinculante alvo
@@ -112,7 +102,10 @@ export const mixinEquipable = function () {
       this.detach( item );
 
       // Retira pontuação de peso do equipamento da contagem de peso de seu dono
-      itemOwner.weightCount.current -= m.Item.getWeightScore( item );
+      item.owner.weightCount.current -= m.Item.getWeightScore( item );
+
+      // Nulifica dono do equipamento
+      item.owner = null;
 
       // Sinaliza fim da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )

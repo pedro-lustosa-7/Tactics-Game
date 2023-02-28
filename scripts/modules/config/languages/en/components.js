@@ -262,9 +262,9 @@ import * as m from '../../../../modules.js';
         // Para o texto suspenso sobre o dano resultante
         resultingDamageHoverText: 'Resulting damage',
         // Para o texto suspenso dos ícones de pontos de destino
-        getFatePointHoverText: function ( parity, isAssigned = false ) {
+        getFatePointHoverText: function ( parity, isAssigned = false, isEmbedded = false ) {
           return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints' ).toLowerCase() + ': ' +
-                 ( isAssigned ? 'assigned' : 'not assigned' );
+                ( isAssigned ? 'assigned' : 'not assigned' ) + ( isAssigned && isEmbedded ? ' (embedded)' : '' );
         }
       };
     }

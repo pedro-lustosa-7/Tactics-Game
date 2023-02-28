@@ -70,22 +70,22 @@ import * as m from '../../../../modules.js';
         return 'Assign the mana to be absorbed.';
       case 'assign-mana-to-absorb-placeholder':
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
-      case 'fate-break-contested':
-        return 'Your used fate point was contested.';
       case 'fate-break-keep-actions-in-progress': {
         // Identificadores
         let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `Do you want to spend 1 contestable fate point to not have the actions in progress of ${ committerName } prevented?`;
+        return `Do you want to spend a${ config.isEmbedded ? ' embedded' : '' } contestable fate point to not have the actions in progress of ${ committerName } prevented?`;
       };
       case 'fate-break-keep-actions-in-progress-contestation': {
         // Identificadores
         let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `The opponent has spent 1 fate point to not have the actions in progress of ${ committerName } prevented. Do you want to contest it?`;
+        return `The opponent has spent a fate point to not have the actions in progress of ${ committerName } prevented. Do you want to contest it${ config.isEmbedded ? ' with an embedded point' : '' }?`;
       };
+      case 'fate-break-contested':
+        return 'Your used fate point was contested.';
       case 'notify-round-winner':
         return `This round was finished. Its winner is ${ config.winner.user.account.displayName }.`;
       case 'notify-round-draw':

@@ -65,7 +65,7 @@ defineProperties: {
       }
 
       // Avança fluxo caso ao menos um dos jogadores tenha alcançado uma condição de vitória
-      if( Object.values( matchPlayers ).some( player => player.isToWin ) ) return finishStep();
+      if( [ 'odd', 'even' ].some( parity => matchPlayers[ parity ].isToWin ) ) return finishStep();
 
       // Avança fluxo caso turno concluído tenha sido o 10
       if( matchFlow.turn.counter >= 10 ) return finishStep();

@@ -280,7 +280,7 @@ defineProperties: {
       /// Para progredir parada de combate
       function * progressCombatBreak() {
         // Identificadores
-        var { players } = m.GameMatch.current,
+        var players = Object.fromEntries( [ 'odd', 'even' ].map( parity => [ parity, m.GameMatch.current.players[ parity ] ] ) ),
             combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
             { attack, defense, attacker, defender, damages } = combatBreak,
             [ attackerManeuvers, defenderManeuvers ] = [ attacker.content.stats.effectivity.maneuvers, defender.content.stats.effectivity.maneuvers ],
@@ -376,11 +376,15 @@ defineProperties: {
           let { fateIcons } = combatBreak.footer,
               attackerParity = ( attacker.deck ?? attacker.summoner.deck ).owner.parity,
               opponentParity = attackerParity == 'odd' ? 'even' : 'odd',
+              embeddedFatePoints = {
+                attacker: attacker.content.stats.fatePoints ?? 0, defender: defender.content.stats.fatePoints ?? 0
+              },
               fateResult = 0,
               bar;
 
-          // Encerra bloco caso nenhum dos jogadores tenha pontos de destino
-          if( Object.values( players ).every( player => !player.fatePoints.current.get() ) ) break overtime;
+          // Encerra bloco caso nenhum dos jogadores possa usar pontos de destino
+          if( Object.values( players ).every( player => !player.fatePoints.current.get() ) && Object.values( embeddedFatePoints ).every( value => !value ) )
+            break overtime;
 
           // Para caso ataque da parada seja 'Arrebatar'
           if( attack.maneuver instanceof m.ManeuverRapture ) {
@@ -415,8 +419,8 @@ defineProperties: {
             // Não executa bloco caso jogador do atacante não tenha atribuído um ponto de destino
             if( !fateIcons[ attackerParity ].isToUseFatePoint ) break attakerFatePoint;
 
-            // Remove 1 ponto de destino do jogador do atacante
-            players[ attackerParity ].fatePoints.decrease( 1 );
+            // Remove 1 ponto de destino do jogador do atacante, ou do atacante
+            embeddedFatePoints.attacker ? attacker.content.stats.fatePoints-- : players[ attackerParity ].fatePoints.decrease( 1 );
 
             // Incrementa resultado da parada de destino
             fateResult++;
@@ -427,8 +431,8 @@ defineProperties: {
             // Não executa bloco caso oponente não tenha atribuído um ponto de destino
             if( !fateIcons[ opponentParity ].isToUseFatePoint ) break opponentFatePoint;
 
-            // Remove 1 ponto de destino do oponente do atacante
-            players[ opponentParity ].fatePoints.decrease( 1 );
+            // Remove 1 ponto de destino do oponente do atacante, ou do defensor
+            embeddedFatePoints.defender ? defender.content.stats.fatePoints-- : players[ opponentParity ].fatePoints.decrease( 1 );
 
             // Decrementa resultado da parada de destino
             fateResult--;
@@ -495,7 +499,7 @@ defineProperties: {
           }
 
           // Verifica se ações do defensor devem ser impedidas devido ao dano infligido
-          defender.preventActionsOnDamage( inflictedDamage );
+          defender.preventActionsOnDamage( inflictedDamage, attacker );
         }
       }
 

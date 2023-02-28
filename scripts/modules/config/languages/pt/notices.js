@@ -70,22 +70,22 @@ import * as m from '../../../../modules.js';
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
-      case 'fate-break-contested':
-        return 'Teu ponto de destino usado foi contestado.';
       case 'fate-break-keep-actions-in-progress': {
         // Identificadores
         let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `Desejas gastar 1 ponto de destino contestável para que ${ committerName } não tenha suas ações em andamento impedidas?`;
+        return `Desejas gastar um ponto de destino${ config.isEmbedded ? ' embutido' : '' } contestável para que ${ committerName } não tenha suas ações em andamento impedidas?`;
       };
       case 'fate-break-keep-actions-in-progress-contestation': {
         // Identificadores
         let committerName = config.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `O oponente gastou 1 ponto de destino para que ${ committerName } não tenha suas ações em andamento impedidas. Desejas o contestar?`;
+        return `O oponente gastou um ponto de destino para que ${ committerName } não tenha suas ações em andamento impedidas. Desejas o contestar${ config.isEmbedded ? ' com um ponto embutido' : '' }?`;
       };
+      case 'fate-break-contested':
+        return 'Teu ponto de destino usado foi contestado.';
       case 'notify-round-winner':
         return `Esta rodada foi concluída. Seu vencedor é ${ config.winner.user.account.displayName }.`;
       case 'notify-round-draw':

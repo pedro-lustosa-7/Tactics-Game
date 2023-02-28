@@ -117,7 +117,7 @@ defineProperties: {
       GameMatch.current = this;
 
       // Define jogador atual como o igual ao usuário atual
-      m.GamePlayer.current = Object.values( this.players ).find( player => player.user == m.GameUser.current );
+      m.GamePlayer.current = [ this.players.odd, this.players.even ].find( player => player.user == m.GameUser.current );
 
       // Dispõe ambientes
       this.environments.arrange();
@@ -735,9 +735,11 @@ defineProperties: {
       m.oAssert( this.current && this.fateBreakExecution );
       m.oAssert( player instanceof m.GamePlayer );
       m.oAssert( Object.keys( config ).every( key => [
-        'name', 'successAction', 'failureAction', 'playerModalArguments', 'opponentModalArguments'
+        'name', 'playerBeing', 'opponentBeing', 'successAction', 'failureAction', 'playerModalArguments', 'opponentModalArguments'
       ].includes( key ) ) );
       m.oAssert( !config.name || typeof config.name == 'string' );
+      m.oAssert( config.playerBeing instanceof m.Being );
+      m.oAssert( !config.opponentBeing || config.opponentBeing instanceof m.Being );
       m.oAssert( [ 'successAction', 'failureAction' ].some( key => config[ key ] && typeof config[ key ] == 'function' ) );
       m.oAssert( Array.isArray( config.playerModalArguments ) );
       m.oAssert( config.playerModalArguments[ 0 ] && typeof config.playerModalArguments[ 0 ] == 'string' );
@@ -746,7 +748,7 @@ defineProperties: {
 
     // Identificadores
     var { parity: playerParity, fatePoints: playerFatePoints } = player,
-        { successAction, failureAction, playerModalArguments, opponentModalArguments } = config,
+        { playerBeing, opponentBeing, successAction, failureAction, playerModalArguments, opponentModalArguments } = config,
         opponentParity = playerParity == 'odd' ? 'even' : 'odd',
         opponent = this.current.players[ opponentParity ],
         opponentFatePoints = opponent.fatePoints;
@@ -754,8 +756,8 @@ defineProperties: {
     // Registra nome da parada de destino, caso tenha sido passado
     this.fateBreakExecution.name = config.name ?? '';
 
-    // Caso jogador alvo não tenha pontos de destino, encerra função
-    if( !playerFatePoints.current.get() ) return finishExecution( false, true );
+    // Caso jogador alvo e seu ente não tenham pontos de destino, encerra função
+    if( !playerFatePoints.current.get() && !playerBeing.content.stats.fatePoints ) return finishExecution( false, true );
 
     // Sinaliza início da entrada na parada de destino
     m.events.fateBreakChangeStart.begin.emit( this.current, { player: player, opponent: opponent, isContestable: Boolean( opponentModalArguments ) } );
@@ -768,6 +770,12 @@ defineProperties: {
       // Encerra função
       return finishExecution( false, true );
     }
+
+    // Inicializa segundo argumento da modal do jogador, caso ainda não exista
+    playerModalArguments[ 1 ] ??= {};
+
+    // Adiciona à modal do jogador argumento sobre se ponto de destino a ser gasto será ou não embutido
+    playerModalArguments[ 1 ].isEmbedded = Boolean( playerBeing.content.stats.fatePoints );
 
     // Gera modal para decisão sobre uso do ponto de destino
     new m.ConfirmationModal( {
@@ -785,14 +793,20 @@ defineProperties: {
     // Caso jogador tenha optado por não usar ponto de destino, encerra função
     if( !isToUseFatePoint ) return finishExecution();
 
-    // Gasta 1 ponto de destino do jogador
-    playerFatePoints.decrease( 1 );
+    // Gasta 1 ponto de destino do jogador, ou de seu ente
+    playerBeing.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
 
     // Caso ponto de destino não seja contestável, encerra função
     if( !opponentModalArguments ) return finishExecution( true );
 
-    // Caso oponente não tenha pontos de destino, encerra função
-    if( !opponentFatePoints.current.get() ) return finishExecution( true );
+    // Caso oponente e seu ente não tenham pontos de destino, encerra função
+    if( !opponentFatePoints.current.get() && !opponentBeing?.content.stats.fatePoints ) return finishExecution( true );
+
+    // Inicializa segundo argumento da modal do oponente, caso ainda não exista
+    opponentModalArguments[ 1 ] ??= {};
+
+    // Adiciona à modal do oponente argumento sobre se ponto de destino a ser gasto será ou não embutido
+    opponentModalArguments[ 1 ].isEmbedded = Boolean( opponentBeing?.content.stats.fatePoints );
 
     // Gera modal para decisão do oponente sobre uso do ponto de destino
     new m.ConfirmationModal( {
@@ -807,8 +821,8 @@ defineProperties: {
     // Caso oponente tenha optado por não usar ponto de destino, encerra função
     if( !isToUseFatePoint ) return finishExecution( true );
 
-    // Gasta 1 ponto de destino do oponente
-    opponentFatePoints.decrease( 1 );
+    // Gasta 1 ponto de destino do oponente, ou de seu ente
+    opponentBeing?.content.stats.fatePoints ? opponentBeing.content.stats.fatePoints-- : opponentFatePoints.decrease( 1 );
 
     // Notifica a jogador sobre contestação de seu ponto de destino
     yield new m.AlertModal( {

@@ -205,14 +205,17 @@ defineProperties: {
     }
 
     /// Previne eventuais ações de ente após ele sofrer dano
-    being.preventActionsOnDamage = function ( damagePoints ) {
+    being.preventActionsOnDamage = function ( damagePoints, damager ) {
       // Identificadores
       var beingAttributes = this.content.stats.attributes,
           targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
           beingActions = m.GameAction.currents.filter( action => action.committer == this );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( damager instanceof m.Being );
+        m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
+      }
 
       // Não executa função caso não tenha havido dano
       if( !damagePoints ) return;
@@ -226,6 +229,8 @@ defineProperties: {
       // Inicia parada de destino para decidir se ações do ente serão impedidas
       return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( ( this.deck ?? this.summoner.deck ).owner, {
         name: 'prevent-actions-on-damage',
+        playerBeing: this,
+        opponentBeing: damager,
         failureAction: () => m.GameAction.preventAllActions( beingActions ),
         playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ],
         opponentModalArguments: [ 'fate-break-keep-actions-in-progress-contestation', { committer: this } ]
