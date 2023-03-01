@@ -34,35 +34,35 @@ export const GameUser = function ( config = {} ) {
       /// Adição das cartas
       firstMainDeck.add( [
         new m.CommanderGaspar(),
-        new m.HumanAxeman( { level: 3 } ),
-        new m.HumanWarlock( { level: 3 } ),
-        new m.ElfSlingman( { level: 3 } ),
-        new m.ElfWarlock( { level: 3 } ),
-        new m.ElfWarlock( { level: 3 } ),
-        new m.ElfWizard( { level: 4 } ),
-        new m.DwarfMaceman( { level: 3 } ),
-        new m.DwarfSwordsman( { level: 3 } ),
         new m.DwarfSwordsman( { level: 4 } ),
-        new m.GarmentArmorOfTheHeroes(),
+        new m.DwarfSwordsman( { level: 3 } ),
+        new m.HumanAxeman( { level: 3 } ),
+        new m.DwarfMaceman( { level: 3 } ),
+        new m.ElfSlingman( { level: 2 } ),
+        new m.ElfWarlock( { level: 4 } ),
+        new m.ElfWarlock( { level: 3 } ),
+        new m.HumanWarlock( { level: 3 } ),
+        new m.ElfWizard( { level: 3 } ),
+        new m.GarmentRobeOfTheMagi(),
         new m.ImplementScepterOfCommand(),
         new m.ImplementEctoplasmUrn(),
-        new m.ImplementHorn(),
         new m.ImplementAwarenessPotion(),
-        new m.SpellWeave(),
-        new m.SpellBurn(),
-        new m.SpellPoke(),
+        new m.ImplementAwarenessPotion(),
+        new m.ImplementOrichalcumPendant(),
+        new m.SpellShape(),
         new m.SpellFreeze(),
+        new m.SpellAttract(),
+        new m.SpellDecay(),
+        new m.SpellFlamingDarts(),
         new m.SpellMagicalMissile(),
-        new m.SpellFireball(),
         new m.SpellUnliveliness(),
+        new m.SpellFear(),
         new m.SpellSubmission(),
         new m.SpellAstralProjection(),
         new m.SpellAstralProjection(),
-        new m.SpellAkashicBorrowing(),
-        new m.SpellAbyssalEvocation(),
-        new m.SpellPyroticAnimation(),
-        new m.SpellTheWinter(),
-        new m.SpellTheDaeva()
+        new m.SpellBodyTakeover(),
+        new m.SpellTheChalice(),
+        new m.SpellTheEnd()
       ], true );
 
       // Baralho coadjuvante
@@ -107,7 +107,7 @@ export const GameUser = function ( config = {} ) {
         new m.OgreWizard( { level: 2 } ),
         new m.GarmentArmorOfTheHeroes( { size: 'large' } ),
         new m.ImplementVigilAmulet(),
-        new m.ImplementFrenzyFragrance(),
+        new m.ImplementPoison(),
         new m.SpellPoke(),
         new m.SpellSuppress(),
         new m.SpellConsume(),
@@ -115,12 +115,12 @@ export const GameUser = function ( config = {} ) {
         new m.SpellWeakness(),
         new m.SpellPainTwist(),
         new m.SpellBodyCleansing(),
-        new m.SpellBodyCleansing(),
         new m.SpellGrowth(),
-        new m.SpellFlamingDarts(),
+        new m.SpellGrowth(),
+        new m.SpellMagicalMissile(),
         new m.SpellMiasma(),
         new m.SpellUnliveliness(),
-        new m.SpellFear(),
+        new m.SpellRage(),
         new m.SpellTheWinter(),
         new m.SpellTheTruce()
       ], true );
@@ -130,16 +130,16 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       secondSideDeck.add( [
-        new m.OrcBowman( { level: 4 } ),
-        new m.GarmentBoneMail( { size: 'large' } ),
-        new m.ImplementFlyingCarpet(),
-        new m.ImplementAwarenessPotion(),
-        new m.ImplementAwarenessPotion(),
-        new m.SpellBodyCleansing(),
+        new m.OrcBowman( { level: 3 } ),
+        new m.GoblinAxeman( { level: 3 } ),
+        new m.WeaponDrillSpear(),
+        new m.GarmentPlateArmor( { size: 'large' } ),
+        new m.ImplementPoison(),
+        new m.ImplementFrenzyFragrance(),
+        new m.SpellRegeneration(),
+        new m.SpellRegeneration(),
         new m.SpellMageArmor(),
-        new m.SpellMageArmor(),
-        new m.SpellWhirlwind(),
-        new m.SpellTheWinter()
+        new m.SpellAbyssalEvocation()
       ], true );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
