@@ -21,7 +21,8 @@ export const mixinSummonable = function () {
       if( m.app.isInDevelopment ) {
         m.oAssert( creature instanceof m.Being );
         m.oAssert( creature.isToken );
-        m.oAssert( this == creature.summoner );
+        m.oAssert( creature.summoner == this );
+        m.oAssert( !creature.owner || creature.owner == this );
         m.oAssert( this.activity == 'active' && creature.activity == 'unlinked' );
         m.oAssert( !summons[ creatureRace ]?.includes( creature ) );
       }
@@ -42,8 +43,8 @@ export const mixinSummonable = function () {
       // Adiciona criatura ao arranjo de convocações para sua raça
       summons[ creatureRace ].push( creature );
 
-      // Se criatura for um pertence, adiciona evento para a alhear quando seu convocante for inativado
-      if( creature.isOwned ) m.events.cardActivityEnd.inactive.add( this, () => creature.unlink(), { once: true } );
+      // Se criatura for um pertence, adiciona evento para a alhear quando seu dono for inativado
+      if( creature.owner ) m.events.cardActivityEnd.inactive.add( this, () => creature.unlink(), { once: true } );
 
       // Adiciona evento para desconvocar criatura ao ser alheada
       m.events.cardActivityEnd.unlinked.add( creature, this.unsummon, { context: this, once: true } );

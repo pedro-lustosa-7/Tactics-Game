@@ -71,8 +71,11 @@ defineProperties: {
 
       // Para caso haja mais de um vinculante possível para o equipamento alvo
       else {
+        // Identificadores
+        let modal;
+
         // Inseri modal de seleção do vinculante para o equipamento alvo
-        yield new m.SelectModal( {
+        yield modal = new m.SelectModal( {
           text: m.languages.notices.getModalText( 'select-item-attacher' ),
           inputsArray: this.validAttachers.map( function ( attacher ) {
             return {
@@ -87,8 +90,12 @@ defineProperties: {
                 return action.currentExecution.next();
               }
             }
-          } )
+          } ),
+          isToKeepAfterAction: true
         } ).insert();
+
+        // Remove modal para seleção do vinculante do equipamento
+        modal.remove();
       }
 
       // Aciona ação

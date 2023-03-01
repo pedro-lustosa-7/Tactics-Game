@@ -21,6 +21,11 @@ export const ActionUnsummon = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
+
+  // Eventos
+
+  /// Para realizar alheiamento após conclusão da ação
+  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionCommitter.unlink() );
 }
 
 /// Propriedades do construtor
@@ -45,9 +50,6 @@ defineProperties: {
     action.execute = function * () {
       // Identificadores
       var { committer } = this;
-
-      // Alheia acionante
-      committer.unlink();
 
       // Aciona ação
       return this.commit();

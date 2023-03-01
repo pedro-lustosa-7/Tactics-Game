@@ -65,9 +65,6 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Dono do equipamento
-    item.owner = null;
-
     /// Indica se equipamento deve ser vinculado ao alvo
     item.isToAttach = true;
 

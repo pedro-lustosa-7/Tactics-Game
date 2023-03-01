@@ -58,8 +58,8 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Indica se ente precisa de seu convocante para permanecer ativo
-    undead.isOwned = true;
+    /// Indica dono da carta
+    undead.owner = summoner;
 
     /// Indica se ente não é controlável por seu jogador
     undead.isUncontrollable = true;

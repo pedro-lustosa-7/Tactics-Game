@@ -43,11 +43,11 @@ defineProperties: {
     /// Indica se carta é uma ficha
     beast.isToken = true;
 
+    /// Indica dono da carta
+    beast.owner = summoner;
+
     /// Indica convocante da carta
     beast.summoner = summoner;
-
-    /// Indica se ente precisa de seu convocante para permanecer ativo
-    beast.isOwned = true;
 
     /// Indica se ente não é controlável por seu jogador
     beast.isUncontrollable = true;

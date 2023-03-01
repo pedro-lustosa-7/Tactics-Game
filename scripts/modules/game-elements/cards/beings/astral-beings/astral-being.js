@@ -39,11 +39,11 @@ defineProperties: {
     /// Indica se carta é uma ficha
     astralBeing.isToken = true;
 
+    /// Indica dono da carta
+    astralBeing.owner = summoner;
+
     /// Indica convocante da carta
     astralBeing.summoner = summoner;
-
-    /// Indica se ente precisa de seu convocante para permanecer ativo
-    astralBeing.isOwned = true;
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = astralBeing.content.typeset;

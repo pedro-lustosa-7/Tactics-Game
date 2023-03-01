@@ -30,10 +30,10 @@ export const mixinDurationable = function () {
       // Identificadores
       var { path, durationSubtype } = this.content.typeset,
           spellMana = this.content.stats.current.manaCost,
-          channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
+          ownerMana = this.owner.content.stats.combativeness.channeling.mana;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( m.GameAction.currents.some( action => action.committer == this.channeler && action instanceof m.ActionSustain ) );
+      if( m.app.isInDevelopment ) m.oAssert( m.GameAction.currents.some( action => action.committer == this.owner && action instanceof m.ActionSustain ) );
 
       // Para caso magia tenha custo de mana para sustentação
       if( spellMana.toSustain ) {
@@ -42,16 +42,16 @@ export const mixinDurationable = function () {
       }
 
       // Sinaliza início da sustentação
-      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseStart.sustain.emit( eventTarget, { sustainTarget: this } );
+      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.sustain.emit( eventTarget, { sustainTarget: this } );
 
       // Gasta o mana para a sustentação da magia
-      channelerMana.reduce( this.applyPolarityBurden( spellMana.toSustain ), path );
+      ownerMana.reduce( this.applyPolarityBurden( spellMana.toSustain ), path );
 
       // Incrementa custo de uso da magia
       spellMana.usage += spellMana.toSustain;
 
       // Sinaliza fim da sustentação
-      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.sustain.emit( eventTarget, { sustainTarget: this } );
+      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.sustain.emit( eventTarget, { sustainTarget: this } );
 
       // Para caso magia tenha custo de mana para sustentação
       if( spellMana.toSustain ) {

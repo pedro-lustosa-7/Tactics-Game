@@ -152,7 +152,10 @@ defineProperties: {
     /// Indica se carta é uma ficha
     card.isToken = false;
 
-    /// Indica convocante da carta
+    /// Para pertences, indica dono da carta
+    card.owner = null;
+
+    /// Para fichas, indica convocante da carta
     card.summoner = null;
 
     /// Atividade

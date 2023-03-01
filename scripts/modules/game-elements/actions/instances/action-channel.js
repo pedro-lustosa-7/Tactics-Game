@@ -101,17 +101,22 @@ defineProperties: {
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
               min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
-            };
+            },
+            modal;
 
         // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
         [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
           manaToAssign = manaCost.min :
-          yield new m.PromptModal( {
+          yield modal = new m.PromptModal( {
             name: 'mana-cost-modal',
             text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
             inputConfig: configManaCostModal.bind( this ),
-            action: assignMana.bind( this )
+            action: assignMana.bind( this ),
+            isToKeepAfterAction: true
           } ).insert();
+
+        // Remove eventual modal para definição do mana
+        modal?.remove();
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
         if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
@@ -123,14 +128,18 @@ defineProperties: {
         // Para caso mana a ser atribuído seja modificável pelo ônus de polaridade
         if( manaToAssign != manaToSpend ) {
           // Gera modal explicitando valor final do mana a ser gasto, e confirmando se jogador deseja prosseguir ação
-          new m.ConfirmationModal( {
+          modal = new m.ConfirmationModal( {
             text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
             acceptAction: () => action.currentExecution.next( true ),
-            declineAction: () => action.currentExecution.next( false )
+            declineAction: () => action.currentExecution.next( false ),
+            isToKeepAfterAction: true
           } ).insert();
 
           // Captura decisão do jogador
           let isToProgressAction = yield;
+
+          // Remove modal para confirmar prosseguimento da ação
+          modal.remove();
 
           // Caso jogador não deseje prosseguir ação, cancela-a
           if( !isToProgressAction ) return this.cancel();
@@ -239,7 +248,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-spell' ) );
 
       // Validação [da atividade/do dono]
-      if( target.activity != 'suspended' && target.channeler != this.committer )
+      if( target.activity != 'suspended' && target.owner != this.committer )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-spell-suspended-or-owned' ) );
 
       // Validação do uso
@@ -287,16 +296,16 @@ defineProperties: {
     action.validateSpellTarget = function ( target ) {
       // Identificadores
       var spellAttachability = this.target.content.typeset.attachability,
-          formerChanneler = this.target.channeler;
+          formerOwner = this.target.owner;
 
-      // Para que alvo da magia seja validado, define temporariamente seu canalizador como o acionante
-      this.target.channeler = this.committer;
+      // Para que alvo da magia seja validado, define temporariamente seu dono como o acionante
+      this.target.owner = this.committer;
 
       // Aplica validação do alvo da magia
       let spellTargetValidation = m.Spell.validateTarget( this.target, target );
 
-      // Redefine canalizador da magia para seu valor original
-      this.target.channeler = formerChanneler;
+      // Redefine dono da magia para o original
+      this.target.owner = formerOwner;
 
       // Prossegue com execução da ação em função de se alvo da magia foi validado ou não
       return spellTargetValidation ? this.currentExecution.next( target ) : false;
@@ -370,13 +379,13 @@ defineProperties: {
       // Limpa dados da magia alvo da ação
       spell.clearData();
 
-      // Para caso magia alvo da ação já tenha um canalizador
-      if( spell.channeler ) {
+      // Para caso magia alvo da ação já tenha um dono
+      if( spell.owner ) {
         // Limpa mana atribuído para canalização da magia
-        spell.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
+        spell.owner.content.stats.combativeness.channeling.mana.assigned = 0;
 
-        // Caso canalizador seja um gnomo, suspende magia, segundo característica 'sharedMagic'
-        if( spell.channeler instanceof m.Gnome ) spell.inactivate( 'suspended' );
+        // Caso dono seja um gnomo, suspende magia, segundo característica 'sharedMagic'
+        if( spell.owner instanceof m.Gnome ) spell.inactivate( 'suspended' );
       }
     }
 

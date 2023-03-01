@@ -84,8 +84,14 @@ defineProperties: {
         // Posiciona ocupante do alvo em casa original do acionante
         target.environment.put( targetOccupant, committerSlot.name );
 
+        // Captura ação 'posicionar' do ocupante original do alvo
+        let relocateAction = targetOccupant.actions.find( action => action instanceof ActionRelocate );
+
+        // Simula execução da ação 'relocar' do ocupante original do alvo
+        relocateAction.currentExecution = relocateAction.execute();
+
         // Aciona ação 'posicionar' do ocupante original do alvo
-        targetOccupant.actions.find( action => action instanceof ActionRelocate ).commit();
+        relocateAction.commit();
       }
 
       // Posiciona acionante em casa alvo

@@ -361,7 +361,7 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para seção de ambientes
         frameData.environment = sourceComponent.summoner ?
           `Summoned by ${ sourceComponent.summoner.content.designation.title } in ${ sourceComponent.summoner.slot.name }` +
-          ( sourceComponent.isOwned ? ' (Owned)' : '' ) : '';
+          ( sourceComponent.owner ? ' (Owned)' : '' ) : '';
 
         // Texto suspenso para pontos gastos de manobras
         frameData.spentPoints = 'Spent points';
@@ -389,17 +389,7 @@ import * as m from '../../../../modules.js';
       // Retorna dados de equipamentos
       function getItemData() {
         // Identificadores
-        var sourceAttacher = sourceComponent.attacher,
-            sourceOwner = ( function () {
-              // Identificadores
-              let sourceOwner = sourceAttacher;
-
-              // Busca ente a que pertence o equipamento
-              while( sourceOwner && !( sourceOwner instanceof m.Being ) ) sourceOwner = sourceOwner.attacher;
-
-              // Retorna dono
-              return sourceOwner;
-            } )();
+        var [ sourceAttacher, sourceOwner ] = [ sourceComponent.attacher, sourceComponent.owner ];
 
         // Texto suspenso para seção de alvo
         frameData.target =
@@ -413,7 +403,7 @@ import * as m from '../../../../modules.js';
       // Retorna dados de magias
       function getSpellData() {
         // Identificadores
-        var [ sourceAttacher, sourceOwner ] = [ sourceComponent.attacher, sourceComponent.channeler ];
+        var [ sourceAttacher, sourceOwner ] = [ sourceComponent.attacher, sourceComponent.owner ];
 
         // Texto suspenso para seção de alvo
         frameData.target = (

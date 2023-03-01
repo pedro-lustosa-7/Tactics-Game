@@ -43,7 +43,8 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer } = this;
+      var { committer } = this,
+          modal;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
@@ -52,12 +53,16 @@ defineProperties: {
       let target = this.target = committer.slot;
 
       // Inseri modal para definição da quantidade de mana a ser absorvido
-      yield new m.PromptModal( {
+      yield modal = new m.PromptModal( {
         name: 'mana-absorption-modal',
         text: m.languages.notices.getModalText( 'assign-mana-to-absorb' ),
         inputConfig: configManaAbsorptionModal.bind( this ),
-        action: absorbMana.bind( this )
+        action: absorbMana.bind( this ),
+        isToKeepAfterAction: true
       } ).insert();
+
+      // Remove modal sobre mana a ser absorvido
+      modal.remove();
 
       // Aciona ação
       return this.commit();

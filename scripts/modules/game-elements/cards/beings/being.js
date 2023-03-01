@@ -10,7 +10,7 @@ export const Being = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !this.isOwned || this.isToken );
+    m.oAssert( !this.owner || this.isToken );
     m.oAssert( !typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( Object.values( this.content.traits ).every( trait => trait.name && trait.title && trait.description ) );
@@ -88,9 +88,6 @@ defineProperties: {
     if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
 
     // Atribuição de propriedades iniciais
-
-    /// Indica se ente precisa de seu convocante para permanecer ativo
-    being.isOwned = false;
 
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;
@@ -226,15 +223,24 @@ defineProperties: {
       // Caso dano tenha sido maior que 1/4 da [vida/energia] base do ente, encerra função impedindo suas ações em andamento
       if( damagePoints > beingAttributes.base[ targetAttribute ] * .25 ) return m.GameAction.preventAllActions( beingActions );
 
-      // Inicia parada de destino para decidir se ações do ente serão impedidas
-      return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( ( this.deck ?? this.summoner.deck ).owner, {
-        name: 'prevent-actions-on-damage',
-        playerBeing: this,
-        opponentBeing: damager,
-        failureAction: () => m.GameAction.preventAllActions( beingActions ),
-        playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ],
-        opponentModalArguments: [ 'fate-break-keep-actions-in-progress-contestation', { committer: this } ]
-      } ) ).next();
+      // Prepara parada de destino sobre mantimento de ações
+      setFateBreak: {
+        // Identificadores
+        let matchPlayers = m.GameMatch.current.players,
+            beingPlayer = ( this.deck ?? this.summoner.deck ).owner,
+            damagerPlayer = ( damager.deck ?? damager.summoner.deck ).owner,
+            player = damagerPlayer == beingPlayer ? [ matchPlayers.odd, matchPlayers.even ].find( player => player != beingPlayer ) : beingPlayer;
+
+        // Inicia parada de destino para decidir se ações do ente serão impedidas
+        return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( player, {
+          name: 'prevent-actions-on-damage',
+          playerBeing: this,
+          opponentBeing: damager,
+          isContestable: true,
+          failureAction: () => m.GameAction.preventAllActions( beingActions ),
+          playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ]
+        } ) ).next();
+      }
     }
 
     /// Restaura para o valor original estatísticas de entes que são por padrão passíveis dessa restauração

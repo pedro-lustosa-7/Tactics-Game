@@ -39,8 +39,8 @@ defineProperties: {
     /// Nome
     astralBeing.name = 'angel';
 
-    /// Indica se ente precisa de seu convocante para permanecer ativo
-    astralBeing.isOwned = false;
+    /// Nulifica dono da carta
+    astralBeing.owner = null;
 
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = astralBeing.maxAttachments;

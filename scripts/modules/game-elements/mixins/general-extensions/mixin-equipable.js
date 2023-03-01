@@ -51,14 +51,15 @@ export const mixinEquipable = function () {
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
         m.events.cardContentStart.itemIn.emit( eventTarget, { attacher: this, item: item } );
 
+
       // Desequipa equipamento de vinculante atual, se existente
       item.attacher?.unequip( item );
 
-      // Vincula equipamento a novo vinculante
-      this.attach( item, attachmentType );
-
       // Registra dono do equipamento
       item.owner = itemOwner;
+
+      // Vincula equipamento a novo vinculante
+      this.attach( item, attachmentType );
 
       // Adiciona pontuação de peso do equipamento à contagem de peso de seu dono
       item.owner.weightCount.current += m.Item.getWeightScore( item );

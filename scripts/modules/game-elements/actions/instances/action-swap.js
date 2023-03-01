@@ -20,6 +20,20 @@ export const ActionSwap = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
+
+  // Eventos
+
+  /// Para realizar troca de baralho de cartas alvo após conclusão da ação
+  m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
+    // Alheia acionante
+    eventData.actionCommitter.unlink();
+
+    // Realiza troca entre cartas
+    eventData.actionCommitter.deck.swap( { old: [ eventData.actionCommitter ], new: [ eventData.actionTarget ] } ).shift();
+
+    // Redispõe cartas em seus ambientes
+    for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ eventData.actionCommitter.deck.owner.parity ] );
+  } );
 }
 
 /// Propriedades do construtor
@@ -60,9 +74,6 @@ defineProperties: {
       // Interrompe execução da função para seleção de seu alvo
       let target = this.target = yield;
 
-      // Redispõe cartas em seus ambientes
-      for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.committer.deck.owner.parity ] );
-
       // Aciona ação
       return this.commit();
     }
@@ -71,7 +82,8 @@ defineProperties: {
     action.validateTarget = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
+          formerActivity = this.committer.activity;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -89,8 +101,8 @@ defineProperties: {
       if( target.content.stats?.command )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
 
-      // Alheia acionante
-      this.committer.unlink();
+      // Simula alheiamento do acionante
+      this.committer.activity = 'unlinked';
 
       // Valida baralhos, e captura objeto de validação
       let validation = committerDeck.swap( { old: [ this.committer ], new: [ target ] } ).shift(),
@@ -98,8 +110,8 @@ defineProperties: {
 
       // Para caso conjunto de baralhos esteja inválido
       if( !validation.isValid ) {
-        // Suspende acionante
-        this.committer.inactivate( 'suspended' );
+        // Restaura atividade do acionante para a original
+        this.committer.activity = formerActivity;
 
         // Para caso preço de um baralho esteja inválido
         if( validation.maxCoinsSpent === false )
@@ -119,6 +131,12 @@ defineProperties: {
         // Notificação de invalidação genérica, quando aplicável
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'swap-invalid' ) );
       }
+
+      // Reverte troca de cartas entre baralhos
+      this.committer.deck.swap( { old: [ this.committer ], new: [ target ] } ).shift();
+
+      // Restaura atividade do acionante para a original
+      this.committer.activity = formerActivity;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

@@ -73,7 +73,7 @@ defineProperties: {
         m.oAssert( !spell.isInUse );
         m.oAssert( owner instanceof m.Being );
         m.oAssert( owner.content.stats.combativeness?.channeling );
-        m.oAssert( !spell.channeler || spell.channeler == owner );
+        m.oAssert( !spell.owner || spell.owner == owner );
       }
 
       // Validação do nível em Powth

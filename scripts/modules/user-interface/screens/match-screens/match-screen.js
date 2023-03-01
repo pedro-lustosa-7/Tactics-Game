@@ -1366,17 +1366,8 @@ Object.defineProperties( MatchScreen, {
         // Para pertences de 'targetCard'
         case 'owned':
           return matchCards.forEach( function ( card ) {
-            // Define visibilidade de cartas outras que 'targetCard'
-            if( card != targetCard ) card.visible = ( function () {
-              // Para entes, oculta 'card' caso não seja um pertence ou não tenha como convocante 'targetCard'
-              if( card instanceof m.Being ) return card.isOwned && card.summoner == targetCard;
-
-              // Para equipamentos, oculta 'card' caso não esteja vinculada a 'targetCard', de forma direta ou não
-              if( card instanceof m.Item ) return targetCard.getAllCardAttachments( 'external' ).includes( card );
-
-              // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
-              if( card instanceof m.Spell ) return card.channeler == targetCard;
-            } )();
+            // Define visibilidade de cartas outras que 'targetCard', ocultando as que não forem seus pertences
+            if( card != targetCard ) card.visible = card.owner == targetCard;
           } );
         // Para vinculados de 'targetCard'
         case 'attachments':
@@ -1396,17 +1387,14 @@ Object.defineProperties( MatchScreen, {
           return matchCards.forEach( function ( card ) {
             // Define visibilidade de cartas outras que 'targetCard'
             if( card != targetCard ) card.visible = ( function () {
+              // Sempre oculta cartas em desuso
+              if( !card.isInUse ) return false;
+
               // Para entes, oculta 'card' caso não tenha como convocante 'targetCard'
               if( card instanceof m.Being ) return card.summoner == targetCard;
 
-              // Para outros tipos primitivos, sempre oculta cartas em desuso
-              if( !card.isInUse ) return false;
-
-              // Para equipamentos, oculta 'card' caso não esteja vinculada a 'targetCard', de forma direta ou não
-              if( card instanceof m.Item ) return targetCard.getAllCardAttachments( 'external' ).includes( card );
-
-              // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
-              if( card instanceof m.Spell ) return card.channeler == targetCard;
+              // Do contrário, oculta 'card' caso não tenha como dono 'targetCard'
+              return card.owner == targetCard;
             } )();
           } );
       }

@@ -78,9 +78,6 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Indica canalizador dono da magia
-    spell.channeler = null;
-
     /// Indica alvo direto da magia
     spell.target = null;
 
@@ -104,7 +101,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( deck instanceof m.MainDeck );
         m.oAssert( this.activity == 'suspended' );
-        m.oAssert( !this.channeler );
+        m.oAssert( !this.owner );
         m.oAssert( !channelerSpells.includes( this ) );
       }
 
@@ -112,7 +109,7 @@ defineProperties: {
       m.events.cardActivityStart.active.emit( this );
 
       // Identifica que canalizador passado é o dono da magia
-      this.channeler = channeler;
+      this.owner = channeler;
 
       // Adiciona magia alvo à lista de magias de seu canalizador
       channelerSpells.push( this );
@@ -132,7 +129,7 @@ defineProperties: {
       // Identificadores
       var match = m.GameMatch.current,
           [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ],
-          channelerSpells = this.channeler?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
+          channelerSpells = this.owner?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -157,9 +154,9 @@ defineProperties: {
       if( this.isInUse ) this.disuse();
 
       // Procedimentos para magias com um dono
-      if( this.channeler ) {
-        // Desrelaciona canalizador de magia
-        this.channeler = null;
+      if( this.owner ) {
+        // Nulifica dono da magia
+        this.owner = null;
 
         // Remove magia alvo da lista de magias do canalizador
         channelerSpells.splice( channelerSpells.indexOf( this ), 1 );
@@ -180,12 +177,12 @@ defineProperties: {
       // Identificadores
       var spellPath = this.content.typeset.path,
           spellStats = this.content.stats,
-          channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
+          ownerMana = this.owner.content.stats.combativeness.channeling.mana;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.activity == 'active' );
-        m.oAssert( this.channeler );
+        m.oAssert( this.owner );
         m.oAssert( !this.content.typeset.attachability || this.target );
         m.oAssert( !this.isToAttach || this.target.maxAttachments?.spell );
       }
@@ -194,37 +191,37 @@ defineProperties: {
       if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-already-in-use' ) );
 
       // Valida custo de mana para canalização, e encerra função caso ele tenha sido invalidado
-      if( !Spell.validateManaCost( this, this.channeler, 'assigned' ) ) return false;
+      if( !Spell.validateManaCost( this, this.owner, 'assigned' ) ) return false;
 
       // Caso magia tenha um alvo, valida-o, e encerra função caso ele tenha sido invalidado
       if( this.target && !Spell.validateTarget( this, this.target ) ) return false;
 
       // Sinaliza início da mudança de uso
-      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
       // Identifica que magia está sendo usada
       this.isInUse = true;
 
       // Para caso haja mana atribuído para a magia
-      if( channelerMana.assigned ) {
+      if( ownerMana.assigned ) {
         // Gasta o mana para a canalização da magia
-        channelerMana.reduce( this.applyPolarityBurden( channelerMana.assigned ), spellPath );
+        ownerMana.reduce( this.applyPolarityBurden( ownerMana.assigned ), spellPath );
 
         // Define custo de uso inicial da magia
-        spellStats.current.manaCost.usage = channelerMana.assigned;
+        spellStats.current.manaCost.usage = ownerMana.assigned;
 
         // Define potência da magia
-        this.setPotency( this.gaugePotency( channelerMana.assigned ) );
+        this.setPotency( this.gaugePotency( ownerMana.assigned ) );
 
         // Limpa registro de mana atribuído para a magia
-        channelerMana.assigned = 0;
+        ownerMana.assigned = 0;
       }
 
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
       if( this.isToAttach ) this.target.attach( this );
 
       // Sinaliza fim da mudança de uso
-      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
       // Caso magia seja imediata, desusa-a
       if( this.content.typeset.duration == 'immediate' ) return this.disuse();
@@ -232,13 +229,13 @@ defineProperties: {
       // Para caso magia seja sustentada
       if( this.content.typeset.duration == 'sustained' ) {
         // Gera ação 'sustentar'
-        let actionSustain = new m.ActionSustain( { committer: this.channeler, target: this } );
+        let actionSustain = new m.ActionSustain( { committer: this.owner, target: this } );
 
         // Executa ação 'sustentar'
         ( actionSustain.currentExecution = actionSustain.execute() ).next();
 
-        // Atualiza texto suspenso sobre preparo do canalizador, quando aplicável
-        m.Being.updateReadinessText( { currentTarget: this.channeler } );
+        // Atualiza texto suspenso sobre preparo do dono, quando aplicável
+        m.Being.updateReadinessText( { currentTarget: this.owner } );
       }
 
       // Para caso magia seja persistente
@@ -275,7 +272,7 @@ defineProperties: {
       if( !this.isInUse ) return false;
 
       // Sinaliza início da mudança de uso
-      for( let eventTarget of [ this, this.channeler ] )
+      for( let eventTarget of [ this, this.owner ] )
         if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
       // Identifica que magia não está mais sendo usada
@@ -285,7 +282,7 @@ defineProperties: {
       this.clearData();
 
       // Sinaliza fim da mudança de uso
-      for( let eventTarget of [ this, this.channeler ] )
+      for( let eventTarget of [ this, this.owner ] )
         if( eventTarget ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
 
       // Retorna magia
@@ -298,7 +295,7 @@ defineProperties: {
       return new this.constructor();
     }
 
-    /// Ajusta atividade de magias em desuso segundo seu canalizador
+    /// Ajusta atividade de magias em desuso segundo seu dono
     spell.adjustDisuseActivity = function ( eventData = {} ) {
       // Identificadores
       var { eventType } = eventData;
@@ -306,15 +303,15 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( !this.isInUse );
-        m.oAssert( this.channeler );
+        m.oAssert( this.owner );
         m.oAssert( !eventType || eventType == 'use-out' );
       }
 
-      // Caso canalizador da magia seja um gnomo, suspende-a, segundo característica 'sharedMagic'
-      if( this.channeler instanceof m.Gnome ) return this.inactivate( 'suspended' );
+      // Caso dono da magia seja um gnomo, suspende-a, segundo característica 'sharedMagic'
+      if( this.owner instanceof m.Gnome ) return this.inactivate( 'suspended' );
 
-      // Caso canalizador da magia tenha sido removido, altera atividade da magia para a de seu canalizador
-      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.channeler.activity ) ) return this.inactivate( this.channeler.activity );
+      // Caso dono da magia tenha sido removido, altera atividade da magia para a de seu dono
+      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.owner.activity ) ) return this.inactivate( this.owner.activity );
     }
 
     /// Define potência da magia
@@ -351,7 +348,7 @@ defineProperties: {
     }
 
     /// Aplica ônus de polaridade a mana passado, quando aplicável
-    spell.applyPolarityBurden = function ( manaPoints, channeler = this.channeler ) {
+    spell.applyPolarityBurden = function ( manaPoints, channeler = this.owner ) {
       // Identificadores
       var spellPolarity = this.content.typeset.polarity,
           channelerPath = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ];
@@ -360,7 +357,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( manaPoints >= 0 );
         m.oAssert( Number.isInteger( manaPoints ) )
-        m.oAssert( !this.channeler || this.channeler == channeler );
+        m.oAssert( !this.owner || this.owner == channeler );
       }
 
       // Não altera o mana se magia for apolar
@@ -374,12 +371,12 @@ defineProperties: {
     }
 
     /// Calcula potência da magia tendo como referência mana passado
-    spell.gaugePotency = function ( manaPoints, channeler = this.channeler ) {
+    spell.gaugePotency = function ( manaPoints, channeler = this.owner ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( manaPoints >= 0 );
         m.oAssert( Number.isInteger( manaPoints ) );
-        m.oAssert( !this.channeler || this.channeler == channeler );
+        m.oAssert( !this.owner || this.owner == channeler );
       }
 
       // Retorna mana ajustado
@@ -494,7 +491,7 @@ defineProperties: {
     // Identificadores
     var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
         spellRange = spell.content.stats.current.range,
-        channelerMana = spell.channeler.content.stats.combativeness.channeling.mana;
+        ownerMana = spell.owner.content.stats.combativeness.channeling.mana;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -509,7 +506,7 @@ defineProperties: {
       ) );
 
     // Validação do alcance
-    if( !m.GameAction.validateRange( spell.channeler.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
+    if( !m.GameAction.validateRange( spell.owner.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-invalid-range' ) );
 
     // Para magias vinculáveis
@@ -526,14 +523,14 @@ defineProperties: {
     // Para caso etapa atual seja a da alocação
     if( m.GameMatch.current?.flow.step instanceof m.AllocationStep ) {
       // Validação do jogador
-      if( spell.channeler.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
+      if( spell.owner.deck.owner != ( target.summoner?.deck.owner ?? target.deck?.owner ?? target.owner ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-component' ) );
     }
 
     // Para caso magia tenha mana atribuído
-    if( channelerMana.assigned ) {
+    if( ownerMana.assigned ) {
       // Caso alvo seja um anão, valida-o ante a característica 'antimagicEssence'
-      if( target instanceof m.Dwarf && !m.Dwarf.validatePotency( spell, spell.gaugePotency( channelerMana.assigned ) ) ) return false;
+      if( target instanceof m.Dwarf && !m.Dwarf.validatePotency( spell, spell.gaugePotency( ownerMana.assigned ) ) ) return false;
     }
 
     // Validação do alvo da magia segundo seu efeito, se aplicável
