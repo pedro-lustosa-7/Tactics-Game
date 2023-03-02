@@ -39,7 +39,7 @@ defineProperties: {
     condition.expireStage = null;
 
     // Aplica condição a um ente
-    condition.apply = function ( target, expireStage ) {
+    condition.apply = function ( target, expireStage, gainedMarkers = 1 ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( m.GameMatch.current.flow.phase instanceof m.BattlePhase );
@@ -79,7 +79,7 @@ defineProperties: {
       // Atualiza dados da condição
       function updateData() {
         // Atualiza marcadores da condição, caso ela seja uma condição gradativa
-        this.increase?.();
+        this.increase?.( gainedMarkers );
 
         // Atualiza estágio de término da condição
         return this.updateStage( expireStage );

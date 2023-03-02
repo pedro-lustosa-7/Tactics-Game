@@ -226,8 +226,14 @@ defineProperties: {
       // Caso magia seja imediata, desusa-a
       if( this.content.typeset.duration == 'immediate' ) return this.disuse();
 
-      // Para caso magia seja sustentada
-      if( this.content.typeset.duration == 'sustained' ) {
+      // Para magias sustentadas
+      sustainedSpells: {
+        // Não executa bloco caso magia não seja sustentada
+        if( this.content.typeset.duration != 'sustained' ) break sustainedSpells;
+
+        // Não executa bloco caso dono esteja com ao menos 3 marcadores de enfurecido
+        if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) break sustainedSpells;
+
         // Gera ação 'sustentar'
         let actionSustain = new m.ActionSustain( { committer: this.owner, target: this } );
 
@@ -238,8 +244,11 @@ defineProperties: {
         m.Being.updateReadinessText( { currentTarget: this.owner } );
       }
 
-      // Para caso magia seja persistente
-      else if( this.content.typeset.duration == 'persistent' ) {
+      // Para magias persistentes
+      persistentSpells: {
+        // Não executa bloco caso magia não seja persistente
+        if( this.content.typeset.duration != 'persistent' ) break persistentSpells;
+
         // Identificadores
         let matchFlow = m.GameMatch.current.flow,
             framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );

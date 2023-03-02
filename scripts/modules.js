@@ -655,6 +655,8 @@ export { ConditionStunned } from './modules/game-elements/conditions/binary-cond
 ///// Condições Graduais
 export { GradualCondition } from './modules/game-elements/conditions/gradual-conditions/gradual-condition.js';
 export { ConditionIgnited } from './modules/game-elements/conditions/gradual-conditions/instances/condition-ignited.js';
+export { ConditionEmboldened } from './modules/game-elements/conditions/gradual-conditions/instances/condition-emboldened.js';
+export { ConditionEnraged } from './modules/game-elements/conditions/gradual-conditions/instances/condition-enraged.js';
 
 //// Misturas
 

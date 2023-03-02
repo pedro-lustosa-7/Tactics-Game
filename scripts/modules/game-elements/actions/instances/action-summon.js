@@ -229,17 +229,18 @@ defineProperties: {
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-summon' ),
         isVothe = Boolean( card.content.stats.combativeness.channeling?.paths.voth.skill ),
-        isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
+        isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls ),
+        enragedMarkers = card.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers ?? 0;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
-      m.oAssert( !eventCategory || [ 'card-activity', 'card-use' ].includes( eventCategory ) );
+      m.oAssert( !eventCategory || [ 'card-activity', 'card-use', 'condition-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa e seja um vothe ou esteja com a carta 'Bigorna da Animação' em uso
-    if( card.activity == 'active' && ( isVothe || isUsingAnvil ) ) {
+    // Para caso carta esteja ativa, seja um vothe ou esteja com a carta 'Bigorna da Animação' em uso, e tenha menos que 3 marcadores de enfurecido
+    if( card.activity == 'active' && ( isVothe || isUsingAnvil ) && enragedMarkers < 3 ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionSummon( { committer: card } ) );
     }

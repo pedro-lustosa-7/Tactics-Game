@@ -180,6 +180,9 @@ defineProperties: {
 
           /// De mudança de uso
           m.events.cardUseEnd.useInOut.add( being, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+
+          /// De mudança de condição
+          m.events.conditionChangeEnd.markers.add( being, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
         }
 
         // Controle de 'absorver'
@@ -279,6 +282,10 @@ defineProperties: {
         // Quando existentes, remove eventos de entrada em casa do campo para o controle de ações
         for( let action of [ m.ActionAbsorb ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
+
+        // Quando existentes, remove eventos de mudança de condições para o controle de ações
+        for( let action of [ m.ActionSummon ] )
+          m.events.conditionChangeEnd.markers.remove( being, action.controlAvailability, { context: action } );
       }
     }
 

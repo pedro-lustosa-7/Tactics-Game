@@ -172,6 +172,12 @@ import * as m from '../../../../modules.js';
           // Adiciona modificador de 'Esquivar' ante 'Arremessar', se existente
           if( modifiers.throwPenalty ) hoverText += `\n  ${ modifiers.throwPenalty } from "${ m.languages.keywords.getManeuver( 'throw' ).toLowerCase() }" maneuver`;
 
+          // Adiciona modificador de 'encorajado', se existente
+          if( modifiers.emboldened ) hoverText += `\n  ${ modifiers.emboldened } from "${ m.languages.keywords.getCondition( 'emboldened' ).toLowerCase() }" condition`;
+
+          // Adiciona modificador de 'enfurecido', se existente
+          if( modifiers.enraged ) hoverText += `\n  ${ modifiers.enraged } from "${ m.languages.keywords.getCondition( 'enraged' ).toLowerCase() }" condition`;
+
           // Adiciona modificador de agilidade, se existente
           if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 

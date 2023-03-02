@@ -79,7 +79,7 @@ export const GameUser = function ( config = {} ) {
         new m.SpellMageArmor(),
         new m.SpellEnergyWall(),
         new m.SpellLiveliness(),
-        new m.SpellTheEnd()
+        new m.SpellTheSpring()
       ], true );
 
       // Inclusão do baralho no arranjo de baralhos do usuário

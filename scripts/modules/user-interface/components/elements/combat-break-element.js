@@ -585,6 +585,24 @@ defineProperties: {
       if( maneuver instanceof m.ManeuverDodge && this.attack.maneuver instanceof m.ManeuverThrow )
         modifiers.throwPenalty = -2;
 
+      // Para caso ente seja o atacante
+      if( being == attacker ) {
+        // Identificadores
+        let emboldenedCondition = being.conditions.find( condition => condition instanceof m.ConditionEmboldened );
+
+        // Caso ente esteja encorajado, captura bônus da condição
+        if( emboldenedCondition ) modifiers.emboldened = emboldenedCondition.getAttackBonus();
+      }
+
+      // Para caso ente seja o defensor
+      else if( being == defender ) {
+        // Identificadores
+        let enragedCondition = being.conditions.find( condition => condition instanceof m.ConditionEnraged );
+
+        // Caso ente esteja enfurecido, captura penalidade da condição
+        if( enragedCondition ) modifiers.enraged = enragedCondition.getDefensePenalty();
+      }
+
       // Caso dados existam, captura modificador de agilidade
       if( modifierDices ) modifiers.agility = modifierDices.filter( dieContainer => dieContainer.icon.name == 'agility' ).length;
 
