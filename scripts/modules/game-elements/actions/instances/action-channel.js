@@ -52,33 +52,46 @@ defineProperties: {
     action.execute = function * () {
       // Identificadores
       var { committer } = this,
-          manaToAssign = 0;
+          manaToAssign = 0,
+          targetSpell, spellTarget;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
-      let actionTargetBar = new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-target-spell' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
+      // Escolha da magia
+      spellChoice: {
+        // Monta barra sobre notificação de seleção da magia
+        let spellChoiceBar = new m.StaticBar( {
+          name: this.name,
+          barText: m.languages.notices.getChoiceText( 'choose-target-spell' ),
+          isRemovable: true,
+          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+          removeAction: this.cancel.bind( this )
+        } );
 
-      // Interrompe execução da função para seleção de seu alvo
-      let targetSpell = this.target = yield;
+        // Interrompe execução da função para seleção de sua magia
+        targetSpell = this.target = yield;
 
-      // Remove barra sobre seleção do alvo da ação
-      actionTargetBar.remove();
+        // Remove barra sobre seleção da magia
+        spellChoiceBar.remove();
+      }
 
-      // Define custo de fluxo da ação como igual ao do para canalização da magia alvo
-      this.flowCost = targetSpell.content.stats.current.flowCost.toChannel;
+      // Determinação do custo de fluxo
+      setFlowCost: {
+        // Define custo de fluxo da ação como igual ao do para canalização da magia alvo
+        this.flowCost = targetSpell.content.stats.current.flowCost.toChannel;
 
-      // Para caso magia tenha um alvo
-      if( targetSpell.content.typeset.attachability ) {
+        // Acrescenta penalidade de custo de fluxo de condições que a tenham
+        committer.conditions.filter( condition => condition.getFlowCostPenalty ).forEach( condition => this.flowCost += condition.getFlowCostPenalty() );
+      }
+
+      // Determinação do alvo da magia
+      setSpellTarget: {
+        // Não executa bloco caso magia não tenha um alvo
+        if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
+
         // Monta barra sobre notificação de seleção do alvo da magia
-        let spellTargetBar = new m.StaticBar( {
+        let spellTargetChoiceBar = new m.StaticBar( {
           name: this.name,
           barText: m.languages.notices.getChoiceText( 'choose-target-for-spell' ),
           isRemovable: true,
@@ -87,14 +100,17 @@ defineProperties: {
         } );
 
         // Interrompe execução da função para seleção do alvo de sua magia
-        targetSpell.target = yield;
+        spellTarget = targetSpell.target = yield;
 
         // Remove barra sobre seleção do alvo da magia
-        spellTargetBar.remove();
+        spellTargetChoiceBar.remove();
       }
 
-      // Para caso magia tenha custo de mana para canalização
-      if( targetSpell.content.stats.current.manaCost.toChannel.min ) {
+      // Determinação do custo de mana para canalização
+      setManaCost: {
+        // Não executa bloco caso magia não tenha custo de mana para canalização
+        if( !targetSpell.content.stats.current.manaCost.toChannel.min ) break setManaCost;
+
         // Identificadores
         let spellPath = targetSpell.content.typeset.path,
             manaCost = targetSpell.content.stats.current.manaCost.toChannel,
@@ -115,11 +131,11 @@ defineProperties: {
             isToKeepAfterAction: true
           } ).insert();
 
-        // Remove eventual modal para definição do mana
+        // Remove modal para definição do mana, quando existente
         modal?.remove();
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
-        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
+        if( spellTarget instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( manaToAssign, committer ) ) )
           return this.cancel();
 
         // Captura mana a ser atribuído após aplicação do ônus de polaridade

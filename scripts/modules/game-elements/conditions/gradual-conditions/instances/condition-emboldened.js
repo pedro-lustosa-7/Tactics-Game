@@ -55,10 +55,10 @@ defineProperties: {
     }
 
     /// Retorna bônus de ataque da condição
-    condition.getAttackBonus = function () {
+    condition.getAttackBonus = function ( markers = this.markers ) {
       // Retorna bônus segundo quantidade atual de marcadores da condição
       for( let i = 5, bonus = 3; bonus; i -= 2, bonus-- )
-        if( i <= this.markers ) return bonus;
+        if( i <= markers ) return bonus;
 
       // Retorna ausência de bônus
       return 0;

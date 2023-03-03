@@ -32,29 +32,27 @@ defineProperties: {
 
     /// Aumenta marcadores atuais da condição
     condition.increase = function ( number = 1 ) {
-      // Identificadores
-      var eventTargets = [ this, this.target ];
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.target instanceof m.Being );
         m.oAssert( Number.isInteger( number ) && number >= 0 );
       }
 
-      // Não executa função caso não tenha sido passada uma quantidade a ser manipulada
-      if( !number ) return this;
+      // Identificadores
+      var eventTargets = [ this, this.target ],
+          effectiveNumber = Math.min( this.maxMarkers - this.markers, number );
 
-      // Não executa função caso número de marcadores atuais já esteja em seu limite
-      if( this.markers >= this.maxMarkers ) return this;
+      // Não executa função caso não haja marcadores a serem adicionados
+      if( effectiveNumber <= 0 ) return this;
 
       // Sinaliza aos alvos pertinentes início da atualização de marcadores da condição
-      for( let eventTarget of eventTargets ) m.events.conditionChangeStart.increase.emit( eventTarget, { condition: this, markers: number } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeStart.increase.emit( eventTarget, { condition: this, markers: effectiveNumber } );
 
       // Atualiza quantidade de marcadores da condição
-      this.markers = Math.min( this.maxMarkers, this.markers + number );
+      this.markers += effectiveNumber;
 
       // Sinaliza aos alvos pertinentes fim da atualização de marcadores da condição
-      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.increase.emit( eventTarget, { condition: this } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.increase.emit( eventTarget, { condition: this, markers: effectiveNumber } );
 
       // Retorna condição
       return this;
@@ -62,29 +60,27 @@ defineProperties: {
 
     /// Diminui marcadores atuais da condição
     condition.decrease = function ( number = 1 ) {
-      // Identificadores
-      var eventTargets = [ this, this.target ];
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.target instanceof m.Being );
         m.oAssert( Number.isInteger( number ) && number >= 0 );
       }
 
-      // Não executa função caso não tenha sido passada uma quantidade a ser manipulada
-      if( !number ) return this;
+      // Identificadores
+      var eventTargets = [ this, this.target ],
+          effectiveNumber = Math.min( this.markers, number );
 
-      // Não executa função caso condição já esteja sem nenhum marcador
-      if( !this.markers ) return this;
+      // Não executa função caso não haja marcadores a serem removidos
+      if( effectiveNumber <= 0 ) return this;
 
       // Sinaliza aos alvos pertinentes início da atualização de marcadores da condição
-      for( let eventTarget of eventTargets ) m.events.conditionChangeStart.decrease.emit( eventTarget, { condition: this, markers: number } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeStart.decrease.emit( eventTarget, { condition: this, markers: effectiveNumber } );
 
       // Atualiza quantidade de marcadores da condição
-      this.markers = Math.max( 0, this.markers - number );
+      this.markers -= effectiveNumber;
 
       // Sinaliza aos alvos pertinentes fim da atualização de marcadores da condição
-      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.decrease.emit( eventTarget, { condition: this } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.decrease.emit( eventTarget, { condition: this, markers: effectiveNumber } );
 
       // Caso condição tenha ficado sem nenhum marcador, remove-a do ente alvo
       if( !this.markers ) this.drop();

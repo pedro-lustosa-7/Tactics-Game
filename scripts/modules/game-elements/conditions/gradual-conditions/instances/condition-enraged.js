@@ -10,6 +10,11 @@ export const ConditionEnraged = function ( config = {} ) {
 
   // Superconstrutor
   m.GradualCondition.call( this, config );
+
+  // Eventos
+
+  /// Para atualizar custo de fluxo de eventual ação 'canalizar' em andamento do alvo
+  m.events.conditionChangeEnd.markers.add( this, this.updateSpellFlowCost );
 }
 
 /// Propriedades do construtor
@@ -30,38 +35,45 @@ defineProperties: {
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 5;
 
-    /// Inicia efeitos da condição
-    condition.begin = function ( eventData = {} ) {
-      // Identificadores
-      var { eventCategory, eventType, conditionTarget: target } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.BioticBeing );
-
-      // Retorna condição
-      return this;
-    }
-
-    /// Encerra efeitos da condição
-    condition.finish = function ( eventData = {} ) {
-      // Identificadores
-      var { eventCategory, eventType, conditionTarget: target } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof m.BioticBeing );
-
-      // Retorna condição
-      return this;
-    }
-
     /// Retorna penalidade de defesa da condição
-    condition.getDefensePenalty = function () {
+    condition.getDefensePenalty = function ( markers = this.markers ) {
       // Retorna penalidade segundo quantidade atual de marcadores da condição
       for( let i = 5, penalty = -3; penalty; i -= 2, penalty++ )
-        if( i <= this.markers ) return penalty;
+        if( i <= markers ) return penalty;
 
       // Retorna ausência de penalidade
       return 0;
+    }
+
+    /// Retorna penalidade de custo de fluxo de magias
+    condition.getFlowCostPenalty = function ( markers = this.markers ) {
+      // Retorna penalidade segundo quantidade atual de marcadores da condição
+      for( let i = 4, penalty = 2; penalty; i -= 2, penalty-- )
+        if( i <= markers ) return penalty;
+
+      // Retorna ausência de penalidade
+      return 0;
+    }
+
+    /// Atualiza custo de fluxo de eventual ação 'canalizar' do acionante
+    condition.updateSpellFlowCost = function ( eventData = {} ) {
+      // Não executa função caso alvo da condição não seja um canalizador
+      if( !this.target?.content.stats.combativeness.channeling ) return false;
+
+      // Identificadores
+      var { eventCategory, eventType, markers } = eventData,
+          channelAction = m.GameAction.currents.find( action => action.committer == this.target && action instanceof m.ActionChannel ),
+          signedMarkers = eventType == 'increase' ? markers : -markers,
+          flowCostModifier = this.getFlowCostPenalty() - this.getFlowCostPenalty( this.markers - signedMarkers );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && [ 'increase', 'decrease' ].includes( eventType ) && markers > 0 );
+
+      // Não executa função caso não haja uma ação 'canalizar' em andamento
+      if( !channelAction ) return false;
+
+      // Atualiza custo de fluxo da magia em andamento
+      channelAction.flowCost += flowCostModifier;
     }
   }
 }

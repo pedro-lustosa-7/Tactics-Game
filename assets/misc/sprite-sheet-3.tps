@@ -194,14 +194,6 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
-            <key type="filename">../images/source/cards/goblins/goblin-elite-crossbowman.png</key>
-            <key type="filename">../images/source/cards/goblins/goblin-regular-crossbowman.png</key>
-            <key type="filename">../images/source/cards/goblins/goblin-rookie-crossbowman.png</key>
-            <key type="filename">../images/source/cards/goblins/goblin-veteran-crossbowman.png</key>
-            <key type="filename">../images/source/cards/halflings/halfling-elite-slingman.png</key>
-            <key type="filename">../images/source/cards/halflings/halfling-regular-slingman.png</key>
-            <key type="filename">../images/source/cards/halflings/halfling-rookie-slingman.png</key>
-            <key type="filename">../images/source/cards/halflings/halfling-veteran-slingman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-adept-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-disciple-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-axeman.png</key>
@@ -276,21 +268,12 @@
                     <filename>../images/source/cards/dwarves/dwarf-rookie-crossbowman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-crossbowman.png</filename>
                     <filename>../images/source/cards/dwarves/commander-the-magnate.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-elite-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-regular-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-rookie-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-veteran-crossbowman.png</filename>
                 </array>
             </struct>
             <key>4</key>
             <struct type="SpriteSheet">
                 <key>files</key>
-                <array>
-                    <filename>../images/source/cards/halflings/halfling-elite-slingman.png</filename>
-                    <filename>../images/source/cards/halflings/halfling-regular-slingman.png</filename>
-                    <filename>../images/source/cards/halflings/halfling-rookie-slingman.png</filename>
-                    <filename>../images/source/cards/halflings/halfling-veteran-slingman.png</filename>
-                </array>
+                <array/>
             </struct>
         </map>
         <key>ignoreFileList</key>

@@ -147,6 +147,9 @@ defineProperties: {
       // Não executa função caso condição não tenha um alvo
       if( !target ) return this;
 
+      // Caso condição ainda tenha marcadores, retira-os primeiro
+      if( this.markers ) return this.decrease( this.markers );
+
       // Sinaliza aos alvos pertinentes início da remoção da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeStart.drop.emit( eventTarget, { condition: this, conditionTarget: target } );
 
@@ -155,9 +158,6 @@ defineProperties: {
 
       // Nulifica alvo da condição e estágio de expiração
       this.expireStage = this.target = null;
-
-      // Zera marcadores de condições graduais
-      this.markers &&= 0;
 
       // Sinaliza aos alvos pertinentes fim da remoção da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.drop.emit( eventTarget, { condition: this, conditionTarget: target } );

@@ -13,7 +13,7 @@ export const ConditionIgnited = function ( config = {} ) {
 
   // Eventos
 
-  /// Para infligir dano rateado de fogo após remoção de 1 marcador
+  /// Para infligir dano rateado de fogo após remoção de marcadores
   m.events.conditionChangeEnd.decrease.add( this, this.inflictDamage );
 }
 
@@ -95,7 +95,7 @@ defineProperties: {
       this.markers = sizeScore;
 
       // Sinaliza aos alvos pertinentes fim da atualização de marcadores da condição
-      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.increase.emit( eventTarget, { condition: this } );
+      for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.increase.emit( eventTarget, { condition: this, markers: sizeScore } );
 
       // Retorna condição
       return this;
@@ -151,47 +151,64 @@ defineProperties: {
       return this;
     }
 
-    /// Inflige dano rateado de fogo após remoção de 1 marcador
+    /// Inflige dano rateado de fogo após remoção de marcadores
     condition.inflictDamage = function ( eventData = {} ) {
       // Identificadores
-      var matchFlow = m.GameMatch.current.flow,
-          flowSegments = matchFlow.period.children.flatMap( block => block.children ),
-          currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
-          nextSegment = flowSegments[ currentSegmentIndex + 1 ],
-          damageSum = nextSegment ? Math.round( this.damageToInflict / ( this.markers + 1 ) ) : this.damageToInflict,
-          { eventCategory, eventType } = eventData;
+      var { eventCategory, eventType, markers } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'decrease' );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'decrease' && markers > 0 );
 
-      // Não executa função caso não haja dano a ser infligido
-      if( !damageSum ) return false;
-
-      // Inflige parte do dano de fogo total
-      inflictDamage: {
+      // Itera por marcadores
+      for( let i = markers; i; i-- ) {
         // Identificadores
-        let beingAttributes = this.target.content.stats.attributes,
-            fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } ),
-            eventTargets = [ fireDamage, this.target ];
+        let damageSum = Math.round( this.damageToInflict / ( this.markers + i ) );
 
-        // Sinaliza início do infligimento do dano
-        for( let eventTarget of eventTargets ) m.events.damageChangeStart.inflict.emit( eventTarget, { damage: fireDamage, damageTarget: this.target } );
+        // Filtra danos zerados
+        if( !damageSum ) continue;
 
-        // Reduz pontos de vida do alvo da condição
-        beingAttributes.reduce( fireDamage.totalPoints, 'health' );
+        // Inflige parte do dano de fogo total
+        inflictDamage: {
+          // Identificadores
+          let targetBeing = this.target,
+              beingAttributes = targetBeing.content.stats.attributes,
+              fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } ),
+              eventTargets = [ fireDamage, targetBeing ];
 
-        // Caso vida do alvo tenha sido zerada, remove-o
-        if( !beingAttributes.current.health ) this.target.inactivate( 'withdrawn' );
+          // Sinaliza início do infligimento do dano
+          for( let eventTarget of eventTargets ) m.events.damageChangeStart.inflict.emit( eventTarget, { damage: fireDamage, damageTarget: targetBeing } );
 
-        // Sinaliza fim do infligimento do dano
-        for( let eventTarget of eventTargets ) m.events.damageChangeEnd.inflict.emit( eventTarget, { damage: fireDamage, damageTarget: this.target } );
+          // Reduz pontos de vida do alvo da condição
+          beingAttributes.reduce( fireDamage.totalPoints, 'health' );
+
+          // Caso vida do alvo tenha sido zerada, remove-o
+          if( !beingAttributes.current.health ) targetBeing.inactivate( 'withdrawn' );
+
+          // Sinaliza fim do infligimento do dano
+          for( let eventTarget of eventTargets ) m.events.damageChangeEnd.inflict.emit( eventTarget, { damage: fireDamage, damageTarget: targetBeing } );
+        }
+
+        // Subtrai dano infligido de dano de fogo total a ser infligido
+        this.damageToInflict = Math.max( 0, this.damageToInflict - damageSum );
+
+        // Caso condição não esteja mais em alvo, encerra função
+        if( !this.target ) return;
       }
 
-      // Subtrai dano infligido de dano de fogo total a ser infligido
-      this.damageToInflict = Math.max( 0, this.damageToInflict - damageSum );
+      // Programação da próxima condição
+      setNewDecrease: {
+        // Não executa bloco caso período do combate tenha se encerrado
+        if( !m.GameMatch.current.flow.period ) break setNewDecrease;
 
-      // Caso haja um próximo segmento, programa próxima remoção de marcador para fim desse segmento
-      if( nextSegment ) m.events.flowChangeStart.finish.add( nextSegment, () => this.target ? this.decrease() : null, { context: this, once: true } );
+        // Identificadores
+        let matchFlow = m.GameMatch.current.flow,
+            flowSegments = matchFlow.period.children.flatMap( block => block.children ),
+            currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
+            nextSegment = flowSegments[ currentSegmentIndex + 1 ];
+
+        // Caso haja um próximo segmento, programa próxima remoção de marcador para fim desse segmento
+        if( nextSegment ) m.events.flowChangeStart.finish.add( nextSegment, () => this.target ? this.decrease() : null, { context: this, once: true } );
+      }
     }
   }
 }

@@ -300,7 +300,7 @@ defineProperties: {
       // Para entes removidos
       if( this.activity != 'suspended' ) {
         // Para canalizadores, ajusta atividade de magias em desuso
-        this.content.stats?.combativeness?.channeling?.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() );
+        this.content.stats.combativeness.channeling?.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() );
       }
     }
 
