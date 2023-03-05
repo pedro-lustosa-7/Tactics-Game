@@ -38,7 +38,7 @@ export const GameUser = function ( config = {} ) {
         new m.DwarfSwordsman( { level: 3 } ),
         new m.HumanAxeman( { level: 3 } ),
         new m.DwarfMaceman( { level: 3 } ),
-        new m.ElfSlingman( { level: 2 } ),
+        new m.ElfBowman( { level: 2 } ),
         new m.ElfWarlock( { level: 4 } ),
         new m.ElfWarlock( { level: 3 } ),
         new m.HumanWarlock( { level: 3 } ),
@@ -48,13 +48,13 @@ export const GameUser = function ( config = {} ) {
         new m.ImplementEctoplasmUrn(),
         new m.ImplementAwarenessPotion(),
         new m.ImplementAwarenessPotion(),
-        new m.ImplementOrichalcumPendant(),
         new m.SpellShape(),
         new m.SpellFreeze(),
         new m.SpellAttract(),
         new m.SpellDecay(),
+        new m.SpellMageArmor(),
         new m.SpellFlamingDarts(),
-        new m.SpellMagicalMissile(),
+        new m.SpellAirCocoon(),
         new m.SpellUnliveliness(),
         new m.SpellFear(),
         new m.SpellSubmission(),
@@ -70,16 +70,16 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       firstSideDeck.add( [
-        new m.WeaponDesolator(),
+        new m.DwarfCrossbowman( { level: 1 } ),
+        new m.ImplementPitch(),
+        new m.ImplementStrengthBracelets(),
+        new m.ImplementResolveDiadem(),
         new m.ImplementBlazingStaff(),
-        new m.ImplementRingOfProtection(),
-        new m.ImplementAnticombustibleOil(),
-        new m.ImplementAnticombustibleOil(),
+        new m.SpellConsume(),
         new m.SpellMageArmor(),
-        new m.SpellMageArmor(),
-        new m.SpellEnergyWall(),
-        new m.SpellLiveliness(),
-        new m.SpellTheSpring()
+        new m.SpellMagicalMissile(),
+        new m.SpellTheBeast(),
+        new m.SpellTheLure()
       ], true );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
@@ -116,7 +116,7 @@ export const GameUser = function ( config = {} ) {
         new m.SpellPainTwist(),
         new m.SpellBodyCleansing(),
         new m.SpellGrowth(),
-        new m.SpellGrowth(),
+        new m.SpellRegeneration(),
         new m.SpellMagicalMissile(),
         new m.SpellMiasma(),
         new m.SpellUnliveliness(),
@@ -132,11 +132,11 @@ export const GameUser = function ( config = {} ) {
       secondSideDeck.add( [
         new m.OrcBowman( { level: 3 } ),
         new m.GoblinAxeman( { level: 3 } ),
-        new m.WeaponDrillSpear(),
         new m.GarmentPlateArmor( { size: 'large' } ),
         new m.ImplementPoison(),
+        new m.ImplementOrichalcumPendant(),
         new m.ImplementFrenzyFragrance(),
-        new m.SpellRegeneration(),
+        new m.SpellGrowth(),
         new m.SpellRegeneration(),
         new m.SpellMageArmor(),
         new m.SpellAbyssalEvocation()
