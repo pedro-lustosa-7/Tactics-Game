@@ -13,21 +13,16 @@ export const Gnome = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Ajusta atributos por nível de experiência e cargo
+  /// Para humanoides de nível 2, ajusta atributos por cargo
   if( experience.level == 2 ) {
-    if( role.type == 'melee' ) {
-      attributes.increase( 1, 'stamina' );
-      attributes.decrease( 2, 'will' );
-    }
-    else if( role.type == 'ranged' ) {
-      attributes.decrease( 1, 'stamina' );
-      attributes.decrease( 1, 'will' );
-    }
-    else if( role.type == 'magical' ) {
-      attributes.decrease( 2, 'stamina' );
-      attributes.decrease( 2, 'agility' );
-      attributes.increase( 1, 'will' );
-    }
+    // Para combatentes próximos, pequeno aumento do vigor e grande redução da vontade
+    if( role.type == 'melee' ) attributes.increase( 1, 'stamina' ).decrease( 2, 'will' )
+
+    // Para combatentes distantes, pequena redução do vigor e vontade
+    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'will' )
+
+    // Para combatentes mágicos, grande redução do vigor e agilidade, e pequeno aumento da vontade
+    else if( role.type == 'magical' ) attributes.decrease( 2, 'stamina' ).decrease( 2, 'agility' ).increase( 1, 'will' );
   }
 
   /// Define valores originais dos atributos

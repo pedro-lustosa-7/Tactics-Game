@@ -13,19 +13,16 @@ export const Dwarf = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Ajusta atributos por nível de experiência e cargo
+  /// Para humanoides de nível 2, ajusta atributos por cargo
   if( experience.level == 2 ) {
-    if( role.type == 'melee' ) {
-      attributes.decrease( 1, 'will' );
-    }
-    else if( role.type == 'ranged' ) {
-      attributes.decrease( 1, 'stamina' );
-      attributes.decrease( 1, 'will' );
-    }
-    else if( role.type == 'magical' ) {
-      attributes.decrease( 1, 'stamina' );
-      attributes.decrease( 2, 'agility' );
-    }
+    // Para combatentes próximos, pequena redução da vontade
+    if( role.type == 'melee' ) attributes.decrease( 1, 'will' )
+
+    // Para combatentes distantes, pequena redução do vigor e vontade
+    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'will' )
+
+    // Para combatentes mágicos, pequena redução do vigor e grande redução da agilidade
+    else if( role.type == 'magical' ) attributes.decrease( 1, 'stamina' ).decrease( 2, 'agility' );
   }
 
   /// Define valores originais dos atributos

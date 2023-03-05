@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Being = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats, stats: { effectivity, effectivity: { maneuvers, conductivity, resistances } } } } = this;
+  var { content, content: { typeset, stats, stats: { attributes, effectivity, effectivity: { maneuvers, conductivity, resistances } } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -33,6 +33,9 @@ export const Being = function ( config = {} ) {
     // Ajusta ordem da carta em grades
     this.gridOrder = this.constructor.gridOrder;
   }
+
+  /// Montagem do objeto de registro de mudanças em atributos
+  for( let attribute in attributes.current ) attributes.changes[ attribute ] = [];
 
   /// Atribuição de manobras
 

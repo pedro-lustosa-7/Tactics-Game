@@ -38,112 +38,105 @@ export const mixinChanneling = function () {
       assigned: 0,
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
       restore: function ( number, path ) {
-        // Identificadores
-        var [ defaultLimit, formerValue ] = [ this.base[ path ], this.current[ path ] ],
-            manaEvent = 'mana' + path[0].toUpperCase() + path.slice( 1 );
-
         // Validação
         if( m.app.isInDevelopment ) {
-          m.oAssert( path in this.current );
-          m.oAssert( path != 'total' );
-          m.oAssert( number >= 0 );
-          m.oAssert( Number.isInteger( number ) );
+          m.oAssert( Number.isInteger( number ) && number >= 0 );
+          m.oAssert( path in this.current && path != 'total' );
         }
 
-        // Não executa função caso mana já esteja em seu limite
-        if( formerValue >= defaultLimit ) return formerValue;
+        // Identificadores
+        var manaCeil = this.base[ path ],
+            currentMana = this.current[ path ],
+            effectiveNumber = Math.min( manaCeil - currentMana, number ),
+            manaEvent = 'mana' + path[ 0 ].toUpperCase() + path.slice( 1 );
 
-        // Não executa função caso valor da mudança seja 0
-        if( !number ) return formerValue;
+        // Não executa função caso não haja um valor a ser restaurado
+        if( effectiveNumber <= 0 ) return this;
 
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, number: number } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, number: effectiveNumber } );
 
-        // Restaura valor do mana da senda
-        this.current[ path ] = Math.min( formerValue + number, defaultLimit );
+        // Atualiza valor do mana alvo
+        this.current[ path ] += effectiveNumber;
 
-        // Restaura valor do mana total
+        // Atualiza valor do mana total
         this.current.total = Object.values( this.current ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
 
         // Sinaliza fim da mudança de mana
-        if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, formerValue: formerValue } );
+        if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, number: effectiveNumber } );
 
-        // Retorna mana alvo
-        return this.current[ path ];
+        // Retorna mana
+        return this;
       },
       // Diminui valor atual de mana de uma senda segundo íntegro passado, até o valor mínimo de 0
       reduce: function ( number, path ) {
-        // Identificadores
-        var [ defaultLimit, formerValue ] = [ 0, this.current[ path ] ],
-            manaEvent = 'mana' + path[0].toUpperCase() + path.slice( 1 );
-
         // Validação
         if( m.app.isInDevelopment ) {
-          m.oAssert( path in this.current );
-          m.oAssert( path != 'total' );
-          m.oAssert( number >= 0 );
-          m.oAssert( Number.isInteger( number ) );
+          m.oAssert( Number.isInteger( number ) && number >= 0 );
+          m.oAssert( path in this.current && path != 'total' );
         }
 
-        // Não executa função caso mana já esteja em seu limite
-        if( formerValue <= defaultLimit ) return formerValue;
+        // Identificadores
+        var manaFloor = 0,
+            currentMana = this.current[ path ],
+            effectiveNumber = Math.min( currentMana - manaFloor, number ),
+            manaEvent = 'mana' + path[ 0 ].toUpperCase() + path.slice( 1 );
 
-        // Não executa função caso valor da mudança seja 0
-        if( !number ) return formerValue;
+        // Não executa função caso não haja um valor a ser reduzido
+        if( effectiveNumber <= 0 ) return this;
 
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, number: number } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, number: effectiveNumber } );
 
-        // Reduz valor do mana da senda
-        this.current[ path ] = Math.max( formerValue - number, defaultLimit );
+        // Atualiza valor do mana alvo
+        this.current[ path ] -= effectiveNumber;
 
-        // Reduz valor do mana total
-        this.current.total = Math.max( this.current.total - Math.min( formerValue, number ), defaultLimit );
+        // Atualiza valor do mana total
+        this.current.total -= effectiveNumber;
 
         // Atualiza mana disponível das sendas
         for( let manaPath in this.current ) this.current[ manaPath ] = Math.min( this.current[ manaPath ], this.current.total );
 
         // Sinaliza fim da mudança de mana
-        if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, formerValue: formerValue } );
+        if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, number: effectiveNumber } );
 
-        // Retorna mana alvo
-        return this.current[ path ];
+        // Retorna mana
+        return this;
       },
       // Redefine valor atual de mana das sendas alvos para seu valor original
       reset: function ( ...paths ) {
-        // Por padrão, aplica a função a todo o mana das sendas
-        if( !paths.length ) paths = Object.keys( this.current );
+        // Por padrão, define sendas como todas as atuais
+        if( !paths.length ) paths = Object.keys( this.current ).filter( path => path != 'total' );
 
-        // Redefinição do mana das sendas alvos
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( paths.every( path => path in this.current && path != 'total' ) );
+
+        // Redefinição do mana das sendas alvo
         for( let path of paths ) {
           // Identificadores
-          var [ defaultLimit, formerValue ] = [ this.base[ path ], this.current[ path ] ],
-              manaEvent = 'mana' + path[0].toUpperCase() + path.slice( 1 );
+          let baseMana = this.base[ path ],
+              currentMana = this.current[ path ],
+              effectiveNumber = baseMana - currentMana,
+              manaEvent = 'mana' + path[ 0 ].toUpperCase() + path.slice( 1 );
 
-          // Validação
-          if( m.app.isInDevelopment ) m.oAssert( path in this.current );
-
-          // Filtra mana total
-          if( path == 'total' ) continue;
-
-          // Filtra sendas cujo mana já está em seu limite
-          if( formerValue == defaultLimit ) continue;
+          // Filtra sendas cujo mana já está em seu valor original
+          if( !effectiveNumber ) continue;
 
           // Sinaliza início da mudança de mana
-          if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reset', path: path } );
+          if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reset', path: path, number: effectiveNumber } );
 
           // Redefine mana alvo
-          this.current[ path ] = defaultLimit;
+          this.current[ path ] += effectiveNumber;
 
           // Atualiza mana total
           this.current.total = Math.max( this.current[ path ], this.current.total );
 
           // Sinaliza fim da mudança de mana
-          if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'reset', path: path, formerValue: formerValue } );
+          if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'reset', path: path, number: effectiveNumber } );
         }
 
-        // Retorna mana atual das sendas
-        return this.current;
+        // Retorna mana
+        return this;
       }
     },
     // Retorna todas as magias pertencidas pela carta alvo

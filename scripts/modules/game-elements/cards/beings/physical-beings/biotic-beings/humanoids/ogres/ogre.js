@@ -13,20 +13,16 @@ export const Ogre = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Ajusta atributos por nível de experiência e cargo
+  /// Para humanoides de nível 2, ajusta atributos por cargo
   if( experience.level == 2 ) {
-    if( role.type == 'melee' ) {
-      attributes.increase( 1, 'agility' );
-      attributes.decrease( 2, 'will' );
-    }
-    else if( role.type == 'ranged' ) {
-      attributes.decrease( 1, 'stamina' );
-      attributes.decrease( 1, 'agility' );
-    }
-    else if( role.type == 'magical' ) {
-      attributes.decrease( 1, 'stamina' );
-      attributes.decrease( 2, 'agility' );
-    }
+    // Para combatentes próximos, pequeno aumento da agilidade e grande redução da vontade
+    if( role.type == 'melee' ) attributes.increase( 1, 'agility' ).decrease( 2, 'will' )
+
+    // Para combatentes distantes, pequena redução do vigor e agilidade
+    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'agility' )
+
+    // Para combatentes mágicos, pequena redução do vigor e grande redução da agilidade
+    else if( role.type == 'magical' ) attributes.decrease( 1, 'stamina' ).decrease( 2, 'agility' );
   }
 
   /// Define valores originais dos atributos

@@ -11,10 +11,11 @@ export const Humanoid = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( Humanoid.raceNames.includes( typeset.race ) );
-    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( experience.grade ) );
     m.oAssert( [
       'civilian', 'maceman', 'swordsman', 'axeman', 'spearman', 'slingman', 'bowman', 'crossbowman', 'theurge', 'warlock', 'wizard', 'sorcerer'
     ].includes( role.name ) );
+    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( experience.grade ) );
+    m.oAssert( experience.level >= 0 && experience.level <= 4 );
   }
 
   // Configurações pré-superconstrutor
@@ -25,15 +26,14 @@ export const Humanoid = function ( config = {} ) {
   /// Atribuição da disponibilidade
   typeset.availability = ( function () {
     switch( experience.level ) {
-      case 0:
-      case 1:
-        return 4;
-      case 2:
-        return 3;
-      case 3:
-        return 2;
       case 4:
         return 1;
+      case 3:
+        return 2;
+      case 2:
+        return 3;
+      default:
+        return 4;
     }
   } )();
 
@@ -61,56 +61,71 @@ export const Humanoid = function ( config = {} ) {
   /// Atribuição dos atributos
   switch( experience.level ) {
     case 0:
+      // Grande redução de todos os atributos
       for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 2, attribute );
+
+      // Encerra operação
       break;
     case 1:
-      if( role.type == 'melee' ) {
-        for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( 2, attribute );
-      }
-      else if( role.type == 'ranged' ) {
-        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 1, attribute );
-      }
-      else if( role.type == 'magical' ) {
+      // Para combatentes próximos, grande redução da iniciativa e vontade
+      if( role.type == 'melee' )
+        for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( 2, attribute )
+
+      // Para combatentes distantes, pequena redução de todos os atributos
+      else if( role.type == 'ranged' )
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 1, attribute )
+
+      // Para combatentes mágicos, grande redução de vida, vigor e agilidade
+      else if( role.type == 'magical' )
         for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 2, attribute );
-      }
+
+      // Encerra operação
       break;
     case 2:
-      if( role.type == 'melee' ) {
-        attributes.increase( 1, 'health' );
-        attributes.decrease( 1, 'initiative' );
-      }
-      else if( role.type == 'magical' ) {
-        attributes.decrease( 1, 'health' );
-        attributes.increase( 1, 'initiative' );
-      }
+      // Para combatentes próximos, pequeno aumento da vida e pequena redução da iniciativa
+      if( role.type == 'melee' ) attributes.increase( 1, 'health' ).decrease( 1, 'initiative' )
+
+      // Para combatentes mágicos, pequena redução da vida e pequeno aumento da iniciativa
+      else if( role.type == 'magical' ) attributes.decrease( 1, 'health' ).increase( 1, 'initiative' );
+
+      // Encerra operação
       break;
     case 3:
+      // Para combatentes próximos
       if( role.type == 'melee' ) {
+        // Pequeno aumento da vida, vigor e agilidade
         for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 1, attribute );
+
+        // Pequena redução da vontade
         attributes.decrease( 1, 'will' );
       }
-      else if( role.type == 'ranged' ) {
-        attributes.increase( 1, 'initiative' );
-      }
+
+      // Para combatentes distantes, pequeno aumento da iniciativa
+      else if( role.type == 'ranged' ) attributes.increase( 1, 'initiative' )
+
+      // Para combatentes mágicos
       else if( role.type == 'magical' ) {
+        // Pequena redução da vida, vigor e agilidade
         for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 1, attribute );
-        attributes.increase( 2, 'initiative' );
-        attributes.increase( 1, 'will' );
+
+        // Grande aumento da iniciativa, e pequeno aumento da vontade
+        attributes.increase( 2, 'initiative' ).increase( 1, 'will' );
       }
+
+      // Encerra operação
       break;
     case 4:
-      if( role.type == 'melee' ) {
-        for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 2, attribute );
-      }
-      else if( role.type == 'ranged' ) {
-        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( 1, attribute );
-      }
-      else if( role.type == 'magical' ) {
+      // Para combatentes próximos, grande aumento da vida, vigor e agilidade
+      if( role.type == 'melee' )
+        for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 2, attribute )
+
+      // Para combatentes distantes, pequeno aumento de todos os atributos
+      else if( role.type == 'ranged' )
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( 1, attribute )
+
+      // Para combatentes mágicos, grande aumento da iniciativa e vontade
+      else if( role.type == 'magical' )
         for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( 2, attribute );
-      }
-      break;
-    default:
-      throw new Error( 'Invalid value for "content.typeset.experience.level"' );
   }
 
   /// Para canalizadores, atribuição das estatísticas de canalização

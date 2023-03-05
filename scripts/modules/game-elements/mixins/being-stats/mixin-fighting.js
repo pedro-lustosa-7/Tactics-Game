@@ -17,15 +17,14 @@ export const mixinFighting = function () {
 
   // Aumenta habilidade em arma segundo íntegro passado, até valor máximo de 10
   fightingObject.increase = function ( number, weapon, isRaceSkill = false ) {
-    // Identificadores
-    var properties = [ 'skill' ].concat( isRaceSkill ? [ 'raceSkill' ] : [] );
-
     // Validação
     if( m.app.isInDevelopment ) {
+      m.oAssert( Number.isInteger( number ) && number >= 0 );
       m.oAssert( weapon in this.weapons );
-      m.oAssert( number >= 0 );
-      m.oAssert( Number.isInteger( number ) );
     }
+
+    // Identificadores
+    var properties = [ 'skill' ].concat( isRaceSkill ? [ 'raceSkill' ] : [] );
 
     // Aumento da habilidade nas propriedades pertinentes
     for( let property of properties ) this.weapons[ weapon ][ property ] = Math.min( this.weapons[ weapon ][ property ] + number, 10 );
@@ -33,21 +32,20 @@ export const mixinFighting = function () {
     // Reajusta pontos das manobras do ente
     sourceCard.content.stats.effectivity.maneuvers.setPoints();
 
-    // Retorna habilidade alvo
-    return this.weapons[ weapon ].skill;
+    // Retorna habilidades de luta
+    return this;
   }
 
   // Diminui habilidade em arma segundo íntegro passado, até valor mínimo de 1
   fightingObject.decrease = function ( number, weapon, isRaceSkill = false ) {
-    // Identificadores
-    var properties = [ 'skill' ].concat( isRaceSkill ? [ 'raceSkill' ] : [] );
-
     // Validação
     if( m.app.isInDevelopment ) {
+      m.oAssert( Number.isInteger( number ) && number >= 0 );
       m.oAssert( weapon in this.weapons );
-      m.oAssert( number >= 0 );
-      m.oAssert( Number.isInteger( number ) );
     }
+
+    // Identificadores
+    var properties = [ 'skill' ].concat( isRaceSkill ? [ 'raceSkill' ] : [] );
 
     // Aumento da habilidade nas propriedades pertinentes
     for( let property of properties ) this.weapons[ weapon ][ property ] = Math.max( this.weapons[ weapon ][ property ] - number, 1 );
@@ -55,8 +53,8 @@ export const mixinFighting = function () {
     // Reajusta pontos das manobras do ente
     sourceCard.content.stats.effectivity.maneuvers.setPoints();
 
-    // Retorna habilidade alvo
-    return this.weapons[ weapon ].skill;
+    // Retorna habilidades de luta
+    return this;
   }
 
   // Retorna objeto de luta
