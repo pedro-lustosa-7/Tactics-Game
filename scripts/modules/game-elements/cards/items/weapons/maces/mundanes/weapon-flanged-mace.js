@@ -68,14 +68,18 @@ defineProperties: {
           recovery: 2,
           damage: { blunt: 3 },
           penetration: 2,
-          range: 'M1'
+          range: 'M1',
+          source: weapon
         } )
       ],
       // Defesas
       defenses: [
-        new m.ManeuverBlock(),
+        new m.ManeuverBlock( {
+          source: weapon
+        } ),
         new m.ManeuverRepel( {
-          modifier: 1
+          modifier: 1,
+          source: weapon
         } )
       ]
     };

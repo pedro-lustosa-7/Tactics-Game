@@ -10,6 +10,7 @@ export const ManeuverRepress = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( [ m.Spirit, m.Demon ].some( constructor => config.source instanceof constructor ) );
     m.oAssert( config.damage?.ether > 0 );
     m.oAssert( !config.range || config.range == 'G1' );
   }

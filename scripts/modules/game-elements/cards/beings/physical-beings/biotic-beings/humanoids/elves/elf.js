@@ -91,12 +91,15 @@ defineProperties: {
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverUnarmed( {
         damage: { blunt: 2 },
-        range: 'M2'
+        range: 'M2',
+        source: elf
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: elf
+    } ) );
   },
 
   // Ativação do efeito da característica 'arcaneMastery'

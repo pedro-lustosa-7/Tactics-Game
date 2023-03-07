@@ -65,7 +65,8 @@ defineProperties: {
       new m.ManeuverBurn( {
         recovery: 4,
         damage: { fire: 10 },
-        range: 'M0'
+        range: 'M0',
+        source: salamander
       } )
     );
   }

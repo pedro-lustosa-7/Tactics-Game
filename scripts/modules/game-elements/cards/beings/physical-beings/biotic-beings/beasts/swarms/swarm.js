@@ -83,7 +83,8 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverSwarm( {
-        damage: { pierce: 1 }
+        damage: { pierce: 1 },
+        source: swarm
       } )
     );
 

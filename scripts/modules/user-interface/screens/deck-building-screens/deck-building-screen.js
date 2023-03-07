@@ -9,11 +9,10 @@ export const DeckBuildingScreen = function ( config = {} ) {
   DeckBuildingScreen.init( this );
 
   // Identificadores
-  var { mainDeck = {} } = config,
-      sideDeck = mainDeck.sideDeck ?? {};
+  var { mainDeck } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( mainDeck instanceof m.MainDeck || !Object.keys( mainDeck ).length );
+  if( m.app.isInDevelopment ) m.oAssert( !mainDeck || mainDeck instanceof m.MainDeck );
 
   // Superconstrutor
   m.GameScreen.call( this, config );
@@ -23,18 +22,10 @@ export const DeckBuildingScreen = function ( config = {} ) {
   /// Atribuição de baralhos
 
   //// Principal
-  this.decks.main = Object.oAssignByCopy(
-    new m.MainDeck( { name: this.name, owner: m.GameUser.current } ), mainDeck, ...Object.keys( mainDeck ).filter(
-      key => [ 'name', 'coins', 'cards', 'displayName', 'createdDate', 'modifiedDate' ].includes( key )
-    )
-  );
+  this.decks.main = mainDeck?.copy( { includeName: true, includeDate: true } ) ?? new m.MainDeck( { name: this.name, owner: m.GameUser.current } );
 
   //// Coadjuvante
-  this.decks.side = Object.oAssignByCopy(
-    new m.SideDeck( { name: this.name, mainDeck: this.decks.main } ), sideDeck, ...Object.keys( sideDeck ).filter(
-      key => [ 'name', 'coins', 'cards' ].includes( key )
-    )
-  );
+  this.decks.side = this.decks.main.sideDeck ?? new m.SideDeck( { name: this.name, mainDeck: this.decks.main } );
 
   //// Ativo
   this.decks.active = this.decks.main;
@@ -42,17 +33,8 @@ export const DeckBuildingScreen = function ( config = {} ) {
   //// Original
   if( mainDeck instanceof m.MainDeck ) this.decks.base = mainDeck;
 
-  //// Coadjuvante do principal
-  this.decks.main.sideDeck = this.decks.side;
-
   /// Definição de se tela é uma para edição de um baralho já existente
   this.isToEdit = m.GameUser.current.decks.includes( mainDeck );
-
-  /// Para caso exista um baralho original
-  if( this.decks.base ) {
-    // Redefine baralho das cartas do conjunto de baralhos
-    for( let deckType of [ 'main', 'side' ] ) this.decks[ deckType ].cards.forEach( card => card.deck = this.decks[ deckType ] );
-  }
 
   /// Eventos
 

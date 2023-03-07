@@ -91,12 +91,15 @@ defineProperties: {
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverUnarmed( {
         damage: { blunt: 3 },
-        range: 'M3'
+        range: 'M3',
+        source: ogre
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: ogre
+    } ) );
   }
 
   // Validação de ações de ogros em remobilizações ante a característica 'stubbornTactics'

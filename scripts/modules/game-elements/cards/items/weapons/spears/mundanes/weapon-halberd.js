@@ -66,20 +66,26 @@ defineProperties: {
         new m.ManeuverThrust( {
           recovery: 3,
           damage: { pierce: 4 },
-          range: 'M4'
+          range: 'M4',
+          source: weapon
         } ),
         new m.ManeuverCut( {
           modifier: 1,
           recovery: 3,
           damage: { slash: 4 },
           penetration: 2,
-          range: 'M4'
+          range: 'M4',
+          source: weapon
         } ),
       ],
       // Defesas
       defenses: [
-        new m.ManeuverBlock(),
-        new m.ManeuverRepel()
+        new m.ManeuverBlock( {
+          source: weapon
+        } ),
+        new m.ManeuverRepel( {
+          source: weapon
+        } )
       ]
     };
   }

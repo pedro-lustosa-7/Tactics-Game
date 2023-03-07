@@ -1,41 +1,45 @@
 // Adição de método 'oAssignByCopy' a 'Object'
 Object.defineProperty( Object, 'oAssignByCopy', {
   // Efetivamente torna objetos e arranjos do alvo cópias, em vez de referências
-  value: function ( child, parent, ...targets ) {
-    // Captura nome de propriedades do objeto remetente
-    var parentOwnObjects = Object.keys( parent );
+  value: function ( receiver, giver, config = {} ) {
+    // Identificadores
+    var { only = [], never = [] } = config,
+        giverKeys = Object.keys( giver );
 
-    // Filtra propriedades a serem alvo da função
-    if( targets.length ) parentOwnObjects = parentOwnObjects.filter( property => targets.includes( property ) );
+    // Caso apenas algumas propriedades devam ser alvo da função, executa esse filtro
+    if( only.length ) giverKeys = giverKeys.filter( key => only.includes( key ) );
 
-    // Itera por propriedades do objeto remetente
-    for( let property of parentOwnObjects ) {
-      // Para caso propriedade alvo seja um arranjo
-      if( Array.isArray( parent[ property ] ) ) {
+    // Itera por propriedades a serem concedidas
+    for( let key of giverKeys ) {
+      // Filtra propriedades que nunca devem ser alvo da função
+      if( never.includes( key ) ) continue;
+
+      // Para caso propriedade alvo aponte um arranjo
+      if( Array.isArray( giver[ key ] ) ) {
         // Atribui ao objeto destinatário uma cópia do arranjo
-        child[ property ] = parent[ property ].slice();
+        receiver[ key ] = giver[ key ].slice();
 
         // Realiza recursão por propriedades do remetente
-        Object.oAssignByCopy( child[ property ], parent[ property ] );
+        Object.oAssignByCopy( receiver[ key ], giver[ key ], { never: never } );
       }
 
       // Para caso propriedade alvo seja um objeto
-      else if( parent[ property ] && typeof parent[ property ] == 'object' ) {
+      else if( giver[ key ] && typeof giver[ key ] == 'object' ) {
         // Atribui ao objeto destinatário propriedades do remetente
-        child[ property ] = Object.assign( Object.create( Object.getPrototypeOf( parent[ property ] ) ), parent[ property ] );
+        receiver[ key ] = Object.assign( Object.create( Object.getPrototypeOf( giver[ key ] ) ), giver[ key ] );
 
         // Realiza recursão por propriedades do remetente
-        Object.oAssignByCopy( child[ property ], parent[ property ] );
+        Object.oAssignByCopy( receiver[ key ], giver[ key ], { never: never } );
       }
 
       // Para os demais casos
       else {
         // Atribuição normal de propriedades entre destinatário e remetente
-        child[ property ] = parent[ property ];
+        receiver[ key ] = giver[ key ];
       }
     }
 
     // Retorna objeto alvo
-    return child;
+    return receiver;
   }
 } );

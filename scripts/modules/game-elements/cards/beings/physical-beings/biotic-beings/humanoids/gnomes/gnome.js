@@ -115,12 +115,15 @@ defineProperties: {
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverUnarmed( {
         damage: { blunt: 1 },
-        range: 'M1'
+        range: 'M1',
+        source: gnome
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: gnome
+    } ) );
   }
 
   // Ativação do efeito da característica 'inbredVoth'

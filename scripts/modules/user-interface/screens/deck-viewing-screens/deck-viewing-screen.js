@@ -200,21 +200,7 @@ defineProperties: {
       } ).insert();
 
       // Gera uma réplica do baralho selecionado
-
-      /// Baralho principal
-      copiedMainDeck = Object.oAssignByCopy(
-        new m.MainDeck( { displayName: targetDeck.displayName, owner: m.GameUser.current } ), targetDeck, ...Object.keys( targetDeck ).filter(
-          key => [ 'coins', 'cards' ].includes( key )
-        )
-      );
-
-      /// Baralho coadjuvante, se aplicável
-      if( targetDeck.sideDeck )
-        Object.oAssignByCopy(
-          new m.SideDeck( { mainDeck: copiedMainDeck } ), targetDeck.sideDeck, ...Object.keys( targetDeck.sideDeck ).filter(
-            key => [ 'coins', 'cards' ].includes( key )
-          )
-        );
+      copiedMainDeck = targetDeck.copy();
 
       // Adiciona baralho replicado ao arranjo de baralhos do usuário alvo
       userDecks.splice( targetIndex, 0, copiedMainDeck );

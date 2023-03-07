@@ -172,11 +172,13 @@ defineProperties: {
           // Identificadores
           let targetBeing = this.target,
               beingAttributes = targetBeing.content.stats.attributes,
-              fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } ),
-              eventTargets = [ fireDamage, targetBeing ];
+              fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } );
+
+          // Sinaliza início do sofrimento do dano
+          m.events.damageChangeStart.suffer.emit( targetBeing, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
 
           // Sinaliza início do infligimento do dano
-          for( let eventTarget of eventTargets ) m.events.damageChangeStart.inflict.emit( eventTarget, { damage: fireDamage, damageTarget: targetBeing } );
+          m.events.damageChangeStart.inflict.emit( fireDamage, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
 
           // Reduz pontos de vida do alvo da condição
           beingAttributes.reduce( fireDamage.totalPoints, 'health' );
@@ -185,7 +187,10 @@ defineProperties: {
           if( !beingAttributes.current.health ) targetBeing.inactivate( 'withdrawn' );
 
           // Sinaliza fim do infligimento do dano
-          for( let eventTarget of eventTargets ) m.events.damageChangeEnd.inflict.emit( eventTarget, { damage: fireDamage, damageTarget: targetBeing } );
+          m.events.damageChangeEnd.inflict.emit( fireDamage, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
+
+          // Sinaliza fim do sofrimento do dano
+          m.events.damageChangeEnd.suffer.emit( targetBeing, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
         }
 
         // Subtrai dano infligido de dano de fogo total a ser infligido

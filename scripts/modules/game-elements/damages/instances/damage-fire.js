@@ -57,6 +57,9 @@ defineProperties: {
       var matchFlow = m.GameMatch.current.flow,
           ignitedCondition = being.conditions.find( condition => condition instanceof m.ConditionIgnited ) ?? new m.ConditionIgnited();
 
+      // Não executa função caso não haja dano a ser infligido
+      if( !this.totalPoints ) return false;
+
       // Não executa função caso ente alvo não seja físico
       if( !( being instanceof m.PhysicalBeing ) ) return false;
 

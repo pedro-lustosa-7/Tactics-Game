@@ -9,12 +9,11 @@ export const GameMatch = function ( config = {} ) {
   GameMatch.init( this );
 
   // Identificadores
-  var { name, decks } = config;
+  var { decks } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( decks?.odd && decks?.even );
-    m.oAssert( [ decks.odd, decks.even ].every( deck => deck instanceof m.MainDeck ) );
+    m.oAssert( [ decks?.odd, decks?.even ].every( deck => deck instanceof m.MainDeck ) );
     m.oAssert( [ decks.odd, decks.even ].every( deck => deck.owner instanceof m.GameUser ) );
   }
 
@@ -24,7 +23,7 @@ export const GameMatch = function ( config = {} ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
-  this.name = name || this.name;
+  this.name = config.name || this.name;
 
   /// Jogadores
   Object.assign( this.players, {
@@ -34,32 +33,14 @@ export const GameMatch = function ( config = {} ) {
 
   /// Baralhos
 
-  //// Geração
+  //// Atualização da quantidade total de partidas
+  for( let parity of [ 'odd', 'even' ] ) decks[ parity ].matches.total++;
+
+  //// Geração dos baralhos da partida
   Object.assign( this.decks, {
-    odd: new m.MainDeck( { name: decks.odd.name, displayName: decks.odd.displayName, owner: this.players.odd } ),
-    even: new m.MainDeck( { name: decks.even.name, displayName: decks.even.displayName, owner: this.players.even } )
+    odd: decks.odd.copy( { owner: this.players.odd, includeName: true, includeDate: true, includeMatches: true } ),
+    even: decks.even.copy( { owner: this.players.even, includeName: true, includeDate: true, includeMatches: true } )
   } );
-
-  //// Iteração por paridades
-  for( let parity of [ 'odd', 'even' ] ) {
-    // Adição de cartas ao baralho do jogo
-    this.decks[ parity ].add( decks[ parity ].cards.map( card => card.copy() ), true );
-
-    // Atualização da quantidade total de partidas
-    decks[ parity ].matches.total++;
-
-    // Captura dos dados sobre baralho
-    for( let key of [ 'createdDate', 'modifiedDate', 'matches' ] ) this.decks[ parity ][ key ] = decks[ parity ][ key ];
-
-    // Para caso baralho alvo tenha um coadjuvante
-    if( decks[ parity ].sideDeck ) {
-      // Geração do baralho coadjuvante
-      let sideDeck = new m.SideDeck( { name: decks[ parity ].sideDeck.name, mainDeck: this.decks[ parity ] } );
-
-      // Adição das cartas do baralho coadjuvante
-      sideDeck.add( decks[ parity ].sideDeck.cards.map( card => card.copy() ), true );
-    }
-  }
 
   /// Ambientes
 

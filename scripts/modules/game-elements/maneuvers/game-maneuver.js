@@ -8,9 +8,13 @@ export const GameManeuver = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'maneuver-' ) );
+    m.oAssert( [ m.Being, m.Weapon ].some( constructor => config.source instanceof constructor ) );
     m.oAssert( !config.modifier || config.modifier >= -5 && config.modifier <= 5 );
     m.oAssert( !config.recovery || config.recovery >= 0 && config.recovery <= 5 );
   }
+
+  // Atribui origem da manobra
+  this.source = config.source;
 
   // Itera por modificador e recuperação
   for( let property of [ 'modifier', 'recovery' ] ) {
@@ -33,6 +37,9 @@ defineProperties: {
 
     /// Nome
     maneuver.name = '';
+
+    /// Origem da manobra
+    maneuver.source = null;
 
     /// Modificador
     maneuver.modifier = 0;

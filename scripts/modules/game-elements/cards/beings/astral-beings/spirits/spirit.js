@@ -100,10 +100,12 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverRapture( {
-        damage: { ether: currentAttributes.power }
+        damage: { ether: currentAttributes.power },
+        source: astralBeing
       } ),
       new m.ManeuverRepress( {
-        damage: { ether: currentAttributes.power }
+        damage: { ether: currentAttributes.power },
+        source: astralBeing
       } )
     );
   }

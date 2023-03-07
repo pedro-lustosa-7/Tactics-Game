@@ -33,6 +33,9 @@ export const Orc = function ( config = {} ) {
 
   // Eventos
 
+  /// Para aplicar efeito da característica 'ragingSurge'
+  m.events.damageChangeEnd.suffer.add( this, Orc.triggerRagingSurge, { context: Orc } );
+
   /// Para aplicar efeito da característica 'powerfulShots'
   m.events.cardUseEnd.useInOut.add( this, Orc.triggerPowerfulShots, { context: Orc } );
 }
@@ -96,12 +99,28 @@ defineProperties: {
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverUnarmed( {
         damage: { blunt: 3 },
-        range: 'M2'
+        range: 'M2',
+        source: orc
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: orc
+    } ) );
+  }
+
+  // Ativação do efeito da característica 'ragingSurge'
+  Orc.triggerRagingSurge = function ( eventData = {} ) {
+    // Identificadores
+    var { eventCategory, eventType, eventTarget: orc, validDamages } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'damage-change' && eventType == 'suffer' );
+      m.oAssert( orc instanceof this );
+      m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
+    }
   }
 
   // Ativação do efeito da característica 'powerfulShots'

@@ -47,7 +47,7 @@ export const Being = function ( config = {} ) {
   }
 
   //// Originais
-  Object.oAssignByCopy( maneuvers.natural.base, maneuvers.natural.current );
+  Object.oAssignByCopy( maneuvers.natural.base, maneuvers.natural.current, { never: [ 'source' ] } );
 
   //// Definição inicial dos pontos das fontes de manobras
   maneuvers.setPoints();
@@ -74,6 +74,9 @@ export const Being = function ( config = {} ) {
 
   /// Para limpar dados relacionados à agência do ente
   for( let eventType of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventType ].add( this, this.clearAgencyData );
+
+  /// Para previnir eventuais ações de ente após sofrimento de dano
+  m.events.damageChangeEnd.suffer.add( this, this.preventActionsOnDamage );
 
   /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
@@ -205,17 +208,23 @@ defineProperties: {
     }
 
     /// Previne eventuais ações de ente após ele sofrer dano
-    being.preventActionsOnDamage = function ( damagePoints, damager ) {
-      // Identificadores
-      var beingAttributes = this.content.stats.attributes,
-          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
-          beingActions = m.GameAction.currents.filter( action => action.committer == this );
+    being.preventActionsOnDamage = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, mainDamage, validDamages } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( damager instanceof m.Being );
-        m.oAssert( Number.isInteger( damagePoints ) && damagePoints >= 0 );
-      }
+        m.oAssert( eventCategory == 'damage-change' && eventType == 'suffer' );
+        m.oAssert( mainDamage instanceof m.GameDamage );
+        m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
+      };
+
+      // Identificadores pós-validação
+      var damagePoints = validDamages.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 ),
+          damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source.owner,
+          beingAttributes = this.content.stats.attributes,
+          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
+          beingActions = m.GameAction.currents.filter( action => action.committer == this );
 
       // Não executa função caso não tenha havido dano
       if( !damagePoints ) return;

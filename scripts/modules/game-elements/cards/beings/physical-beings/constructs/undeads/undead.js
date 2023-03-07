@@ -35,7 +35,7 @@ export const Undead = function ( config = {} ) {
   attributes.current.health = being.content.stats.attributes.base.health;
 
   /// Atribuição de ataques
-  Object.oAssignByCopy( maneuvers.natural.current.attacks, being.content.stats.effectivity.maneuvers.natural.base.attacks );
+  Object.oAssignByCopy( maneuvers.natural.current.attacks, being.content.stats.effectivity.maneuvers.natural.base.attacks, { never: [ 'source' ] } );
 
   // Superconstrutor
   m.Construct.call( this, config );

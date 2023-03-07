@@ -10,6 +10,7 @@ export const ManeuverRapture = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( [ m.Spirit, m.Demon ].some( constructor => config.source instanceof constructor ) );
     m.oAssert( config.damage?.ether > 0 );
     m.oAssert( !config.range || config.range == 'G1' );
   }
@@ -36,18 +37,14 @@ defineProperties: {
     /// Alcance
     maneuver.range = 'G1';
 
-    /// Validação do alvo
-    maneuver.validateTarget = function ( committer, target ) {
+    /// Valida alvo da manobra
+    maneuver.validateTarget = function ( target ) {
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( [ m.Spirit, m.Demon ].some( constructor => committer instanceof constructor ) );
-        m.oAssert( committer.content.stats.effectivity.maneuvers.natural.current.attacks.some( attack => attack == this ) );
-        m.oAssert( target instanceof m.PhysicalBeing );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( target instanceof m.PhysicalBeing );
 
       // Identificadores
       var targetAttributes = target.content.stats.attributes,
-          maxHealth = Math.round( targetAttributes.base.health * ( committer instanceof m.Spirit ? .5 : .75 ) );
+          maxHealth = Math.round( targetAttributes.base.health * ( this.source instanceof m.Spirit ? .5 : .75 ) );
 
       // Invalida alvo da manobra caso sua vida atual seja maior que a máxima permitida
       if( targetAttributes.current.health > maxHealth )
@@ -58,27 +55,23 @@ defineProperties: {
       // Indica que alvo da manobra é válido
       return true;
     }
-  }
 
-  // Aplica dano colateral da manobra
-  ManeuverRapture.applyCollateralDamage = function ( being, spentPoints ) {
-    // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( being instanceof m.Being );
-      m.oAssert( being.content.stats.effectivity.maneuvers.natural.current.attacks.some( attack => attack instanceof ManeuverRapture ) );
-      m.oAssert( Number.isInteger( spentPoints ) && spentPoints >= 0 );
+    /// Aplica dano colateral da manobra
+    maneuver.applyCollateralDamage = function ( spentPoints ) {
+      // Identificadores
+      var beingAttack = m.GameAction.currents.find( action => action instanceof m.ActionAttack && action.attack.maneuver == this );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Number.isInteger( spentPoints ) && spentPoints >= 0 );
+        m.oAssert( beingAttack );
+      }
+
+      // Adiciona evento para reduzir energia de ente astral após término de seu ataque
+      m.events.actionChangeEnd.complete.add( beingAttack, () =>
+        ( new m.DamageEther( { singlePoints: 2, totalPoints: spentPoints * 2 } ) ).inflictPoints( this.source ),
+      { context: this, once: true } );
     }
-
-    // Identificadores
-    var beingAttack = m.GameAction.currents.find( action => action instanceof m.ActionAttack && action.committer == being );
-
-    // Não executa função caso ente não esteja cometendo um ataque
-    if( !beingAttack ) return false;
-
-    // Adiciona evento para reduzir energia de ente astral após término de seu ataque
-    m.events.actionChangeEnd.complete.add( beingAttack, () =>
-      ( new m.DamageEther( { singlePoints: 2, totalPoints: spentPoints * 2 } ) ).inflictPoints( being ),
-    { once: true } );
   }
 }
 

@@ -77,6 +77,43 @@ defineProperties: {
     /// Baralho coadjuvante vinculado a este baralho
     deck.sideDeck = null;
 
+    /// Retorna cópia do baralho principal, com seu eventual baralho coadjuvante
+    deck.copy = function ( config = {} ) {
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( Object.keys( config ).every( key => [ 'owner', 'includeName', 'includeDate', 'includeMatches' ].includes( key ) ) );
+
+      // Identificadores
+      var { owner = null, includeName = false, includeDate = false, includeMatches = false } = config,
+          propertiesToAssign = [ ( includeDate ? 'createdDate' : '' ), ( includeMatches ? 'matches' : '' ) ].filter( key => key ),
+          copiedDeck = new MainDeck( {
+            name: includeName ? this.name : '',
+            displayName: this.displayName,
+            owner: owner ?? this.owner
+          } );
+
+      // Atribui propriedades a serem copiadas ao novo baralho principal
+      if( propertiesToAssign.length ) Object.oAssignByCopy( copiedDeck, this, { only: propertiesToAssign } );
+
+      // Adiciona ao baralho copiado uma cópia das cartas do baralho original
+      copiedDeck.add( this.cards.map( card => card.copy() ), true );
+
+      // Caso baralho principal não tenha um coadjuvante, encerra função
+      if( !this.sideDeck ) return copiedDeck;
+
+      // Gera baralho coadjuvante do principal
+      let copiedSideDeck = new m.SideDeck( {
+            name: includeName ? this.sideDeck.name : '',
+            mainDeck: copiedDeck
+          } );
+
+      // Adiciona ao baralho coadjuvante copiado uma cópia das cartas do baralho original
+      copiedSideDeck.add( this.sideDeck.cards.map( card => card.copy() ), true );
+
+      // Retorna baralho copiado
+      return copiedDeck;
+    }
+
     /// Atualiza colocação de carta alvo em listas de atividade do baralho
     deck.updateActivityLists = function ( eventData ) {
       // Identificadores

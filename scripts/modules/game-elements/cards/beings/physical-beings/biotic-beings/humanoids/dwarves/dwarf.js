@@ -91,12 +91,15 @@ defineProperties: {
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverUnarmed( {
         damage: { blunt: 2 },
-        range: 'M2'
+        range: 'M2',
+        source: dwarf
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: dwarf
+    } ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
     let currentResistances = dwarf.content.stats.effectivity.resistances.current;

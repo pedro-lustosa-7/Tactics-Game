@@ -49,7 +49,7 @@ export const Item = function ( config = {} ) {
   //// Estatísticas
   stats: {
     // Definição da efetividade original da carta
-    if( effectivity ) Object.oAssignByCopy( effectivity.base, effectivity.current );
+    if( effectivity ) Object.oAssignByCopy( effectivity.base, effectivity.current, { never: [ 'source' ] } );
   }
 }
 

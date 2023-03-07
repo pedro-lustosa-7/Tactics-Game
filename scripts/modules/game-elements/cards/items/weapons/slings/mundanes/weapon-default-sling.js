@@ -67,7 +67,8 @@ defineProperties: {
           recovery: 4,
           damage: { blunt: 2 },
           penetration: 1,
-          range: 'R1'
+          range: 'R1',
+          source: weapon
         } )
       ],
       // Defesas

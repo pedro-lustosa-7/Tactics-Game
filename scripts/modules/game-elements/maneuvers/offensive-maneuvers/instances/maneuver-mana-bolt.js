@@ -9,7 +9,11 @@ export const ManeuverManaBolt = function ( config = {} ) {
   ManeuverManaBolt.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !config.range || config.range == 'R1' );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( config.source instanceof m.Humanoid );
+    m.oAssert( config.source.content.stats.combativeness.channeling.paths.powth.skill );
+    m.oAssert( !config.range || config.range == 'R1' );
+  }
 
   // Configurações pré-superconstrutor
 
@@ -45,26 +49,21 @@ defineProperties: {
 
     /// Tipo de alvo válido
     maneuver.targetType = m.Being;
-  }
 
-  // Aplica redução dos pontos de mana
-  ManeuverManaBolt.reduceManaPoints = function ( being, spentPoints ) {
-    // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( being instanceof m.Being );
-      m.oAssert( being.content.stats.combativeness.channeling.paths.powth.skill );
-      m.oAssert( being.content.stats.effectivity.maneuvers.natural.current.attacks.some( attack => attack instanceof ManeuverManaBolt ) );
-      m.oAssert( Number.isInteger( spentPoints ) && spentPoints >= 0 );
+    /// Aplica redução dos pontos de mana de seu canalizador
+    maneuver.reduceManaPoints = function ( spentPoints ) {
+      // Identificadores
+      var beingAttack = m.GameAction.currents.find( action => action instanceof m.ActionAttack && action.attack.maneuver == this );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Number.isInteger( spentPoints ) && spentPoints >= 0 );
+        m.oAssert( beingAttack );
+      }
+
+      // Subtrai pontos gastos com a manobra dos pontos de mana de seu canalizador
+      this.source.content.stats.combativeness.channeling.mana.reduce( spentPoints, 'powth' );
     }
-
-    // Identificadores
-    var beingAttack = m.GameAction.currents.find( action => action instanceof m.ActionAttack && action.committer == being );
-
-    // Não executa função caso ente não esteja cometendo um ataque
-    if( !beingAttack ) return false;
-
-    // Subtrai pontos gastos com a manobra dos pontos de mana do canalizador
-    being.content.stats.combativeness.channeling.mana.reduce( spentPoints, 'powth' );
   }
 }
 

@@ -340,7 +340,7 @@ defineProperties: {
           // Para caso ataque da parada seja 'Arrebatar'
           if( attack.maneuver instanceof m.ManeuverRapture ) {
             // Programa aplicação do dano colateral do ataque
-            m.ManeuverRapture.applyCollateralDamage( attacker, assignedPoints.attack );
+            attack.maneuver.applyCollateralDamage( assignedPoints.attack );
 
             // Encerra bloco
             break assignedPointsReduction;
@@ -361,7 +361,7 @@ defineProperties: {
           if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
 
           // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
-          if( attack.maneuver instanceof m.ManeuverManaBolt ) m.ManeuverManaBolt.reduceManaPoints( attacker, assignedPoints.attack );
+          if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack );
         }
 
         // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate
@@ -390,12 +390,13 @@ defineProperties: {
           if( attack.maneuver instanceof m.ManeuverRapture ) {
             // Identificadores
             let etherDamage = damages.find( damage => damage instanceof m.DamageEther ),
-                { totalPoints, validateInfliction } = etherDamage,
+                { totalPoints } = etherDamage,
                 isSpirit = attacker instanceof m.Spirit,
                 isWithFatePoints = Boolean( players[ attackerParity ].fatePoints.current.get() );
 
             // Encerra bloco caso dano não possa ser infligido
-            if( !validateInfliction( defender ) && ( isSpirit || !validateInfliction( defender, totalPoints * 2 ) || !isWithFatePoints ) ) break overtime;
+            if( !etherDamage.validateInfliction(defender) && ( isSpirit || !etherDamage.validateInfliction( defender, totalPoints * 2 ) || !isWithFatePoints ) )
+              break overtime;
           }
 
           // Indica que rodapé pode ser modificado no momento
@@ -487,19 +488,13 @@ defineProperties: {
         // Aplica dano da parada de combate
         function applyDamage() {
           // Identificadores
-          var inflictedDamage = 0;
+          var mainDamage = damages[ 0 ];
 
-          // Itera por danos a serem infligidos
-          for( let damage of damages ) {
-            // Tenta infligir dano ao defensor, e filtra danos que não foram infligidos
-            if( !damage.inflictPoints( defender ) ) continue;
+          // Registra no dano principal eventuais danos colaterais
+          mainDamage.collateralDamages.push( ...damages.slice( 1 ) );
 
-            // Soma pontos de dano atuais aos pontos de dano infligidos
-            inflictedDamage += damage.totalPoints;
-          }
-
-          // Verifica se ações do defensor devem ser impedidas devido ao dano infligido
-          defender.preventActionsOnDamage( inflictedDamage, attacker );
+          // Inflige dano principal, infligindo também seus danos colaterais, quando existentes
+          mainDamage.inflictPoints( defender );
         }
       }
 
@@ -562,7 +557,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-invalid-range' ) );
 
       // Validação da manobra, se aplicável
-      if( maneuver.validateTarget && !maneuver.validateTarget( committer, target ) ) return false;
+      if( maneuver.validateTarget && !maneuver.validateTarget( target ) ) return false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

@@ -10,6 +10,7 @@ export const ManeuverUnarmed = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( config.source instanceof m.PhysicalBeing );
     m.oAssert( config.damage?.blunt > 0 );
     m.oAssert( config.range?.startsWith( 'M' ) );
   }

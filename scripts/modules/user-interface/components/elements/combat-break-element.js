@@ -48,7 +48,7 @@ export const CombatBreakElement = function ( config = {} ) {
         );
 
     // Retorna objeto de dano
-    return new targetConstructor( { singlePoints: entry[ 1 ] } );
+    return new targetConstructor( { singlePoints: entry[ 1 ], maneuver: attack.maneuver, source: attack.maneuver.source } );
   } );
 
   // Conteúdo do elemento

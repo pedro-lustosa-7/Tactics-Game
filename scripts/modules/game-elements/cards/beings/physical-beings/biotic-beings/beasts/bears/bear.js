@@ -87,15 +87,19 @@ defineProperties: {
       new m.ManeuverScratch( {
         recovery: 3,
         damage: { slash: 6 },
-        range: 'M2'
+        range: 'M2',
+        source: bear
       } ), new m.ManeuverBite( {
         recovery: 1,
-        damage: { pierce: 8 }
+        damage: { pierce: 8 },
+        source: bear
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: bear
+    } ) );
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -78,12 +78,15 @@ defineProperties: {
     currentNaturalManeuvers.attacks.push(
       new m.ManeuverBite( {
         recovery: 1,
-        damage: { pierce: 6 }
+        damage: { pierce: 6 },
+        source: wolf
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: wolf
+    } ) );
   }
 
   // Ordem inicial das variações desta carta na grade

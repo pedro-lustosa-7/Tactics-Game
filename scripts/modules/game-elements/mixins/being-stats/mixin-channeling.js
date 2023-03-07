@@ -179,7 +179,7 @@ Object.defineProperties( mixinChanneling, {
         let channelerManeuvers = channeler.content.stats.effectivity.maneuvers;
 
         // Atribuição de manobra 'Raio de Mana' às manobras naturais do canalizador
-        for( let key of [ 'base', 'current' ] ) channelerManeuvers.natural[ key ].attacks.unshift( new m.ManeuverManaBolt() );
+        for( let key of [ 'base', 'current' ] ) channelerManeuvers.natural[ key ].attacks.unshift( new m.ManeuverManaBolt( { source: channeler } ) );
 
         // Atualização das fontes de manobras do canalizador, para que possivelmente contemplem manobra adicionada
         for( let rank of [ 'primary', 'secondary' ] ) {

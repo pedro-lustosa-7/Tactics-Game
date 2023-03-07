@@ -81,12 +81,15 @@ defineProperties: {
       new m.ManeuverBash( {
         recovery: 2,
         damage: { blunt: 10 },
-        range: 'M3'
+        range: 'M3',
+        source: golem
       } )
     );
 
     /// Defesas
-    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge() );
+    currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
+      source: golem
+    } ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
     let conductivity = content.stats.effectivity.conductivity;
