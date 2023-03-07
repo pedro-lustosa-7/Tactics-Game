@@ -6,7 +6,7 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Weapon = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this;
+  var { content, content: { typeset }, content: { stats, stats: { effectivity } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -15,18 +15,16 @@ export const Weapon = function ( config = {} ) {
     m.oAssert( [ 'mace', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( [ 'melee', 'ranged' ].includes( typeset.role.type ) );
     m.oAssert( typeset.size != 'large' || ![ 'sword', 'bow', 'crossbow' ].includes( typeset.role.name ) );
-    m.oAssert( stats.effectivity.current.attacks.every( attack => attack instanceof m.OffensiveManeuver ) );
-    m.oAssert( stats.effectivity.current.defenses.every( defense => defense instanceof m.DefensiveManeuver ) );
+    m.oAssert( effectivity.current.attacks.every( attack => attack instanceof m.OffensiveManeuver ) );
+    m.oAssert( effectivity.current.defenses.every( defense => defense instanceof m.DefensiveManeuver ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
+  /// Ajuste de estatísticas
+  adjustStats: {
     // Identificadores
-    let { attacks, defenses } = stats.effectivity.current,
+    let { attacks, defenses } = effectivity.current,
         masterpieceModifier = typeset.grade == 'masterpiece' ? 1 : 0,
         sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
@@ -54,7 +52,7 @@ export const Weapon = function ( config = {} ) {
 
         // Caso manobra alvo não seja "Arremessar", ajusta alcance
         if( !( maneuver instanceof m.ManeuverThrow ) )
-          maneuver.range = maneuver.range.replace( /\d+$/, '' ) + ( Number( maneuver.range.replace( /^\D+/, '' ) ) + sizeModifier );
+          maneuver.range = maneuver.range.replace( /\d+/, '' ) + ( Number( maneuver.range.replace( /\D+/, '' ) ) + sizeModifier );
       }
     }
   }

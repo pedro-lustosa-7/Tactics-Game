@@ -7,7 +7,7 @@ import * as m from '../../../../../modules.js';
 export const Implement = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset } } = this,
-      sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
+      sizeModifier = typeset.size == 'large' ? 2 : typeset.size == 'medium' ? 1 : 0;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -17,10 +17,10 @@ export const Implement = function ( config = {} ) {
     m.oAssert( typeset.wielding == 'non-handed' || typeset.attachability == m.Humanoid );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
   /// Ordem da carta em grades
-  this.gridOrder = this.constructor.gridOrder + sizeModifier - 1;
+  this.gridOrder = this.constructor.gridOrder + sizeModifier;
 
   // Superconstrutor
   m.Item.call( this, config );

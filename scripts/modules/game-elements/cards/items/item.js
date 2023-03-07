@@ -6,8 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Item = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
-      { effectivity } = stats;
+  var { content, content: { typeset }, content: { stats, stats: { effectivity } } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -19,13 +18,9 @@ export const Item = function ( config = {} ) {
     m.oAssert( [ 'ordinary', 'masterpiece', 'artifact', 'relic' ].includes( typeset.grade ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Disponibilidade
+  /// Atribuição da disponibilidade
   typeset.availability = ( function () {
     switch( typeset.grade ) {
       case 'ordinary':
@@ -42,15 +37,10 @@ export const Item = function ( config = {} ) {
   // Superconstrutor
   m.Card.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Definição da efetividade original da carta
-    if( effectivity ) Object.oAssignByCopy( effectivity.base, effectivity.current, { never: [ 'source' ] } );
-  }
+  /// Atribuição da efetividade, quando aplicável
+  if( effectivity ) Object.oAssignByCopy( effectivity.base, effectivity.current, { never: [ 'source' ] } );
 }
 
 /// Propriedades do construtor

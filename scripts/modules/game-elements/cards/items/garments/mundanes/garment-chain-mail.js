@@ -9,19 +9,15 @@ export const GarmentChainMail = function ( config = {} ) {
   GarmentChainMail.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
-      { content, content: { typeset }, content: { stats } } = this;
+  var { size = 'medium' } = config,
+      { content, content: { typeset, stats } } = this;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-chain-mail`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
   // Superconstrutor

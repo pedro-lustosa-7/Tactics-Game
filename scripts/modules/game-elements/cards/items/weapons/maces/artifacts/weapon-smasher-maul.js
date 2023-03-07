@@ -9,19 +9,15 @@ export const WeaponSmasherMaul = function ( config = {} ) {
   WeaponSmasherMaul.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
-      { content, content: { typeset }, content: { stats } } = this;
+  var { size = 'medium' } = config,
+      { content, content: { typeset, stats } } = this;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-smasher-maul`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
   // Superconstrutor

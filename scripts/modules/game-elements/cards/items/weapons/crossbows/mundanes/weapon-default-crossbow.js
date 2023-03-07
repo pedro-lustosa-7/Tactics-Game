@@ -10,24 +10,20 @@ export const WeaponDefaultCrossbow = function ( config = {} ) {
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
-      { content, content: { typeset }, content: { stats } } = this;
+      { content, content: { typeset, stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'ordinary', 'masterpiece' ].includes( grade ) );
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${grade}-${size}-crossbow`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
-  ///// Categoria
+  /// Atribuição da categoria
   typeset.grade = grade;
 
   // Superconstrutor

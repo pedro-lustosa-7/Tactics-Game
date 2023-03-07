@@ -6,30 +6,21 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Garment = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this,
+  var { content, content: { typeset, stats, stats: { effectivity } } } = this,
       sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
-    m.oAssert( stats.effectivity.current.coverage >= 0 && stats.effectivity.current.coverage <= 10 );
-    m.oAssert( stats.effectivity.current.coverage > 0 || Object.values( stats.effectivity.current.resistances ).every( value => !value ) );
-    m.oAssert( stats.effectivity.current.conductivity >= 0 && stats.effectivity.current.conductivity <= 3 );
+    m.oAssert( effectivity.current.coverage >= 0 && effectivity.current.coverage <= 10 );
+    m.oAssert( effectivity.current.coverage > 0 || Object.values( effectivity.current.resistances ).every( value => !value ) );
+    m.oAssert( effectivity.current.conductivity >= 0 && effectivity.current.conductivity <= 3 );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    let resistances = stats.effectivity.current.resistances;
-
-    // Efetividade
-
-    /// Resistências
-    for( let resistance in resistances ) resistances[resistance] *= sizeModifier;
-  }
+  /// Ajusta estatísticas de resistência segundo tamanho do equipamento
+  for( let resistance in effectivity.current.resistances ) effectivity.current.resistances[ resistance ] *= sizeModifier;
 
   /// Ordem da carta em grades
   this.gridOrder = this.constructor.gridOrder + sizeModifier - 1;
