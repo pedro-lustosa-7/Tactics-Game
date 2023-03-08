@@ -42,6 +42,14 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ engagerName } acaba de engajar em ${ cardSlotName }. Desejas lhe desferir um ataque livre com ${ attackerName }?`;
       };
+      case 'confirm-free-attack-by-raging-surge-trait': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full,
+            traitName = m.languages.cards.getTrait( 'raging-surge' ).title;
+
+        // Retorna texto para a modal
+        return `${ attackerName } teve o efeito de "${ traitName }" ativado. Desejas desferir 1 ataque livre com ele?`;
+      };
       case 'select-maneuver-for-free-attack':
         return 'Seleciona uma manobra para o ataque livre.';
       case 'select-embedded-item':

@@ -115,9 +115,6 @@ defineProperties: {
 
       // Verificação de possibilidade de ataque livre
       checkFreeAttack: {
-        // Não executa bloco caso defensor já esteja cometendo um ataque
-        if( m.GameAction.currents.some( action => action.committer == defender && action instanceof m.ActionAttack ) ) break checkFreeAttack;
-
         // Define função para capturar ataques válidos
         let getValidAttacks = ( function () {
           // Identificadores
@@ -154,9 +151,13 @@ defineProperties: {
         m.events.fateBreakChangeStart.begin.add( m.GameMatch.current, validateFateBreakStart );
 
         // Inicia execução do ataque livre, e aguarda seu término
-        yield ( ActionAttack.freeAttackExecution = ActionAttack.executeFreeAttack(
-          defender, getValidAttacks, () => action.currentExecution?.next(), confirmModalArguments, committer
-        ) ).next();
+        yield ( ActionAttack.freeAttackExecution = ActionAttack.executeFreeAttack( defender, {
+          name: 'free-attack-by-melee-range',
+          defender: committer,
+          getValidAttacks: getValidAttacks,
+          finishAction: () => action.currentExecution?.next(),
+          confirmModalArguments: confirmModalArguments
+        } ) ).next();
 
         // Remove evento para cancelamento circunstancial de parada de destino
         m.events.fateBreakChangeStart.begin.remove( m.GameMatch.current, validateFateBreakStart );
@@ -663,29 +664,57 @@ defineProperties: {
   }
 
   // Executa eventual ataque livre
-  ActionAttack.executeFreeAttack = function * ( committer, getValidAttacks, finishAction, confirmModalArguments, defender = null ) {
+  ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
+    // Identificadores pré-validação
+    var { name = '', defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config;
+
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( this.freeAttackExecution );
       m.oAssert( committer instanceof m.Being );
+      m.oAssert( Object.keys( config ).every( key => [
+        'name', 'defender', 'getValidAttacks', 'finishAction', 'confirmModalArguments'
+      ].includes( key ) ) );
+      m.oAssert( typeof name == 'string' );
+      m.oAssert( !defender || defender instanceof m.Being );
       m.oAssert( [ getValidAttacks, finishAction ].every( value => typeof value == 'function' ) );
       m.oAssert( Array.isArray( confirmModalArguments ) );
       m.oAssert( confirmModalArguments[ 0 ] && typeof confirmModalArguments[ 0 ] == 'string' );
       m.oAssert( !confirmModalArguments[ 1 ] || confirmModalArguments[ 1 ].constructor == Object );
-      m.oAssert( !defender || defender instanceof m.Being );
     }
+
+    // Registra nome do ataque livre
+    this.freeAttackExecution.name = name;
+
+    // Não aciona ataque livre caso acionante não esteja ativo
+    if( committer.activity != 'active' ) return finishAttack();
 
     // Não aciona ataque livre caso acionante esteja ocupado
     if( committer.readiness.status == 'occupied' ) return finishAttack();
 
-    // Identificadores
+    // Não aciona ataque livre caso acionante já esteja cometendo alguma ação
+    if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
+
+    // Identificadores pós-validação
     var committerManeuvers = committer.content.stats.effectivity.maneuvers,
-        validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].currentPoints ),
+        validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ),
         validAttacks = validRanks.flatMap( rank => committerManeuvers[ rank ].attacks.filter( getValidAttacks ).map( function ( attack ) {
           return { maneuver: attack, maneuverSource: committerManeuvers[ rank ] }
         } ) );
 
-    // Encerra função caso não haja ataques livres que acionante possa desferir
+    // Não aciona ataque livre caso acionante não tenha ataques válidos
+    if( !validAttacks.length ) return finishAttack();
+
+    // Gera ataque livre, e captura ataques lhe habilitados
+    let committerAttack = new ActionAttack( {
+          committer: committer, target: defender, isFree: true
+        } ),
+        enabledAttacks = Object.values( committerAttack.getEnabledAttacks() ).flat();
+
+    // Submete ataques válidos ao filtro padrão de ataques habilitados
+    validAttacks = validAttacks.filter( attackObject => enabledAttacks.some( attack => attack == attackObject.maneuver ) );
+
+    // Não aciona ataque livre caso acionante não tenha mais ataques válidos
     if( !validAttacks.length ) return finishAttack();
 
     // Gera modal para decisão sobre ataque livre
@@ -700,11 +729,6 @@ defineProperties: {
 
     // Caso acionante tenha optado por não desferir ataque livre, encerra função
     if( !isToMakeFreeAttack ) return finishAttack();
-
-    // Gera ataque livre para o acionante
-    let committerAttack = new ActionAttack( {
-      committer: committer, target: defender, isFree: true
-    } );
 
     // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
     if( validAttacks.length == 1 ) committerAttack.attack = validAttacks[ 0 ]
@@ -731,7 +755,7 @@ defineProperties: {
     for( let eventName of [ 'complete', 'cancel' ] )
       m.events.actionChangeEnd[ eventName ].add( committerAttack, eventData => finishAttack( eventData.eventType == 'finish' ) );
 
-    // Inicia execução do ataque livre, e aguarda seu término
+    // Inicia execução do ataque livre
     yield ( committerAttack.currentExecution = committerAttack.execute() ).next();
 
     // Encerra execução do ataque livre atual

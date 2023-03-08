@@ -221,7 +221,6 @@ defineProperties: {
 
       // Identificadores pós-validação
       var damagePoints = validDamages.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 ),
-          damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source.owner,
           beingAttributes = this.content.stats.attributes,
           targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
           beingActions = m.GameAction.currents.filter( action => action.committer == this );
@@ -240,7 +239,8 @@ defineProperties: {
         // Identificadores
         let matchPlayers = m.GameMatch.current.players,
             beingPlayer = ( this.deck ?? this.summoner.deck ).owner,
-            damagerPlayer = ( damager.deck ?? damager.summoner.deck ).owner,
+            damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
+            damagerPlayer = ( damager?.deck ?? damager?.summoner.deck )?.owner,
             player = damagerPlayer == beingPlayer ? [ matchPlayers.odd, matchPlayers.even ].find( player => player != beingPlayer ) : beingPlayer;
 
         // Inicia parada de destino para decidir se ações do ente serão impedidas

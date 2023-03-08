@@ -114,9 +114,13 @@ defineProperties: {
             } ];
 
         // Inicia execução do ataque livre, e aguarda seu término
-        yield ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack(
-          opponentBeing, getValidAttacks, () => committer.slot?.pullBeings?.(), confirmModalArguments, committer
-        ) ).next();
+        return ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack( opponentBeing, {
+          name: 'free-attack-by-engage-action',
+          defender: committer,
+          getValidAttacks: getValidAttacks,
+          finishAction: () => committer.slot?.pullBeings?.(),
+          confirmModalArguments: confirmModalArguments
+        } ) ).next();
       }
 
       // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento

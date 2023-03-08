@@ -112,7 +112,7 @@ defineProperties: {
 
   // Ativação do efeito da característica 'ragingSurge'
   Orc.triggerRagingSurge = function ( eventData = {} ) {
-    // Identificadores
+    // Identificadores pré-validação
     var { eventCategory, eventType, eventTarget: orc, validDamages } = eventData;
 
     // Validação
@@ -120,6 +120,24 @@ defineProperties: {
       m.oAssert( eventCategory == 'damage-change' && eventType == 'suffer' );
       m.oAssert( orc instanceof this );
       m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
+    }
+
+    // Identificadores pós-validação
+    var damagePoints = validDamages.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 );
+
+    // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
+    if( damagePoints < 10 ) return;
+
+    // Preparo e iniciação do ataque livre
+    setupFreeAttack: {
+      // Identificadores
+      let confirmModalArguments = [ 'confirm-free-attack-by-raging-surge-trait', { attacker: orc } ];
+
+      // Inicia ataque livre, quando aplicável
+      return ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack( orc, {
+        name: 'free-attack-by-raging-surge-trait',
+        confirmModalArguments: confirmModalArguments
+      } ) ).next();
     }
   }
 
