@@ -9,24 +9,20 @@ export const ImplementShadowWand = function ( config = {} ) {
   ImplementShadowWand.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
+  var { size = 'medium' } = config,
       { content, content: { typeset } } = this,
       manaLimit = size == 'large' ? 8 : size == 'medium' ? 6 : 4;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-shadow-wand`;
+
+  /// Atribuição do tamanho
+  typeset.size = size;
 
   /// Mana máximo e atual
   this.attachments.mana = this.maxAttachments.mana = manaLimit;
-
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
-  typeset.size = size;
 
   // Superconstrutor
   m.Implement.call( this, config );

@@ -9,25 +9,21 @@ export const ImplementFluteOfWolfmancy = function ( config = {} ) {
   ImplementFluteOfWolfmancy.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
+  var { size = 'medium' } = config,
       { content, content: { typeset } } = this;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-flute-of-wolfmancy`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
   // Superconstrutor
   m.Implement.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
   /// Atribuição da capacidade de convocar
   Object.oAssignByCopy( this, m.mixinSummonable.call( this ) );

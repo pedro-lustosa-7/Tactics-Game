@@ -9,19 +9,15 @@ export const ImplementResolveDiadem = function ( config = {} ) {
   ImplementResolveDiadem.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
+  var { size = 'medium' } = config,
       { content, content: { typeset } } = this;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-resolve-diadem`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
   // Superconstrutor

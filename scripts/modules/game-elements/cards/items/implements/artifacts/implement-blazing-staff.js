@@ -9,19 +9,15 @@ export const ImplementBlazingStaff = function ( config = {} ) {
   ImplementBlazingStaff.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
+  var { size = 'medium' } = config,
       { content, content: { typeset } } = this;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-blazing-staff`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
   // Superconstrutor

@@ -10,7 +10,7 @@ export const GarmentGambeson = function ( config = {} ) {
 
   // Identificadores
   var { size = 'medium' } = config,
-      { content, content: { typeset, stats } } = this;
+      { content, content: { typeset } } = this;
 
   // Configurações pré-superconstrutor
 

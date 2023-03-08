@@ -9,19 +9,15 @@ export const ImplementStrengthBracelets = function ( config = {} ) {
   ImplementStrengthBracelets.init( this );
 
   // Identificadores
-  var size = config.size ?? 'medium',
+  var { size = 'medium' } = config,
       { content, content: { typeset } } = this;
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Nome
+  /// Atribuição do nome
   this.name = `${size}-strength-bracelets`;
 
-  /// Conteúdo
-
-  //// Tipagem
-
-  ///// Tamanho
+  /// Atribuição do tamanho
   typeset.size = size;
 
   // Superconstrutor

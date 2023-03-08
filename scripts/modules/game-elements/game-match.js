@@ -711,6 +711,9 @@ defineProperties: {
 
   // Executa uma parada de destino
   GameMatch.executeFateBreak = function * ( player, config = {} ) {
+    // Identificadores pré-validação
+    var { name = '', playerBeing, opponentBeing = null, isContestable = false, successAction, failureAction, playerModalArguments } = config;
+
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( this.current && this.fateBreakExecution );
@@ -718,19 +721,18 @@ defineProperties: {
       m.oAssert( Object.keys( config ).every( key => [
         'name', 'playerBeing', 'opponentBeing', 'isContestable', 'successAction', 'failureAction', 'playerModalArguments'
       ].includes( key ) ) );
-      m.oAssert( config.name && typeof config.name == 'string' );
-      m.oAssert( config.playerBeing instanceof m.Being );
-      m.oAssert( !config.opponentBeing || config.opponentBeing instanceof m.Being );
-      m.oAssert( !( 'isContestable' in config ) || typeof config.isContestable == 'boolean' );
-      m.oAssert( [ 'successAction', 'failureAction' ].some( key => config[ key ] && typeof config[ key ] == 'function' ) );
-      m.oAssert( Array.isArray( config.playerModalArguments ) );
-      m.oAssert( config.playerModalArguments[ 0 ] && typeof config.playerModalArguments[ 0 ] == 'string' );
-      m.oAssert( !config.playerModalArguments[ 1 ] || config.playerModalArguments[ 1 ].constructor == Object );
+      m.oAssert( typeof name == 'string' );
+      m.oAssert( playerBeing instanceof m.Being );
+      m.oAssert( !opponentBeing || opponentBeing instanceof m.Being );
+      m.oAssert( typeof isContestable == 'boolean' );
+      m.oAssert( [ successAction, failureAction ].some( action => typeof action == 'function' ) );
+      m.oAssert( Array.isArray( playerModalArguments ) );
+      m.oAssert( playerModalArguments[ 0 ] && typeof playerModalArguments[ 0 ] == 'string' );
+      m.oAssert( !playerModalArguments[ 1 ] || playerModalArguments[ 1 ].constructor == Object );
     }
 
-    // Identificadores
+    // Identificadores pós-validação
     var { parity: playerParity, fatePoints: playerFatePoints } = player,
-        { playerBeing, opponentBeing, isContestable = false, successAction, failureAction, playerModalArguments } = config,
         opponentParity = playerParity == 'odd' ? 'even' : 'odd',
         opponent = this.current.players[ opponentParity ],
         opponentFatePoints = opponent.fatePoints,

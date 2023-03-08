@@ -10,7 +10,7 @@ export const WeaponDefaultCrossbow = function ( config = {} ) {
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
-      { content, content: { typeset, stats } } = this;
+      { content, content: { typeset } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'ordinary', 'masterpiece' ].includes( grade ) );
