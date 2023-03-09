@@ -63,6 +63,12 @@ export const GameModal = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Modal atualmente inserida
+  GameModal.current = null;
+
+  // Modais a serem inseridas
+  GameModal.queue = [];
+
   // Iniciação de propriedades
   GameModal.init = function ( gameModal ) {
     // Validação
@@ -95,8 +101,17 @@ defineProperties: {
 
     /// Inseri modal no canvas
     gameModal.insert = function () {
-      // Remove da tela modal atual, quando existente
-      m.app.pixi.stage.children.find( child => child instanceof GameModal )?.remove();
+      // Não executa função caso modal já esteja inserida
+      if( GameModal.current == this ) return this;
+
+      // Caso haja uma outra modal inserida, adiciona atual à lista de modais a serem inseridas
+      if( GameModal.current ) return queueModal.call( this );
+
+      // Sinaliza início da inserção da modal
+      m.events.modalChangeStart.insert.emit( this );
+
+      // Caso modal esteja na fila de modais a serem inseridas, retira-a de lá
+      if( GameModal.queue.includes( this ) ) GameModal.queue.splice( GameModal.queue.indexOf( this ), 1 );
 
       // Caso exista uma partida em andamento, suspende seu fluxo, quando ainda não estiver suspenso
       m.GameMatch.current?.flow.suspend();
@@ -106,7 +121,7 @@ defineProperties: {
 
       // Tratamento da tela
       adjustScreen: {
-        // Apenas executa bloco caso a tela ainda não esteja tratada
+        // Não executa bloco caso a tela já esteja tratada
         if( m.app.pixi.stage.children.some( child => child.name == 'insert-modal-sprite' ) ) break adjustScreen;
 
         // Identificadores
@@ -133,8 +148,66 @@ defineProperties: {
         m.GameScreen.current.filters.splice( m.GameScreen.current.filters.indexOf( blurFilter ), 1 ).pop().destroy( { children: true } );
       }
 
-      // Adiciona ao canvas modal
+      // Define modal como a atualmente inserida na tela
+      GameModal.current = this;
+
+      // Adiciona modal ao canvas
       m.app.pixi.stage.addChild( this );
+
+      // Sinaliza fim da inserção da modal
+      m.events.modalChangeEnd.insert.emit( this );
+
+      // Retorna modal
+      return this;
+
+      // Adiciona modal à lista de modais a serem inseridas
+      function queueModal() {
+        // Não executa função caso modal já esteja na lista de modais a serem inseridas
+        if( GameModal.queue.includes( this ) ) return this;
+
+        // Identificadores
+        var previousModal = GameModal.queue.slice( -1 ).pop() ?? GameModal.current;
+
+        // Adiciona modal à fila de modais a serem inseridas
+        GameModal.queue.push( this );
+
+        // Adiciona evento para inserir modal após a última modal inserida prevista ser removida
+        m.events.modalChangeEnd.remove.add( previousModal, this.insert, { context: this, once: true } );
+
+        // Retorna modal
+        return this;
+      }
+    }
+
+    /// Substitui modal no canvas por esta
+    gameModal.replace = function () {
+      // Caso não haja uma modal inserida na tela, inseri modal atual
+      if( !GameModal.current ) return this.insert();
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !GameModal.queue.includes( this ) );
+
+      // Identificadores
+      var currentModal = GameModal.current,
+          nextModal = GameModal.queue[ 0 ];
+
+      // Inseri modal na lista de modais a serem inseridas
+      GameModal.queue.unshift( this );
+
+      // Adiciona evento para inserir modal após remoção da modal atual
+      m.events.modalChangeEnd.remove.add( currentModal, this.insert, { context: this, once: true } );
+
+      // Para caso tenha havido uma modal a ser inserida após a atual
+      if( nextModal ) {
+        // Remove evento para inserir póxima modal após a remoção da modal atual
+        m.events.modalChangeEnd.remove.remove( currentModal, nextModal.insert, { context: nextModal } );
+
+        // Adiciona evento para inserir póxima modal após a remoção desta modal
+        m.events.modalChangeEnd.remove.add( this, nextModal.insert, { context: nextModal, once: true } );
+      }
+
+      // Remove modal atualmente inserida
+      currentModal.remove();
 
       // Retorna modal
       return this;
@@ -142,20 +215,38 @@ defineProperties: {
 
     /// Remove modal do canvas
     gameModal.remove = function () {
-      // Não executa função caso modal alvo não esteja no canvas
-      if( !m.app.pixi.stage.children.includes( this ) ) return false;
+      // Não executa função caso modal não esteja inserida
+      if( GameModal.current != this ) return this;
 
-      // Identificadores
-      var screenSprite = m.app.pixi.stage.children.find( child => child.name == 'insert-modal-sprite' );
+      // Sinaliza início da remoção da modal
+      m.events.modalChangeStart.remove.emit( this );
 
       // Remoção da modal
-      m.app.pixi.stage.removeChild( this ).destroy( { children: true } );
+      m.app.pixi.stage.removeChild( this );
 
-      // Revelação da tela
-      m.GameScreen.current.visible = true;
+      // Nulificação da modal atualmente inserida
+      GameModal.current = null;
 
-      // Remoção do sprite
-      m.app.pixi.stage.removeChild( screenSprite ).destroy( { children: true } );
+      // Sinaliza fim da remoção da modal
+      m.events.modalChangeEnd.remove.emit( this );
+
+      // Destruição da modal
+      this.destroy( { children: true } );
+
+      // Tratamento da tela
+      adjustScreen: {
+        // Não executa bloco caso no momento haja uma outra modal inserida
+        if( GameModal.current ) break adjustScreen;
+
+        // Identificadores
+        let screenSprite = m.app.pixi.stage.children.find( child => child.name == 'insert-modal-sprite' );
+
+        // Revelação da tela
+        m.GameScreen.current.visible = true;
+
+        // Remoção do sprite
+        m.app.pixi.stage.removeChild( screenSprite ).destroy( { children: true } );
+      }
     }
 
     // Atribuição de propriedades de 'content'

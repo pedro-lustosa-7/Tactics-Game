@@ -313,7 +313,7 @@ defineProperties: {
         yield new m.ConfirmationModal( {
           text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
           acceptAction: () => decks.saveDecksSetExecution.next()
-        } ).insert();
+        } ).replace();
 
       // Para caso conjunto de baralhos seja um novo
       if( !deckBuildingScreen.isToEdit ) {
@@ -323,7 +323,7 @@ defineProperties: {
           text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
           inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( decks.main, targetModal, targetInput ),
           action: setDeckNames.bind( this )
-        } ).insert();
+        } ).replace();
 
         // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
         m.GameUser.current.decks.unshift( this.main );
@@ -345,7 +345,7 @@ defineProperties: {
       return new m.AlertModal( {
         text: m.languages.notices.getModalText( 'deck-set-saved', { isDeckSet: this.main.sideDeck?.cards.length, isNewDeck: !deckBuildingScreen.isToEdit } ),
         action: () => m.GameScreen.change( new m.OpeningScreen() )
-      } ).insert();
+      } ).replace();
 
       // Funções
 

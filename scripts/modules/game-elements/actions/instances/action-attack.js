@@ -243,7 +243,7 @@ defineProperties: {
               action: () => action.currentExecution.next( defense )
             }
           } )
-        } ).insert();
+        } ).replace();
 
         /// Captura da defesa escolhida
         defense = yield;
@@ -264,7 +264,7 @@ defineProperties: {
               action: () => combatBreakExecution.next(),
               isToKeepAfterAction: true,
               isValid: true
-            } ).insert();
+            } ).replace();
 
         // Inicia execução da parada de combate
         yield combatBreakExecution.next();
@@ -527,8 +527,8 @@ defineProperties: {
         // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
         if( m.GameMatch.fateBreakExecution?.name != 'prevent-actions-on-damage' ) return;
 
-        // Não inicia parada de destino caso ataque original tenha sido impedido por falta de pontos
-        if( preventAttackOnLackOfPoints() ) m.events.isToPrevent = true;
+        // Nulifica parada de destino caso ataque original tenha sido impedido por falta de pontos
+        if( preventAttackOnLackOfPoints() ) m.GameMatch.fateBreakExecution = null;
       }
     }
 
@@ -745,7 +745,7 @@ defineProperties: {
             action: () => ActionAttack.freeAttackExecution.next( attack )
           }
         } )
-      } ).insert();
+      } ).replace();
 
       // Captura do ataque escolhido
       committerAttack.attack = yield;

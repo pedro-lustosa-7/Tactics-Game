@@ -8,14 +8,17 @@ export const events = {};
 
 /// Propriedades iniciais
 defineProperties: {
-  // Indica se evento atual deve ou não ser previnido
-  events.isToPrevent = false;
-
   // Para início de mudanças de telas
   events.screenChangeStart = {};
 
   // Para fim de mudanças de telas
   events.screenChangeEnd = {};
+
+  // Para início de mudanças de modal
+  events.modalChangeStart = {};
+
+  // Para fim de mudanças de modal
+  events.modalChangeEnd = {};
 
   // Para início de mudanças em molduras
   events.frameChangeStart = {};
@@ -166,16 +169,6 @@ defineProperties: {
         // Emissão dos eventos passados
         for( let eventName of eventNames ) target.emit( eventName, eventData );
       }
-    },
-    // Previne evento atual
-    prevent: {
-      value: function () {
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( this.isToPrevent );
-
-        // Restaura valor de 'isToPrevent' para falso, e encerra função
-        return this.isToPrevent = false;
-      }
     }
   } );
 
@@ -192,7 +185,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'screen-change-start-any', target, handler, config )
     };
 
-    // Entrada da tela
+    // Entrada de tela
     screenChangeStart.enter = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'screen-change-start-enter', target, handler, config ),
@@ -204,7 +197,7 @@ defineProperties: {
       }
     };
 
-    // Saída da tela
+    // Saída de tela
     screenChangeStart.leave = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'screen-change-start-leave', target, handler, config ),
@@ -230,7 +223,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'screen-change-end-any', target, handler, config )
     };
 
-    // Entrada da tela
+    // Entrada de tela
     screenChangeEnd.enter = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'screen-change-end-enter', target, handler, config ),
@@ -242,7 +235,7 @@ defineProperties: {
       }
     };
 
-    // Saída da tela
+    // Saída de tela
     screenChangeEnd.leave = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'screen-change-end-leave', target, handler, config ),
@@ -251,6 +244,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'screen-change-end-leave', 'screen-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'modalChangeStart'
+  modalChangeStart: {
+    // Identificadores
+    let modalChangeStart = events.modalChangeStart;
+
+    // Qualquer mudança de modal
+    modalChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'modal-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'modal-change-start-any', target, handler, config )
+    };
+
+    // Inserção de modal
+    modalChangeStart.insert = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'modal-change-start-insert', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'modal-change-start-insert', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'modal-change-start-insert', 'modal-change-start-any' );
+      }
+    };
+
+    // Remoção de modal
+    modalChangeStart.remove = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'modal-change-start-remove', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'modal-change-start-remove', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'modal-change-start-remove', 'modal-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'modalChangeEnd'
+  modalChangeEnd: {
+    // Identificadores
+    let modalChangeEnd = events.modalChangeEnd;
+
+    // Qualquer mudança de modal
+    modalChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'modal-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'modal-change-end-any', target, handler, config )
+    };
+
+    // Inserção de modal
+    modalChangeEnd.insert = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'modal-change-end-insert', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'modal-change-end-insert', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'modal-change-end-insert', 'modal-change-end-any' );
+      }
+    };
+
+    // Remoção de modal
+    modalChangeEnd.remove = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'modal-change-end-remove', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'modal-change-end-remove', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'modal-change-end-remove', 'modal-change-end-any' );
       }
     };
   }

@@ -86,6 +86,12 @@ import * as m from '../../../../modules.js';
         return 'The fate point you used was contested.';
       case 'fate-break-keep-actions-in-progress':
         return `not have the actions in progress of ${ config.committer.content.designation.full } prevented`;
+      case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
+        return `have ${ config.orc.content.designation.full } gain ${ config.markers } enraged ${ config.markers == 1 ? 'marker' : 'markers' }, instead of emboldened`;
+      case 'fate-break-raging-surge-gain-enraged':
+        return `have ${ config.orc.content.designation.full } gain ${ config.markers } enraged ${ config.markers == 1 ? 'marker' : 'markers' }`;
+      case 'fate-break-raging-surge-prevent-emboldened':
+        return `not have ${ config.orc.content.designation.full } gain ${ config.markers } emboldened ${ config.markers == 1 ? 'marker' : 'markers' }`;
       case 'notify-round-winner':
         return `This round was finished. Its winner is ${ config.winner.user.account.displayName }.`;
       case 'notify-round-draw':

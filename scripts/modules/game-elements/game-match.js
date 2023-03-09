@@ -712,7 +712,7 @@ defineProperties: {
   // Executa uma parada de destino
   GameMatch.executeFateBreak = function * ( player, config = {} ) {
     // Identificadores pré-validação
-    var { name = '', playerBeing, opponentBeing = null, isContestable = false, successAction, failureAction, playerModalArguments } = config;
+    var { name = '', playerBeing = null, opponentBeing = null, isContestable = false, successAction, failureAction, playerModalArguments } = config;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -722,8 +722,7 @@ defineProperties: {
         'name', 'playerBeing', 'opponentBeing', 'isContestable', 'successAction', 'failureAction', 'playerModalArguments'
       ].includes( key ) ) );
       m.oAssert( typeof name == 'string' );
-      m.oAssert( playerBeing instanceof m.Being );
-      m.oAssert( !opponentBeing || opponentBeing instanceof m.Being );
+      m.oAssert( [ playerBeing, opponentBeing ].every( being => !being || being instanceof m.Being ) );
       m.oAssert( typeof isContestable == 'boolean' );
       m.oAssert( [ successAction, failureAction ].some( action => typeof action == 'function' ) );
       m.oAssert( Array.isArray( playerModalArguments ) );
@@ -739,26 +738,20 @@ defineProperties: {
         modalText = '';
 
     // Registra nome da parada de destino
-    this.fateBreakExecution.name = config.name;
+    this.fateBreakExecution.name = name;
 
     // Caso jogador alvo e seu ente não tenham pontos de destino, encerra função
-    if( !playerFatePoints.current.get() && !playerBeing.content.stats.fatePoints ) return finishExecution( false, true );
+    if( !playerFatePoints.current.get() && !playerBeing?.content.stats.fatePoints ) return finishExecution( false, true );
 
     // Sinaliza início da entrada na parada de destino
     m.events.fateBreakChangeStart.begin.emit( this.current, { player: player, opponent: opponent, isContestable: isContestable } );
 
-    // Para caso evento deva ser previnido
-    if( m.events.isToPrevent ) {
-      // Previne evento
-      m.events.prevent();
-
-      // Encerra função
-      return finishExecution( false, true );
-    }
+    // Caso parada de destino tenha sido nulificada, encerra função
+    if( !this.fateBreakExecution ) return finishExecution( false, true );
 
     // Define texto padrão introdutório da modal da parada de destino
     modalText = m.languages.notices.getModalText( 'fate-break-heading', {
-      isEmbedded: Boolean( playerBeing.content.stats.fatePoints ),
+      isEmbedded: Boolean( playerBeing?.content.stats.fatePoints ),
       isContestable: isContestable
     } );
 
@@ -779,7 +772,7 @@ defineProperties: {
     if( !isToUseFatePoint ) return finishExecution();
 
     // Gasta 1 ponto de destino do jogador, ou de seu ente
-    playerBeing.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
+    playerBeing?.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
 
     // Caso ponto de destino não seja contestável, encerra função
     if( !isContestable ) return finishExecution( true );
@@ -798,7 +791,7 @@ defineProperties: {
       text: modalText,
       acceptAction: () => GameMatch.fateBreakExecution.next( true ),
       declineAction: () => GameMatch.fateBreakExecution.next( false )
-    } ).insert();
+    } ).replace();
 
     // Captura decisão do oponente sobre uso do ponto de destino
     isToUseFatePoint = yield;
@@ -813,7 +806,7 @@ defineProperties: {
     yield new m.AlertModal( {
       text: m.languages.notices.getModalText( 'fate-break-contested' ),
       action: () => GameMatch.fateBreakExecution.next( true )
-    } ).insert();
+    } ).replace();
 
     // Encerra função com o contestamento do uso do ponto de destino do jogador original
     return finishExecution();

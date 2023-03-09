@@ -128,6 +128,42 @@ defineProperties: {
     // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
     if( damagePoints < 10 ) return;
 
+    // Preparo e atribuição dos marcadores de condições
+    setupMarkers: {
+      // Identificadores
+      let markersToGain = 0,
+          maxMarkers = 5;
+
+      // Para cada 2 pontos acima de 10, incrementa marcadores da condição a ser ganha
+      for( let i = 12; i <= damagePoints && markersToGain < maxMarkers; i += 2 ) markersToGain++;
+
+      // Encerra bloco caso não haja marcadores a serem adicionados
+      if( !markersToGain ) break setupMarkers;
+
+      // Captura eventuais marcadores de encorajado e enfurecido do orque
+      let emboldenedMarkers = orc.conditions.find( condition => condition instanceof m.ConditionEmboldened )?.markers ?? 0,
+          enragedMarkers = orc.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers ?? 0;
+
+      // Encerra bloco caso marcadores de encorajado e enfurecido estejam ambos em sua quantidade máxima
+      if( [ emboldenedMarkers, enragedMarkers ].every( markers => markers >= maxMarkers ) ) break setupMarkers;
+
+      // Define argumentos da modal da parada de destino
+      let modalText = 'fate-break-raging-surge-' + (
+            emboldenedMarkers >= maxMarkers ? 'gain-enraged' : enragedMarkers >= maxMarkers ? 'prevent-emboldened' : 'gain-enraged-prevent-emboldened'
+          ),
+          modalArguments = [ modalText, { orc: orc, markers: markersToGain } ];
+
+      // Inicia parada de destino para decidir se ações do ente serão impedidas
+      // return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( player, {
+      //   name: 'prevent-actions-on-damage',
+      //   playerBeing: this,
+      //   opponentBeing: damager,
+      //   isContestable: true,
+      //   failureAction: () => m.GameAction.preventAllActions( beingActions ),
+      //   playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ]
+      // } ) ).next();
+    }
+
     // Preparo e iniciação do ataque livre
     setupFreeAttack: {
       // Identificadores
@@ -138,6 +174,11 @@ defineProperties: {
         name: 'free-attack-by-raging-surge-trait',
         confirmModalArguments: confirmModalArguments
       } ) ).next();
+    }
+
+    // Aplica condição passada ao orque
+    function applyCondition( condition ) {
+
     }
   }
 

@@ -86,6 +86,12 @@ import * as m from '../../../../modules.js';
         return 'Teu ponto de destino usado foi contestado.';
       case 'fate-break-keep-actions-in-progress':
         return `${ config.committer.content.designation.full } não tenha suas ações em andamento impedidas`;
+      case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
+        return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido, em vez de encorajado`;
+      case 'fate-break-raging-surge-gain-enraged':
+        return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido`;
+      case 'fate-break-raging-surge-prevent-emboldened':
+        return `${ config.orc.content.designation.full } não ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de encorajado`;
       case 'notify-round-winner':
         return `Esta rodada foi concluída. Seu vencedor é ${ config.winner.user.account.displayName }.`;
       case 'notify-round-draw':
