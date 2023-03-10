@@ -1,30 +1,6 @@
 {"frames": {
 
-"commander-the-magnate":
-{
-	"frame": {"x":1276,"y":2132,"w":300,"h":420},
-	"rotated": true,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
-	"sourceSize": {"w":300,"h":420}
-},
-"dwarf-elite-axeman":
-{
-	"frame": {"x":852,"y":2132,"w":300,"h":420},
-	"rotated": true,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
-	"sourceSize": {"w":300,"h":420}
-},
-"dwarf-elite-crossbowman":
-{
-	"frame": {"x":428,"y":2132,"w":300,"h":420},
-	"rotated": true,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
-	"sourceSize": {"w":300,"h":420}
-},
-"dwarf-elite-maceman":
+"commander-gamomba":
 {
 	"frame": {"x":4,"y":3396,"w":300,"h":420},
 	"rotated": false,
@@ -32,7 +8,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-elite-spearman":
+"commander-the-magnate":
 {
 	"frame": {"x":4,"y":2972,"w":300,"h":420},
 	"rotated": false,
@@ -40,7 +16,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-elite-swordsman":
+"dwarf-elite-axeman":
 {
 	"frame": {"x":4,"y":2132,"w":300,"h":420},
 	"rotated": true,
@@ -48,7 +24,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-regular-axeman":
+"dwarf-elite-crossbowman":
 {
 	"frame": {"x":4,"y":2548,"w":300,"h":420},
 	"rotated": false,
@@ -56,7 +32,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-regular-crossbowman":
+"dwarf-elite-maceman":
 {
 	"frame": {"x":1700,"y":2124,"w":300,"h":420},
 	"rotated": false,
@@ -64,7 +40,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-regular-maceman":
+"dwarf-elite-spearman":
 {
 	"frame": {"x":1276,"y":1828,"w":300,"h":420},
 	"rotated": true,
@@ -72,7 +48,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-regular-spearman":
+"dwarf-elite-swordsman":
 {
 	"frame": {"x":852,"y":1828,"w":300,"h":420},
 	"rotated": true,
@@ -80,7 +56,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-regular-swordsman":
+"dwarf-regular-axeman":
 {
 	"frame": {"x":428,"y":1828,"w":300,"h":420},
 	"rotated": true,
@@ -88,7 +64,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-rookie-axeman":
+"dwarf-regular-crossbowman":
 {
 	"frame": {"x":4,"y":1828,"w":300,"h":420},
 	"rotated": true,
@@ -96,7 +72,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-rookie-crossbowman":
+"dwarf-regular-maceman":
 {
 	"frame": {"x":1700,"y":1700,"w":300,"h":420},
 	"rotated": false,
@@ -104,7 +80,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-rookie-maceman":
+"dwarf-regular-spearman":
 {
 	"frame": {"x":1276,"y":1524,"w":300,"h":420},
 	"rotated": true,
@@ -112,7 +88,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-rookie-spearman":
+"dwarf-regular-swordsman":
 {
 	"frame": {"x":852,"y":1524,"w":300,"h":420},
 	"rotated": true,
@@ -120,7 +96,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-rookie-swordsman":
+"dwarf-rookie-axeman":
 {
 	"frame": {"x":428,"y":1524,"w":300,"h":420},
 	"rotated": true,
@@ -128,7 +104,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-veteran-axeman":
+"dwarf-rookie-crossbowman":
 {
 	"frame": {"x":4,"y":1524,"w":300,"h":420},
 	"rotated": true,
@@ -136,7 +112,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-veteran-crossbowman":
+"dwarf-rookie-maceman":
 {
 	"frame": {"x":1700,"y":1276,"w":300,"h":420},
 	"rotated": false,
@@ -144,7 +120,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-veteran-maceman":
+"dwarf-rookie-spearman":
 {
 	"frame": {"x":1276,"y":1220,"w":300,"h":420},
 	"rotated": true,
@@ -152,7 +128,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-veteran-spearman":
+"dwarf-rookie-swordsman":
 {
 	"frame": {"x":852,"y":1220,"w":300,"h":420},
 	"rotated": true,
@@ -160,7 +136,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"dwarf-veteran-swordsman":
+"dwarf-veteran-axeman":
 {
 	"frame": {"x":428,"y":1220,"w":300,"h":420},
 	"rotated": true,
@@ -168,7 +144,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"goblin-elite-crossbowman":
+"dwarf-veteran-crossbowman":
 {
 	"frame": {"x":4,"y":1220,"w":300,"h":420},
 	"rotated": true,
@@ -176,7 +152,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"goblin-regular-crossbowman":
+"dwarf-veteran-maceman":
 {
 	"frame": {"x":1276,"y":916,"w":300,"h":420},
 	"rotated": true,
@@ -184,7 +160,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"goblin-rookie-crossbowman":
+"dwarf-veteran-spearman":
 {
 	"frame": {"x":852,"y":916,"w":300,"h":420},
 	"rotated": true,
@@ -192,7 +168,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"goblin-veteran-crossbowman":
+"dwarf-veteran-swordsman":
 {
 	"frame": {"x":428,"y":916,"w":300,"h":420},
 	"rotated": true,
@@ -335,7 +311,6 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
-	"related_multi_packs": [ "sprite-sheet-4.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:5248b79df944fac7258052718309afbd:a19b720b62b34d85a4f74ac6b3fc3b2f:45e244bc9db246496b1bba8db95340a2$"
+	"smartupdate": "$TexturePacker:SmartUpdate:3acb5288a759c9858f66c369902aa69c:ea726de7d446af9e7013284be7a1562f:cf85ad6e68899502ac746391a7b92a61$"
 }
 }

@@ -82,20 +82,14 @@ defineProperties: {
     /// Nome
     commander.name = 'commander-gamomba';
 
-    // Atribuição de propriedades de 'content'
-    let content = commander.content;
-
-    /// Imagem
-    content.image = 'card-front';
-
     // Atribuição de propriedades de 'content.typeset.role'
-    let role = content.typeset.role;
+    let role = commander.content.typeset.role;
 
     /// Nome
     role.name = 'axeman';
 
     // Atribuição de propriedades de 'content.typeset.experience'
-    let experience = content.typeset.experience;
+    let experience = commander.content.typeset.experience;
 
     /// Categoria
     experience.grade = 'commander';
@@ -104,7 +98,7 @@ defineProperties: {
     experience.level = 3;
 
     // Atribuição de propriedades de 'content.stats'
-    let stats = content.stats;
+    let stats = commander.content.stats;
 
     /// Comando
     stats.command = {};

@@ -194,6 +194,7 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/ogres/commander-gamomba.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-adept-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-disciple-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-elite-axeman.png</key>
@@ -268,6 +269,7 @@
                     <filename>../images/source/cards/dwarves/dwarf-rookie-crossbowman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-crossbowman.png</filename>
                     <filename>../images/source/cards/dwarves/commander-the-magnate.png</filename>
+                    <filename>../images/source/cards/ogres/commander-gamomba.png</filename>
                 </array>
             </struct>
             <key>4</key>

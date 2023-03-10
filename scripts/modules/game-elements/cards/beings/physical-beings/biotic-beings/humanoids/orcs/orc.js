@@ -34,7 +34,7 @@ export const Orc = function ( config = {} ) {
   // Eventos
 
   /// Para aplicar efeito da característica 'ragingSurge'
-  m.events.damageChangeEnd.suffer.add( this, Orc.triggerRagingSurge, { context: Orc } );
+  m.events.damageChangeEnd.suffer.add( this, eventData => ( this.ragingSurgeExecution = Orc.triggerRagingSurge( eventData ) ).next() );
 
   /// Para aplicar efeito da característica 'powerfulShots'
   m.events.cardUseEnd.useInOut.add( this, Orc.triggerPowerfulShots, { context: Orc } );
@@ -50,6 +50,11 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( orc instanceof Orc );
 
+    // Atribuição de propriedades iniciais
+
+    /// Execução atual de 'Orc.triggerRagingSurge' tendo como alvo orque atual
+    orc.ragingSurgeExecution = null;
+
     // Atribuição de propriedades de 'content.typeset'
     let typeset = orc.content.typeset;
 
@@ -64,7 +69,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Adrenalina Feroz
+      // Adrenalina Feroz – Implementado via método local 'triggerRagingSurge'
       fierceAdrenaline: {
         name: 'raging-surge'
       },
@@ -111,14 +116,15 @@ defineProperties: {
   }
 
   // Ativação do efeito da característica 'ragingSurge'
-  Orc.triggerRagingSurge = function ( eventData = {} ) {
+  Orc.triggerRagingSurge = function * ( eventData = {} ) {
     // Identificadores pré-validação
-    var { eventCategory, eventType, eventTarget: orc, validDamages } = eventData;
+    var { eventCategory, eventType, eventTarget: orc, mainDamage, validDamages } = eventData;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( eventCategory == 'damage-change' && eventType == 'suffer' );
       m.oAssert( orc instanceof this );
+      m.oAssert( mainDamage instanceof m.GameDamage );
       m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
     }
 
@@ -127,6 +133,9 @@ defineProperties: {
 
     // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
     if( damagePoints < 10 ) return;
+
+    // Caso modais estejam na tela, aguardo suas conclusões antes de prosseguir execução da função
+    //while( m.GameModal.current ) yield m.events.modalChangeEnd.remove( m.GameModal.current,  );
 
     // Preparo e atribuição dos marcadores de condições
     setupMarkers: {
@@ -147,21 +156,29 @@ defineProperties: {
       // Encerra bloco caso marcadores de encorajado e enfurecido estejam ambos em sua quantidade máxima
       if( [ emboldenedMarkers, enragedMarkers ].every( markers => markers >= maxMarkers ) ) break setupMarkers;
 
-      // Define argumentos da modal da parada de destino
-      let modalText = 'fate-break-raging-surge-' + (
+      // Identificadores para a parada de destino
+      let matchPlayers = [ 'odd', 'even' ].map( parity => m.GameMatch.current.players[ parity ] ),
+          beingPlayer = ( orc.deck ?? orc.summoner.deck ).owner,
+          damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
+          player = matchPlayers.find( player => player != beingPlayer ),
+          modalText = 'fate-break-raging-surge-' + (
             emboldenedMarkers >= maxMarkers ? 'gain-enraged' : enragedMarkers >= maxMarkers ? 'prevent-emboldened' : 'gain-enraged-prevent-emboldened'
           ),
           modalArguments = [ modalText, { orc: orc, markers: markersToGain } ];
 
-      // Inicia parada de destino para decidir se ações do ente serão impedidas
-      // return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( player, {
-      //   name: 'prevent-actions-on-damage',
-      //   playerBeing: this,
-      //   opponentBeing: damager,
-      //   isContestable: true,
-      //   failureAction: () => m.GameAction.preventAllActions( beingActions ),
-      //   playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ]
-      // } ) ).next();
+      // Programa parada de destino para determinar condição a ser aplicada ou atualizada
+      let targetCondition = yield m.GameMatch.programFateBreak( player, {
+        name: 'raging-surge',
+        playerBeing: damager,
+        opponentBeing: orc,
+        isContestable: true,
+        successAction: () => orc.ragingSurgeExecution.next( new m.ConditionEnraged() ),
+        failureAction: () => orc.ragingSurgeExecution.next( new m.ConditionEmboldened() ),
+        playerModalArguments: modalArguments
+      } );
+
+      // Aplica ao orque condição alvo, ou a atualiza, quando já existente
+      targetCondition.apply( orc, null, markersToGain );
     }
 
     // Preparo e iniciação do ataque livre
@@ -172,13 +189,9 @@ defineProperties: {
       // Inicia ataque livre, quando aplicável
       return ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack( orc, {
         name: 'free-attack-by-raging-surge-trait',
+        finishAction: () => orc.ragingSurgeExecution = null,
         confirmModalArguments: confirmModalArguments
       } ) ).next();
-    }
-
-    // Aplica condição passada ao orque
-    function applyCondition( condition ) {
-
     }
   }
 

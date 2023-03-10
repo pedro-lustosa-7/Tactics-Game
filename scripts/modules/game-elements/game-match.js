@@ -832,6 +832,15 @@ defineProperties: {
         } );
     }
   }
+
+  // Programa iniciação de uma parada de destino
+  GameMatch.programFateBreak = function ( player, config = {} ) {
+    // Caso uma parada de destino não esteja atualmente em andamento, executa parada de destino desejada
+    if( !GameMatch.fateBreakExecution ) return ( m.GameMatch.fateBreakExecution = m.GameMatch.executeFateBreak( player, config ) ).next();
+
+    // Do contrário, torna a executar esta função após o término da parada de destino atual
+    m.events.fateBreakChangeEnd.finish.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
+  }
 }
 
 /// Propriedades do protótipo
