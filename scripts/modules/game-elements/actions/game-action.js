@@ -242,8 +242,8 @@ defineProperties: {
       // Sinaliza fim do término da ação
       m.events.actionChangeEnd[ eventType ].emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
-      // Caso período atual seja o do combate, atualiza disponibilidade do acionante
-      if( isCombatPeriod ) actionCommitter.readiness.update();
+      // Caso período atual seja o do combate, atualiza disponibilidade do acionante; do contrário, atualiza seu texto sobre custo de fluxo de ações gastas
+      isCombatPeriod ? actionCommitter.readiness.update() : m.Being.updateSpentFlowCostText( { currentTarget: actionCommitter } );
 
       // Retorna ação
       return this;

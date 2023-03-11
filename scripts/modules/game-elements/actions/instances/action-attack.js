@@ -150,21 +150,21 @@ defineProperties: {
         // Caso ataque livre a ser iniciado resulte na parada de destino para impedimento do ataque original, cancela-a caso ele já seria impedido
         m.events.fateBreakChangeStart.begin.add( m.GameMatch.current, validateFateBreakStart );
 
-        // Inicia execução do ataque livre, e aguarda seu término
-        yield ( ActionAttack.freeAttackExecution = ActionAttack.executeFreeAttack( defender, {
+        // Programa execução do ataque livre, e aguarda seu término
+        yield ActionAttack.programFreeAttack( defender, {
           name: 'free-attack-by-melee-range',
           defender: committer,
           getValidAttacks: getValidAttacks,
           finishAction: () => action.currentExecution?.next(),
           confirmModalArguments: confirmModalArguments
-        } ) ).next();
+        } );
 
         // Remove evento para cancelamento circunstancial de parada de destino
         m.events.fateBreakChangeStart.begin.remove( m.GameMatch.current, validateFateBreakStart );
 
-        // Caso uma parada de destino tenha sido iniciada, aguarda sua resolução para prosseguir ação
-        if( m.GameMatch.fateBreakExecution )
-          yield m.events.fateBreakChangeEnd.finish.add( m.GameMatch.current, () => action.currentExecution?.next(), { once: true } );
+        // Aguarda resolução de todas as modais geradas por ataque livre antes de prosseguir com ataque original
+        while( m.GameModal.current )
+          yield m.events.modalChangeEnd.any.add( m.GameModal.current, () => action.currentExecution?.next(), { context: this, once: true } );
 
         // Caso ação tenha sido impedida por falta de pontos de ataque, encerra sua execução
         if( preventAttackOnLackOfPoints() ) return;
@@ -522,7 +522,7 @@ defineProperties: {
         }
       }
 
-      /// Valida início de eventual parada de destino a ser iniciada por força de um ataque livre
+      /// Valida início de eventual parada de destino sobre impedimento de ações, quando iniciada por força de um ataque livre
       function validateFateBreakStart() {
         // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
         if( m.GameMatch.fateBreakExecution?.name != 'prevent-actions-on-damage' ) return;
@@ -766,6 +766,15 @@ defineProperties: {
       // Retorna função de conclusão passada, com indicação de se ataque livre foi acionado ou não
       return setTimeout( finishAction, 0, wasCommited );
     }
+  }
+
+  // Programa iniciação de um ataque livre
+  ActionAttack.programFreeAttack = function ( committer, config = {} ) {
+    // Caso um ataque livre não esteja atualmente em andamento, executa ataque livre desejado
+    if( !this.freeAttackExecution ) return ( this.freeAttackExecution = this.executeFreeAttack( committer, config ) ).next();
+
+    // Do contrário, executa função de finalização do ataque livre desejado, caso exista
+    if( config.finishAction ) setTimeout( config.finishAction, 0, false );
   }
 }
 

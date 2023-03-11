@@ -2103,7 +2103,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Surto Raivoso',
             description:
-              'Ao sofrerem ao menos 10 pontos de dano via um ataque, orques: ganham 1 ataque livre, contra um alvo à escolha de seu jogador; a cada 2 pontos de dano adicionais, ganham 1 marcador de encorajado ou, caso o oponente gaste 1 ponto de destino contestável, de enfurecido.'
+              'Ao sofrerem ao menos 10 pontos de dano via um ataque, orques, nesta ordem, ganham: a cada 2 pontos de dano adicionais, 1 marcador de encorajado ou, caso o oponente gaste 1 ponto de destino contestável, de enfurecido; 1 ataque livre, contra um alvo à escolha de seu jogador.'
           };
         case 'powerful-shots':
           return {

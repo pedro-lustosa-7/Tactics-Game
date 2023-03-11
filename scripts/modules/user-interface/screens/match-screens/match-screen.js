@@ -1462,7 +1462,8 @@ Object.defineProperties( MatchScreen, {
             break;
           case 'frame':
             // Para cartas nas molduras
-            for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateDesignationVisibility( scope );
+            for( let frame of m.GameScreen.current.frames )
+              if( frame.content.type == 'card' ) frame.content.container.body.updateDesignationVisibility( scope );
         }
       }
 

@@ -159,6 +159,9 @@ import * as m from '../../../../modules.js';
     // Dinâmico
     snippets.dynamic = 'Dinâmico';
 
+    // Custo de fluxo gasto
+    snippets.spentFlowCost = 'Custo de fluxo gasto';
+
     // Usuário de testes
     snippets.testUser = 'Usuário de Testes';
   }

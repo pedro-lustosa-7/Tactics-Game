@@ -134,8 +134,9 @@ defineProperties: {
     // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
     if( damagePoints < 10 ) return;
 
-    // Caso modais estejam na tela, aguardo suas conclusões antes de prosseguir execução da função
-    //while( m.GameModal.current ) yield m.events.modalChangeEnd.remove( m.GameModal.current,  );
+    // Caso modais estejam na tela, aguarda suas conclusões antes de prosseguir execução da função
+    while( m.GameModal.current )
+      yield m.events.modalChangeEnd.any.add( m.GameModal.current, () => orc.ragingSurgeExecution.next(), { context: this, once: true } );
 
     // Preparo e atribuição dos marcadores de condições
     setupMarkers: {
@@ -186,12 +187,12 @@ defineProperties: {
       // Identificadores
       let confirmModalArguments = [ 'confirm-free-attack-by-raging-surge-trait', { attacker: orc } ];
 
-      // Inicia ataque livre, quando aplicável
-      return ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack( orc, {
+      // Programa ataque livre, quando aplicável
+      return m.ActionAttack.programFreeAttack( orc, {
         name: 'free-attack-by-raging-surge-trait',
         finishAction: () => orc.ragingSurgeExecution = null,
         confirmModalArguments: confirmModalArguments
-      } ) ).next();
+      } );
     }
   }
 

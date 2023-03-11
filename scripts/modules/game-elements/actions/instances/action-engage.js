@@ -113,14 +113,14 @@ defineProperties: {
               engager: committer, attacker: opponentBeing, slot: engagementZone
             } ];
 
-        // Inicia execução do ataque livre, e aguarda seu término
-        return ( m.ActionAttack.freeAttackExecution = m.ActionAttack.executeFreeAttack( opponentBeing, {
+        // Programa execução do ataque livre
+        return m.ActionAttack.programFreeAttack( opponentBeing, {
           name: 'free-attack-by-engage-action',
           defender: committer,
           getValidAttacks: getValidAttacks,
           finishAction: () => committer.slot?.pullBeings?.(),
           confirmModalArguments: confirmModalArguments
-        } ) ).next();
+        } );
       }
 
       // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento

@@ -52,7 +52,7 @@ export const Weapon = function ( config = {} ) {
 
         // Caso manobra alvo não seja "Arremessar", ajusta alcance
         if( !( maneuver instanceof m.ManeuverThrow ) )
-          maneuver.range = maneuver.range.replace( /\d+/, '' ) + ( Number( maneuver.range.replace( /\D+/, '' ) ) + sizeModifier );
+          maneuver.range = maneuver.range.replace( /\d/g, '' ) + ( Number( maneuver.range.replace( /\D/g, '' ) ) + sizeModifier );
       }
     }
   }

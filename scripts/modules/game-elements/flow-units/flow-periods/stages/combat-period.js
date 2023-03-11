@@ -24,9 +24,6 @@ export const CombatPeriod = function ( config = {} ) {
 
   /// Para despreparo dos entes, e definição de entes adiantados
   m.events.flowChangeStart.finish.add( this, m.Being.resetReadiness, { context: m.Being } );
-
-  /// Para controle dos textos suspensos
-  m.events.flowChangeStart.transit.add( this, m.Being.controlReadinessText, { context: m.Being } );
 }
 
 /// Propriedades do construtor

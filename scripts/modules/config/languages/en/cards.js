@@ -2104,7 +2104,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Raging Surge',
             description:
-              'When suffering at least 10 damage points via an attack, orcs: gain 1 free attack, against a target chosen by their player; for every 2 extra damage points, gain 1 emboldened marker or, if the opponent spends 1 contestable fate point, 1 enraged marker.'
+              'When suffering at least 10 damage points via an attack, orcs, in this order, gain: for every 2 extra damage points, 1 emboldened marker or, if the opponent spends 1 contestable fate point, 1 enraged marker; 1 free attack, against a target chosen by their player.'
           };
         case 'powerful-shots':
           return {
