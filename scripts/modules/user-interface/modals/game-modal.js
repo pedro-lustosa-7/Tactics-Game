@@ -101,6 +101,9 @@ defineProperties: {
 
     /// Inseri modal no canvas
     gameModal.insert = function () {
+      // Apenas executa função se modal não foi destruída
+      if( this._destroyed ) return false;
+
       // Não executa função caso modal já esteja inserida
       if( GameModal.current == this ) return this;
 
@@ -181,6 +184,9 @@ defineProperties: {
 
     /// Substitui modal no canvas por esta
     gameModal.replace = function () {
+      // Apenas executa função se modal não foi destruída
+      if( this._destroyed ) return false;
+
       // Caso não haja uma modal inserida na tela, inseri modal atual
       if( !GameModal.current ) return this.insert();
 

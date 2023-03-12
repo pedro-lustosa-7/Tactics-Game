@@ -37,33 +37,20 @@ defineProperties: {
     /// Carregador de ativos
     loadingScreen.loader = new PIXI.Loader();
 
-    /// Contedor do texto de carregamento
-    loadingScreen.loadingTextContainer = new PIXI.Container();
+    /// Contedor dos textos de carregamento
+    loadingScreen.textsContainer = new PIXI.Container();
 
-    /// Texto de carregamento
-    ( function () {
-      // Estilo de texto
-      var loadingTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 22, padding: m.assets.fonts.padding, fill: 'white'
-          } );
+    // Atribuição de propriedades de 'textsContainer'
+    let textsContainer = loadingScreen.textsContainer;
 
-      // Definição do texto de carregamento
-      loadingScreen.loadingText = new PIXI.Text( m.languages.components.loadingScreen().loading, loadingTextStyle );
+    /// Texto sobre carregamento concluído
+    textsContainer.startText = null;
 
-      // Definição do texto de progresso
-      loadingScreen.loadingProgress = new PIXI.Text( '0%', loadingTextStyle );
-    } )();
+    /// Texto sobre carregamento em progressso
+    textsContainer.inProgressText = null;
 
-    /// Texto de iniciar
-    loadingScreen.startText = ( function () {
-      // Estilo de texto
-      var startTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 26, padding: m.assets.fonts.padding, fill: 'white', fontVariant: 'small-caps'
-          } );
-
-      // Retorna texto de iniciar
-      return new PIXI.Text( m.languages.components.loadingScreen().start, startTextStyle );
-    } )();
+    /// Texto sobre progresso do carregamento
+    textsContainer.progressText = null;
   }
 }
 
@@ -79,62 +66,76 @@ Object.defineProperties( LoadingScreen, {
   setupScreenEntering: {
     value: function () {
       // Identificadores
-      var { loader, loadingTextContainer, loadingText, loadingProgress, startText } = this;
-
-      // Inserção de elementos
-
-      /// Contedor do texto de carregamento
-      loadingTextContainer.addChild( loadingText, loadingProgress, startText );
-
-      /// Tela de carregamento
-      this.addChild( loadingTextContainer );
-
-      // Transparência do texto de iniciar
-      startText.alpha = .25;
-
-      // Posicionamento dos componentes
-
-      /// Indicador de progressão
-      loadingProgress.x = loadingText.width + 15;
-
-      /// Texto de iniciar
-      startText.position.set( loadingTextContainer.width * .5 - startText.width * .5, loadingProgress.height + 15 );
-
-      /// Contedor dos textos
-      loadingTextContainer.position.set(
-        m.app.pixi.screen.width * .5 - loadingTextContainer.width * .5, m.app.pixi.screen.height * .5 - loadingTextContainer.height * .5
-      );
-
-      // Eventos
-
-      /// Para mudança de tela
-      startText.addListener( 'click', function () {
-        // Emissão do som de avançar
-        m.assets.audios.soundEffects[ 'click-next' ].play();
-
-        // Mudança da tela
-        m.GameScreen.change( new m.OpeningScreen() );
-      } );
-
-      /// Para atualizar indicador de progressão do carregamento
-      loader.onProgress.add( loader => loadingProgress.text = Math.round( loader.progress ) + '%' );
+      var { loader, textsContainer } = this,
+          screenTexts = m.languages.components.loadingScreen(),
+          defaultTextStyle = new PIXI.TextStyle( {
+            fontFamily: m.assets.fonts.sourceSansPro.default.name,
+            fontSize: 22,
+            padding: m.assets.fonts.padding,
+            fill: 'white'
+          } ),
+          startTextStyle = new PIXI.TextStyle( {
+            fontFamily: m.assets.fonts.sourceSansPro.default.name,
+            fontSize: 26,
+            padding: m.assets.fonts.padding,
+            fill: 'white',
+            fontVariant: 'small-caps'
+          } ),
+          startText = textsContainer.startText = textsContainer.addChild( new PIXI.Text( screenTexts.start, startTextStyle ) ),
+          inProgressText = textsContainer.inProgressText = textsContainer.addChild( new PIXI.Text( screenTexts.inProgress, defaultTextStyle ) ),
+          progressText = textsContainer.progressText = textsContainer.addChild( new PIXI.Text( '0%', defaultTextStyle ) );
 
       // Definição de ativos a serem carregados
-
-      /// Áudio
-      for( let audioType of [ 'soundTracks', 'soundEffects' ] ) {
+      setAssets: {
         // Define pré-carregamento dos áudios
-        for( let audio in m.assets.audios[ audioType ] ) m.assets.audios[ audioType ][ audio ].preload = 'auto';
+        for( let audioType of [ 'soundTracks', 'soundEffects' ] )
+          for( let audio in m.assets.audios[ audioType ] ) m.assets.audios[ audioType ][ audio ].preload = 'auto';
+
+        // Define texturas
+        loader.add( [ ...m.assets.textureAtlases ] );
+
+        // Define fontes
+        for( let size in m.assets.fonts.sourceSansPro ) loader.add( m.assets.fonts.sourceSansPro[ size ].file );
       }
 
-      /// Texturas
-      loader.add( [ ...m.assets.textureAtlases ] );
+      // Configurações dos componentes
+      configComponents: {
+        // Posicionamentos
 
-      /// Fontes
-      for( let size in m.assets.fonts.sourceSansPro ) loader.add( m.assets.fonts.sourceSansPro[ size ].file );
+        /// Texto sobre progresso do carregamento
+        progressText.x = inProgressText.width + 15;
 
-      // Realização do carregamento de ativos
-      loader.load( function () {
+        /// Texto sobre carregamento concluído
+        startText.position.set( textsContainer.width * .5 - startText.width * .5, inProgressText.height + 15 );
+
+        /// Contedor dos textos
+        textsContainer.position.set( m.app.pixi.screen.width * .5 - textsContainer.width * .5, m.app.pixi.screen.height * .5 - textsContainer.height * .5 );
+
+        // Torna parcialmente transparente texto de conclusão do carregamento
+        startText.alpha = .25;
+
+        // Eventos
+
+        /// Para atualizar texto sobre progresso do carregamento
+        loader.onProgress.add( loader => progressText.text = Math.round( loader.progress ) + '%' );
+
+        /// Para emissão do som de clique ao se clicar em texto de carregamento
+        startText.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+        /// Para mudança de tela ao se clicar no texto de carregamento concluído
+        startText.addListener( 'click', () => m.GameScreen.change( new m.OpeningScreen() ) );
+      }
+
+      // Inseri na tela textos sobre carregamento
+      this.addChild( textsContainer );
+
+      // Realiza carregamento de ativos
+      loader.load( finishLoading );
+
+      // Funções
+
+      /// Ações a serem executadas após conclusão de carregamento dos ativos
+      function finishLoading() {
         // Inicia usuário do jogo
         m.GameUser.current = new m.GameUser();
 
@@ -146,7 +147,7 @@ Object.defineProperties( LoadingScreen, {
 
         // Permite que texto de iniciar execute evento de mudança de tela
         startText.buttonMode = startText.interactive = true;
-      } );
+      }
     }
   }
 } );

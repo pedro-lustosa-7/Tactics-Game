@@ -13,7 +13,7 @@ import * as m from '../../../../modules.js';
     // Para a tela de carregamento
     components.loadingScreen = function () {
       return {
-        loading: 'Carregando...',
+        inProgress: 'Carregando...',
         start: 'Iniciar'
       };
     }

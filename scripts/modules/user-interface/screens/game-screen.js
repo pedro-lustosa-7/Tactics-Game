@@ -94,8 +94,11 @@ defineProperties: {
       // Oculta barra de notificações, se visível
       m.noticeBar.hide();
 
-      // Remove modal no canvas, se existente
-      m.app.pixi.stage.children.find( child => child instanceof m.GameModal )?.remove();
+      // Remove eventuais modais na fila de modais a serem inseridas
+      while( m.GameModal.queue.length ) m.GameModal.queue.pop().destroy( { children: true } );
+
+      // Remove modal atualmente inserida, se existente
+      m.GameModal.current?.remove();
 
       // Define músicas da tela como não mais iteráveis
       soundTracks.forEach( audio => audio.loop = false );

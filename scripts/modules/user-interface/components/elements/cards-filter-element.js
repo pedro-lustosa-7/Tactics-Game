@@ -128,7 +128,8 @@ export const CardsFilterElement = function ( config = {} ) {
         filterBody.sections.polarity = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {
           components: [ 'negative', 'apolar', 'positive' ],
           iconsKey: 'polarities',
-          hoverTextMethod: 'getPolarity'
+          hoverTextMethod: 'getPolarity',
+          hoverTextConfig: { feminine: true }
         } ) );
         // Filtros de duração
         filterBody.sections.duration = filterBody.addChild( CardsFilterElement.buildFiltersSet.call( this, {

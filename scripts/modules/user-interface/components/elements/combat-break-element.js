@@ -570,38 +570,46 @@ defineProperties: {
         if( maneuverSource.source.content.typeset.wielding == 'multi-handed' && !being.hands.available ) modifiers.multiHandedWeapon = -2;
       }
 
-      // Caso manobra seja um ataque distante, captura penalidade de alcance efetivo
-      if( maneuver?.range?.startsWith( 'R' ) )
-        modifiers.effectiveRange = Number( ( function () {
-          // Caso defensor seja um ente astral acionando uma ação que mire o atacante, retorna sempre 'R0'
-          if( defender instanceof m.AstralBeing && m.GameAction.currents.some( action => action.committer == defender && action.target == attacker ) )
-            return 'R0';
+      // Para caso ataque seja próximo
+      if( this.attack.maneuver.range.startsWith( 'M' ) ) {
+        // Para caso ente seja o atacante
+        if( being == attacker ) {
+          // Identificadores
+          let emboldenedCondition = being.conditions.find( condition => condition instanceof m.ConditionEmboldened );
 
-          // Do contrário, retorna alcance esperado
-          return m.GameAction.validateRange( attacker.slot, defender.slot, maneuver.range );
-        } )().replace( /\D/, '' ) ) * -1;
+          // Caso ente esteja encorajado, captura bônus da condição
+          if( emboldenedCondition ) modifiers.emboldened = emboldenedCondition.getAttackBonus();
+        }
+
+        // Para caso ente seja o defensor
+        else if( being == defender ) {
+          // Identificadores
+          let enragedCondition = being.conditions.find( condition => condition instanceof m.ConditionEnraged );
+
+          // Caso ente esteja enfurecido, captura penalidade da condição
+          if( enragedCondition ) modifiers.enraged = enragedCondition.getDefensePenalty();
+        }
+      }
+
+      // Para caso ataque seja distante
+      else if( this.attack.maneuver.range.startsWith( 'R' ) ) {
+        // Para caso ente seja o atacante
+        if( being == attacker ) {
+          // Captura penalidade de alcance efetivo
+          modifiers.effectiveRange = Number( ( function () {
+            // Caso defensor seja um ente astral acionando uma ação que mire o atacante, retorna sempre 'R0'
+            if( defender instanceof m.AstralBeing && m.GameAction.currents.some( action => action.committer == defender && action.target == attacker ) )
+              return 'R0';
+
+            // Do contrário, retorna alcance esperado
+            return m.GameAction.validateRange( attacker.slot, defender.slot, maneuver.range );
+          } )().replace( /\D/, '' ) ) * -1;
+        }
+      }
 
       // Caso manobra seja 'Esquivar' e ela esteja sendo usada contra ataque 'Arremessar', captura penalidade atribuída por 'Arremessar'
       if( maneuver instanceof m.ManeuverDodge && this.attack.maneuver instanceof m.ManeuverThrow )
         modifiers.throwPenalty = -2;
-
-      // Para caso ente seja o atacante
-      if( being == attacker ) {
-        // Identificadores
-        let emboldenedCondition = being.conditions.find( condition => condition instanceof m.ConditionEmboldened );
-
-        // Caso ente esteja encorajado, captura bônus da condição
-        if( emboldenedCondition ) modifiers.emboldened = emboldenedCondition.getAttackBonus();
-      }
-
-      // Para caso ente seja o defensor
-      else if( being == defender ) {
-        // Identificadores
-        let enragedCondition = being.conditions.find( condition => condition instanceof m.ConditionEnraged );
-
-        // Caso ente esteja enfurecido, captura penalidade da condição
-        if( enragedCondition ) modifiers.enraged = enragedCondition.getDefensePenalty();
-      }
 
       // Caso dados existam, captura modificador de agilidade
       if( modifierDices ) modifiers.agility = modifierDices.filter( dieContainer => dieContainer.icon.name == 'agility' ).length;

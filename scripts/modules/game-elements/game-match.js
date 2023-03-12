@@ -835,11 +835,14 @@ defineProperties: {
 
   // Programa iniciação de uma parada de destino
   GameMatch.programFateBreak = function ( player, config = {} ) {
-    // Caso uma parada de destino não esteja atualmente em andamento, executa parada de destino desejada
-    if( !this.fateBreakExecution ) return ( this.fateBreakExecution = this.executeFateBreak( player, config ) ).next();
+    // Caso uma parada de destino já esteja em andamento, torna a executar esta função após seu término
+    if( this.fateBreakExecution ) m.events.fateBreakChangeEnd.finish.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
 
-    // Do contrário, torna a executar esta função após o término da parada de destino atual
-    m.events.fateBreakChangeEnd.finish.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
+    // Inicia parada de destino desejada
+    this.fateBreakExecution = this.executeFateBreak( player, config );
+
+    // Executa parada de destino desejada
+    return setTimeout( () => GameMatch.fateBreakExecution.next(), 0 );
   }
 }
 

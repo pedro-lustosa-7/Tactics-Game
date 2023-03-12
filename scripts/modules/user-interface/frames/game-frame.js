@@ -962,7 +962,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
             fontSize: componentsFontSize,
             text: {
-              value: m.languages.keywords.getPolarity( cardTypeset.polarity ),
+              value: m.languages.keywords.getPolarity( cardTypeset.polarity, { feminine: true } ),
               hoverText: frameTexts.oppositeSpell
             }
           } ),
