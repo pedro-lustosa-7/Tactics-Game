@@ -9,7 +9,7 @@ export const ConditionIgnited = function ( config = {} ) {
   ConditionIgnited.init( this );
 
   // Superconstrutor
-  m.GradualCondition.call( this, config );
+  m.GradedCondition.call( this, config );
 
   // Eventos
 
@@ -22,7 +22,7 @@ defineProperties: {
   // Iniciação de propriedades
   ConditionIgnited.init = function ( condition ) {
     // Chama 'init' ascendente
-    m.GradualCondition.init( condition );
+    m.GradedCondition.init( condition );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( condition instanceof ConditionIgnited );
@@ -219,7 +219,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-ConditionIgnited.prototype = Object.create( m.GradualCondition.prototype, {
+ConditionIgnited.prototype = Object.create( m.GradedCondition.prototype, {
   // Construtor
   constructor: { value: ConditionIgnited }
 } );

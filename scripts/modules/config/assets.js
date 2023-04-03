@@ -37,7 +37,7 @@ defineProperties: {
     var textureAtlases = [];
 
     // Define atlas de texturas existentes
-    for( let i = 1; i <= 3; i++ ) {
+    for( let i = 1; i <= 4; i++ ) {
       let textureAtlas = {};
 
       // Configurações do atlas de textura alvo

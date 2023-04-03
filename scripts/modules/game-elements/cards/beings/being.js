@@ -748,8 +748,8 @@ defineProperties: {
       // Caso o ente esteja com todas suas jogadas concluídas, esgota-o
       if( beingMoves.length && beingMoves.every( move => move.development >= 1 ) ) return this.change( 'exhausted' );
 
-      // Não altera disponibilidade de ente
-      return being;
+      // Desprepara ente
+      return this.change( 'unprepared' );
     }
 
     // Atribuição de propriedades de 'readiness.relatedEffects'

@@ -119,7 +119,7 @@ export const DwarfAxeman = function ( config = {} ) {
       // Equipamentos
 
       /// Acha
-      this.equip( new m.WeaponPollaxe() );
+      this.equip( new m.WeaponPoleaxe() );
 
       /// Rodela
       this.equip( new m.WeaponRondache( { grade: 'masterpiece' } ) );

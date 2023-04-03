@@ -187,7 +187,7 @@ import * as m from '../../../../modules.js';
             case 'human-axeman':
               return {
                 epigraph:
-                  'Plenty of human nobles are well versed in the handling of the pollaxe. They commonly use it in duels, but sometimes also take it to wars.'
+                  'Plenty of human nobles are well versed in the handling of the poleaxe. They commonly use it in duels, but sometimes also take it to wars.'
               };
             case 'human-spearman':
               return {
@@ -307,7 +307,7 @@ import * as m from '../../../../modules.js';
             case 'dwarf-axeman':
               return {
                 epigraph:
-                  'For underground dwarves, axes are gladiator weapons. There, those of little renown fight each other with battle axes, whereas veterans, who usually represent a noble House, wield pollaxes.'
+                  'For underground dwarves, axes are gladiator weapons. There, those of little renown fight each other with battle axes, whereas veterans, who usually represent a noble House, wield poleaxes.'
               };
             case 'dwarf-spearman':
               return {
@@ -660,11 +660,11 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Few are those who face a bardicher without adequate protection. Even fewer are those who live to risk it a second time.'
               };
-            case 'pollaxe':
+            case 'poleaxe':
               return {
-                title: 'Pollaxe',
+                title: 'Poleaxe',
                 epigraph:
-                  'Pollaxes are usually the polearms most prized by the nobility. Manuals teaching how to use them in duels are plentiful, and it is common for dueling champions to have been using them since childhood.'
+                  'Poleaxes are usually the polearms most prized by the nobility. Manuals teaching how to use them in duels are plentiful, and it is common for dueling champions to have been using them since childhood.'
               };
             case 'desolator':
               return {
@@ -704,7 +704,7 @@ import * as m from '../../../../modules.js';
                   'The greatest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen make attacks as the distance between the formation and the enemy decreases.',
                 effects:
                   'Owner gains 1 free attack per attack made by another being of yours in the same card slot via a pike\'s "thrust" maneuver. ' +
-                  'This attack: occurs after the one that triggered it; uses this weapon\'s "thrust" maneuver; targets an opponent\'s card chosen by you.\n\n' +
+                  'This attack: follows the one that triggered it; uses this weapon\'s "thrust" maneuver; targets an opponent\'s card chosen by you.\n\n' +
                   'If a single attack triggers more than 1 free attack via this effect, they occur in the order in which each committer occupied their current card slot, from first to last.'
               };
             case 'drill-spear':
@@ -876,7 +876,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In battles, horns are used to signal troops about the completion of a certain action or event.',
                 effects:
-                  `In combats, owner gains the "prepare" partial action, which, when finished, prepares your troops that would become prepared within ${ segmentsQuantity } after the one in which this action is finished.`
+                  `In combats, owner gains the "prepare" partial action, which, once finished, prepares your troops that would otherwise become prepared within ${ segmentsQuantity } following the one in which this action is finished.`
               };
             }
             case 'pavise':
@@ -961,7 +961,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
-                  'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning the receiver.',
+                  'Some gauntlets are magically ionized, in such a way that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning the receiver.',
                 effects:
                   `Owner\'s "unarmed" attacks gain a collateral shock damage of ${ damageQuantity } ${ damageQuantity == 1 ? 'point' : 'points' }.`
               };
@@ -988,7 +988,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The death of whoever wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to them.',
                 effects:
-                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying an unoccupied card slot in your field grid, chosen by you.\n\n' +
+                  'Reactivates owner in the pre-combat of the battle turn following the one on which they are withdrawn, while permanently projected and occupying an unoccupied card slot in your field grid, chosen by you.\n\n' +
                   'This implement has no effect if in the pre-combat in which it would occur there are no unoccupied card slots in your field grid.'
               };
             case 'orichalcum-pendant':
@@ -1125,7 +1125,7 @@ import * as m from '../../../../modules.js';
                   'After staring at it for a while, this mirror begins to reflect the living being that the bearer is thinking about. As the bearer watches this being, an emotional link is established between them.',
                 effects:
                   'In pre-combats, you choose 1 troop, to be the target of this implement\'s effect during the current turn.\n\n' +
-                  '"Enlivened", "unlivened", "emboldened", and "enraged" markers applied to owner or target are also applied to the other. The inactivation of one or the disuse of this implement does not affect the current conditions of the other, and, on its reuse, this implement has no longer any effect in the current turn.'
+                  '"Enlivened", "unlivened", "emboldened", and "enraged" markers applied to owner or target are also applied to the other. The inactivation of one or the disuse of this implement does not affect the current conditions of the other, and, on its reuse, this implement has no longer any effect on the current turn.'
               };
             case 'bell-of-rest':
               return {
@@ -1133,7 +1133,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The Bell of Rest emits a penetrating tinkle, which, sticking to the mind for hours, causes those who hear it an irresistible psychological fatigue, in which nothing is more desired than a nap.',
                 effects:
-                  'Starting in block 1 of combats in turns whose number\'s parity equals yours, owner gains the "end" full action, which prevents actions in progress and disables flow suspensions for the remainder of the current combat.'
+                  'Starting on block 1 of combats on turns whose number\'s parity equals yours, owner gains the "end" full action, which prevents actions in progress and disables flow suspensions for the remainder of the current combat.'
               };
             case 'anvil-of-souls':
               return {
@@ -1239,7 +1239,7 @@ import * as m from '../../../../modules.js';
                   'Anything woven by magic can be torn apart if a force as potent as that which splices the threads is applied.',
                 effects:
                   'Target must be a [persistent/permanent] spell in use.\n\n' +
-                  'Withdraws target. You can spend 1 incontestable fate point to have target be ended instead.\n\n' +
+                  'Disuses target. If that does not remove target, you can then spend 1 contestable fate point to withdraw target.\n\n' +
                   'This spell\'s minimum mana cost is equal to target\'s current potency.'
               };
             case 'freeze':
@@ -1250,7 +1250,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a [persistent/permanent] spell in use.\n\n' +
                   'Disables target\'s effects, but prevents its current potency from being reduced by its persistence cost, if any.\n\n' +
-                  'This spell can persist for up to 2 turns, and its minimum mana cost is equal to 1/3 of target\'s current potency.'
+                  'This spell persists for only 1 turn, and its minimum mana cost is equal to half target\'s current potency.'
               };
             case 'suppress':
               return {
@@ -1259,7 +1259,7 @@ import * as m from '../../../../modules.js';
                   'The most harmless spell of the enemy is the one that is never used.',
                 effects:
                   'Target must be occupied with "channel", whose targeted spell must have mana assigned to it.\n\n' +
-                  'Prevents target\'s action and withdraws – or ends, if you spend 1 contestable fate point – the spell targeted by that action.\n\n' +
+                  'Prevents target\'s action and withdraws – or ends, if you spend 1 incontestable fate point – the spell targeted by that action.\n\n' +
                   'This spell\'s minimum mana cost is equal to half the predicted potency of the spell being channeled by target.'
               };
             case 'consume':
@@ -1615,7 +1615,7 @@ import * as m from '../../../../modules.js';
                   'The wind itself marches with us toward battle, and propels our troops and arrows to victory.',
                 effects:
                   'During this spell\'s use: the range of your troops\' "shoot" attacks increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
-                  'This spell clashes with any spell of the same title, and withdraws the opponent\'s "Miasma" cards in use as soon as their current potency is equal to or less than this spell\'s usage cost.'
+                  'This spell clashes with any spell of the same title, and disuses the opponent\'s "Miasma" cards in use as soon as their current potency is equal to or less than this spell\'s usage cost.'
               };
             case 'flaming-darts':
               return {
@@ -1821,7 +1821,7 @@ import * as m from '../../../../modules.js';
               };
             case 'nature-call':
               return {
-                title: 'Nature Call',
+                title: 'Nature\'s Call',
                 epigraph:
                   'The sanctuary was enchanted to be guarded by wolves from its forest. Those who make a pilgrimage there find a settled pack, which, however, is only hostile to thieves, vandals, hunters, and the like.',
                 effects:
@@ -2182,7 +2182,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Stubborn Tactics',
             description:
-              'In redeployments, ogres can only commit actions in turns whose number\'s parity equals their player\'s.'
+              'In redeployments, ogres can only commit actions on turns whose number\'s parity equals their player\'s.'
           };
       }
     }

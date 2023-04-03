@@ -4,7 +4,7 @@
         <key>fileFormatVersion</key>
         <int>6</int>
         <key>texturePackerVersion</key>
-        <string>7.0.1</string>
+        <string>7.0.2</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -194,6 +194,18 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-elite-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-elite-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-elite-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-regular-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-regular-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-regular-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-rookie-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-rookie-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-rookie-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-veteran-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-veteran-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-veteran-swordsman.png</key>
             <key type="filename">../images/source/cards/ogres/commander-gamomba.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-adept-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-disciple-wizard.png</key>
@@ -211,6 +223,22 @@
             <key type="filename">../images/source/cards/ogres/ogre-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-slingman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-elite-axeman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-elite-bowman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-elite-spearman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-regular-axeman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-regular-bowman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-regular-spearman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-rookie-axeman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-rookie-bowman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-rookie-spearman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-veteran-axeman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-veteran-bowman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-veteran-spearman.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0,0</point_f>
@@ -275,7 +303,36 @@
             <key>4</key>
             <struct type="SpriteSheet">
                 <key>files</key>
-                <array/>
+                <array>
+                    <filename>../images/source/cards/elves/elf-elite-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-elite-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-regular-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-regular-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-rookie-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-rookie-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-veteran-swordsman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-bowman.png</filename>
+                    <filename>../images/source/cards/elves/elf-elite-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-regular-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-veteran-slingman.png</filename>
+                </array>
             </struct>
         </map>
         <key>ignoreFileList</key>

@@ -56,7 +56,7 @@ export const HumanAxeman = function ( config = {} ) {
       // Equipamentos
 
       /// Acha
-      this.equip( new m.WeaponPollaxe() );
+      this.equip( new m.WeaponPoleaxe() );
 
       /// Jaquetão
       this.equip( new m.GarmentGambeson() );
@@ -73,7 +73,7 @@ export const HumanAxeman = function ( config = {} ) {
       // Equipamentos
 
       /// Acha
-      this.equip( new m.WeaponPollaxe() );
+      this.equip( new m.WeaponPoleaxe() );
 
       /// Brigantina
       this.equip( new m.GarmentBrigandine() );
@@ -93,7 +93,7 @@ export const HumanAxeman = function ( config = {} ) {
       // Equipamentos
 
       /// Acha
-      this.equip( new m.WeaponPollaxe() );
+      this.equip( new m.WeaponPoleaxe() );
 
       /// Armadura de Placas
       this.equip( new m.GarmentPlateArmor() );
@@ -116,7 +116,7 @@ export const HumanAxeman = function ( config = {} ) {
       // Equipamentos
 
       /// Acha
-      this.equip( new m.WeaponPollaxe( { grade: 'masterpiece' } ) );
+      this.equip( new m.WeaponPoleaxe( { grade: 'masterpiece' } ) );
 
       /// Besta
       this.equip( new m.WeaponDefaultCrossbow() );

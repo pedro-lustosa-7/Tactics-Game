@@ -9,7 +9,7 @@ export const ConditionEnraged = function ( config = {} ) {
   ConditionEnraged.init( this );
 
   // Superconstrutor
-  m.GradualCondition.call( this, config );
+  m.GradedCondition.call( this, config );
 
   // Eventos
 
@@ -22,7 +22,7 @@ defineProperties: {
   // Iniciação de propriedades
   ConditionEnraged.init = function ( condition ) {
     // Chama 'init' ascendente
-    m.GradualCondition.init( condition );
+    m.GradedCondition.init( condition );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( condition instanceof ConditionEnraged );
@@ -79,7 +79,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-ConditionEnraged.prototype = Object.create( m.GradualCondition.prototype, {
+ConditionEnraged.prototype = Object.create( m.GradedCondition.prototype, {
   // Construtor
   constructor: { value: ConditionEnraged }
 } );

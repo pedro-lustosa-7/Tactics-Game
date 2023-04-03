@@ -16,6 +16,21 @@ defineProperties: {
     } ],
     // Artistas
     artists: [ {
+      name: 'Bryan F. Rosado',
+      cardImages: [
+        'orc-rookie-maceman', 'orc-regular-maceman', 'orc-veteran-maceman', 'orc-elite-maceman',
+        'orc-rookie-axeman', 'orc-regular-axeman', 'orc-veteran-axeman', 'orc-elite-axeman',
+        'orc-rookie-spearman', 'orc-regular-spearman', 'orc-veteran-spearman', 'orc-elite-spearman',
+        'orc-rookie-bowman', 'orc-regular-bowman', 'orc-veteran-bowman', 'orc-elite-bowman'
+      ]
+    }, {
+      name: 'Diego Cunha',
+      cardImages: [
+        'elf-rookie-swordsman', 'elf-regular-swordsman', 'elf-veteran-swordsman', 'elf-elite-swordsman',
+        'elf-rookie-spearman', 'elf-regular-spearman', 'elf-veteran-spearman', 'elf-elite-spearman',
+        'elf-rookie-slingman', 'elf-regular-slingman', 'elf-veteran-slingman', 'elf-elite-slingman'
+      ]
+    }, {
       name: 'Júlio Rocha',
       cardImages: [
         'dwarf-rookie-maceman', 'dwarf-regular-maceman', 'dwarf-veteran-maceman', 'dwarf-elite-maceman',

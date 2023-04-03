@@ -468,13 +468,13 @@ defineProperties: {
           // Identificadores
           let hoverText = '',
               binaryConditions = sourceCard.conditions.filter( condition => condition instanceof m.BinaryCondition ),
-              gradualConditions = sourceCard.conditions.filter( condition => condition instanceof m.GradualCondition );
+              gradedConditions = sourceCard.conditions.filter( condition => condition instanceof m.GradedCondition );
 
           // Adiciona cabeçalho do texto suspenso
           hoverText += frameTexts.conditions + ':\n';
 
           // Itera por grupo de condições
-          for( let conditionsSet of [ binaryConditions, gradualConditions ] ) {
+          for( let conditionsSet of [ binaryConditions, gradedConditions ] ) {
             // Alfabeta grupo de condições
             conditionsSet.sort( ( a, b ) =>
               m.languages.keywords.getCondition( a.name ).localeCompare( m.languages.keywords.getCondition( b.name ), m.languages.current )

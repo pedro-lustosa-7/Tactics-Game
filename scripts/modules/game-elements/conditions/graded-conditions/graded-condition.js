@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GradualCondition = function ( config = {} ) {
+export const GradedCondition = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( this.maxMarkers ) && this.maxMarkers >= 1 && this.maxMarkers <= 10 );
 
@@ -15,12 +15,12 @@ export const GradualCondition = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  GradualCondition.init = function ( condition ) {
+  GradedCondition.init = function ( condition ) {
     // Chama 'init' ascendente
     m.GameCondition.init( condition );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( condition instanceof GradualCondition );
+    if( m.app.isInDevelopment ) m.oAssert( condition instanceof GradedCondition );
 
     // Atribuição de propriedades iniciais
 
@@ -92,7 +92,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-GradualCondition.prototype = Object.create( m.GameCondition.prototype, {
+GradedCondition.prototype = Object.create( m.GameCondition.prototype, {
   // Construtor
-  constructor: { value: GradualCondition }
+  constructor: { value: GradedCondition }
 } );

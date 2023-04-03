@@ -9,7 +9,7 @@ export const ConditionEmboldened = function ( config = {} ) {
   ConditionEmboldened.init( this );
 
   // Superconstrutor
-  m.GradualCondition.call( this, config );
+  m.GradedCondition.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -17,7 +17,7 @@ defineProperties: {
   // Iniciação de propriedades
   ConditionEmboldened.init = function ( condition ) {
     // Chama 'init' ascendente
-    m.GradualCondition.init( condition );
+    m.GradedCondition.init( condition );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( condition instanceof ConditionEmboldened );
@@ -67,7 +67,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-ConditionEmboldened.prototype = Object.create( m.GradualCondition.prototype, {
+ConditionEmboldened.prototype = Object.create( m.GradedCondition.prototype, {
   // Construtor
   constructor: { value: ConditionEmboldened }
 } );

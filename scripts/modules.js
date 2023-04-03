@@ -301,7 +301,7 @@ export { WeaponAxe } from './modules/game-elements/cards/items/weapons/axes/weap
 //////// Mundanos
 export { WeaponBattleAxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-battle-axe.js';
 export { WeaponBardiche } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-bardiche.js';
-export { WeaponPollaxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-pollaxe.js';
+export { WeaponPoleaxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-poleaxe.js';
 
 //////// Relíquias
 export { WeaponDesolator } from './modules/game-elements/cards/items/weapons/axes/relics/weapon-desolator.js';
@@ -653,10 +653,10 @@ export { ConditionIncapacitated } from './modules/game-elements/conditions/binar
 export { ConditionStunned } from './modules/game-elements/conditions/binary-conditions/instances/condition-stunned.js';
 
 ///// Condições Graduais
-export { GradualCondition } from './modules/game-elements/conditions/gradual-conditions/gradual-condition.js';
-export { ConditionIgnited } from './modules/game-elements/conditions/gradual-conditions/instances/condition-ignited.js';
-export { ConditionEmboldened } from './modules/game-elements/conditions/gradual-conditions/instances/condition-emboldened.js';
-export { ConditionEnraged } from './modules/game-elements/conditions/gradual-conditions/instances/condition-enraged.js';
+export { GradedCondition } from './modules/game-elements/conditions/graded-conditions/graded-condition.js';
+export { ConditionIgnited } from './modules/game-elements/conditions/graded-conditions/instances/condition-ignited.js';
+export { ConditionEmboldened } from './modules/game-elements/conditions/graded-conditions/instances/condition-emboldened.js';
+export { ConditionEnraged } from './modules/game-elements/conditions/graded-conditions/instances/condition-enraged.js';
 
 //// Misturas
 

@@ -44,7 +44,7 @@ Armas:
     Mundanos:
       Machado de Guerra                   ( Battle Axe )
       Bardiche                            ( Bardiche )
-      Acha                                ( Pollaxe )
+      Acha                                ( Poleaxe )
     Mágicos:
       Desoladora                          ( Desolator )
   Lanças:                               ( Spears )

@@ -402,8 +402,8 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para seção de alvo
         frameData.target =
           !sourceComponent.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
-            `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
-              `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
+            `Pertencido a ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
+              `Pertencido a ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
               `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
             );
       }
@@ -415,7 +415,7 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para seção de alvo
         frameData.target = (
-          ( sourceOwner ? `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : '' ) +
+          ( sourceOwner ? `Pertencido a ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : '' ) +
           ( sourceAttacher && sourceAttacher instanceof m.Card ?
               `\nVinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
             sourceAttacher && sourceAttacher instanceof m.CardSlot ?

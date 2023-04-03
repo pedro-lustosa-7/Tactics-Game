@@ -660,7 +660,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Poucos são os que enfrentam um bardicheiro desprovidos de proteção adequada. Ainda menos são os que vivem para arriscar uma segunda vez.'
               };
-            case 'pollaxe':
+            case 'poleaxe':
               return {
                 title: 'Acha',
                 epigraph:
@@ -876,7 +876,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
                 effects:
-                  `Em combates, dono ganha ação parcial "preparar", que, quando concluída, prepara tropas tuas que se tornariam preparadas em até ${ segmentsQuantity } após ao de conclusão dessa ação.`
+                  `Em combates, dono ganha ação parcial "preparar", que, quando concluída, prepara tropas tuas que do contrário se tornariam preparadas em até ${ segmentsQuantity } após ao de conclusão dessa ação.`
               };
             }
             case 'pavise':
@@ -1238,7 +1238,7 @@ import * as m from '../../../../modules.js';
                   'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que emenda os fios.',
                 effects:
                   'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
-                  'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, em vez disso, alvo seja findado.\n\n' +
+                  'Desusa alvo. Se isso não remover alvo, podes então gastar 1 ponto de destino contestável para o afastar.\n\n' +
                   'O custo de mana mínimo desta magia é igual à potência atual de alvo.'
               };
             case 'freeze':
@@ -1249,7 +1249,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
                   'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
-                  'Esta magia pode persistir por até 2 turnos, e seu custo de mana mínimo é igual a 1/3 da potência atual de alvo.'
+                  'Esta magia persiste por apenas 1 turno, e seu custo de mana mínimo é igual à metade da potência atual de alvo.'
               };
             case 'suppress':
               return {
@@ -1258,7 +1258,7 @@ import * as m from '../../../../modules.js';
                   'A magia do inimigo mais inócua é aquela que nunca é usada.',
                 effects:
                   'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
-                  'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
+                  'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino incontestável – a magia mirada por essa ação.\n\n' +
                   'O custo de mana mínimo desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.'
               };
             case 'consume':
@@ -1614,7 +1614,7 @@ import * as m from '../../../../modules.js';
                   'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.',
                 effects:
                   'Durante o uso desta magia: o alcance dos ataques "disparar" de tuas tropas aumenta em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
-                  'Esta magia disputa com qualquer magia de mesmo título, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.'
+                  'Esta magia disputa com qualquer magia de mesmo título, e desusa cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.'
               };
             case 'flaming-darts':
               return {
@@ -1820,7 +1820,7 @@ import * as m from '../../../../modules.js';
               };
             case 'nature-call':
               return {
-                title: 'Chamado Silvestre',
+                title: 'Chamado da Natureza',
                 epigraph:
                   'O santuário foi encantado para ser guardado por lobos de sua floresta. Quem peregrina até lá encontra uma alcateia assentada, que, porém, apenas é hostil a ladrões, vândalos, caçadores e afins.',
                 effects:

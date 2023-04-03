@@ -311,6 +311,7 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:3acb5288a759c9858f66c369902aa69c:ea726de7d446af9e7013284be7a1562f:cf85ad6e68899502ac746391a7b92a61$"
+	"related_multi_packs": [ "sprite-sheet-4.json" ],
+	"smartupdate": "$TexturePacker:SmartUpdate:a2b39d29d547403407dac377c3aafd54:7d9dc0fba151c49f17259d344f911969:45e244bc9db246496b1bba8db95340a2$"
 }
 }

@@ -122,14 +122,14 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
     Cosmoenergia        ( Cosmoenergy )
     Usurpação Corporal  ( Body Takeover )
 
-    Chamado Silvestre   ( Nature Call )
+    Chamado da Natureza ( Nature's Call )
     Apelo Celestial     ( Celestial Appeal )
     Evocação Abissal    ( Abyssal Evocation )
     Comunhão Macabra    ( Macabre Communion )
     Animação Pirótica   ( Pyrotic Animation )
 
   Outros:
-    1. Todo vothe com vontade base de no mínimo 2 tem acesso à ação "convocar".
+    1. Todo vothe tem acesso à ação "convocar".
 
 ---------------------------------------------------------------------------------------------------
 

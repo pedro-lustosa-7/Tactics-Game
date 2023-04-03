@@ -4,9 +4,9 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponPollaxe = function ( config = {} ) {
+export const WeaponPoleaxe = function ( config = {} ) {
   // Iniciação de propriedades
-  WeaponPollaxe.init( this );
+  WeaponPoleaxe.init( this );
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
@@ -18,7 +18,7 @@ export const WeaponPollaxe = function ( config = {} ) {
   // Configurações pré-superconstrutor
 
   /// Atribuição do nome
-  this.name = `${grade}-${size}-pollaxe`;
+  this.name = `${grade}-${size}-poleaxe`;
 
   /// Atribuição do tamanho
   typeset.size = size;
@@ -33,12 +33,12 @@ export const WeaponPollaxe = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponPollaxe.init = function ( weapon ) {
+  WeaponPoleaxe.init = function ( weapon ) {
     // Chama 'init' ascendente
     m.WeaponAxe.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponPollaxe );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponPoleaxe );
 
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
@@ -93,11 +93,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  WeaponPollaxe.gridOrder = m.data.cards.items.push( WeaponPollaxe ) + ( m.data.cards.items.length - 1 ) * 5;
+  WeaponPoleaxe.gridOrder = m.data.cards.items.push( WeaponPoleaxe ) + ( m.data.cards.items.length - 1 ) * 5;
 }
 
 /// Propriedades do protótipo
-WeaponPollaxe.prototype = Object.create( m.WeaponAxe.prototype, {
+WeaponPoleaxe.prototype = Object.create( m.WeaponAxe.prototype, {
   // Construtor
-  constructor: { value: WeaponPollaxe }
+  constructor: { value: WeaponPoleaxe }
 } );
