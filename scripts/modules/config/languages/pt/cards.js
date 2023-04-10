@@ -634,9 +634,9 @@ import * as m from '../../../../modules.js';
               };
             case 'longsword':
               return {
-                title: 'Montante',
+                title: 'Espada Larga',
                 epigraph:
-                  'Devido a seu tamanho, o uso de montantes para a defesa cotidiana é impraticável. A fim de que sejam desembainhados de forma rápida, combatentes tipicamente os carregam apoiados a seus ombros.'
+                  'Devido a seu tamanho, o uso de espadas largas para a defesa cotidiana é impraticável. A fim de que sejam desembainhadas de forma rápida, combatentes tipicamente as carregam apoiadas a seus ombros.'
               };
             case 'radiance':
               return {

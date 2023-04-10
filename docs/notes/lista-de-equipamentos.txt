@@ -37,7 +37,7 @@ Armas:
       Gládio                              ( Gladius )
       Alfange                             ( Falchion )
       Espada Bastarda                     ( Bastard Sword )
-      Montante                            ( Longsword )
+      Espada Larga                        ( Longsword )
     Mágicas:
     Machados:                             ( Axes )
       Resplendor                          ( Radiance )

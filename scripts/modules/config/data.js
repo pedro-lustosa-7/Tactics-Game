@@ -16,12 +16,19 @@ defineProperties: {
     } ],
     // Artistas
     artists: [ {
+      name: 'Rael Dionisio',
+      cardImages: [
+        'human-rookie-maceman', 'human-regular-maceman', 'human-veteran-maceman', 'human-elite-maceman'
+      ]
+    }, {
       name: 'Bryan F. Rosado',
       cardImages: [
         'orc-rookie-maceman', 'orc-regular-maceman', 'orc-veteran-maceman', 'orc-elite-maceman',
         'orc-rookie-axeman', 'orc-regular-axeman', 'orc-veteran-axeman', 'orc-elite-axeman',
         'orc-rookie-spearman', 'orc-regular-spearman', 'orc-veteran-spearman', 'orc-elite-spearman',
-        'orc-rookie-bowman', 'orc-regular-bowman', 'orc-veteran-bowman', 'orc-elite-bowman'
+        'orc-rookie-bowman', 'orc-regular-bowman', 'orc-veteran-bowman', 'orc-elite-bowman',
+        'orc-novice-sorcerer', 'orc-disciple-sorcerer', 'orc-adept-sorcerer', 'orc-master-sorcerer',
+        'orc-novice-warlock', 'orc-disciple-warlock', 'orc-adept-warlock', 'orc-master-warlock'
       ]
     }, {
       name: 'Diego Cunha',

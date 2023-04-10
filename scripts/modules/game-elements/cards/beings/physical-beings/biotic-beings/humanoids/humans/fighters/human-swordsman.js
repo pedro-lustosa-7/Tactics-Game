@@ -55,7 +55,7 @@ export const HumanSwordsman = function ( config = {} ) {
 
       // Equipamentos
 
-      /// Montante
+      /// Espada Larga
       this.equip( new m.WeaponLongsword() );
 
       /// Jaquetão
@@ -72,7 +72,7 @@ export const HumanSwordsman = function ( config = {} ) {
 
       // Equipamentos
 
-      /// Montante
+      /// Espada Larga
       this.equip( new m.WeaponLongsword() );
 
       /// Cota de Malhas
@@ -95,7 +95,7 @@ export const HumanSwordsman = function ( config = {} ) {
 
       // Equipamentos
 
-      /// Montante
+      /// Espada Larga
       this.equip( new m.WeaponLongsword() );
 
       /// Maça Flangeada
@@ -121,7 +121,7 @@ export const HumanSwordsman = function ( config = {} ) {
 
       // Equipamentos
 
-      /// Montante
+      /// Espada Larga
       this.equip( new m.WeaponLongsword( { grade: 'masterpiece' } ) );
 
       /// Maça Flangeada

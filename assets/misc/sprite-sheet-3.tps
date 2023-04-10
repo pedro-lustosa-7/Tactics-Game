@@ -206,6 +206,10 @@
             <key type="filename">../images/source/cards/elves/elf-veteran-slingman.png</key>
             <key type="filename">../images/source/cards/elves/elf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/elves/elf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/humans/human-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/ogres/commander-gamomba.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-adept-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-disciple-wizard.png</key>
@@ -223,10 +227,18 @@
             <key type="filename">../images/source/cards/ogres/ogre-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-slingman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-adept-sorcerer.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-adept-warlock.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-disciple-sorcerer.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-disciple-warlock.png</key>
             <key type="filename">../images/source/cards/orcs/orc-elite-axeman.png</key>
             <key type="filename">../images/source/cards/orcs/orc-elite-bowman.png</key>
             <key type="filename">../images/source/cards/orcs/orc-elite-maceman.png</key>
             <key type="filename">../images/source/cards/orcs/orc-elite-spearman.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-master-sorcerer.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-master-warlock.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-novice-sorcerer.png</key>
+            <key type="filename">../images/source/cards/orcs/orc-novice-warlock.png</key>
             <key type="filename">../images/source/cards/orcs/orc-regular-axeman.png</key>
             <key type="filename">../images/source/cards/orcs/orc-regular-bowman.png</key>
             <key type="filename">../images/source/cards/orcs/orc-regular-maceman.png</key>
@@ -332,6 +344,24 @@
                     <filename>../images/source/cards/elves/elf-regular-slingman.png</filename>
                     <filename>../images/source/cards/elves/elf-rookie-slingman.png</filename>
                     <filename>../images/source/cards/elves/elf-veteran-slingman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-adept-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-disciple-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-master-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-novice-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-adept-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-disciple-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-master-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-novice-warlock.png</filename>
+                </array>
+            </struct>
+            <key>5</key>
+            <struct type="SpriteSheet">
+                <key>files</key>
+                <array>
+                    <filename>../images/source/cards/humans/human-elite-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-maceman.png</filename>
                 </array>
             </struct>
         </map>

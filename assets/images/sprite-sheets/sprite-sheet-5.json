@@ -1,0 +1,45 @@
+{"frames": {
+
+"human-elite-maceman":
+{
+	"frame": {"x":308,"y":308,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-regular-maceman":
+{
+	"frame": {"x":308,"y":4,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-rookie-maceman":
+{
+	"frame": {"x":4,"y":428,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-veteran-maceman":
+{
+	"frame": {"x":4,"y":4,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.1",
+	"image": "sprite-sheet-5.webp",
+	"format": "RGBA8888",
+	"size": {"w":1024,"h":1024},
+	"scale": "1",
+	"related_multi_packs": [ "sprite-sheet-3.json", "sprite-sheet-4.json" ],
+	"smartupdate": "$TexturePacker:SmartUpdate:3fd89ec987bcdd4684084f55a089242a:25d31876258d4a6915d58b4faf160be4:cb24789e41c6baa9b6bf5718f49f9e1d$"
+}
+}

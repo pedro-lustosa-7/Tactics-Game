@@ -7,10 +7,10 @@ Humanos
     3. Maça Flangeada + Rodela + Brigantina
     4. Maça Flangeada Obra-Prima + Rodela + Brigantina
   Espadeiros
-    1. Montante + Jaquetão
-    2. Montante + Cota de Malhas + Jaquetão
-    3. Montante + Maça Flangeada + Armadura de Placas + Jaquetão
-    4. Montante Obra-Prima + Maça Flangeada + Armadura de Placas + Jaquetão
+    1. Espada Larga + Jaquetão
+    2. Espada Larga + Cota de Malhas + Jaquetão
+    3. Espada Larga + Maça Flangeada + Armadura de Placas + Jaquetão
+    4. Espada Larga Obra-Prima + Maça Flangeada + Armadura de Placas + Jaquetão
   Machadeiros
     1. Acha + Jaquetão
     2. Acha + Brigantina + Jaquetão
@@ -239,10 +239,10 @@ Claveiros
 
 Espadeiros
   Humanos
-    1. Montante + Jaquetão
-    2. Montante + Cota de Malhas + Jaquetão
-    3. Montante + Maça Flangeada + Armadura de Placas + Jaquetão
-    4. Montante Obra-Prima + Maça Flangeada + Armadura de Placas + Jaquetão
+    1. Espada Larga + Jaquetão
+    2. Espada Larga + Cota de Malhas + Jaquetão
+    3. Espada Larga + Maça Flangeada + Armadura de Placas + Jaquetão
+    4. Espada Larga Obra-Prima + Maça Flangeada + Armadura de Placas + Jaquetão
   Elfos
     1. Gládio + Alfange
     2. Gládio + Alfange + Jaquetão
