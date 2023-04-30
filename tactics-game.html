@@ -1,34 +1,11 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <!-- Metadados Gerais -->
+    <!-- Dados Gerais -->
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no'>
 
-    <script data-type='node'>
-      // Atribuição do idioma da página
-      document.documentElement.lang = sessionData.language;
-    </script>
-
     <title></title>
-
-    <script data-type='node'>
-      // Atribuição do título da página
-      ( function () {
-        // Identificadores
-        var titleTag = document.querySelector( 'title' );
-
-        // Definição do título
-        titleTag.textContent = ( function () {
-          switch( sessionData.language ) {
-            case 'pt':
-              return 'Tactics – Jogo';
-            default:
-              return 'Tactics – Game';
-          }
-        } )();
-      } )();
-    </script>
 
     <!-- Favicons -->
     <link rel='apple-touch-icon' href='/assets/images/icons/favicons/favicon-256.jpg' type='image/jpeg' sizes='256x256'>
@@ -66,5 +43,40 @@
     <div id='notice-bar'>
       <span class='text'></span>
     </div>
+
+    <script defer data-type='node'>
+      // Código da página a ser executado no servidor
+      ( async function () {
+        // Identificadores
+        var nodeScriptsFinished = new Event( 'nodeScriptsFinished' );
+
+        // Aguarda execução de todos os códigos do servidor
+        await Promise.all( [ assignLocationData() ] );
+
+        // Sinaliza que todos os códigos foram executados
+        return window.dispatchEvent( nodeScriptsFinished );
+
+        // Atribui dados de localização
+        async function assignLocationData() {
+          // Identificadores
+          var locationElements = {
+                pageTitle: document.querySelector( 'title' )
+              },
+              locationData = ( function () {
+                switch( sessionData.language ) {
+                  case 'pt': return {
+                    pageTitle: 'Tactics – Jogo'
+                  }
+                  default: return {
+                    pageTitle: 'Tactics – Game'
+                  }
+                }
+              } )();
+
+          // Atribui dados de localização ao respectivo elemento
+          for( let element in locationElements ) locationElements[ element ].innerHTML = locationData[ element ];
+        }
+      } )();
+    </script>
   </body>
 </html>
