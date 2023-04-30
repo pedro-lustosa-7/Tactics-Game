@@ -206,10 +206,22 @@
             <key type="filename">../images/source/cards/elves/elf-veteran-slingman.png</key>
             <key type="filename">../images/source/cards/elves/elf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/elves/elf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-elite-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-regular-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-rookie-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-veteran-crossbowman.png</key>
+            <key type="filename">../images/source/cards/humans/human-elite-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-elite-swordsman.png</key>
+            <key type="filename">../images/source/cards/humans/human-regular-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-regular-swordsman.png</key>
+            <key type="filename">../images/source/cards/humans/human-rookie-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-rookie-swordsman.png</key>
+            <key type="filename">../images/source/cards/humans/human-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-veteran-swordsman.png</key>
             <key type="filename">../images/source/cards/ogres/commander-gamomba.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-adept-wizard.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-disciple-wizard.png</key>
@@ -227,6 +239,7 @@
             <key type="filename">../images/source/cards/ogres/ogre-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/ogres/ogre-veteran-slingman.png</key>
+            <key type="filename">../images/source/cards/orcs/commander-ixohch.png</key>
             <key type="filename">../images/source/cards/orcs/orc-adept-sorcerer.png</key>
             <key type="filename">../images/source/cards/orcs/orc-adept-warlock.png</key>
             <key type="filename">../images/source/cards/orcs/orc-disciple-sorcerer.png</key>
@@ -352,6 +365,11 @@
                     <filename>../images/source/cards/orcs/orc-disciple-warlock.png</filename>
                     <filename>../images/source/cards/orcs/orc-master-warlock.png</filename>
                     <filename>../images/source/cards/orcs/orc-novice-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/commander-ixohch.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-elite-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-regular-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-rookie-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-veteran-crossbowman.png</filename>
                 </array>
             </struct>
             <key>5</key>
@@ -362,6 +380,14 @@
                     <filename>../images/source/cards/humans/human-regular-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-swordsman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-swordsman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-swordsman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-swordsman.png</filename>
                 </array>
             </struct>
         </map>

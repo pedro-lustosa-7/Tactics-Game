@@ -17,7 +17,7 @@ defineProperties: {
     let gameURIs = uri.game;
 
     // Diretório raiz
-    gameURIs.root = `${location.protocol}//${location.hostname}/game/`;
+    gameURIs.root = `${ location.protocol }//${ location.host }/game/`;
 
     // Diretório de fontes
     gameURIs.fonts = gameURIs.root + 'assets/fonts/bitmap/';

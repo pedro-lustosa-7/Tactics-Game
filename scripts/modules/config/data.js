@@ -18,7 +18,9 @@ defineProperties: {
     artists: [ {
       name: 'Rael Dionisio',
       cardImages: [
-        'human-rookie-maceman', 'human-regular-maceman', 'human-veteran-maceman', 'human-elite-maceman'
+        'human-rookie-maceman', 'human-regular-maceman', 'human-veteran-maceman', 'human-elite-maceman',
+        'human-rookie-axeman', 'human-regular-axeman', 'human-veteran-axeman', 'human-elite-axeman',
+        'human-rookie-swordsman', 'human-regular-swordsman', 'human-veteran-swordsman', 'human-elite-swordsman'
       ]
     }, {
       name: 'Bryan F. Rosado',
@@ -28,7 +30,8 @@ defineProperties: {
         'orc-rookie-spearman', 'orc-regular-spearman', 'orc-veteran-spearman', 'orc-elite-spearman',
         'orc-rookie-bowman', 'orc-regular-bowman', 'orc-veteran-bowman', 'orc-elite-bowman',
         'orc-novice-sorcerer', 'orc-disciple-sorcerer', 'orc-adept-sorcerer', 'orc-master-sorcerer',
-        'orc-novice-warlock', 'orc-disciple-warlock', 'orc-adept-warlock', 'orc-master-warlock'
+        'orc-novice-warlock', 'orc-disciple-warlock', 'orc-adept-warlock', 'orc-master-warlock',
+        'commander-ixohch'
       ]
     }, {
       name: 'Diego Cunha',
@@ -46,6 +49,11 @@ defineProperties: {
         'dwarf-rookie-spearman', 'dwarf-regular-spearman', 'dwarf-veteran-spearman', 'dwarf-elite-spearman',
         'dwarf-rookie-crossbowman', 'dwarf-regular-crossbowman', 'dwarf-veteran-crossbowman', 'dwarf-elite-crossbowman',
         'commander-the-magnate'
+      ]
+    }, {
+      name: 'Israel Botelho',
+      cardImages: [
+        'goblin-rookie-crossbowman', 'goblin-regular-crossbowman', 'goblin-veteran-crossbowman', 'goblin-elite-crossbowman'
       ]
     }, {
       name: 'Guilherme Menezes',

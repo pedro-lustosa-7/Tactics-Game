@@ -1,4 +1,4 @@
-// Adição de método 'kebadToCamel' a 'String.prototype'
+// Adição de método 'oKebadToCamel' a 'String.prototype'
 Object.defineProperty( String.prototype, 'oKebadToCamel', {
   // Converte uma string sob o caso 'kebad' para que use o caso 'camel'
   value: function () {
