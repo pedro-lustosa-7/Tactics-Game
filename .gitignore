@@ -3,3 +3,6 @@
 
 # Arquivo com módulos concatenados, para uso em produção
 /scripts/tactics-game-release.js
+
+# Arquivo de log de acessos ao site
+/users-log.txt

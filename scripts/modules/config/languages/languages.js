@@ -30,13 +30,18 @@ defineProperties: {
 
         // Identificadores
         var request = new XMLHttpRequest(),
-            requestData = new FormData();
+            requestData = {
+              language: language
+            };
 
         // Abre requisição
-        request.open( 'POST', '/config/actions/change-site-lang.php' );
+        request.open( 'PUT', `/actions/change-site-lang${ location.search }` );
 
-        // Atribui à requisição nova língua do jogo
-        requestData.set( 'lang', language );
+        // Especifica tipo do conteúdo da requisição como JSON
+        request.setRequestHeader( 'content-type', 'application/json' );
+
+        // Especifica que requisição deve ser autenticada
+        request.setRequestHeader( 'requires-auth', '1' );
 
         // Notifica usuário caso um erro tenha ocorrido na requisição
         request.addEventListener( 'error', () => m.noticeBar.show(
@@ -47,7 +52,7 @@ defineProperties: {
         request.addEventListener( 'load', () => location.reload() );
 
         // Envia requisição
-        request.send( requestData );
+        request.send( JSON.stringify( requestData ) );
 
         // Indica que língua será alterada
         return true;

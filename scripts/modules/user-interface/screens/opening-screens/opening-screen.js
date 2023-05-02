@@ -73,7 +73,7 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.manual,
           // Ação ao se clicar
-          action: () => window.open( '/manual/', 'tactics-manual' )
+          action: () => window.open( `/manual/${ location.search }`, 'tactics-manual' )
         },
         // Vídeos
         videos: {
