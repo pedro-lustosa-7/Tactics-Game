@@ -348,7 +348,7 @@ defineProperties: {
             deckJson = this.main.toJSON();
 
         // Abre requisição
-        request.open( 'PUT', `/actions/save-deck${ location.search }` );
+        request.open( 'PUT', `/actions/${ deckBuildingScreen.isToEdit ? 'update' : 'save' }-deck${ location.search }` );
 
         // Especifica tipo do conteúdo da requisição como JSON
         request.setRequestHeader( 'content-type', 'application/json' );
