@@ -48,7 +48,8 @@
       // Código da página a ser executado no servidor
       ( async function () {
         // Identificadores
-        var nodeScriptsFinished = new Event( 'nodeScriptsFinished' );
+        var { sessionLanguage } = node,
+            nodeScriptsFinished = new Event( 'nodeScriptsFinished' );
 
         // Aguarda execução de todos os códigos do servidor
         await Promise.all( [ assignLocationData() ] );
@@ -63,7 +64,7 @@
                 pageTitle: document.querySelector( 'title' )
               },
               locationData = ( function () {
-                switch( sessionData.language ) {
+                switch( sessionLanguage ) {
                   case 'pt': return {
                     pageTitle: 'Tactics – Jogo'
                   }

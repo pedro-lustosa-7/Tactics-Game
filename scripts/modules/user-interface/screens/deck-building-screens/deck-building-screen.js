@@ -341,6 +341,31 @@ defineProperties: {
         this.main.modifiedDate = new Date().toISOString();
       }
 
+      // Salva conjunto de baralhos no servidor, ou o atualiza
+      saveDeckInServer: {
+        // Identificadores
+        let request = new XMLHttpRequest(),
+            deckJson = this.main.toJSON();
+
+        // Abre requisição
+        request.open( 'PUT', `/actions/save-deck${ location.search }` );
+
+        // Especifica tipo do conteúdo da requisição como JSON
+        request.setRequestHeader( 'content-type', 'application/json' );
+
+        // Após conclusão da requisição, continua operação
+        request.addEventListener( 'loadend', () => decks.saveDecksSetExecution.next() );
+
+        // Altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
+        [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ 'wait', 'none' ];
+
+        // Envia requisição
+        yield request.send( deckJson );
+
+        // Restaura aparência do cursor, e reabilita eventos de clique
+        [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ '', '' ];
+      }
+
       // Emite aviso informando que conjunto de baralhos foi salvo
       return new m.AlertModal( {
         text: m.languages.notices.getModalText( 'deck-set-saved', { isDeckSet: this.main.sideDeck?.cards.length, isNewDeck: !deckBuildingScreen.isToEdit } ),

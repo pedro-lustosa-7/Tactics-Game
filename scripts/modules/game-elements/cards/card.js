@@ -477,6 +477,77 @@ defineProperties: {
     // Para comandantes, caso existam restrições especiais, atribui sua descrição
     if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
   }
+
+  // Reproduz uma carta, através de seus dados de registro
+  Card.load = function ( cardData = {} ) {
+    // Identificadores pré-validação
+    var { constructor, type } = cardData,
+        cardConstructors = m.data.cards;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( cardData.constructor == Object );
+      m.oAssert( constructor && typeof constructor == 'string' );
+      m.oAssert( [ 'commander', 'humanoid', 'item', 'spell' ].includes( type ) );
+    }
+
+    // Reproduz carta em função de seu tipo
+    switch( type ) {
+      case 'commander':
+        return loadCommander();
+      case 'humanoid':
+        return loadHumanoid();
+      case 'item':
+        return loadItem();
+      case 'spell':
+        return loadSpell();
+    }
+
+    // Reproduz um comandante
+    function loadCommander() {
+      // Identificadores
+      var targetConstructor = cardConstructors.commanders.find( constructor => constructor.name == constructor );
+
+      // Retorna comandante apontado
+      return new targetConstructor();
+    }
+
+    // Reproduz um humanoide
+    function loadHumanoid() {
+      // Identificadores
+      var targetConstructor = cardConstructors.creatures.find( constructor => constructor.name == constructor ),
+          config = {};
+
+      // Se existente, atribui nível do humanoide para as configurações de geração
+      if( 'level' in cardData ) config.level = cardData.level;
+
+      // Retorna humanoide apontado
+      return new targetConstructor( config );
+    }
+
+    // Reproduz um equipamento
+    function loadItem() {
+      // Identificadores
+      var targetConstructor = cardConstructors.items.find( constructor => constructor.name == constructor ),
+          config = {};
+
+      // Quando existentes, atribui propriedades configuráveis do equipamento
+      for( let key of [ 'size', 'grade' ] )
+        if( key in cardData ) config[ key ] = cardData[ key ];
+
+      // Retorna equipamento apontado
+      return new targetConstructor( config );
+    }
+
+    // Reproduz uma magia
+    function loadSpell() {
+      // Identificadores
+      var targetConstructor = cardConstructors.spells.find( constructor => constructor.name == constructor );
+
+      // Retorna comandante apontado
+      return new targetConstructor();
+    }
+  }
 }
 
 /// Propriedades do protótipo

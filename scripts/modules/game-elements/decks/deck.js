@@ -809,6 +809,49 @@ defineProperties: {
     // Indica que nomes foram atribuídos com sucesso
     return true;
   }
+
+  // Reproduz um baralho principal, através de seus dados de registro
+  Deck.load = function ( owner, deckData = {} ) {
+    // Identificadores pré-validação
+    var { name, displayName, cards, createdDate, modifiedDate, matches, sideDeck } = deckData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( owner instanceof m.GameUser );
+      m.oAssert( deckData.constructor == Object );
+      m.oAssert( Object.keys( deckData ).every( key => [
+        'name', 'displayName', 'cards', 'createdDate', 'modifiedDate', 'matches', 'sideDeck'
+      ].includes( key ) ) );
+      m.oAssert( [ name, displayName, createdDate, modifiedDate ].every( value => value && typeof value == 'string' ) );
+      m.oAssert( Array.isArray( cards ) );
+      m.oAssert( matches.constructor == Object );
+      m.oAssert( !sideDeck || sideDeck.constructor == Object );
+    }
+
+    // Identificadores pós-validação
+    var mainDeck = new m.MainDeck( { name: name, displayName: displayName, owner: owner } );
+
+    // Adiciona ao baralho principal suas cartas registradas
+    mainDeck.add( cards.map( card => m.Card.load( card ) ), true );
+
+    // Atribui ao baralho principal dados sobre partidas
+    Object.assign( mainDeck.matches, matches );
+
+    // Para caso haja um baralho coadjuvante
+    if( sideDeck ) {
+      // Gera baralho coadjuvante
+      new m.SideDeck( { name: sideDeck.name, mainDeck: mainDeck } );
+
+      // Adiciona ao baralho coadjuvante suas cartas registradas
+      mainDeck.sideDeck.add( sideDeck.cards.map( card => m.Card.load( card ) ), true );
+    }
+
+    // Atribui ao baralho principal datas de criação e de modificação
+    for( let key of [ 'createdDate', 'modifiedDate' ] ) mainDeck[ key ] = deckData[ key ];
+
+    // Retorna baralho criado
+    return mainDeck;
+  }
 }
 
 /// Propriedades do protótipo

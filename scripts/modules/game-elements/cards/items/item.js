@@ -160,10 +160,30 @@ defineProperties: {
         return new this.constructor( { size: this.content.typeset.size, grade: this.content.typeset.grade } );
 
       // Para equipamentos com tamanho
-      if( this.content.typeset.size ) return new this.constructor( { size: this.content.typeset.size } );
+      if( this.content.typeset.size )
+        return new this.constructor( { size: this.content.typeset.size } );
 
       // Para outros casos
       return new this.constructor();
+    }
+
+    /// Converte equipamento em um JSON
+    item.toJSON = function () {
+      // Identificadores
+      var dataObject = {
+        constructor: this.constructor.name, type: 'item'
+      };
+
+      // Para armas mundanas, inclui tamanho e categoria
+      if( this.content.typeset.equipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( this.content.typeset.grade ) )
+        Object.assign( dataObject, { size: this.content.typeset.size, grade: this.content.typeset.grade } )
+
+      // Para equipamentos com tamanho, inclui tamanho
+      else if( this.content.typeset.size )
+        Object.assign( dataObject, { size: this.content.typeset.size } );
+
+      // Retorna JSON do equipamento
+      return JSON.stringify( dataObject );
     }
 
     // Atribuição de propriedades de 'content.typeset'

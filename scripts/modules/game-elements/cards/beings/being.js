@@ -207,6 +207,28 @@ defineProperties: {
       throw new Error( 'Unpredicted being to copy.' );
     }
 
+    /// Converte ente em um JSON
+    being.toJSON = function () {
+      // Identificadores
+      var dataObject = {
+        constructor: this.constructor.name
+      };
+
+      // Para comandantes, inclui tipo de ente
+      if( this.content.stats.command )
+        Object.assign( dataObject, { type: 'commander' } )
+
+      // Para humanoides, inclui experiência e tipo de ente
+      else if( this instanceof m.Humanoid )
+        Object.assign( dataObject, { type: 'humanoid', level: this.content.typeset.experience.level } )
+
+      // Para outros casos, indica que método não suporta conversão de ente alvo
+      else throw new Error( 'Being not supported by "toJSON".' );
+
+      // Retorna JSON do ente
+      return JSON.stringify( dataObject );
+    }
+
     /// Previne eventuais ações de ente após ele sofrer dano
     being.preventActionsOnDamage = function ( eventData = {} ) {
       // Identificadores pré-validação
