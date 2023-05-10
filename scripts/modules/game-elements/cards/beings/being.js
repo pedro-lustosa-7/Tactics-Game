@@ -211,7 +211,7 @@ defineProperties: {
     being.toJSON = function () {
       // Identificadores
       var dataObject = {
-        constructor: this.constructor.name
+        constructorName: this.constructor.name
       };
 
       // Para comandantes, inclui tipo de ente

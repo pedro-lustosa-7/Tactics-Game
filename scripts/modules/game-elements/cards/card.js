@@ -481,13 +481,13 @@ defineProperties: {
   // Reproduz uma carta, através de seus dados de registro
   Card.load = function ( cardData = {} ) {
     // Identificadores pré-validação
-    var { constructor, type } = cardData,
+    var { constructorName, type } = cardData,
         cardConstructors = m.data.cards;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( cardData.constructor == Object );
-      m.oAssert( constructor && typeof constructor == 'string' );
+      m.oAssert( constructorName && typeof constructorName == 'string' );
       m.oAssert( [ 'commander', 'humanoid', 'item', 'spell' ].includes( type ) );
     }
 
@@ -506,7 +506,7 @@ defineProperties: {
     // Reproduz um comandante
     function loadCommander() {
       // Identificadores
-      var targetConstructor = cardConstructors.commanders.find( constructor => constructor.name == constructor );
+      var targetConstructor = cardConstructors.commanders.find( constructor => constructor.name == constructorName );
 
       // Retorna comandante apontado
       return new targetConstructor();
@@ -515,7 +515,7 @@ defineProperties: {
     // Reproduz um humanoide
     function loadHumanoid() {
       // Identificadores
-      var targetConstructor = cardConstructors.creatures.find( constructor => constructor.name == constructor ),
+      var targetConstructor = cardConstructors.creatures.find( constructor => constructor.name == constructorName ),
           config = {};
 
       // Se existente, atribui nível do humanoide para as configurações de geração
@@ -528,7 +528,7 @@ defineProperties: {
     // Reproduz um equipamento
     function loadItem() {
       // Identificadores
-      var targetConstructor = cardConstructors.items.find( constructor => constructor.name == constructor ),
+      var targetConstructor = cardConstructors.items.find( constructor => constructor.name == constructorName ),
           config = {};
 
       // Quando existentes, atribui propriedades configuráveis do equipamento
@@ -542,7 +542,7 @@ defineProperties: {
     // Reproduz uma magia
     function loadSpell() {
       // Identificadores
-      var targetConstructor = cardConstructors.spells.find( constructor => constructor.name == constructor );
+      var targetConstructor = cardConstructors.spells.find( constructor => constructor.name == constructorName );
 
       // Retorna comandante apontado
       return new targetConstructor();

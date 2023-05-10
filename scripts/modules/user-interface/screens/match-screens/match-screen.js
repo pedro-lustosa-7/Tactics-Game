@@ -659,7 +659,7 @@ Object.defineProperties( MatchScreen, {
       buildInfoBar: {
         // Identificadores
         let { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
-            { displayName: userName, image: userImage } = m.GameUser.current.account,
+            { displayName: userName, photo: userPhoto } = m.GameUser.current.account,
             textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
             [ barHeight, outerMarginX ] = [ 40, 50 ];
 
@@ -750,25 +750,25 @@ Object.defineProperties( MatchScreen, {
 
             // Conteúdo da subseção de dados da conta
             accountDataContent: {
-              // Geração da imagem do jogador
-              let playerImage = accountData.playerImage = accountData.addChild( new PIXI.Sprite.from( userImage ) );
+              // Geração da foto de perfil do jogador
+              let playerPhoto = accountData.playerPhoto = accountData.addChild( new PIXI.Sprite.from( userPhoto ) );
 
-              // Configurações da imagem
+              // Configurações da foto
 
               /// Redimensionamento
-              [ playerImage.width, playerImage.height ] =  [ barHeight, barHeight ];
+              [ playerPhoto.width, playerPhoto.height ] =  [ barHeight, barHeight ];
 
               /// Interatividade
-              playerImage.interactive = true;
+              playerPhoto.interactive = true;
 
               /// Texto suspenso
-              playerImage.hoverText = userName;
+              playerPhoto.hoverText = userName;
 
               /// Nome do texto suspenso
-              playerImage.hoverTextName = `info-bar-user-hover-text`;
+              playerPhoto.hoverTextName = `info-bar-user-hover-text`;
 
               /// Adiciona evento para exibição do texto suspenso
-              playerImage.addListener( 'mouseover', m.app.showHoverText );
+              playerPhoto.addListener( 'mouseover', m.app.showHoverText );
             }
 
             // Conteúdo da subseção de jogadas

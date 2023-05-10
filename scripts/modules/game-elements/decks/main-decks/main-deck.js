@@ -65,6 +65,9 @@ defineProperties: {
     /// Nome de exibição
     deck.displayName = '';
 
+    /// Indica se baralho é um pré-definido pelo jogo
+    deck.isStarter = false;
+
     /// Data de criação
     deck.createdDate = '';
 
@@ -120,7 +123,7 @@ defineProperties: {
       var dataObject = {};
 
       // Registra propriedades escalares do baralho principal
-      for( let key of [ 'name', 'displayName', 'createdDate', 'modifiedDate', 'matches' ] ) dataObject[ key ] = this[ key ];
+      for( let key of [ 'name', 'displayName', 'isStarter', 'createdDate', 'modifiedDate', 'matches' ] ) dataObject[ key ] = this[ key ];
 
       // Registra cartas do baralho principal
       dataObject.cards = this.cards.map( card => card.toJSON() );

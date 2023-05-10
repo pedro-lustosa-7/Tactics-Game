@@ -417,7 +417,7 @@ import * as m from '../../../../modules.js';
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'failed-request':
-        return 'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
+        return 'Um erro de rede ocorreu. Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
       case 'small-screen':
         return 'Este jogo requer uma tela de exibição de ao menos 1240 píxeis de largura e 620 píxeis de altura.';
       case 'no-webgl':

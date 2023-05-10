@@ -129,18 +129,52 @@ Object.defineProperties( LoadingScreen, {
       // Inseri na tela textos sobre carregamento
       this.addChild( textsContainer );
 
-      // Realiza carregamento de ativos
-      loader.load( finishLoading );
+      // Realiza carregamento de ativos, e de dados do usuário
+      Promise.all( [ loadAssets(), loadUserData() ] ).then(
+        // Executa operações finais após carregamento dos ativos
+        finishLoading,
+
+        // Informa a usuário eventual erro ao se tentar carregar ativos
+        () => m.noticeBar.show( m.languages.notices.getMiscText( 'failed-request' ), 'lifted' )
+      );
 
       // Funções
 
+      /// Carrega ativos do Pixi
+      function loadAssets() {
+        // Retorna promessa a ser cumprida após carregamento dos ativos
+        return new Promise( ( resolve, reject ) => loader.load( () => resolve( true ) ) );
+      }
+
+      /// Carrega dados do usuário alvo
+      function loadUserData() {
+        // Retorna promessa a ser cumprida após carregamento dos dados do usuário
+        return new Promise( function ( resolve, reject ) {
+          // Identificadores
+          var request = new XMLHttpRequest();
+
+          // Abre requisição
+          request.open( 'GET', `/actions/load-user-data${ location.search }` );
+
+          // Após carregamento dos dados do usuário, retorna-os, e indicando o cumprimento da promessa
+          request.addEventListener( 'load', () => resolve( JSON.parse( request.response ) ) );
+
+          // Em caso de erro de rede, rejeita promessa
+          request.addEventListener( 'error', () => reject( new Error( 'Failed to load user data.' ) ) );
+
+          // Envia requisição
+          request.send();
+        } );
+      }
+
       /// Ações a serem executadas após conclusão de carregamento dos ativos
-      function finishLoading() {
-        // Inicia usuário do jogo
-        m.GameUser.current = new m.GameUser();
+      function finishLoading( data ) {
+        // Identificadores
+        var userData = data[ 1 ],
+            gameUser = m.GameUser.current = new m.GameUser( { userData: userData } );
 
         // Caso ambiente seja o de desenvolvimento, salva usuário do jogo em um identificador global
-        if( m.app.isInDevelopment ) window.gameUser = m.GameUser.current;
+        if( m.app.isInDevelopment ) window.gameUser = gameUser;
 
         // Atualiza transparência do texto de iniciar
         startText.alpha = 1;

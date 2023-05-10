@@ -13,11 +13,11 @@ import * as m from '../../../../modules.js';
     // Baralhos pré-montados
     snippets.getPrebuiltDeck = function ( deckName ) {
       // Identifica baralho a ser retornado a partir do nome passado
-      switch( deckName ) {
-        case 'first-sample':
-          return 'Baralho de Amostra 1';
-        case 'second-sample':
-          return 'Baralho de Amostra 2';
+      switch( deckName.replace( /-main-deck$/, '' ) ) {
+        case 'first-starter':
+          return 'Baralho Inicial 1';
+        case 'second-starter':
+          return 'Baralho Inicial 2';
         default:
           return m.languages.defaultFallback;
       }

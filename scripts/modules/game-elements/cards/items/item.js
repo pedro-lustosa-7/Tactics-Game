@@ -171,7 +171,7 @@ defineProperties: {
     item.toJSON = function () {
       // Identificadores
       var dataObject = {
-        constructor: this.constructor.name, type: 'item'
+        constructorName: this.constructor.name, type: 'item'
       };
 
       // Para armas mundanas, inclui tamanho e categoria

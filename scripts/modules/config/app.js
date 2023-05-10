@@ -194,6 +194,50 @@ defineProperties: {
     hoverTextContainer.parent.removeChild( hoverTextContainer ).destroy( { children: true } );
   }
 
+  // Envia requisição de Http
+  app.sendHttpRequest = function ( config = {} ) {
+    // Identificadores
+    var { path, method = 'GET', headers: requestHeaders = [], body: requestBody = '', isToBlock = false, onLoad = null, onError = null } = config;
+
+    // Validação
+    if( app.isInDevelopment ) {
+      m.oAssert( path && typeof path == 'string' );
+      m.oAssert( [ 'HEAD', 'GET', 'POST', 'PUT' ].includes( method ) );
+      m.oAssert( Array.isArray( requestHeaders ) );
+      m.oAssert( typeof requestBody == 'string' );
+      m.oAssert( typeof isToBlock == 'boolean' );
+      m.oAssert( [ onLoad, onError ].every( value => !value || typeof value == 'function' ) );
+    }
+
+    // Quando requisitado, altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
+    if( isToBlock ) [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ 'wait', 'none' ];
+
+    // Retorna promessa com execução da requisição
+    return new Promise( function ( resolve, reject ) {
+      // Identificadores
+      var request = new XMLHttpRequest();
+
+      // Abre requisição
+      request.open( method, path );
+
+      // Adiciona eventuais cabeçalhos
+      for( let header of requestHeaders ) request.setRequestHeader( header.name, header.value );
+
+      // Após conclusão da requisição, cumpre promessa, retornando, quando aplicável, função de conclusão passada
+      request.addEventListener( 'load', () => resolve( onLoad?.( request ) ?? request ) );
+
+      // Caso tenha ocorrido um erro na requisição, rejeita promessa, retornando, quando aplicável, função de erro passada
+      request.addEventListener( 'error', () => reject( onError?.( request ) ?? request ) );
+
+      // Caso tela tenha sido bloqueada, libera-a ao fim da requisição
+      if( isToBlock )
+        request.addEventListener( 'loadend', () => [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ '', '' ] );
+
+      // Envia requisição
+      request.send( requestBody );
+    } );
+  }
+
   // Métodos não configuráveis de 'app'
   Object.defineProperties( app, {
     // Atualiza estado do uso de teclas de controle

@@ -307,7 +307,7 @@ defineProperties: {
     /// Converte magia em um JSON
     spell.toJSON = function () {
       // Retorna JSON da magia
-      return JSON.stringify( { constructor: this.constructor.name, type: 'spell' } );
+      return JSON.stringify( { constructorName: this.constructor.name, type: 'spell' } );
     }
 
     /// Ajusta atividade de magias em desuso segundo seu dono
