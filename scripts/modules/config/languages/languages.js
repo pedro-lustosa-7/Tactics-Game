@@ -28,34 +28,15 @@ defineProperties: {
         // Não executa função caso língua passada seja igual à atual
         if( languages.current == language ) return false;
 
-        // Identificadores
-        var request = new XMLHttpRequest(),
-            requestData = {
-              language: language
-            };
-
-        // Abre requisição
-        request.open( 'PUT', `/actions/change-site-lang${ location.search }` );
-
-        // Especifica tipo do conteúdo da requisição como JSON
-        request.setRequestHeader( 'content-type', 'application/json' );
-
-        // Especifica que requisição deve ser autenticada
-        request.setRequestHeader( 'requires-auth', '1' );
-
-        // Notifica usuário caso um erro tenha ocorrido na requisição
-        request.addEventListener( 'error', () => m.noticeBar.show(
-          languages.notices.getMiscText( 'failed-request' ), 'lifted'
-        ) );
-
-        // Após conclusão da requisição, recarrega página
-        request.addEventListener( 'load', () => location.reload() );
-
-        // Envia requisição
-        request.send( JSON.stringify( requestData ) );
-
-        // Indica que língua será alterada
-        return true;
+        // Envia requisição para alteração do idioma
+        return m.app.sendHttpRequest( {
+          path: `/actions/change-site-lang${ location.search }`,
+          method: 'PUT',
+          headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+          body: JSON.stringify( { language: language } ),
+          isToBlock: true,
+          onLoad: () => location.reload()
+        } );
       }
     }
   } );

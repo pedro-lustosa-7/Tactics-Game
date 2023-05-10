@@ -119,6 +119,9 @@ defineProperties: {
     // Execução atual de 'tableBody.editRowDeck'
     tableBody.editRowDeckExecution = null;
 
+    // Execução atual de 'tableBody.copyRowDeck'
+    tableBody.copyRowDeckExecution = null;
+
     // Execução atual de 'tableBody.renameRowDeck'
     tableBody.renameRowDeckExecution = null;
 
@@ -180,7 +183,7 @@ defineProperties: {
     }
 
     /// Copia baralho da fileira alvo
-    tableBody.copyRowDeck = function ( targetRow = tableBody.selectedRow ) {
+    tableBody.copyRowDeck = function * ( targetRow = tableBody.selectedRow ) {
       // Identificadores
       var { decksTable, utils } = deckViewingScreen,
           targetDeck = targetRow.source,
@@ -728,7 +731,7 @@ Object.defineProperties( DeckViewingScreen, {
       copyButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
       /// Replicação do baralho alvo
-      copyButton.addListener( 'click', () => targetTableBody.copyRowDeck() );
+      copyButton.addListener( 'click', () => ( targetTableBody.copyRowDeckExecution = targetTableBody.copyRowDeck() ).next() );
 
       // Retorna botão
       return copyButton;
@@ -894,7 +897,8 @@ Object.defineProperties( DeckViewingScreen, {
           return tableBody.showRowDeckContent();
         case 'Enter':
           // Em função da tecla 'ctrl', copia ou edita o baralho de fileira selecionada
-          return event.ctrlKey ? tableBody.copyRowDeck() : ( tableBody.editRowDeckExecution = tableBody.editRowDeck() ).next();
+          return event.ctrlKey ?
+            ( tableBody.copyRowDeckExecution = tableBody.copyRowDeck() ).next() : ( tableBody.editRowDeckExecution = tableBody.editRowDeck() ).next();
         case 'Delete':
           // Em função da tecla 'ctrl', renomeia ou remove o baralho de fileira selecionada
           return event.ctrlKey ?

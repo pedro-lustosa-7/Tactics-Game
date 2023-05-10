@@ -197,16 +197,19 @@ defineProperties: {
   // Envia requisição de Http
   app.sendHttpRequest = function ( config = {} ) {
     // Identificadores
-    var { path, method = 'GET', headers: requestHeaders = [], body: requestBody = '', isToBlock = false, onLoad = null, onError = null } = config;
+    var { path, method = 'GET', headers = [], body = '', isToBlock = false, isSilentError = false, onEnd = null, onLoad = null, onError = null } = config;
 
     // Validação
     if( app.isInDevelopment ) {
       m.oAssert( path && typeof path == 'string' );
       m.oAssert( [ 'HEAD', 'GET', 'POST', 'PUT' ].includes( method ) );
-      m.oAssert( Array.isArray( requestHeaders ) );
-      m.oAssert( typeof requestBody == 'string' );
-      m.oAssert( typeof isToBlock == 'boolean' );
-      m.oAssert( [ onLoad, onError ].every( value => !value || typeof value == 'function' ) );
+      m.oAssert( Array.isArray( headers ) );
+      m.oAssert( headers.every( header =>
+        Array.isArray( header ) && header.length == 2 && header.every( value => value && typeof value == 'string' )
+      ) );
+      m.oAssert( typeof body == 'string' );
+      m.oAssert( [ isToBlock, isSilentError ].every( value => typeof value == 'boolean' ) );
+      m.oAssert( [ onEnd, onLoad, onError ].every( value => !value || typeof value == 'function' ) );
     }
 
     // Quando requisitado, altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
@@ -221,7 +224,7 @@ defineProperties: {
       request.open( method, path );
 
       // Adiciona eventuais cabeçalhos
-      for( let header of requestHeaders ) request.setRequestHeader( header.name, header.value );
+      for( let header of headers ) request.setRequestHeader( header[ 0 ], header[ 1 ] );
 
       // Após conclusão da requisição, cumpre promessa, retornando, quando aplicável, função de conclusão passada
       request.addEventListener( 'load', () => resolve( onLoad?.( request ) ?? request ) );
@@ -229,12 +232,19 @@ defineProperties: {
       // Caso tenha ocorrido um erro na requisição, rejeita promessa, retornando, quando aplicável, função de erro passada
       request.addEventListener( 'error', () => reject( onError?.( request ) ?? request ) );
 
+      // Caso tenha sido passada uma ação a se fazer ao fim de uma requisição bem-sucedida ou não, adiciona-a
+      if( onEnd ) request.addEventListener( 'loadend', () => onEnd( request ) );
+
       // Caso tela tenha sido bloqueada, libera-a ao fim da requisição
       if( isToBlock )
         request.addEventListener( 'loadend', () => [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ '', '' ] );
 
+      // Caso requisição deva notificar usuário sobre eventual erro de rede, adiciona essa operação
+      if( !isSilentError )
+        request.addEventListener( 'error', () => m.noticeBar.show( m.languages.notices.getMiscText( 'failed-request' ), 'lifted' ) );
+
       // Envia requisição
-      request.send( requestBody );
+      request.send( body );
     } );
   }
 

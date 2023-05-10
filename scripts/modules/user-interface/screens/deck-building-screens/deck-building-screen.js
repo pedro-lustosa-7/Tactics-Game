@@ -312,7 +312,8 @@ defineProperties: {
       if( decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
         yield new m.ConfirmationModal( {
           text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
-          acceptAction: () => decks.saveDecksSetExecution.next()
+          acceptAction: () => decks.saveDecksSetExecution.next(),
+          declineAction: () => decks.saveDecksSetExecution = null
         } ).replace();
 
       // Para caso conjunto de baralhos seja um novo
@@ -325,6 +326,17 @@ defineProperties: {
           action: setDeckNames.bind( this )
         } ).replace();
 
+        // Salva conjunto de baralhos no servidor
+        yield m.app.sendHttpRequest( {
+          path: `/actions/save-deck${ location.search }`,
+          method: 'PUT',
+          headers: [ [ 'content-type', 'application/json' ] ],
+          body: this.main.toJSON(),
+          isToBlock: true,
+          onLoad: () => decks.saveDecksSetExecution.next(),
+          onError: () => decks.saveDecksSetExecution = null
+        } );
+
         // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
         m.GameUser.current.decks.unshift( this.main );
 
@@ -334,36 +346,22 @@ defineProperties: {
 
       // Do contrário
       else {
+        // Atualiza conjunto de baralhos no servidor
+        yield m.app.sendHttpRequest( {
+          path: `/actions/update-deck${ location.search }`,
+          method: 'PUT',
+          headers: [ [ 'content-type', 'application/json' ] ],
+          body: this.main.toJSON(),
+          isToBlock: true,
+          onLoad: () => decks.saveDecksSetExecution.next(),
+          onError: () => decks.saveDecksSetExecution = null
+        } );
+
         // Remove conjunto original, e adiciona a versão editada em seu lugar
         m.GameUser.current.decks.splice( m.GameUser.current.decks.indexOf( this.base ), 1, this.main );
 
         // Atualiza data de modificação do baralho
         this.main.modifiedDate = new Date().toISOString();
-      }
-
-      // Salva conjunto de baralhos no servidor, ou o atualiza
-      saveDeckInServer: {
-        // Identificadores
-        let request = new XMLHttpRequest(),
-            deckJson = this.main.toJSON();
-
-        // Abre requisição
-        request.open( 'PUT', `/actions/${ deckBuildingScreen.isToEdit ? 'update' : 'save' }-deck${ location.search }` );
-
-        // Especifica tipo do conteúdo da requisição como JSON
-        request.setRequestHeader( 'content-type', 'application/json' );
-
-        // Após conclusão da requisição, continua operação
-        request.addEventListener( 'loadend', () => decks.saveDecksSetExecution.next() );
-
-        // Altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
-        [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ 'wait', 'none' ];
-
-        // Envia requisição
-        yield request.send( deckJson );
-
-        // Restaura aparência do cursor, e reabilita eventos de clique
-        [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ '', '' ];
       }
 
       // Emite aviso informando que conjunto de baralhos foi salvo
