@@ -122,6 +122,9 @@ defineProperties: {
       // Oculta barra de notificações, quando estiver visível
       m.noticeBar.hide();
 
+      // Impede eventos por padrão bloqueáveis
+      m.app.isToStopEventPropagation++;
+
       // Tratamento da tela
       adjustScreen: {
         // Não executa bloco caso a tela já esteja tratada
@@ -232,6 +235,9 @@ defineProperties: {
 
       // Nulificação da modal atualmente inserida
       GameModal.current = null;
+
+      // Reverte impedimento de eventos por padrão bloqueáveis
+      m.app.isToStopEventPropagation--;
 
       // Sinaliza fim da remoção da modal
       m.events.modalChangeEnd.remove.emit( this );

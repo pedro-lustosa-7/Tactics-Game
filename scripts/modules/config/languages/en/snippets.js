@@ -14,12 +14,12 @@ import * as m from '../../../../modules.js';
     snippets.getPrebuiltDeck = function ( deckName ) {
       // Identifica baralho a ser retornado a partir do nome passado
       switch( deckName.replace( /-main-deck$/, '' ) ) {
-        case 'first-starter':
+        case 'starter-deck-1':
           return 'Starter Deck 1';
-        case 'second-starter':
+        case 'starter-deck-2':
           return 'Starter Deck 2';
         default:
-          return m.languages.defaultFallback;
+          return '';
       }
     }
 

@@ -833,7 +833,7 @@ defineProperties: {
     var mainDeck = new m.MainDeck( { name: name, displayName: displayName, owner: owner } );
 
     // Adiciona ao baralho principal suas cartas registradas
-    mainDeck.add( cards.map( card => m.Card.load( JSON.parse( card ) ) ), true );
+    mainDeck.add( cards.map( card => m.Card.load( card ) ), true );
 
     // Atribui ao baralho principal dados sobre partidas
     Object.assign( mainDeck.matches, matches );
@@ -844,7 +844,7 @@ defineProperties: {
       new m.SideDeck( { name: sideDeck.name, mainDeck: mainDeck } );
 
       // Adiciona ao baralho coadjuvante suas cartas registradas
-      mainDeck.sideDeck.add( sideDeck.cards.map( card => m.Card.load( JSON.parse( card ) ) ), true );
+      mainDeck.sideDeck.add( sideDeck.cards.map( card => m.Card.load( card ) ), true );
     }
 
     // Atribui ao baralho principal datas de criação, de modificação e indicação de se ele é um baralho predefinido

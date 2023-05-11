@@ -22,6 +22,9 @@ defineProperties: {
   // Identifica se jogo deve omitir exibição na tela de mensagens sobre invalidações e afins
   app.isQuiet = false;
 
+  // Indica se propagação de eventos deve ser impedida
+  app.isToStopEventPropagation = 0;
+
   // Identifica teclas de controle pressionadas
   app.keysPressed = {
     ctrl: false, shift: false, alt: false
@@ -70,8 +73,8 @@ defineProperties: {
     // Adiciona eventos para atualizar estado do uso de teclas de controle
     for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, app.updateKeysPressed );
 
-    // Adiciona evento para impedir propagação imediata de eventos 'keydown' quando houver modais na tela
-    window.addEventListener( 'keydown', app.blockEventsOnModal );
+    // Impede propagação de eventos 'keydown' quando isso for desejado
+    window.addEventListener( 'keydown', app.stopEventPropagation );
 
     // Executa configurações da barra de notificações
     m.noticeBar.init();
@@ -212,8 +215,14 @@ defineProperties: {
       m.oAssert( [ onEnd, onLoad, onError ].every( value => !value || typeof value == 'function' ) );
     }
 
-    // Quando requisitado, altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
-    if( isToBlock ) [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ 'wait', 'none' ];
+    // Para caso ações do usuário devam ser bloqueadas durante requisição
+    if( isToBlock ) {
+      // Impede eventos por padrão bloqueáveis
+      app.isToStopEventPropagation++;
+
+      // Altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
+      [ app.view.parentElement.style.cursor, app.view.style.pointerEvents ] = [ 'wait', 'none' ];
+    }
 
     // Retorna promessa com execução da requisição
     return new Promise( function ( resolve, reject ) {
@@ -235,9 +244,15 @@ defineProperties: {
       // Caso tenha sido passada uma ação a se fazer ao fim de uma requisição bem-sucedida ou não, adiciona-a
       if( onEnd ) request.addEventListener( 'loadend', () => onEnd( request ) );
 
-      // Caso tela tenha sido bloqueada, libera-a ao fim da requisição
+      // Caso tela tenha sido bloqueada, adiciona evento para a desbloquear
       if( isToBlock )
-        request.addEventListener( 'loadend', () => [ m.app.view.parentElement.style.cursor, m.app.view.style.pointerEvents ] = [ '', '' ] );
+        request.addEventListener( 'loadend', function () {
+          // Restaura aparência do cursor, e interatividade com o canvas
+          [ app.view.parentElement.style.cursor, app.view.style.pointerEvents ] = [ '', '' ];
+
+          // Reverte impedimento de eventos por padrão bloqueáveis
+          app.isToStopEventPropagation--;
+        } );
 
       // Caso requisição deva notificar usuário sobre eventual erro de rede, adiciona essa operação
       if( !isSilentError )
@@ -267,11 +282,11 @@ defineProperties: {
         }
       }
     },
-    // Impedi propagação imediata de eventos 'keydown' quando houver modais na tela
-    blockEventsOnModal: {
+    // Impedi propagação imediata de eventos 'keydown' quando isso for desejado
+    stopEventPropagation: {
       value: function ( event ) {
         // Bloqueio de eventos
-        if( app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return event.stopImmediatePropagation();
+        if( app.isToStopEventPropagation ) return event.stopImmediatePropagation();
       }
     },
     // Controla exibição do menu de contexto do navegador, para que não conflite com a exibição de menus de contexto do jogo
@@ -281,7 +296,7 @@ defineProperties: {
         var { type: eventType } = eventData;
 
         // Validação
-        if( m.app.isInDevelopment ) m.oAssert( [ 'mouseover', 'mouseout' ].includes( eventType ) );
+        if( app.isInDevelopment ) m.oAssert( [ 'mouseover', 'mouseout' ].includes( eventType ) );
 
         // Identifica tipo do evento
         switch( eventType ) {

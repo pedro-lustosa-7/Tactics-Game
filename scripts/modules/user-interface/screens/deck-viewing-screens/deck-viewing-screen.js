@@ -125,6 +125,9 @@ defineProperties: {
     // Execução atual de 'tableBody.renameRowDeck'
     tableBody.renameRowDeckExecution = null;
 
+    // Execução atual de 'tableBody.removeRowDeck'
+    tableBody.removeRowDeckExecution = null;
+
     /// Exibe nas molduras conteúdo inicial atinente ao baralho da fileira alvo
     tableBody.showRowDeckContent = function ( targetRow = tableBody.selectedRow ) {
       // Identificadores
@@ -204,6 +207,16 @@ defineProperties: {
 
       // Gera uma réplica do baralho selecionado
       copiedMainDeck = targetDeck.copy();
+
+      // Salva baralho replicado no servidor
+      yield m.app.sendHttpRequest( {
+        path: `/actions/copy-deck${ location.search }`,
+        method: 'PUT',
+        headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+        body: JSON.stringify( { deck: copiedMainDeck.toObject(), index: targetIndex } ),
+        isToBlock: true,
+        onLoad: () => tableBody.copyRowDeckExecution.next()
+      } );
 
       // Adiciona baralho replicado ao arranjo de baralhos do usuário alvo
       userDecks.splice( targetIndex, 0, copiedMainDeck );
@@ -286,7 +299,7 @@ defineProperties: {
     }
 
     /// Remove baralho da fileira alvo
-    tableBody.removeRowDeck = function ( targetRow = tableBody.selectedRow ) {
+    tableBody.removeRowDeck = function * ( targetRow = tableBody.selectedRow ) {
       // Identificadores
       var { decksTable, utils } = deckViewingScreen,
           { cardsFrame, decksFrame } = deckViewingScreen.infoContainer.sections,
@@ -299,6 +312,22 @@ defineProperties: {
         m.oAssert( this.rows.includes( targetRow ) );
         m.oAssert( targetDeck instanceof m.MainDeck );
       }
+
+      // Confirma com usuário se ele realmente deseja remover o baralho alvo
+      yield new m.ConfirmationModal( {
+        text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
+        acceptAction: () => tableBody.removeRowDeckExecution.next()
+      } ).insert();
+
+      // Remove baralho alvo do servidor
+      yield m.app.sendHttpRequest( {
+        path: `/actions/remove-deck${ location.search }`,
+        method: 'PUT',
+        headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+        body: JSON.stringify( { deckName: targetDeck.name } ),
+        isToBlock: true,
+        onLoad: () => tableBody.removeRowDeckExecution.next()
+      } );
 
       // Remove baralho alvo do arranjo de baralhos de seu jogador
       if( targetDeckIndex != -1 ) m.GameUser.current.decks.splice( targetDeckIndex, 1 );
@@ -778,11 +807,8 @@ Object.defineProperties( DeckViewingScreen, {
       /// Emissão do som de remoção
       removeButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
-      /// Inserção da modal de confirmação sobre operação de remoção do baralho
-      removeButton.addListener( 'click', () => new m.ConfirmationModal( {
-        text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
-        acceptAction: () => targetTableBody.removeRowDeck()
-      } ).insert() );
+      /// Remoção do baralho alvo
+      removeButton.addListener( 'click', () => ( targetTableBody.removeRowDeckExecution = targetTableBody.removeRowDeck() ).next() );
 
       // Retorna botão
       return removeButton;
@@ -902,11 +928,7 @@ Object.defineProperties( DeckViewingScreen, {
         case 'Delete':
           // Em função da tecla 'ctrl', renomeia ou remove o baralho de fileira selecionada
           return event.ctrlKey ?
-            ( tableBody.renameRowDeckExecution = tableBody.renameRowDeck() ).next() :
-            new m.ConfirmationModal( {
-              text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
-              acceptAction: () => tableBody.removeRowDeck()
-            } ).insert();
+            ( tableBody.renameRowDeckExecution = tableBody.renameRowDeck() ).next() : ( tableBody.removeRowDeckExecution = tableBody.removeRowDeck() ).next()
       }
     }
   },

@@ -330,8 +330,8 @@ defineProperties: {
         yield m.app.sendHttpRequest( {
           path: `/actions/save-deck${ location.search }`,
           method: 'PUT',
-          headers: [ [ 'content-type', 'application/json' ] ],
-          body: this.main.toJSON(),
+          headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+          body: JSON.stringify( { deck: this.main.toObject() } ),
           isToBlock: true,
           onLoad: () => decks.saveDecksSetExecution.next(),
           onError: () => decks.saveDecksSetExecution = null
@@ -350,8 +350,8 @@ defineProperties: {
         yield m.app.sendHttpRequest( {
           path: `/actions/update-deck${ location.search }`,
           method: 'PUT',
-          headers: [ [ 'content-type', 'application/json' ] ],
-          body: this.main.toJSON(),
+          headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+          body: JSON.stringify( { deck: this.main.toObject(), index: m.GameUser.current.decks.indexOf( this.base ) } ),
           isToBlock: true,
           onLoad: () => decks.saveDecksSetExecution.next(),
           onError: () => decks.saveDecksSetExecution = null

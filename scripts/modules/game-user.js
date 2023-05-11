@@ -22,14 +22,14 @@ export const GameUser = function ( config = {} ) {
 
   /// Atribuição da foto de perfil do usuário
   account.photo = userData.photo;
-  
+
   // Itera por dados de baralho do usuário
   for( let deckData of userData.decks ) {
     // Converte dados do baralho alvo em um baralho efetivo
     let deck = m.Deck.load( this, deckData );
 
     // Caso baralho seja um inicial, ajusta o idioma de seu nome de exibição
-    if( deck.isStarter ) deck.displayName = m.languages.snippets.getPrebuiltDeck( deck.name );
+    if( deck.isStarter ) deck.displayName = m.languages.snippets.getPrebuiltDeck( deck.name ) || deck.displayName;
 
     // Adiciona baralho ao arranjo de baralhos do usuário
     this.decks.push( deck );

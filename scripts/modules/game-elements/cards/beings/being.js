@@ -207,8 +207,8 @@ defineProperties: {
       throw new Error( 'Unpredicted being to copy.' );
     }
 
-    /// Converte ente em um JSON
-    being.toJSON = function () {
+    /// Converte ente em um objeto literal
+    being.toObject = function () {
       // Identificadores
       var dataObject = {
         constructorName: this.constructor.name
@@ -223,10 +223,10 @@ defineProperties: {
         Object.assign( dataObject, { type: 'humanoid', level: this.content.typeset.experience.level } )
 
       // Para outros casos, indica que método não suporta conversão de ente alvo
-      else throw new Error( 'Being not supported by "toJSON".' );
+      else throw new Error( 'Being not supported by "toObject".' );
 
-      // Retorna JSON do ente
-      return JSON.stringify( dataObject );
+      // Retorna objeto literal do ente
+      return dataObject;
     }
 
     /// Previne eventuais ações de ente após ele sofrer dano

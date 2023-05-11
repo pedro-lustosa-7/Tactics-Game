@@ -167,8 +167,8 @@ defineProperties: {
       return new this.constructor();
     }
 
-    /// Converte equipamento em um JSON
-    item.toJSON = function () {
+    /// Converte equipamento em um objeto literal
+    item.toObject = function () {
       // Identificadores
       var dataObject = {
         constructorName: this.constructor.name, type: 'item'
@@ -182,8 +182,8 @@ defineProperties: {
       else if( this.content.typeset.size )
         Object.assign( dataObject, { size: this.content.typeset.size } );
 
-      // Retorna JSON do equipamento
-      return JSON.stringify( dataObject );
+      // Retorna objeto literal do equipamento
+      return dataObject;
     }
 
     // Atribuição de propriedades de 'content.typeset'

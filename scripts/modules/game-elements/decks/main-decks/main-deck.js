@@ -117,8 +117,8 @@ defineProperties: {
       return copiedDeck;
     }
 
-    /// Converte baralho principal em um JSON
-    deck.toJSON = function () {
+    /// Converte baralho principal em um objeto literal
+    deck.toObject = function () {
       // Identificadores
       var dataObject = {};
 
@@ -126,16 +126,16 @@ defineProperties: {
       for( let key of [ 'name', 'displayName', 'isStarter', 'createdDate', 'modifiedDate', 'matches' ] ) dataObject[ key ] = this[ key ];
 
       // Registra cartas do baralho principal
-      dataObject.cards = this.cards.map( card => card.toJSON() );
+      dataObject.cards = this.cards.map( card => card.toObject() );
 
       // Se baralho principal tiver um coadjuvante, também o registra
       if( this.sideDeck )
         dataObject.sideDeck = {
-          name: this.sideDeck.name, cards: this.sideDeck.cards.map( card => card.toJSON() )
+          name: this.sideDeck.name, cards: this.sideDeck.cards.map( card => card.toObject() )
         };
 
-      // Retorna JSON
-      return JSON.stringify( dataObject );
+      // Retorna objeto literal
+      return dataObject;
     }
 
     /// Atualiza colocação de carta alvo em listas de atividade do baralho
