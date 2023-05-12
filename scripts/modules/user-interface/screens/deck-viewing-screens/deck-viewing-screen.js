@@ -128,6 +128,9 @@ defineProperties: {
     // Execução atual de 'tableBody.removeRowDeck'
     tableBody.removeRowDeckExecution = null;
 
+    // Execução atual de 'tableBody.changeRowOrder'
+    tableBody.changeRowOrderExecution = null;
+
     /// Exibe nas molduras conteúdo inicial atinente ao baralho da fileira alvo
     tableBody.showRowDeckContent = function ( targetRow = tableBody.selectedRow ) {
       // Identificadores
@@ -253,6 +256,8 @@ defineProperties: {
       // Identificadores
       var { decksTable, utils } = deckViewingScreen,
           targetDeck = targetRow.source,
+          { name: formerName, displayName: formerDisplayName } = targetDeck,
+          sideDeckFormerName = targetDeck.sideDeck?.name ?? '',
           marginX = 16;
 
       // Validação
@@ -268,6 +273,19 @@ defineProperties: {
         inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( targetDeck, targetModal, targetInput ),
         action: setDeckNames.bind( this )
       } ).insert();
+
+      // Registra baralho renomeado no servidor
+      yield m.app.sendHttpRequest( {
+        path: `/actions/rename-deck${ location.search }`,
+        method: 'PUT',
+        headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+        body: JSON.stringify( { deck: targetDeck.toObject(), formerName: formerName, index: m.GameUser.current.decks.indexOf( targetDeck ) } ),
+        isToBlock: true,
+        onLoad: () => tableBody.renameRowDeckExecution.next(),
+        onError: () => sideDeckFormerName ?
+          [ targetDeck.name, targetDeck.displayName, targetDeck.sideDeck.name ] = [ formerName, formerDisplayName, sideDeckFormerName ] :
+          [ targetDeck.name, targetDeck.displayName ] = [ formerName, formerDisplayName ]
+      } );
 
       // Na tabela de baralhos, atualiza coluna de nome do baralho alvo
       targetRow.columns.deckName.bitmap.text = targetDeck.displayName;
@@ -353,7 +371,7 @@ defineProperties: {
     }
 
     /// Altera ordem da fileira alvo
-    tableBody.changeRowOrder = function ( number, targetRow = tableBody.selectedRow ) {
+    tableBody.changeRowOrder = function * ( number, targetRow = tableBody.selectedRow ) {
       // Identificadores
       var currentIndex = this.rows.indexOf( targetRow ),
           targetIndex = currentIndex + number,
@@ -381,6 +399,16 @@ defineProperties: {
 
       // Não executa função caso índice alvo não seja suportado pelo arranjo de fileiras
       if( targetIndex < 0 || targetIndex >= this.rows.length ) return false;
+
+      // Salva no servidor nova posição do baralho
+      yield m.app.sendHttpRequest( {
+        path: `/actions/update-deck${ location.search }`,
+        method: 'PUT',
+        headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+        body: JSON.stringify( { deck: targetDeck.toObject(), index: targetIndex } ),
+        isToBlock: true,
+        onLoad: () => tableBody.changeRowOrderExecution.next()
+      } );
 
       // Reposiciona fileira alvo
       this.removeRow( targetRow, true ).addRow( targetRow, targetIndex );
@@ -623,7 +651,7 @@ Object.defineProperties( DeckViewingScreen, {
         );
 
         //// Desce posição da fileira
-        moveUpArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( -1 ) );
+        moveUpArrow.addListener( 'click', () => ( decksTable.sections.body.changeRowOrderExecution = decksTable.sections.body.changeRowOrder( -1 ) ).next() );
 
         /// Da seta de subida
 
@@ -633,7 +661,7 @@ Object.defineProperties( DeckViewingScreen, {
         );
 
         //// Sobe posição da fileira
-        moveDownArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
+        moveDownArrow.addListener( 'click', () => ( decksTable.sections.body.changeRowOrderExecution = decksTable.sections.body.changeRowOrder( 1 ) ).next() );
       }
 
       // Eventos
@@ -881,7 +909,8 @@ Object.defineProperties( DeckViewingScreen, {
       switch( event.code ) {
         case 'Home':
           // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a primeira posição
-          if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( -selectedRowIndex );
+          if( event.ctrlKey && selectedRow )
+            return ( tableBody.changeRowOrderExecution = tableBody.changeRowOrder( -selectedRowIndex ) ).next();
 
           // Altera fileira selecionada para a primeira da tabela
           tableBody.changeSelectedRow( tableBody.rows[ 0 ] );
@@ -890,7 +919,8 @@ Object.defineProperties( DeckViewingScreen, {
           return tableBody.showRowDeckContent();
         case 'End':
           // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a última posição
-          if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( tableBody.rows.length - 1 - selectedRowIndex );
+          if( event.ctrlKey && selectedRow )
+            return ( tableBody.changeRowOrderExecution = tableBody.changeRowOrder( tableBody.rows.length - 1 - selectedRowIndex ) ).next();
 
           // Altera fileira selecionada para a última da tabela
           tableBody.changeSelectedRow( tableBody.rows[ tableBody.rows.length - 1 ] );
@@ -902,7 +932,7 @@ Object.defineProperties( DeckViewingScreen, {
           if( selectedRowIndex == 0 ) return;
 
           // Caso tecla 'ctrl' esteja pressionada, move para cima fileira selecionada
-          if( event.ctrlKey ) return tableBody.changeRowOrder( -1 );
+          if( event.ctrlKey ) return ( tableBody.changeRowOrderExecution = tableBody.changeRowOrder( -1 ) ).next();
 
           // Altera fileira selecionada para a anterior à atual
           tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex - 1 ] );
@@ -914,7 +944,7 @@ Object.defineProperties( DeckViewingScreen, {
           if( selectedRowIndex == tableBody.rows.length - 1 ) return;
 
           // Caso tecla 'ctrl' esteja pressionada, move para baixo fileira selecionada
-          if( event.ctrlKey ) return tableBody.changeRowOrder( 1 );
+          if( event.ctrlKey ) return ( tableBody.changeRowOrderExecution = tableBody.changeRowOrder( 1 ) ).next();
 
           // Altera fileira selecionada para a posterior à atual
           tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex + 1 ] );

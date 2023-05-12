@@ -149,21 +149,13 @@ Object.defineProperties( LoadingScreen, {
       /// Carrega dados do usuário alvo
       function loadUserData() {
         // Retorna promessa a ser cumprida após carregamento dos dados do usuário
-        return new Promise( function ( resolve, reject ) {
-          // Identificadores
-          var request = new XMLHttpRequest();
-
-          // Abre requisição
-          request.open( 'GET', `/actions/load-user-data${ location.search }` );
-
-          // Após carregamento dos dados do usuário, retorna-os, e indicando o cumprimento da promessa
-          request.addEventListener( 'load', () => resolve( JSON.parse( request.response ) ) );
-
-          // Em caso de erro de rede, rejeita promessa
-          request.addEventListener( 'error', () => reject( new Error( 'Failed to load user data.' ) ) );
-
-          // Envia requisição
-          request.send();
+        return m.app.sendHttpRequest( {
+          path: `/actions/load-user-data${ location.search }`,
+          method: 'PUT',
+          headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+          body: JSON.stringify( {} ),
+          isSilentError: true,
+          onLoad: ( request ) => JSON.parse( request.response )
         } );
       }
 

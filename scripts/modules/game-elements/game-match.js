@@ -132,6 +132,22 @@ defineProperties: {
       // Encerra rodada
       this.flow.round.finish();
 
+      // Itera por paridades
+      // for( let parity of [ 'odd', 'even' ] ) {
+      //   // Identificadores
+      //   let player = this.players[ parity ],
+      //       userDeck = player.user.decks.find( deck => deck.name == player.gameDeck.name );
+
+      //   // Salva no servidor resultados da partida em relação ao baralho alvo
+      //   m.app.sendHttpRequest( {
+      //     path: `/actions/update-deck${ location.search }`,
+      //     method: 'PUT',
+      //     headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+      //     body: JSON.stringify( { user: player.user.name, deck: userDeck.toObject(), index: player.user.decks.indexOf( userDeck ) } ),
+      //     isSilentError: true
+      //   } );
+      // }
+
       // Limpa baralhos
       this.decks.clear();
 
