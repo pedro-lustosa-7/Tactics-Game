@@ -151,9 +151,8 @@ Object.defineProperties( LoadingScreen, {
         // Retorna promessa a ser cumprida após carregamento dos dados do usuário
         return m.app.sendHttpRequest( {
           path: `/actions/load-user-data${ location.search }`,
-          method: 'PUT',
+          method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
-          body: JSON.stringify( {} ),
           isSilentError: true,
           onLoad: ( request ) => JSON.parse( request.response )
         } );

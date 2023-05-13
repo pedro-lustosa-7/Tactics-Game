@@ -205,7 +205,7 @@ defineProperties: {
     // Validação
     if( app.isInDevelopment ) {
       m.oAssert( path && typeof path == 'string' );
-      m.oAssert( [ 'HEAD', 'GET', 'POST', 'PUT' ].includes( method ) );
+      m.oAssert( [ 'HEAD', 'GET', 'POST', 'PUT', 'PATCH' ].includes( method ) );
       m.oAssert( Array.isArray( headers ) );
       m.oAssert( headers.every( header =>
         Array.isArray( header ) && header.length == 2 && header.every( value => value && typeof value == 'string' )

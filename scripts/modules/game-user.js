@@ -18,7 +18,7 @@ export const GameUser = function ( config = {} ) {
   this.name = userData.name;
 
   /// Atribuição do nome de exibição
-  account.displayName = this.name.oToProperNoun();
+  account.displayName = this.name == GameUser.globalUser ? m.languages.snippets.globalUser : this.name.oToProperNoun();
 
   /// Atribuição da foto de perfil do usuário
   account.photo = userData.photo;
@@ -38,6 +38,9 @@ export const GameUser = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Nome de usuário a apontar usuários não autenticados
+  GameUser.globalUser = 'guest';
+
   // Usuário atual
   GameUser.current = null;
 

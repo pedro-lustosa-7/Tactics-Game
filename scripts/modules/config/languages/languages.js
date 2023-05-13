@@ -31,7 +31,7 @@ defineProperties: {
         // Envia requisição para alteração do idioma
         return m.app.sendHttpRequest( {
           path: `/actions/change-language${ location.search }`,
-          method: 'PUT',
+          method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
           body: JSON.stringify( { language: language } ),
           isToBlock: true,

@@ -20,7 +20,8 @@ defineProperties: {
       cardImages: [
         'human-rookie-maceman', 'human-regular-maceman', 'human-veteran-maceman', 'human-elite-maceman',
         'human-rookie-axeman', 'human-regular-axeman', 'human-veteran-axeman', 'human-elite-axeman',
-        'human-rookie-swordsman', 'human-regular-swordsman', 'human-veteran-swordsman', 'human-elite-swordsman'
+        'human-rookie-swordsman', 'human-regular-swordsman', 'human-veteran-swordsman', 'human-elite-swordsman',
+        'human-rookie-spearman', 'human-regular-spearman', 'human-veteran-spearman', 'human-elite-spearman'
       ]
     }, {
       name: 'Bryan F. Rosado',
@@ -32,13 +33,6 @@ defineProperties: {
         'orc-novice-sorcerer', 'orc-disciple-sorcerer', 'orc-adept-sorcerer', 'orc-master-sorcerer',
         'orc-novice-warlock', 'orc-disciple-warlock', 'orc-adept-warlock', 'orc-master-warlock',
         'commander-ixohch'
-      ]
-    }, {
-      name: 'Diego Cunha',
-      cardImages: [
-        'elf-rookie-swordsman', 'elf-regular-swordsman', 'elf-veteran-swordsman', 'elf-elite-swordsman',
-        'elf-rookie-spearman', 'elf-regular-spearman', 'elf-veteran-spearman', 'elf-elite-spearman',
-        'elf-rookie-slingman', 'elf-regular-slingman', 'elf-veteran-slingman', 'elf-elite-slingman'
       ]
     }, {
       name: 'Júlio Rocha',

@@ -214,7 +214,7 @@ defineProperties: {
       // Salva baralho replicado no servidor
       yield m.app.sendHttpRequest( {
         path: `/actions/copy-deck${ location.search }`,
-        method: 'PUT',
+        method: 'PATCH',
         headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
         body: JSON.stringify( { deck: copiedMainDeck.toObject(), index: targetIndex } ),
         isToBlock: true,
@@ -277,7 +277,7 @@ defineProperties: {
       // Registra baralho renomeado no servidor
       yield m.app.sendHttpRequest( {
         path: `/actions/rename-deck${ location.search }`,
-        method: 'PUT',
+        method: 'PATCH',
         headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
         body: JSON.stringify( { deck: targetDeck.toObject(), formerName: formerName, index: m.GameUser.current.decks.indexOf( targetDeck ) } ),
         isToBlock: true,
@@ -340,7 +340,7 @@ defineProperties: {
       // Remove baralho alvo do servidor
       yield m.app.sendHttpRequest( {
         path: `/actions/remove-deck${ location.search }`,
-        method: 'PUT',
+        method: 'PATCH',
         headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
         body: JSON.stringify( { deckName: targetDeck.name } ),
         isToBlock: true,
@@ -403,7 +403,7 @@ defineProperties: {
       // Salva no servidor nova posição do baralho
       yield m.app.sendHttpRequest( {
         path: `/actions/update-deck${ location.search }`,
-        method: 'PUT',
+        method: 'PATCH',
         headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
         body: JSON.stringify( { deck: targetDeck.toObject(), index: targetIndex } ),
         isToBlock: true,

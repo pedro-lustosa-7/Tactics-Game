@@ -132,22 +132,6 @@ defineProperties: {
       // Encerra rodada
       this.flow.round.finish();
 
-      // Itera por paridades
-      // for( let parity of [ 'odd', 'even' ] ) {
-      //   // Identificadores
-      //   let player = this.players[ parity ],
-      //       userDeck = player.user.decks.find( deck => deck.name == player.gameDeck.name );
-
-      //   // Salva no servidor resultados da partida em relação ao baralho alvo
-      //   m.app.sendHttpRequest( {
-      //     path: `/actions/update-deck${ location.search }`,
-      //     method: 'PUT',
-      //     headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
-      //     body: JSON.stringify( { user: player.user.name, deck: userDeck.toObject(), index: player.user.decks.indexOf( userDeck ) } ),
-      //     isSilentError: true
-      //   } );
-      // }
-
       // Limpa baralhos
       this.decks.clear();
 
@@ -162,6 +146,29 @@ defineProperties: {
 
       // Nulifica jogador e partida atual
       GameMatch.current = m.GamePlayer.current = null;
+
+      // Salva resultado da partida no servidor
+      saveResult: {
+        ( async function () {
+          // Identificadores
+          var userPlayers = [ this.players.odd, this.players.even ].filter( player => player.user == m.GameUser.current );
+
+          // Itera por jogadores do usuário
+          for( let player of userPlayers ) {
+            // Identificadores
+            let userDeck = player.user.decks.find( deck => deck.name == player.gameDeck.name );
+
+            // Salva no servidor resultados da partida em relação ao baralho alvo
+            await m.app.sendHttpRequest( {
+              path: `/actions/update-deck${ location.search }`,
+              method: 'PATCH',
+              headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+              body: JSON.stringify( { deck: userDeck.toObject(), index: player.user.decks.indexOf( userDeck ) } ),
+              isSilentError: true
+            } );
+          }
+        } ).call( this );
+      }
 
       // Retorna partida
       return this;

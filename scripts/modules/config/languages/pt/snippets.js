@@ -162,7 +162,7 @@ import * as m from '../../../../modules.js';
     // Custo de fluxo gasto
     snippets.spentFlowCost = 'Custo de fluxo gasto';
 
-    // Usuário de testes
-    snippets.testUser = 'Usuário de Testes';
+    // Usuário global
+    snippets.globalUser = 'Visitante';
   }
 } )();

@@ -329,7 +329,7 @@ defineProperties: {
         // Salva conjunto de baralhos no servidor
         yield m.app.sendHttpRequest( {
           path: `/actions/save-deck${ location.search }`,
-          method: 'PUT',
+          method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
           body: JSON.stringify( { deck: this.main.toObject() } ),
           isToBlock: true,
@@ -349,7 +349,7 @@ defineProperties: {
         // Atualiza conjunto de baralhos no servidor
         yield m.app.sendHttpRequest( {
           path: `/actions/update-deck${ location.search }`,
-          method: 'PUT',
+          method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
           body: JSON.stringify( { deck: this.main.toObject(), index: m.GameUser.current.decks.indexOf( this.base ) } ),
           isToBlock: true,
