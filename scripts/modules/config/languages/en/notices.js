@@ -12,6 +12,8 @@ import * as m from '../../../../modules.js';
   notices.getModalText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'only-users-allowed':
+        return 'You must be logged in to perform this operation.';
       case 'select-defense-for-attack': {
         // Identificadores
         let attackName = m.languages.keywords.getManeuver( config.attack.name ),
@@ -153,6 +155,10 @@ import * as m from '../../../../modules.js';
   notices.getInvalidationText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'invalid-user':
+        return 'Invalid user.';
+      case 'only-1-match-at-a-time':
+        return 'Each user can only [search/be in] 1 match at a time.';
       case 'flow-must-be-redeployment':
         return 'The flow must be in the redeployment period.';
       case 'allocation-step-invalid-flow-cost':

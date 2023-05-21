@@ -164,14 +164,17 @@ Object.defineProperties( LoadingScreen, {
         var userData = data[ 1 ],
             gameUser = m.GameUser.current = new m.GameUser( { userData: userData } );
 
-        // Caso ambiente seja o de desenvolvimento, salva usuário do jogo em um identificador global
-        if( m.app.isInDevelopment ) window.gameUser = gameUser;
+        // Vincula ao socket do servidor dados do usuário alvo
+        m.sockets.setData( { 'user.name': gameUser.name, 'user.ranking': gameUser.ranking } );
 
         // Atualiza transparência do texto de iniciar
         startText.alpha = 1;
 
         // Permite que texto de iniciar execute evento de mudança de tela
         startText.buttonMode = startText.interactive = true;
+
+        // Caso ambiente seja o de desenvolvimento, salva usuário do jogo em um identificador global
+        if( m.app.isInDevelopment ) window.gameUser = gameUser;
       }
     }
   }

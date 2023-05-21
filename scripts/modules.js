@@ -26,6 +26,7 @@ export { data } from './modules/config/data.js';
 export { uri } from './modules/config/uri.js';
 export { assets } from './modules/config/assets.js';
 export { events } from './modules/config/events.js';
+export { sockets } from './modules/config/sockets.js';
 export { languages } from './modules/config/languages/languages.js';
 
 //// Do idioma

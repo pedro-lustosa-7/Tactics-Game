@@ -79,6 +79,9 @@ defineProperties: {
     // Executa configurações da barra de notificações
     m.noticeBar.init();
 
+    // Cria socket de conexão do usuário com o jogo
+    m.sockets.create();
+
     // Caso ambiente do jogo seja o de desenvolvimento, concede acesso global a dados de configurações
     if( app.isInDevelopment )
       [ window.gameApp, window.gameData, window.gameAssets, window.gameEvents, window.gameLanguage ] = [ app, m.data, m.assets, m.events, m.languages ];

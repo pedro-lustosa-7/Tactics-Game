@@ -94,8 +94,32 @@ defineProperties: {
     menuSections.play = {
       // Título
       caption: openingMenuTexts.play,
-      // Ação ao se clicar
-      action: () => m.GameScreen.change( new m.MatchScreen() )
+      // Submenus
+      sections: {
+        // Simulação
+        simulate: {
+          // Título
+          caption: openingMenuTexts.simulate,
+          // Ação ao se clicar
+          action: () => m.GameScreen.change( new m.MatchScreen() )
+        },
+        // Multijogador
+        multiplayer: {
+          // Título
+          caption: openingMenuTexts.multiplayer,
+          // Ação ao se clicar
+          action: () => m.GameUser.current.name != m.GameUser.globalUser ?
+            m.sockets.createMatch() :
+            new m.AlertModal( {
+              text: m.languages.notices.getModalText( 'only-users-allowed' )
+            } ).insert()
+        },
+        // Voltar
+        previous: {
+          // Título
+          caption: openingMenuTexts.back
+        }
+      }
     };
 
     /// Baralhos

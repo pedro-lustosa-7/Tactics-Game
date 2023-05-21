@@ -25,6 +25,8 @@ import * as m from '../../../../modules.js';
         manual: 'Manual',
         videos: 'Vídeos',
         play: 'Jogar',
+        simulate: 'Simular',
+        multiplayer: 'Multijogador',
         decks: 'Baralhos',
         view: 'Visualizar',
         build: 'Montar',

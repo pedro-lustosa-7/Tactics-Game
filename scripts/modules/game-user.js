@@ -17,6 +17,9 @@ export const GameUser = function ( config = {} ) {
   /// Atribuição do nome
   this.name = userData.name;
 
+  /// Atribuição da classificação
+  this.ranking = userData.ranking ?? this.ranking;
+
   /// Atribuição do nome de exibição
   account.displayName = this.name == GameUser.globalUser ? m.languages.snippets.globalUser : this.name.oToProperNoun();
 
@@ -54,11 +57,14 @@ defineProperties: {
     /// Nome
     user.name = '';
 
-    /// Informações da conta
-    user.account = {};
+    /// Classificação
+    user.ranking = 0;
 
     /// Baralhos
     user.decks = [];
+
+    /// Informações da conta
+    user.account = {};
 
     // Propriedades de 'account'
     let account = user.account;
