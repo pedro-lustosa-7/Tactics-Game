@@ -18,7 +18,7 @@ export const GameUser = function ( config = {} ) {
   this.name = userData.name;
 
   /// Atribuição da classificação
-  this.ranking = userData.ranking ?? this.ranking;
+  this.rating = userData.ranking?.rating ?? this.rating;
 
   /// Atribuição do nome de exibição
   account.displayName = this.name == GameUser.globalUser ? m.languages.snippets.globalUser : this.name.oToProperNoun();
@@ -37,6 +37,9 @@ export const GameUser = function ( config = {} ) {
     // Adiciona baralho ao arranjo de baralhos do usuário
     this.decks.push( deck );
   }
+
+  // Atribuição dos dados sobre partidas
+  this.matches = userData.matches ?? this.matches;
 }
 
 /// Propriedades do construtor
@@ -57,8 +60,8 @@ defineProperties: {
     /// Nome
     user.name = '';
 
-    /// Classificação
-    user.ranking = 0;
+    /// Indicador da habilidade do usuário
+    user.rating = 1500;
 
     /// Baralhos
     user.decks = [];
@@ -66,7 +69,10 @@ defineProperties: {
     /// Informações da conta
     user.account = {};
 
-    // Propriedades de 'account'
+    /// Informações sobre resultados de partidas do usuário
+    user.matches = {};
+
+    // Atribuição de propriedades de 'account'
     let account = user.account;
 
     /// Nome de exibição
@@ -74,5 +80,23 @@ defineProperties: {
 
     /// Foto de perfil
     account.photo = '';
+
+    // Atribuição de propriedades de 'matches'
+    let matches = user.matches;
+
+    /// Total
+    matches.total = 0;
+
+    /// Vitórias
+    matches.wins = 0;
+
+    /// Empates
+    matches.draws = 0;
+
+    /// Derrotas
+    matches.losses = 0;
+
+    /// Incompletudes
+    matches.unfinished = 0;
   }
 }

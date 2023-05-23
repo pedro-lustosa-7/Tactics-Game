@@ -198,19 +198,19 @@ defineProperties: {
     // Atribuição de propriedades de 'matches'
     let matches = deck.matches;
 
-    // Total
+    /// Total
     matches.total = 0;
 
-    // Vitórias
+    /// Vitórias
     matches.wins = 0;
 
-    // Empates
+    /// Empates
     matches.draws = 0;
 
-    // Derrotas
+    /// Derrotas
     matches.losses = 0;
 
-    // Incompletudes
+    /// Incompletudes
     matches.unfinished = 0;
   }
 }

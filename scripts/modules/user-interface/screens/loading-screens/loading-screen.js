@@ -164,8 +164,8 @@ Object.defineProperties( LoadingScreen, {
         var userData = data[ 1 ],
             gameUser = m.GameUser.current = new m.GameUser( { userData: userData } );
 
-        // Vincula ao socket do servidor dados do usuário alvo
-        m.sockets.setData( { 'user.name': gameUser.name, 'user.ranking': gameUser.ranking } );
+        // Vincula ao socket do servidor dados pertinentes do usuário alvo
+        m.sockets.setData( { 'user.name': userData.name, 'user.ranking': userData.ranking, 'user.matches': userData.matches } );
 
         // Atualiza transparência do texto de iniciar
         startText.alpha = 1;
