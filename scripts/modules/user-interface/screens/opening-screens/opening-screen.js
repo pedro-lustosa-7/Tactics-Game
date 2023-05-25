@@ -101,7 +101,11 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.simulate,
           // Ação ao se clicar
-          action: () => m.GameScreen.change( new m.MatchScreen() )
+          action: () => m.GameScreen.change( new m.MatchScreen( {
+            matchName: 'sample-match',
+            matchUsers: [ m.GameUser.current, m.GameUser.current ],
+            matchDecks: [ m.GameUser.current.decks[ 0 ], m.GameUser.current.decks[ 1 ] ]
+          } ) )
         },
         // Multijogador
         multiplayer: {
@@ -109,7 +113,7 @@ defineProperties: {
           caption: openingMenuTexts.multiplayer,
           // Ação ao se clicar
           action: () => m.GameUser.current.name != m.GameUser.globalUser ?
-            m.sockets.createMatch() :
+            m.sockets.enterMatchmaking() :
             new m.AlertModal( {
               text: m.languages.notices.getModalText( 'only-users-allowed' )
             } ).insert()

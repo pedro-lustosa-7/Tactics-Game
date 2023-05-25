@@ -8,10 +8,26 @@ export const MatchScreen = function ( config = {} ) {
   // Iniciação de propriedades
   MatchScreen.init( this );
 
+  // Identificadores
+  var { matchName, matchUsers, matchDecks } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( matchName && typeof matchName == 'string' );
+    m.oAssert( [ matchUsers, matchDecks ].every( argument => Array.isArray( argument ) && argument.length == 2 ) );
+    m.oAssert( matchUsers.every( user => user instanceof m.GameUser ) );
+    m.oAssert( matchDecks.every( deck => deck instanceof m.MainDeck ) );
+  }
+
   // Superconstrutor
   m.GameScreen.call( this, config );
 
   // Configurações pós-superconstrutor
+
+  /// Criação e captura da partida da tela
+  this.match = m.GameMatch.current = new m.GameMatch( {
+    name: matchName, users: matchUsers, decks: matchDecks
+  } );
 
   /// Eventos
 
@@ -616,10 +632,7 @@ Object.defineProperties( MatchScreen, {
   setupScreenEntering: {
     value: function () {
       // Identificadores
-      var { infoBar, timers } = this,
-          gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
-            decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
-          } ),
+      var { match: gameMatch, infoBar, timers } = this,
           { players: matchPlayers, decks: matchDecks, flow: matchFlow } = gameMatch,
           { field, pools } = gameMatch.environments,
           matchStages = m.FlowUnit.getAllStages(),
@@ -659,7 +672,6 @@ Object.defineProperties( MatchScreen, {
       buildInfoBar: {
         // Identificadores
         let { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
-            { displayName: userName, photo: userPhoto } = m.GameUser.current.account,
             textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
             [ barHeight, outerMarginX ] = [ 40, 50 ];
 
@@ -748,10 +760,11 @@ Object.defineProperties( MatchScreen, {
                   [ accountData, movesData, deckData, fateData, readinessData ] : [ fateData, deckData, movesData, accountData, readinessData ],
                 marginX = 4;
 
-            // Conteúdo da subseção de dados da conta
+            // Conteúdo da subseção de dados das contas de usuários
             accountDataContent: {
-              // Geração da foto de perfil do jogador
-              let playerPhoto = accountData.playerPhoto = accountData.addChild( new PIXI.Sprite.from( userPhoto ) );
+              // Identificadores
+              let { displayName: userName, photo: userPhoto } = matchPlayers[ parity ].user.account,
+                  playerPhoto = accountData.playerPhoto = accountData.addChild( new PIXI.Sprite.from( userPhoto ) );
 
               // Configurações da foto
 

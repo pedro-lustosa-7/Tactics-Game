@@ -9,48 +9,72 @@ export const GameMatch = function ( config = {} ) {
   GameMatch.init( this );
 
   // Identificadores
-  var { decks } = config;
+  var { name, users, decks } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ decks?.odd, decks?.even ].every( deck => deck instanceof m.MainDeck ) );
-    m.oAssert( [ decks.odd, decks.even ].every( deck => deck.owner instanceof m.GameUser ) );
+    m.oAssert( name && typeof name == 'string' );
+    m.oAssert( [ users, decks ].every( argument => Array.isArray( argument ) && argument.length == 2 ) );
+    m.oAssert( users.every( user => user instanceof m.GameUser ) );
+    m.oAssert( decks.every( ( deck, index ) => deck instanceof m.MainDeck && deck.owner == users[ index ] ) );
   }
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome
-  this.name = config.name || this.name;
+  /// Atribuição do nome
+  this.name = name;
 
-  /// Jogadores
-  Object.assign( this.players, {
-    odd: new m.GamePlayer( { parity: 'odd', user: decks.odd.owner } ),
-    even: new m.GamePlayer( { parity: 'even', user: decks.even.owner } )
-  } );
+  /// Identifica se partida é ou não uma simulação
+  this.isSimulation = users[ 0 ].name == users[ 1 ].name;
 
-  /// Baralhos
+  /// Configuração dos jogadores
+  configPlayers: {
+    // Identificadores
+    let usersToAssign = users.slice(),
+        oddUser = usersToAssign.splice( Math.floor( Math.random() * usersToAssign.length ), 1 ).pop(),
+        evenUser = usersToAssign.pop();
 
-  //// Atualização da quantidade total de partidas
-  for( let parity of [ 'odd', 'even' ] ) decks[ parity ].matches.total++;
+    // Gera jogadores da partida
+    Object.assign( this.players, {
+      odd: new m.GamePlayer( { parity: 'odd', user: oddUser } ),
+      even: new m.GamePlayer( { parity: 'even', user: evenUser } )
+    } );
 
-  //// Geração dos baralhos da partida
-  Object.assign( this.decks, {
-    odd: decks.odd.copy( { owner: this.players.odd, includeName: true, includeDate: true, includeMatches: true } ),
-    even: decks.even.copy( { owner: this.players.even, includeName: true, includeDate: true, includeMatches: true } )
-  } );
+    // Caso partida não seja uma simulação, atualiza quantidade total de partidas dos jogadores
+    if( !this.isSimulation )
+      for( let user of users ) user.matches.total++;
+  }
 
-  /// Ambientes
+  /// Configuração dos baralhos
+  configDecks: {
+    // Gera baralhos da partida
+    Object.assign( this.decks, {
+      odd: decks.find( deck => deck.owner == this.players.odd.user ).copy( {
+        owner: this.players.odd, includeName: true, includeDate: true, includeMatches: true
+      } ),
+      even: decks.findLast( deck => deck.owner == this.players.even.user ).copy( {
+        owner: this.players.even, includeName: true, includeDate: true, includeMatches: true
+      } )
+    } );
 
-  //// Campo
-  this.environments.field = new m.Field( {
-    owners: { odd: this.players.odd, even: this.players.even }
-  } );
+    // Caso partida não seja uma simulação, atualiza quantidade total de partidas dos baralhos
+    if( !this.isSimulation )
+      for( let deck of decks ) deck.matches.total++;
+  }
 
-  //// Róis
-  for( let parity of [ 'odd', 'even' ] ) this.environments.pools[ parity ] = new m.Pool( { owner: this.players[ parity ] } );
+  /// Configuração dos ambientes
+  configEnvironments: {
+    // Gera campo
+    this.environments.field = new m.Field( {
+      owners: { odd: this.players.odd, even: this.players.even }
+    } );
+
+    // Gera róis
+    for( let parity of [ 'odd', 'even' ] ) this.environments.pools[ parity ] = new m.Pool( { owner: this.players[ parity ] } );
+  }
 }
 
 /// Propriedades do construtor
@@ -69,7 +93,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Nome
-    match.name = 'game-match';
+    match.name = '';
 
     /// Jogadores
     match.players = {};
@@ -83,8 +107,8 @@ defineProperties: {
     /// Fluxo
     match.flow = {};
 
-    /// Indica se partida está no modo 'hotseat'
-    match.isHotseat = true;
+    /// Indica se partida é apenas uma simulação
+    match.isSimulation = false;
 
     /// Inicia uma partida
     match.begin = function () {
@@ -149,9 +173,21 @@ defineProperties: {
 
       // Salva resultado da partida no servidor
       saveResult: {
+        // Apenas executa bloco caso partida não seja uma simulação
+        if( this.isSimulation ) break saveResult;
+
         ( async function () {
           // Identificadores
           var userPlayers = [ this.players.odd, this.players.even ].filter( player => player.user == m.GameUser.current );
+
+          // Salva no servidor resultados da partida em relação ao usuário alvo
+          await m.app.sendHttpRequest( {
+            path: `/actions/update-user${ location.search }`,
+            method: 'PATCH',
+            headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+            body: JSON.stringify( { dataObject: { 'matches': m.GameUser.current.matches } } ),
+            isSilentError: true
+          } );
 
           // Itera por jogadores do usuário
           for( let player of userPlayers ) {
@@ -232,16 +268,19 @@ defineProperties: {
     /// Par
     players.even = undefined;
 
-    /// Controla jogador atual da partida
-    players.controlCurrent = function ( eventData = {} ) {
+    /// Alterna jogador atual do usuário da partida, de modo que ele seja sempre igual ao controlador do fluxo
+    players.toggleCurrent = function ( eventData = {} ) {
+      // Apenas executa função caso partida seja uma simulada
+      if( !match.isSimulation ) return false;
+
       // Identificadores
       var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
 
-      // Para partidas em 'hotseat', define jogador atual como o cuja paridade corresponder com a do estágio atual
-      if( match.isHotseat ) m.GamePlayer.current = this[ eventTarget.parity ];
+      // Define jogador atual como o cuja paridade corresponder com a do estágio atual
+      m.GamePlayer.current = this[ eventTarget.parity ];
     }
 
     /// Adiciona pontos de destino intransitivos pré-definidos

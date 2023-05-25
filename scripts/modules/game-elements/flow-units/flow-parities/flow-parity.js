@@ -36,8 +36,8 @@ export const FlowParity = function ( config = {} ) {
   /// Avanço do fluxo
   m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.advance( eventData ) );
 
-  /// Controle do jogador atual
-  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.controlCurrent( eventData ) );
+  /// Para partidas simuladas, alterna jogador atual, para que ele seja sempre igual ao controlador do fluxo
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.toggleCurrent( eventData ) );
 }
 
 /// Propriedades do construtor
