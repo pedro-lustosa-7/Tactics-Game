@@ -67,28 +67,34 @@ defineProperties: {
 
     /// Determina vencedor da rodada
     round.setWinner = function ( eventData = {} ) {
+      // Não executa função caso jogador do usuário alvo seja uma inteligência artificial
+      if( m.GamePlayer.current.isAi ) return;
+
       // Identificadores
       var { eventCategory, eventType } = eventData,
-          { isSimulation, players: matchPlayers } = m.GameMatch.current,
+          match = m.GameMatch.current,
+          matchPlayers = [ 'odd', 'even' ].map( parity => match.players[ parity ] ),
           winResult = 0;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
 
-      // Itera por paridades
-      for( let parity of [ 'odd', 'even' ] ) {
-        // Identificadores
-        let currentPlayer = matchPlayers[ parity ],
-            userDeck = currentPlayer.user.decks.find( deck => deck.name == currentPlayer.gameDeck.name );
+      // Registra conclusão da partida
+      match.stats.isFinished = true;
 
-        // Caso partida atual não seja uma simulação, computa-a como inconcluída para inteligências artificiais, que podem estar substituindo abandonadores
-        if( !isSimulation && currentPlayer.isAi ) currentPlayer.user.matches.unfinished++, userDeck.matches.unfinished++;
+      // Itera por jogadores
+      for( let player of matchPlayers ) {
+        // Identificadores
+        let userDeck = player.user.decks.find( deck => deck.name == player.gameDeck.name );
+
+        // Caso partida atual não seja uma simulação e jogador alvo não seja uma inteligência artificial, computa partida como concluída
+        if( !match.isSimulation && !player.isAi ) player.user.matches.unfinished--, userDeck.matches.unfinished--;
 
         // Caso um dos jogadores deva vencer, ajusta resultado da vitória
-        if( currentPlayer.isToWin ) parity == 'odd' ? winResult++ : winResult--;
+        if( player.isToWin ) player.parity == 'odd' ? winResult++ : winResult--;
 
         // Redefine indicador de se jogador alvo deve vencer
-        currentPlayer.isToWin = false;
+        player.isToWin = false;
       }
 
       // Executa operações segundo resultado da vitória
@@ -97,13 +103,16 @@ defineProperties: {
       // Define vitória
       function setWin() {
         // Identificadores
-        var winner = matchPlayers[ winResult == 1 ? 'odd' : 'even' ],
-            loser = matchPlayers[ winResult == 1 ? 'even' : 'odd' ];
+        var winner = m.GameMatch.current.players[ winResult == 1 ? 'odd' : 'even' ],
+            loser = m.GameMatch.current.players[ winResult == 1 ? 'even' : 'odd' ];
 
-        // Atualiza dados sobre partidas
-        updateMatchStats: {
+        // Registra na partida nome do usuário que a venceu
+        match.stats.winner = winner.user.name;
+
+        // Atualiza dados sobre jogadores
+        updatePlayerStats: {
           // Apenas executa bloco caso partida não seja uma simulação
-          if( isSimulation ) break updateMatchStats;
+          if( match.isSimulation ) break updatePlayerStats;
 
           // Para caso vencedor não seja uma inteligência artificial
           if( !winner.isAi ) {
@@ -124,6 +133,9 @@ defineProperties: {
           }
         }
 
+        // Atualiza resultado da partida no servidor
+        match.updateServer();
+
         // Notifica jogadores sobre vencedor da partida
         return new m.AlertModal( {
           text: m.languages.notices.getModalText( 'notify-round-winner', { winner: winner } ),
@@ -133,26 +145,26 @@ defineProperties: {
 
       // Define empate
       function setDraw() {
-        // Atualiza dados sobre partidas
-        updateMatchStats: {
+        // Atualiza dados sobre jogadores
+        updatePlayerStats: {
           // Apenas executa bloco caso partida não seja uma simulação
-          if( isSimulation ) break updateMatchStats;
+          if( match.isSimulation ) break updatePlayerStats;
 
-          // Itera por paridades
-          for( let parity of [ 'odd', 'even' ] ) {
-            // Identificadores
-            let currentPlayer = matchPlayers[ parity ];
-
+          // Itera por jogadores
+          for( let player of matchPlayers ) {
             // Filtra jogadores que forem uma inteligência artificial
-            if( currentPlayer.isAi ) continue;
+            if( player.isAi ) continue;
 
             // Computa empate para o jogador alvo
-            currentPlayer.user.matches.draws++;
+            player.user.matches.draws++;
 
             // Computa empate no baralho usado do jogador alvo
-            currentPlayer.user.decks.find( deck => deck.name == currentPlayer.gameDeck.name ).matches.draws++;
+            player.user.decks.find( deck => deck.name == player.gameDeck.name ).matches.draws++;
           }
         }
+
+        // Atualiza resultado da partida no servidor
+        match.updateServer();
 
         // Notifica jogadores sobre empate
         return new m.AlertModal( {

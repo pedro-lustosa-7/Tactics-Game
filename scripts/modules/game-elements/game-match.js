@@ -45,7 +45,7 @@ export const GameMatch = function ( config = {} ) {
 
     // Caso partida não seja uma simulação, atualiza quantidade total de partidas dos jogadores
     if( !this.isSimulation )
-      for( let user of users ) user.matches.total++;
+      for( let user of users ) user.matches.total++, user.matches.unfinished++;
   }
 
   /// Configuração dos baralhos
@@ -62,7 +62,7 @@ export const GameMatch = function ( config = {} ) {
 
     // Caso partida não seja uma simulação, atualiza quantidade total de partidas dos baralhos
     if( !this.isSimulation )
-      for( let deck of decks ) deck.matches.total++;
+      for( let deck of decks ) deck.matches.total++, deck.matches.unfinished++;
   }
 
   /// Configuração dos ambientes
@@ -95,6 +95,12 @@ defineProperties: {
     /// Nome
     match.name = '';
 
+    /// Indica se partida é apenas uma simulação
+    match.isSimulation = false;
+
+    /// Estatísticas da partida
+    match.stats = {};
+
     /// Jogadores
     match.players = {};
 
@@ -106,9 +112,6 @@ defineProperties: {
 
     /// Fluxo
     match.flow = {};
-
-    /// Indica se partida é apenas uma simulação
-    match.isSimulation = false;
 
     /// Inicia uma partida
     match.begin = function () {
@@ -139,9 +142,10 @@ defineProperties: {
       // Inicia rodada
       this.flow.round.begin();
 
-      // Eventos
+      // Atualiza servidor sobre estado da partida e de jogadores
+      this.updateServer();
 
-      /// Para controlar avanço do fluxo
+      // Adiciona evento para controlar avanço do fluxo
       window.addEventListener( 'keydown', this.flow.controlProgress );
 
       // Retorna partida
@@ -171,43 +175,54 @@ defineProperties: {
       // Nulifica jogador e partida atual
       GameMatch.current = m.GamePlayer.current = null;
 
-      // Salva resultado da partida no servidor
-      saveResult: {
-        // Apenas executa bloco caso partida não seja uma simulação
-        if( this.isSimulation ) break saveResult;
-
-        ( async function () {
-          // Identificadores
-          var userPlayers = [ this.players.odd, this.players.even ].filter( player => player.user == m.GameUser.current );
-
-          // Salva no servidor resultados da partida em relação ao usuário alvo
-          await m.app.sendHttpRequest( {
-            path: `/actions/update-user${ location.search }`,
-            method: 'PATCH',
-            headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
-            body: JSON.stringify( { dataObject: { 'matches': m.GameUser.current.matches } } ),
-            isSilentError: true
-          } );
-
-          // Itera por jogadores do usuário
-          for( let player of userPlayers ) {
-            // Identificadores
-            let userDeck = player.user.decks.find( deck => deck.name == player.gameDeck.name );
-
-            // Salva no servidor resultados da partida em relação ao baralho alvo
-            await m.app.sendHttpRequest( {
-              path: `/actions/update-deck${ location.search }`,
-              method: 'PATCH',
-              headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
-              body: JSON.stringify( { deck: userDeck.toObject(), index: player.user.decks.indexOf( userDeck ) } ),
-              isSilentError: true
-            } );
-          }
-        } ).call( this );
-      }
-
       // Retorna partida
       return this;
+    }
+
+    /// Atualiza servidor sobre estatísticas da partida e de seus jogadores
+    match.updateServer = async function () {
+      // Identificadores
+      var matchPlayers = [ this.players.odd, this.players.even ],
+          firstHumanPlayer = matchPlayers.find( player => !player.isAi );
+
+      // Não executa função caso partida seja uma simulação
+      if( this.isSimulation ) return false;
+
+      // Não executa função caso usuário alvo não seja o primeiro usuário humano ainda existente na partida
+      if( firstHumanPlayer?.user.name != m.GameUser.current.name ) return false;
+
+      // Salva no servidor estatísticas da partida
+      m.app.sendHttpRequest( {
+        path: `/actions/update-match${ location.search }`,
+        method: 'PATCH',
+        headers: [ [ 'content-type', 'application/json' ] ],
+        body: JSON.stringify( { match: this.name, dataObject: { 'stats': this.stats } } ),
+        isSilentError: true
+      } );
+
+      // Itera por jogadores da partida
+      for( let player of matchPlayers ) {
+        // Identificadores
+        let userDeck = player.user.decks.find( deck => deck.name == player.gameDeck.name );
+
+        // Salva no servidor situação atual de partidas do jogador alvo
+        await m.app.sendHttpRequest( {
+          path: `/actions/update-user${ location.search }`,
+          method: 'PATCH',
+          headers: [ [ 'content-type', 'application/json' ] ],
+          body: JSON.stringify( { user: player.user.name, dataObject: { 'matches': player.user.matches } } ),
+          isSilentError: true
+        } );
+
+        // Salva no servidor situação atual de partidas do baralho do jogador alvo
+        await m.app.sendHttpRequest( {
+          path: `/actions/update-deck${ location.search }`,
+          method: 'PATCH',
+          headers: [ [ 'content-type', 'application/json' ] ],
+          body: JSON.stringify( { user: player.user.name, deck: userDeck.toObject(), index: player.user.decks.indexOf( userDeck ) } ),
+          isSilentError: true
+        } );
+      }
     }
 
     // Configura uma ficha convocada na partida
@@ -258,6 +273,15 @@ defineProperties: {
         }
       }
     }
+
+    // Atribuição de propriedades de 'match.stats'
+    let matchStats = match.stats;
+
+    /// Indica se partida foi concluída
+    matchStats.isFinished = false;
+
+    /// Indica vencedor da partida
+    matchStats.winner = '';
 
     // Atribuição de propriedades de 'players'
     let players = match.players;

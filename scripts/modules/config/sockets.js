@@ -33,7 +33,7 @@ defineProperties: {
   // Entra na criação de partidas
   sockets.enterMatchmaking = function () {
     // Indica que jogador alvo aguarda criação de uma partida
-    this.current.emit( 'enter-matchmaking' );
+    return this.current.emit( 'enter-matchmaking' );
   }
 
   // Gera uma nova partida
