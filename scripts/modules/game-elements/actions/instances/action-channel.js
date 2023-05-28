@@ -468,3 +468,6 @@ ActionChannel.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionChannel }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionChannel );

@@ -242,3 +242,6 @@ ActionEngage.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionEngage }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionEngage );

@@ -82,6 +82,12 @@ defineProperties: {
       return adjacentSlots;
     }
 
+    /// Retorna um identificador único para a casa em relação a uma partida
+    slot.getMatchId = function () {
+      // Retorna nome da casa
+      return this.name;
+    }
+
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = slot.maxAttachments;
 
@@ -90,6 +96,23 @@ defineProperties: {
 
     /// Mana
     maxAttachments.mana = 20;
+  }
+
+  // Retorna uma casa a partir de seu identificador na partida atual
+  FieldSlot.getFromMatchId = function ( matchId ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( m.GameMatch.current );
+      m.oAssert( matchId && typeof matchId == 'string' );
+      m.oAssert( matchId.length == 2 || matchId.length == 5 );
+    }
+
+    // Identificadores
+    var field = m.GameMatch.current.environments.field,
+        fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ];
+
+    // Retorna casa com o nome do identificador passado
+    return fieldSlots.find( slot => slot.name == matchId ) ?? false;
   }
 }
 

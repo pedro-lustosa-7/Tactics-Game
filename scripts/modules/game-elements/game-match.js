@@ -33,9 +33,9 @@ export const GameMatch = function ( config = {} ) {
   /// Configuração dos jogadores
   configPlayers: {
     // Identificadores
-    let usersToAssign = users.slice(),
-        oddUser = usersToAssign.splice( Math.floor( Math.random() * usersToAssign.length ), 1 ).pop(),
-        evenUser = usersToAssign.pop();
+    let matchNumber = Number( this.name.replace( /\D/g, '' ) ),
+        oddUser = users.oCycle( matchNumber ),
+        evenUser = users.oCycle( matchNumber + 1 );
 
     // Gera jogadores da partida
     Object.assign( this.players, {
@@ -755,6 +755,9 @@ defineProperties: {
 
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
+
+      // Não executa função caso paridade atual não corresponda à do jogador do usuário
+      if( flow.parity.parity != m.GamePlayer.current.parity ) return;
 
       // Não executa função caso haja uma barra sobre ações sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;

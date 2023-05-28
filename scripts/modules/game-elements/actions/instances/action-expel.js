@@ -161,3 +161,6 @@ ActionExpel.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionExpel }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionExpel );

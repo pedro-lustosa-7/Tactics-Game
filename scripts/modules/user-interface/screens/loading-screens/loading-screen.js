@@ -147,15 +147,21 @@ Object.defineProperties( LoadingScreen, {
       }
 
       /// Carrega dados do usuário alvo
-      function loadUserData() {
-        // Retorna promessa a ser cumprida após carregamento dos dados do usuário
-        return m.app.sendHttpRequest( {
+      async function loadUserData() {
+        // Carregamento e captura dos dados do usuário
+        var userData = await m.app.sendHttpRequest( {
           path: `/actions/load-user-data${ location.search }`,
           method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
           isSilentError: true,
           onLoad: ( request ) => JSON.parse( request.response )
         } );
+
+        // Vincula ao socket do servidor dados pertinentes do usuário alvo
+        await m.sockets.setData( { 'user.name': userData.name, 'user.ranking': userData.ranking, 'user.matches': userData.matches } );
+
+        // Retorna dados do usuário alvo
+        return userData;
       }
 
       /// Ações a serem executadas após conclusão de carregamento dos ativos
@@ -163,9 +169,6 @@ Object.defineProperties( LoadingScreen, {
         // Identificadores
         var userData = data[ 1 ],
             gameUser = m.GameUser.current = new m.GameUser( { userData: userData } );
-
-        // Vincula ao socket do servidor dados pertinentes do usuário alvo
-        m.sockets.setData( { 'user.name': userData.name, 'user.ranking': userData.ranking, 'user.matches': userData.matches } );
 
         // Atualiza transparência do texto de iniciar
         startText.alpha = 1;

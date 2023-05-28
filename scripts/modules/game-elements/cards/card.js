@@ -285,6 +285,71 @@ defineProperties: {
       }
     }
 
+    /// Retorna um identificador único para a carta em relação a uma partida
+    card.getMatchId = function () {
+      // Identificadores pré-validação
+      var cardDeck = this.deck ?? this.summoner.deck,
+          cardPlayer = cardDeck?.owner;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( m.GameMatch.current );
+        m.oAssert( cardPlayer instanceof m.GamePlayer );
+      }
+
+      // Identificadores pós-validação
+      var matchId = '';
+
+      // Adiciona ao identificador da partida tipo de baralho em que carta está
+      matchId += cardDeck instanceof m.MainDeck ? 'M' : 'S';
+
+      // Adiciona ao identificador da partida paridade do jogador da carta
+      matchId += cardPlayer.parity == 'odd' ? '1' : '2';
+
+      // Adiciona ao identificador da partida um separador
+      matchId += '-';
+
+      // Adiciona ao identificador da partida índice da carta em seu baralho alvo
+      matchId += cardDeck.cards.indexOf( this.summoner ?? this );
+
+      // Caso carta não tenha sido convocada, encerra função
+      if( !this.summoner ) return matchId;
+
+      // Adiciona ao identificador da partida indicador de que carta é uma ficha ou um equipamento embutido
+      matchId += this.isToken ? 'S' : this.isEmbedded ? 'E' : '?';
+
+      // Identifica como proceder em função do indicador adicionado à carta
+      switch( matchId.slice( -1 ) ) {
+        // Para fichas
+        case 'S':
+          // Adiciona ao identificador da partida posição de carta no arranjo de convocados de seu convocante
+          matchId += this.summoner.summons.indexOf( this );
+
+          // Encerra operação
+          break;
+        // Para equipamentos embutidos
+        case 'E': {
+          // Identifica se equipamento está diretamente vinculado a seu dono, ou se está antes vinculado a outro equipamento
+          let isDirectAttachment = this.attacher == this.summoner;
+
+          // Adiciona ao identificador da partida posição de carta no arranjo de equipamentos embutidos de seu convocante
+          matchId += this.summoner.attachments.embedded.indexOf( isDirectAttachment ? this : this.attacher );
+
+          // Caso equipamento esteja vinculado a outro equipamento, adiciona sua posição no índice de vinculados de seu vinculante
+          if( !isDirectAttachment ) matchId += '+' + this.attacher.attachments.embedded.indexOf( this );
+
+          // Encerra operação
+          break;
+        }
+        // Para outros casos, lança um erro
+        default:
+          throw new Error( `Unexpected card for getting the match id.` );
+      }
+
+      // Retorna identificador da partida de carta
+      return matchId;
+    }
+
     // Atribuição de propriedades de 'body'
     let body = card.body;
 
@@ -546,6 +611,51 @@ defineProperties: {
 
       // Retorna comandante apontado
       return new targetConstructor();
+    }
+  }
+
+  // Retorna uma carta a partir de seu identificador na partida atual
+  Card.getFromMatchId = function ( matchId ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( m.GameMatch.current );
+      m.oAssert( typeof matchId == 'string' && matchId.length >= 4 );
+      m.oAssert( [ 'M', 'S' ].includes( matchId[ 0 ] ) );
+      m.oAssert( [ '1', '2' ].includes( matchId[ 1 ] ) );
+      m.oAssert( matchId[ 2 ] == '-' );
+      m.oAssert( /\d/.test( matchId[ 3 ] ) );
+    }
+
+    // Identificadores
+    var gameMatch = m.GameMatch.current,
+        targetParity = matchId[ 1 ] == '1' ? 'odd' : 'even',
+        targetDeck = matchId[ 0 ] == 'M' ? gameMatch.decks[ targetParity ] : gameMatch.decks[ targetParity ].sideDeck,
+        idSuffix = matchId.slice( 3 ),
+        idSuffixIndexes = idSuffix.split( /\D/ ),
+        deckIndex = idSuffixIndexes[ 0 ],
+        deckCard = targetDeck.cards[ deckIndex ];
+
+    // Caso identificador de partida aponte para uma carta de baralho, retorna-a
+    if( idSuffixIndexes.length == 1 ) return deckCard ?? false;
+
+    // Identifica carta segundo letra indicadora de seu tipo
+    switch( idSuffix[ idSuffix.search( /\D/ ) ] ) {
+      // Para fichas
+      case 'S':
+        // Retorna ficha que corresponder ao índice apontado pelo identificador
+        return deckCard.summons[ idSuffixIndexes[ 1 ] ] ?? false;
+      // Para equipamentos embutidos
+      case 'E': {
+        // Identificadores
+        let attachment = deckCard.attachments.embedded[ idSuffixIndexes[ 1 ] ] ?? false,
+            subIndex = idSuffixIndexes[ 2 ];
+
+        // Retorna equipamento em função de se ele está diretamente vinculado a seu dono ou vinculado antes a outro equipamento
+        return !subIndex ? attachment : attachment?.attachments.embedded[ subIndex ] ?? false;
+      }
+      // Para outros casos, lança um erro
+      default:
+        throw new Error( `"${ matchId }" is an unexpected match id.` );
     }
   }
 }

@@ -89,3 +89,6 @@ ActionUnsummon.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionUnsummon }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionUnsummon );

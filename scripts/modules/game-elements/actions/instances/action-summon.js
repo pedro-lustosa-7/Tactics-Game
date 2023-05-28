@@ -257,3 +257,6 @@ ActionSummon.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionSummon }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionSummon );

@@ -207,3 +207,6 @@ ActionEquip.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionEquip }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionEquip );

@@ -201,3 +201,6 @@ ActionIntercept.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionIntercept }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionIntercept );

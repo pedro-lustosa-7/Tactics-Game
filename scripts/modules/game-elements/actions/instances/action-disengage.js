@@ -156,3 +156,6 @@ ActionDisengage.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionDisengage }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionDisengage );

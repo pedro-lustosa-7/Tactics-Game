@@ -27,8 +27,11 @@ export const GameAction = function ( config = {} ) {
 
   // Atribuição de propriedades pós-superconstrutor
 
-  /// Acionante
-  this.committer = config.committer;
+  /// Acionante e alvo
+  for( let key of [ 'committer', 'target' ] ) this[ key ] = config[ key ] ?? this[ key ];
+
+  /// Indicador de se ação é uma propagada
+  this.isPropagated = Boolean( config.isPropagated );
 
   /// Grau de acionamento
   commitment.degree = ( function () {
@@ -54,6 +57,9 @@ export const GameAction = function ( config = {} ) {
   /// Caso ação seja dedicada e acionante um humano, adiciona eventos relativos à característica 'adaptiveTactics'
   if( this.commitment.type == 'dedicated' && this.committer instanceof m.Human )
     for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerAdaptiveTactics, { context: m.Human } );
+
+  /// Para ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
+  if( !this.isPropagated ) m.events.actionChangeStart.commit.add( this, m.sockets.propagateAction, { context: m.sockets } );
 }
 
 /// Propriedades do construtor
@@ -79,6 +85,9 @@ defineProperties: {
 
     /// Estágios alvos
     action.targetStages = [];
+
+    /// Indica se ação é uma propagada
+    action.isPropagated = false;
 
     /// Execução atual de 'action.execute'
     action.currentExecution = null;
@@ -242,8 +251,11 @@ defineProperties: {
       // Sinaliza fim do término da ação
       m.events.actionChangeEnd[ eventType ].emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
-      // Caso período atual seja o do combate, atualiza disponibilidade do acionante; do contrário, atualiza seu texto sobre custo de fluxo de ações gastas
-      isCombatPeriod ? actionCommitter.readiness.update() : m.Being.updateSpentFlowCostText( { currentTarget: actionCommitter } );
+      // Caso período atual seja o do combate, atualiza disponibilidade do acionante
+      if( isCombatPeriod ) actionCommitter.readiness.update()
+
+      // Do contrário, caso se esteja na etapa da alocação, atualiza texto sobre custo de fluxo de ações gastas do acionante
+      else if( matchFlow.step instanceof m.AllocationStep ) m.Being.updateSpentFlowCostText( { currentTarget: actionCommitter } );
 
       // Retorna ação
       return this;
@@ -287,6 +299,19 @@ defineProperties: {
 
       // Retorna ação
       return this;
+    }
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target?.getMatchId() ?? null
+      };
     }
 
     // Atribuição de propriedades de 'commitment'

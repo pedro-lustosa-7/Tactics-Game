@@ -180,3 +180,6 @@ ActionHandle.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionHandle }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionHandle );

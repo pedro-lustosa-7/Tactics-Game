@@ -129,3 +129,6 @@ ActionSustain.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionSustain }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionSustain );

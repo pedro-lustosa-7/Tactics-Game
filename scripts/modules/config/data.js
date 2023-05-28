@@ -181,4 +181,19 @@ defineProperties: {
     items: [],
     spells: []
   };
+
+  // Ações do jogo
+  data.actions = [];
+
+  // Retorna um componente do jogo a partir de seu identificador na partida atual
+  data.getFromMatchId = function ( matchId ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( m.GameMatch.current );
+      m.oAssert( matchId && typeof matchId == 'string' );
+    }
+
+    // Delega identificação do componente em função de se ele é uma carta ou casa
+    return [ 'M', 'S' ].some( letter => matchId.startsWith( letter ) ) ? m.Card.getFromMatchId( matchId ) : m.FieldSlot.getFromMatchId( letter );
+  }
 }

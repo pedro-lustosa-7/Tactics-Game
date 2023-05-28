@@ -62,17 +62,23 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
-      new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-target-card' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
+      // Escolha do alvo
+      targetChoice: {
+        // Não executa bloco caso ação já tenha um alvo
+        if( this.target ) break targetChoice;
 
-      // Interrompe execução da função para seleção de seu alvo
-      let target = this.target = yield;
+        // Monta barra sobre notificação de seleção de alvo
+        new m.StaticBar( {
+          name: this.name,
+          barText: m.languages.notices.getChoiceText( 'choose-target-card' ),
+          isRemovable: true,
+          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+          removeAction: this.cancel.bind( this )
+        } );
+
+        // Interrompe execução da função para seleção de seu alvo
+        this.target = yield;
+      }
 
       // Aciona ação
       return this.commit();
@@ -184,3 +190,6 @@ ActionSwap.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionSwap }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionSwap );

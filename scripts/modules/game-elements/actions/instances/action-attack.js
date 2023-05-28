@@ -22,9 +22,6 @@ export const ActionAttack = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Atribui alvo do ataque, caso ele já tenha sido definido
-  this.target = config.target ?? this.target;
-
   /// Caso ataque deva ser livre, ajusta seu acionamento
   if( isFree ) [ this.commitment.type, this.commitment.subtype ] = [ 'free', '' ];
 
@@ -783,3 +780,6 @@ ActionAttack.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionAttack }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionAttack );

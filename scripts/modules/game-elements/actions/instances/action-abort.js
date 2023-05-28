@@ -85,3 +85,6 @@ ActionAbort.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionAbort }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionAbort );

@@ -203,3 +203,6 @@ ActionRelocate.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionRelocate }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionRelocate );

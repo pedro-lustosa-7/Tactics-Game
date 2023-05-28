@@ -152,3 +152,6 @@ ActionRetreat.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionRetreat }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionRetreat );

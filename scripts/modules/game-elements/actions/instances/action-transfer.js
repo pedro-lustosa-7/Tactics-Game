@@ -263,3 +263,6 @@ ActionTransfer.prototype = Object.create( m.GameAction.prototype, {
   // Construtor
   constructor: { value: ActionTransfer }
 } );
+
+/// Inclusão de ação no arranjo de ações
+m.data.actions.push( ActionTransfer );

@@ -23,17 +23,20 @@ defineProperties: {
 
     // Evento para se gerar uma partida após o encontro de um oponente adequado
     this.current.addEventListener( 'match-created', sockets.createMatch );
+
+    // Evento para se acionar uma ação propagada
+    this.current.addEventListener( 'commit-action', sockets.commitAction );
   }
 
   // Vincula ao socket do servidor dados diversos
-  sockets.setData = function ( dataObject = {} ) {
-    return this.current.emit( 'set-data', dataObject );
+  sockets.setData = async function ( dataObject = {} ) {
+    await this.current.emitWithAck( 'set-data', dataObject );
   }
 
   // Entra na criação de partidas
   sockets.enterMatchmaking = function () {
     // Indica que jogador alvo aguarda criação de uma partida
-    return this.current.emit( 'enter-matchmaking' );
+    this.current.emit( 'enter-matchmaking' );
   }
 
   // Gera uma nova partida
@@ -54,5 +57,57 @@ defineProperties: {
       matchUsers: matchUsers,
       matchDecks: [ matchUsers[ 0 ].decks[ 0 ], matchUsers[ 1 ].decks[ 0 ] ]
     } ) );
+  }
+
+  // Propaga uma ação para o oponente de uma partida
+  sockets.propagateAction = function ( eventData = {} ) {
+    // Não executa função caso ação já seja uma propagada
+    if( eventData.eventTarget.isPropagated ) return;
+
+    // Identificadores pré-validação
+    var { eventCategory, eventType, eventTarget: action, actionCommitter, actionTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'action-change' && eventType == 'commit' );
+      m.oAssert( action instanceof m.GameAction );
+    }
+
+    // Identificadores pós-validação
+    var actionObject = action.toObject();
+
+    // Emite evento para propagação da ação
+    this.current.emit( 'propagate-action', m.GameMatch.current.name, actionObject );
+  }
+
+  // Aciona uma ação propagada
+  sockets.commitAction = function ( actionObject = {} ) {
+    // Identificadores pré-validação
+    var { constructorName, committer: committerId, target: targetId = '' } = actionObject;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( actionObject.constructor == Object );
+      m.oAssert( [ constructorName, committerId ].every( value => value && typeof value == 'string' ) );
+    }
+
+    // Identificadores pós-validação
+    var actionConstructor = m.data.actions.find( action => action.name == constructorName ),
+        actionParameters = {};
+
+    // Captura acionante da ação
+    actionParameters.committer = m.data.getFromMatchId( committerId );
+
+    // Se existente, captura alvo da ação
+    if( targetId ) actionParameters.target = m.data.getFromMatchId( targetId );
+
+    // Indica que ação é uma propagada
+    actionParameters.isPropagated = true;
+
+    // Gera ação
+    let action = new actionConstructor( actionParameters );
+
+    // Aciona ação
+    return ( action.currentExecution = action.execute() ).next();
   }
 }
