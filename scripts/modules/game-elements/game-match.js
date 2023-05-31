@@ -594,6 +594,9 @@ defineProperties: {
     /// Indica se fluxo está suspenso
     flow.isSuspended = false;
 
+    /// Indica se fluxo está sincronizado entre os sockets da partida
+    flow.isSynchronized = false;
+
     /// Abre jogadas, e prepara seus entes
     flow.openMoves = function ( eventData = {} ) {
       // Identificadores
@@ -662,16 +665,38 @@ defineProperties: {
       // Não executa função caso fluxo já esteja programado para ser avançado
       if( this.advanceTimeout ) return false;
 
+      // Para caso partida não seja uma simulação e não esteja sincronizada
+      if( !match.isSimulation && !flow.isSynchronized ) {
+        // Monta barra sobre notificação de aguardo de sincronização do fluxo da partida
+        new m.StaticBar( {
+          name: 'synchronizing-flow',
+          barText: m.languages.notices.getFlowText( 'synchronizing-flow' )
+        } );
+
+        // Atualiza posição atual de jogador alvo no fluxo
+        m.sockets.current.emit( 'update-flow', { matchName: match.name, flowChain: this.toChain() } );
+
+        // Indica que fluxo está suspenso
+        return false;
+      }
+
       // Identificadores
       var currentParity = this.parity.parity,
           isWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
           isWithActionsInProgress = m.GameAction.currents.some(
             action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
           ),
+          synchronizingBar = m.GameScreen.current.children.find( child => child.name == 'synchronizing-flow-static-bar' ),
           { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
+
+      // Descincroniza partida
+      flow.isSynchronized = false;
+
+      // Remove barra de sincronização do fluxo, quando existente
+      synchronizingBar?.remove();
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, avança o fluxo quase imediatamente
       if( !isWithOpenMoves && !isWithActionsInProgress ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
@@ -762,15 +787,25 @@ defineProperties: {
       // Não executa função caso haja uma barra sobre ações sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
 
+      // Não executa função caso barra de sincronização do fluxo esteja sendo exibida
+      if( m.GameScreen.current.children.some( child => child.name == 'synchronizing-flow-static-bar' ) ) return;
+
       // Não executa suspensão do fluxo caso período atual não seja o do combate
       if( !( flow.period instanceof m.CombatPeriod ) && !flow.isSuspended ) return;
 
+      // Identificadores
+      var { isSuspended: wasSuspended } = flow,
+          operationMethod = flow.isSuspended ? 'progress' : 'suspend',
+          flowChain = flow.toChain();
+
       // Tenta liberar ou suspender o fluxo, e captura resultado da tentativa
-      let { isSuspended: wasSuspended } = flow,
-          operationResult = flow.isSuspended ? flow.progress() : flow.suspend();
+      let operationResult = flow[ operationMethod ]();
 
       // Para caso operação com fluxo tenha sido realizada com sucesso
       if( operationResult ) {
+        // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
+        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: operationMethod } );
+
         // Emite som de ação concluída
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
@@ -786,6 +821,21 @@ defineProperties: {
         if( operationResult === false )
           m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-release-failure' : 'flow-suspension-failure' ) );
       }
+    }
+
+    /// Condensa fluxo atual da partida em uma string a representar uma cadeia das unidades de fluxo atuais
+    flow.toChain = function () {
+      // Identificadores
+      var flowState = [];
+
+      // Adição da rodada, fase, etapa e turno
+      flowState.push( this.round.name + '-' + this.round.counter, this.phase.name, this.step.name, this.turn.name + '-' + this.turn.counter );
+
+      // Adição de quase todas as demais unidades de fluxo, quando existentes
+      flowState = flowState.concat( [ 'period', 'block', 'segment', 'parity' ].map( name => flow[ name ]?.name ).filter( flowUnit => flowUnit ) );
+
+      // Retorno da cadeia de unidades de fluxo, sob a forma de uma string
+      return flowState.join( '.' );
     }
 
     // Atribuição de propriedades de 'flow.moves'

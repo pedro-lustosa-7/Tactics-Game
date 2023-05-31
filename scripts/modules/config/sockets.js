@@ -26,6 +26,12 @@ defineProperties: {
 
     // Evento para se acionar uma ação propagada
     this.current.addEventListener( 'commit-action', sockets.commitAction );
+
+    // Evento para se controlar o fluxo de uma partida
+    this.current.addEventListener( 'control-flow-progress', sockets.controlFlowProgress );
+
+    // Evento para desbloquear o fluxo de uma partida, após sincronização de todos seus participantes
+    this.current.addEventListener( 'resume-flow', sockets.resumeFlow );
   }
 
   // Vincula ao socket do servidor dados diversos
@@ -74,16 +80,19 @@ defineProperties: {
     }
 
     // Identificadores pós-validação
-    var actionObject = action.toObject();
+    var gameMatch = m.GameMatch.current,
+        actionObject = action.toObject(),
+        flowChain = gameMatch.flow.toChain();
 
     // Emite evento para propagação da ação
-    this.current.emit( 'propagate-action', m.GameMatch.current.name, actionObject );
+    this.current.emit( 'propagate-action', { matchName: gameMatch.name, flowChain: flowChain, actionObject: actionObject } );
   }
 
   // Aciona uma ação propagada
-  sockets.commitAction = function ( actionObject = {} ) {
+  sockets.commitAction = function ( config = {} ) {
     // Identificadores pré-validação
-    var { constructorName, committer: committerId, target: targetId = '' } = actionObject;
+    var { flowChain, actionObject } = config,
+        { constructorName, committer: committerId, target: targetId = '' } = actionObject;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -109,5 +118,29 @@ defineProperties: {
 
     // Aciona ação
     return ( action.currentExecution = action.execute() ).next();
+  }
+
+  // Controla o fluxo de uma partida
+  sockets.controlFlowProgress = function ( config = {} ) {
+    // Identificadores
+    var { flowChain, method } = config;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'progress', 'suspend' ].includes( method ) );
+
+    // Delega controle do fluxo da partida para seu método padrão
+    return m.GameMatch.current?.flow[ method ]();
+  }
+
+  // Desbloqueia o fluxo da partida atual
+  sockets.resumeFlow = function () {
+    // Identificadores
+    var matchFlow = m.GameMatch.current.flow;
+
+    // Indica que fluxo da partida atual está sincronizado entre sockets
+    matchFlow.isSynchronized = true;
+
+    // Avança fluxo da partida
+    matchFlow.advance();
   }
 }

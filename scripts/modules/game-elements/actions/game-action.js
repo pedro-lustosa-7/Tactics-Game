@@ -7,7 +7,8 @@ import * as m from '../../../modules.js';
 export const GameAction = function ( config = {} ) {
   // Identificadores
   var { commitment } = this,
-      matchFlow = m.GameMatch.current?.flow;
+      gameMatch = m.GameMatch.current,
+      matchFlow = gameMatch.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -46,7 +47,7 @@ export const GameAction = function ( config = {} ) {
   } )();
 
   /// Iteratividade
-  this.iterativity ||= commitment.type == 'dedicated' || matchFlow?.period instanceof m.CombatPeriod ? 'iterative' : 'single';
+  this.iterativity ||= commitment.type == 'dedicated' || matchFlow.period instanceof m.CombatPeriod ? 'iterative' : 'single';
 
   // Eventos
 
@@ -58,8 +59,8 @@ export const GameAction = function ( config = {} ) {
   if( this.commitment.type == 'dedicated' && this.committer instanceof m.Human )
     for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerAdaptiveTactics, { context: m.Human } );
 
-  /// Para ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
-  if( !this.isPropagated ) m.events.actionChangeStart.commit.add( this, m.sockets.propagateAction, { context: m.sockets } );
+  /// Para partidas reais e ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
+  if( !gameMatch.isSimulation && !this.isPropagated ) m.events.actionChangeStart.commit.add( this, m.sockets.propagateAction, { context: m.sockets } );
 }
 
 /// Propriedades do construtor

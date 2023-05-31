@@ -409,6 +409,8 @@ import * as m from '../../../../modules.js';
         return 'The flow could not be released.';
       case 'flow-suspension-failure':
         return 'The flow could not be suspended.';
+      case 'synchronizing-flow':
+        return 'Synchronizing the flow.';
       case 'finish-required-move':
         return 'You have 1 or more required moves to finish.';
       case 'must-deploy-commander':

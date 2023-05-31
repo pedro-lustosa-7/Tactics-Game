@@ -409,6 +409,8 @@ import * as m from '../../../../modules.js';
         return 'O fluxo não pôde ser liberado.';
       case 'flow-suspension-failure':
         return 'O fluxo não pôde ser suspenso.';
+      case 'synchronizing-flow':
+        return 'Sincronizando o fluxo.';
       case 'finish-required-move':
         return 'Tens 1 ou mais jogadas obrigatórias para concluir.';
       case 'must-deploy-commander':
