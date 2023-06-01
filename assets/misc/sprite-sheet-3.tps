@@ -194,24 +194,36 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-elite-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-elite-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-regular-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-regular-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-rookie-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-rookie-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-veteran-crossbowman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-elite-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-regular-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-rookie-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-veteran-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-swordsman.png</key>
             <key type="filename">../images/source/cards/ogres/commander-gamomba.png</key>
@@ -350,6 +362,14 @@
                     <filename>../images/source/cards/goblins/goblin-regular-crossbowman.png</filename>
                     <filename>../images/source/cards/goblins/goblin-rookie-crossbowman.png</filename>
                     <filename>../images/source/cards/goblins/goblin-veteran-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-elite-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-elite-maceman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-regular-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-regular-maceman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-veteran-maceman.png</filename>
                 </array>
             </struct>
             <key>5</key>
@@ -372,6 +392,10 @@
                     <filename>../images/source/cards/humans/human-regular-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-slingman.png</filename>
                 </array>
             </struct>
         </map>

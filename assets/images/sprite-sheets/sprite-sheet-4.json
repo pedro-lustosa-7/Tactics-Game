@@ -2,15 +2,39 @@
 
 "commander-ixohch":
 {
-	"frame": {"x":1700,"y":1700,"w":300,"h":420},
+	"frame": {"x":4,"y":2972,"w":300,"h":420},
 	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-elite-axeman":
+{
+	"frame": {"x":4,"y":2132,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "goblin-elite-crossbowman":
 {
-	"frame": {"x":1276,"y":1524,"w":300,"h":420},
+	"frame": {"x":4,"y":2548,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-elite-maceman":
+{
+	"frame": {"x":1700,"y":2124,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-regular-axeman":
+{
+	"frame": {"x":1276,"y":1828,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -18,7 +42,23 @@
 },
 "goblin-regular-crossbowman":
 {
-	"frame": {"x":852,"y":1524,"w":300,"h":420},
+	"frame": {"x":852,"y":1828,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-regular-maceman":
+{
+	"frame": {"x":428,"y":1828,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-rookie-axeman":
+{
+	"frame": {"x":4,"y":1828,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -26,13 +66,37 @@
 },
 "goblin-rookie-crossbowman":
 {
-	"frame": {"x":428,"y":1524,"w":300,"h":420},
+	"frame": {"x":1700,"y":1700,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-rookie-maceman":
+{
+	"frame": {"x":1276,"y":1524,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-veteran-axeman":
+{
+	"frame": {"x":852,"y":1524,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "goblin-veteran-crossbowman":
+{
+	"frame": {"x":428,"y":1524,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"goblin-veteran-maceman":
 {
 	"frame": {"x":4,"y":1524,"w":300,"h":420},
 	"rotated": true,
@@ -240,6 +304,6 @@
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
 	"related_multi_packs": [ "sprite-sheet-3.json", "sprite-sheet-5.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:376d6494a2d1dc3733d04262021610f1:1296f571ef3b89e500bb6214e90c51b9:cb24789e41c6baa9b6bf5718f49f9e1d$"
+	"smartupdate": "$TexturePacker:SmartUpdate:032de4f27674450572d219a335f3efc1:18c20b5cbd5aa70f48a6afeca55e6db2:cb24789e41c6baa9b6bf5718f49f9e1d$"
 }
 }

@@ -21,7 +21,8 @@ defineProperties: {
         'human-rookie-maceman', 'human-regular-maceman', 'human-veteran-maceman', 'human-elite-maceman',
         'human-rookie-axeman', 'human-regular-axeman', 'human-veteran-axeman', 'human-elite-axeman',
         'human-rookie-swordsman', 'human-regular-swordsman', 'human-veteran-swordsman', 'human-elite-swordsman',
-        'human-rookie-spearman', 'human-regular-spearman', 'human-veteran-spearman', 'human-elite-spearman'
+        'human-rookie-spearman', 'human-regular-spearman', 'human-veteran-spearman', 'human-elite-spearman',
+        'human-rookie-slingman', 'human-regular-slingman', 'human-veteran-slingman', 'human-elite-slingman'
       ]
     }, {
       name: 'Bryan F. Rosado',
@@ -47,6 +48,8 @@ defineProperties: {
     }, {
       name: 'Israel Botelho',
       cardImages: [
+        'goblin-rookie-maceman', 'goblin-regular-maceman', 'goblin-veteran-maceman', 'goblin-elite-maceman',
+        'goblin-rookie-axeman', 'goblin-regular-axeman', 'goblin-veteran-axeman', 'goblin-elite-axeman',
         'goblin-rookie-crossbowman', 'goblin-regular-crossbowman', 'goblin-veteran-crossbowman', 'goblin-elite-crossbowman'
       ]
     }, {

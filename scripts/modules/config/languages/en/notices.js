@@ -14,6 +14,8 @@ import * as m from '../../../../modules.js';
     switch( textName ) {
       case 'only-users-allowed':
         return 'You must be logged in to perform this operation.';
+      case 'multiplayer-not-available':
+        return 'Multiplayer mode is currently unavailable.';
       case 'select-defense-for-attack': {
         // Identificadores
         let attackName = m.languages.keywords.getManeuver( config.attack.name ),

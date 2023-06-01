@@ -112,11 +112,16 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.multiplayer,
           // Ação ao se clicar
-          action: () => m.GameUser.current.name != m.GameUser.globalUser ?
-            m.sockets.enterMatchmaking() :
-            new m.AlertModal( {
-              text: m.languages.notices.getModalText( 'only-users-allowed' )
-            } ).insert()
+          action: () =>
+            m.GameUser.current.name == m.GameUser.globalUser ?
+              new m.AlertModal( {
+                text: m.languages.notices.getModalText( 'only-users-allowed' )
+              } ).insert() :
+            !m.app.isInDevelopment ?
+              new m.AlertModal( {
+                text: m.languages.notices.getModalText( 'multiplayer-not-available' )
+              } ).insert() :
+            m.sockets.enterMatchmaking()
         },
         // Voltar
         previous: {

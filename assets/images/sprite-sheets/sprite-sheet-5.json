@@ -2,13 +2,45 @@
 
 "human-elite-axeman":
 {
+	"frame": {"x":1276,"y":612,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-elite-maceman":
+{
+	"frame": {"x":852,"y":1700,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-elite-slingman":
+{
+	"frame": {"x":612,"y":1276,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-elite-spearman":
+{
+	"frame": {"x":612,"y":852,"w":300,"h":420},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-elite-swordsman":
+{
 	"frame": {"x":1700,"y":428,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-elite-maceman":
+"human-regular-axeman":
 {
 	"frame": {"x":1276,"y":308,"w":300,"h":420},
 	"rotated": true,
@@ -16,7 +48,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-elite-spearman":
+"human-regular-maceman":
 {
 	"frame": {"x":852,"y":308,"w":300,"h":420},
 	"rotated": true,
@@ -24,7 +56,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-elite-swordsman":
+"human-regular-slingman":
 {
 	"frame": {"x":428,"y":1700,"w":300,"h":420},
 	"rotated": true,
@@ -32,7 +64,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-regular-axeman":
+"human-regular-spearman":
 {
 	"frame": {"x":308,"y":1276,"w":300,"h":420},
 	"rotated": false,
@@ -40,7 +72,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-regular-maceman":
+"human-regular-swordsman":
 {
 	"frame": {"x":308,"y":852,"w":300,"h":420},
 	"rotated": false,
@@ -48,7 +80,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-regular-spearman":
+"human-rookie-axeman":
 {
 	"frame": {"x":308,"y":428,"w":300,"h":420},
 	"rotated": false,
@@ -56,7 +88,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-regular-swordsman":
+"human-rookie-maceman":
 {
 	"frame": {"x":1700,"y":4,"w":300,"h":420},
 	"rotated": false,
@@ -64,7 +96,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-axeman":
+"human-rookie-slingman":
 {
 	"frame": {"x":1276,"y":4,"w":300,"h":420},
 	"rotated": true,
@@ -72,7 +104,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-maceman":
+"human-rookie-spearman":
 {
 	"frame": {"x":852,"y":4,"w":300,"h":420},
 	"rotated": true,
@@ -80,7 +112,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-spearman":
+"human-rookie-swordsman":
 {
 	"frame": {"x":428,"y":4,"w":300,"h":420},
 	"rotated": true,
@@ -88,7 +120,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-swordsman":
+"human-veteran-axeman":
 {
 	"frame": {"x":4,"y":1700,"w":300,"h":420},
 	"rotated": true,
@@ -96,7 +128,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-veteran-axeman":
+"human-veteran-maceman":
 {
 	"frame": {"x":4,"y":1276,"w":300,"h":420},
 	"rotated": false,
@@ -104,7 +136,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-veteran-maceman":
+"human-veteran-slingman":
 {
 	"frame": {"x":4,"y":852,"w":300,"h":420},
 	"rotated": false,
@@ -136,6 +168,6 @@
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
 	"related_multi_packs": [ "sprite-sheet-3.json", "sprite-sheet-4.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:376d6494a2d1dc3733d04262021610f1:1296f571ef3b89e500bb6214e90c51b9:cb24789e41c6baa9b6bf5718f49f9e1d$"
+	"smartupdate": "$TexturePacker:SmartUpdate:032de4f27674450572d219a335f3efc1:18c20b5cbd5aa70f48a6afeca55e6db2:cb24789e41c6baa9b6bf5718f49f9e1d$"
 }
 }
