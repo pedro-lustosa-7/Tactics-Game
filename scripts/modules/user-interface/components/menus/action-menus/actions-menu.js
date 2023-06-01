@@ -220,8 +220,8 @@ defineProperties: {
     // Não executa função caso fluxo não esteja suspenso
     if( !m.GameMatch.current.flow.isSuspended ) return;
 
-    // Não executa função caso paridade atual não corresponda à do jogador do usuário
-    if( m.GameMatch.current.flow.parity.parity != m.GamePlayer.current.parity ) return;
+    // Não executa função caso usuário não seja o controlador do fluxo
+    if( m.GamePlayer.current.parity != m.GameMatch.current.flow.parity.parity ) return;
 
     // Não executa função caso barra sobre ações esteja sendo exibida
     if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;

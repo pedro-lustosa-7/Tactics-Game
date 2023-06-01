@@ -30,14 +30,14 @@ export const FlowParity = function ( config = {} ) {
 
   // Eventos
 
+  /// Para partidas simuladas, alterna jogador atual, para que ele seja sempre igual ao controlador do fluxo
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.toggleCurrent( eventData ) );
+
   /// Abertura de jogadas, e preparo dos entes
   m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.openMoves( eventData ) );
 
-  /// Avanço do fluxo
-  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.advance( eventData ) );
-
-  /// Para partidas simuladas, alterna jogador atual, para que ele seja sempre igual ao controlador do fluxo
-  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.toggleCurrent( eventData ) );
+  /// Sincronização do fluxo entre sockets de uma partida
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.updateSynchronization( eventData ) );
 }
 
 /// Propriedades do construtor

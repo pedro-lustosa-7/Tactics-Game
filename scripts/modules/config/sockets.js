@@ -123,10 +123,14 @@ defineProperties: {
   // Controla o fluxo de uma partida
   sockets.controlFlowProgress = function ( config = {} ) {
     // Identificadores
-    var { flowChain, method } = config;
+    var { flowChain, method } = config,
+        intermissionBar = m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( [ 'progress', 'suspend' ].includes( method ) );
+
+    // Remove barra de intermissão, quando existente
+    intermissionBar?.remove();
 
     // Delega controle do fluxo da partida para seu método padrão
     return m.GameMatch.current?.flow[ method ]();
@@ -135,10 +139,11 @@ defineProperties: {
   // Desbloqueia o fluxo da partida atual
   sockets.resumeFlow = function () {
     // Identificadores
-    var matchFlow = m.GameMatch.current.flow;
+    var matchFlow = m.GameMatch.current.flow,
+        synchronizingBar = m.GameScreen.current.children.find( child => child.name == 'synchronizing-flow-static-bar' );
 
-    // Indica que fluxo da partida atual está sincronizado entre sockets
-    matchFlow.isSynchronized = true;
+    // Remove barra de sincronização do fluxo, quando existente
+    synchronizingBar?.remove();
 
     // Avança fluxo da partida
     matchFlow.advance();

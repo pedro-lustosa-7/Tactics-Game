@@ -411,6 +411,8 @@ import * as m from '../../../../modules.js';
         return 'The flow could not be suspended.';
       case 'synchronizing-flow':
         return 'Synchronizing the flow.';
+      case 'flow-intermission':
+        return `${ m.languages.keywords.getParity( config.parity ) }'s intermission.`;
       case 'finish-required-move':
         return 'You have 1 or more required moves to finish.';
       case 'must-deploy-commander':

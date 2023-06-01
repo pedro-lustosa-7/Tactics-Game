@@ -594,9 +594,6 @@ defineProperties: {
     /// Indica se fluxo está suspenso
     flow.isSuspended = false;
 
-    /// Indica se fluxo está sincronizado entre os sockets da partida
-    flow.isSynchronized = false;
-
     /// Abre jogadas, e prepara seus entes
     flow.openMoves = function ( eventData = {} ) {
       // Identificadores
@@ -660,55 +657,77 @@ defineProperties: {
       }
     }
 
+    /// Atualiza sincronização do fluxo
+    flow.updateSynchronization = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
+
+      // Caso partida seja uma simulação, avança o fluxo automaticamente
+      if( match.isSimulation ) return this.advance();
+
+      // Monta barra sobre notificação de aguardo de sincronização do fluxo da partida
+      new m.StaticBar( {
+        name: 'synchronizing-flow',
+        barText: m.languages.notices.getFlowText( 'synchronizing-flow' )
+      } );
+
+      // Atualiza posição atual de socket alvo no fluxo
+      m.sockets.current.emit( 'update-flow', { matchName: match.name, flowChain: this.toChain() } );
+    }
+
     /// Avança fluxo, em alguns casos após certo intervalo
-    flow.advance = function ( eventData = {} ) {
+    flow.advance = function () {
       // Não executa função caso fluxo já esteja programado para ser avançado
       if( this.advanceTimeout ) return false;
 
-      // Para caso partida não seja uma simulação e não esteja sincronizada
-      if( !match.isSimulation && !flow.isSynchronized ) {
-        // Monta barra sobre notificação de aguardo de sincronização do fluxo da partida
-        new m.StaticBar( {
-          name: 'synchronizing-flow',
-          barText: m.languages.notices.getFlowText( 'synchronizing-flow' )
-        } );
+      // Identificadores
+      var currentParity = this.parity.parity,
+          isParityWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
+          isParityWithActionsInProgress = m.GameAction.currents.some(
+            action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
+          );
 
-        // Atualiza posição atual de jogador alvo no fluxo
-        m.sockets.current.emit( 'update-flow', { matchName: match.name, flowChain: this.toChain() } );
+      // Para caso usuário não seja o controlador do fluxo
+      if( m.GamePlayer.current.parity != this.parity.parity ) {
+        // Caso barra de intermissão não exista, monta-a
+        if( !m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' ) )
+          new m.StaticBar( {
+            name: 'intermission',
+            barText: m.languages.notices.getFlowText( 'flow-intermission', { parity: currentParity } )
+          } );
 
-        // Indica que fluxo está suspenso
+        // Encerra execução da função
         return false;
       }
 
-      // Identificadores
-      var currentParity = this.parity.parity,
-          isWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
-          isWithActionsInProgress = m.GameAction.currents.some(
-            action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
-          ),
-          synchronizingBar = m.GameScreen.current.children.find( child => child.name == 'synchronizing-flow-static-bar' ),
-          { eventCategory, eventType, eventTarget } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
-
-      // Descincroniza partida
-      flow.isSynchronized = false;
-
-      // Remove barra de sincronização do fluxo, quando existente
-      synchronizingBar?.remove();
-
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, avança o fluxo quase imediatamente
-      if( !isWithOpenMoves && !isWithActionsInProgress ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
+      if( !isParityWithOpenMoves && !isParityWithActionsInProgress ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 5 )
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
-      if( !this.parity.children.some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 500 );
+      else if( !this.parity.children.some( move => move.isOpen ) ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 )
 
-      // Suspende fluxo
-      this.suspend();
+      // Do contrário
+      else {
+        // Suspende fluxo
+        this.suspend();
 
-      // Indica que fluxo foi suspenso
-      return false;
+        // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
+        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: this.toChain(), method: 'suspend' } );
+      }
+
+      // Funções
+
+      /// Progride fluxo da partida após intervalo
+      function progressFlow() {
+        // Tenta progredir fluxo, e caso progressão não tenha sido bem-sucedida, encerra execução da função
+        if( !this.progress() ) return;
+
+        // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
+        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: this.toChain(), method: 'progress' } );
+      }
     }
 
     /// Avança fluxo, imediatamente
@@ -735,6 +754,9 @@ defineProperties: {
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
       if( requiredMove )
         return m.noticeBar.show( requiredMove.requiredMessage || m.languages.notices.getFlowText( 'finish-required-move' ) );
+
+      // Caso fluxo esteja suspenso, emite som de fluxo liberado
+      if( this.isSuspended ) m.assets.audios.soundEffects[ 'ping' ].play();
 
       // Indica que fluxo não está suspenso
       this.isSuspended = false;
@@ -763,6 +785,9 @@ defineProperties: {
       // Indica que fluxo está suspenso
       this.isSuspended = true;
 
+      // Caso partida não tenha acabado de começar, emite som de fluxo suspenso
+      if( this.step.name != 'arrangement-step' || this.turn.counter != 1 || this.parity.parity != 'odd' ) m.assets.audios.soundEffects[ 'ping' ].play();
+
       // Caso cronômetros já existam, ativa o da paridade atual, quando inativo
       if( parityTimer ) m.GameScreen.current.timers.activate( parityTimer );
 
@@ -781,8 +806,8 @@ defineProperties: {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
 
-      // Não executa função caso paridade atual não corresponda à do jogador do usuário
-      if( flow.parity.parity != m.GamePlayer.current.parity ) return;
+      // Não executa função caso usuário não seja o controlador do fluxo
+      if( m.GamePlayer.current.parity != flow.parity.parity ) return;
 
       // Não executa função caso haja uma barra sobre ações sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
@@ -805,9 +830,6 @@ defineProperties: {
       if( operationResult ) {
         // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
         if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: operationMethod } );
-
-        // Emite som de ação concluída
-        m.assets.audios.soundEffects[ 'click-next' ].play();
 
         // Notifica usuário que fluxo foi liberado ou suspenso
         m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );

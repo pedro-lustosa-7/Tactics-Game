@@ -411,6 +411,8 @@ import * as m from '../../../../modules.js';
         return 'O fluxo não pôde ser suspenso.';
       case 'synchronizing-flow':
         return 'Sincronizando o fluxo.';
+      case 'flow-intermission':
+        return `Intermissão do ${ m.languages.keywords.getParity( config.parity ).toLowerCase() }.`;
       case 'finish-required-move':
         return 'Tens 1 ou mais jogadas obrigatórias para concluir.';
       case 'must-deploy-commander':
