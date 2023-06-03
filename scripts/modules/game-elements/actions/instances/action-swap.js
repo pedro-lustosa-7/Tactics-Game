@@ -56,29 +56,11 @@ defineProperties: {
 
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var mainDeckCard = this.committer;
-
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Escolha do alvo
-      targetChoice: {
-        // Não executa bloco caso ação já tenha um alvo
-        if( this.target ) break targetChoice;
-
-        // Monta barra sobre notificação de seleção de alvo
-        new m.StaticBar( {
-          name: this.name,
-          barText: m.languages.notices.getChoiceText( 'choose-target-card' ),
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: this.cancel.bind( this )
-        } );
-
-        // Interrompe execução da função para seleção de seu alvo
-        this.target = yield;
-      }
+      // Se ainda inexistente, define alvo da ação
+      this.target ??= yield this.selectTarget( 'choose-target-card' );
 
       // Aciona ação
       return this.commit();

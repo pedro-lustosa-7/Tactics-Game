@@ -1,0 +1,48 @@
+// Módulos
+import * as m from '../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const animations = {};
+
+/// Propriedades iniciais
+defineProperties: {
+  // Destaca momentaneamente carta passada
+  animations.highlightCard = function ( card, config = {} ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+
+    // Retorna promessa a ser cumprida com a conclusão da animação
+    return new Promise( function ( resolve, reject ) {
+      // Identificadores
+      var cardSizes = card.getLocalBounds(),
+          highlightEffect = card.addChild( new PIXI.Graphics() );
+
+      // Confecção do objeto para animação
+
+      /// Cor de preenchimento
+      highlightEffect.beginFill( m.data.colors.white );
+
+      /// Renderização
+      highlightEffect.drawRect( 0, 0, cardSizes.width, cardSizes.height );
+
+      /// Encerramento
+      highlightEffect.endFill();
+
+      // Animação do objeto
+      gsap.from( highlightEffect, { pixi: { alpha: 0 }, duration: 1, repeat: 1, yoyo: true, ease: "power1.inOut", onComplete: completeAnimation } );
+
+      // Funções
+
+      /// Operações a serem executadas após conclusão da animação
+      function completeAnimation() {
+        // Destrói objeto de animação
+        card.removeChild( highlightEffect ).destroy( { children: true } );
+
+        // Indica que promessa foi concluída
+        return resolve();
+      }
+    } );
+  }
+}

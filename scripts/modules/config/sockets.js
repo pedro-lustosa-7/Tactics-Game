@@ -25,7 +25,7 @@ defineProperties: {
     this.current.addEventListener( 'match-created', sockets.createMatch );
 
     // Evento para se acionar uma ação propagada
-    this.current.addEventListener( 'commit-action', sockets.commitAction );
+    this.current.addEventListener( 'execute-action', sockets.executeAction );
 
     // Evento para se controlar o fluxo de uma partida
     this.current.addEventListener( 'control-flow-progress', sockets.controlFlowProgress );
@@ -88,8 +88,11 @@ defineProperties: {
     this.current.emit( 'propagate-action', { matchName: gameMatch.name, flowChain: flowChain, actionObject: actionObject } );
   }
 
-  // Aciona uma ação propagada
-  sockets.commitAction = function ( config = {} ) {
+  // Executa uma ação propagada
+  sockets.executeAction = function ( config = {} ) {
+    // Apenas executa função caso ainda exista uma partida
+    if( !m.GameMatch.current ) return;
+
     // Identificadores pré-validação
     var { flowChain, actionObject } = config,
         { constructorName, committer: committerId, target: targetId = '' } = actionObject;
@@ -102,7 +105,12 @@ defineProperties: {
 
     // Identificadores pós-validação
     var actionConstructor = m.data.actions.find( action => action.name == constructorName ),
-        actionParameters = {};
+        actionParameters = {},
+        topmostAction = m.GameAction.currents[ 0 ];
+
+    // Caso já haja uma ação propagada sendo acionada, programa execução da ação passada para depois da atual
+    if( topmostAction?.isPropagated && !topmostAction.isCommitted )
+      return m.events.actionChangeEnd.commit.add( topmostAction, () => setTimeout( sockets.executeAction.bind( sockets, config ), 0 ), { once: true } );
 
     // Captura acionante da ação
     actionParameters.committer = m.data.getFromMatchId( committerId );

@@ -374,6 +374,27 @@ import * as m from '../../../../modules.js';
     }
   }
 
+  // Para notificações sobre registros de ações
+  notices.getActionLog = function ( textName, config = {} ) {
+    // Identificadores
+    var flowController = m.GameMatch.current.players[ m.GameMatch.current.flow.parity.parity ];
+
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'action-swap': {
+        // Identificadores
+        let { action } = config,
+            { committer, target } = action;
+
+        // Retorno do texto
+        return `O ${ m.languages.keywords.getParity( flowController.parity ).toLowerCase() } trocou ` +
+               `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
+      }
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
   // Para notificações sobre montagens e validações de baralhos
   notices.getDeckText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
@@ -444,6 +465,8 @@ import * as m from '../../../../modules.js';
       }
       case 'deck-viewing-no-selected-row':
         return 'Não há uma fileira selecionada para sofrer essa operação.';
+      case 'ongoing-animation':
+        return 'Animação em andamento.';
       default:
         return m.languages.defaultFallback;
     }

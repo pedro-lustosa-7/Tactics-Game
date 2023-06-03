@@ -87,6 +87,9 @@ defineProperties: {
     /// Estágios alvos
     action.targetStages = [];
 
+    /// Indica se ação foi acionada
+    action.isCommitted = false;
+
     /// Indica se ação é uma propagada
     action.isPropagated = false;
 
@@ -105,8 +108,27 @@ defineProperties: {
     /// Identifica nome da superação
     action.superActionName = '';
 
+    /// Define um alvo para a ação
+    action.selectTarget = function ( targetText ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.currentExecution && this.committer );
+        m.oAssert( !this.target );
+        m.oAssert( targetText && typeof targetText == 'string' );
+      }
+
+      // Retorna barra sobre notificação de seleção de alvo
+      return new m.StaticBar( {
+        name: this.name + '-target-static-bar',
+        barText: m.languages.notices.getChoiceText( targetText ),
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this )
+      } );
+    }
+
     /// Aciona ação
-    action.commit = function ( completeType = 'finish' ) {
+    action.commit = async function ( completeType = 'finish', isToSkipAnimation = false ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
@@ -117,6 +139,9 @@ defineProperties: {
 
       // Sinaliza início do acionamento da ação
       m.events.actionChangeStart.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
+
+      // Caso ação não tenha sido interrompida e animação não deva ser escapada, executa esta
+      if( completeType == 'finish' && !isToSkipAnimation ) await this.animate();
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -143,9 +168,6 @@ defineProperties: {
 
       // Para caso ação tenha custo de fluxo e período atual seja o do combate
       if( this.flowCost && isCombatPeriod ) {
-        // Remove barra sobre a ação, caso exista
-        m.GameScreen.current.children.find( child => child.name == this.name + '-static-bar' )?.remove();
-
         // Altera disponibilidade do acionante para ocupado
         committer.readiness.change( 'occupied' );
 
@@ -155,6 +177,9 @@ defineProperties: {
 
       // Caso ação não atenda condição acima, completa-a imediatamente
       else this.complete( completeType );
+
+      // Indica que ação foi acionada
+      this.isCommitted = true;
 
       // Sinaliza fim do acionamento da ação
       m.events.actionChangeEnd.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
@@ -287,9 +312,9 @@ defineProperties: {
     action.dispose = function ( eventData = {} ) {
       // Identificadores
       var actionIndex = GameAction.currents.indexOf( this ),
-          actionBar = m.GameScreen.current.children.find( child => child.name == this.name + '-static-bar' );
+          actionBar = m.GameScreen.current.children.find( child => child.name?.startsWith( this.name + '-' ) && child.name.endsWith( '-static-bar' ) );
 
-      // Remove barra sobre a ação, quando existir
+      // Remove qualquer barra sobre a ação, quando existir
       actionBar?.remove();
 
       // Remove ação do arranjo de ações atuais, se existente
@@ -297,6 +322,36 @@ defineProperties: {
 
       // Indica que execução atual da ação foi encerrada, e nulifica seu alvo
       this.currentExecution = this.target = null;
+
+      // Retorna ação
+      return this;
+    }
+
+    /// Executa animação da ação
+    action.animate = async function () {
+      // Identificadores
+      var { committer, target } = this,
+          promisesArray = [];
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.currentExecution && committer );
+
+      // Mostra barra sobre animação
+      let animationBar = new m.StaticBar( {
+            name: this.name + '-animation-static-bar',
+            barText: this.isPropagated ?
+              m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
+          } );
+
+      // Destaca acionante e, quando existente, alvo
+      for( let card of [ committer, target ] )
+        if( card ) promisesArray.push( m.animations.highlightCard( card ) );
+
+      // Aguarda fim das animações de destaque
+      await Promise.allSettled( promisesArray );
+
+      // Remove barra sobre animação
+      animationBar.remove();
 
       // Retorna ação
       return this;
@@ -331,10 +386,11 @@ defineProperties: {
   // Seleciona alvo para a ação em andamento mais anterior
   GameAction.selectTarget = function ( eventData ) {
     // Identificadores
-    var { currentTarget } = eventData;
+    var { currentTarget } = eventData,
+        actionBar = m.GameScreen.current.children.find( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-target-static-bar' ) );
 
-    // Não executa função caso não haja uma barra sobre ações sendo exibida
-    if( !m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
+    // Não executa função caso não haja uma barra sendo exibida sobre seleção do alvo de uma ação
+    if( !actionBar ) return;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( GameAction.currents.length );
@@ -350,6 +406,9 @@ defineProperties: {
 
     // Emite som de desfecho da validação
     validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+    // Caso validação tenha sido bem-sucedida, remove barra de seleção do alvo da ação
+    if( validationResult ) actionBar.remove();
   }
 
   // Impede todas as ações passadas

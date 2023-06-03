@@ -223,7 +223,7 @@ defineProperties: {
     // Não executa função caso usuário não seja o controlador do fluxo
     if( m.GamePlayer.current.parity != m.GameMatch.current.flow.parity.parity ) return;
 
-    // Não executa função caso barra sobre ações esteja sendo exibida
+    // Não executa função caso uma barra sobre ações esteja sendo exibida
     if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
 
     // Identificadores

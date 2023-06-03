@@ -76,11 +76,19 @@ defineProperties: {
     // Impede propagação de eventos 'keydown' quando isso for desejado
     window.addEventListener( 'keydown', app.stopEventPropagation );
 
-    // Executa configurações da barra de notificações
-    m.noticeBar.init();
+    // Configura Gsap
+
+    /// Registro do plugin do Pixi
+    gsap.registerPlugin( PixiPlugin );
+
+    /// Registro do objeto do Pixi no plugin do Gsap
+    PixiPlugin.registerPIXI( PIXI );
 
     // Cria socket de conexão do usuário com o jogo
     m.sockets.create();
+
+    // Executa configurações da barra de notificações
+    m.noticeBar.init();
 
     // Caso ambiente do jogo seja o de desenvolvimento, concede acesso global a dados de configurações
     if( app.isInDevelopment )
