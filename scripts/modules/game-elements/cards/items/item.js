@@ -268,6 +268,7 @@ defineProperties: {
 
     // Validação segundo equipagem
     equipageValidation: {
+      // Identificadores
       let equipage = item.content.typeset.equipage,
           currentItems = [];
 

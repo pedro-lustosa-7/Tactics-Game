@@ -10,6 +10,9 @@ export const animations = {};
 defineProperties: {
   // Destaca momentaneamente carta passada
   animations.highlightCard = function ( card, config = {} ) {
+    // Identificadores pré-validação
+    var { color: highlightColor = m.data.colors.white } = config;
+
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
 
@@ -22,7 +25,7 @@ defineProperties: {
       // Confecção do objeto para animação
 
       /// Cor de preenchimento
-      highlightEffect.beginFill( m.data.colors.white );
+      highlightEffect.beginFill( highlightColor );
 
       /// Renderização
       highlightEffect.drawRect( 0, 0, cardSizes.width, cardSizes.height );

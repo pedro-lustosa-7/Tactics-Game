@@ -46,11 +46,107 @@ defineProperties: {
     /// Ficha a ser convocada
     action.token = null;
 
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        token: {
+          constructorName: this.token.constructor.name,
+          sourceBeing: this.token.sourceBeing ?? null
+        }
+      };
+    }
+
+    /// Determina alvos habilitados para a convocação
+    action.getEnabledSummons = function () {
+      // Identificadores
+      var enabledSummons = {},
+          { committer } = this,
+          committerPaths = committer.content.stats.combativeness?.channeling?.paths,
+          [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
+          fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
+          isUsingAnvil = committer.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls ),
+          formerIsQuiet = m.app.isQuiet;
+
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
+
+      // Validação de convocações
+      validateSummons: {
+        // Habilita golens caso relíquia 'Bigorna da Animação' esteja em uso e haja ao menos 1 tropa na grade de acionante
+        if( isUsingAnvil && fieldGrid.cards.some( card => card instanceof m.Humanoid && card != committer ) )
+          enabledSummons.golem = m.Golem;
+
+        // Encerra validação caso acionante não seja um vothe
+        if( !committerPaths?.voth.skill ) break validateSummons;
+
+        // Encerra validação caso todas as cartas da grade alvo do campo estejam ocupadas
+        if( fieldGrid.slots.every( slot => slot.card ) ) break validateSummons;
+
+        // Habilita espíritos caso acionante tenha menos de 3
+        if( !committer.summons.spirit || committer.summons.spirit.length < 3 )
+          enabledSummons.spirit = m.Spirit;
+
+        // Habilita tulpas caso acionante tenha menos de 3 e ao menos 2 pontos de mana em Metoth
+        if( ( !committer.summons.tulpa || committer.summons.tulpa.length < 3 ) && committer.content.stats.combativeness.channeling.mana.current.metoth >= 2 )
+          enabledSummons.tulpa = m.Tulpa;
+
+        // Habilita anjos caso magia 'Apelo Celestial' esteja em uso e acionante atenda seus requisitos
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
+          enabledSummons.angel = m.Angel;
+
+        // Habilita demônios caso magia 'Evocação Abissal' esteja em uso e acionante atenda seus requisitos
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
+          enabledSummons.demon = m.Demon;
+
+        // Habilita salamandras douradas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
+          enabledSummons.goldenSalamander = m.GoldenSalamander;
+
+        // Habilita salamandras aniladas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
+          enabledSummons.indigoSalamander = m.IndigoSalamander;
+      }
+
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
+      // Retorna convocações válidas
+      return enabledSummons;
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { token: tokenData } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( tokenData?.constructor == Object );
+        m.oAssert( tokenData.constructorName && typeof tokenData.constructorName == 'string' );
+      }
+
+      // Identificadores pós-validação
+      var { constructorName, sourceBeing } = tokenData,
+          tokenConstructor = m.data.cards.creatures.find( constructor => constructor.name == constructorName );
+
+      // Atribui à ação ficha relativa aos dados passados no objeto da ação
+      this.token = new tokenConstructor( {
+        summoner: this.committer,
+        sourceBeing: sourceBeing
+      } );
+    }
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer, token } = this,
-          barText = m.languages.notices.getChoiceText( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
+      var { token } = this;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -61,26 +157,11 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
-      new m.StaticBar( {
-        name: this.name,
-        barText: barText,
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
-
-      // Interrompe execução da função para seleção de seu alvo
-      let target = this.target = yield;
-
-      // Caso ficha a ser convocada seja uma de golem, finda o ente na casa alvo
-      if( token instanceof m.Golem ) target.card.inactivate( 'ended' );
-
-      // Ativa convocação em casa alvo
-      committer.summon( token, target.name );
+      // Se ainda inexistente, define alvo da ação
+      this.target ??= yield this.selectTarget( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
 
       // Aciona ação
-      return this.commit();
+      return this.commit( 'finish', [ this.committer, this.target.card ].filter( card => card ) );
     }
 
     /// Valida alvo da ação
@@ -146,67 +227,22 @@ defineProperties: {
       return this.currentExecution.next( target );
     }
 
-    /// Determina alvos habilitados para a convocação
-    action.getEnabledSummons = function () {
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
       // Identificadores
-      var enabledSummons = {},
-          { committer } = this,
-          committerPaths = committer.content.stats.combativeness?.channeling?.paths,
-          [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
-          fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
-          isUsingAnvil = committer.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls ),
-          formerIsQuiet = m.app.isQuiet;
+      var { actionCommitter: committer, actionTarget: target } = eventData,
+          { token } = this;
 
-      // Força para ativada configuração 'isQuiet'
-      m.app.isQuiet = true;
+      // Caso ficha a ser convocada seja uma de golem, finda o ente na casa alvo
+      if( token instanceof m.Golem ) target.card.inactivate( 'ended' );
 
-      // Validação de convocações
-      validateSummons: {
-        // Habilita golens caso relíquia 'Bigorna da Animação' esteja em uso e haja ao menos 1 tropa na grade de acionante
-        if( isUsingAnvil && fieldGrid.cards.some( card => card instanceof m.Humanoid && card != committer ) )
-          enabledSummons.golem = m.Golem;
-
-        // Encerra validação caso acionante não seja um vothe
-        if( !committerPaths?.voth.skill ) break validateSummons;
-
-        // Encerra validação caso todas as cartas da grade alvo do campo estejam ocupadas
-        if( fieldGrid.slots.every( slot => slot.card ) ) break validateSummons;
-
-        // Habilita espíritos caso acionante tenha menos de 3
-        if( !committer.summons.spirit || committer.summons.spirit.length < 3 )
-          enabledSummons.spirit = m.Spirit;
-
-        // Habilita tulpas caso acionante tenha menos de 3 e ao menos 2 pontos de mana em Metoth
-        if( ( !committer.summons.tulpa || committer.summons.tulpa.length < 3 ) && committer.content.stats.combativeness.channeling.mana.current.metoth >= 2 )
-          enabledSummons.tulpa = m.Tulpa;
-
-        // Habilita anjos caso magia 'Apelo Celestial' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
-          enabledSummons.angel = m.Angel;
-
-        // Habilita demônios caso magia 'Evocação Abissal' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
-          enabledSummons.demon = m.Demon;
-
-        // Habilita salamandras douradas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
-          enabledSummons.goldenSalamander = m.GoldenSalamander;
-
-        // Habilita salamandras aniladas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
-          enabledSummons.indigoSalamander = m.IndigoSalamander;
-      }
-
-      // Restaura configuração 'isQuiet' para seu valor original
-      m.app.isQuiet = formerIsQuiet;
-
-      // Retorna convocações válidas
-      return enabledSummons;
+      // Ativa convocação em casa alvo
+      committer.summon( token, target.name );
     }
 
     /// Limpa dados relativos à ação
     action.clearData = function () {
-      // Limpa registro de ficha da ação
+      // Nulifica ficha relativa à ação
       this.token = null;
     }
 

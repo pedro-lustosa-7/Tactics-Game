@@ -124,6 +124,9 @@ defineProperties: {
     // Gera ação
     let action = new actionConstructor( actionParameters );
 
+    // Quando aplicável, ajusta ação segundo operações que variam por ação
+    action.prepareExecution?.( actionObject );
+
     // Aciona ação
     return ( action.currentExecution = action.execute() ).next();
   }

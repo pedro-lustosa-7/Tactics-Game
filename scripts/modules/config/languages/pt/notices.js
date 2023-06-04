@@ -377,18 +377,42 @@ import * as m from '../../../../modules.js';
   // Para notificações sobre registros de ações
   notices.getActionLog = function ( textName, config = {} ) {
     // Identificadores
-    var flowController = m.GameMatch.current.players[ m.GameMatch.current.flow.parity.parity ];
+    var { action } = config,
+        flowController = m.GameMatch.current.players[ m.GameMatch.current.flow.parity.parity ];
 
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'action-swap': {
         // Identificadores
-        let { action } = config,
-            { committer, target } = action;
+        let { committer, target } = action;
 
         // Retorno do texto
         return `O ${ m.languages.keywords.getParity( flowController.parity ).toLowerCase() } trocou ` +
                `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
+      }
+      case 'action-deploy': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `O ${ m.languages.keywords.getParity( flowController.parity ).toLowerCase() } mobilizou ` +
+               `${ committer.content.designation.full } em ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
+      case 'action-summon': {
+        // Identificadores
+        let { committer, target, token } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } convocou ` +
+               `${ token.content.designation.full } em ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
+      case 'action-equip': {
+        // Identificadores
+        let { committer, target, itemAttacher } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } equipou ` +
+               `${ target.content.designation.title }${ itemAttacher == committer ? '' : ' a ' + itemAttacher.content.designation.title }.`;
       }
       default:
         return m.languages.defaultFallback;

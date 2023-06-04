@@ -20,20 +20,6 @@ export const ActionSwap = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
-
-  // Eventos
-
-  /// Para realizar troca de baralho de cartas alvo após conclusão da ação
-  m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
-    // Alheia acionante
-    eventData.actionCommitter.unlink();
-
-    // Realiza troca entre cartas
-    eventData.actionCommitter.deck.swap( { old: [ eventData.actionCommitter ], new: [ eventData.actionTarget ] } ).shift();
-
-    // Redispõe cartas em seus ambientes
-    for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ eventData.actionCommitter.deck.owner.parity ] );
-  } );
 }
 
 /// Propriedades do construtor
@@ -121,13 +107,28 @@ defineProperties: {
       }
 
       // Reverte troca de cartas entre baralhos
-      this.committer.deck.swap( { old: [ this.committer ], new: [ target ] } ).shift();
+      this.committer.deck.swap( { old: [ this.committer ], new: [ target ] }, true );
 
       // Restaura atividade do acionante para a original
       this.committer.activity = formerActivity;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer, actionTarget: target } = eventData;
+
+      // Alheia acionante
+      committer.unlink();
+
+      // Realiza troca entre cartas
+      committer.deck.swap( { old: [ committer ], new: [ target ] }, true );
+
+      // Redispõe cartas em seus ambientes
+      for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ committer.deck.owner.parity ] );
     }
 
     // Atribuição de propriedades de 'commitment'

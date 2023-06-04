@@ -51,6 +51,14 @@ export const GameAction = function ( config = {} ) {
 
   // Eventos
 
+  /// Para partidas reais e ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
+  if( !gameMatch.isSimulation && !this.isPropagated )
+    m.events.actionChangeStart.commit.add( this, m.sockets.propagateAction, { context: m.sockets } );
+
+  /// Se aplicável, para executar operação de conclusão da ação
+  if( this.finishExecution )
+    m.events.actionChangeEnd.finish.add( this, this.finishExecution );
+
   /// Se aplicável, para limpar dados da ação após seu encerramento
   if( this.clearData )
     for( let eventName of [ 'complete', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearData );
@@ -58,9 +66,6 @@ export const GameAction = function ( config = {} ) {
   /// Caso ação seja dedicada e acionante um humano, adiciona eventos relativos à característica 'adaptiveTactics'
   if( this.commitment.type == 'dedicated' && this.committer instanceof m.Human )
     for( let key of [ 'actionChangeStart', 'actionChangeEnd' ] ) m.events[ key ].commit.add( this, m.Human.triggerAdaptiveTactics, { context: m.Human } );
-
-  /// Para partidas reais e ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
-  if( !gameMatch.isSimulation && !this.isPropagated ) m.events.actionChangeStart.commit.add( this, m.sockets.propagateAction, { context: m.sockets } );
 }
 
 /// Propriedades do construtor
@@ -109,18 +114,18 @@ defineProperties: {
     action.superActionName = '';
 
     /// Define um alvo para a ação
-    action.selectTarget = function ( targetText ) {
+    action.selectTarget = function ( choiceText ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.currentExecution && this.committer );
         m.oAssert( !this.target );
-        m.oAssert( targetText && typeof targetText == 'string' );
+        m.oAssert( choiceText && typeof choiceText == 'string' );
       }
 
       // Retorna barra sobre notificação de seleção de alvo
       return new m.StaticBar( {
         name: this.name + '-target-static-bar',
-        barText: m.languages.notices.getChoiceText( targetText ),
+        barText: m.languages.notices.getChoiceText( choiceText ),
         isRemovable: true,
         removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
         removeAction: this.cancel.bind( this )
@@ -128,7 +133,7 @@ defineProperties: {
     }
 
     /// Aciona ação
-    action.commit = async function ( completeType = 'finish', isToSkipAnimation = false ) {
+    action.commit = async function ( completeType = 'finish', animationTargets = [ this.committer, this.target ] ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
@@ -137,11 +142,17 @@ defineProperties: {
           isCombatPeriod = matchFlow.period instanceof m.CombatPeriod,
           { committer, target } = this;
 
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( completeType && typeof completeType == 'string' );
+        m.oAssert( Array.isArray( animationTargets ) );
+      }
+
       // Sinaliza início do acionamento da ação
       m.events.actionChangeStart.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
-      // Caso ação não tenha sido interrompida e animação não deva ser escapada, executa esta
-      if( completeType == 'finish' && !isToSkipAnimation ) await this.animate();
+      // Caso ação não tenha sido interrompida, executa animação
+      if( completeType == 'finish' ) await this.animate( animationTargets );
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -328,13 +339,18 @@ defineProperties: {
     }
 
     /// Executa animação da ação
-    action.animate = async function () {
+    action.animate = async function ( animationTargets ) {
       // Identificadores
-      var { committer, target } = this,
-          promisesArray = [];
+      var promisesArray = [];
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.currentExecution && committer );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.currentExecution && this.committer );
+        m.oAssert( Array.isArray( animationTargets ) );
+      }
+
+      // Não executa função caso não haja alvos para a animação
+      if( !animationTargets.length ) return this;
 
       // Mostra barra sobre animação
       let animationBar = new m.StaticBar( {
@@ -343,9 +359,20 @@ defineProperties: {
               m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
           } );
 
-      // Destaca acionante e, quando existente, alvo
-      for( let card of [ committer, target ] )
-        if( card ) promisesArray.push( m.animations.highlightCard( card ) );
+      // Itera por alvos da animação
+      for( let animationTarget of animationTargets ) {
+        // Filtra alvos que não sejam cartas
+        if( !( animationTarget instanceof m.Card ) ) continue;
+
+        // Para equipamentos embutidos, ajusta alvo de modo que seja igual a seu dono
+        if( animationTarget.isEmbedded ) animationTarget = animationTarget.owner;
+
+        // Define nome da cor do destaque segundo alvo da animação
+        let colorName = animationTarget == this.committer ? 'lightBlue' : animationTarget == this.target ? 'lightRed' : 'lightGreen';
+
+        // Destaca alvo da animação, e o adiciona ao arranjo de promessas
+        promisesArray.push( m.animations.highlightCard( animationTarget, { color: m.data.colors[ colorName ] } ) );
+      }
 
       // Aguarda fim das animações de destaque
       await Promise.allSettled( promisesArray );

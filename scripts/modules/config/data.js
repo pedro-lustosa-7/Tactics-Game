@@ -135,6 +135,8 @@ defineProperties: {
     darkFadedGreen: 0x364936, // hsl( 120deg, 15%, 25% )
     // Azul
     blue: 0x0000ff, // hsl( 240deg, 100%, 50% )
+    // Azul claro
+    lightBlue: 0x6666ff, // hsl( 240deg, 100%, 70% )
     // Azul escuro
     darkBlue: 0x000099, // hsl( 240deg, 100%, 30% )
     // Azul escuro desbotado
@@ -197,6 +199,6 @@ defineProperties: {
     }
 
     // Delega identificação do componente em função de se ele é uma carta ou casa
-    return [ 'M', 'S' ].some( letter => matchId.startsWith( letter ) ) ? m.Card.getFromMatchId( matchId ) : m.FieldSlot.getFromMatchId( letter );
+    return [ 'M', 'S' ].some( letter => matchId.startsWith( letter ) ) ? m.Card.getFromMatchId( matchId ) : m.FieldSlot.getFromMatchId( matchId );
   }
 }
