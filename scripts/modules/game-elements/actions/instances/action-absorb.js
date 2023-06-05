@@ -37,7 +37,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-absorb';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.RedeploymentPeriod ];
 
     /// Executa operação da ação

@@ -39,7 +39,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-intercept';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
     /// Arranjo de casas válidas

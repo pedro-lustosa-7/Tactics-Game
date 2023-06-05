@@ -37,7 +37,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-swap';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.ArrangementStep ];
 
     /// Executa operação da ação

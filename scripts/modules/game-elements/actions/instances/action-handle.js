@@ -44,31 +44,16 @@ defineProperties: {
     /// Nome
     action.name = 'action-handle';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.AllocationStep, m.CombatPeriod, m.RedeploymentPeriod ];
 
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer } = this;
-
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
-      new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-target-item-or-committer' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
-
-      // Interrompe execução da função para seleção de seu alvo
-      let target = this.target = yield;
-
-      // Alterna uso do alvo
-      target.isInUse ? target.disuse() : target.use();
+      // Se ainda inexistente, define alvo da ação
+      this.target ??= yield this.selectTarget( 'choose-target-item-or-committer' );
 
       // Aciona ação
       return this.commit();
@@ -137,6 +122,15 @@ defineProperties: {
           }
         } )
       } ).insert();
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionTarget: target } = eventData;
+
+      // Alterna uso do alvo
+      target.isInUse ? target.disuse() : target.use();
     }
 
     // Atribuição de propriedades de 'commitment'

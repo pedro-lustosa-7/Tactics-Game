@@ -46,7 +46,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-relocate';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.DeploymentStep, m.CombatPeriod, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação

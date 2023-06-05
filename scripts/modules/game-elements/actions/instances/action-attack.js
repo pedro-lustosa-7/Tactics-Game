@@ -47,7 +47,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-attack';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
     /// Ataque a ser acionado

@@ -37,7 +37,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-equip';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.AllocationStep, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação

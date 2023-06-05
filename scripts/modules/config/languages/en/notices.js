@@ -382,13 +382,20 @@ import * as m from '../../../../modules.js';
 
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'action-swap': {
+      case 'action-channel': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target: spell } = action,
+            { target: spellTarget } = spell,
+            matchFlow = m.GameMatch.current.flow,
+            channelTense = matchFlow.period instanceof m.CombatPeriod && committer.actions.spentFlowCost < action.flowCost ? 'will channel' : 'channeled',
+            spellTargetSnippet =
+              spellTarget == committer ? ' on themself' :
+              spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
+              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '';
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( flowController.parity ) } swapped ` +
-               `${ committer.content.designation.full } with ${ target.content.designation.full }.`;
+        return `${ committer.content.designation.full } ${ channelTense } ` +
+               `${ spell.content.designation.full }${ spellTargetSnippet }.`;
       }
       case 'action-deploy': {
         // Identificadores
@@ -398,6 +405,23 @@ import * as m from '../../../../modules.js';
         return `${ m.languages.keywords.getParity( flowController.parity ) } deployed ` +
                `${ committer.content.designation.full } in ${ target.name.replace( /^.+-/g, '' ) }.`;
       }
+      case 'action-equip': {
+        // Identificadores
+        let { committer, target, itemAttacher } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } equipped ` +
+               `${ target.content.designation.title }${ itemAttacher == committer ? '' : ' to ' + itemAttacher.content.designation.title }.`;
+      }
+      case 'action-handle': {
+        // Identificadores
+        let { committer, target } = action,
+            operationText = target.isInUse ? 'put to disuse' : 'put to use';
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } ${ operationText } ` +
+               `${ target.content.designation.title }${ target.isEmbedded ? ' (Embedded)' : '' }.`;
+      }
       case 'action-summon': {
         // Identificadores
         let { committer, target, token } = action;
@@ -406,13 +430,13 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } summoned ` +
                `${ token.content.designation.full } in ${ target.name.replace( /^.+-/g, '' ) }.`;
       }
-      case 'action-equip': {
+      case 'action-swap': {
         // Identificadores
-        let { committer, target, itemAttacher } = action;
+        let { committer, target } = action;
 
         // Retorno do texto
-        return `${ committer.content.designation.full } equipped ` +
-               `${ target.content.designation.title }${ itemAttacher == committer ? '' : ' to ' + itemAttacher.content.designation.title }.`;
+        return `${ m.languages.keywords.getParity( flowController.parity ) } swapped ` +
+               `${ committer.content.designation.full } with ${ target.content.designation.full }.`;
       }
       default:
         return m.languages.defaultFallback;

@@ -44,8 +44,11 @@ defineProperties: {
     /// Nome
     action.name = 'action-deploy';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.DeploymentStep, m.CombatPeriod, m.RedeploymentPeriod ];
+
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [];
 
     /// Identifica nome da superação
     action.superActionName = 'action-activate';
@@ -59,7 +62,7 @@ defineProperties: {
       this.target ??= yield this.selectTarget( 'choose-target-card-slot' );
 
       // Aciona ação
-      return this.commit( 'finish', [] );
+      return this.commit();
     }
 
     /// Valida alvo da ação

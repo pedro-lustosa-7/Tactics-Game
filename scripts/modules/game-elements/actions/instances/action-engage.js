@@ -47,7 +47,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-engage';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
     /// Custo de fluxo

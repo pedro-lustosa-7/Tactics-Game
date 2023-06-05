@@ -37,8 +37,11 @@ defineProperties: {
     /// Nome
     action.name = 'action-summon';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.DeploymentStep, m.RedeploymentPeriod ];
+
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [ 'committer', 'target.card' ];
 
     /// Iteratividade
     action.iterativity = 'single';
@@ -161,7 +164,7 @@ defineProperties: {
       this.target ??= yield this.selectTarget( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
 
       // Aciona ação
-      return this.commit( 'finish', [ this.committer, this.target.card ].filter( card => card ) );
+      return this.commit();
     }
 
     /// Valida alvo da ação

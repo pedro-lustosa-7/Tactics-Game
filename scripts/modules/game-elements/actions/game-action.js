@@ -12,10 +12,11 @@ export const GameAction = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'action-' ) );
+    m.oAssert( typeof this.name == 'string' && this.name.startsWith( 'action-' ) );
     m.oAssert( config.committer instanceof m.Card );
     m.oAssert( this.targetStages.length );
     m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
+    m.oAssert( this.animationTargets.every( animationTarget => animationTarget && typeof animationTarget == 'string' ) );
     m.oAssert(
       commitment.type == 'dedicated' && [ 'full', 'partial' ].includes( commitment.subtype ) || commitment.type == 'free' && !commitment.subtype
     );
@@ -89,14 +90,17 @@ defineProperties: {
     /// Alvo
     action.target = null;
 
-    /// Estágios alvos
-    action.targetStages = [];
-
     /// Indica se ação foi acionada
     action.isCommitted = false;
 
     /// Indica se ação é uma propagada
     action.isPropagated = false;
+
+    /// Estágios em que ação pode ser acionada
+    action.targetStages = [];
+
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [ 'committer', 'target' ];
 
     /// Execução atual de 'action.execute'
     action.currentExecution = null;
@@ -118,7 +122,6 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.currentExecution && this.committer );
-        m.oAssert( !this.target );
         m.oAssert( choiceText && typeof choiceText == 'string' );
       }
 
@@ -133,7 +136,7 @@ defineProperties: {
     }
 
     /// Aciona ação
-    action.commit = async function ( completeType = 'finish', animationTargets = [ this.committer, this.target ] ) {
+    action.commit = async function ( completeType = 'finish' ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
@@ -143,16 +146,13 @@ defineProperties: {
           { committer, target } = this;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( completeType && typeof completeType == 'string' );
-        m.oAssert( Array.isArray( animationTargets ) );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( completeType && typeof completeType == 'string' );
 
       // Sinaliza início do acionamento da ação
       m.events.actionChangeStart.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
       // Caso ação não tenha sido interrompida, executa animação
-      if( completeType == 'finish' ) await this.animate( animationTargets );
+      if( completeType == 'finish' ) await this.animate();
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -339,15 +339,15 @@ defineProperties: {
     }
 
     /// Executa animação da ação
-    action.animate = async function ( animationTargets ) {
+    action.animate = async function () {
       // Identificadores
-      var promisesArray = [];
+      var promisesArray = [],
+          animationTargets = this.animationTargets.map(
+            animationTarget => animationTarget.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this )
+          ).filter( target => target instanceof m.Card );
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( this.currentExecution && this.committer );
-        m.oAssert( Array.isArray( animationTargets ) );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( this.currentExecution && this.committer );
 
       // Não executa função caso não haja alvos para a animação
       if( !animationTargets.length ) return this;
@@ -359,13 +359,19 @@ defineProperties: {
               m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
           } );
 
+      // Filtra alvos da animação para que sejam obrigatoriamente distintos
+      animationTargets = animationTargets.filter( ( animationTarget, index, array ) => array.indexOf( animationTarget ) == index );
+
       // Itera por alvos da animação
       for( let animationTarget of animationTargets ) {
-        // Filtra alvos que não sejam cartas
-        if( !( animationTarget instanceof m.Card ) ) continue;
+        // Para equipamentos embutidos
+        if( animationTarget.isEmbedded ) {
+          // Ajusta alvo de modo que seja igual a seu dono
+          animationTarget = animationTarget.owner;
 
-        // Para equipamentos embutidos, ajusta alvo de modo que seja igual a seu dono
-        if( animationTarget.isEmbedded ) animationTarget = animationTarget.owner;
+          // Filtra alvos ajustados que já existam no arranjo de alvos da animação
+          if( animationTargets.includes( animationTarget ) ) continue;
+        }
 
         // Define nome da cor do destaque segundo alvo da animação
         let colorName = animationTarget == this.committer ? 'lightBlue' : animationTarget == this.target ? 'lightRed' : 'lightGreen';

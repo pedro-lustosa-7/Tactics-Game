@@ -38,7 +38,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-abort';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
     /// Executa operação da ação

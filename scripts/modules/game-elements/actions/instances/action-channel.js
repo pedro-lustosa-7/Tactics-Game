@@ -20,14 +20,6 @@ export const ActionChannel = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
-
-  // Eventos
-
-  /// Para usar magias cuja canalização foi concluída
-  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionTarget.use() );
-
-  /// Para limpar dados de magias cuja execução foi encerrada antes do uso
-  for( let eventName of [ 'interrupt', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearSpellData );
 }
 
 /// Propriedades do construtor
@@ -45,36 +37,59 @@ defineProperties: {
     /// Nome
     action.name = 'action-channel';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.AllocationStep, m.CombatPeriod ];
+
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [ 'committer', 'target', 'target.target' ];
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        spellTarget: this.target.target?.getMatchId() ?? null,
+        manaToAssign: this.committer.content.stats.combativeness.channeling.mana.assigned
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { spellTarget, manaToAssign } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !spellTarget || typeof spellTarget == 'string' );
+        m.oAssert( Number.isInteger( manaToAssign ) && manaToAssign >= 0 );
+      }
+
+      // Quando existente, atribui à ação o alvo de sua magia
+      if( spellTarget ) this.target.target = m.data.getFromMatchId( spellTarget );
+
+      // Atribui ao acionante da magia mana a ser gasto com ela
+      this.committer.content.stats.combativeness.channeling.mana.assigned = manaToAssign;
+    }
 
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
       var { committer } = this,
-          manaToAssign = 0,
-          targetSpell, spellTarget;
+          manaToAssign = committer.content.stats.combativeness.channeling.mana.assigned;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Escolha da magia
-      spellChoice: {
-        // Monta barra sobre notificação de seleção da magia
-        let spellChoiceBar = new m.StaticBar( {
-          name: this.name,
-          barText: m.languages.notices.getChoiceText( 'choose-target-spell' ),
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: this.cancel.bind( this )
-        } );
+      // Se ainda inexistente, define alvo da ação
+      let targetSpell = this.target ??= yield this.selectTarget( 'choose-target-spell' );
 
-        // Interrompe execução da função para seleção de sua magia
-        targetSpell = this.target = yield;
-
-        // Remove barra sobre seleção da magia
-        spellChoiceBar.remove();
-      }
+      // Se ainda inexistente e quando aplicável, define alvo da magia
+      let spellTarget = targetSpell.target ??= !targetSpell.content.typeset.attachability ? null : yield this.selectTarget( 'choose-target-for-spell' );
 
       // Determinação do custo de fluxo
       setFlowCost: {
@@ -85,38 +100,21 @@ defineProperties: {
         committer.conditions.filter( condition => condition.getFlowCostPenalty ).forEach( condition => this.flowCost += condition.getFlowCostPenalty() );
       }
 
-      // Determinação do alvo da magia
-      setSpellTarget: {
-        // Não executa bloco caso magia não tenha um alvo
-        if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
-
-        // Monta barra sobre notificação de seleção do alvo da magia
-        let spellTargetChoiceBar = new m.StaticBar( {
-          name: this.name,
-          barText: m.languages.notices.getChoiceText( 'choose-target-for-spell' ),
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: this.cancel.bind( this )
-        } );
-
-        // Interrompe execução da função para seleção do alvo de sua magia
-        spellTarget = targetSpell.target = yield;
-
-        // Remove barra sobre seleção do alvo da magia
-        spellTargetChoiceBar.remove();
-      }
-
       // Determinação do custo de mana para canalização
       setManaCost: {
         // Não executa bloco caso magia não tenha custo de mana para canalização
         if( !targetSpell.content.stats.current.manaCost.toChannel.min ) break setManaCost;
+
+        // Não executa bloco caso mana a ser atribuído para a magia já tenha sido definido
+        if( manaToAssign ) break setManaCost;
 
         // Identificadores
         let spellPath = targetSpell.content.typeset.path,
             manaCost = targetSpell.content.stats.current.manaCost.toChannel,
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
-              min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
+              min: targetSpell.applyPolarityBurden( manaCost.min, committer ),
+              max: targetSpell.applyPolarityBurden( manaCost.max, committer )
             },
             modal;
 
@@ -378,19 +376,28 @@ defineProperties: {
       return true;
     }
 
-    /// Limpa dados relativos à ação
-    action.clearData = function () {
-      // Zera custo de fluxo da ação
-      this.flowCost = 0;
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionTarget: target } = eventData;
+
+      // Usa magia
+      target.use();
     }
 
-    /// Limpa dados relativos à magia alvo da ação, para momentos em que sua execução foi encerrada antes do uso
-    action.clearSpellData = function ( eventData ) {
-      // Não executa função caso alvo da ação não tenha sido definido
-      if( !eventData.actionTarget ) return;
-
+    /// Limpa dados relativos à ação
+    action.clearData = function ( eventData = {} ) {
       // Identificadores
-      var { actionTarget: spell } = eventData;
+      var { eventType, actionTarget: spell } = eventData;
+
+      // Zera custo de fluxo da ação
+      this.flowCost = 0;
+
+      // Encerra função caso ação tenha sido concluída
+      if( eventType == 'finish' ) return;
+
+      // Encerra função caso alvo não tenha sido definido
+      if( !spell ) return;
 
       // Limpa dados da magia alvo da ação
       spell.clearData();

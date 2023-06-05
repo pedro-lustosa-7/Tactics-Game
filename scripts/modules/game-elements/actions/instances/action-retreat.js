@@ -48,7 +48,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-retreat';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação

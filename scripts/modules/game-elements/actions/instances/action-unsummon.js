@@ -43,7 +43,7 @@ defineProperties: {
     /// Nome
     action.name = 'action-unsummon';
 
-    /// Palcos do fluxo
+    /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.RedeploymentPeriod ];
 
     /// Executa operação da ação
