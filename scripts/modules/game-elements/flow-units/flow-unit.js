@@ -263,6 +263,30 @@ defineProperties: {
     // Retorna estágios capturados
     return stagesArray;
   }
+
+  // Formata uma cadeia de fluxo passada
+  FlowUnit.parseFlowChain = function ( flowChain ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( flowChain && typeof flowChain == 'string' );
+
+    // Identificadores
+    var flowUnits = [ 'round', 'phase', 'step', 'turn', 'period', 'block', 'segment', 'parity' ],
+        flowChainArray = flowChain.split( '.' ),
+        flowObject = {};
+
+    // Itera por unidades de fluxo
+    for( flowUnit of flowUnits ) {
+      // Identificadores
+      let regExp = new RegExp( `(^|-)${ flowUnit }(-|$)` ),
+          stageName = flowChainArray.find( stage => regExp.test( stage ) );
+
+      // Adiciona ao objeto do fluxo nome do estágio encontrado que for relativo à unidade de fluxo alvo
+      flowObject[ flowUnit ] = stageName ?? null;
+    }
+
+    // Retorna objeto do fluxo
+    return flowObject;
+  }
 }
 
 /// Propriedades do protótipo

@@ -688,7 +688,8 @@ defineProperties: {
           isParityWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
           isParityWithActionsInProgress = m.GameAction.currents.some(
             action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
-          );
+          ),
+          flowChain = this.toChain();
 
       // Para caso usuário não seja o controlador do fluxo
       if( m.GamePlayer.current.parity != this.parity.parity ) {
@@ -715,18 +716,21 @@ defineProperties: {
         this.suspend();
 
         // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: this.toChain(), method: 'suspend' } );
+        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: 'suspend' } );
       }
 
       // Funções
 
       /// Progride fluxo da partida após intervalo
       function progressFlow() {
+        // Limpa programação para avanço do fluxo
+        this.advanceTimeout = null;
+
         // Tenta progredir fluxo, e caso progressão não tenha sido bem-sucedida, encerra execução da função
         if( !this.progress() ) return;
 
         // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: this.toChain(), method: 'progress' } );
+        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: 'progress' } );
       }
     }
 
@@ -740,6 +744,9 @@ defineProperties: {
 
       // Não executa função caso uma modal esteja inserida
       if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return false;
+
+      // Não executa função caso uma animação de ação esteja em andamento
+      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-animation-static-bar' ) ) ) return false;
 
       // Para permitir que fluxo conclua último avanço e evitar erros, atrasa avanço do fluxo caso ele ainda não tenha definido paridade atual como a ativa
       if( !this.parity.parent.children.active ) return this.advance();

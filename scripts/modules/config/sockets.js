@@ -133,18 +133,30 @@ defineProperties: {
 
   // Controla o fluxo de uma partida
   sockets.controlFlowProgress = function ( config = {} ) {
-    // Identificadores
-    var { flowChain, method } = config,
-        intermissionBar = m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' );
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return false;
+
+    // Identificadores pré-validação
+    var { flowChain, method } = config;
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( [ 'progress', 'suspend' ].includes( method ) );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( flowChain && typeof flowChain == 'string' );
+      m.oAssert( [ 'progress', 'suspend' ].includes( method ) );
+    }
+
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Identificadores pós-validação
+    var intermissionBar = m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' );
 
     // Remove barra de intermissão, quando existente
     intermissionBar?.remove();
 
-    // Delega controle do fluxo da partida para seu método padrão
-    return m.GameMatch.current?.flow[ method ]();
+    // Tenta controlar o fluxo da partida, e em caso de fracasso torna a executar esta função após certo tempo
+    if( !m.GameMatch.current.flow[ method ]() )
+      setTimeout( sockets.controlFlowProgress.bind( sockets, config ), 500 );
   }
 
   // Desbloqueia o fluxo da partida atual

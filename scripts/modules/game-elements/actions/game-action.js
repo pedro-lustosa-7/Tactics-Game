@@ -74,6 +74,9 @@ defineProperties: {
   // Ações em andamento
   GameAction.currents = [];
 
+  // Ações a serem progredidas
+  GameAction.progressQueue = [];
+
   // Iniciação de propriedades
   GameAction.init = function ( action ) {
     // Validação
@@ -241,26 +244,58 @@ defineProperties: {
       // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, programa próxima progressão da ação e encerra função
       if( committer.actions.spentFlowCost < this.flowCost ) return this.programProgress();
 
+      // Caso a animação de uma ação esteja em andamento, adiciona ação alvo ao arranjo de ações a serem progredidas
+      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-animation-static-bar' ) ) )
+        return GameAction.progressQueue.push( this );
+
+      // Progride execução da ação
+      return this.progressExecution();
+    }
+
+    // Progride execução de uma ação
+    action.progressExecution = async function () {
+      // Caso ação não esteja sendo executada, avança o fluxo ou a fila de ações a serem progredidas
+      if( !this.currentExecution )
+        return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
+
+      // Identificadores
+      var { committer } = this;
+
       // Se revalidada, para caso ação não seja mais válida
       if( this.revalidate && !this.revalidate() ) {
         // Notifica usuário sobre ação a ser impedida
         m.noticeBar.show( m.languages.notices.getMiscText( 'action-no-longer-valid', { action: this } ) );
 
         // Impede ação
-        return this.complete( 'prevent' );
+        this.complete( 'prevent' );
+
+        // Avança o fluxo ou a fila de ações a serem progredidas
+        return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
       }
 
-      // Continua execução da ação, e caso então ela tenha sido encerrada, conclui-a
-      if( this.currentExecution.next().done ) return this.complete( 'finish' );
+      // Inicia animação da ação
+      await this.animate();
 
-      // Zera custo de fluxo gasto do acionante com ação alvo
-      committer.actions.spentFlowCost = 0;
+      // Continua execução da ação, e captura resultado da execução
+      let executionResult = this.currentExecution.next();
 
-      // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
-      m.Being.updateReadinessText( { currentTarget: committer } );
+      // Caso execução da ação tenha sido encerrada, conclui-a
+      if( executionResult.done ) this.complete( 'finish' )
 
-      // Programa próxima progressão da ação
-      this.programProgress();
+      // Do contrário
+      else {
+        // Zera custo de fluxo gasto do acionante com ação alvo
+        committer.actions.spentFlowCost = 0;
+
+        // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
+        m.Being.updateReadinessText( { currentTarget: committer } );
+
+        // Programa próxima progressão da ação
+        this.programProgress();
+      }
+
+      // Avança o fluxo ou a fila de ações a serem progredidas
+      return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
     }
 
     // Completa ação
@@ -341,7 +376,9 @@ defineProperties: {
     /// Executa animação da ação
     action.animate = async function () {
       // Identificadores
-      var promisesArray = [],
+      var isCombatPeriod = m.GameMatch.current.flow.period instanceof m.CombatPeriod,
+          promisesArray = [],
+          currentStaticBar = m.GameScreen.current.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible ),
           animationTargets = this.animationTargets.map(
             animationTarget => animationTarget.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this )
           ).filter( target => target instanceof m.Card );
@@ -352,10 +389,13 @@ defineProperties: {
       // Não executa função caso não haja alvos para a animação
       if( !animationTargets.length ) return this;
 
+      // Oculta barra estática sendo atualmente exibida, caso exista
+      if( currentStaticBar && !currentStaticBar._destroyed ) currentStaticBar.visible = false;
+
       // Mostra barra sobre animação
       let animationBar = new m.StaticBar( {
             name: this.name + '-animation-static-bar',
-            barText: this.isPropagated ?
+            barText: this.isPropagated || isCombatPeriod && this.flowCost && this.committer.actions.spentFlowCost >= this.flowCost ?
               m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
           } );
 
@@ -385,6 +425,9 @@ defineProperties: {
 
       // Remove barra sobre animação
       animationBar.remove();
+
+      // Revela barra estática que estava sendo exibida, se aplicável
+      if( currentStaticBar && !currentStaticBar._destroyed ) currentStaticBar.visible = true;
 
       // Retorna ação
       return this;

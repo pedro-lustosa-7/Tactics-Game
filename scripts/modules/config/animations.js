@@ -8,9 +8,6 @@ export const animations = {};
 
 /// Propriedades iniciais
 defineProperties: {
-  // Indica quantas animações estão atualmente em andamento
-  animations.animatingCount = 0;
-
   // Destaca momentaneamente carta passada
   animations.highlightCard = function ( card, config = {} ) {
     // Identificadores pré-validação
@@ -18,9 +15,6 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
-
-    // Indica que há uma animação a mais em andamento
-    animations.animatingCount++;
 
     // Retorna promessa a ser cumprida com a conclusão da animação
     return new Promise( function ( resolve, reject ) {
@@ -48,9 +42,6 @@ defineProperties: {
       function completeAnimation() {
         // Destrói objeto de animação
         card.removeChild( highlightEffect ).destroy( { children: true } );
-
-        // Indica que há uma animação a menos em andamento
-        animations.animatingCount--;
 
         // Indica que promessa foi concluída
         return resolve();
