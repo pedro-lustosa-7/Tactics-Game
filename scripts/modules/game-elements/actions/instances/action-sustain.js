@@ -26,16 +26,11 @@ export const ActionSustain = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição do alvo da ação
-  this.target = target;
-
   /// Atribuição do custo de fluxo da ação
   this.flowCost = target.content.stats.current.flowCost.toSustain;
 
-  // Eventos
-
-  /// Para desusar magias cuja sustentação foi encerrada
-  m.events.actionChangeEnd.complete.add( this, eventData => eventData.actionTarget.disuse() );
+  /// Atribuição do custo de mana da ação
+  this.manaToAssign = target.content.stats.current.manaCost.toSustain;
 }
 
 /// Propriedades do construtor
@@ -56,6 +51,15 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target' ];
+
+    /// Indica se ação deve ser animada no momento de seu acionamento
+    action.isToAnimateAtCommit = false;
+
+    /// Mana a ser atribuído para a sustentação da magia
+    action.manaToAssign = 0;
+
     /// Executa operação da ação
     action.execute = function * () {
       // Adiciona esta ação ao arranjo de ações em andamento
@@ -65,7 +69,7 @@ defineProperties: {
       yield this.commit();
 
       // Enquanto magia puder ser sustentada, realiza sua sustentação
-      while( this.target.sustain() ) yield;
+      while( this.target.sustain( this ) ) yield;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
@@ -89,9 +93,9 @@ defineProperties: {
       if( committer.slot.getController() != committerOwner ) return false;
 
       // Invalida ação caso acionante não possa pagar custo de mana atribuído para a sustentação da magia
-      if( !m.Spell.validateManaCost( targetSpell, committer, 'toSustain' ) ) return false;
+      if( !m.Spell.validateManaCost( this ) ) return false;
 
-      // Invalida ação caso acionante não atenda mais requisitos definidos pela magia para sua canalização
+      // Invalida ação caso acionante não atenda mais aos requisitos definidos pela magia para sua canalização
       if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer ) ) return false;
 
       // Invalida ação caso acionante esteja com ao menos 3 marcadores de enfurecido
@@ -103,7 +107,7 @@ defineProperties: {
         m.app.isQuiet = true;
 
         // Captura resultado da validação do alvo da magia
-        let isValidSpellTarget = m.Spell.validateTarget( targetSpell, spellTarget );
+        let isValidSpellTarget = m.Spell.validateTarget( this );
 
         // Restaura configuração 'isQuiet' para seu valor original
         m.app.isQuiet = formerIsQuiet;
@@ -114,6 +118,18 @@ defineProperties: {
 
       // Indica que ação foi revalidada com sucesso
       return true;
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function ( eventData = {} ) {
+      // Identificadores
+      var { actionTarget: spell } = eventData;
+
+      // Zera estatísticas da ação sobre custo de fluxo e mana a ser atribuído
+      for( let key of [ 'flowCost', 'manaToAssign' ] ) this[ key ] = 0;
+
+      // Desusa magia
+      spell.disuse();
     }
 
     // Atribuição de propriedades de 'commitment'

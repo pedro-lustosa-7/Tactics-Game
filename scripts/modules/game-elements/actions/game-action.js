@@ -105,6 +105,12 @@ defineProperties: {
     /// Componentes a serem animados pela ação
     action.animationTargets = [ 'committer', 'target' ];
 
+    /// Indica se ação deve ser animada no momento de seu acionamento
+    action.isToAnimateAtCommit = true;
+
+    /// Indica se ação deve ser animada no momento de sua progressão
+    action.isToAnimateAtProgress = true;
+
     /// Execução atual de 'action.execute'
     action.currentExecution = null;
 
@@ -154,8 +160,8 @@ defineProperties: {
       // Sinaliza início do acionamento da ação
       m.events.actionChangeStart.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
-      // Caso ação não tenha sido interrompida, executa animação
-      if( completeType == 'finish' ) await this.animate();
+      // Caso ação não tenha sido interrompida e deva ser animada no acionamento, executa animação
+      if( completeType == 'finish' && this.isToAnimateAtCommit ) await this.animate();
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -273,8 +279,8 @@ defineProperties: {
         return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
       }
 
-      // Inicia animação da ação
-      await this.animate();
+      // Caso ação deva ser animada em sua progressão, executa animação
+      if( this.isToAnimateAtProgress ) await this.animate();
 
       // Continua execução da ação, e captura resultado da execução
       let executionResult = this.currentExecution.next();
@@ -375,13 +381,15 @@ defineProperties: {
 
     /// Executa animação da ação
     action.animate = async function () {
+      if( this.isPropagated && this instanceof m.ActionSustain ) debugger;
+
       // Identificadores
       var isCombatPeriod = m.GameMatch.current.flow.period instanceof m.CombatPeriod,
           promisesArray = [],
           currentStaticBar = m.GameScreen.current.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible ),
           animationTargets = this.animationTargets.map(
             animationTarget => animationTarget.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this )
-          ).filter( target => target instanceof m.Card );
+          ).filter( target => target instanceof m.Card || typeof target == 'number' ).oChunk( target => target instanceof m.Card, true );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.currentExecution && this.committer );
@@ -399,25 +407,34 @@ defineProperties: {
               m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
           } );
 
-      // Filtra alvos da animação para que sejam obrigatoriamente distintos
-      animationTargets = animationTargets.filter( ( animationTarget, index, array ) => array.indexOf( animationTarget ) == index );
+      // Filtra cartas alvo da animação para que sejam obrigatoriamente distintas
+      animationTargets = animationTargets.filter( ( setToAnimate, index, array ) =>
+        array.indexOf( setToAnimate ) == array.findIndex( innerSetToAnimate => innerSetToAnimate[ 0 ] == setToAnimate[ 0 ] )
+      );
 
-      // Itera por alvos da animação
-      for( let animationTarget of animationTargets ) {
+      // Itera por conjuntos de alvos da animação
+      for( let setToAnimate of animationTargets ) {
+        // Identificadores
+        let card = setToAnimate[ 0 ],
+            number = setToAnimate.find( value => typeof value == 'number' );
+
         // Para equipamentos embutidos
-        if( animationTarget.isEmbedded ) {
+        if( card.isEmbedded ) {
           // Ajusta alvo de modo que seja igual a seu dono
-          animationTarget = animationTarget.owner;
+          card = card.owner;
 
-          // Filtra alvos ajustados que já existam no arranjo de alvos da animação
-          if( animationTargets.includes( animationTarget ) ) continue;
+          // Filtra cartas alvo ajustadas que já existam no arranjo de alvos da animação
+          if( animationTargets.some( innerSetToAnimate => innerSetToAnimate.includes( card ) ) ) continue;
         }
 
-        // Define nome da cor do destaque segundo alvo da animação
-        let colorName = animationTarget == this.committer ? 'lightBlue' : animationTarget == this.target ? 'lightRed' : 'lightGreen';
+        // Define nome da cor do destaque segundo carta alvo da animação
+        let colorName = card == this.committer ? 'lightBlue' : card == this.target ? 'lightRed' : 'lightGreen';
 
         // Destaca alvo da animação, e o adiciona ao arranjo de promessas
-        promisesArray.push( m.animations.highlightCard( animationTarget, { color: m.data.colors[ colorName ] } ) );
+        promisesArray.push( m.animations.highlightCard( card, {
+          color: m.data.colors[ colorName ],
+          floatingText: number === undefined ? '' : number.toString()
+        } ) );
       }
 
       // Aguarda fim das animações de destaque

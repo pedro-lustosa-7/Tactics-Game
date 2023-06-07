@@ -23,40 +23,42 @@ export const mixinDurationable = function () {
     // Atribuição de propriedades iniciais
 
     /// Sustenta magia
-    this.sustain = function () {
+    this.sustain = function ( actionSustain ) {
       // Não executa função caso magia não esteja sendo usada
       if( !this.isInUse ) return false;
 
       // Identificadores
       var { path, durationSubtype } = this.content.typeset,
-          spellMana = this.content.stats.current.manaCost,
-          ownerMana = this.owner.content.stats.combativeness.channeling.mana;
+          spellMana = this.content.stats.current.manaCost;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( m.GameAction.currents.some( action => action.committer == this.owner && action instanceof m.ActionSustain ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( actionSustain instanceof m.ActionSustain );
+        m.oAssert( m.GameAction.currents.some( action => action == actionSustain && action.committer == this.owner ) );
+      }
 
       // Para caso magia tenha custo de mana para sustentação
-      if( spellMana.toSustain ) {
+      if( actionSustain.manaToAssign ) {
         // Para magias constantes, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana desta sustentação
-        if( durationSubtype == 'constant' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return false;
+        if( durationSubtype == 'constant' && spellMana.usage + actionSustain.manaToAssign > spellMana.maxUsage ) return false;
       }
 
       // Sinaliza início da sustentação
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.sustain.emit( eventTarget, { sustainTarget: this } );
 
       // Gasta o mana para a sustentação da magia
-      ownerMana.reduce( this.applyPolarityBurden( spellMana.toSustain ), path );
+      this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionSustain.manaToAssign ), path );
 
       // Incrementa custo de uso da magia
-      spellMana.usage += spellMana.toSustain;
+      spellMana.usage += actionSustain.manaToAssign;
 
       // Sinaliza fim da sustentação
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.sustain.emit( eventTarget, { sustainTarget: this } );
 
       // Para caso magia tenha custo de mana para sustentação
-      if( spellMana.toSustain ) {
+      if( actionSustain.manaToAssign ) {
         // Para magias de pico, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana da próxima sustentação
-        if( durationSubtype == 'spiking' && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return false;
+        if( durationSubtype == 'spiking' && spellMana.usage + actionSustain.manaToAssign > spellMana.maxUsage ) return false;
       }
 
       // Indica que próxima sustentação é prevista para ocorrer

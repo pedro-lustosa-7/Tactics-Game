@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Spell = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset }, content: { stats } } = this;
+  var { content, content: { typeset, stats, stats: { current: { manaCost: currentManaCost } } } } = this;
 
   // Adiciona propriedades dependentes da duração da magia
   m.mixinDurationable.call( this );
@@ -42,17 +42,11 @@ export const Spell = function ( config = {} ) {
   /// Define como vinculáveis magias persistentes e permanentes com alvo direto
   if( typeset.attachability && [ 'persistent', 'permanent' ].includes( typeset.duration ) ) this.isToAttach = true;
 
-  /// Configurações de estatísticas
-  stats: {
-    // Identificadores
-    let currentManaCost = stats.current.manaCost;
+  /// Para magias persistentes, define custo padrão de mana para persistência
+  if( typeset.duration == 'persistent' && !this.isDynamicPersistence ) currentManaCost.toPersist ||= currentManaCost.toChannel.min;
 
-    // Custo padrão de mana para persistência
-    if( typeset.duration == 'persistent' && !this.isDynamicPersistence ) currentManaCost.toPersist ||= currentManaCost.toChannel.min;
-
-    // Definição das estatísticas originais
-    Object.oAssignByCopy( stats.base, stats.current );
-  }
+  /// Atribuição das estatísticas originais
+  Object.oAssignByCopy( stats.base, stats.current );
 
   /// Ordem da carta em grades
   this.gridOrder = this.constructor.gridOrder;
@@ -173,28 +167,20 @@ defineProperties: {
     }
 
     /// Usa magia
-    spell.use = function () {
+    spell.use = function ( actionChannel ) {
       // Identificadores
       var spellPath = this.content.typeset.path,
-          spellStats = this.content.stats,
-          ownerMana = this.owner.content.stats.combativeness.channeling.mana;
+          spellStats = this.content.stats;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( this.activity == 'active' );
         m.oAssert( this.owner );
+        m.oAssert( this.activity == 'active' );
+        m.oAssert( !this.isInUse );
         m.oAssert( !this.content.typeset.attachability || this.target );
         m.oAssert( !this.isToAttach || this.target.maxAttachments?.spell );
+        m.oAssert( actionChannel instanceof m.ActionChannel );
       }
-
-      // Encerra função caso magia já esteja sendo usada
-      if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-already-in-use' ) );
-
-      // Valida custo de mana para canalização, e encerra função caso ele tenha sido invalidado
-      if( !Spell.validateManaCost( this, this.owner, 'assigned' ) ) return false;
-
-      // Caso magia tenha um alvo, valida-o, e encerra função caso ele tenha sido invalidado
-      if( this.target && !Spell.validateTarget( this, this.target ) ) return false;
 
       // Sinaliza início da mudança de uso
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
@@ -203,18 +189,15 @@ defineProperties: {
       this.isInUse = true;
 
       // Para caso haja mana atribuído para a magia
-      if( ownerMana.assigned ) {
+      if( actionChannel.manaToAssign ) {
         // Gasta o mana para a canalização da magia
-        ownerMana.reduce( this.applyPolarityBurden( ownerMana.assigned ), spellPath );
+        this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionChannel.manaToAssign ), spellPath );
 
         // Define custo de uso inicial da magia
-        spellStats.current.manaCost.usage = ownerMana.assigned;
+        spellStats.current.manaCost.usage = actionChannel.manaToAssign;
 
         // Define potência da magia
-        this.setPotency( this.gaugePotency( ownerMana.assigned ) );
-
-        // Limpa registro de mana atribuído para a magia
-        ownerMana.assigned = 0;
+        this.setPotency( this.gaugePotency( actionChannel.manaToAssign ) );
       }
 
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
@@ -223,52 +206,55 @@ defineProperties: {
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
-      // Caso magia seja imediata, desusa-a
-      if( this.content.typeset.duration == 'immediate' ) return this.disuse();
+      // Realiza operações pós-uso segundo duração da magia
+      switch( this.content.typeset.duration ) {
+        // Para magias imediatas
+        case 'immediate':
+          // Desusa magia
+          return this.disuse();
+        // Para magias sustentadas
+        case 'sustained': {
+          // Não executa bloco caso dono esteja com ao menos 3 marcadores de enfurecido
+          if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) break;
 
-      // Para magias sustentadas
-      sustainedSpells: {
-        // Não executa bloco caso magia não seja sustentada
-        if( this.content.typeset.duration != 'sustained' ) break sustainedSpells;
+          // Gera ação 'sustentar'
+          let actionSustain = new m.ActionSustain( { committer: this.owner, target: this } );
 
-        // Não executa bloco caso dono esteja com ao menos 3 marcadores de enfurecido
-        if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) break sustainedSpells;
+          // Executa ação 'sustentar'
+          ( actionSustain.currentExecution = actionSustain.execute() ).next();
 
-        // Gera ação 'sustentar'
-        let actionSustain = new m.ActionSustain( { committer: this.owner, target: this } );
+          // Atualiza texto suspenso sobre preparo do dono, quando aplicável
+          m.Being.updateReadinessText( { currentTarget: this.owner } );
 
-        // Executa ação 'sustentar'
-        ( actionSustain.currentExecution = actionSustain.execute() ).next();
+          // Encerra operação
+          break;
+        }
+        // Para magias persistentes
+        case 'persistent': {
+          // Identificadores
+          let matchFlow = m.GameMatch.current.flow,
+              framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
 
-        // Atualiza texto suspenso sobre preparo do dono, quando aplicável
-        m.Being.updateReadinessText( { currentTarget: this.owner } );
-      }
+          // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
+          spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
 
-      // Para magias persistentes
-      persistentSpells: {
-        // Não executa bloco caso magia não seja persistente
-        if( this.content.typeset.duration != 'persistent' ) break persistentSpells;
+          // Registra segmento de uso
+          this.usageSegment = matchFlow.step instanceof m.BattleStep ?
+            matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
+              segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
+            );
 
-        // Identificadores
-        let matchFlow = m.GameMatch.current.flow,
-            framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
+          // Atualiza segmento de uso nas molduras que atualmente exibem a carta
+          framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
 
-        // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
-        spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
+          // Programa evento de redução da potência da magia via seu custo de persistência
+          m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'battle-turn' ),
+            () => this.usageSegment ? m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } ) : null,
+          { context: this, once: true } );
 
-        // Registra segmento de uso
-        this.usageSegment = matchFlow.step instanceof m.BattleStep ?
-          matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
-            segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
-          );
-
-        // Atualiza segmento de uso nas molduras que atualmente exibem a carta
-        framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
-
-        // Programa evento de redução da potência da magia via seu custo de persistência
-        m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'battle-turn' ),
-          () => this.usageSegment ? m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } ) : null,
-        { context: this, once: true } );
+          // Encerra operação
+          break;
+        }
       }
 
       // Retorna magia
@@ -310,25 +296,6 @@ defineProperties: {
       return { constructorName: this.constructor.name, type: 'spell' };
     }
 
-    /// Ajusta atividade de magias em desuso segundo seu dono
-    spell.adjustDisuseActivity = function ( eventData = {} ) {
-      // Identificadores
-      var { eventType } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( !this.isInUse );
-        m.oAssert( this.owner );
-        m.oAssert( !eventType || eventType == 'use-out' );
-      }
-
-      // Caso dono da magia seja um gnomo, suspende-a, segundo característica 'sharedMagic'
-      if( this.owner instanceof m.Gnome ) return this.inactivate( 'suspended' );
-
-      // Caso dono da magia tenha sido removido, altera atividade da magia para a de seu dono
-      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.owner.activity ) ) return this.inactivate( this.owner.activity );
-    }
-
     /// Define potência da magia
     spell.setPotency = function ( number = 0 ) {
       // Identificadores
@@ -336,8 +303,8 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( number <= this.content.stats.current.manaCost.maxUsage );
         m.oAssert( Number.isInteger( number ) );
+        m.oAssert( number <= this.content.stats.current.manaCost.maxUsage );
       }
 
       // Caso seja menor que 0, ajusta potência a ser atribuída para esse valor
@@ -360,6 +327,19 @@ defineProperties: {
 
       // Retorna magia
       return this;
+    }
+
+    /// Calcula potência da magia tendo como referência mana passado
+    spell.gaugePotency = function ( manaPoints, channeler = this.owner ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( manaPoints >= 0 );
+        m.oAssert( Number.isInteger( manaPoints ) );
+        m.oAssert( !this.owner || this.owner == channeler );
+      }
+
+      // Retorna mana ajustado
+      return manaPoints;
     }
 
     /// Aplica ônus de polaridade a mana passado, quando aplicável
@@ -385,17 +365,23 @@ defineProperties: {
       return manaPoints;
     }
 
-    /// Calcula potência da magia tendo como referência mana passado
-    spell.gaugePotency = function ( manaPoints, channeler = this.owner ) {
+    /// Ajusta atividade de magias em desuso segundo seu dono
+    spell.adjustDisuseActivity = function ( eventData = {} ) {
+      // Identificadores
+      var { eventType } = eventData;
+
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( manaPoints >= 0 );
-        m.oAssert( Number.isInteger( manaPoints ) );
-        m.oAssert( !this.owner || this.owner == channeler );
+        m.oAssert( !this.isInUse );
+        m.oAssert( this.owner );
+        m.oAssert( !eventType || eventType == 'use-out' );
       }
 
-      // Retorna mana ajustado
-      return manaPoints;
+      // Caso dono da magia seja um gnomo, suspende-a, segundo característica 'sharedMagic'
+      if( this.owner instanceof m.Gnome ) return this.inactivate( 'suspended' );
+
+      // Caso dono da magia tenha sido removido, altera atividade da magia para a de seu dono
+      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.owner.activity ) ) return this.inactivate( this.owner.activity );
     }
 
     /// Limpa dados de magias que já interagiram com a partida
@@ -502,17 +488,21 @@ defineProperties: {
   }
 
   // Valida alvo da magia alvo
-  Spell.validateTarget = function ( spell, target ) {
-    // Identificadores
-    var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
-        spellRange = spell.content.stats.current.range,
-        ownerMana = spell.owner.content.stats.combativeness.channeling.mana;
+  Spell.validateTarget = function ( action, target = action?.target.target ) {
+    // Identificadores pré-validação
+    var { committer, target: spell } = action;
 
     // Validação
     if( m.app.isInDevelopment ) {
+      m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
       m.oAssert( spell instanceof Spell );
+      m.oAssert( !spell.owner || spell.owner == committer );
       m.oAssert( !spell.target || spell.target == target );
     }
+
+    // Identificadores pós-validação
+    var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
+        spellRange = spell.content.stats.current.range;
 
     // Invalida magia caso seu alvo não seja de um tipo válido
     if( !( target instanceof spellAttachability ) )
@@ -521,7 +511,7 @@ defineProperties: {
       ) );
 
     // Validação do alcance
-    if( !m.GameAction.validateRange( spell.owner.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
+    if( !m.GameAction.validateRange( committer.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-invalid-range' ) );
 
     // Para magias vinculáveis
@@ -536,16 +526,16 @@ defineProperties: {
     }
 
     // Para caso etapa atual seja a da alocação
-    if( m.GameMatch.current?.flow.step instanceof m.AllocationStep ) {
+    if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
       // Validação do jogador
-      if( spell.owner.deck.owner != ( target.summoner?.deck.owner ?? target.deck?.owner ?? target.owner ) )
+      if( committer.deck.owner != ( target.summoner?.deck.owner ?? target.deck?.owner ?? target.owner ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-component' ) );
     }
 
-    // Para caso magia tenha mana atribuído
-    if( ownerMana.assigned ) {
+    // Para caso ação seja canalizar e magia tenha mana atribuído
+    if( action instanceof m.ActionChannel && action.manaToAssign ) {
       // Caso alvo seja um anão, valida-o ante a característica 'antimagicEssence'
-      if( target instanceof m.Dwarf && !m.Dwarf.validatePotency( spell, spell.gaugePotency( ownerMana.assigned ) ) ) return false;
+      if( target instanceof m.Dwarf && !m.Dwarf.validatePotency( spell, spell.gaugePotency( action.manaToAssign ) ) ) return false;
     }
 
     // Validação do alvo da magia segundo seu efeito, se aplicável
@@ -556,25 +546,26 @@ defineProperties: {
   }
 
   // Valida custo de mana da magia alvo
-  Spell.validateManaCost = function ( spell, channeler, manaType = 'toChannel' ) {
-    // Identificadores
-    var channelerMana = channeler.content.stats.combativeness.channeling.mana,
-        pathMana = channelerMana.current[ spell.content.typeset.path ],
-        spellMana = spell.content.stats.current.manaCost,
-        manaCost = manaType == 'toChannel' ? spellMana.toChannel.min : manaType == 'toSustain' ? spellMana.toSustain : channelerMana.assigned,
-        adjustedManaCost = spell.applyPolarityBurden( manaCost, channeler );
+  Spell.validateManaCost = function ( action, spell = action?.target ) {
+    // Identificadores pré-validação
+    var channeler = action?.committer;
 
     // Validação
     if( m.app.isInDevelopment ) {
+      m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
       m.oAssert( spell instanceof m.Spell );
-      m.oAssert( channeler.content.stats.combativeness.channeling );
-      m.oAssert( [ 'toChannel', 'toSustain', 'assigned' ].includes( manaType ) );
-      m.oAssert( manaType != 'toSustain' || spell.content.typeset.duration == 'sustained' );
+      m.oAssert( !action.target || spell == action.target );
+      m.oAssert( channeler?.content.stats.combativeness.channeling );
     }
 
-    // Validação do custo de mana
-    if( pathMana < adjustedManaCost )
-      return manaType == 'toChannel' ?
+    // Identificadores pós-validação
+    var channelerMana = channeler.content.stats.combativeness.channeling.mana.current[ spell.content.typeset.path ],
+        manaCost = !action.target ? spell.content.stats.current.manaCost.toChannel.min : action.manaToAssign,
+        adjustedManaCost = spell.applyPolarityBurden( manaCost, channeler );
+
+    // Invalida custo de mana caso ele esteja acima do mana disponível a seu canalizador
+    if( channelerMana < adjustedManaCost )
+      return !action.target ?
         m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-mana-cost-must-be-paid', { polarityBurden: manaCost != adjustedManaCost } ) ) :
         false;
 

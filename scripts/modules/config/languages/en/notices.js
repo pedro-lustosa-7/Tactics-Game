@@ -430,6 +430,19 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } summoned ` +
                `${ token.content.designation.full } in ${ target.name.replace( /^.+-/g, '' ) }.`;
       }
+      case 'action-sustain': {
+        // Identificadores
+        let { committer, target: spell } = action,
+            { target: spellTarget } = spell,
+            spellTargetSnippet =
+              spellTarget == committer ? ' on themself' :
+              spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
+              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '';
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } sustained ` +
+               `${ spell.content.designation.full }${ spellTargetSnippet }.`;
+      }
       case 'action-swap': {
         // Identificadores
         let { committer, target } = action;

@@ -34,8 +34,6 @@ export const mixinChanneling = function () {
       base: {},
       // Mana atual
       current: {},
-      /// Mana atribuído
-      assigned: 0,
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
       restore: function ( number, path ) {
         // Validação
