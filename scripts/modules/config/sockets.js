@@ -32,6 +32,9 @@ defineProperties: {
 
     // Evento para desbloquear o fluxo de uma partida, após sincronização de todos seus participantes
     this.current.addEventListener( 'resume-flow', sockets.resumeFlow );
+
+    // Evento para progressão de um ataque livre
+    this.current.addEventListener( 'progress-free-attack', sockets.progressFreeAttack );
   }
 
   // Vincula ao socket do servidor dados diversos
@@ -170,5 +173,20 @@ defineProperties: {
 
     // Avança fluxo da partida
     matchFlow.advance();
+  }
+
+  /// Progride um ataque livre
+  sockets.progressFreeAttack = function ( config = {} ) {
+    // Identificadores
+    var { argumentsArray } = config;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( m.ActionAttack.freeAttackExecution );
+      m.oAssert( Array.isArray( argumentsArray ) );
+    }
+
+    // Progride ataque livre em andamento
+    m.ActionAttack.freeAttackExecution.next( ...argumentsArray );
   }
 }

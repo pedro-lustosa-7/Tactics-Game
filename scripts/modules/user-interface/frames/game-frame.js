@@ -3241,10 +3241,11 @@ defineProperties: {
         focusedFrame = screenFrames.find( frame => frame.isInFocus ),
         targetDisplayFrame = focusedFrame ?? ( function () {
           // Atribui moldura em função da paridade do jogador da casa
-          switch( cardSlot.owner?.parity ?? m.GamePlayer.current.parity ) {
+          switch( cardSlot.owner?.parity ?? m.GamePlayer.current?.parity ) {
             case 'odd':
               return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[2] : screenFrames[0];
             case 'even':
+            default:
               return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[3] : screenFrames[1];
           }
         } )();

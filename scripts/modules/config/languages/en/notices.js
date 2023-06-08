@@ -377,11 +377,18 @@ import * as m from '../../../../modules.js';
   // Para notificações sobre registros de ações
   notices.getActionLog = function ( textName, config = {} ) {
     // Identificadores
-    var { action } = config,
-        flowController = m.GameMatch.current.players[ m.GameMatch.current.flow.parity.parity ];
+    var { action } = config;
 
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'action-abort': {
+        // Identificadores
+        let { committer, actionToAbort } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } aborted ` +
+               `"${ m.languages.keywords.getAction( actionToAbort.name ).toLowerCase() }".`;
+      }
       case 'action-channel': {
         // Identificadores
         let { committer, target: spell } = action,
@@ -402,8 +409,16 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( flowController.parity ) } deployed ` +
+        return `${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ) } deployed ` +
                `${ committer.content.designation.full } in ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
+      case 'action-engage': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } will engage in ` +
+               `${ target.name }.`;
       }
       case 'action-equip': {
         // Identificadores
@@ -448,7 +463,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( flowController.parity ) } swapped ` +
+        return `${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ) } swapped ` +
                `${ committer.content.designation.full } with ${ target.content.designation.full }.`;
       }
       default:
@@ -528,6 +543,8 @@ import * as m from '../../../../modules.js';
         return 'There is no row selected for this operation.';
       case 'ongoing-animation':
         return 'Animation in progress.';
+      case 'free-attack-decision':
+        return `${ m.languages.keywords.getParity( m.GameMatch.players.get( 'opponent' ).parity ) } is considering making a free attack.`;
       default:
         return m.languages.defaultFallback;
     }

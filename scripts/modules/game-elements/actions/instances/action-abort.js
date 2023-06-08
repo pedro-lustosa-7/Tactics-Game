@@ -41,17 +41,31 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
+    /// Ação a ser abortada
+    action.actionToAbort = null;
+
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer } = this,
-          actionToAbort = m.GameAction.currents.find( action => action.committer == committer );
+      // Captura ação a ser abortada
+      this.actionToAbort = m.GameAction.currents.find( action => action.committer == this.committer );
 
-      // Aborta ação alvo
-      actionToAbort.complete( 'abort' );
+      // Adiciona esta ação ao arranjo de ações em andamento
+      m.GameAction.currents.unshift( this );
 
       // Aciona ação
       return this.commit();
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function () {
+      // Aborta ação capturada
+      this.actionToAbort.complete( 'abort' );
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Nulifica ação a ser abortada
+      this.actionToAbort = null;
     }
 
     // Atribuição de propriedades de 'commitment'

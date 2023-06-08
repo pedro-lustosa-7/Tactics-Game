@@ -67,8 +67,8 @@ defineProperties: {
 
     /// Determina vencedor da rodada
     round.setWinner = function ( eventData = {} ) {
-      // Não executa função caso jogador do usuário alvo seja uma inteligência artificial
-      if( m.GamePlayer.current.isAi ) return;
+      // Não executa função caso usuário alvo não seja um dos jogadores da partida, ou o jogador atual seja uma inteligência artificial
+      if( !m.GamePlayer.current || m.GamePlayer.current.isAi ) return;
 
       // Identificadores
       var { eventCategory, eventType } = eventData,

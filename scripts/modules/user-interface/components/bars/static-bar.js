@@ -106,8 +106,18 @@ export const StaticBar = function ( config = {} ) {
     this.position.set( m.app.pixi.screen.width * .5 - this.width * .5, positionY + 4 );
   }
 
-  /// Inserção da barra no ascendente alvo
-  isStageChild ? m.app.pixi.stage.addChild( this ) : m.GameScreen.current.addChild( this );
+  /// Inserção da barra
+  barInsertion: {
+    // Identificadores
+    let parentComponent = isStageChild ? m.app.pixi.stage : m.GameScreen.current,
+        currentStaticBar = parentComponent.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible );
+
+    // Caso já exista uma barra estática visível na tela, oculta-a
+    if( currentStaticBar ) currentStaticBar.visible = false;
+
+    // Inseri barra atual no ascendente alvo
+    parentComponent.addChild( this );
+  }
 }
 
 /// Propriedades do construtor
@@ -131,13 +141,19 @@ defineProperties: {
     /// Remove barra
     component.remove = function() {
       // Identificadores
-      var hoverText = this.parent.children.find( child => child.name == 'static-bar-hover-text' );
+      var wasVisible = this.visible,
+          parentComponent = this.parent,
+          hoverText = parentComponent.children.find( child => child.name == 'static-bar-hover-text' ),
+          nextStaticBar = parentComponent.children.findLast( child => child.name?.endsWith( '-static-bar' ) && child != this );
 
       // Remove texto suspenso da barra, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
 
       // Remove barra, e a destrói
-      this.parent.removeChild( this ).destroy( { children: true } );
+      parentComponent.removeChild( this ).destroy( { children: true } );
+
+      // Caso barra removida tenha estado visível e exista ao menos uma outra barra estática, revela-a
+      if( wasVisible && nextStaticBar ) nextStaticBar.visible = true;
     }
   }
 }

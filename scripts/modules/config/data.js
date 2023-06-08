@@ -121,8 +121,12 @@ defineProperties: {
     fadedBeige: 0xcdbb98, // hsl( 40deg, 35%, 70% )
     // Laranja
     orange: 0xc2660a, // hsl( 30deg, 90%, 40% )
+    // Laranja claro
+    lightOrange: 0xffb366, // hsl( 30deg, 100%, 70% )
     // Amarelo
     yellow: 0xffff00, // hsl( 60deg, 100%, 50% )
+    // Amarelo claro
+    lightYellow: 0xffff66, // hsl( 60deg, 100%, 70% )
     // Amarelo escuro
     darkYellow: 0x808000, // hsl( 60deg, 100%, 25% )
     // Verde

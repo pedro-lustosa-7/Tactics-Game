@@ -377,11 +377,18 @@ import * as m from '../../../../modules.js';
   // Para notificações sobre registros de ações
   notices.getActionLog = function ( textName, config = {} ) {
     // Identificadores
-    var { action } = config,
-        flowController = m.GameMatch.current.players[ m.GameMatch.current.flow.parity.parity ];
+    var { action } = config;
 
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'action-abort': {
+        // Identificadores
+        let { committer, actionToAbort } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } abortou ` +
+               `"${ m.languages.keywords.getAction( actionToAbort.name ).toLowerCase() }".`;
+      }
       case 'action-channel': {
         // Identificadores
         let { committer, target: spell } = action,
@@ -402,8 +409,16 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( flowController.parity ).toLowerCase() } mobilizou ` +
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ).toLowerCase() } mobilizou ` +
                `${ committer.content.designation.full } em ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
+      case 'action-engage': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } engajará em ` +
+               `${ target.name }.`;
       }
       case 'action-equip': {
         // Identificadores
@@ -448,7 +463,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( flowController.parity ).toLowerCase() } trocou ` +
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ).toLowerCase() } trocou ` +
                `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
       }
       default:
@@ -528,6 +543,8 @@ import * as m from '../../../../modules.js';
         return 'Não há uma fileira selecionada para sofrer essa operação.';
       case 'ongoing-animation':
         return 'Animação em andamento.';
+      case 'free-attack-decision':
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.players.get( 'opponent' ).parity ).toLowerCase() } está avaliando desferir um ataque livre.`;
       default:
         return m.languages.defaultFallback;
     }

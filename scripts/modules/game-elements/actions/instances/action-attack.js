@@ -693,7 +693,8 @@ defineProperties: {
     if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
 
     // Identificadores pós-validação
-    var committerManeuvers = committer.content.stats.effectivity.maneuvers,
+    var isModalPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == m.GameMatch.players.get( 'opponent' ),
+        committerManeuvers = committer.content.stats.effectivity.maneuvers,
         validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ),
         validAttacks = validRanks.flatMap( rank => committerManeuvers[ rank ].attacks.filter( getValidAttacks ).map( function ( attack ) {
           return { maneuver: attack, maneuverSource: committerManeuvers[ rank ] }
@@ -714,39 +715,64 @@ defineProperties: {
     // Não aciona ataque livre caso acionante não tenha mais ataques válidos
     if( !validAttacks.length ) return finishAttack();
 
-    // Gera modal para decisão sobre ataque livre
-    new m.ConfirmationModal( {
-      text: m.languages.notices.getModalText( ...confirmModalArguments ),
-      acceptAction: () => ActionAttack.freeAttackExecution.next( true ),
-      declineAction: () => ActionAttack.freeAttackExecution.next( false )
-    } ).insert();
+    // Variável para capturar eventual barra de notificação do ataque livre
+    let freeAttackBar;
+
+    // Para caso usuário seja o a receber modal sobre ataque livre
+    if( isModalPlayer ) {
+      // Gera modal para decisão sobre ataque livre
+      new m.ConfirmationModal( {
+        text: m.languages.notices.getModalText( ...confirmModalArguments ),
+        acceptAction: () => chooseExecution( true ),
+        declineAction: () => chooseExecution( false )
+      } ).insert();
+    }
+
+    // Do contrário
+    else {
+      // Gera barra estática avisando sobre decisão sobre o ataque livre
+      freeAttackBar = new m.StaticBar( {
+        name: 'free-attack-modal-static-bar',
+        barText: m.languages.notices.getMiscText( 'free-attack-decision' )
+      } );
+    }
 
     // Captura decisão sobre desferimento do ataque livre
     let isToMakeFreeAttack = yield;
 
-    // Caso acionante tenha optado por não desferir ataque livre, encerra função
-    if( !isToMakeFreeAttack ) return finishAttack();
+    // Caso acionante tenha optado por não desferir ataque livre
+    if( !isToMakeFreeAttack ) {
+      // Remove barra de notificação do ataque livre, quando existir
+      freeAttackBar?.remove();
+
+      // Encerra função
+      return finishAttack();
+    }
 
     // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
     if( validAttacks.length == 1 ) committerAttack.attack = validAttacks[ 0 ]
     // Do contrário
     else {
-      // Geração e inserção da modal de escolha do ataque
-      new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
-        inputsArray: validAttacks.map( function ( attack ) {
-          return {
-            text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
-              attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
-            ) + attack.maneuverSource.currentPoints + 'P)',
-            action: () => ActionAttack.freeAttackExecution.next( attack )
-          }
-        } )
-      } ).replace();
+      // Caso usuário seja o a receber modal sobre ataque livre, gera e inseri modal de escolha do ataque
+      if( isModalPlayer )
+        new m.SelectModal( {
+          text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
+          inputsArray: validAttacks.map( function ( attack ) {
+            return {
+              text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
+                attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
+              ) + attack.maneuverSource.currentPoints + 'P)',
+              action: () => chooseAttack( attack )
+            }
+          } )
+        } ).replace();
 
       // Captura do ataque escolhido
       committerAttack.attack = yield;
     }
+
+    // Remove barra de notificação do ataque livre, quando existir
+    freeAttackBar?.remove();
 
     // Adiciona eventos para executar função de conclusão do ataque após seu fim
     for( let eventName of [ 'complete', 'cancel' ] )
@@ -755,7 +781,29 @@ defineProperties: {
     // Inicia execução do ataque livre
     yield ( committerAttack.currentExecution = committerAttack.execute() ).next();
 
-    // Encerra execução do ataque livre atual
+    // Funções
+
+    /// Escolhe entre execução ou não do ataque livre atual
+    function chooseExecution( isToMakeFreeAttack ) {
+      // Caso partida não seja uma simulação, propaga decisão sobre acionar ou não o ataque livre
+      if( !m.GameMatch.current.isSimulation )
+        m.sockets.current.emit( 'progress-free-attack', { matchName: m.GameMatch.current.name, argumentsArray: [ isToMakeFreeAttack ] } );
+
+      // Prossegue execução da função principal
+      ActionAttack.freeAttackExecution.next( isToMakeFreeAttack );
+    }
+
+    /// Escolhe ataque para o ataque livre
+    function chooseAttack( attack ) {
+      // Caso partida não seja uma simulação, propaga ataque escolhido
+      if( !m.GameMatch.current.isSimulation )
+        m.sockets.current.emit( 'progress-free-attack', { matchName: m.GameMatch.current.name, argumentsArray: [ attack ] } );
+
+      // Prossegue execução da função principal
+      ActionAttack.freeAttackExecution.next( attack );
+    }
+
+    /// Encerra execução do ataque livre atual
     function finishAttack( wasCommited = false ) {
       // Nulifica iterador do ataque
       ActionAttack.freeAttackExecution = null;

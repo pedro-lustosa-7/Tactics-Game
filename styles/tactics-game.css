@@ -22,6 +22,10 @@
   top: 70px;
 }
 
+#notice-bar.red {
+  background-color: hsl( 0deg, 90%, 25% );
+}
+
 #notice-bar.ocher {
   background-color: hsl( 45deg, 100%, 30% );
 }

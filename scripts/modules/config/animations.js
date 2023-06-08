@@ -11,15 +11,13 @@ defineProperties: {
   // Destaca momentaneamente carta passada
   animations.highlightCard = function ( card, config = {} ) {
     // Identificadores pré-validação
-    var { color: highlightColor = m.data.colors.white, floatingText = '' } = config,
-        textStyle = new PIXI.TextStyle( {
-          fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 72, padding: m.assets.fonts.padding, fill: 'red'
-        } );
+    var { color: highlightColor = 'white', floatingText = '', floatingTextColor = 'black' } = config;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Card );
       m.oAssert( typeof floatingText == 'string' );
+      m.oAssert( [ highlightColor, floatingTextColor ].every( color => color in m.data.colors ) );
     }
 
     // Retorna promessa a ser cumprida com a conclusão da animação
@@ -31,7 +29,7 @@ defineProperties: {
       // Confecção do objeto para animação
 
       /// Cor de preenchimento
-      highlightEffect.beginFill( highlightColor );
+      highlightEffect.beginFill( m.data.colors[ highlightColor ] );
 
       /// Renderização
       highlightEffect.drawRect( 0, 0, cardSizes.width, cardSizes.height );
@@ -42,7 +40,13 @@ defineProperties: {
       // Para caso tenha sido passado um texto a ser revelado
       if( floatingText ) {
         // Gera objeto de texto, e o inclui ao objeto de animação da carta
-        let floatingBitmap = highlightEffect.addChild( new PIXI.Text( floatingText, textStyle ) );
+        let textStyle = new PIXI.TextStyle( {
+              fontFamily: m.assets.fonts.sourceSansPro.default.name,
+              fontSize: 90,
+              padding: m.assets.fonts.padding,
+              fill: m.data.colors[ floatingTextColor ]
+            } ),
+            floatingBitmap = highlightEffect.addChild( new PIXI.Text( floatingText, textStyle ) );
 
         // Posiciona objeto de texto
         floatingBitmap.position.set( highlightEffect.width * .5 - floatingBitmap.width * .5, highlightEffect.height * .5 - floatingBitmap.height * .5 );

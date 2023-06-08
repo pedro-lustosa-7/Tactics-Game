@@ -53,12 +53,13 @@ defineProperties: {
     /// Custo de fluxo
     action.flowCost = 2;
 
+    /// Indica se ação deve ser animada no momento de sua progressão
+    action.isToAnimateAtProgress = false;
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer } = this,
-          adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone ),
-          engagementZone;
+      var { committer, target: engagementZone } = this;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
@@ -66,22 +67,25 @@ defineProperties: {
       // Validação padrão do custo de fluxo de ações
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
-      // Caso haja apenas 1 zona de engajamento adjacente a acionante, define-a como o alvo
-      if( adjacentEngagementZones.length == 1 ) engagementZone = this.target = adjacentEngagementZones[0]
+      // Define alvo da ação
+      setTarget: {
+        // Não executa bloco caso o alvo já tenha sido definido
+        if( engagementZone ) break setTarget;
 
-      // Para caso haja mais de 1 zona de engajamento adjacente a acionante
-      else {
-        // Monta barra sobre notificação de seleção de alvo
-        new m.StaticBar( {
-          name: this.name,
-          barText: m.languages.notices.getChoiceText( 'choose-target-card-slot' ),
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: this.cancel.bind( this )
-        } );
+        // Captura zonas de engajamento adjacentes a acionante
+        let adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone );
 
-        // Interrompe execução da função para seleção de seu alvo
-        engagementZone = this.target = yield;
+        // Para caso haja apenas 1 zona de engajamento adjacente a acionante
+        if( adjacentEngagementZones.length == 1 ) {
+          // Define alvo da ação como a única zona de engajamento adjacente
+          engagementZone = this.target = adjacentEngagementZones[ 0 ];
+
+          // Encerra bloco
+          break setTarget;
+        }
+
+        // Define alvo da ação
+        engagementZone = this.target = yield this.selectTarget( 'choose-target-card-slot' );
       }
 
       // Verifica disponibilidade de ações 'interceptar', em resposta a esta ação

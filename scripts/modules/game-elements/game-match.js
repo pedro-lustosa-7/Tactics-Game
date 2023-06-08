@@ -125,7 +125,7 @@ defineProperties: {
       GameMatch.current = this;
 
       // Define jogador atual como o igual ao usuário atual
-      m.GamePlayer.current = [ this.players.odd, this.players.even ].find( player => player.user == m.GameUser.current );
+      m.GamePlayer.current = [ this.players.odd, this.players.even ].find( player => player.user == m.GameUser.current ) ?? null;
 
       // Dispõe ambientes
       this.environments.arrange();
@@ -291,6 +291,29 @@ defineProperties: {
 
     /// Par
     players.even = undefined;
+
+    /// Retorna um ou mais jogadores, conforme argumento passado
+    players.get = function ( playerType ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even', 'flow-controller', 'opponent', 'all' ].includes( playerType ) );
+
+      // Retorna jogador(es) em função de 'playerType'
+      switch( playerType ) {
+        // Para o ímpar ou o par
+        case 'odd':
+        case 'even':
+          return this[ playerType ];
+        // Para o controlador do fluxo
+        case 'flow-controller':
+          return this[ match.flow.parity.parity ];
+        // Para o oponente do controlador do fluxo
+        case 'opponent':
+          return this[ match.flow.parity.parity == 'odd' ? 'even' : 'odd' ];
+        // Para todos os jogadores
+        case 'all':
+          return [ this.odd, this.even ];
+      }
+    }
 
     /// Alterna jogador atual do usuário da partida, de modo que ele seja sempre igual ao controlador do fluxo
     players.toggleCurrent = function ( eventData = {} ) {
@@ -692,7 +715,7 @@ defineProperties: {
           flowChain = this.toChain();
 
       // Para caso usuário não seja o controlador do fluxo
-      if( m.GamePlayer.current.parity != this.parity.parity ) {
+      if( m.GamePlayer.current?.parity != this.parity.parity ) {
         // Caso barra de intermissão não exista, monta-a
         if( !m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' ) )
           new m.StaticBar( {
@@ -814,7 +837,7 @@ defineProperties: {
       if( event.key != 'Enter' ) return;
 
       // Não executa função caso usuário não seja o controlador do fluxo
-      if( m.GamePlayer.current.parity != flow.parity.parity ) return;
+      if( m.GamePlayer.current?.parity != flow.parity.parity ) return;
 
       // Não executa função caso haja uma barra sobre ações sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;

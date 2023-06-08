@@ -77,6 +77,25 @@ defineProperties: {
   // Ações a serem progredidas
   GameAction.progressQueue = [];
 
+  // Instruções para formatação de animações de ações
+  GameAction.animationTargetsConfig = {
+    'committer': {
+      color: 'lightBlue'
+    },
+    'target': {
+      color: 'lightYellow'
+    },
+    'miscCard': {
+      color: 'lightOrange'
+    },
+    'manaToAssign': {
+      color: 'darkRed'
+    },
+    'miscNumber': {
+      color: 'darkGreen'
+    }
+  };
+
   // Iniciação de propriedades
   GameAction.init = function ( action ) {
     // Validação
@@ -270,7 +289,10 @@ defineProperties: {
       // Se revalidada, para caso ação não seja mais válida
       if( this.revalidate && !this.revalidate() ) {
         // Notifica usuário sobre ação a ser impedida
-        m.noticeBar.show( m.languages.notices.getMiscText( 'action-no-longer-valid', { action: this } ) );
+        m.noticeBar.show(
+          m.languages.notices.getMiscText( 'action-no-longer-valid', { action: this } ),
+          m.GamePlayer.current && m.GamePlayer.current.parity != m.GameMatch.current.flow.parity.parity ? 'green' : 'red'
+        );
 
         // Impede ação
         this.complete( 'prevent' );
@@ -381,24 +403,18 @@ defineProperties: {
 
     /// Executa animação da ação
     action.animate = async function () {
-      if( this.isPropagated && this instanceof m.ActionSustain ) debugger;
-
       // Identificadores
-      var isCombatPeriod = m.GameMatch.current.flow.period instanceof m.CombatPeriod,
-          promisesArray = [],
-          currentStaticBar = m.GameScreen.current.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible ),
-          animationTargets = this.animationTargets.map(
-            animationTarget => animationTarget.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this )
-          ).filter( target => target instanceof m.Card || typeof target == 'number' ).oChunk( target => target instanceof m.Card, true );
+      var promisesArray = [],
+          isCombatPeriod = m.GameMatch.current.flow.period instanceof m.CombatPeriod,
+          animationTargets = this.animationTargets.flatMap(
+            animationTarget => [ animationTarget.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this ), animationTarget ]
+          ).oChunk( target => target instanceof m.Card || [ undefined, null ].includes( target ), true ).filter( set => set[ 0 ] instanceof m.Card );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.currentExecution && this.committer );
 
       // Não executa função caso não haja alvos para a animação
       if( !animationTargets.length ) return this;
-
-      // Oculta barra estática sendo atualmente exibida, caso exista
-      if( currentStaticBar && !currentStaticBar._destroyed ) currentStaticBar.visible = false;
 
       // Mostra barra sobre animação
       let animationBar = new m.StaticBar( {
@@ -416,7 +432,11 @@ defineProperties: {
       for( let setToAnimate of animationTargets ) {
         // Identificadores
         let card = setToAnimate[ 0 ],
-            number = setToAnimate.find( value => typeof value == 'number' );
+            cardConfig = GameAction.animationTargetsConfig[ setToAnimate[ 1 ] ] ?? GameAction.animationTargetsConfig.miscCard,
+            floatingText = setToAnimate.find( value => typeof value == 'number' ),
+            animationParameters = {
+              color: cardConfig.color
+            };
 
         // Para equipamentos embutidos
         if( card.isEmbedded ) {
@@ -427,14 +447,19 @@ defineProperties: {
           if( animationTargets.some( innerSetToAnimate => innerSetToAnimate.includes( card ) ) ) continue;
         }
 
-        // Define nome da cor do destaque segundo carta alvo da animação
-        let colorName = card == this.committer ? 'lightBlue' : card == this.target ? 'lightRed' : 'lightGreen';
+        // Para caso tenha sido encontrado um texto a ser animado
+        if( floatingText !== undefined ) {
+          // Adiciona aos parâmetros da animação texto a ser animado
+          animationParameters.floatingText = floatingText.toString();
+
+          // Adiciona aos parâmetros da animação cor sob a que exibir o texto
+          animationParameters.floatingTextColor = (
+            GameAction.animationTargetsConfig[ setToAnimate[ setToAnimate.indexOf( floatingText ) + 1 ] ] ?? GameAction.animationTargetsConfig.miscNumber
+          ).color;
+        }
 
         // Destaca alvo da animação, e o adiciona ao arranjo de promessas
-        promisesArray.push( m.animations.highlightCard( card, {
-          color: m.data.colors[ colorName ],
-          floatingText: number === undefined ? '' : number.toString()
-        } ) );
+        promisesArray.push( m.animations.highlightCard( card, animationParameters ) );
       }
 
       // Aguarda fim das animações de destaque
@@ -442,9 +467,6 @@ defineProperties: {
 
       // Remove barra sobre animação
       animationBar.remove();
-
-      // Revela barra estática que estava sendo exibida, se aplicável
-      if( currentStaticBar && !currentStaticBar._destroyed ) currentStaticBar.visible = true;
 
       // Retorna ação
       return this;
