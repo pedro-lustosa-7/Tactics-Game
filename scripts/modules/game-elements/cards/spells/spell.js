@@ -218,7 +218,7 @@ defineProperties: {
           if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) break;
 
           // Gera ação 'sustentar'
-          let actionSustain = new m.ActionSustain( { committer: this.owner, target: this } );
+          let actionSustain = new m.ActionSustain( { committer: this.owner, target: this, isPropagated: true } );
 
           // Executa ação 'sustentar'
           ( actionSustain.currentExecution = actionSustain.execute() ).next();

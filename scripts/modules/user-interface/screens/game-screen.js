@@ -183,7 +183,8 @@ defineProperties: {
 
       // Inseri modal mostrando atalhos da tela atual
       return new m.AlertModal( {
-        component: m.GameScreen.getScreenShortcuts( gameScreen.name )
+        component: m.GameScreen.getScreenShortcuts( gameScreen.name ),
+        isFromUser: true
       } ).insert();
     }
   }

@@ -689,7 +689,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
 
       // Caso partida seja uma simulação, avança o fluxo automaticamente
-      if( match.isSimulation ) return this.advance();
+      if( match.isSimulation ) return setTimeout( this.advance.bind( this ), 0 );
 
       // Monta barra sobre notificação de aguardo de sincronização do fluxo da partida
       new m.StaticBar( {
@@ -706,6 +706,9 @@ defineProperties: {
       // Não executa função caso fluxo já esteja programado para ser avançado
       if( this.advanceTimeout ) return false;
 
+      // Caso haja ações a serem progredidas, realiza essa progressão
+      if( m.GameAction.progressQueue.length ) return ( m.GameAction.progressExecution = m.GameAction.progress() ).next();
+
       // Identificadores
       var currentParity = this.parity.parity,
           isParityWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
@@ -715,7 +718,7 @@ defineProperties: {
           flowChain = this.toChain();
 
       // Para caso usuário não seja o controlador do fluxo
-      if( m.GamePlayer.current?.parity != this.parity.parity ) {
+      if( m.GamePlayer.current != GameMatch.current.players.get( 'flow-controller' ) ) {
         // Caso barra de intermissão não exista, monta-a
         if( !m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' ) )
           new m.StaticBar( {
@@ -765,14 +768,8 @@ defineProperties: {
       // Não executa função caso partida não esteja ativa
       if( !this.parity ) return false;
 
-      // Não executa função caso uma modal esteja inserida
-      if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return false;
-
-      // Não executa função caso uma animação de ação esteja em andamento
-      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-animation-static-bar' ) ) ) return false;
-
-      // Para permitir que fluxo conclua último avanço e evitar erros, atrasa avanço do fluxo caso ele ainda não tenha definido paridade atual como a ativa
-      if( !this.parity.parent.children.active ) return this.advance();
+      // Não executa função caso ainda haja ações no arranjo de ações a serem progredidas
+      if( m.GameAction.progressQueue.length ) return false;
 
       // Identificadores
       var parityTimer = m.GameScreen.current.timers[ this.parity.parity ],
@@ -784,6 +781,18 @@ defineProperties: {
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
       if( requiredMove )
         return m.noticeBar.show( requiredMove.requiredMessage || m.languages.notices.getFlowText( 'finish-required-move' ) );
+
+      // Para caso uma modal esteja ativa
+      if( m.GameModal.current ) {
+        // Remove eventuais modais na fila de modais a serem inseridas
+        while( m.GameModal.queue.length ) m.GameModal.queue.pop().destroy( { children: true } );
+
+        // Remove modal atual da tela
+        m.GameModal.current.remove();
+
+        // Indica que fluxo avançou
+        m.noticeBar.show( m.languages.notices.getFlowText( 'flow-advanced' ), 'green', 'fast' );
+      }
 
       // Caso fluxo esteja suspenso, emite som de fluxo liberado
       if( this.isSuspended ) m.assets.audios.soundEffects[ 'ping' ].play();
@@ -837,7 +846,7 @@ defineProperties: {
       if( event.key != 'Enter' ) return;
 
       // Não executa função caso usuário não seja o controlador do fluxo
-      if( m.GamePlayer.current?.parity != flow.parity.parity ) return;
+      if( m.GamePlayer.current != GameMatch.current.players.get( 'flow-controller' ) ) return;
 
       // Não executa função caso haja uma barra sobre ações sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;

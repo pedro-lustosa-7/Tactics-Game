@@ -96,6 +96,9 @@ defineProperties: {
     }
   };
 
+  // Execução atual de 'GameAction.progress'
+  GameAction.progressExecution = null;
+
   // Iniciação de propriedades
   GameAction.init = function ( action ) {
     // Validação
@@ -245,7 +248,7 @@ defineProperties: {
       if( nextParity ) m.events.flowChangeEnd.begin.add( nextParity, this.progress, { context: this, once: true } );
     }
 
-    // Progride execução da ação
+    /// Progride ação
     action.progress = function ( eventData = {} ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
@@ -269,19 +272,14 @@ defineProperties: {
       // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, programa próxima progressão da ação e encerra função
       if( committer.actions.spentFlowCost < this.flowCost ) return this.programProgress();
 
-      // Caso a animação de uma ação esteja em andamento, adiciona ação alvo ao arranjo de ações a serem progredidas
-      if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-animation-static-bar' ) ) )
-        return GameAction.progressQueue.push( this );
-
-      // Progride execução da ação
-      return this.progressExecution();
+      // Coloca ação na fila de ações a serem executadas
+      GameAction.progressQueue.push( this );
     }
 
-    // Progride execução de uma ação
+    /// Re-executa ação
     action.progressExecution = async function () {
-      // Caso ação não esteja sendo executada, avança o fluxo ou a fila de ações a serem progredidas
-      if( !this.currentExecution )
-        return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
 
       // Identificadores
       var { committer } = this;
@@ -291,42 +289,30 @@ defineProperties: {
         // Notifica usuário sobre ação a ser impedida
         m.noticeBar.show(
           m.languages.notices.getMiscText( 'action-no-longer-valid', { action: this } ),
-          m.GamePlayer.current && m.GamePlayer.current.parity != m.GameMatch.current.flow.parity.parity ? 'green' : 'red'
+          !m.GameMatch.isSimulation && m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ) ? 'green' : 'red'
         );
 
         // Impede ação
-        this.complete( 'prevent' );
-
-        // Avança o fluxo ou a fila de ações a serem progredidas
-        return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
+        return this.complete( 'prevent' );
       }
 
       // Caso ação deva ser animada em sua progressão, executa animação
       if( this.isToAnimateAtProgress ) await this.animate();
 
-      // Continua execução da ação, e captura resultado da execução
-      let executionResult = this.currentExecution.next();
+      // Continua execução da ação, e a conclui caso sua execução tenha sido então encerrada
+      if( this.currentExecution.next().done ) return this.complete( 'finish' );
 
-      // Caso execução da ação tenha sido encerrada, conclui-a
-      if( executionResult.done ) this.complete( 'finish' )
+      // Zera custo de fluxo gasto do acionante com ação alvo
+      committer.actions.spentFlowCost = 0;
 
-      // Do contrário
-      else {
-        // Zera custo de fluxo gasto do acionante com ação alvo
-        committer.actions.spentFlowCost = 0;
+      // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
+      m.Being.updateReadinessText( { currentTarget: committer } );
 
-        // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
-        m.Being.updateReadinessText( { currentTarget: committer } );
-
-        // Programa próxima progressão da ação
-        this.programProgress();
-      }
-
-      // Avança o fluxo ou a fila de ações a serem progredidas
-      return GameAction.progressQueue.length ? GameAction.progressQueue.shift().progressExecution() : m.GameMatch.current.flow.advance();
+      // Programa próxima progressão da ação
+      this.programProgress();
     }
 
-    // Completa ação
+    /// Completa ação
     action.complete = function ( eventType ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
@@ -496,6 +482,34 @@ defineProperties: {
 
     /// Grau de acionamento
     commitment.degree = 0;
+  }
+
+  // Progride ações no arranjo de ações a serem progredidas
+  GameAction.progress = async function * () {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( this.progressExecution );
+      m.oAssert( this.progressQueue.every( action => action instanceof this ) );
+    }
+
+    // Itera por ações no arranjo
+    while( this.progressQueue.length ) {
+      // Progride ação mais anterior do arranjo
+      await this.progressQueue[ 0 ].progressExecution();
+
+      // Enquanto modais não geradas pelo usuário estiverem na tela, aguarda suas conclusões antes de prosseguir execução da função
+      while( m.GameModal.current && !m.GameModal.current.isFromUser )
+        yield m.events.modalChangeEnd.any.add( m.GameModal.current, () => this.progressExecution.next(), { context: this, once: true } );
+
+      // Retira ação progredida do arranjo
+      this.progressQueue.shift();
+    }
+
+    // Nulifica execução atual de progressão das ações
+    this.progressExecution = null;
+
+    // Avança fluxo
+    m.GameMatch.current.flow.advance();
   }
 
   // Seleciona alvo para a ação em andamento mais anterior

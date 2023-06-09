@@ -6,12 +6,13 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameModal = function ( config = {} ) {
   // Identificadores
-  var { name, contentWidth = 516, padding: modalPadding = 12, text: modalText, component: modalComponent } = config,
+  var { name, isFromUser = false, contentWidth = 516, padding: modalPadding = 12, text: modalText, component: modalComponent } = config,
       bodyMarginBottom = 12;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( ( name || this.name ) && [ name, this.name ].every( value => !value || typeof value == 'string' ) );
+    m.oAssert( typeof isFromUser == 'boolean' );
     m.oAssert( [ contentWidth, modalPadding ].every( value => value > 0 ) );
     m.oAssert( ( modalText || modalComponent ) && !( modalText && modalComponent ) );
     m.oAssert( !modalText || typeof modalText == 'string' );
@@ -25,6 +26,9 @@ export const GameModal = function ( config = {} ) {
 
   /// Atribuição do nome da modal
   if( name ) this.name = name.endsWith( '-modal' ) ? name : name + '-modal';
+
+  /// Atribuição da indição de se modal é uma gerada pelo usuário
+  this.isFromUser = isFromUser;
 
   /// Para caso tenha sido passado um conteúdo textual
   if( modalText ) {
@@ -82,6 +86,9 @@ defineProperties: {
     /// Conteúdo
     gameModal.content = {};
 
+    /// Indica se modal foi gerada pelo usuário
+    gameModal.isFromUser = false;
+
     /// Renderiza modal
     gameModal.draw = function ( width = this.width, height = this.height ) {
       // Renderização
@@ -107,17 +114,18 @@ defineProperties: {
       // Não executa função caso modal já esteja inserida
       if( GameModal.current == this ) return this;
 
-      // Caso haja uma outra modal inserida, adiciona atual à lista de modais a serem inseridas
-      if( GameModal.current ) return queueModal.call( this );
+      // Não executa função caso já haja uma modal inserida e nova modal a ser inserida tenha sido gerada pelo usuário
+      if( GameModal.current && this.isFromUser ) return false;
+
+      // Caso haja uma outra modal inserida, substitui-a pela nova caso a atual seja uma do usuário; do contrário, adiciona nova modal na fila de inserção
+      if( GameModal.current )
+        return GameModal.current.isFromUser ? this.replace() : queueModal.call( this );
 
       // Sinaliza início da inserção da modal
       m.events.modalChangeStart.insert.emit( this );
 
       // Caso modal esteja na fila de modais a serem inseridas, retira-a de lá
       if( GameModal.queue.includes( this ) ) GameModal.queue.splice( GameModal.queue.indexOf( this ), 1 );
-
-      // Caso exista uma partida em andamento, suspende seu fluxo, quando ainda não estiver suspenso
-      m.GameMatch.current?.flow.suspend();
 
       // Oculta barra de notificações, quando estiver visível
       m.noticeBar.hide();
@@ -194,7 +202,10 @@ defineProperties: {
       if( !GameModal.current ) return this.insert();
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !GameModal.queue.includes( this ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !GameModal.queue.includes( this ) );
+        m.oAssert( !this.isFromUser );
+      }
 
       // Identificadores
       var currentModal = GameModal.current,

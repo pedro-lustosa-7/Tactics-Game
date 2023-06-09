@@ -409,8 +409,16 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ) } deployed ` +
+        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } deployed ` +
                `${ committer.content.designation.full } in ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
+      case 'action-disengage': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } will disengage to ` +
+               `${ target.name.replace( /^.+-/g, '' ) }.`;
       }
       case 'action-engage': {
         // Identificadores
@@ -463,7 +471,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ) } swapped ` +
+        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } swapped ` +
                `${ committer.content.designation.full } with ${ target.content.designation.full }.`;
       }
       default:
@@ -508,6 +516,8 @@ import * as m from '../../../../modules.js';
         return 'The flow could not be released.';
       case 'flow-suspension-failure':
         return 'The flow could not be suspended.';
+      case 'flow-advanced':
+        return 'The flow has advanced.';
       case 'synchronizing-flow':
         return 'Synchronizing the flow.';
       case 'flow-intermission':
@@ -544,7 +554,7 @@ import * as m from '../../../../modules.js';
       case 'ongoing-animation':
         return 'Animation in progress.';
       case 'free-attack-decision':
-        return `${ m.languages.keywords.getParity( m.GameMatch.players.get( 'opponent' ).parity ) } is considering making a free attack.`;
+        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'opponent' ).parity ) } is considering making a free attack.`;
       default:
         return m.languages.defaultFallback;
     }

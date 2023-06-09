@@ -48,6 +48,9 @@ defineProperties: {
     /// Custo de fluxo
     action.flowCost = 2;
 
+    /// Indica se ação deve ser animada no momento de sua progressão
+    action.isToAnimateAtProgress = false;
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -59,17 +62,11 @@ defineProperties: {
       // Validação padrão do custo de fluxo de ações
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
-      // Define alvo da ação como casa do jogador do acionante adjacente à zona de engajamento
-      this.target = committer.slot.getAdjacentGridSlots( ( committer.deck ?? committer.summoner.deck ).owner.parity );
+      // Quando ainda não definido, define alvo da ação como casa do jogador do acionante adjacente à zona de engajamento
+      this.target ??= committer.slot.getAdjacentGridSlots( ( committer.deck ?? committer.summoner.deck ).owner.parity );
 
       // Aciona ação
-      yield this.commit();
-
-      // Posiciona acionante em casa alvo
-      this.target.environment.put( committer, this.target.name );
-
-      // Retorna ação
-      return this;
+      return this.commit();
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
@@ -93,6 +90,15 @@ defineProperties: {
 
       // Indica que ação foi revalidada com sucesso
       return true;
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer, actionTarget: target } = eventData;
+
+      // Posiciona acionante em casa alvo
+      target.environment.put( committer, target.name );
     }
 
     // Atribuição de propriedades de 'commitment'

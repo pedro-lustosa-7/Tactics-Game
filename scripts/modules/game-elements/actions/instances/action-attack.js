@@ -663,7 +663,8 @@ defineProperties: {
   // Executa eventual ataque livre
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
-    var { name = '', defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config;
+    var { name = '', defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config,
+        freeAttackModal;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -693,7 +694,7 @@ defineProperties: {
     if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
 
     // Identificadores pós-validação
-    var isModalPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == m.GameMatch.players.get( 'opponent' ),
+    var isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ),
         committerManeuvers = committer.content.stats.effectivity.maneuvers,
         validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ),
         validAttacks = validRanks.flatMap( rank => committerManeuvers[ rank ].attacks.filter( getValidAttacks ).map( function ( attack ) {
@@ -715,13 +716,10 @@ defineProperties: {
     // Não aciona ataque livre caso acionante não tenha mais ataques válidos
     if( !validAttacks.length ) return finishAttack();
 
-    // Variável para capturar eventual barra de notificação do ataque livre
-    let freeAttackBar;
-
-    // Para caso usuário seja o a receber modal sobre ataque livre
-    if( isModalPlayer ) {
+    // Para caso usuário seja o a desferir ataque livre
+    if( isDecidingPlayer ) {
       // Gera modal para decisão sobre ataque livre
-      new m.ConfirmationModal( {
+      freeAttackModal = new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( ...confirmModalArguments ),
         acceptAction: () => chooseExecution( true ),
         declineAction: () => chooseExecution( false )
@@ -730,32 +728,26 @@ defineProperties: {
 
     // Do contrário
     else {
-      // Gera barra estática avisando sobre decisão sobre o ataque livre
-      freeAttackBar = new m.StaticBar( {
-        name: 'free-attack-modal-static-bar',
-        barText: m.languages.notices.getMiscText( 'free-attack-decision' )
-      } );
+      // Gera modal avisando sobre decisão sobre o ataque livre
+      freeAttackModal = new m.AlertModal( {
+        text: m.languages.notices.getMiscText( 'free-attack-decision' ),
+        isToHideButton: true
+      } ).insert();
     }
 
     // Captura decisão sobre desferimento do ataque livre
     let isToMakeFreeAttack = yield;
 
-    // Caso acionante tenha optado por não desferir ataque livre
-    if( !isToMakeFreeAttack ) {
-      // Remove barra de notificação do ataque livre, quando existir
-      freeAttackBar?.remove();
-
-      // Encerra função
-      return finishAttack();
-    }
+    // Caso acionante tenha optado por não desferir ataque livre, encerra função
+    if( !isToMakeFreeAttack ) return finishAttack();
 
     // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
     if( validAttacks.length == 1 ) committerAttack.attack = validAttacks[ 0 ]
     // Do contrário
     else {
       // Caso usuário seja o a receber modal sobre ataque livre, gera e inseri modal de escolha do ataque
-      if( isModalPlayer )
-        new m.SelectModal( {
+      if( isDecidingPlayer )
+        freeAttackModal = new m.SelectModal( {
           text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
           inputsArray: validAttacks.map( function ( attack ) {
             return {
@@ -770,9 +762,6 @@ defineProperties: {
       // Captura do ataque escolhido
       committerAttack.attack = yield;
     }
-
-    // Remove barra de notificação do ataque livre, quando existir
-    freeAttackBar?.remove();
 
     // Adiciona eventos para executar função de conclusão do ataque após seu fim
     for( let eventName of [ 'complete', 'cancel' ] )
@@ -808,8 +797,11 @@ defineProperties: {
       // Nulifica iterador do ataque
       ActionAttack.freeAttackExecution = null;
 
-      // Retorna função de conclusão passada, com indicação de se ataque livre foi acionado ou não
-      return setTimeout( finishAction, 0, wasCommited );
+      // Programa para ser executada função de conclusão passada, com indicação de se ataque livre foi acionado ou não
+      setTimeout( finishAction, 0, wasCommited );
+
+      // Quando existente, remove da tela modal sobre o ataque livre
+      freeAttackModal?.remove();
     }
   }
 

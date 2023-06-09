@@ -78,7 +78,8 @@ defineProperties: {
       // Retorna modal confirmando sobre saída da tela
       return new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( 'exit-match-screen' ),
-        acceptAction: () => leaveScreen.call( matchScreen )
+        acceptAction: () => leaveScreen.call( matchScreen ),
+        isFromUser: true
       } ).insert();
 
       // Executa procedimentos para a saída provocada da tela

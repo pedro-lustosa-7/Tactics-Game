@@ -9,7 +9,7 @@ export const AlertModal = function ( config = {} ) {
   AlertModal.init( this );
 
   // Identificadores
-  var { action, isToKeepAfterAction = false, isSilent = false } = config,
+  var { action, isToKeepAfterAction = false, isSilent = false, isToHideButton = false } = config,
       { modalButton } = this.content.inputsSet;
 
   // Validação
@@ -35,6 +35,15 @@ export const AlertModal = function ( config = {} ) {
 
     /// Para caso modal deva ser removida após a ação passada
     if( action && !isToKeepAfterAction ) modalButton.addListener( 'click', this.remove.bind( this ) );
+
+    // Para caso botão da modal deva ser oculto
+    if( isToHideButton ) {
+      // Realiza ocultamento do botão
+      modalButton.visible = false;
+
+      // Centraliza verticalmente conteúdo da modal
+      this.content.body.y = this.height * .5 - this.content.body.height * .5;
+    }
   }
 }
 

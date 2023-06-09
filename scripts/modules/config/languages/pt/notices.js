@@ -409,8 +409,16 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ).toLowerCase() } mobilizou ` +
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } mobilizou ` +
                `${ committer.content.designation.full } em ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
+      case 'action-disengage': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } desengajará para ` +
+               `${ target.name.replace( /^.+-/g, '' ) }.`;
       }
       case 'action-engage': {
         // Identificadores
@@ -463,7 +471,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.players.get( 'flow-controller' ).parity ).toLowerCase() } trocou ` +
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } trocou ` +
                `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
       }
       default:
@@ -508,6 +516,8 @@ import * as m from '../../../../modules.js';
         return 'O fluxo não pôde ser liberado.';
       case 'flow-suspension-failure':
         return 'O fluxo não pôde ser suspenso.';
+      case 'flow-advanced':
+        return 'O fluxo avançou.';
       case 'synchronizing-flow':
         return 'Sincronizando o fluxo.';
       case 'flow-intermission':
@@ -544,7 +554,7 @@ import * as m from '../../../../modules.js';
       case 'ongoing-animation':
         return 'Animação em andamento.';
       case 'free-attack-decision':
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.players.get( 'opponent' ).parity ).toLowerCase() } está avaliando desferir um ataque livre.`;
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'opponent' ).parity ).toLowerCase() } está avaliando desferir um ataque livre.`;
       default:
         return m.languages.defaultFallback;
     }
