@@ -47,7 +47,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer } = this,
+      var { committer, target } = this,
           committerMana = committer.content.stats.combativeness.channeling.mana;
 
       // Adiciona esta ação ao arranjo de ações em andamento
@@ -56,8 +56,8 @@ defineProperties: {
       // Validação padrão do custo de fluxo de ações
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
-      // Define alvo da ação como casa em que acionante está
-      let target = this.target = committer.slot;
+      // Se ainda não definido, define alvo da ação como casa em que acionante está
+      if( !target ) target = this.target = committer.slot;
 
       // Aciona ação
       yield this.commit();

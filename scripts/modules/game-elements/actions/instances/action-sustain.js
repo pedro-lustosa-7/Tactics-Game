@@ -89,6 +89,9 @@ defineProperties: {
       // Invalida ação caso magia alvo não esteja ativa
       if( targetSpell.activity != 'active' ) return false;
 
+      // Invalida ação caso magia alvo não esteja em uso
+      if( !targetSpell.isInUse ) return false;
+
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
       if( committer.slot.getController() != committerOwner ) return false;
 

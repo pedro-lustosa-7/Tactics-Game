@@ -21,11 +21,6 @@ export const ActionUnsummon = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
-
-  // Eventos
-
-  /// Para realizar alheiamento após conclusão da ação
-  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionCommitter.unlink() );
 }
 
 /// Propriedades do construtor
@@ -46,13 +41,25 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.RedeploymentPeriod ];
 
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [];
+
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer } = this;
+      // Adiciona esta ação ao arranjo de ações em andamento
+      m.GameAction.currents.unshift( this );
 
       // Aciona ação
       return this.commit();
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer } = eventData;
+
+      // Alheia acionante
+      committer.unlink();
     }
 
     // Atribuição de propriedades de 'commitment'

@@ -694,7 +694,8 @@ defineProperties: {
     if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
 
     // Identificadores pós-validação
-    var isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ),
+    var decidingPlayer = m.GameMatch.current.players[ ( committer.deck ?? committer.summoner.deck ).owner.parity ],
+        isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == decidingPlayer,
         committerManeuvers = committer.content.stats.effectivity.maneuvers,
         validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ),
         validAttacks = validRanks.flatMap( rank => committerManeuvers[ rank ].attacks.filter( getValidAttacks ).map( function ( attack ) {
@@ -730,7 +731,7 @@ defineProperties: {
     else {
       // Gera modal avisando sobre decisão sobre o ataque livre
       freeAttackModal = new m.AlertModal( {
-        text: m.languages.notices.getMiscText( 'free-attack-decision' ),
+        text: m.languages.notices.getModalText( 'free-attack-decision', { decidingPlayer: decidingPlayer, committer: committer, defender: defender } ),
         isToHideButton: true
       } ).insert();
     }

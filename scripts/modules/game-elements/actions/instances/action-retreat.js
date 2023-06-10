@@ -24,13 +24,14 @@ export const ActionRetreat = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Caso se esteja no período do combate, concede custo de fluxo à ação
-  if( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) this.flowCost = 2;
+  /// Para caso se esteja no período do combate
+  if( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) {
+    // Concede custo de fluxo à ação
+    this.flowCost = 2;
 
-  // Eventos
-
-  /// Para realizar recuo após conclusão da ação
-  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionCommitter.inactivate( 'suspended' ) );
+    // Indica que ação deve ser animada no momento de seu acionamento
+    this.isToAnimateAtCommit = true;
+  }
 }
 
 /// Propriedades do construtor
@@ -50,6 +51,12 @@ defineProperties: {
 
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod, m.RedeploymentPeriod ];
+
+    /// Indica se ação deve ser animada no momento de seu acionamento
+    action.isToAnimateAtCommit = false;
+
+    /// Indica se ação deve ser animada no momento de sua progressão
+    action.isToAnimateAtProgress = false;
 
     /// Identifica nome da superação
     action.superActionName = 'action-suspend';
@@ -86,6 +93,15 @@ defineProperties: {
 
       // Indica que ação foi revalidada com sucesso
       return true;
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer } = eventData;
+
+      // Suspende acionante
+      committer.inactivate( 'suspended' );
     }
 
     // Atribuição de propriedades de 'commitment'

@@ -42,42 +42,30 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.CombatPeriod ];
 
-    /// Arranjo de casas válidas
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [];
+
+    /// Arranjo de casas válidas para a ação
     action.validSlots = [];
+
+    /// Ente alvo da interceptação
+    action.interceptedBeing = null;
 
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { committer, validSlots } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Caso haja apenas 1 casa válida, define-a como o alvo
-      if( validSlots.length == 1 ) this.target = validSlots[0]
+      // Se ainda não definido, define o alvo da ação, segundo quantidade de casas válidas
+      this.target ??= this.validSlots.length == 1 ? this.validSlots[ 0 ] : yield this.selectTarget( 'choose-target-card-slot' );
 
-      // Para caso haja mais de casa válida
-      else {
-        // Monta barra sobre notificação de seleção de alvo
-        new m.StaticBar( {
-          name: this.name,
-          barText: m.languages.notices.getChoiceText( 'choose-target-card-slot' ),
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: this.cancel.bind( this )
-        } );
-
-        // Interrompe execução da função para seleção de seu alvo
-        this.target = yield;
-      }
-
-      // Posiciona acionante em casa alvo
-      this.target.environment.put( committer, this.target.name );
-
-      // Progride para conclusão ação engajar de ente adversário que mirava zona de engajamento alvo desta ação
-      m.GameAction.currents.find( action =>
+      // Define o ente alvo da interceptação como o do oponente engajando em alvo
+      this.interceptedBeing = m.GameAction.currents.find( action =>
         action instanceof m.ActionEngage && action.target == this.target && ( action.committer.deck ?? action.committer.summoner.deck ).owner != committer.owner
-      ).currentExecution.next();
+      ).committer;
 
       // Aciona ação
       return this.commit();
@@ -109,10 +97,25 @@ defineProperties: {
       return this.currentExecution.next( target );
     }
 
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer, actionTarget: target } = eventData;
+
+      // Posiciona acionante em casa alvo
+      target.environment.put( committer, target.name );
+
+      // Progride para conclusão da ação engajar do ente interceptado
+      m.GameAction.currents.find( action => action instanceof m.ActionEngage && action.committer == this.interceptedBeing ).currentExecution.next();
+    }
+
     /// Limpa dados relativos à ação
     action.clearData = function () {
       // Limpa arranjo de casas válidas
       while( this.validSlots.length ) this.validSlots.shift();
+
+      // Nulifica ente interceptado
+      this.interceptedBeing = null;
     }
 
     // Atribuição de propriedades de 'commitment'

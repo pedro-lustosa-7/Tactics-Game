@@ -54,6 +54,14 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } had the "${ traitName }" effect activated. Do you want to make 1 free attack with them?`;
       };
+      case 'free-attack-decision': {
+        // Identificadores
+        let { decidingPlayer, committer, defender } = config;
+
+        // Retorna texto para a modal
+        return `${ m.languages.keywords.getParity( decidingPlayer.parity ) } is considering making a free attack ` +
+               `with ${ committer.content.designation.full }${ defender ? ' against ' + defender.content.designation.full : '' }.`;
+      }
       case 'select-maneuver-for-free-attack':
         return 'Select a maneuver for the free attack.';
       case 'select-embedded-item':
@@ -394,14 +402,14 @@ import * as m from '../../../../modules.js';
         let { committer, target: spell } = action,
             { target: spellTarget } = spell,
             matchFlow = m.GameMatch.current.flow,
-            channelTense = matchFlow.period instanceof m.CombatPeriod && committer.actions.spentFlowCost < action.flowCost ? 'will channel' : 'channeled',
+            tenseSnippet = matchFlow.period instanceof m.CombatPeriod && committer.actions.spentFlowCost < action.flowCost ? 'will channel' : 'channeled',
             spellTargetSnippet =
               spellTarget == committer ? ' on themself' :
               spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
               spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '';
 
         // Retorno do texto
-        return `${ committer.content.designation.full } ${ channelTense } ` +
+        return `${ committer.content.designation.full } ${ tenseSnippet } ` +
                `${ spell.content.designation.full }${ spellTargetSnippet }.`;
       }
       case 'action-deploy': {
@@ -436,6 +444,15 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } equipped ` +
                `${ target.content.designation.title }${ itemAttacher == committer ? '' : ' to ' + itemAttacher.content.designation.title }.`;
       }
+      case 'action-expel': {
+        // Identificadores
+        let { committer } = action,
+            tenseSnippet = committer.actions.spentFlowCost < action.flowCost ?
+              'will expel Metoth mana points' : 'expelled 1 Metoth mana point';
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } ${ tenseSnippet }.`;
+      }
       case 'action-handle': {
         // Identificadores
         let { committer, target } = action,
@@ -444,6 +461,22 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ committer.content.designation.full } ${ operationText } ` +
                `${ target.content.designation.title }${ target.isEmbedded ? ' (Embedded)' : '' }.`;
+      }
+      case 'action-intercept': {
+        // Identificadores
+        let { committer, target, interceptedBeing } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } intercepted ` +
+               `${ interceptedBeing.content.designation.full } in ${ target.name }.`;
+      }
+      case 'action-retreat': {
+        // Identificadores
+        let { committer } = action,
+            tenseSnippet = committer.actions.spentFlowCost < action.flowCost ? 'will retreat' : 'retreated';
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } ${ tenseSnippet }.`;
       }
       case 'action-summon': {
         // Identificadores
@@ -473,6 +506,22 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } swapped ` +
                `${ committer.content.designation.full } with ${ target.content.designation.full }.`;
+      }
+      case 'action-unequip': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } unequipped ` +
+               `${ target.content.designation.title }.`;
+      }
+      case 'action-unsummon': {
+        // Identificadores
+        let { committer } = action;
+
+        // Retorno do texto
+        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } unsummoned ` +
+               `${ committer.content.designation.full }.`;
       }
       default:
         return m.languages.defaultFallback;
@@ -553,8 +602,6 @@ import * as m from '../../../../modules.js';
         return 'There is no row selected for this operation.';
       case 'ongoing-animation':
         return 'Animation in progress.';
-      case 'free-attack-decision':
-        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'opponent' ).parity ) } is considering making a free attack.`;
       default:
         return m.languages.defaultFallback;
     }

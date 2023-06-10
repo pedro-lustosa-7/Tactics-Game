@@ -54,6 +54,14 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } teve o efeito de "${ traitName }" ativado. Desejas desferir 1 ataque livre com ele?`;
       };
+      case 'free-attack-decision': {
+        // Identificadores
+        let { decidingPlayer, committer, defender } = config;
+
+        // Retorna texto para a modal
+        return `O ${ m.languages.keywords.getParity( decidingPlayer.parity ).toLowerCase() } está avaliando desferir um ataque livre ` +
+               `com ${ committer.content.designation.full }${ defender ? ' contra ' + defender.content.designation.full : '' }.`;
+      }
       case 'select-maneuver-for-free-attack':
         return 'Seleciona uma manobra para o ataque livre.';
       case 'select-embedded-item':
@@ -394,14 +402,14 @@ import * as m from '../../../../modules.js';
         let { committer, target: spell } = action,
             { target: spellTarget } = spell,
             matchFlow = m.GameMatch.current.flow,
-            channelTense = matchFlow.period instanceof m.CombatPeriod && committer.actions.spentFlowCost < action.flowCost ? 'canalizará' : 'canalizou',
+            tenseSnippet = matchFlow.period instanceof m.CombatPeriod && committer.actions.spentFlowCost < action.flowCost ? 'canalizará' : 'canalizou',
             spellTargetSnippet =
               spellTarget == committer ? ' em si' :
               spellTarget instanceof m.Card ? ` em ${ spellTarget.content.designation.full }` :
               spellTarget instanceof m.CardSlot ? ` em ${ spellTarget.name }` : '';
 
         // Retorno do texto
-        return `${ committer.content.designation.full } ${ channelTense } ` +
+        return `${ committer.content.designation.full } ${ tenseSnippet } ` +
                `${ spell.content.designation.full }${ spellTargetSnippet }.`;
       }
       case 'action-deploy': {
@@ -436,6 +444,15 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } equipou ` +
                `${ target.content.designation.title }${ itemAttacher == committer ? '' : ' a ' + itemAttacher.content.designation.title }.`;
       }
+      case 'action-expel': {
+        // Identificadores
+        let { committer } = action,
+            tenseSnippet = committer.actions.spentFlowCost < action.flowCost ?
+              'expelirá pontos de mana de Metoth' : 'expeliu 1 ponto de mana de Metoth';
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } ${ tenseSnippet }.`;
+      }
       case 'action-handle': {
         // Identificadores
         let { committer, target } = action,
@@ -444,6 +461,22 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ committer.content.designation.full } ${ operationText } ` +
                `${ target.content.designation.title }${ target.isEmbedded ? ' (Embutido)' : '' }.`;
+      }
+      case 'action-intercept': {
+        // Identificadores
+        let { committer, target, interceptedBeing } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } interceptou ` +
+               `${ interceptedBeing.content.designation.full } em ${ target.name }.`;
+      }
+      case 'action-retreat': {
+        // Identificadores
+        let { committer } = action,
+            tenseSnippet = committer.actions.spentFlowCost < action.flowCost ? 'recuará' : 'recuou';
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } ${ tenseSnippet }.`;
       }
       case 'action-summon': {
         // Identificadores
@@ -473,6 +506,22 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } trocou ` +
                `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
+      }
+      case 'action-unequip': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } desequipou ` +
+               `${ target.content.designation.title }.`;
+      }
+      case 'action-unsummon': {
+        // Identificadores
+        let { committer } = action;
+
+        // Retorno do texto
+        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } desconvocou ` +
+               `${ committer.content.designation.full }.`;
       }
       default:
         return m.languages.defaultFallback;
@@ -553,8 +602,6 @@ import * as m from '../../../../modules.js';
         return 'Não há uma fileira selecionada para sofrer essa operação.';
       case 'ongoing-animation':
         return 'Animação em andamento.';
-      case 'free-attack-decision':
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'opponent' ).parity ).toLowerCase() } está avaliando desferir um ataque livre.`;
       default:
         return m.languages.defaultFallback;
     }

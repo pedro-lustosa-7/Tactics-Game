@@ -24,7 +24,8 @@ defineProperties: {
     return new Promise( function ( resolve, reject ) {
       // Identificadores
       var cardSizes = card.getLocalBounds(),
-          highlightEffect = card.addChild( new PIXI.Graphics() );
+          highlightEffect = card.addChild( new PIXI.Graphics() ),
+          isInEngagementZone = card.slot instanceof m.EngagementZone;
 
       // Confecção do objeto para animação
 
@@ -32,24 +33,32 @@ defineProperties: {
       highlightEffect.beginFill( m.data.colors[ highlightColor ] );
 
       /// Renderização
-      highlightEffect.drawRect( 0, 0, cardSizes.width, cardSizes.height );
+      isInEngagementZone ? highlightEffect.drawCircle( 0, 0, cardSizes.width * .5 ) : highlightEffect.drawRect( 0, 0, cardSizes.width, cardSizes.height );
 
       /// Encerramento
       highlightEffect.endFill();
 
+      // Caso carta esteja em uma zona de engajamento, ajusta posicionamento do objeto de destaque
+      if( isInEngagementZone )
+        highlightEffect.position.set( card.body.symbol.x + highlightEffect.width * .5, card.body.symbol.y + highlightEffect.height * .5 );
+
       // Para caso tenha sido passado um texto a ser revelado
       if( floatingText ) {
         // Gera objeto de texto, e o inclui ao objeto de animação da carta
-        let textStyle = new PIXI.TextStyle( {
+        let sizeMultiplier = isInEngagementZone ? .4 : .25,
+            textStyle = new PIXI.TextStyle( {
               fontFamily: m.assets.fonts.sourceSansPro.default.name,
-              fontSize: 90,
+              fontSize: Math.round( highlightEffect.height * sizeMultiplier ),
               padding: m.assets.fonts.padding,
               fill: m.data.colors[ floatingTextColor ]
             } ),
             floatingBitmap = highlightEffect.addChild( new PIXI.Text( floatingText, textStyle ) );
 
         // Posiciona objeto de texto
-        floatingBitmap.position.set( highlightEffect.width * .5 - floatingBitmap.width * .5, highlightEffect.height * .5 - floatingBitmap.height * .5 );
+        floatingBitmap.position.set(
+          isInEngagementZone ? floatingBitmap.x - floatingBitmap.width * .5 : highlightEffect.width * .5 - floatingBitmap.width * .5,
+          isInEngagementZone ? floatingBitmap.y - floatingBitmap.height * .5 : highlightEffect.height * .5 - floatingBitmap.height * .5
+        );
       }
 
       // Animação do objeto

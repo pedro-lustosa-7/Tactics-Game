@@ -75,17 +75,9 @@ defineProperties: {
         // Captura zonas de engajamento adjacentes a acionante
         let adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone );
 
-        // Para caso haja apenas 1 zona de engajamento adjacente a acionante
-        if( adjacentEngagementZones.length == 1 ) {
-          // Define alvo da ação como a única zona de engajamento adjacente
-          engagementZone = this.target = adjacentEngagementZones[ 0 ];
-
-          // Encerra bloco
-          break setTarget;
-        }
-
-        // Define alvo da ação
-        engagementZone = this.target = yield this.selectTarget( 'choose-target-card-slot' );
+        // Define o alvo da ação segundo quantidade de zonas de engajamento adjacentes a acionante
+        engagementZone = this.target = adjacentEngagementZones.length == 1 ?
+          adjacentEngagementZones[ 0 ] : yield this.selectTarget( 'choose-target-card-slot' );
       }
 
       // Verifica disponibilidade de ações 'interceptar', em resposta a esta ação
