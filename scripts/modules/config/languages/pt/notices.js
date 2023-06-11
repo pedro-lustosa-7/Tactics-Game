@@ -397,6 +397,15 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } abortou ` +
                `"${ m.languages.keywords.getAction( actionToAbort.name ).toLowerCase() }".`;
       }
+      case 'action-absorb': {
+        // Identificadores
+        let { committer, manaToAbsorb, manaReceiver } = action,
+            receiverSnippet = committer == manaReceiver ? '' : ` via ${ manaReceiver.content.designation.title }`;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } absorveu ` +
+               `${ manaToAbsorb } ${ manaToAbsorb == 1 ? 'ponto' : 'pontos' } de mana${ receiverSnippet }.`;
+      }
       case 'action-channel': {
         // Identificadores
         let { committer, target: spell } = action,
@@ -506,6 +515,16 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } trocou ` +
                `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
+      }
+      case 'action-transfer': {
+        // Identificadores
+        let { committer, target, itemOwner, itemAttacher } = action,
+            ownerSnippet = itemOwner == itemAttacher ?
+              itemOwner.content.designation.full : `${ itemAttacher.content.designation.title } de ${ itemOwner.content.designation.full }`;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } transferiu ` +
+               `${ target.content.designation.title } para ${ ownerSnippet }.`;
       }
       case 'action-unequip': {
         // Identificadores

@@ -109,11 +109,15 @@ defineProperties: {
     // Identificadores pós-validação
     var actionConstructor = m.data.actions.find( action => action.name == constructorName ),
         actionParameters = {},
-        topmostAction = m.GameAction.currents[ 0 ];
+        lastQueuedAction = m.GameAction.progressQueue.oCycle( -1 ) ?? null,
+        topmostAction = m.GameAction.currents[ 0 ],
+        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 0 );
+
+    // Caso ainda haja ações de início do estágio sendo executadas, reprograma execução desta função para depois do fim da execução da última ação lá
+    if( lastQueuedAction ) return m.events.actionChangeEnd.postExecution.add( lastQueuedAction, delayExecution, { once: true } );
 
     // Caso já haja uma ação propagada sendo acionada, programa execução da ação passada para depois da atual
-    if( topmostAction?.isPropagated && !topmostAction.isCommitted )
-      return m.events.actionChangeEnd.commit.add( topmostAction, () => setTimeout( sockets.executeAction.bind( sockets, config ), 0 ), { once: true } );
+    if( topmostAction?.isPropagated && !topmostAction.isCommitted ) return m.events.actionChangeEnd.commit.add( topmostAction, delayExecution, { once: true } );
 
     // Captura acionante da ação
     actionParameters.committer = m.data.getFromMatchId( committerId );

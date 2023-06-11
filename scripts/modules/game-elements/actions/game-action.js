@@ -136,6 +136,9 @@ defineProperties: {
     /// Execução atual de 'action.execute'
     action.currentExecution = null;
 
+    /// Indica se deve ser atrasada emissão do eventual evento de fim de pós-execução da ação
+    action.isToDelayPostExecutionEnd = false;
+
     /// Acionamento
     action.commitment = {};
 
@@ -276,13 +279,16 @@ defineProperties: {
       GameAction.progressQueue.push( this );
     }
 
-    /// Re-executa ação
-    action.progressExecution = async function () {
-      // Não executa função caso ação não esteja sendo executada
-      if( !this.currentExecution ) return false;
-
+    /// Executa pós-acionamento da ação, para ações com custo de fluxo
+    action.postExecute = async function () {
       // Identificadores
       var { committer } = this;
+
+      // Sinaliza início da execução da ação pós-acionamento
+      m.events.actionChangeStart.postExecution.emit( this );
+
+      // Encerra execução do pós-acionamento da ação caso ela não esteja sendo executada
+      if( !this.currentExecution ) return finishPostExecution.call( this );
 
       // Se revalidada, para caso ação não seja mais válida
       if( this.revalidate && !this.revalidate() ) {
@@ -293,23 +299,40 @@ defineProperties: {
         );
 
         // Impede ação
-        return this.complete( 'prevent' );
+        this.complete( 'prevent' );
+
+        // Encerra execução do pós-acionamento da ação
+        return finishPostExecution.call( this );
       }
 
       // Caso ação deva ser animada em sua progressão, executa animação
       if( this.isToAnimateAtProgress ) await this.animate();
 
-      // Continua execução da ação, e a conclui caso sua execução tenha sido então encerrada
-      if( this.currentExecution.next().done ) return this.complete( 'finish' );
+      // Realiza execução pós-acionamento da ação, e conclui ação caso não sejam sinalizadas novas re-execuções
+      if( this.currentExecution.next().done ) this.complete( 'finish' )
 
-      // Zera custo de fluxo gasto do acionante com ação alvo
-      committer.actions.spentFlowCost = 0;
+      // Para caso ação ainda deva ser pós-executada posteriormente
+      else {
+        // Zera custo de fluxo gasto do acionante com ação alvo
+        committer.actions.spentFlowCost = 0;
 
-      // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
-      m.Being.updateReadinessText( { currentTarget: committer } );
+        // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
+        m.Being.updateReadinessText( { currentTarget: committer } );
 
-      // Programa próxima progressão da ação
-      this.programProgress();
+        // Programa próxima progressão da ação
+        this.programProgress();
+      }
+
+      // Encerra execução do pós-acionamento da ação
+      return finishPostExecution.call( this );
+
+      // Funções
+
+      /// Conclui re-execução da ação
+      function finishPostExecution() {
+        // Caso fim da pós-execução da ação não deva ser atrasado, sinaliza-o
+        if( !this.isToDelayPostExecutionEnd ) m.events.actionChangeEnd.postExecution.emit( this );
+      }
     }
 
     /// Completa ação
@@ -485,7 +508,7 @@ defineProperties: {
   }
 
   // Progride ações no arranjo de ações a serem progredidas
-  GameAction.progress = async function * () {
+  GameAction.progress = function * () {
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( this.progressExecution );
@@ -494,12 +517,14 @@ defineProperties: {
 
     // Itera por ações no arranjo
     while( this.progressQueue.length ) {
-      // Progride ação mais anterior do arranjo
-      await this.progressQueue[ 0 ].progressExecution();
+      // Identificadores
+      let action = this.progressQueue[ 0 ];
 
-      // Enquanto modais não geradas pelo usuário estiverem na tela, aguarda suas conclusões antes de prosseguir execução da função
-      while( m.GameModal.current && !m.GameModal.current.isFromUser )
-        yield m.events.modalChangeEnd.any.add( m.GameModal.current, () => this.progressExecution.next(), { context: this, once: true } );
+      // Adiciona evento para continuar progressão de ações após o fim da execução pós-acionamento da ação atual
+      m.events.actionChangeEnd.postExecution.add( action, () => this.progressExecution.next(), { context: this, once: true } );
+
+      // Aguarda fim da progressão da ação atual
+      yield setTimeout( action.postExecute.bind( action ), 0 );
 
       // Retira ação progredida do arranjo
       this.progressQueue.shift();

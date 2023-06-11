@@ -798,11 +798,11 @@ defineProperties: {
       // Nulifica iterador do ataque
       ActionAttack.freeAttackExecution = null;
 
-      // Programa para ser executada função de conclusão passada, com indicação de se ataque livre foi acionado ou não
-      setTimeout( finishAction, 0, wasCommited );
-
       // Quando existente, remove da tela modal sobre o ataque livre
       freeAttackModal?.remove();
+
+      // Programa para ser executada função de conclusão passada, com indicação de se ataque livre foi acionado ou não
+      setTimeout( finishAction, 0, wasCommited );
     }
   }
 

@@ -2229,6 +2229,18 @@ defineProperties: {
       }
     };
 
+    // Execução da ação pós-acionamento
+    actionChangeStart.postExecution = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-post-execution', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-post-execution', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-post-execution', 'action-change-start-any' );
+      }
+    };
+
     // Cancelamento da ação
     actionChangeStart.cancel = {
       // Adiciona evento
@@ -2320,6 +2332,18 @@ defineProperties: {
         return events.emitEvents(
           target, eventData, 'action-change-end-prevent', 'action-change-end-interrupt', 'action-change-end-complete', 'action-change-end-any'
         );
+      }
+    };
+
+    // Execução da ação pós-acionamento
+    actionChangeEnd.postExecution = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-post-execution', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-post-execution', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-post-execution', 'action-change-end-any' );
       }
     };
 

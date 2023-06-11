@@ -40,46 +40,93 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.RedeploymentPeriod ];
 
+    /// Pontos de mana a serem absorvidos
+    action.manaToAbsorb = 0;
+
+    /// Destinatário do mana a ser absorvido
+    action.manaReceiver = null;
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        manaToAbsorb: this.manaToAbsorb,
+        manaReceiver: this.manaReceiver.getMatchId()
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { manaToAbsorb, manaReceiver: manaReceiverId } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Number.isInteger( manaToAbsorb ) && manaToAbsorb > 0 );
+        m.oAssert( manaReceiverId && typeof manaReceiverId == 'string' );
+      }
+
+      // Atribui à ação pontos de mana a serem absorvidos
+      this.manaToAbsorb = manaToAbsorb;
+
+      // Atribui à ação destinatário do mana a ser absorvido
+      this.manaReceiver = m.Card.getFromMatchId( manaReceiverId );
+    }
+
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer } = this,
-          modal;
-
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Define alvo da ação como casa em que acionante está
-      let target = this.target = committer.slot;
+      // Se ainda inexistente, define alvo da ação como casa em que acionante está
+      this.target ??= this.committer.slot;
 
-      // Inseri modal para definição da quantidade de mana a ser absorvido
-      yield modal = new m.PromptModal( {
-        name: 'mana-absorption-modal',
-        text: m.languages.notices.getModalText( 'assign-mana-to-absorb' ),
-        inputConfig: configManaAbsorptionModal.bind( this ),
-        action: absorbMana.bind( this ),
-        isToKeepAfterAction: true
-      } ).insert();
+      // Se ainda inexistente, define destinatário do mana a ser absorvido como equipamento pertinente em uso, ou, na ausência de um, o acionante
+      this.manaReceiver ??= this.committer.getAllCardAttachments().find( attachment =>
+        attachment.isInUse && [ m.ImplementRodOfAbsorption, m.ImplementEctoplasmUrn ].some(
+          constructor => attachment instanceof constructor && attachment.maxAttachments.mana > attachment.attachments.mana
+        )
+      ) ?? this.committer;
 
-      // Remove modal sobre mana a ser absorvido
-      modal.remove();
+      // Define quantidade de mana a ser absorvida
+      setManaToAbsorb: {
+        // Não executa bloco caso quantidade de mana a ser absorvida já tenha sido definida
+        if( this.manaToAbsorb ) break setManaToAbsorb;
+
+        // Gera modal para definição da quantidade de mana a ser absorvida
+        let modal = new m.PromptModal( {
+          name: 'mana-absorption-modal',
+          text: m.languages.notices.getModalText( 'assign-mana-to-absorb' ),
+          inputConfig: configManaAbsorptionModal.bind( this ),
+          action: assignMana.bind( this ),
+          isToKeepAfterAction: true
+        } );
+
+        // Inseri na tela modal, e interrompe execução da função para que usuário defina a quantidade de mana a ser absorvida
+        yield modal.insert();
+
+        // Remove modal sobre mana a ser absorvido
+        modal.remove();
+      }
 
       // Aciona ação
       return this.commit();
 
-      // Absorve mana definido na modal
-      function absorbMana () {
+      // Funções
+
+      /// Atribui à ação pontos de mana a serem absorvidos
+      function assignMana () {
         // Identificadores
         var promptModal = m.app.pixi.stage.children.find( child => child.name == 'mana-absorption-modal' ),
             manaAbsorptionInput = promptModal?.content.inputsSet.textInput,
             { htmlInput } = manaAbsorptionInput ?? {},
-            manaQuantity = Number( htmlInput.value ),
-            committerMana = committer.content.stats?.combativeness?.channeling?.mana,
-            inUseAbsorbItem = committer.getAllCardAttachments().find( attachment =>
-              attachment.isInUse && [ m.ImplementRodOfAbsorption, m.ImplementEctoplasmUrn ].some(
-                constructor => attachment instanceof constructor && attachment.maxAttachments.mana > attachment.attachments.mana
-              )
-            );
+            manaToAbsorb = Number( htmlInput.value );
 
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( 'value' in htmlInput );
@@ -87,28 +134,21 @@ defineProperties: {
         // Encerra função caso campo de inserção esteja inválido
         if( !manaAbsorptionInput.isValid ) return false;
 
-        // Desvincula de casa alvo mana definido
-        target.detach( manaQuantity, 'mana' );
-
-        // Adiciona quantidade de mana definida ao eventual equipamento em uso de acionante, ou, em sua inexistência, ao mana de Metoth de acionante
-        inUseAbsorbItem ? inUseAbsorbItem.attach( manaQuantity, 'mana' ) : committerMana.restore( manaQuantity, 'metoth' );
+        // Captura pontos de mana a serem absorvidos
+        this.manaToAbsorb = manaToAbsorb;
 
         // Prossegue com execução da ação
         return this.currentExecution.next();
       }
 
-      // Configura mana a ser absorvido
+      /// Configura mana a ser absorvido
       function configManaAbsorptionModal( targetModal, targetInput ) {
         // Identificadores
-        var { htmlInput } = targetInput,
+        var { committer, target, manaReceiver } = this,
+            { htmlInput } = targetInput,
             committerMana = committer.content.stats?.combativeness?.channeling?.mana,
-            inUseAbsorbItem = committer.getAllCardAttachments().find( attachment =>
-              attachment.isInUse && [ m.ImplementRodOfAbsorption, m.ImplementEctoplasmUrn ].some(
-                constructor => attachment instanceof constructor && attachment.maxAttachments.mana > attachment.attachments.mana
-              )
-            ),
-            maxMana = Math.min( target.attachments.mana, inUseAbsorbItem ?
-              inUseAbsorbItem.maxAttachments.mana - inUseAbsorbItem.attachments.mana : committerMana.base.metoth - committerMana.current.metoth
+            maxMana = Math.min( target.attachments.mana, manaReceiver == committer ?
+              committerMana.base.metoth - committerMana.current.metoth : manaReceiver.maxAttachments.mana - manaReceiver.attachments.mana
             );
 
         // Validação
@@ -132,6 +172,29 @@ defineProperties: {
         // Evento para definir validade do campo de inserção
         targetInput.addListener( 'input', () => targetInput.isValid = htmlInput.value > 0 && htmlInput.value <= maxMana );
       }
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer, actionTarget: target } = eventData,
+          { manaToAbsorb, manaReceiver } = this;
+
+      // Desvincula de casa alvo pontos de mana a serem absorvidos
+      target.detach( manaToAbsorb, 'mana' );
+
+      // Adiciona quantidade de mana desvinculada ao destinatário do mana a ser absorvido
+      manaReceiver == committer ?
+        committer.content.stats.combativeness.channeling.mana.restore( manaToAbsorb, 'metoth' ) : manaReceiver.attach( manaToAbsorb, 'mana' );
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Zera pontos de mana a serem absorvidos
+      this.manaToAbsorb = 0;
+
+      // Nulifica destinatário do mana a ser absorvido
+      this.manaReceiver = null;
     }
 
     // Atribuição de propriedades de 'commitment'

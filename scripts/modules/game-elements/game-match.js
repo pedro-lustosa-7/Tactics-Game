@@ -719,8 +719,8 @@ defineProperties: {
 
       // Para caso usuário não seja o controlador do fluxo
       if( m.GamePlayer.current != GameMatch.current.players.get( 'flow-controller' ) ) {
-        // Caso barra de intermissão não exista, monta-a
-        if( !m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' ) )
+        // Caso fluxo não esteja suspenso e barra de intermissão não exista, monta-a
+        if( !this.isSuspended && !m.GameScreen.current.children.find( child => child.name == 'intermission-static-bar' ) )
           new m.StaticBar( {
             name: 'intermission',
             barText: m.languages.notices.getFlowText( 'flow-intermission', { parity: currentParity } )

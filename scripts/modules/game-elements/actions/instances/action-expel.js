@@ -57,7 +57,7 @@ defineProperties: {
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
       // Se ainda não definido, define alvo da ação como casa em que acionante está
-      if( !target ) target = this.target = committer.slot;
+      target ??= this.target = committer.slot;
 
       // Aciona ação
       yield this.commit();
@@ -89,6 +89,9 @@ defineProperties: {
         m.oAssert( m.GameAction.currents.some( action => action == this ) );
         m.oAssert( committer.readiness.status == 'occupied' );
       }
+
+      // Invalida ação caso acionante não esteja mais em alvo
+      if( committer.slot != target ) return false;
 
       // Invalida ação caso acionante não tenha mais mana de Metoth disponível
       if( !committerMana.current.metoth ) return false;

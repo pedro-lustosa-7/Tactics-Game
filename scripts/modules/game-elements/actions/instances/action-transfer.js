@@ -47,64 +47,86 @@ defineProperties: {
     /// Arranjo de vinculantes válidos
     action.validAttachers = [];
 
+    /// Ente a ser o novo dono do equipamento mirado pela ação
+    action.itemOwner = null;
+
+    /// Componente a ser o vinculante do equipamento mirado pela ação
+    action.itemAttacher = null;
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        itemOwner: this.itemOwner.getMatchId(),
+        itemAttacher: this.itemAttacher.getMatchId()
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'itemOwner', 'itemAttacher' ].every( key => actionObject[ key ] && typeof actionObject[ key ] == 'string' ) );
+
+      // Atribui à ação seu novo dono e vinculante
+      for( let key of [ 'itemOwner', 'itemAttacher' ] ) this[ key ] = m.Card.getFromMatchId( actionObject[ key ] );
+    }
+
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer } = this;
-
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção do equipamento alvo
-      let itemBar = new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-target-item' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
+      // Define propriedades-chave da ação
+      setProperties: {
+        // Não executa bloco caso ação já tenha um alvo
+        if( this.target ) break setProperties;
 
-      // Interrompe execução da função para seleção de seu equipamento
-      let targetItem = this.target = yield;
+        // Interrompe execução da função para seleção de seu alvo
+        this.target = yield this.selectTarget( 'choose-target-item' );
 
-      // Remove barra sobre seleção do equipamento
-      itemBar.remove();
+        // Interrompe execução da função para seleção do novo dono do equipamento alvo, e da montagem do arranjo de vinculantes válidos
+        this.itemOwner = yield this.selectTarget( 'choose-new-owner' );
 
-      // Monta barra sobre notificação de seleção de novo dono do equipamento, e interrompe execução da função para sua seleção
-      yield new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-new-owner' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
+        // Para caso equipamento alvo só tenha um vinculante válido
+        if( this.validAttachers.length == 1 ) {
+          // Define vinculante do equipamento mirado pela ação como o único válido
+          this.itemAttacher = this.validAttachers[ 0 ];
 
-      // Caso só haja um vinculante possível para o equipamento alvo, vincula-o a esse vinculante
-      if( this.validAttachers.length == 1 ) targetItem.activate( this.validAttachers[0] )
+          // Encerra bloco
+          break setProperties;
+        }
 
-      // Para caso haja mais de um vinculante possível para o equipamento alvo
-      else {
-        // Identificadores
-        let modal;
+        // Gera modal para seleção do vinculante do equipamento mirado pela ação
+        let modal = new m.SelectModal( {
+                      text: m.languages.notices.getModalText( 'select-item-attacher' ),
+                      inputsArray: this.validAttachers.map( function ( attacher ) {
+                        return {
+                          text: attacher.content.designation.title + ' (' +
+                            ( attacher.isEmbedded ?
+                                m.languages.snippets.embedded :
+                                m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
+                            ) +
+                          ')',
+                          action: function () {
+                            // Define vinculante do equipamento mirado pela ação como o escolhido pelo jogador
+                            action.itemAttacher = attacher;
 
-        // Inseri modal de seleção do vinculante para o equipamento alvo
-        yield modal = new m.SelectModal( {
-          text: m.languages.notices.getModalText( 'select-item-attacher' ),
-          inputsArray: this.validAttachers.map( function ( attacher ) {
-            return {
-              text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
-                m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
-              ) + ')',
-              action: function () {
-                // Vincula equipamento ao vinculante escolhido
-                targetItem.activate( attacher );
+                            // Prossegue com execução da ação
+                            return action.currentExecution.next();
+                          }
+                        }
+                      } ),
+                      isToKeepAfterAction: true
+                    } );
 
-                // Prossegue com execução da ação
-                return action.currentExecution.next();
-              }
-            }
-          } )
-        } ).insert();
+        // Inseri modal na tela, e aguarda escolha do vinculante
+        yield modal.insert();
 
         // Remove modal para seleção do vinculante do equipamento
         modal.remove();
@@ -194,7 +216,7 @@ defineProperties: {
         this.validAttachers.push( target );
 
         // Prossegue com execução da ação
-        return this.currentExecution.next();
+        return this.currentExecution.next( target );
       }
 
       // Força para ativada configuração 'isQuiet'
@@ -213,13 +235,26 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-attachers' ) );
 
       // Prossegue com execução da ação
-      return this.currentExecution.next();
+      return this.currentExecution.next( target );
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionTarget: target } = eventData,
+          { itemAttacher } = this;
+
+      // Vincula equipamento ao vinculante escolhido
+      target.activate( itemAttacher );
     }
 
     /// Limpa dados relativos à ação
     action.clearData = function () {
       // Limpa arranjo de vinculantes válidos
       while( this.validAttachers.length ) this.validAttachers.shift();
+
+      // Nulifica vinculante e dono do equipamento mirado pela ação
+      for( let key of [ 'itemOwner', 'itemAttacher' ] ) this[ key ] = null;
     }
 
     // Atribuição de propriedades de 'commitment'
