@@ -172,8 +172,12 @@ defineProperties: {
       // Remove eventos 'keydown'
       for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
 
-      // Nulifica jogador e partida atual
-      GameMatch.current = m.GamePlayer.current = null;
+      // Nulifica propriedades pertinentes
+      GameMatch.current = GameMatch.fateBreakExecution = m.GamePlayer.current = m.GameAction.progressExecution = m.ActionAttack.freeAttackExecution = null;
+
+      // Limpa arranjos com ações a serem executadas ou progredidas
+      for( let key of [ 'executionQueue', 'progressQueue' ] )
+        while( m.GameAction[ key ].length ) m.GameAction[ key ].shift();
 
       // Retorna partida
       return this;
@@ -768,8 +772,9 @@ defineProperties: {
       // Não executa função caso partida não esteja ativa
       if( !this.parity ) return false;
 
-      // Não executa função caso ainda haja ações no arranjo de ações a serem progredidas
-      if( m.GameAction.progressQueue.length ) return false;
+      // Não executa função caso ainda haja ações no arranjo de ações a serem executadas ou progredidas
+      for( let key of [ 'executionQueue', 'progressQueue' ] )
+        if( m.GameAction[ key ].length ) return false;
 
       // Identificadores
       var parityTimer = m.GameScreen.current.timers[ this.parity.parity ],

@@ -426,8 +426,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } mobilizou ` +
-               `${ committer.content.designation.full } em ${ target.name.replace( /^.+-/g, '' ) }.`;
+        return `${ committer.content.designation.full } mobilizou-se em ${ target.name.replace( /^.+-/g, '' ) }.`;
       }
       case 'action-disengage': {
         // Identificadores
@@ -479,6 +478,13 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } interceptou ` +
                `${ interceptedBeing.content.designation.full } em ${ target.name }.`;
       }
+      case 'action-relocate': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } posicionou-se em ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
       case 'action-retreat': {
         // Identificadores
         let { committer } = action,
@@ -513,8 +519,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } trocou ` +
-               `${ committer.content.designation.full } por ${ target.content.designation.full }.`;
+        return `${ committer.content.designation.full } foi trocado por ${ target.content.designation.full }.`;
       }
       case 'action-transfer': {
         // Identificadores
@@ -539,8 +544,7 @@ import * as m from '../../../../modules.js';
         let { committer } = action;
 
         // Retorno do texto
-        return `O ${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ).toLowerCase() } desconvocou ` +
-               `${ committer.content.designation.full }.`;
+        return `${ committer.content.designation.full } foi desconvocado.`;
       }
       default:
         return m.languages.defaultFallback;

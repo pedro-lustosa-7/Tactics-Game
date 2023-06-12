@@ -49,53 +49,19 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.DeploymentStep, m.CombatPeriod, m.RedeploymentPeriod ];
 
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [];
+
     /// Identifica nome da superação
     action.superActionName = 'action-move';
 
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer } = this;
-
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
-      new m.StaticBar( {
-        name: this.name,
-        barText: m.languages.notices.getChoiceText( 'choose-target-card-slot' ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
-      } );
-
-      // Interrompe execução da função para seleção de seu alvo
-      let target = this.target = yield;
-
-      // Para caso casa alvo seja de uma grade do campo e tenha um ocupante
-      if( target instanceof m.FieldGridSlot && target.card ) {
-        // Identificadores
-        let targetOccupant = target.card,
-            committerSlot = committer.slot;
-
-        // Remove do campo acionante e ocupante do alvo
-        for( let card of [ committer, targetOccupant ] ) target.environment.remove( card );
-
-        // Posiciona ocupante do alvo em casa original do acionante
-        target.environment.put( targetOccupant, committerSlot.name );
-
-        // Captura ação 'posicionar' do ocupante original do alvo
-        let relocateAction = targetOccupant.actions.find( action => action instanceof ActionRelocate );
-
-        // Simula execução da ação 'relocar' do ocupante original do alvo
-        relocateAction.currentExecution = relocateAction.execute();
-
-        // Aciona ação 'posicionar' do ocupante original do alvo
-        relocateAction.commit();
-      }
-
-      // Posiciona acionante em casa alvo
-      target.environment.put( committer, target.name );
+      // Se ainda inexistente, define alvo da ação
+      this.target ??= yield this.selectTarget( 'choose-target-card-slot' );
 
       // Aciona ação
       return this.commit();
@@ -157,6 +123,28 @@ defineProperties: {
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
+    }
+
+    /// Operação a ser executada quando ação terminar sua conclusão
+    action.finishExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { actionCommitter: committer, actionTarget: target } = eventData;
+
+      // Para caso casa alvo seja de uma grade do campo e tenha um ocupante
+      if( target instanceof m.FieldGridSlot && target.card ) {
+        // Identificadores
+        let currentOccupant = target.card,
+            relocateAction = new ActionRelocate( { committer: currentOccupant, target: committer.slot, isPropagated: true } );
+
+        // Remove do campo acionante e ocupante atual de alvo
+        for( let card of [ committer, currentOccupant ] ) target.environment.remove( card );
+
+        // Adiciona evento para que ação 'posicionar' do ocupante original de alvo seja executada após o fim do acionamento desta
+        m.events.actionChangeEnd.commit.add( this, () => ( relocateAction.currentExecution = relocateAction.execute() ).next(), { once: true } );
+      }
+
+      // Posiciona acionante em casa alvo
+      target.environment.put( committer, target.name );
     }
 
     // Atribuição de propriedades de 'commitment'

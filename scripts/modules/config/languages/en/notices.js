@@ -426,8 +426,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } deployed ` +
-               `${ committer.content.designation.full } in ${ target.name.replace( /^.+-/g, '' ) }.`;
+        return `${ committer.content.designation.full } was deployed to ${ target.name.replace( /^.+-/g, '' ) }.`;
       }
       case 'action-disengage': {
         // Identificadores
@@ -479,6 +478,13 @@ import * as m from '../../../../modules.js';
         return `${ committer.content.designation.full } intercepted ` +
                `${ interceptedBeing.content.designation.full } in ${ target.name }.`;
       }
+      case 'action-relocate': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } was relocated to ${ target.name.replace( /^.+-/g, '' ) }.`;
+      }
       case 'action-retreat': {
         // Identificadores
         let { committer } = action,
@@ -513,8 +519,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } swapped ` +
-               `${ committer.content.designation.full } with ${ target.content.designation.full }.`;
+        return `${ committer.content.designation.full } was swapped with ${ target.content.designation.full }.`;
       }
       case 'action-transfer': {
         // Identificadores
@@ -539,8 +544,7 @@ import * as m from '../../../../modules.js';
         let { committer } = action;
 
         // Retorno do texto
-        return `${ m.languages.keywords.getParity( m.GameMatch.current.players.get( 'flow-controller' ).parity ) } unsummoned ` +
-               `${ committer.content.designation.full }.`;
+        return `${ committer.content.designation.full } was unsummoned.`;
       }
       default:
         return m.languages.defaultFallback;

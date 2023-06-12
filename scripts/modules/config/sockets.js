@@ -107,11 +107,15 @@ defineProperties: {
     }
 
     // Identificadores pós-validação
-    var actionConstructor = m.data.actions.find( action => action.name == constructorName ),
+    var { executionQueue } = m.GameAction,
+        actionConstructor = m.data.actions.find( action => action.name == constructorName ),
         actionParameters = {},
         lastQueuedAction = m.GameAction.progressQueue.oCycle( -1 ) ?? null,
         topmostAction = m.GameAction.currents[ 0 ],
         delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 0 );
+
+    // Caso ainda não esteja lá, adiciona objeto da ação ao arranjo de ações a serem executadas
+    if( executionQueue.indexOf( actionObject ) == -1 ) executionQueue.push( actionObject );
 
     // Caso ainda haja ações de início do estágio sendo executadas, reprograma execução desta função para depois do fim da execução da última ação lá
     if( lastQueuedAction ) return m.events.actionChangeEnd.postExecution.add( lastQueuedAction, delayExecution, { once: true } );
@@ -134,8 +138,19 @@ defineProperties: {
     // Quando aplicável, ajusta ação segundo operações que variam por ação
     action.prepareExecution?.( actionObject );
 
+    // Adiciona evento para realizar ajustes à ação após o fim de seu acionamento
+    m.events.actionChangeEnd.commit.add( action, adjustExecutionEnd, { context: sockets, once: true } );
+
     // Aciona ação
     return ( action.currentExecution = action.execute() ).next();
+
+    // Funções
+
+    /// Ajustes para o fim do acionamento da ação propagada
+    function adjustExecutionEnd() {
+      // Caso objeto da ação esteja no arranjo de ações a serem executadas, retira-o de lá
+      if( executionQueue.indexOf( actionObject ) != -1 ) executionQueue.splice( executionQueue.indexOf( actionObject ), 1 );
+    }
   }
 
   // Controla o fluxo de uma partida

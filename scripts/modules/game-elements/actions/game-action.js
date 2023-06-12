@@ -74,6 +74,9 @@ defineProperties: {
   // Ações em andamento
   GameAction.currents = [];
 
+  // Ações a serem geradas e executadas
+  GameAction.executionQueue = [];
+
   // Ações a serem progredidas
   GameAction.progressQueue = [];
 
