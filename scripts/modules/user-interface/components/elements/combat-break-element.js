@@ -536,6 +536,9 @@ defineProperties: {
     /// Rodapé da parada de combate
     component.footer = new PIXI.Container();
 
+    /// Execução da parada de combate
+    component.currentExecution = null;
+
     /// Retorna modificadores de ataque ou defesa da parada
     component.getCombatModifiers = function ( being ) {
       // Validação

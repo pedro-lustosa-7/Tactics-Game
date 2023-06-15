@@ -26,11 +26,11 @@ defineProperties: {
   // Para fim de mudanças em molduras
   events.frameChangeEnd = {};
 
-  // Para início de mudanças em paradas de destino
-  events.fateBreakChangeStart = {};
+  // Para início de paradas de uma partida
+  events.breakStart = {};
 
-  // Para fim de mudanças em paradas de destino
-  events.fateBreakChangeEnd = {};
+  // Para fim de paradas de uma partida
+  events.breakEnd = {};
 
   // Para início de mudanças no conteúdo de cartas
   events.cardContentStart = {};
@@ -440,78 +440,102 @@ defineProperties: {
     };
   }
 
-  // Atribuição de propriedades de 'fateBreakChangeStart'
-  fateBreakChangeStart: {
+  // Atribuição de propriedades de 'breakStart'
+  breakStart: {
     // Identificadores
-    let fateBreakChangeStart = events.fateBreakChangeStart;
+    let breakStart = events.breakStart;
 
-    // Qualquer mudança na parada de destino
-    fateBreakChangeStart.any = {
+    // Qualquer parada
+    breakStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'fate-break-change-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'break-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'fate-break-change-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'break-start-any', target, handler, config )
     };
 
-    // Início de paradas de destino
-    fateBreakChangeStart.begin = {
+    // Paradas de combate
+    breakStart.combat = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'fate-break-change-start-begin', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'break-start-combat', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'fate-break-change-start-begin', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'break-start-combat', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'fate-break-change-start-begin', 'fate-break-change-start-any' );
+        return events.emitEvents( target, eventData, 'break-start-combat', 'break-start-any' );
       }
     };
 
-    // Fim de paradas de destino
-    fateBreakChangeStart.finish = {
+    // Paradas de ataques livres
+    breakStart.freeAttack = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'fate-break-change-start-finish', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'break-start-free-attack', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'fate-break-change-start-finish', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'break-start-free-attack', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'fate-break-change-start-finish', 'fate-break-change-start-any' );
+        return events.emitEvents( target, eventData, 'break-start-free-attack', 'break-start-any' );
+      }
+    };
+
+    // Paradas de destino
+    breakStart.fate = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'break-start-fate', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'break-start-fate', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'break-start-fate', 'break-start-any' );
       }
     };
   };
 
-  // Atribuição de propriedades de 'fateBreakChangeEnd'
-  fateBreakChangeEnd: {
+  // Atribuição de propriedades de 'breakEnd'
+  breakEnd: {
     // Identificadores
-    let fateBreakChangeEnd = events.fateBreakChangeEnd;
+    let breakEnd = events.breakEnd;
 
-    // Qualquer mudança na parada de destino
-    fateBreakChangeEnd.any = {
+    // Qualquer parada
+    breakEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'fate-break-change-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'break-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'fate-break-change-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'break-end-any', target, handler, config )
     };
 
-    // Início de paradas de destino
-    fateBreakChangeEnd.begin = {
+    // Paradas de combate
+    breakEnd.combat = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'fate-break-change-end-begin', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'break-end-combat', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'fate-break-change-end-begin', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'break-end-combat', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'fate-break-change-end-begin', 'fate-break-change-end-any' );
+        return events.emitEvents( target, eventData, 'break-end-combat', 'break-end-any' );
       }
     };
 
-    // Fim de paradas de destino
-    fateBreakChangeEnd.finish = {
+    // Paradas de ataques livres
+    breakEnd.freeAttack = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'fate-break-change-end-finish', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'break-end-free-attack', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'fate-break-change-end-finish', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'break-end-free-attack', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'fate-break-change-end-finish', 'fate-break-change-end-any' );
+        return events.emitEvents( target, eventData, 'break-end-free-attack', 'break-end-any' );
+      }
+    };
+
+    // Paradas de destino
+    breakEnd.fate = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'break-end-fate', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'break-end-fate', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'break-end-fate', 'break-end-any' );
       }
     };
   };

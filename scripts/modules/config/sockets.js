@@ -33,8 +33,17 @@ defineProperties: {
     // Evento para desbloquear o fluxo de uma partida, após sincronização de todos seus participantes
     this.current.addEventListener( 'resume-flow', sockets.resumeFlow );
 
-    // Evento para progressão de um ataque livre
-    this.current.addEventListener( 'progress-free-attack', sockets.progressFreeAttack );
+    // Evento para progressão de um ataque
+    this.current.addEventListener( 'progress-attack', sockets.progressAttack );
+
+    // Evento para progressão de uma parada de ataque
+    this.current.addEventListener( 'progress-combat-break', sockets.progressCombatBreak );
+
+    // Evento para progressão de uma parada de ataque livre
+    this.current.addEventListener( 'progress-free-attack-break', sockets.progressFreeAttackBreak );
+
+    // Evento para progressão de uma parada de destino
+    this.current.addEventListener( 'progress-fate-break', sockets.progressFateBreak );
   }
 
   // Vincula ao socket do servidor dados diversos
@@ -93,7 +102,7 @@ defineProperties: {
 
   // Executa uma ação propagada
   sockets.executeAction = function ( config = {} ) {
-    // Apenas executa função caso ainda exista uma partida
+    // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
@@ -156,7 +165,7 @@ defineProperties: {
   // Controla o fluxo de uma partida
   sockets.controlFlowProgress = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
-    if( !m.GameMatch.current ) return false;
+    if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
     var { flowChain, method } = config;
@@ -183,6 +192,9 @@ defineProperties: {
 
   // Desbloqueia o fluxo da partida atual
   sockets.resumeFlow = function () {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
     // Identificadores
     var matchFlow = m.GameMatch.current.flow,
         synchronizingBar = m.GameScreen.current.children.find( child => child.name == 'synchronizing-flow-static-bar' );
@@ -194,18 +206,135 @@ defineProperties: {
     matchFlow.advance();
   }
 
-  /// Progride um ataque livre
-  sockets.progressFreeAttack = function ( config = {} ) {
+  /// Progride um ataque
+  sockets.progressAttack = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
     // Identificadores
-    var { argumentsArray } = config;
+    var { flowChain, data } = config,
+        topmostAction = m.GameAction.currents[ 0 ];
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( m.ActionAttack.freeAttackExecution );
-      m.oAssert( Array.isArray( argumentsArray ) );
+      m.oAssert( data.constructor == Object );
+      m.oAssert( Object.keys( data ).length == 1 );
+      m.oAssert( Object.keys( data ).every( key => [ 'defenderId', 'defenseIndex' ].includes( key ) ) );
+      m.oAssert( flowChain && typeof flowChain == 'string' );
     }
 
-    // Progride ataque livre em andamento
-    m.ActionAttack.freeAttackExecution.next( ...argumentsArray );
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Caso ação mais anterior no arranjo de ações não seja um ataque, executa esta função novamente após certo tempo
+    if( !( topmostAction instanceof m.ActionAttack ) ) return setTimeout( sockets.progressAttack.bind( sockets, config ), 500 );
+
+    // Define valor a ser passado para progressão do ataque, tomando como referência chave passada
+    let dataKey = Object.keys( data )[ 0 ],
+        value = ( function () {
+          switch( dataKey ) {
+            case 'defenderId':
+              return m.Card.getFromMatchId( data.defenderId );
+            case 'defenseIndex':
+              return data.defenseIndex;
+          }
+        } )();
+
+    // Progride ataque sendo atualmente executado
+    topmostAction.currentExecution.next( value );
+  }
+
+  /// Progride uma parada de combate
+  sockets.progressCombatBreak = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores
+    var { flowChain, data } = config,
+        combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( flowChain && typeof flowChain == 'string' );
+
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Caso ainda não haja uma parada de combate, executa esta função novamente após sua geração
+    if( !combatBreak )
+      return m.events.breakStart.combat.add( m.GameMatch.current, () => setTimeout( sockets.progressCombatBreak.bind( sockets, config ), 0 ), { once: true } );
+
+    // Identificadores relativos à seção atual
+    let { assignedPoints: newAssignedPoints } = data,
+        currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ),
+        sectionTitle = currentSection.title,
+        currentAssignedPoints = Number( currentSection.body.assignedPoints.text ),
+        pointsToAssign = newAssignedPoints - currentAssignedPoints;
+
+    // Habilita temporariamente seção alvo
+    currentSection.isEnabled = true;
+
+    // Atribui pontos passados à seção alvo
+    for( let i = 0; i < Math.abs( pointsToAssign ); i++ )
+      pointsToAssign > 0 ? combatBreak.body.addPoint( currentSection ) : combatBreak.body.removePoint( currentSection );
+
+    // Atualiza visualizador de dano visível
+    combatBreak.updateDamagePreview( currentSection );
+
+    // Se aplicável, atualiza texto suspenso do título da seção
+    if( currentSection.updateTitleHoverText ) sectionTitle.hoverText = currentSection.updateTitleHoverText()
+
+    // Desabilita seção alvo
+    currentSection.isEnabled = false;
+
+    // Progride parada de combate
+    combatBreak.currentExecution.next();
+  }
+
+  /// Progride uma parada de ataque livre
+  sockets.progressFreeAttackBreak = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores
+    var { flowChain, data } = config;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( data.constructor == Object );
+      m.oAssert( Object.keys( data ).length == 1 );
+      m.oAssert( Object.keys( data ).every( key => [ 'isToProgress', 'attackIndex' ].includes( key ) ) );
+      m.oAssert( flowChain && typeof flowChain == 'string' );
+    }
+
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Caso haja uma parada de ataque livre, progride-a; do contrário, re-executa função quando essa parada for gerada
+    m.ActionAttack.freeAttackExecution ?
+      m.ActionAttack.freeAttackExecution.next( Object.values( data ).pop() ) :
+      m.events.breakStart.freeAttack.add( m.GameMatch.current, () => setTimeout( sockets.progressFreeAttackBreak.bind( sockets, config ), 0 ), { once: true } );
+  }
+
+  /// Progride uma parada de destino
+  sockets.progressFateBreak = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores
+    var { flowChain, data } = config;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( typeof data == 'boolean' );
+      m.oAssert( flowChain && typeof flowChain == 'string' );
+    }
+
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Casa haja uma parada de destino, progride-a; do contrário, re-executa função quando essa parada for gerada
+    m.GameMatch.fateBreakExecution ?
+      m.GameMatch.fateBreakExecution.next( data ) :
+      m.events.breakStart.fate.add( m.GameMatch.current, () => setTimeout( sockets.progressFateBreak.bind( sockets, config ), 0 ), { once: true } );
   }
 }

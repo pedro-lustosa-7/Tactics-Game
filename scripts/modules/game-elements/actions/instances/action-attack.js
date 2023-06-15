@@ -53,10 +53,105 @@ defineProperties: {
     /// Ataque a ser acionado
     action.attack = null;
 
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        attack: {
+          maneuverName: this.attack.maneuver.name,
+          maneuverRank: [ 'primary', 'secondary' ].find(
+            rank => this.committer.content.stats.effectivity.maneuvers[ rank ].attacks.includes( this.attack.maneuver )
+          )
+        }
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { attack: attackData } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( attackData?.constructor == Object );
+        m.oAssert( attackData.maneuverName && typeof attackData.maneuverName == 'string' );
+        m.oAssert( [ 'primary', 'secondary' ].includes( attackData.maneuverRank ) );
+      }
+
+      // Identificadores pós-validação
+      var { maneuverName, maneuverRank } = attackData,
+          committerManeuvers = this.committer.content.stats.effectivity.maneuvers;
+
+      // Atribui à ação objeto de ataque relativo aos dados passados no objeto da ação
+      this.attack = {
+        maneuver: committerManeuvers[ maneuverRank ].attacks.find( attack => attack.name == maneuverName ),
+        maneuverSource: committerManeuvers[ maneuverRank ]
+      };
+    }
+
+    /// Inicia acionamento da ação
+    action.startCommit = async function () {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
+      // Sinaliza início do acionamento da ação
+      m.events.actionChangeStart.commit.emit( this, { actionCommitter: this.committer, actionTarget: this.target } );
+
+      // Executa animação da ação
+      await this.animate();
+
+      // Caso ação seja dedicada, desenvolve jogada aberta do controlador do fluxo
+      if( this.commitment.type == 'dedicated' )
+        m.GameMatch.current.flow.moves.find( move => move.source == this.committer && move.isOpen ).develop( this.commitment.degree );
+    }
+
+    /// Delega acionamento da ação para métodos próprios desta ação
+    action.commit = function ( completeType = 'finish' ) {
+      // Delegação do acionamento para método de fim do acionamento
+      return this.endCommit( completeType );
+    }
+
+    /// Finaliza acionamento da ação
+    action.endCommit = function ( completeType ) {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( completeType && typeof completeType == 'string' );
+
+      // Completa ação
+      this.complete( completeType );
+
+      // Indica que ação foi acionada
+      this.isCommitted = true;
+
+      // Sinaliza fim do acionamento da ação
+      m.events.actionChangeEnd.commit.emit( this, { actionCommitter: this.committer, actionTarget: this.target } );
+
+      // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso esse jogador não tenha entes preparados
+      if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) ) matchFlow.progress();
+
+      // Retorna ação
+      return this;
+    }
+
     /// Executa operação da ação
-    action.execute = function * () {
+    action.execute = async function * () {
       // Identificadores
       var { committer, target: defender, attack } = this,
+          attackingPlayer = m.GameMatch.current.players[ ( committer.deck ?? committer.summoner.deck ).owner.parity ],
+          isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
+          opponent = m.GameMatch.current.players[ attackingPlayer.parity == 'odd' ? 'even' : 'odd' ],
+          isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent,
           attackScope = attack.maneuver.range.replace( /\d/g, '' ),
           attackExtension = attack.maneuver.range.replace( /\D/g, '' ),
           isCancelableAttack = true,
@@ -74,30 +169,49 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Escolha do alvo
-      targetChoice: {
+      // Define alvo da ação
+      setTarget: {
         // Não executa bloco caso ação já tenha um alvo
-        if( defender ) break targetChoice;
+        if( defender ) break setTarget;
 
-        // Monta barra sobre notificação de seleção de alvo
-        new m.StaticBar( {
-          name: this.name,
-          barText: m.languages.notices.getChoiceText( 'choose-target-being' ),
-          isRemovable: true,
-          removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-          removeAction: this.cancel.bind( this )
-        } );
+        // Para caso o usuário seja o jogador do acionante
+        if( isAttackingPlayer ) {
+          // Interrompe execução da função para seleção do alvo
+          defender = this.target = yield this.selectTarget( 'choose-target-being' );
 
-        // Interrompe execução da função para seleção de seu alvo
-        defender = this.target = yield;
+          // Caso partida não seja uma simulação e ação seja oriunda de um ataque livre, propaga escolha do alvo
+          if( !m.GameMatch.current.isSimulation && this.isPropagated )
+            m.sockets.current.emit( 'progress-attack', {
+              matchName: m.GameMatch.current.name,
+              flowChain: m.GameMatch.current.flow.toChain(),
+              data: { defenderId: defender.getMatchId() }
+            } );
+        }
+
+        // Do contrário
+        else {
+          // Gera e inseri na tela barra sobre seleção do alvo
+          let bar = new m.StaticBar( {
+            text: m.languages.notices.getChoiceText( 'choosing-attack-target', { player: attackingPlayer } )
+          } ).insert();
+
+          // Aguarda seleção do alvo antes de prosseguir execução da função
+          defender = this.target = yield;
+
+          // Remove barra sobre seleção do alvo
+          bar.remove();
+        }
       }
+
+      // Inicia acionamento da ação
+      await this.startCommit();
 
       // Impedimento de ações atuais do defensor
       preventActions: {
         // Não executa bloco caso escopo do ataque atual não seja o próximo
         if( attackScope != 'M' ) break preventActions;
 
-        // Identificadores
+        // Captura eventual ação em andamento do defensor
         let defenderAction = m.GameAction.currents.find( action => action.committer == defender && action.flowCost );
 
         // Não executa bloco caso defensor não esteja acionando uma ação com custo de fluxo
@@ -115,25 +229,25 @@ defineProperties: {
         // Define função para capturar ataques válidos
         let getValidAttacks = ( function () {
           // Identificadores
-          var targetAction;
+          var validation;
 
           // Para caso escopo atual seja o próximo
           if( attackScope == 'M' ) {
-            // Atribui ação de validação de ataques
-            targetAction = ( attackExtension, attack ) => attack.range.replace( /\d/g, '' ) == 'M' && attack.range.replace( /\D/g, '' ) > attackExtension;
+            // Atribui validação de manobras para o ataque livre
+            validation = ( attackExtension, attack ) => attack.range.replace( /\d/g, '' ) == 'M' && attack.range.replace( /\D/g, '' ) > attackExtension;
 
-            // Inseri na ação de validação argumentos não passados pela função em que será passada
-            targetAction = targetAction.bind( null, attackExtension );
+            // Inseri na validação argumentos não passados pela função em que será passada
+            validation = validation.bind( null, attackExtension );
           }
 
           // Para caso defensor seja mirado por 'Arrebatar'
           else if( attack.maneuver instanceof m.ManeuverRapture ) {
-            // Atribui ação de validação de ataques
-            targetAction = ( attack ) => attack instanceof m.ManeuverManaBolt;
+            // Atribui validação de manobras para o ataque livre
+            validation = ( attack ) => attack instanceof m.ManeuverManaBolt;
           }
 
-          // Retorna ação alvo
-          return targetAction;
+          // Retorna função de validação
+          return validation;
         } )();
 
         // Encerra bloco caso não haja possibilidade de defensor desferir ataques livres
@@ -145,7 +259,7 @@ defineProperties: {
             } ];
 
         // Caso ataque livre a ser iniciado resulte na parada de destino para impedimento do ataque original, cancela-a caso ele já seria impedido
-        m.events.fateBreakChangeStart.begin.add( m.GameMatch.current, validateFateBreakStart );
+        m.events.breakStart.fate.add( m.GameMatch.current, validateFateBreakStart );
 
         // Programa execução do ataque livre, e aguarda seu término
         yield ActionAttack.programFreeAttack( defender, {
@@ -157,7 +271,7 @@ defineProperties: {
         } );
 
         // Remove evento para cancelamento circunstancial de parada de destino
-        m.events.fateBreakChangeStart.begin.remove( m.GameMatch.current, validateFateBreakStart );
+        m.events.breakStart.fate.remove( m.GameMatch.current, validateFateBreakStart );
 
         // Aguarda resolução de todas as modais geradas por ataque livre antes de prosseguir com ataque original
         while( m.GameModal.current )
@@ -225,49 +339,75 @@ defineProperties: {
           break selectDefense;
         }
 
-        // Seleção da defesa
+        // Para caso usuário seja o oponente do atacante
+        if( isOpponent ) {
+          // Gera e inseri modal de seleção da defesa do ataque
+          new m.SelectModal( {
+            text: m.languages.notices.getModalText(
+              'select-defense-for-attack', { attack: attack.maneuver, maneuverSource: attack.maneuverSource, attacker: committer }
+            ),
+            inputsArray: validDefenses.map( function ( defense, index ) {
+              return {
+                text: m.languages.keywords.getManeuver( defense.maneuver.name ) + ' (' + (
+                  defense.maneuverSource.source ? `${ defense.maneuverSource.source.content.designation.title } – ` : ''
+                ) + ( defense.maneuverSource.currentPoints ?? defender.content.stats.attributes.current.agility ) + 'P)',
+                action: function () {
+                  // Caso partida não seja uma simulação, propaga escolha da defesa
+                  if( !m.GameMatch.current.isSimulation )
+                    m.sockets.current.emit( 'progress-attack', {
+                      matchName: m.GameMatch.current.name,
+                      flowChain: m.GameMatch.current.flow.toChain(),
+                      data: { defenseIndex: index }
+                    } );
 
-        /// Geração e inserção da modal
-        new m.SelectModal( {
-          text: m.languages.notices.getModalText(
-            'select-defense-for-attack', { attack: attack.maneuver, maneuverSource: attack.maneuverSource, attacker: committer }
-          ),
-          inputsArray: validDefenses.map( function ( defense ) {
-            return {
-              text: m.languages.keywords.getManeuver( defense.maneuver.name ) + ' (' + (
-                defense.maneuverSource.source ? `${ defense.maneuverSource.source.content.designation.title } – ` : ''
-              ) + ( defense.maneuverSource.currentPoints ?? defender.content.stats.attributes.current.agility ) + 'P)',
-              action: () => action.currentExecution.next( defense )
-            }
-          } )
-        } ).replace();
+                  // Progride execução do ataque
+                  action.currentExecution.next( index );
+                }
+              }
+            } )
+          } ).replace();
 
-        /// Captura da defesa escolhida
-        defense = yield;
+          // Captura defesa escolhida para o ataque
+          defense = validDefenses[ yield ];
+        }
+
+        // Do contrário
+        else {
+          // Gera e inseri na tela barra sobre seleção da defesa
+          let bar = new m.StaticBar( {
+            text: m.languages.notices.getChoiceText( 'choosing-attack-defense', { player: opponent } )
+          } ).insert();
+
+          // Captura defesa escolhida para o ataque
+          defense = validDefenses[ yield ];
+
+          // Remove barra sobre seleção da defesa
+          bar.remove();
+        }
       }
 
       // Lança parada de combate
       initiateCombatBreak: {
         // Identificadores
-        let combatBreakExecution = progressCombatBreak(),
-            modal = new m.InteractionModal( {
+        var combatBreak = new m.CombatBreakElement( {
+              attacker: committer,
+              defender: defender,
+              attack: attack,
+              defense: defense
+            } ),
+            combatBreakModal = new m.InteractionModal( {
               name: 'combat-break',
-              component: new m.CombatBreakElement( {
-                attacker: committer,
-                defender: defender,
-                attack: attack,
-                defense: defense
-              } ),
-              action: () => combatBreakExecution.next(),
+              component: combatBreak,
+              action: () => progressCombatBreakExecution(),
               isToKeepAfterAction: true,
-              isValid: true
+              isValid: isAttackingPlayer
             } ).replace();
 
-        // Inicia execução da parada de combate
-        yield combatBreakExecution.next();
+        // Inicia execução da parada de combate, e aguarda sua resolução
+        yield ( combatBreak.currentExecution = progressCombatBreak() ).next();
 
         // Remove modal da parada de combate
-        modal.remove();
+        combatBreakModal.remove();
       }
 
       // Aciona ação
@@ -279,26 +419,29 @@ defineProperties: {
       function * progressCombatBreak() {
         // Identificadores
         var players = Object.fromEntries( [ 'odd', 'even' ].map( parity => [ parity, m.GameMatch.current.players[ parity ] ] ) ),
-            combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
             { attack, defense, attacker, defender, damages } = combatBreak,
             [ attackerManeuvers, defenderManeuvers ] = [ attacker.content.stats.effectivity.maneuvers, defender.content.stats.effectivity.maneuvers ],
-            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ];
+            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ],
+            { submitButton } = combatBreakModal.content.inputsSet;
+
+        // Sinaliza início da parada de combate
+        m.events.breakStart.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
 
         // Condução da parada de combate
         combatBreakFlow: {
           // Identificadores
           let bodySections = Object.values( combatBreak.body.sections ),
-              barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ],
-              bar;
+              barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ];
 
           // Itera por seções do corpo da parada de combate
           for( let i = 0; i <= bodySections.length; i++ ) {
             // Identificadores
             let [ previousSection, currentSection ] = [ bodySections[ i - 1 ], bodySections[ i ] ?? {} ],
-                { availablePoints } = currentSection.body ?? {};
+                { availablePoints } = currentSection.body ?? {},
+                isToEnable = m.GameMatch.current.isSimulation ? true : isAttackingPlayer ? !( i % 2 ) : isOpponent ? i % 2 : false;
 
-            // Caso exista uma seção anterior, desabilita-a
-            if( previousSection ) previousSection.isEnabled = false;
+            // Caso exista uma seção anterior, desabilita-a e a inativa
+            if( previousSection ) previousSection.isActive = previousSection.isEnabled = false;
 
             // Filtra seções que não estejam inseridas, ou não existam
             if( !currentSection.parent ) continue;
@@ -306,18 +449,29 @@ defineProperties: {
             // Filtra seções sem pontos disponíveis
             if( !Number( availablePoints.text ) ) continue;
 
-            // Habilita seção alvo
-            currentSection.isEnabled = true;
+            // Indica que seção atual é a no momento interagível
+            currentSection.isActive = true;
+
+            // Determina habilitação da seção alvo, e validade da parada de combate
+            combatBreak.isValid = currentSection.isEnabled = isToEnable;
+
+            // Atualiza cor do botão de submissão segundo validade da parada de combate
+            submitButton.draw( combatBreak.isValid ? m.data.colors.darkBlue : m.data.colors.darkFadedBlue );
 
             // Captura e exibe barra alvo
-            yield bar = new m.StaticBar( {
+            let bar = new m.StaticBar( {
               name: 'combat-break',
-              barText: m.languages.notices.getChoiceText( barTextNames[ i ] ),
+              text: m.languages.notices.getChoiceText( barTextNames[ i ] + ( isToEnable ? '-player' : '-other' ), {
+                player: i % 2 ? opponent : attackingPlayer,
+              } ),
               isStageChild: true,
-              isRemovable: i || !isCancelableAttack ? false : true,
-              removeHoverText: i || !isCancelableAttack ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-              removeAction: i || !isCancelableAttack ? null : cancelCombatBreak.bind( action )
-            } );
+              isRemovable: !isToEnable || i || !isCancelableAttack ? false : true,
+              removeHoverText: !isToEnable || i || !isCancelableAttack ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+              removeAction: !isToEnable || i || !isCancelableAttack ? null : cancelCombatBreak.bind( action )
+            } ).insert();
+
+            // Aguarda fim da interação com seção atual
+            yield;
 
             // Remove barra alvo
             bar.remove();
@@ -403,9 +557,9 @@ defineProperties: {
           // Revela e captura barra sobre atribuição de pontos de destino
           yield bar = new m.StaticBar( {
               name: 'combat-break',
-              barText: m.languages.notices.getChoiceText( 'choose-fate-point-assignment' ),
+              text: m.languages.notices.getChoiceText( 'choose-fate-point-assignment' ),
               isStageChild: true
-          } );
+          } ).insert();
 
           // Indica que rodapé não pode mais ser modificado no momento
           combatBreak.footer.isEnabled = false;
@@ -480,6 +634,9 @@ defineProperties: {
         // Adiciona evento para aplicar dano do ataque após conclusão de sua ação
         m.events.actionChangeEnd.finish.add( action, applyDamage, { once: true } );
 
+        // Sinaliza fim da parada de combate
+        m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
+
         // Prossegue com execução da ação
         return action.currentExecution.next();
 
@@ -496,11 +653,29 @@ defineProperties: {
         }
       }
 
+      /// Para avançar parada de combate
+      function progressCombatBreakExecution() {
+        // Apenas executa função caso parada de combate esteja válida
+        if( !combatBreak.isValid ) return false;
+
+        // Identificadores
+        var currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ),
+            { assignedPoints } = currentSection.body;
+
+        // Caso partida não seja uma simulação, propaga progressão da parada de combate
+        if( !m.GameMatch.current.isSimulation )
+          m.sockets.current.emit( 'progress-combat-break', {
+            matchName: m.GameMatch.current.name,
+            flowChain: m.GameMatch.current.flow.toChain(),
+            data: { assignedPoints: Number( assignedPoints.text ) }
+          } );
+
+        // Prossegue execução da parada de combate
+        combatBreak.currentExecution.next();
+      }
+
       /// Para cancelar parada de combate
       function cancelCombatBreak() {
-        // Identificadores
-        var combatBreakModal = m.app.pixi.stage.children.find( child => child.name.startsWith( 'combat-break' ) && child.name.endsWith( 'modal' ) );
-
         // Remove modal da parada de combate
         combatBreakModal.remove();
 
@@ -512,10 +687,13 @@ defineProperties: {
       function preventAttackOnLackOfPoints() {
         if( !attack.maneuverSource.currentPoints ) {
           // Notifica usuário sobre impedimento do ataque
-          m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ) );
+          m.noticeBar.show(
+            m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ),
+            !m.GameMatch.isSimulation && isOpponent ? 'green' : 'red'
+          );
 
-          // Aciona ação, enquanto impedindo prosseguimento do ataque
-          return action.commit( 'prevent' );
+          // Finaliza acionamento da ação, enquanto impedindo prosseguimento do ataque
+          return action.endCommit( 'prevent' );
         }
       }
 
@@ -664,7 +842,7 @@ defineProperties: {
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
     var { name = '', defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config,
-        freeAttackModal;
+        freeAttackComponent;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -685,29 +863,27 @@ defineProperties: {
     this.freeAttackExecution.name = name;
 
     // Não aciona ataque livre caso acionante não esteja ativo
-    if( committer.activity != 'active' ) return finishAttack();
+    if( committer.activity != 'active' ) return finishAttack( false, true );
 
     // Não aciona ataque livre caso acionante esteja ocupado
-    if( committer.readiness.status == 'occupied' ) return finishAttack();
+    if( committer.readiness.status == 'occupied' ) return finishAttack( false, true );
 
     // Não aciona ataque livre caso acionante já esteja cometendo alguma ação
-    if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
+    if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack( false, true );
 
-    // Identificadores pós-validação
-    var decidingPlayer = m.GameMatch.current.players[ ( committer.deck ?? committer.summoner.deck ).owner.parity ],
-        isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == decidingPlayer,
-        committerManeuvers = committer.content.stats.effectivity.maneuvers,
+    // Identificadores para validação de manobras
+    let committerManeuvers = committer.content.stats.effectivity.maneuvers,
         validRanks = [ 'primary', 'secondary' ].filter( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ),
         validAttacks = validRanks.flatMap( rank => committerManeuvers[ rank ].attacks.filter( getValidAttacks ).map( function ( attack ) {
           return { maneuver: attack, maneuverSource: committerManeuvers[ rank ] }
         } ) );
 
     // Não aciona ataque livre caso acionante não tenha ataques válidos
-    if( !validAttacks.length ) return finishAttack();
+    if( !validAttacks.length ) return finishAttack( false, true );
 
     // Gera ataque livre, e captura ataques lhe habilitados
     let committerAttack = new ActionAttack( {
-          committer: committer, target: defender, isFree: true
+          committer: committer, target: defender, isFree: true, isPropagated: true
         } ),
         enabledAttacks = Object.values( committerAttack.getEnabledAttacks() ).flat();
 
@@ -715,91 +891,110 @@ defineProperties: {
     validAttacks = validAttacks.filter( attackObject => enabledAttacks.some( attack => attack == attackObject.maneuver ) );
 
     // Não aciona ataque livre caso acionante não tenha mais ataques válidos
-    if( !validAttacks.length ) return finishAttack();
+    if( !validAttacks.length ) return finishAttack( false, true );
+
+    // Identificadores para condução da parada de ataque livre
+    let attackingPlayer = m.GameMatch.current.players[ ( committer.deck ?? committer.summoner.deck ).owner.parity ],
+        isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
+        opponent = m.GameMatch.current.players[ attackingPlayer.parity == 'odd' ? 'even' : 'odd' ],
+        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent;
+
+    // Sinaliza início da parada de ataque livre
+    m.events.breakStart.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, committer: committer } );
+
+    // Caso parada de ataque livre tenha sido nulificada, encerra função
+    if( !this.freeAttackExecution ) return finishAttack( false, true );
 
     // Para caso usuário seja o a desferir ataque livre
-    if( isDecidingPlayer ) {
-      // Gera modal para decisão sobre ataque livre
-      freeAttackModal = new m.ConfirmationModal( {
+    if( isAttackingPlayer ) {
+      // Gera modal para decisão sobre desferimento ou não do ataque livre
+      freeAttackComponent = new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( ...confirmModalArguments ),
-        acceptAction: () => chooseExecution( true ),
-        declineAction: () => chooseExecution( false )
+        acceptAction: () => progressExecution( true, 'isToProgress' ),
+        declineAction: () => progressExecution( false, 'isToProgress' )
       } ).insert();
     }
 
     // Do contrário
     else {
-      // Gera modal avisando sobre decisão sobre o ataque livre
-      freeAttackModal = new m.AlertModal( {
-        text: m.languages.notices.getModalText( 'free-attack-decision', { decidingPlayer: decidingPlayer, committer: committer, defender: defender } ),
-        isToHideButton: true
+      // Gera modal avisando decisão sobre o ataque livre
+      freeAttackComponent = new m.StaticBar( {
+        text: m.languages.notices.getChoiceText( 'choosing-free-attack', { player: attackingPlayer, committer: committer, defender: defender } )
       } ).insert();
     }
 
     // Captura decisão sobre desferimento do ataque livre
     let isToMakeFreeAttack = yield;
 
+    // Caso usuário não seja o jogador responsável pela decisão, informa-o sobre essa decisão
+    if( !isAttackingPlayer )
+      m.noticeBar.show(
+        m.languages.notices.getChoiceText( 'free-attack-choice', { player: attackingPlayer, isToAttack: isToMakeFreeAttack } ),
+        isOpponent && !isToMakeFreeAttack ? 'green' : 'red'
+      );
+
     // Caso acionante tenha optado por não desferir ataque livre, encerra função
     if( !isToMakeFreeAttack ) return finishAttack();
 
-    // Caso haja apenas 1 forma válida de desferir o ataque livre, registra-a em si
+    // Caso haja apenas 1 manobra válida para desferir o ataque livre, registra-a em si
     if( validAttacks.length == 1 ) committerAttack.attack = validAttacks[ 0 ]
     // Do contrário
     else {
-      // Caso usuário seja o a receber modal sobre ataque livre, gera e inseri modal de escolha do ataque
-      if( isDecidingPlayer )
-        freeAttackModal = new m.SelectModal( {
+      // Caso usuário seja o a desferir o ataque livre, gera e inseri modal de escolha da manobra do ataque
+      if( isAttackingPlayer )
+        freeAttackComponent = new m.SelectModal( {
           text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
-          inputsArray: validAttacks.map( function ( attack ) {
+          inputsArray: validAttacks.map( function ( attack, index ) {
             return {
               text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
                 attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
               ) + attack.maneuverSource.currentPoints + 'P)',
-              action: () => chooseAttack( attack )
+              action: () => progressExecution( index, 'attackIndex' )
             }
           } )
         } ).replace();
 
       // Captura do ataque escolhido
-      committerAttack.attack = yield;
+      committerAttack.attack = validAttacks[ yield ];
     }
+
+    // Remove da tela modal sobre o ataque livre
+    freeAttackComponent.remove();
 
     // Adiciona eventos para executar função de conclusão do ataque após seu fim
     for( let eventName of [ 'complete', 'cancel' ] )
       m.events.actionChangeEnd[ eventName ].add( committerAttack, eventData => finishAttack( eventData.eventType == 'finish' ) );
 
     // Inicia execução do ataque livre
-    yield ( committerAttack.currentExecution = committerAttack.execute() ).next();
+    return ( committerAttack.currentExecution = committerAttack.execute() ).next();
 
     // Funções
 
-    /// Escolhe entre execução ou não do ataque livre atual
-    function chooseExecution( isToMakeFreeAttack ) {
-      // Caso partida não seja uma simulação, propaga decisão sobre acionar ou não o ataque livre
+    /// Progride parada de ataque livre
+    function progressExecution( value, dataKey ) {
+      // Caso partida não seja uma simulação, propaga progressão da parada do ataque livre
       if( !m.GameMatch.current.isSimulation )
-        m.sockets.current.emit( 'progress-free-attack', { matchName: m.GameMatch.current.name, argumentsArray: [ isToMakeFreeAttack ] } );
+        m.sockets.current.emit( 'progress-free-attack-break', {
+          matchName: m.GameMatch.current.name,
+          flowChain: m.GameMatch.current.flow.toChain(),
+          data: { [ dataKey ]: value }
+        } );
 
       // Prossegue execução da função principal
-      ActionAttack.freeAttackExecution.next( isToMakeFreeAttack );
-    }
-
-    /// Escolhe ataque para o ataque livre
-    function chooseAttack( attack ) {
-      // Caso partida não seja uma simulação, propaga ataque escolhido
-      if( !m.GameMatch.current.isSimulation )
-        m.sockets.current.emit( 'progress-free-attack', { matchName: m.GameMatch.current.name, argumentsArray: [ attack ] } );
-
-      // Prossegue execução da função principal
-      ActionAttack.freeAttackExecution.next( attack );
+      ActionAttack.freeAttackExecution.next( value );
     }
 
     /// Encerra execução do ataque livre atual
-    function finishAttack( wasCommited = false ) {
+    function finishAttack( wasCommited = false, isToSkipEvent = false ) {
       // Nulifica iterador do ataque
       ActionAttack.freeAttackExecution = null;
 
       // Quando existente, remove da tela modal sobre o ataque livre
-      freeAttackModal?.remove();
+      freeAttackComponent?.remove();
+
+      // Sinaliza fim da parada de ataque livre
+      if( !isToSkipEvent )
+        m.events.breakEnd.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, committer: committer, wasCommited: wasCommited } );
 
       // Programa para ser executada função de conclusão passada, com indicação de se ataque livre foi acionado ou não
       setTimeout( finishAction, 0, wasCommited );

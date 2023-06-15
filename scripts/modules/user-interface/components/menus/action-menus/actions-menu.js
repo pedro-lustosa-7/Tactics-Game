@@ -223,8 +223,8 @@ defineProperties: {
     // Não executa função caso usuário não seja o controlador do fluxo
     if( m.GamePlayer.current != m.GameMatch.current.players.get( 'flow-controller' ) ) return;
 
-    // Não executa função caso uma barra sobre ações esteja sendo exibida
-    if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-static-bar' ) ) ) return;
+    // Não executa função caso haja uma barra estática sendo exibida
+    if( m.GameScreen.current.children.some( child => child.name?.endsWith( '-static-bar' ) && child.visible ) ) return;
 
     // Identificadores
     var { target: card, type: eventType } = eventData,

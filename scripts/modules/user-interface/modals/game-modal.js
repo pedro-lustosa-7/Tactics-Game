@@ -236,7 +236,7 @@ defineProperties: {
     /// Remove modal do canvas
     gameModal.remove = function () {
       // Não executa função caso modal não esteja inserida
-      if( GameModal.current != this ) return this;
+      if( GameModal.current != this ) return;
 
       // Sinaliza início da remoção da modal
       m.events.modalChangeStart.remove.emit( this );

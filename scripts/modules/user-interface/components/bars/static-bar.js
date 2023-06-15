@@ -9,13 +9,14 @@ export const StaticBar = function ( config = {} ) {
   StaticBar.init( this );
 
   // Identificadores
-  var { name, barText, positionY = 44, isStageChild = false, isRemovable = false, removeHoverText, removeAction } = config;
+  var { name, text: barText, positionY = 44, isStageChild = false, isRemovable = false, removeHoverText, removeAction } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( !name || typeof name == 'string' );
     m.oAssert( barText && typeof barText == 'string' );
     m.oAssert( typeof positionY == 'number' && positionY >= 0 );
+    m.oAssert( [ isStageChild, isRemovable ].every( value => typeof value == 'boolean' ) );
     m.oAssert( !removeHoverText || isRemovable && typeof removeHoverText == 'string' );
     m.oAssert( !removeAction || isRemovable && typeof removeAction == 'function' );
   }
@@ -28,10 +29,13 @@ export const StaticBar = function ( config = {} ) {
   /// Atribuição do nome
   if( name ) this.name = name.endsWith( '-' + this.name ) ? name : name + '-' + this.name;
 
+  /// Atribuição do indicador de localização da barra
+  this.isStageChild = isStageChild;
+
   /// Montagem da barra
   barBuilding: {
     // Identificadores
-    let barTextStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 },
+    let barTextStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, maxWidth: 620 },
         bitmap = this.bitmap = new PIXI.BitmapText( barText, barTextStyle ),
         removeButton = this.removeButton = isRemovable ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.buttons.closeButton ] ) : null,
         components = [ bitmap, removeButton ].filter( component => component );
@@ -105,19 +109,6 @@ export const StaticBar = function ( config = {} ) {
     /// Da barra
     this.position.set( m.app.pixi.screen.width * .5 - this.width * .5, positionY + 4 );
   }
-
-  /// Inserção da barra
-  barInsertion: {
-    // Identificadores
-    let parentComponent = isStageChild ? m.app.pixi.stage : m.GameScreen.current,
-        currentStaticBar = parentComponent.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible );
-
-    // Caso já exista uma barra estática visível na tela, oculta-a
-    if( currentStaticBar ) currentStaticBar.visible = false;
-
-    // Inseri barra atual no ascendente alvo
-    parentComponent.addChild( this );
-  }
 }
 
 /// Propriedades do construtor
@@ -135,11 +126,39 @@ defineProperties: {
     /// Texto
     component.bitmap = null;
 
-    /// Botão de remoção da modal
+    /// Botão de remoção da barra
     component.removeButton = null;
 
+    /// Indica se barra deve ser inserida no estágio do Pixi ou na tela
+    component.isStageChild = false;
+
+    /// Inseri barra
+    component.insert = function () {
+      // Apenas executa função se barra não foi destruída
+      if( this._destroyed ) return false;
+
+      // Não executa função caso barra já esteja inserida
+      if( this.parent ) return this;
+
+      // Identificadores
+      var parentComponent = this.isStageChild ? m.app.pixi.stage : m.GameScreen.current,
+          currentStaticBar = parentComponent.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible );
+
+      // Caso já exista uma barra estática visível na tela, oculta-a
+      if( currentStaticBar ) currentStaticBar.visible = false;
+
+      // Inseri barra atual no ascendente alvo
+      parentComponent.addChild( this );
+
+      // Retorna barra
+      return this;
+    }
+
     /// Remove barra
-    component.remove = function() {
+    component.remove = function () {
+      // Não executa função caso barra não esteja inserida
+      if( !this.parent ) return;
+
       // Identificadores
       var wasVisible = this.visible,
           parentComponent = this.parent,

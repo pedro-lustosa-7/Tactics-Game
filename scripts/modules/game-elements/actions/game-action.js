@@ -165,11 +165,11 @@ defineProperties: {
       // Retorna barra sobre notificação de seleção de alvo
       return new m.StaticBar( {
         name: this.name + '-target-static-bar',
-        barText: m.languages.notices.getChoiceText( choiceText ),
+        text: m.languages.notices.getChoiceText( choiceText ),
         isRemovable: true,
         removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
         removeAction: this.cancel.bind( this )
-      } );
+      } ).insert();
     }
 
     /// Aciona ação
@@ -431,9 +431,9 @@ defineProperties: {
       // Mostra barra sobre animação
       let animationBar = new m.StaticBar( {
             name: this.name + '-animation-static-bar',
-            barText: this.isPropagated || isCombatPeriod && this.flowCost && this.committer.actions.spentFlowCost >= this.flowCost ?
+            text: this.isPropagated || isCombatPeriod && this.flowCost && this.committer.actions.spentFlowCost >= this.flowCost ?
               m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
-          } );
+          } ).insert();
 
       // Filtra cartas alvo da animação para que sejam obrigatoriamente distintas
       animationTargets = animationTargets.filter( ( setToAnimate, index, array ) =>

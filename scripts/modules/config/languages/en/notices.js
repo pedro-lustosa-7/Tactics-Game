@@ -54,14 +54,6 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } had the "${ traitName }" effect activated. Do you want to make 1 free attack with them?`;
       };
-      case 'free-attack-decision': {
-        // Identificadores
-        let { decidingPlayer, committer, defender } = config;
-
-        // Retorna texto para a modal
-        return `${ m.languages.keywords.getParity( decidingPlayer.parity ) } is considering making a free attack ` +
-               `with ${ committer.content.designation.full }${ defender ? ' against ' + defender.content.designation.full : '' }.`;
-      }
       case 'select-maneuver-for-free-attack':
         return 'Select a maneuver for the free attack.';
       case 'select-embedded-item':
@@ -90,12 +82,14 @@ import * as m from '../../../../modules.js';
         return 'Assign the mana to be absorbed.';
       case 'assign-mana-to-absorb-placeholder':
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
-      case 'fate-break-heading':
+      case 'fate-break-heading-player':
         return `Do you want to spend 1${ config.isEmbedded ? ' embedded' : '' } ${ config.isContestable ? 'contestable' : 'incontestable' } fate point to `;
-      case 'fate-break-contestation':
+      case 'fate-break-heading-other':
+        return `${ m.languages.keywords.getParity( config.player.parity ) } is considering spending 1${ config.isEmbedded ? ' embedded' : '' } ${ config.isContestable ? 'contestable' : 'incontestable' } fate point to `;
+      case 'fate-break-contestation-player':
         return `The opponent has spent 1 fate point to ${ config.effect }. Do you want to contest it${ config.isEmbedded ? ' with an embedded point' : '' }?`;
-      case 'fate-break-contested':
-        return 'The fate point you used was contested.';
+      case 'fate-break-contestation-other':
+        return `${ m.languages.keywords.getParity( config.player.parity ) } is considering contesting the fate point use${ config.isEmbedded ? ', with an embedded point' : '' }.`;
       case 'fate-break-keep-actions-in-progress':
         return `not have the actions in progress of ${ config.committer.content.designation.full } prevented`;
       case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
@@ -367,16 +361,70 @@ import * as m from '../../../../modules.js';
         return 'Choose the token\'s card slot, with a double-click while holding down "Ctrl".';
       case 'choose-target-for-golem':
         return 'Choose the troop to be ended for the summoning, with a double-click.';
-      case 'choose-attack-points':
+      case 'choose-attack-points-player':
         return 'Assign the combat break\'s attack points.';
-      case 'choose-defense-points':
+      case 'choose-attack-points-other':
+        return `${ m.languages.keywords.getParity( config.player.parity ) } is assigning the combat break\'s attack points.`;
+      case 'choose-defense-points-player':
         return 'Assign the combat break\'s defense points.';
-      case 'choose-attack-modifiers-points':
+      case 'choose-defense-points-other':
+        return `${ m.languages.keywords.getParity( config.player.parity ) } is assigning the combat break\'s defense points.`;
+      case 'choose-attack-modifiers-points-player':
         return 'Assign the combat break\'s attack modifiers.';
-      case 'choose-defense-modifiers-points':
+      case 'choose-attack-modifiers-points-other':
+        return `${ m.languages.keywords.getParity( config.player.parity ) } is assigning the combat break\'s attack modifiers.`;
+      case 'choose-defense-modifiers-points-player':
         return 'Assign the combat break\'s defense modifiers.';
+      case 'choose-defense-modifiers-points-other':
+        return `${ m.languages.keywords.getParity( config.player.parity ) } is assigning the combat break\'s defense modifiers.`;
       case 'choose-fate-point-assignment':
         return 'Choose whether you want to assign 1 fate point to the combat break.';
+      case 'choosing-attack-target': {
+        // Identificadores
+        let { player } = config;
+
+        // Retorna texto para a modal
+        return `${ m.languages.keywords.getParity( player.parity ) } is choosing a target for the attack.`;
+      }
+      case 'choosing-attack-defense': {
+        // Identificadores
+        let { player } = config;
+
+        // Retorna texto para a modal
+        return `${ m.languages.keywords.getParity( player.parity ) } is choosing a defense for the attack.`;
+      }
+      case 'choosing-free-attack': {
+        // Identificadores
+        let { player, committer, defender } = config;
+
+        // Retorna texto para a modal
+        return `${ m.languages.keywords.getParity( player.parity ) } is considering making a free attack ` +
+               `with ${ committer.content.designation.full }${ defender ? ' against ' + defender.content.designation.full : '' }.`;
+      }
+      case 'free-attack-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.player.parity ),
+            decision = config.isToAttack ? 'to attack' : 'to not attack';
+
+        // Retorno do texto
+        return `${ player } choose ${ decision }.`;
+      }
+      case 'fate-break-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.player.parity ),
+            decision = config.isToUse ? 'to use' : 'to not use';
+
+        // Retorno do texto
+        return `${ player } choose ${ decision } 1 fate point.`;
+      }
+      case 'fate-break-contestation-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.player.parity ),
+            decision = config.isToUse ? 'to contest' : 'to not contest';
+
+        // Retorno do texto
+        return `${ player } choose ${ decision } the fate point.`;
+      }
       default:
         return m.languages.defaultFallback;
     }
@@ -405,6 +453,13 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ committer.content.designation.full } absorbed ` +
                `${ manaToAbsorb } mana ${ manaToAbsorb == 1 ? 'point' : 'points' }${ receiverSnippet }.`;
+      }
+      case 'action-attack': {
+        // Identificadores
+        let { committer, target } = action;
+
+        // Retorno do texto
+        return `${ committer.content.designation.full } will attack ${ target.content.designation.full }.`;
       }
       case 'action-channel': {
         // Identificadores
@@ -619,6 +674,7 @@ import * as m from '../../../../modules.js';
             committerName = config.action.committer.content.designation.title,
             slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
 
+        // Retorno do texto
         return `The "${ actionName }" action of ${ committerName } (In ${ slotName }) was prevented, as it is no longer valid.`;
       }
       case 'deck-viewing-no-selected-row':
