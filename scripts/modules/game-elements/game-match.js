@@ -701,8 +701,8 @@ defineProperties: {
         text: m.languages.notices.getFlowText( 'synchronizing-flow' )
       } ).insert();
 
-      // Atualiza posição atual de socket alvo no fluxo
-      m.sockets.current.emit( 'update-flow', { matchName: match.name, flowChain: this.toChain() } );
+      // Indica que socket está preparado para avançar no fluxo da partida
+      m.sockets.current.emit( 'progress-flow', { matchName: match.name, flowChain: this.toChain() } );
     }
 
     /// Avança fluxo, em alguns casos após certo intervalo

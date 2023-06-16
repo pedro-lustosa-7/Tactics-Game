@@ -377,8 +377,12 @@ import * as m from '../../../../modules.js';
         return 'Atribui os modificadores de defesa da parada de combate.';
       case 'choose-defense-modifiers-points-other':
         return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está atribuindo os modificadores de defesa da parada de combate.`;
-      case 'choose-fate-point-assignment':
+      case 'choose-assign-fate-point':
         return 'Escolhe se desejas atribuir 1 ponto de destino à parada de combate.';
+      case 'opponent-choosing-assign-fate-point':
+        return 'O oponente está escolhendo se deseja atribuir 1 ponto de destino à parada de combate.';
+      case 'players-choosing-assign-fate-point':
+        return 'Os jogadores estão escolhendo se desejam atribuir 1 ponto de destino à parada de combate.';
       case 'choosing-attack-target': {
         // Identificadores
         let { player } = config;
@@ -392,6 +396,13 @@ import * as m from '../../../../modules.js';
 
         // Retorna texto para a modal
         return `O ${ m.languages.keywords.getParity( player.parity ).toLowerCase() } está selecionando uma defesa para o ataque.`;
+      }
+      case 'canceling-attack': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.player.parity ).toLowerCase();
+
+        // Retorno do texto
+        return `O ${ player } escolheu cancelar o ataque.`;
       }
       case 'choosing-free-attack': {
         // Identificadores
@@ -681,6 +692,8 @@ import * as m from '../../../../modules.js';
         return 'Não há uma fileira selecionada para sofrer essa operação.';
       case 'ongoing-animation':
         return 'Animação em andamento.';
+      case 'combat-break-result':
+        return 'Este é o resultado desta parada de combate.';
       default:
         return m.languages.defaultFallback;
     }

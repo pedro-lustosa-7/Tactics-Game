@@ -166,9 +166,9 @@ defineProperties: {
       return new m.StaticBar( {
         name: this.name + '-target-static-bar',
         text: m.languages.notices.getChoiceText( choiceText ),
-        isRemovable: true,
-        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.cancel.bind( this )
+        isRemovable: this.isPropagated ? false : true,
+        removeHoverText: this.isPropagated ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.isPropagated ? null : this.cancel.bind( this )
       } ).insert();
     }
 

@@ -821,21 +821,21 @@ defineProperties: {
     }
 
     /// Alterna uso de ponto de destino para a parada
-    component.toggleFatePointUsage = function ( fateIcon ) {
+    component.toggleFatePointUsage = function ( fateIcon, isValidPlayer = m.GameMatch.current.isSimulation ) {
       // Identificadores
       var { attacker, defender, footer: { fateIcons } } = this,
           targetParity = [ 'odd', 'even' ].find( parity => fateIcons[ parity ] == fateIcon ),
-          targetPlayer = m.GameMatch.current.players[ targetParity ],
+          targetPlayer = isValidPlayer ? m.GameMatch.current.players[ targetParity ] : m.GamePlayer.current,
           attackerPlayer = ( attacker.deck ?? attacker.summoner.deck ).owner,
           targetBeing = targetPlayer == attackerPlayer ? attacker : defender,
           combatBreakTexts = m.languages.components.combatBreak(),
           hoverText = m.app.pixi.stage.children.find( child => child.name == 'combat-break-footer-hover-text' );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetPlayer instanceof m.GamePlayer );
-
       // Não executa função caso rodapé esteja desabilitado
       if( !this.footer.isEnabled ) return false;
+
+      // Não executa função caso ícone clicado seja diferente do da paridade do jogador do usuário
+      if( targetParity != targetPlayer?.parity ) return false;
 
       // Não executa função caso jogador alvo não possa usar pontos de destino
       if( !targetPlayer.fatePoints.current.get() && !targetBeing.content.stats.fatePoints ) return false;

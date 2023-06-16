@@ -30,14 +30,20 @@ defineProperties: {
     // Evento para se controlar o fluxo de uma partida
     this.current.addEventListener( 'control-flow-progress', sockets.controlFlowProgress );
 
-    // Evento para desbloquear o fluxo de uma partida, após sincronização de todos seus participantes
-    this.current.addEventListener( 'resume-flow', sockets.resumeFlow );
+    // Evento para avançar o fluxo de uma partida, após sincronização de todos seus participantes
+    this.current.addEventListener( 'progress-flow', sockets.progressFlow );
 
     // Evento para progressão de um ataque
     this.current.addEventListener( 'progress-attack', sockets.progressAttack );
 
-    // Evento para progressão de uma parada de ataque
+    // Evento para progressão de uma parada de combate
     this.current.addEventListener( 'progress-combat-break', sockets.progressCombatBreak );
+
+    // Evento para cancelamento de uma parada de combate
+    this.current.addEventListener( 'cancel-combat-break', sockets.progressCombatBreak );
+
+    // Evento para progressão da delonga de uma parada de combate
+    this.current.addEventListener( 'progress-overtime', sockets.progressOvertime );
 
     // Evento para progressão de uma parada de ataque livre
     this.current.addEventListener( 'progress-free-attack-break', sockets.progressFreeAttackBreak );
@@ -190,8 +196,8 @@ defineProperties: {
       setTimeout( sockets.controlFlowProgress.bind( sockets, config ), 500 );
   }
 
-  // Desbloqueia o fluxo da partida atual
-  sockets.resumeFlow = function () {
+  // Avança o fluxo de uma partida, após sincronização de todos seus participantes
+  sockets.progressFlow = function () {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
@@ -285,6 +291,73 @@ defineProperties: {
 
     // Desabilita seção alvo
     currentSection.isEnabled = false;
+
+    // Progride parada de combate
+    combatBreak.currentExecution.next();
+  }
+
+  /// Cancela uma parada de combate
+  sockets.cancelCombatBreak = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores
+    var { flowChain, data } = config,
+        { playerParity } = data,
+        combatBreakModal = m.app.pixi.stage.children.find( child => child.name == 'combat-break-modal' ),
+        attackAction = m.GameAction.currents[ 0 ];
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( flowChain && typeof flowChain == 'string' );
+      m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+      m.oAssert( attackAction instanceof m.ActionAttack );
+    }
+
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Notifica sobre decisão de cancelar o ataque
+    m.noticeBar.show( m.languages.notices.getMiscText( 'canceling-attack', {
+      player: m.GameMatch.current.players[ playerParity ]
+    } ) );
+
+    // Remove modal da parada de combate, quando já existente
+    combatBreakModal?.remove();
+
+    // Cancela ataque
+    attackAction.cancel();
+  }
+
+  /// Progride a delonga de uma parada de combate
+  sockets.progressOvertime = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores
+    var { flowChain, data } = config,
+        combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
+        { fateIcons } = combatBreak.footer,
+        overtimeBar = m.app.pixi.stage.children.find( child => child.name == 'combat-break-overtime-awaiting-static-bar' );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( flowChain && typeof flowChain == 'string' );
+
+    // Desconsidera comandos de cadeias de fluxo desatualizadas
+    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+
+    // Remove barra sobre espera na delonga, caso exista
+    overtimeBar?.remove();
+
+    // Itera por paridades
+    for( let parity of [ 'odd', 'even' ] ) {
+      // Identificadores
+      let isToUseFatePoint = Boolean( data[ parity ] ),
+          fateIcon = fateIcons[ parity ];
+
+      // Se aplicável, atualiza indicador de se jogador alvo deve ou não usar pontos de destino
+      if( isToUseFatePoint != fateIcon.isToUseFatePoint ) combatBreak.toggleFatePointUsage( fateIcon, true );
+    }
 
     // Progride parada de combate
     combatBreak.currentExecution.next();

@@ -105,10 +105,6 @@ defineProperties: {
 
       // Executa animação da ação
       await this.animate();
-
-      // Caso ação seja dedicada, desenvolve jogada aberta do controlador do fluxo
-      if( this.commitment.type == 'dedicated' )
-        m.GameMatch.current.flow.moves.find( move => move.source == this.committer && move.isOpen ).develop( this.commitment.degree );
     }
 
     /// Delega acionamento da ação para métodos próprios desta ação
@@ -118,7 +114,7 @@ defineProperties: {
     }
 
     /// Finaliza acionamento da ação
-    action.endCommit = function ( completeType ) {
+    action.endCommit = function ( completeType = 'finish' ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
@@ -127,6 +123,10 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( completeType && typeof completeType == 'string' );
+
+      // Caso ação seja dedicada, desenvolve jogada aberta do controlador do fluxo
+      if( this.commitment.type == 'dedicated' )
+        matchFlow.moves.find( move => move.source == this.committer && move.isOpen ).develop( this.commitment.degree );
 
       // Completa ação
       this.complete( completeType );
@@ -387,7 +387,7 @@ defineProperties: {
       }
 
       // Lança parada de combate
-      initiateCombatBreak: {
+      setCombatBreak: {
         // Identificadores
         var combatBreak = new m.CombatBreakElement( {
               attacker: committer,
@@ -398,20 +398,68 @@ defineProperties: {
             combatBreakModal = new m.InteractionModal( {
               name: 'combat-break',
               component: combatBreak,
-              action: () => progressCombatBreakExecution(),
+              action: progressCombatBreakExecution,
               isToKeepAfterAction: true,
               isValid: isAttackingPlayer
-            } ).replace();
+            } ).replace(),
+            { submitButton } = combatBreakModal.content.inputsSet;
+
+        // Sinaliza início da parada de combate
+        m.events.breakStart.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
 
         // Inicia execução da parada de combate, e aguarda sua resolução
         yield ( combatBreak.currentExecution = progressCombatBreak() ).next();
+
+        // Sinaliza fim da parada de combate
+        m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
+
+        // Mostra resultado final da parada de combate
+        displayFinalResult: {
+          // Identificadores
+          let bar = new m.StaticBar( {
+                name: 'combat-break-result',
+                text: m.languages.notices.getMiscText( 'combat-break-result' ),
+                isStageChild: true
+              } ),
+              buttonBitmap = submitButton.bitmap;
+
+          // Remove evento de progressão da parada de combate
+          submitButton.removeListener( 'click', progressCombatBreakExecution );
+
+          // Inseri barra indicando que estado atual é o resultado da parada de combate
+          bar.insert();
+
+          // Altera texto do botão de submissão
+          buttonBitmap.text = m.languages.snippets.getUserInterfaceAction( 'acknowledge' );
+
+          // Torna parada de combate válida
+          combatBreak.isValid = true;
+
+          // Altera cor do botão para indicar validade da parada de combate
+          submitButton.draw( m.data.colors.darkBlue );
+
+          // Centraliza novo texto do botão de submissão
+          buttonBitmap.position.set( submitButton.width * .5 - buttonBitmap.width * .5, submitButton.height * .5 - buttonBitmap.height * .5 );
+
+          // Recentraliza horizontalmente botão de submissão
+          submitButton.x = combatBreakModal.width * .5 - submitButton.width * .5;
+
+          // Adiciona ao botão de submissão evento para continuidade do ataque
+          submitButton.addListener( 'click', () => action.currentExecution?.next() );
+
+          // Aguarda certo tempo antes de prosseguir execução do ataque
+          yield setTimeout( () => action.currentExecution?.next(), 5000 );
+
+          // Remove barra sobre notificação do resultado da parada de combate
+          bar.remove();
+        }
 
         // Remove modal da parada de combate
         combatBreakModal.remove();
       }
 
-      // Aciona ação
-      return this.commit();
+      // Finaliza acionamento da ação
+      return this.endCommit();
 
       // Funções
 
@@ -421,11 +469,7 @@ defineProperties: {
         var players = Object.fromEntries( [ 'odd', 'even' ].map( parity => [ parity, m.GameMatch.current.players[ parity ] ] ) ),
             { attack, defense, attacker, defender, damages } = combatBreak,
             [ attackerManeuvers, defenderManeuvers ] = [ attacker.content.stats.effectivity.maneuvers, defender.content.stats.effectivity.maneuvers ],
-            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ],
-            { submitButton } = combatBreakModal.content.inputsSet;
-
-        // Sinaliza início da parada de combate
-        m.events.breakStart.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
+            [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ];
 
         // Condução da parada de combate
         combatBreakFlow: {
@@ -460,7 +504,7 @@ defineProperties: {
 
             // Captura e exibe barra alvo
             let bar = new m.StaticBar( {
-              name: 'combat-break',
+              name: 'combat-break-assignment',
               text: m.languages.notices.getChoiceText( barTextNames[ i ] + ( isToEnable ? '-player' : '-other' ), {
                 player: i % 2 ? opponent : attackingPlayer,
               } ),
@@ -526,13 +570,12 @@ defineProperties: {
         overtime: {
           // Identificadores
           let { fateIcons } = combatBreak.footer,
-              attackerParity = ( attacker.deck ?? attacker.summoner.deck ).owner.parity,
-              opponentParity = attackerParity == 'odd' ? 'even' : 'odd',
+              attackerParity = attackingPlayer.parity,
+              opponentParity = opponent.parity,
               embeddedFatePoints = {
                 attacker: attacker.content.stats.fatePoints ?? 0, defender: defender.content.stats.fatePoints ?? 0
               },
-              fateResult = 0,
-              bar;
+              fateResult = 0;
 
           // Encerra bloco caso nenhum dos jogadores possa usar pontos de destino
           if( Object.values( players ).every( player => !player.fatePoints.current.get() ) && Object.values( embeddedFatePoints ).every( value => !value ) )
@@ -551,21 +594,48 @@ defineProperties: {
               break overtime;
           }
 
-          // Indica que rodapé pode ser modificado no momento
-          combatBreak.footer.isEnabled = true;
+          // Atribuição dos pontos de destino
+          assignFatePoints: {
+            // Identificadores
+            let currentPlayer = m.GamePlayer.current,
+                playerBeing = !currentPlayer ? null : currentPlayer == attackingPlayer ? attacker : defender,
+                isWithFatePoints = Boolean( currentPlayer?.fatePoints.current.get() || playerBeing?.content.stats.fatePoints ),
+                bar;
 
-          // Revela e captura barra sobre atribuição de pontos de destino
-          yield bar = new m.StaticBar( {
-              name: 'combat-break',
-              text: m.languages.notices.getChoiceText( 'choose-fate-point-assignment' ),
-              isStageChild: true
-          } ).insert();
+            // Caso partida não seja uma simulação e usuário alvo não possa usar pontos de destino, indica ao servidor que ele já concluiu a delonga
+            if( !m.GameMatch.current.isSimulation && !isWithFatePoints )
+              m.sockets.current.emit( 'progress-overtime', {
+                matchName: m.GameMatch.current.name,
+                flowChain: m.GameMatch.current.flow.toChain()
+              } )
 
-          // Indica que rodapé não pode mais ser modificado no momento
-          combatBreak.footer.isEnabled = false;
+            // Do contrário
+            else {
+              // Valida parada de combate
+              combatBreak.isValid = true;
 
-          // Remove barra sobre atribuição de pontos de destino
-          bar.remove();
+              // Atualiza cor do botão de submissão para indicar validade da parada de combate
+              submitButton.draw( m.data.colors.darkBlue );
+            }
+
+            // Indica que rodapé pode ser modificado no momento
+            combatBreak.footer.isEnabled = true;
+
+            // Inseri e captura barra sobre atribuição de pontos de destino
+            yield bar = new m.StaticBar( {
+                name: 'combat-break-overtime',
+                text: m.languages.notices.getChoiceText(
+                  !currentPlayer ? 'players-choosing-assign-fate-point' : !isWithFatePoints ? 'opponent-choosing-assign-fate-point' : 'choose-assign-fate-point'
+                ),
+                isStageChild: true
+            } ).insert();
+
+            // Indica que rodapé não pode mais ser modificado no momento
+            combatBreak.footer.isEnabled = false;
+
+            // Remove barra sobre atribuição de pontos de destino
+            bar.remove();
+          }
 
           // Para o uso do ponto de destino pelo atacante
           attakerFatePoint: {
@@ -634,9 +704,6 @@ defineProperties: {
         // Adiciona evento para aplicar dano do ataque após conclusão de sua ação
         m.events.actionChangeEnd.finish.add( action, applyDamage, { once: true } );
 
-        // Sinaliza fim da parada de combate
-        m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
-
         // Prossegue com execução da ação
         return action.currentExecution.next();
 
@@ -659,23 +726,70 @@ defineProperties: {
         if( !combatBreak.isValid ) return false;
 
         // Identificadores
-        var currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ),
-            { assignedPoints } = currentSection.body;
+        var currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ) ?? combatBreak.footer;
 
-        // Caso partida não seja uma simulação, propaga progressão da parada de combate
-        if( !m.GameMatch.current.isSimulation )
+        // Invalida parada de combate
+        combatBreak.isValid = false;
+
+        // Atualiza cor do botão de submissão para indicar que parada de combate não é mais válida
+        submitButton.draw( m.data.colors.darkFadedBlue );
+
+        // Caso partida seja uma simulação, prossegue execução da parada de combate
+        if( m.GameMatch.current.isSimulation ) return combatBreak.currentExecution.next();
+
+        // Delega continuidade da operação em função de se seção atual é uma do corpo ou do rodapé da parada de combate
+        return currentSection == combatBreak.footer ? progressFooter() : progressBody();
+
+        // Funções
+
+        /// Progride uma seção no corpo da parada de combate
+        function progressBody() {
+          // Identificadores
+          var { assignedPoints } = currentSection.body;
+
+          // Propaga progressão da parada de combate
           m.sockets.current.emit( 'progress-combat-break', {
             matchName: m.GameMatch.current.name,
             flowChain: m.GameMatch.current.flow.toChain(),
             data: { assignedPoints: Number( assignedPoints.text ) }
           } );
 
-        // Prossegue execução da parada de combate
-        combatBreak.currentExecution.next();
+          // Prossegue execução da parada de combate
+          combatBreak.currentExecution.next();
+        }
+
+        /// Progride seção do rodapé da parada de combate
+        function progressFooter() {
+          // Identificadores
+          var playerParity = m.GamePlayer.current.parity,
+              targetIcon = currentSection.fateIcons[ playerParity ];
+
+          // Propaga progressão da delonga da parada de combate
+          m.sockets.current.emit( 'progress-overtime', {
+            matchName: m.GameMatch.current.name,
+            flowChain: m.GameMatch.current.flow.toChain(),
+            data: { [ playerParity ]: targetIcon.isToUseFatePoint }
+          } );
+
+          // Gera uma barra avisando sobre espera da decisão de outro jogador
+          new m.StaticBar( {
+            name: 'combat-break-overtime-awaiting',
+            text: m.languages.notices.getChoiceText( 'opponent-choosing-assign-fate-point' ),
+            isStageChild: true
+          } ).insert();
+        }
       }
 
       /// Para cancelar parada de combate
       function cancelCombatBreak() {
+        // Caso partida não seja uma simulação, propaga cancelamento do ataque para outros sockets
+        if( !m.GameMatch.current.isSimulation )
+          m.sockets.current.emit( 'cancel-combat-break', {
+            matchName: m.GameMatch.current.name,
+            flowChain: m.GameMatch.current.flow.toChain(),
+            data: { playerParity: m.GamePlayer.current.parity }
+          } );
+
         // Remove modal da parada de combate
         combatBreakModal.remove();
 

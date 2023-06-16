@@ -377,8 +377,12 @@ import * as m from '../../../../modules.js';
         return 'Assign the combat break\'s defense modifiers.';
       case 'choose-defense-modifiers-points-other':
         return `${ m.languages.keywords.getParity( config.player.parity ) } is assigning the combat break\'s defense modifiers.`;
-      case 'choose-fate-point-assignment':
+      case 'choose-assign-fate-point':
         return 'Choose whether you want to assign 1 fate point to the combat break.';
+      case 'opponent-choosing-assign-fate-point':
+        return 'The opponent is choosing whether they want to assign 1 fate point to the combat break.';
+      case 'players-choosing-assign-fate-point':
+        return 'The players are choosing whether they want to assign 1 fate point to the combat break.';
       case 'choosing-attack-target': {
         // Identificadores
         let { player } = config;
@@ -392,6 +396,13 @@ import * as m from '../../../../modules.js';
 
         // Retorna texto para a modal
         return `${ m.languages.keywords.getParity( player.parity ) } is choosing a defense for the attack.`;
+      }
+      case 'canceling-attack': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.player.parity );
+
+        // Retorno do texto
+        return `${ player } choose to cancel the attack.`;
       }
       case 'choosing-free-attack': {
         // Identificadores
@@ -681,6 +692,8 @@ import * as m from '../../../../modules.js';
         return 'There is no row selected for this operation.';
       case 'ongoing-animation':
         return 'Animation in progress.';
+      case 'combat-break-result':
+        return 'This is the result of the combat break.';
       default:
         return m.languages.defaultFallback;
     }
