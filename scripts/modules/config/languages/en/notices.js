@@ -385,56 +385,68 @@ import * as m from '../../../../modules.js';
         return 'The players are choosing whether they want to assign 1 fate point to the combat break.';
       case 'choosing-attack-target': {
         // Identificadores
-        let { player } = config;
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            committer = config.action.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `${ m.languages.keywords.getParity( player.parity ) } is choosing a target for the attack.`;
+        return `${ player } is choosing a target for the attack of ${ committer }.`;
       }
       case 'choosing-attack-defense': {
         // Identificadores
-        let { player } = config;
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            committer = config.action.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `${ m.languages.keywords.getParity( player.parity ) } is choosing a defense for the attack.`;
+        return `${ player } is choosing a defense for the attack of ${ committer }.`;
       }
-      case 'canceling-attack': {
+      case 'canceling-action': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity );
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committer = config.action.committer.content.designation.full;
 
         // Retorno do texto
-        return `${ player } choose to cancel the attack.`;
+        return `${ player } canceled the "${ actionName }" action of ${ committer }.`;
       }
       case 'choosing-free-attack': {
         // Identificadores
-        let { player, committer, defender } = config;
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            [ committer, defender ] = [ config.committer.content.designation.full, config.defender?.content.designation.full ];
 
         // Retorna texto para a modal
-        return `${ m.languages.keywords.getParity( player.parity ) } is considering making a free attack ` +
-               `with ${ committer.content.designation.full }${ defender ? ' against ' + defender.content.designation.full : '' }.`;
+        return `${ player } is considering making a free attack with ${ committer }${ defender ? ' against ' + defender : '' }.`;
       }
       case 'free-attack-choice': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ),
-            decision = config.isToAttack ? 'to attack' : 'to not attack';
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            decision = config.isToAttack ? 'to attack' : 'not to attack';
 
         // Retorno do texto
-        return `${ player } choose ${ decision }.`;
+        return `${ player } chose ${ decision }.`;
+      }
+      case 'choosing-free-attack-maneuver': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            [ committer ] = [ config.committer.content.designation.full ];
+
+        // Retorna texto para a modal
+        return `${ player } is choosing a maneuver for the free attack of ${ committer }.`;
       }
       case 'fate-break-choice': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ),
-            decision = config.isToUse ? 'to use' : 'to not use';
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            decision = config.isToUse ? 'to use' : 'not to use';
 
         // Retorno do texto
-        return `${ player } choose ${ decision } 1 fate point.`;
+        return `${ player } chose ${ decision } 1 fate point.`;
       }
       case 'fate-break-contestation-choice': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ),
-            decision = config.isToUse ? 'to contest' : 'to not contest';
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            decision = config.isToUse ? 'to contest' : 'not to contest';
 
         // Retorno do texto
-        return `${ player } choose ${ decision } the fate point.`;
+        return `${ player } chose ${ decision } the fate point.`;
       }
       default:
         return m.languages.defaultFallback;
@@ -690,8 +702,6 @@ import * as m from '../../../../modules.js';
       }
       case 'deck-viewing-no-selected-row':
         return 'There is no row selected for this operation.';
-      case 'ongoing-animation':
-        return 'Animation in progress.';
       case 'combat-break-result':
         return 'This is the result of the combat break.';
       default:

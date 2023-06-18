@@ -104,7 +104,7 @@ export const StaticBar = function ( config = {} ) {
     bitmap.position.set( paddingX, this.height * .5 - bitmap.height * .5 );
 
     /// Do botão de remoção, se existente
-    removeButton?.position.set( bitmap.x + bitmap.width + componentsMargin, this.height * .5 - removeButton.height * .5 );
+    removeButton?.position.set( bitmap.x + bitmap.width + componentsMargin, paddingY );
 
     /// Da barra
     this.position.set( m.app.pixi.screen.width * .5 - this.width * .5, positionY + 4 );
@@ -156,8 +156,11 @@ defineProperties: {
 
     /// Remove barra
     component.remove = function () {
+      // Apenas executa função se barra não foi destruída
+      if( this._destroyed ) return false;
+
       // Não executa função caso barra não esteja inserida
-      if( !this.parent ) return;
+      if( !this.parent ) return false;
 
       // Identificadores
       var wasVisible = this.visible,

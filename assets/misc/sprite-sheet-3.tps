@@ -194,9 +194,13 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-adept-sorcerer.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-disciple-sorcerer.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-elite-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-elite-crossbowman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-elite-maceman.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-master-sorcerer.png</key>
+            <key type="filename">../images/source/cards/goblins/goblin-novice-sorcerer.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-regular-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-regular-crossbowman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-regular-maceman.png</key>
@@ -289,113 +293,111 @@
             <struct type="SpriteSheet">
                 <key>files</key>
                 <array>
-                    <filename>../images/source/cards/dwarves/dwarf-elite-axeman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-elite-maceman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-elite-swordsman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-regular-axeman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-regular-maceman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-regular-swordsman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-rookie-axeman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-rookie-maceman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-rookie-swordsman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-veteran-axeman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-veteran-maceman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-veteran-swordsman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-elite-axeman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-regular-axeman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-rookie-axeman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-veteran-axeman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-elite-maceman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-regular-maceman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-rookie-maceman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-veteran-maceman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-elite-slingman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-regular-slingman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-rookie-slingman.png</filename>
-                    <filename>../images/source/cards/ogres/ogre-veteran-slingman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-elite-spearman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-regular-spearman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-rookie-spearman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-adept-sorcerer.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-disciple-sorcerer.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-elite-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-elite-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-elite-maceman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-master-sorcerer.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-novice-sorcerer.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-regular-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-regular-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-regular-maceman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-rookie-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-veteran-crossbowman.png</filename>
+                    <filename>../images/source/cards/goblins/goblin-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/commander-gamomba.png</filename>
                     <filename>../images/source/cards/ogres/ogre-adept-wizard.png</filename>
                     <filename>../images/source/cards/ogres/ogre-disciple-wizard.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-elite-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-elite-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-elite-slingman.png</filename>
                     <filename>../images/source/cards/ogres/ogre-master-wizard.png</filename>
                     <filename>../images/source/cards/ogres/ogre-novice-wizard.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-elite-crossbowman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-regular-crossbowman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-rookie-crossbowman.png</filename>
-                    <filename>../images/source/cards/dwarves/dwarf-veteran-crossbowman.png</filename>
-                    <filename>../images/source/cards/dwarves/commander-the-magnate.png</filename>
-                    <filename>../images/source/cards/ogres/commander-gamomba.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-regular-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-regular-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-regular-slingman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/ogres/ogre-veteran-slingman.png</filename>
+                    <filename>../images/source/cards/orcs/commander-ixohch.png</filename>
+                    <filename>../images/source/cards/orcs/orc-adept-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-adept-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-disciple-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-disciple-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-elite-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-master-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-master-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-novice-sorcerer.png</filename>
+                    <filename>../images/source/cards/orcs/orc-novice-warlock.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-regular-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-rookie-spearman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-bowman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/orcs/orc-veteran-spearman.png</filename>
                 </array>
             </struct>
             <key>4</key>
             <struct type="SpriteSheet">
                 <key>files</key>
                 <array>
-                    <filename>../images/source/cards/orcs/orc-elite-maceman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-regular-maceman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-rookie-maceman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-veteran-maceman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-elite-axeman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-regular-axeman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-rookie-axeman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-veteran-axeman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-elite-spearman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-regular-spearman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-rookie-spearman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-veteran-spearman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-elite-bowman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-regular-bowman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-rookie-bowman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-veteran-bowman.png</filename>
-                    <filename>../images/source/cards/orcs/orc-adept-sorcerer.png</filename>
-                    <filename>../images/source/cards/orcs/orc-disciple-sorcerer.png</filename>
-                    <filename>../images/source/cards/orcs/orc-master-sorcerer.png</filename>
-                    <filename>../images/source/cards/orcs/orc-novice-sorcerer.png</filename>
-                    <filename>../images/source/cards/orcs/orc-adept-warlock.png</filename>
-                    <filename>../images/source/cards/orcs/orc-disciple-warlock.png</filename>
-                    <filename>../images/source/cards/orcs/orc-master-warlock.png</filename>
-                    <filename>../images/source/cards/orcs/orc-novice-warlock.png</filename>
-                    <filename>../images/source/cards/orcs/commander-ixohch.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-elite-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-regular-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-rookie-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-veteran-crossbowman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-elite-axeman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-elite-maceman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-regular-axeman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-regular-maceman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-rookie-axeman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-rookie-maceman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-veteran-axeman.png</filename>
-                    <filename>../images/source/cards/goblins/goblin-veteran-maceman.png</filename>
-                </array>
-            </struct>
-            <key>5</key>
-            <struct type="SpriteSheet">
-                <key>files</key>
-                <array>
-                    <filename>../images/source/cards/humans/human-elite-maceman.png</filename>
-                    <filename>../images/source/cards/humans/human-regular-maceman.png</filename>
-                    <filename>../images/source/cards/humans/human-rookie-maceman.png</filename>
-                    <filename>../images/source/cards/humans/human-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/commander-the-magnate.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-crossbowman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-elite-swordsman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-crossbowman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-regular-swordsman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-crossbowman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-rookie-swordsman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-crossbowman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-maceman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/dwarves/dwarf-veteran-swordsman.png</filename>
                     <filename>../images/source/cards/humans/human-elite-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-elite-swordsman.png</filename>
                     <filename>../images/source/cards/humans/human-regular-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-regular-swordsman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-maceman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-swordsman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-axeman.png</filename>
-                    <filename>../images/source/cards/humans/human-veteran-swordsman.png</filename>
-                    <filename>../images/source/cards/humans/human-elite-spearman.png</filename>
-                    <filename>../images/source/cards/humans/human-regular-spearman.png</filename>
-                    <filename>../images/source/cards/humans/human-rookie-spearman.png</filename>
-                    <filename>../images/source/cards/humans/human-veteran-spearman.png</filename>
-                    <filename>../images/source/cards/humans/human-elite-slingman.png</filename>
-                    <filename>../images/source/cards/humans/human-regular-slingman.png</filename>
-                    <filename>../images/source/cards/humans/human-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-slingman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-swordsman.png</filename>
                 </array>
             </struct>
         </map>
@@ -408,6 +410,7 @@
             <string>try-pro-features</string>
             <string>enable-multipack</string>
             <string>large-max-texture-size</string>
+            <string>pixijs-multipack-2023-05-25</string>
         </array>
         <key>commonDivisorX</key>
         <uint>1</uint>

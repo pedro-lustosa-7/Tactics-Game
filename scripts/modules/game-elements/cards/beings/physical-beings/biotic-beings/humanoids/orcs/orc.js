@@ -134,9 +134,9 @@ defineProperties: {
     // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
     if( damagePoints < 10 ) return;
 
-    // Caso modais estejam na tela, aguarda suas conclusões antes de prosseguir execução da função
-    while( m.GameModal.current )
-      yield m.events.modalChangeEnd.any.add( m.GameModal.current, () => orc.ragingSurgeExecution.next(), { context: this, once: true } );
+    // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+    while( m.GameMatch.getActiveBreaks().length )
+      yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution.next() ), { once: true } );
 
     // Preparo e atribuição dos marcadores de condições
     setupMarkers: {
@@ -169,7 +169,7 @@ defineProperties: {
 
       // Programa parada de destino para determinar condição a ser aplicada ou atualizada
       let targetCondition = yield m.GameMatch.programFateBreak( player, {
-        name: 'raging-surge',
+        name: `raging-surge-fata-break-${ orc.getMatchId() }`,
         playerBeing: damager,
         opponentBeing: orc,
         isContestable: true,
@@ -189,7 +189,7 @@ defineProperties: {
 
       // Programa ataque livre, quando aplicável
       return m.ActionAttack.programFreeAttack( orc, {
-        name: 'free-attack-by-raging-surge-trait',
+        name: `raging-surge-free-attack-${ orc.getMatchId() }`,
         finishAction: () => orc.ragingSurgeExecution = null,
         confirmModalArguments: confirmModalArguments
       } );

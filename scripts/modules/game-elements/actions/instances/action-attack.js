@@ -181,10 +181,15 @@ defineProperties: {
 
           // Caso partida não seja uma simulação e ação seja oriunda de um ataque livre, propaga escolha do alvo
           if( !m.GameMatch.current.isSimulation && this.isPropagated )
-            m.sockets.current.emit( 'progress-attack', {
+            m.sockets.current.emit( 'progress-action', {
               matchName: m.GameMatch.current.name,
-              flowChain: m.GameMatch.current.flow.toChain(),
-              data: { defenderId: defender.getMatchId() }
+              data: {
+                actionName: this.name,
+                actionCommitterId: this.committer.getMatchId(),
+                actionIndex: m.GameAction.currents.indexOf( this ),
+                value: defender.getMatchId(),
+                isMatchId: true
+              }
             } );
         }
 
@@ -192,7 +197,11 @@ defineProperties: {
         else {
           // Gera e inseri na tela barra sobre seleção do alvo
           let bar = new m.StaticBar( {
-            text: m.languages.notices.getChoiceText( 'choosing-attack-target', { player: attackingPlayer } )
+            name: this.name + '-notice-static-bar',
+            text: m.languages.notices.getChoiceText( 'choosing-attack-target', {
+              playerParity: attackingPlayer.parity,
+              action: this
+            } )
           } ).insert();
 
           // Aguarda seleção do alvo antes de prosseguir execução da função
@@ -226,6 +235,9 @@ defineProperties: {
 
       // Verificação de possibilidade de ataque livre
       checkFreeAttack: {
+        // Não executa bloco caso um ataque livre já esteja em andamento
+        if( ActionAttack.freeAttackExecution ) break checkFreeAttack;
+
         // Define função para capturar ataques válidos
         let getValidAttacks = ( function () {
           // Identificadores
@@ -263,7 +275,7 @@ defineProperties: {
 
         // Programa execução do ataque livre, e aguarda seu término
         yield ActionAttack.programFreeAttack( defender, {
-          name: 'free-attack-by-melee-range',
+          name: `melee-range-free-attack-${ defender.getMatchId() }`,
           defender: committer,
           getValidAttacks: getValidAttacks,
           finishAction: () => action.currentExecution?.next(),
@@ -273,9 +285,9 @@ defineProperties: {
         // Remove evento para cancelamento circunstancial de parada de destino
         m.events.breakStart.fate.remove( m.GameMatch.current, validateFateBreakStart );
 
-        // Aguarda resolução de todas as modais geradas por ataque livre antes de prosseguir com ataque original
-        while( m.GameModal.current )
-          yield m.events.modalChangeEnd.any.add( m.GameModal.current, () => action.currentExecution?.next(), { context: this, once: true } );
+        // Antes de prosseguir com ataque original, aguarda resolução de todas as eventuais paradas geradas por ataque livre
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => action.currentExecution?.next(), 0 ), { once: true } );
 
         // Caso ação tenha sido impedida por falta de pontos de ataque, encerra sua execução
         if( preventAttackOnLackOfPoints() ) return;
@@ -354,10 +366,14 @@ defineProperties: {
                 action: function () {
                   // Caso partida não seja uma simulação, propaga escolha da defesa
                   if( !m.GameMatch.current.isSimulation )
-                    m.sockets.current.emit( 'progress-attack', {
+                    m.sockets.current.emit( 'progress-action', {
                       matchName: m.GameMatch.current.name,
-                      flowChain: m.GameMatch.current.flow.toChain(),
-                      data: { defenseIndex: index }
+                      data: {
+                        actionName: action.name,
+                        actionCommitterId: action.committer.getMatchId(),
+                        actionIndex: m.GameAction.currents.indexOf( action ),
+                        value: index
+                      }
                     } );
 
                   // Progride execução do ataque
@@ -375,7 +391,11 @@ defineProperties: {
         else {
           // Gera e inseri na tela barra sobre seleção da defesa
           let bar = new m.StaticBar( {
-            text: m.languages.notices.getChoiceText( 'choosing-attack-defense', { player: opponent } )
+            name: this.name + '-notice-static-bar',
+            text: m.languages.notices.getChoiceText( 'choosing-attack-defense', {
+              playerParity: opponent.parity,
+              action: this
+            } )
           } ).insert();
 
           // Captura defesa escolhida para o ataque
@@ -390,6 +410,7 @@ defineProperties: {
       setCombatBreak: {
         // Identificadores
         var combatBreak = new m.CombatBreakElement( {
+              name: `${ committer.getMatchId() }-${ attack.maneuver.name }-${ defender.getMatchId() }-${defense?.maneuver.name ?? ''}-${this.commitment.type}`,
               attacker: committer,
               defender: defender,
               attack: attack,
@@ -409,9 +430,6 @@ defineProperties: {
 
         // Inicia execução da parada de combate, e aguarda sua resolução
         yield ( combatBreak.currentExecution = progressCombatBreak() ).next();
-
-        // Sinaliza fim da parada de combate
-        m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
 
         // Mostra resultado final da parada de combate
         displayFinalResult: {
@@ -454,8 +472,11 @@ defineProperties: {
           bar.remove();
         }
 
-        // Remove modal da parada de combate
-        combatBreakModal.remove();
+        // Remove parada de combate
+        combatBreak.remove();
+
+        // Sinaliza fim da parada de combate
+        m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
       }
 
       // Finaliza acionamento da ação
@@ -574,8 +595,7 @@ defineProperties: {
               opponentParity = opponent.parity,
               embeddedFatePoints = {
                 attacker: attacker.content.stats.fatePoints ?? 0, defender: defender.content.stats.fatePoints ?? 0
-              },
-              fateResult = 0;
+              };
 
           // Encerra bloco caso nenhum dos jogadores possa usar pontos de destino
           if( Object.values( players ).every( player => !player.fatePoints.current.get() ) && Object.values( embeddedFatePoints ).every( value => !value ) )
@@ -604,9 +624,9 @@ defineProperties: {
 
             // Caso partida não seja uma simulação e usuário alvo não possa usar pontos de destino, indica ao servidor que ele já concluiu a delonga
             if( !m.GameMatch.current.isSimulation && !isWithFatePoints )
-              m.sockets.current.emit( 'progress-overtime', {
+              m.sockets.current.emit( 'progress-combat-break-overtime', {
                 matchName: m.GameMatch.current.name,
-                flowChain: m.GameMatch.current.flow.toChain()
+                data: { combatBreakName: combatBreak.name }
               } )
 
             // Do contrário
@@ -644,9 +664,6 @@ defineProperties: {
 
             // Remove 1 ponto de destino do jogador do atacante, ou do atacante
             embeddedFatePoints.attacker ? attacker.content.stats.fatePoints-- : players[ attackerParity ].fatePoints.decrease( 1 );
-
-            // Incrementa resultado da parada de destino
-            fateResult++;
           }
 
           // Para o uso do ponto de destino pelo oponente
@@ -656,48 +673,6 @@ defineProperties: {
 
             // Remove 1 ponto de destino do oponente do atacante, ou do defensor
             embeddedFatePoints.defender ? defender.content.stats.fatePoints-- : players[ opponentParity ].fatePoints.decrease( 1 );
-
-            // Decrementa resultado da parada de destino
-            fateResult--;
-          }
-
-          // Operações resultantes da parada de destino
-          fateResult: {
-            // Encerra bloco caso resultado da parada de destino tenha sido neutro
-            if( !fateResult ) break fateResult;
-
-            // Para caso atacante seja um espírito e manobra seja 'Arrebatar'
-            if( attacker instanceof m.Spirit && attack.maneuver instanceof m.ManeuverRapture ) {
-              // Caso oponente tenha gasto pontos de destino, zera dano de éter a ser infligido
-              if( fateResult < 0 ) damages.find( damage => damage instanceof m.DamageEther ).totalPoints = 0;
-
-              // Encerra bloco
-              break fateResult;
-            }
-
-            // Para caso jogador do atacante tenha gasto pontos de destino
-            if( fateResult > 0 ) {
-              // Itera por danos
-              for( let damage of damages ) {
-                // Dobra dano a ser infligido
-                damage.totalPoints *= 2;
-
-                // Indica que dano a ser infligido é um crítico
-                damage.isCritical = true;
-              }
-            }
-
-            // Para caso oponente tenha gasto pontos de destino
-            else {
-              // Itera por danos
-              for( let damage of damages ) {
-                // Reduz pela metade dano a ser infligido
-                damage.totalPoints = Math.round( damage.totalPoints * .5 );
-
-                // Indica que dano a ser infligido é uma escoriação
-                damage.isGraze = true;
-              }
-            }
           }
         }
 
@@ -748,10 +723,12 @@ defineProperties: {
           var { assignedPoints } = currentSection.body;
 
           // Propaga progressão da parada de combate
-          m.sockets.current.emit( 'progress-combat-break', {
+          m.sockets.current.emit( 'progress-combat-break-body', {
             matchName: m.GameMatch.current.name,
-            flowChain: m.GameMatch.current.flow.toChain(),
-            data: { assignedPoints: Number( assignedPoints.text ) }
+            data: {
+              combatBreakName: combatBreak.name,
+              assignedPoints: Number( assignedPoints.text )
+            }
           } );
 
           // Prossegue execução da parada de combate
@@ -765,11 +742,16 @@ defineProperties: {
               targetIcon = currentSection.fateIcons[ playerParity ];
 
           // Propaga progressão da delonga da parada de combate
-          m.sockets.current.emit( 'progress-overtime', {
+          m.sockets.current.emit( 'progress-combat-break-overtime', {
             matchName: m.GameMatch.current.name,
-            flowChain: m.GameMatch.current.flow.toChain(),
-            data: { [ playerParity ]: targetIcon.isToUseFatePoint }
+            data: {
+              combatBreakName: combatBreak.name,
+              [ playerParity ]: targetIcon.isToUseFatePoint
+            }
           } );
+
+          // Indica que rodapé não pode mais ser modificado no momento
+          combatBreak.footer.isEnabled = false;
 
           // Gera uma barra avisando sobre espera da decisão de outro jogador
           new m.StaticBar( {
@@ -786,12 +768,15 @@ defineProperties: {
         if( !m.GameMatch.current.isSimulation )
           m.sockets.current.emit( 'cancel-combat-break', {
             matchName: m.GameMatch.current.name,
-            flowChain: m.GameMatch.current.flow.toChain(),
-            data: { playerParity: m.GamePlayer.current.parity }
+            data: {
+              combatBreakName: combatBreak.name,
+              playerParity: m.GamePlayer.current.parity,
+              actionIndex: m.GameAction.currents.indexOf( this )
+            }
           } );
 
-        // Remove modal da parada de combate
-        combatBreakModal.remove();
+        // Remove parada de combate
+        combatBreak.remove();
 
         // Cancela ação
         return this.cancel();
@@ -955,7 +940,7 @@ defineProperties: {
   // Executa eventual ataque livre
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
-    var { name = '', defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config,
+    var { name, defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config,
         freeAttackComponent;
 
     // Validação
@@ -965,7 +950,7 @@ defineProperties: {
       m.oAssert( Object.keys( config ).every( key => [
         'name', 'defender', 'getValidAttacks', 'finishAction', 'confirmModalArguments'
       ].includes( key ) ) );
-      m.oAssert( typeof name == 'string' );
+      m.oAssert( name && typeof name == 'string' );
       m.oAssert( !defender || defender instanceof m.Being );
       m.oAssert( [ getValidAttacks, finishAction ].every( value => typeof value == 'function' ) );
       m.oAssert( Array.isArray( confirmModalArguments ) );
@@ -1021,19 +1006,23 @@ defineProperties: {
 
     // Para caso usuário seja o a desferir ataque livre
     if( isAttackingPlayer ) {
-      // Gera modal para decisão sobre desferimento ou não do ataque livre
+      // Gera componente para decisão sobre desferimento ou não do ataque livre
       freeAttackComponent = new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( ...confirmModalArguments ),
-        acceptAction: () => progressExecution( true, 'isToProgress' ),
-        declineAction: () => progressExecution( false, 'isToProgress' )
+        acceptAction: () => progressExecution( true ),
+        declineAction: () => progressExecution( false )
       } ).insert();
     }
 
     // Do contrário
     else {
-      // Gera modal avisando decisão sobre o ataque livre
+      // Gera componente avisando decisão sobre o ataque livre
       freeAttackComponent = new m.StaticBar( {
-        text: m.languages.notices.getChoiceText( 'choosing-free-attack', { player: attackingPlayer, committer: committer, defender: defender } )
+        text: m.languages.notices.getChoiceText( 'choosing-free-attack', {
+          playerParity: attackingPlayer.parity,
+          committer: committer,
+          defender: defender
+        } )
       } ).insert();
     }
 
@@ -1043,18 +1032,22 @@ defineProperties: {
     // Caso usuário não seja o jogador responsável pela decisão, informa-o sobre essa decisão
     if( !isAttackingPlayer )
       m.noticeBar.show(
-        m.languages.notices.getChoiceText( 'free-attack-choice', { player: attackingPlayer, isToAttack: isToMakeFreeAttack } ),
+        m.languages.notices.getChoiceText( 'free-attack-choice', { playerParity: attackingPlayer.parity, isToAttack: isToMakeFreeAttack } ),
         isOpponent && !isToMakeFreeAttack ? 'green' : 'red'
       );
 
     // Caso acionante tenha optado por não desferir ataque livre, encerra função
     if( !isToMakeFreeAttack ) return finishAttack();
 
+    // Remove da tela componente sobre o ataque livre
+    freeAttackComponent.remove();
+
     // Caso haja apenas 1 manobra válida para desferir o ataque livre, registra-a em si
     if( validAttacks.length == 1 ) committerAttack.attack = validAttacks[ 0 ]
+
     // Do contrário
     else {
-      // Caso usuário seja o a desferir o ataque livre, gera e inseri modal de escolha da manobra do ataque
+      // Caso usuário seja o a desferir o ataque livre, gera e inseri componente de escolha da manobra do ataque
       if( isAttackingPlayer )
         freeAttackComponent = new m.SelectModal( {
           text: m.languages.notices.getModalText( 'select-maneuver-for-free-attack' ),
@@ -1063,16 +1056,25 @@ defineProperties: {
               text: m.languages.keywords.getManeuver( attack.maneuver.name ) + ' (' + (
                 attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
               ) + attack.maneuverSource.currentPoints + 'P)',
-              action: () => progressExecution( index, 'attackIndex' )
+              action: () => progressExecution( index )
             }
           } )
         } ).replace();
+
+      // Do contrário, notifica a usuário sobre escolha de uma manobra para o ataque livre
+      else
+        freeAttackComponent = new m.StaticBar( {
+          text: m.languages.notices.getChoiceText( 'choosing-free-attack-maneuver', {
+            playerParity: attackingPlayer.parity,
+            committer: committer
+          } ),
+        } ).insert();
 
       // Captura do ataque escolhido
       committerAttack.attack = validAttacks[ yield ];
     }
 
-    // Remove da tela modal sobre o ataque livre
+    // Remove da tela componente sobre o ataque livre
     freeAttackComponent.remove();
 
     // Adiciona eventos para executar função de conclusão do ataque após seu fim
@@ -1085,13 +1087,15 @@ defineProperties: {
     // Funções
 
     /// Progride parada de ataque livre
-    function progressExecution( value, dataKey ) {
+    function progressExecution( value ) {
       // Caso partida não seja uma simulação, propaga progressão da parada do ataque livre
       if( !m.GameMatch.current.isSimulation )
         m.sockets.current.emit( 'progress-free-attack-break', {
           matchName: m.GameMatch.current.name,
-          flowChain: m.GameMatch.current.flow.toChain(),
-          data: { [ dataKey ]: value }
+          data: {
+            freeAttackName: ActionAttack.freeAttackExecution.name,
+            value: value
+          }
         } );
 
       // Prossegue execução da função principal
@@ -1103,7 +1107,7 @@ defineProperties: {
       // Nulifica iterador do ataque
       ActionAttack.freeAttackExecution = null;
 
-      // Quando existente, remove da tela modal sobre o ataque livre
+      // Quando existente, remove da tela componente sobre o ataque livre
       freeAttackComponent?.remove();
 
       // Sinaliza fim da parada de ataque livre

@@ -266,7 +266,7 @@ defineProperties: {
 
         // Programa parada de destino para decidir se ações do ente serão impedidas
         return m.GameMatch.programFateBreak( player, {
-          name: 'prevent-actions-on-damage',
+          name: `prevent-actions-fate-break-${ this.getMatchId() }`,
           playerBeing: this,
           opponentBeing: damager,
           isContestable: true,

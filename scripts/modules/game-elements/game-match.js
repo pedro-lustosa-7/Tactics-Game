@@ -702,7 +702,7 @@ defineProperties: {
       } ).insert();
 
       // Indica que socket está preparado para avançar no fluxo da partida
-      m.sockets.current.emit( 'progress-flow', { matchName: match.name, flowChain: this.toChain() } );
+      m.sockets.current.emit( 'progress-flow', { matchName: match.name } );
     }
 
     /// Avança fluxo, em alguns casos após certo intervalo
@@ -746,7 +746,11 @@ defineProperties: {
         this.suspend();
 
         // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: 'suspend' } );
+        if( !match.isSimulation )
+          m.sockets.current.emit( 'control-flow-progress', {
+            matchName: match.name,
+            data: { flowChain: flowChain, method: 'suspend' }
+          } );
       }
 
       // Funções
@@ -760,7 +764,11 @@ defineProperties: {
         if( !this.progress() ) return;
 
         // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: 'progress' } );
+        if( !match.isSimulation )
+          m.sockets.current.emit( 'control-flow-progress', {
+            matchName: match.name,
+            data: { flowChain: flowChain, method: 'progress' }
+          } );
       }
     }
 
@@ -775,6 +783,9 @@ defineProperties: {
       // Não executa função caso ainda haja ações no arranjo de ações a serem executadas ou progredidas
       for( let key of [ 'executionQueue', 'progressQueue' ] )
         if( m.GameAction[ key ].length ) return false;
+
+      // Não executa função caso haja paradas em andamento
+      if( GameMatch.getActiveBreaks().length ) return false;
 
       // Identificadores
       var parityTimer = m.GameScreen.current.timers[ this.parity.parity ],
@@ -853,6 +864,9 @@ defineProperties: {
       // Não executa função caso usuário não seja o controlador do fluxo
       if( m.GamePlayer.current != GameMatch.current.players.get( 'flow-controller' ) ) return;
 
+      // Não executa função caso haja uma parada em andamento
+      if( GameMatch.getActiveBreaks().length ) return;
+
       // Não executa função caso haja uma barra estática sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.endsWith( '-static-bar' ) && child.visible ) ) return;
 
@@ -870,7 +884,11 @@ defineProperties: {
       // Para caso operação com fluxo tenha sido realizada com sucesso
       if( operationResult ) {
         // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation ) m.sockets.current.emit( 'control-flow-progress', { matchName: match.name, flowChain: flowChain, method: operationMethod } );
+        if( !match.isSimulation )
+          m.sockets.current.emit( 'control-flow-progress', {
+            matchName: match.name,
+            data: { flowChain: flowChain, method: operationMethod }
+          } );
 
         // Notifica usuário que fluxo foi liberado ou suspenso
         m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );
@@ -911,11 +929,32 @@ defineProperties: {
     moves.even = [];
   }
 
+  // Retorna paradas ativas na partida atual
+  GameMatch.getActiveBreaks = function () {
+    // Identificadores
+    var activeBreaks = [];
+
+    // Caso não haja uma partida em andamento, encerra função
+    if( !this.current ) return activeBreaks;
+
+    // Se uma parada de destino estiver ativa, registra-a
+    if( this.fateBreakExecution ) activeBreaks.push( 'fate' );
+
+    // Se uma parada de ataque livre estiver ativa, registra-a
+    if( m.ActionAttack.freeAttackExecution ) activeBreaks.push( 'freeAttack' );
+
+    // Se uma parada de combate estiver ativa, registra-a
+    if( m.app.pixi.stage.children.find( child => child.name == 'combat-break-modal' ) ) activeBreaks.push( 'combat' );
+
+    // Retorna paradas atualmente ativas
+    return activeBreaks;
+  }
+
   // Executa uma parada de destino
   GameMatch.executeFateBreak = function * ( player, config = {} ) {
     // Identificadores pré-validação
-    var { name = '', playerBeing = null, opponentBeing = null, isContestable = false, successAction, failureAction, playerModalArguments } = config,
-        fateBreakModal;
+    var { name, playerBeing = null, opponentBeing = null, isContestable = false, successAction, failureAction, playerModalArguments } = config,
+        fateBreakComponent;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -924,7 +963,7 @@ defineProperties: {
       m.oAssert( Object.keys( config ).every( key => [
         'name', 'playerBeing', 'opponentBeing', 'isContestable', 'successAction', 'failureAction', 'playerModalArguments'
       ].includes( key ) ) );
-      m.oAssert( typeof name == 'string' );
+      m.oAssert( name && typeof name == 'string' );
       m.oAssert( [ playerBeing, opponentBeing ].every( being => !being || being instanceof m.Being ) );
       m.oAssert( typeof isContestable == 'boolean' );
       m.oAssert( [ successAction, failureAction ].some( action => typeof action == 'function' ) );
@@ -940,7 +979,7 @@ defineProperties: {
         opponent = this.current.players[ opponentParity ],
         isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent,
         opponentFatePoints = opponent.fatePoints,
-        modalText = '';
+        fateBreakText = '';
 
     // Registra nome da parada de destino
     this.fateBreakExecution.name = name;
@@ -954,8 +993,8 @@ defineProperties: {
     // Caso parada de destino tenha sido nulificada, encerra função
     if( !this.fateBreakExecution ) return finishExecution( false, true );
 
-    // Define texto padrão introdutório da modal da parada de destino
-    modalText = m.languages.notices.getModalText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
+    // Define texto padrão introdutório do componente da parada de destino
+    fateBreakText = m.languages.notices.getModalText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
       player: player,
       isEmbedded: Boolean( playerBeing?.content.stats.fatePoints ),
       isContestable: isContestable
@@ -963,9 +1002,9 @@ defineProperties: {
 
     // Para caso usuário seja o a decidir parada de destino
     if( isDecidingPlayer ) {
-      // Gera modal para decisão sobre uso do ponto de destino
-      fateBreakModal = new m.ConfirmationModal( {
-        text: modalText + m.languages.notices.getModalText( ...playerModalArguments ) + '?',
+      // Gera componente para decisão sobre uso do ponto de destino
+      fateBreakComponent = new m.ConfirmationModal( {
+        text: fateBreakText + m.languages.notices.getModalText( ...playerModalArguments ) + '?',
         acceptAction: () => progressExecution( true ),
         declineAction: () => progressExecution( false )
       } ).insert();
@@ -973,20 +1012,19 @@ defineProperties: {
 
     // Do contrário
     else {
-      // Gera modal avisando sobre decisão do jogador da parada de destino
-      fateBreakModal = new m.AlertModal( {
-        text: modalText + m.languages.notices.getModalText( ...playerModalArguments ) + '.',
-        isToHideButton: true
+      // Gera componente avisando sobre decisão do jogador da parada de destino
+      fateBreakComponent = new m.AlertModal( {
+        text: fateBreakText + m.languages.notices.getModalText( ...playerModalArguments ) + '.'
       } ).insert();
     }
 
     // Captura decisão sobre uso do ponto de destino
     let isToUseFatePoint = yield;
 
-    // Caso usuário não seja o jogador responsável pela decisão, informa-o sobre essa decisão
+    // Caso usuário não seja o jogador responsável pela decisão, informa decisão a usuário
     if( !isDecidingPlayer )
       m.noticeBar.show(
-        m.languages.notices.getChoiceText( 'fate-break-choice', { player: player, isToUse: isToUseFatePoint } ),
+        m.languages.notices.getChoiceText( 'fate-break-choice', { playerParity: player.parity, isToUse: isToUseFatePoint } ),
         isOpponent && !isToUseFatePoint ? 'green' : 'red'
       );
 
@@ -1002,8 +1040,11 @@ defineProperties: {
     // Caso oponente e seu ente não tenham pontos de destino, encerra função
     if( !opponentFatePoints.current.get() && !opponentBeing?.content.stats.fatePoints ) return finishExecution( true );
 
-    // Define texto padrão da modal de contestação da parada de destino
-    modalText = m.languages.notices.getModalText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {
+    // Remove da tela modal atual
+    fateBreakComponent.remove();
+
+    // Define texto padrão do componente de contestação da parada de destino
+    fateBreakText = m.languages.notices.getModalText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {
       player: opponent,
       effect: m.languages.notices.getModalText( ...playerModalArguments ),
       isEmbedded: Boolean( opponentBeing?.content.stats.fatePoints )
@@ -1011,9 +1052,9 @@ defineProperties: {
 
     // Para caso usuário seja o a contestar parada de destino
     if( isOpponent ) {
-      // Gera modal para decisão sobre contestação do ponto de destino
-      fateBreakModal = new m.ConfirmationModal( {
-        text: modalText,
+      // Gera componente para decisão sobre contestação do ponto de destino
+      fateBreakComponent = new m.ConfirmationModal( {
+        text: fateBreakText,
         acceptAction: () => progressExecution( true ),
         declineAction: () => progressExecution( false )
       } ).replace();
@@ -1021,11 +1062,10 @@ defineProperties: {
 
     // Do contrário
     else {
-      // Gera modal avisando sobre possível contestação do ponto de destino
-      fateBreakModal = new m.AlertModal( {
-        text: modalText,
-        isToHideButton: true
-      } ).replace();
+      // Gera componente avisando sobre possível contestação do ponto de destino
+      fateBreakComponent = new m.StaticBar( {
+        text: fateBreakText
+      } ).insert();
     }
 
     // Captura decisão do oponente sobre uso do ponto de destino
@@ -1034,7 +1074,7 @@ defineProperties: {
     // Caso usuário não seja o jogador contestante, informa-o sobre sua decisão
     if( !isOpponent )
       m.noticeBar.show(
-        m.languages.notices.getChoiceText( 'fate-break-contestation-choice', { player: opponent, isToUse: isToUseFatePoint } ),
+        m.languages.notices.getChoiceText( 'fate-break-contestation-choice', { playerParity: opponent.parity, isToUse: isToUseFatePoint } ),
         isDecidingPlayer && !isToUseFatePoint ? 'green' : 'red'
       );
 
@@ -1050,17 +1090,19 @@ defineProperties: {
     // Funções
 
     /// Escolhe entre uso ou não de um ponto de destino
-    function progressExecution( isToUse ) {
+    function progressExecution( value ) {
       // Caso partida não seja uma simulação, propaga decisão sobre uso do ponto de destino
       if( !m.GameMatch.current.isSimulation )
         m.sockets.current.emit( 'progress-fate-break', {
           matchName: GameMatch.current.name,
-          flowChain: GameMatch.current.flow.toChain(),
-          data: isToUse
+          data: {
+            fateBreakName: GameMatch.fateBreakExecution.name,
+            value: value
+          }
         } );
 
       // Prossegue execução da função principal
-      GameMatch.fateBreakExecution.next( isToUse );
+      GameMatch.fateBreakExecution.next( value );
     }
 
     /// Encerra execução da parada de destino atual
@@ -1068,11 +1110,11 @@ defineProperties: {
       // Nulifica iterador da parada de destino
       GameMatch.fateBreakExecution = null;
 
+      // Quando existente, remove da tela componente sobre a parada do destino
+      fateBreakComponent?.remove();
+
       // Quando existirem, executa função de sucesso ou fracasso da parada, segundo uso bem-sucedido ou não de seu ponto de destino
       wasUsed ? successAction?.() : failureAction?.();
-
-      // Quando existente, remove da tela modal sobre a parada do destino
-      fateBreakModal?.remove();
 
       // Sinaliza fim da parada de destino, quando aplicável
       if( !isToSkipEvent )

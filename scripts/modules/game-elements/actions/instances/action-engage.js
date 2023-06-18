@@ -114,7 +114,7 @@ defineProperties: {
 
         // Programa execução do ataque livre
         return m.ActionAttack.programFreeAttack( opponentBeing, {
-          name: 'free-attack-by-engage-action',
+          name: `engage-action-free-attack-${ opponentBeing.getMatchId() }`,
           defender: committer,
           getValidAttacks: getValidAttacks,
           finishAction: finishPostExecution.bind( this ),

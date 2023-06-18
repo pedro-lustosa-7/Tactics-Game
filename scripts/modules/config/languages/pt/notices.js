@@ -385,44 +385,56 @@ import * as m from '../../../../modules.js';
         return 'Os jogadores estão escolhendo se desejam atribuir 1 ponto de destino à parada de combate.';
       case 'choosing-attack-target': {
         // Identificadores
-        let { player } = config;
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            committer = config.action.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `O ${ m.languages.keywords.getParity( player.parity ).toLowerCase() } está selecionando um alvo para o ataque.`;
+        return `O ${ player } está escolhendo um alvo para o ataque de ${ committer }.`;
       }
       case 'choosing-attack-defense': {
         // Identificadores
-        let { player } = config;
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            committer = config.action.committer.content.designation.full;
 
         // Retorna texto para a modal
-        return `O ${ m.languages.keywords.getParity( player.parity ).toLowerCase() } está selecionando uma defesa para o ataque.`;
-      }
-      case 'canceling-attack': {
-        // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ).toLowerCase();
-
-        // Retorno do texto
-        return `O ${ player } escolheu cancelar o ataque.`;
+        return `O ${ player } está escolhendo uma defesa para o ataque de ${ committer }.`;
       }
       case 'choosing-free-attack': {
         // Identificadores
-        let { player, committer, defender } = config;
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            [ committer, defender ] = [ config.committer.content.designation.full, config.defender?.content.designation.full ];
 
         // Retorna texto para a modal
-        return `O ${ m.languages.keywords.getParity( player.parity ).toLowerCase() } está avaliando desferir um ataque livre ` +
-               `com ${ committer.content.designation.full }${ defender ? ' contra ' + defender.content.designation.full : '' }.`;
+        return `O ${ player } está avaliando desferir um ataque livre com ${ committer }${ defender ? ' contra ' + defender : '' }.`;
       }
       case 'free-attack-choice': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ).toLowerCase(),
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
             decision = config.isToAttack ? 'atacar' : 'não atacar';
 
         // Retorno do texto
         return `O ${ player } escolheu ${ decision }.`;
       }
+      case 'choosing-free-attack-maneuver': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            [ committer ] = [ config.committer.content.designation.full ];
+
+        // Retorna texto para a modal
+        return `O ${ player } está escolhendo uma manobra para o ataque livre de ${ committer }.`;
+      }
+      case 'canceling-action': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committer = config.action.committer.content.designation.full;
+
+        // Retorno do texto
+        return `O ${ player } cancelou a ação "${ actionName }" de ${ committer }.`;
+      }
       case 'fate-break-choice': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ).toLowerCase(),
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
             decision = config.isToUse ? 'usar' : 'não usar';
 
         // Retorno do texto
@@ -430,7 +442,7 @@ import * as m from '../../../../modules.js';
       }
       case 'fate-break-contestation-choice': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.player.parity ).toLowerCase(),
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
             decision = config.isToUse ? 'contestar' : 'não contestar';
 
         // Retorno do texto
@@ -690,8 +702,6 @@ import * as m from '../../../../modules.js';
       }
       case 'deck-viewing-no-selected-row':
         return 'Não há uma fileira selecionada para sofrer essa operação.';
-      case 'ongoing-animation':
-        return 'Animação em andamento.';
       case 'combat-break-result':
         return 'Este é o resultado desta parada de combate.';
       default:

@@ -27,28 +27,31 @@ defineProperties: {
     // Evento para se acionar uma ação propagada
     this.current.addEventListener( 'execute-action', sockets.executeAction );
 
+    // Evento para a progressão de uma ação
+    this.current.addEventListener( 'progress-action', sockets.progressAction );
+
+    // Evento para o cancelamento de uma ação
+    this.current.addEventListener( 'cancel-action', sockets.cancelAction );
+
     // Evento para se controlar o fluxo de uma partida
     this.current.addEventListener( 'control-flow-progress', sockets.controlFlowProgress );
 
     // Evento para avançar o fluxo de uma partida, após sincronização de todos seus participantes
     this.current.addEventListener( 'progress-flow', sockets.progressFlow );
 
-    // Evento para progressão de um ataque
-    this.current.addEventListener( 'progress-attack', sockets.progressAttack );
-
-    // Evento para progressão de uma parada de combate
-    this.current.addEventListener( 'progress-combat-break', sockets.progressCombatBreak );
-
-    // Evento para cancelamento de uma parada de combate
-    this.current.addEventListener( 'cancel-combat-break', sockets.progressCombatBreak );
-
-    // Evento para progressão da delonga de uma parada de combate
-    this.current.addEventListener( 'progress-overtime', sockets.progressOvertime );
-
-    // Evento para progressão de uma parada de ataque livre
+    // Evento para a progressão de uma parada de ataque livre
     this.current.addEventListener( 'progress-free-attack-break', sockets.progressFreeAttackBreak );
 
-    // Evento para progressão de uma parada de destino
+    // Evento para a progressão das etapas principais de uma parada de combate
+    this.current.addEventListener( 'progress-combat-break-body', sockets.progressCombatBreakBody );
+
+    // Evento para a progressão da delonga de uma parada de combate
+    this.current.addEventListener( 'progress-combat-break-overtime', sockets.progressCombatBreakOvertime );
+
+    // Evento para o cancelamento de uma parada de combate
+    this.current.addEventListener( 'cancel-combat-break', sockets.cancelCombatBreak );
+
+    // Evento para a progressão de uma parada de destino
     this.current.addEventListener( 'progress-fate-break', sockets.progressFateBreak );
   }
 
@@ -153,8 +156,8 @@ defineProperties: {
     // Quando aplicável, ajusta ação segundo operações que variam por ação
     action.prepareExecution?.( actionObject );
 
-    // Adiciona evento para realizar ajustes à ação após o fim de seu acionamento
-    m.events.actionChangeEnd.commit.add( action, adjustExecutionEnd, { context: sockets, once: true } );
+    // Adiciona evento para realizar ajustes à ação após o fim de seu acionamento ou cancelamento
+    for( let eventName of [ 'commit', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( action, adjustExecutionEnd, { context: sockets, once: true } );
 
     // Aciona ação
     return ( action.currentExecution = action.execute() ).next();
@@ -168,13 +171,77 @@ defineProperties: {
     }
   }
 
+  // Progride uma ação
+  sockets.progressAction = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { actionName, actionCommitterId, actionIndex, value, isMatchId = false } = data;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( [ actionName, actionCommitterId ].every( value => value && typeof value == 'string' ) );
+      m.oAssert( Number.isInteger( actionIndex ) && actionIndex >= 0 );
+      m.oAssert( !isMatchId || value && typeof value == 'string' );
+    }
+
+    // Identificadores pós-validação
+    var action = m.GameAction.currents[ actionIndex ];
+
+    // Caso ação capturada não seja a esperada, executa esta função novamente após certo tempo
+    if( action?.name != actionName || action?.committer != m.Card.getFromMatchId( actionCommitterId ) )
+      return setTimeout( sockets.progressAction.bind( sockets, config ), 500 );
+
+    // Caso valor a ser passado para a progressão da ação seja um Id da partida, converte-o para seu respectivo componente
+    if( isMatchId ) value = m.data.getFromMatchId( value );
+
+    // Progride ação
+    action.currentExecution.next( value );
+  }
+
+  // Cancela uma ação
+  sockets.cancelAction = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { playerParity, actionName, actionCommitterId, actionIndex } = data;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+      m.oAssert( [ actionName, actionCommitterId ].every( value => value && typeof value == 'string' ) );
+      m.oAssert( Number.isInteger( actionIndex ) && actionIndex >= 0 );
+    }
+
+    // Identificadores pós-validação
+    var action = m.GameAction.currents[ actionIndex ];
+
+    // Caso ação capturada não seja a esperada, executa esta função novamente após certo tempo
+    if( action?.name != actionName || action?.committer != m.Card.getFromMatchId( actionCommitterId ) )
+      return setTimeout( sockets.cancelAction.bind( sockets, config ), 500 );
+
+    // Notifica usuário sobre cancelamento da ação
+    m.noticeBar.show( m.languages.notices.getChoiceText( 'canceling-action', {
+      playerParity: playerParity,
+      action: action
+    } ) );
+
+    // Cancela ação
+    action.cancel();
+  }
+
   // Controla o fluxo de uma partida
   sockets.controlFlowProgress = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { flowChain, method } = config;
+    var { data = {} } = config,
+        { flowChain, method } = data;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -202,76 +269,58 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores
-    var matchFlow = m.GameMatch.current.flow,
-        synchronizingBar = m.GameScreen.current.children.find( child => child.name == 'synchronizing-flow-static-bar' );
+    var synchronizingBar = m.GameScreen.current.children.find( child => child.name == 'synchronizing-flow-static-bar' );
 
     // Remove barra de sincronização do fluxo, quando existente
     synchronizingBar?.remove();
 
     // Avança fluxo da partida
-    matchFlow.advance();
+    m.GameMatch.current.flow.advance();
   }
 
-  /// Progride um ataque
-  sockets.progressAttack = function ( config = {} ) {
+  // Progride uma parada de ataque livre
+  sockets.progressFreeAttackBreak = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
     // Identificadores
-    var { flowChain, data } = config,
-        topmostAction = m.GameAction.currents[ 0 ];
+    var { data = {} } = config,
+        { freeAttackName, value } = data;
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( data.constructor == Object );
-      m.oAssert( Object.keys( data ).length == 1 );
-      m.oAssert( Object.keys( data ).every( key => [ 'defenderId', 'defenseIndex' ].includes( key ) ) );
-      m.oAssert( flowChain && typeof flowChain == 'string' );
-    }
+    if( m.app.isInDevelopment ) m.oAssert( freeAttackName && typeof freeAttackName == 'string' );
 
-    // Desconsidera comandos de cadeias de fluxo desatualizadas
-    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+    // Caso não haja uma parada de ataque livre com o mesmo nome da passada, re-executa função quando uma nova parada de ataque livre for gerada
+    if( m.ActionAttack.freeAttackExecution?.name != freeAttackName )
+      return m.events.breakStart.freeAttack.add( m.GameMatch.current, () =>
+        setTimeout( sockets.progressFreeAttackBreak.bind( sockets, config ), 0 ),
+      { once: true } );
 
-    // Caso ação mais anterior no arranjo de ações não seja um ataque, executa esta função novamente após certo tempo
-    if( !( topmostAction instanceof m.ActionAttack ) ) return setTimeout( sockets.progressAttack.bind( sockets, config ), 500 );
-
-    // Define valor a ser passado para progressão do ataque, tomando como referência chave passada
-    let dataKey = Object.keys( data )[ 0 ],
-        value = ( function () {
-          switch( dataKey ) {
-            case 'defenderId':
-              return m.Card.getFromMatchId( data.defenderId );
-            case 'defenseIndex':
-              return data.defenseIndex;
-          }
-        } )();
-
-    // Progride ataque sendo atualmente executado
-    topmostAction.currentExecution.next( value );
+    // Progride parada de ataque livre
+    m.ActionAttack.freeAttackExecution.next( value );
   }
 
-  /// Progride uma parada de combate
-  sockets.progressCombatBreak = function ( config = {} ) {
+  // Progride as etapas principais de uma parada de combate
+  sockets.progressCombatBreakBody = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
-    // Identificadores
-    var { flowChain, data } = config,
-        combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 );
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { combatBreakName = '', assignedPoints: newAssignedPoints } = data,
+        combatBreak = m.app.pixi.stage.getChildByName( combatBreakName, 2 );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( flowChain && typeof flowChain == 'string' );
+    if( m.app.isInDevelopment ) m.oAssert( combatBreakName && typeof combatBreakName == 'string' );
 
-    // Desconsidera comandos de cadeias de fluxo desatualizadas
-    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
-
-    // Caso ainda não haja uma parada de combate, executa esta função novamente após sua geração
+    // Caso ainda não haja uma parada de combate com o nome passado, re-executa função quando uma nova parada de combate for gerada
     if( !combatBreak )
-      return m.events.breakStart.combat.add( m.GameMatch.current, () => setTimeout( sockets.progressCombatBreak.bind( sockets, config ), 0 ), { once: true } );
+      return m.events.breakStart.combat.add( m.GameMatch.current, () =>
+        setTimeout( sockets.progressCombatBreakBody.bind( sockets, config ), 0 ),
+      { once: true } );
 
-    // Identificadores relativos à seção atual
-    let { assignedPoints: newAssignedPoints } = data,
-        currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ),
+    // Identificadores pós-validação
+    var currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ),
         sectionTitle = currentSection.title,
         currentAssignedPoints = Number( currentSection.body.assignedPoints.text ),
         pointsToAssign = newAssignedPoints - currentAssignedPoints;
@@ -287,7 +336,7 @@ defineProperties: {
     combatBreak.updateDamagePreview( currentSection );
 
     // Se aplicável, atualiza texto suspenso do título da seção
-    if( currentSection.updateTitleHoverText ) sectionTitle.hoverText = currentSection.updateTitleHoverText()
+    if( currentSection.updateTitleHoverText ) sectionTitle.hoverText = currentSection.updateTitleHoverText();
 
     // Desabilita seção alvo
     currentSection.isEnabled = false;
@@ -296,58 +345,34 @@ defineProperties: {
     combatBreak.currentExecution.next();
   }
 
-  /// Cancela uma parada de combate
-  sockets.cancelCombatBreak = function ( config = {} ) {
+  // Progride a delonga de uma parada de combate
+  sockets.progressCombatBreakOvertime = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
-    // Identificadores
-    var { flowChain, data } = config,
-        { playerParity } = data,
-        combatBreakModal = m.app.pixi.stage.children.find( child => child.name == 'combat-break-modal' ),
-        attackAction = m.GameAction.currents[ 0 ];
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { combatBreakName = '' } = data,
+        combatBreak = m.app.pixi.stage.getChildByName( combatBreakName, 2 );
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( flowChain && typeof flowChain == 'string' );
-      m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
-      m.oAssert( attackAction instanceof m.ActionAttack );
-    }
+    if( m.app.isInDevelopment ) m.oAssert( combatBreakName && typeof combatBreakName == 'string' );
 
-    // Desconsidera comandos de cadeias de fluxo desatualizadas
-    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+    // Caso ainda não haja uma parada de combate com o nome passado, re-executa função quando uma nova parada de combate for gerada
+    if( !combatBreak )
+      return m.events.breakStart.combat.add( m.GameMatch.current, () =>
+        setTimeout( sockets.progressCombatBreakOvertime.bind( sockets, config ), 0 ),
+      { once: true } );
 
-    // Notifica sobre decisão de cancelar o ataque
-    m.noticeBar.show( m.languages.notices.getMiscText( 'canceling-attack', {
-      player: m.GameMatch.current.players[ playerParity ]
-    } ) );
-
-    // Remove modal da parada de combate, quando já existente
-    combatBreakModal?.remove();
-
-    // Cancela ataque
-    attackAction.cancel();
-  }
-
-  /// Progride a delonga de uma parada de combate
-  sockets.progressOvertime = function ( config = {} ) {
-    // Não executa função caso não exista mais uma partida ativa
-    if( !m.GameMatch.current ) return;
-
-    // Identificadores
-    var { flowChain, data } = config,
-        combatBreak = m.app.pixi.stage.getChildByName( 'combat-break-element', 2 ),
-        { fateIcons } = combatBreak.footer,
+    // Identificadores pós-validação
+    var { fateIcons } = combatBreak.footer,
         overtimeBar = m.app.pixi.stage.children.find( child => child.name == 'combat-break-overtime-awaiting-static-bar' );
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( flowChain && typeof flowChain == 'string' );
-
-    // Desconsidera comandos de cadeias de fluxo desatualizadas
-    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
 
     // Remove barra sobre espera na delonga, caso exista
     overtimeBar?.remove();
+
+    // Reabilita rodapé da parada de combate
+    combatBreak.footer.isEnabled = true;
 
     // Itera por paridades
     for( let parity of [ 'odd', 'even' ] ) {
@@ -363,51 +388,64 @@ defineProperties: {
     combatBreak.currentExecution.next();
   }
 
-  /// Progride uma parada de ataque livre
-  sockets.progressFreeAttackBreak = function ( config = {} ) {
+  // Cancela uma parada de combate
+  sockets.cancelCombatBreak = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
-    // Identificadores
-    var { flowChain, data } = config;
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { combatBreakName = '', playerParity, actionIndex } = data,
+        combatBreak = m.app.pixi.stage.getChildByName( combatBreakName, 2 );
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( data.constructor == Object );
-      m.oAssert( Object.keys( data ).length == 1 );
-      m.oAssert( Object.keys( data ).every( key => [ 'isToProgress', 'attackIndex' ].includes( key ) ) );
-      m.oAssert( flowChain && typeof flowChain == 'string' );
+      m.oAssert( combatBreakName && typeof combatBreakName == 'string' );
+      m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+      m.oAssert( Number.isInteger( actionIndex ) && actionIndex >= 0 );
     }
 
-    // Desconsidera comandos de cadeias de fluxo desatualizadas
-    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+    // Caso ainda não haja uma parada de combate com o nome passado, re-executa função quando uma nova parada de combate for gerada
+    if( !combatBreak )
+      return m.events.breakStart.combat.add( m.GameMatch.current, () =>
+        setTimeout( sockets.cancelCombatBreak.bind( sockets, config ), 0 ),
+      { once: true } );
 
-    // Caso haja uma parada de ataque livre, progride-a; do contrário, re-executa função quando essa parada for gerada
-    m.ActionAttack.freeAttackExecution ?
-      m.ActionAttack.freeAttackExecution.next( Object.values( data ).pop() ) :
-      m.events.breakStart.freeAttack.add( m.GameMatch.current, () => setTimeout( sockets.progressFreeAttackBreak.bind( sockets, config ), 0 ), { once: true } );
+    // Identificadores pós-validação
+    var attackAction = m.GameAction.currents[ actionIndex ];
+
+    // Notifica usuário sobre decisão de cancelar o ataque
+    m.noticeBar.show( m.languages.notices.getChoiceText( 'canceling-action', {
+      playerParity: playerParity,
+      action: attackAction
+    } ) );
+
+    // Remove parada de combate
+    combatBreak.remove();
+
+    // Cancela ataque
+    attackAction.cancel();
   }
 
-  /// Progride uma parada de destino
+  // Progride uma parada de destino
   sockets.progressFateBreak = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
     // Identificadores
-    var { flowChain, data } = config;
+    var { data = {} } = config,
+        { fateBreakName, value } = data;
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( typeof data == 'boolean' );
-      m.oAssert( flowChain && typeof flowChain == 'string' );
-    }
+    if( m.app.isInDevelopment ) m.oAssert( fateBreakName && typeof fateBreakName == 'string' );
 
-    // Desconsidera comandos de cadeias de fluxo desatualizadas
-    if( m.GameMatch.current.flow.toChain() != flowChain ) return false;
+    // Caso não haja uma parada de destino com o mesmo nome da passada, re-executa função quando uma nova parada de destino for gerada
+    if( m.GameMatch.fateBreakExecution?.name != fateBreakName )
+      return m.events.breakStart.fate.add( m.GameMatch.current, () =>
+        setTimeout( sockets.progressFateBreak.bind( sockets, config ), 0 ),
+      { once: true } );
 
-    // Casa haja uma parada de destino, progride-a; do contrário, re-executa função quando essa parada for gerada
-    m.GameMatch.fateBreakExecution ?
-      m.GameMatch.fateBreakExecution.next( data ) :
-      m.events.breakStart.fate.add( m.GameMatch.current, () => setTimeout( sockets.progressFateBreak.bind( sockets, config ), 0 ), { once: true } );
+    // Progride parada de destino
+    m.GameMatch.fateBreakExecution.next( value );
   }
 }

@@ -223,6 +223,9 @@ defineProperties: {
     // Não executa função caso usuário não seja o controlador do fluxo
     if( m.GamePlayer.current != m.GameMatch.current.players.get( 'flow-controller' ) ) return;
 
+    // Não executa função caso haja uma parada em andamento
+    if( m.GameMatch.getActiveBreaks().length ) return;
+
     // Não executa função caso haja uma barra estática sendo exibida
     if( m.GameScreen.current.children.some( child => child.name?.endsWith( '-static-bar' ) && child.visible ) ) return;
 

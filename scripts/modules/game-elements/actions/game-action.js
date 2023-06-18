@@ -166,9 +166,9 @@ defineProperties: {
       return new m.StaticBar( {
         name: this.name + '-target-static-bar',
         text: m.languages.notices.getChoiceText( choiceText ),
-        isRemovable: this.isPropagated ? false : true,
-        removeHoverText: this.isPropagated ? null : m.languages.snippets.getUserInterfaceAction( 'cancel' ),
-        removeAction: this.isPropagated ? null : this.cancel.bind( this )
+        isRemovable: true,
+        removeHoverText: m.languages.snippets.getUserInterfaceAction( 'cancel' ),
+        removeAction: this.cancel.bind( this, this.isPropagated )
       } ).insert();
     }
 
@@ -374,7 +374,7 @@ defineProperties: {
     }
 
     /// Cancela execução da ação
-    action.cancel = function () {
+    action.cancel = function ( isToPropagate = false ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
@@ -383,6 +383,18 @@ defineProperties: {
 
       // Sinaliza início do cancelamento da ação
       m.events.actionChangeStart.cancel.emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
+
+      // Caso partida não seja uma simulação e cancelamento da ação deva ser propagado, realiza operação
+      if( !m.GameMatch.current.isSimulation && isToPropagate )
+        m.sockets.current.emit( 'cancel-action', {
+          matchName: m.GameMatch.current.name,
+          data: {
+            playerParity: m.GamePlayer.current.parity,
+            actionName: this.name,
+            actionCommitterId: this.committer.getMatchId(),
+            actionIndex: GameAction.currents.indexOf( this )
+          }
+        } );
 
       // Encerra execução da ação
       this.dispose();
@@ -431,8 +443,7 @@ defineProperties: {
       // Mostra barra sobre animação
       let animationBar = new m.StaticBar( {
             name: this.name + '-animation-static-bar',
-            text: this.isPropagated || isCombatPeriod && this.flowCost && this.committer.actions.spentFlowCost >= this.flowCost ?
-              m.languages.notices.getActionLog( this.name, { action: this } ) : m.languages.notices.getMiscText( 'ongoing-animation' )
+            text: m.languages.notices.getActionLog( this.name, { action: this } )
           } ).insert();
 
       // Filtra cartas alvo da animação para que sejam obrigatoriamente distintas

@@ -245,6 +245,8 @@ import * as m from '../../../../modules.js';
         },
         // Para o texto suspenso da seta de retorno ao dano total
         shortDamageArrowHoverText: 'Back to compressed damage',
+        // Para o texto suspenso sobre os pontos de ataque
+        attackPointsHoverText: 'Attack points to be inflicted',
         // Para o texto suspenso do dano bruto
         getRawDamageHoverText: function ( damage ) {
           return `Raw ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } damage per attack point`;
@@ -265,8 +267,8 @@ import * as m from '../../../../modules.js';
         },
         // Para o texto suspenso sobre a penetração
         penetrationHoverText: 'Attack\'s penetration',
-        // Para o texto suspenso sobre os pontos de ataque
-        attackPointsHoverText: 'Attack points to be inflicted',
+        // Para o texto suspenso sobre o modificador de destino
+        fateModifierHoverText: 'Fate modifier',
         // Para o texto suspenso sobre o dano resultante
         resultingDamageHoverText: 'Resulting damage',
         // Para o texto suspenso dos ícones de pontos de destino

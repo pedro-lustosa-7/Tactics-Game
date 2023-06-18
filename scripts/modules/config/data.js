@@ -50,7 +50,8 @@ defineProperties: {
       cardImages: [
         'goblin-rookie-maceman', 'goblin-regular-maceman', 'goblin-veteran-maceman', 'goblin-elite-maceman',
         'goblin-rookie-axeman', 'goblin-regular-axeman', 'goblin-veteran-axeman', 'goblin-elite-axeman',
-        'goblin-rookie-crossbowman', 'goblin-regular-crossbowman', 'goblin-veteran-crossbowman', 'goblin-elite-crossbowman'
+        'goblin-rookie-crossbowman', 'goblin-regular-crossbowman', 'goblin-veteran-crossbowman', 'goblin-elite-crossbowman',
+        'goblin-novice-sorcerer', 'goblin-disciple-sorcerer', 'goblin-adept-sorcerer', 'goblin-master-sorcerer'
       ]
     }, {
       name: 'Guilherme Menezes',
