@@ -1129,11 +1129,11 @@ defineProperties: {
     // Caso uma parada de destino já esteja em andamento, torna a executar esta função após seu término
     if( this.fateBreakExecution ) m.events.breakEnd.fate.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
 
-    // Inicia parada de destino desejada
+    // Inicia parada de destino
     this.fateBreakExecution = this.executeFateBreak( player, config );
 
-    // Executa parada de destino desejada
-    return setTimeout( () => GameMatch.fateBreakExecution.next(), 0 );
+    // Executa parada de destino
+    return setTimeout( () => GameMatch.fateBreakExecution.next() );
   }
 }
 

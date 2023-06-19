@@ -101,9 +101,6 @@ defineProperties: {
         // Encerra bloco caso ente adversário adjacente à nova zona de engajamento do acionante não exista ou não seja um ente físico
         if( !( opponentBeing instanceof m.PhysicalBeing ) ) break checkFreeAttack;
 
-        // Indica que emissão do evento de conclusão do fim do pós-acionamento da ação deve ser atrasado
-        this.isToDelayPostExecutionEnd = true;
-
         // Define função a filtrar manobras inválidas para o ataque de oportunidade
         let getValidAttacks = ( attack ) => attack.range.replace( /\d/g, '' ) == 'R' && attack.range.replace( /\D/g, '' ) >= 1;
 
@@ -117,7 +114,7 @@ defineProperties: {
           name: `engage-action-free-attack-${ opponentBeing.getMatchId() }`,
           defender: committer,
           getValidAttacks: getValidAttacks,
-          finishAction: finishPostExecution.bind( this ),
+          finishAction: () => committer.slot?.pullBeings?.(),
           confirmModalArguments: confirmModalArguments
         } );
       }
@@ -127,20 +124,6 @@ defineProperties: {
 
       // Retorna ação
       return this;
-
-      // Funções
-
-      /// Encerra pós-acionamento da ação
-      function finishPostExecution() {
-        // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
-        committer.slot?.pullBeings?.();
-
-        // Sinaliza fim da execução da ação pós-acionamento
-        m.events.actionChangeEnd.postExecution.emit( this );
-
-        // Redefine indicação de que ação deve atrasar emissão de seu evento de fim de pós-acionamento
-        this.isToDelayPostExecutionEnd = false;
-      }
     }
 
     /// Valida alvo da ação

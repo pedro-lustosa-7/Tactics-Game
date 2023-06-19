@@ -34,9 +34,9 @@ export const CardGrid = function ( config = {} ) {
 
   /// Definição das fileiras
   setRows: {
-    // Caso haja apenas uma fileira, atribui a ela letra 'Z'
+    // Caso haja apenas uma fileira, atribui a ela letra 'C'
     if( rows == 1 )
-      gridRows[ 'Z' ] = []
+      gridRows[ 'C' ] = []
 
     // Do contrário, itera por letras maiúsculas a partir de 'A', e atribui às fileiras o resultado da iteração
     else

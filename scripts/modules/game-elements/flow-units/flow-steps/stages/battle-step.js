@@ -42,7 +42,7 @@ defineProperties: {
     step.checkEndConditions = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, eventTarget } = eventData,
-          { players: matchPlayers, flow: matchFlow } = m.GameMatch.current,
+          { players: matchPlayers, environments: matchEnvironments, flow: matchFlow } = m.GameMatch.current,
           finishStep = () => m.events.flowChangeEnd.finish.add( eventTarget, matchFlow.step.progress, { context: matchFlow.step, once: true } );
 
       // Validação
@@ -67,8 +67,25 @@ defineProperties: {
       // Avança fluxo caso ao menos um dos jogadores tenha alcançado uma condição de vitória
       if( [ 'odd', 'even' ].some( parity => matchPlayers[ parity ].isToWin ) ) return finishStep();
 
-      // Avança fluxo caso turno concluído tenha sido o 10
-      if( matchFlow.turn.counter >= 10 ) return finishStep();
+      // Verifica quantidade de zonas de engajamento controladas
+      checkEngagementZonesControl: {
+        // Apenas executa bloco caso turno concluído tenha sido o 6
+        if( matchFlow.turn.counter < 6 ) break checkEngagementZonesControl;
+
+        // Identificadores
+        let engagementZones = matchEnvironments.field.divider.slots,
+            oddZones = engagementZones.filter( slot => slot.getController() == matchPlayers.odd ).length,
+            evenZones = engagementZones.filter( slot => slot.getController() == matchPlayers.even ).length;
+
+        // Caso o ímpar controle mais zonas que o par, sinaliza-o como vencedor
+        if( oddZones > evenZones ) matchPlayers.odd.isToWin = true
+
+        // Caso o par controle mais zonas que o ímpar, sinaliza-o como vencedor
+        else if( evenZones > oddZones ) matchPlayers.even.isToWin = true;
+
+        // Avança fluxo
+        return finishStep();
+      }
     }
   }
 }

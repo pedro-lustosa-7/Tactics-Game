@@ -287,7 +287,7 @@ defineProperties: {
 
         // Antes de prosseguir com ataque original, aguarda resolução de todas as eventuais paradas geradas por ataque livre
         while( m.GameMatch.getActiveBreaks().length )
-          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => action.currentExecution?.next(), 0 ), { once: true } );
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => action.currentExecution?.next() ), { once: true } );
 
         // Caso ação tenha sido impedida por falta de pontos de ataque, encerra sua execução
         if( preventAttackOnLackOfPoints() ) return;
@@ -799,7 +799,7 @@ defineProperties: {
       /// Valida início de eventual parada de destino sobre impedimento de ações, quando iniciada por força de um ataque livre
       function validateFateBreakStart() {
         // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
-        if( m.GameMatch.fateBreakExecution?.name != 'prevent-actions-on-damage' ) return;
+        if( !m.GameMatch.fateBreakExecution?.name.startsWith( 'prevent-actions-fate-break-' ) ) return;
 
         // Nulifica parada de destino caso ataque original tenha sido impedido por falta de pontos
         if( preventAttackOnLackOfPoints() ) m.GameMatch.fateBreakExecution = null;
@@ -940,7 +940,7 @@ defineProperties: {
   // Executa eventual ataque livre
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
-    var { name, defender = null, getValidAttacks = () => true, finishAction = () => true, confirmModalArguments } = config,
+    var { name, defender = null, getValidAttacks = () => true, finishAction, confirmModalArguments } = config,
         freeAttackComponent;
 
     // Validação
@@ -952,7 +952,8 @@ defineProperties: {
       ].includes( key ) ) );
       m.oAssert( name && typeof name == 'string' );
       m.oAssert( !defender || defender instanceof m.Being );
-      m.oAssert( [ getValidAttacks, finishAction ].every( value => typeof value == 'function' ) );
+      m.oAssert( typeof getValidAttacks == 'function' );
+      m.oAssert( !finishAction || typeof finishAction == 'function' );
       m.oAssert( Array.isArray( confirmModalArguments ) );
       m.oAssert( confirmModalArguments[ 0 ] && typeof confirmModalArguments[ 0 ] == 'string' );
       m.oAssert( !confirmModalArguments[ 1 ] || confirmModalArguments[ 1 ].constructor == Object );
@@ -1102,30 +1103,41 @@ defineProperties: {
       ActionAttack.freeAttackExecution.next( value );
     }
 
-    /// Encerra execução do ataque livre atual
+    /// Encerra execução da parada de ataque livre atual
     function finishAttack( wasCommited = false, isToSkipEvent = false ) {
-      // Nulifica iterador do ataque
+      // Nulifica iterador do ataque livre
       ActionAttack.freeAttackExecution = null;
 
       // Quando existente, remove da tela componente sobre o ataque livre
       freeAttackComponent?.remove();
 
+      // Quando existente, executa função de conclusão do ataque livre
+      finishAction?.( wasCommited );
+
       // Sinaliza fim da parada de ataque livre
       if( !isToSkipEvent )
-        m.events.breakEnd.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, committer: committer, wasCommited: wasCommited } );
-
-      // Programa para ser executada função de conclusão passada, com indicação de se ataque livre foi acionado ou não
-      setTimeout( finishAction, 0, wasCommited );
+        m.events.breakEnd.freeAttack.emit( m.GameMatch.current, {
+          player: attackingPlayer, committer: committer, wasCommited: wasCommited
+        } );
     }
   }
 
-  // Programa iniciação de um ataque livre
+  // Programa iniciação de uma parada de ataque livre
   ActionAttack.programFreeAttack = function ( committer, config = {} ) {
-    // Caso um ataque livre não esteja atualmente em andamento, executa ataque livre desejado
-    if( !this.freeAttackExecution ) return ( this.freeAttackExecution = this.executeFreeAttack( committer, config ) ).next();
+    // Para caso já exista um ataque livre em andamento
+    if( this.freeAttackExecution ) {
+      // Caso função de finalização do ataque livre exista, executa-a após intervalo
+      if( config.finishAction ) setTimeout( config.finishAction, 0, false );
 
-    // Do contrário, executa função de finalização do ataque livre desejado, caso exista
-    if( config.finishAction ) setTimeout( config.finishAction, 0, false );
+      // Encerra função
+      return;
+    }
+
+    // Inicia parada de ataque livre
+    this.freeAttackExecution = this.executeFreeAttack( committer, config );
+
+    // Executa parada de ataque livre
+    return setTimeout( () => ActionAttack.freeAttackExecution.next() );
   }
 }
 

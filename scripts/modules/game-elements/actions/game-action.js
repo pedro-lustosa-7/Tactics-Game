@@ -139,9 +139,6 @@ defineProperties: {
     /// Execução atual de 'action.execute'
     action.currentExecution = null;
 
-    /// Indica se deve ser atrasada emissão do eventual evento de fim de pós-execução da ação
-    action.isToDelayPostExecutionEnd = false;
-
     /// Acionamento
     action.commitment = {};
 
@@ -291,7 +288,7 @@ defineProperties: {
       m.events.actionChangeStart.postExecution.emit( this );
 
       // Encerra execução do pós-acionamento da ação caso ela não esteja sendo executada
-      if( !this.currentExecution ) return finishPostExecution.call( this );
+      if( !this.currentExecution ) return m.events.actionChangeEnd.postExecution.emit( this );
 
       // Se revalidada, para caso ação não seja mais válida
       if( this.revalidate && !this.revalidate() ) {
@@ -305,7 +302,7 @@ defineProperties: {
         this.complete( 'prevent' );
 
         // Encerra execução do pós-acionamento da ação
-        return finishPostExecution.call( this );
+        return m.events.actionChangeEnd.postExecution.emit( this );
       }
 
       // Caso ação deva ser animada em sua progressão, executa animação
@@ -327,15 +324,7 @@ defineProperties: {
       }
 
       // Encerra execução do pós-acionamento da ação
-      return finishPostExecution.call( this );
-
-      // Funções
-
-      /// Conclui re-execução da ação
-      function finishPostExecution() {
-        // Caso fim da pós-execução da ação não deva ser atrasado, sinaliza-o
-        if( !this.isToDelayPostExecutionEnd ) m.events.actionChangeEnd.postExecution.emit( this );
-      }
+      return m.events.actionChangeEnd.postExecution.emit( this );
     }
 
     /// Completa ação
@@ -523,6 +512,9 @@ defineProperties: {
 
   // Progride ações no arranjo de ações a serem progredidas
   GameAction.progress = function * () {
+    // Identificadores
+    var delayExecution = () => setTimeout( () => GameAction.progressExecution.next(), 10 );
+
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( this.progressExecution );
@@ -535,10 +527,13 @@ defineProperties: {
       let action = this.progressQueue[ 0 ];
 
       // Adiciona evento para continuar progressão de ações após o fim da execução pós-acionamento da ação atual
-      m.events.actionChangeEnd.postExecution.add( action, () => this.progressExecution.next(), { context: this, once: true } );
+      m.events.actionChangeEnd.postExecution.add( action, delayExecution, { context: this, once: true } );
 
       // Aguarda fim da progressão da ação atual
-      yield setTimeout( action.postExecute.bind( action ), 0 );
+      yield setTimeout( action.postExecute.bind( action ) );
+
+      // Aguarda resolução de todas as paradas provocadas por esta ação antes de prosseguir função
+      while( m.GameMatch.getActiveBreaks().length ) yield m.events.breakEnd.any.add( m.GameMatch.current, delayExecution, { once: true } );
 
       // Retira ação progredida do arranjo
       this.progressQueue.shift();

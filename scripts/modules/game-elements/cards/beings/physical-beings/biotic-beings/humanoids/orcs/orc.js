@@ -128,15 +128,18 @@ defineProperties: {
       m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
     }
 
+    // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+    while( m.GameMatch.getActiveBreaks().length )
+      yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution.next() ), { once: true } );
+
     // Identificadores pós-validação
     var damagePoints = validDamages.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 );
 
     // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
     if( damagePoints < 10 ) return;
 
-    // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
-    while( m.GameMatch.getActiveBreaks().length )
-      yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution.next() ), { once: true } );
+    // Não executa função caso o orque não esteja ativo
+    if( orc.activity != 'active' ) return;
 
     // Preparo e atribuição dos marcadores de condições
     setupMarkers: {

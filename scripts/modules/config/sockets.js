@@ -130,7 +130,7 @@ defineProperties: {
         actionParameters = {},
         lastQueuedAction = m.GameAction.progressQueue.oCycle( -1 ) ?? null,
         topmostAction = m.GameAction.currents[ 0 ],
-        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 0 );
+        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 15 );
 
     // Caso ainda não esteja lá, adiciona objeto da ação ao arranjo de ações a serem executadas
     if( executionQueue.indexOf( actionObject ) == -1 ) executionQueue.push( actionObject );
@@ -138,8 +138,11 @@ defineProperties: {
     // Caso ainda haja ações de início do estágio sendo executadas, reprograma execução desta função para depois do fim da execução da última ação lá
     if( lastQueuedAction ) return m.events.actionChangeEnd.postExecution.add( lastQueuedAction, delayExecution, { once: true } );
 
-    // Caso já haja uma ação propagada sendo acionada, programa execução da ação passada para depois da atual
+    // Caso já haja uma ação propagada sendo acionada, reprograma execução desta função para depois do acionamento desta ação
     if( topmostAction?.isPropagated && !topmostAction.isCommitted ) return m.events.actionChangeEnd.commit.add( topmostAction, delayExecution, { once: true } );
+
+    // Caso partida esteja em uma parada, reprograma execução desta função para depois da resolução da parada
+    if( m.GameMatch.getActiveBreaks().length ) return m.events.breakEnd.any.add( m.GameMatch.current, delayExecution, { once: true } );
 
     // Captura acionante da ação
     actionParameters.committer = m.data.getFromMatchId( committerId );
