@@ -685,6 +685,10 @@ import * as m from '../../../../modules.js';
   notices.getMiscText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'server-shut-down-manual':
+        return 'The game server has been shut down. Because of this, your current activities will be lost.';
+      case 'server-shut-down-error':
+        return 'The game server has been shut down, because it encountered an error. The server is restarting or should be soon, but it is not possible to resend to it your current activities, thus the game will be restarted.';
       case 'failed-request':
         return 'A network error has occurred. Please, check your Internet connection or try again later.';
       case 'small-screen':

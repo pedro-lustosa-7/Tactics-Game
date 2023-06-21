@@ -16,10 +16,11 @@ defineProperties: {
     // Criação do socket
     this.current = io( '/game' );
 
-    // Evento para emitir mensagens de notificação acionadas pelo servidor
-    this.current.addEventListener( 'notify-user', ( messageName, messageConfig = {}, classNames = [] ) =>
-      m.noticeBar.show( m.languages.notices.getInvalidationText( messageName, messageConfig ), ...classNames )
-    );
+    // Evento para encerrar atividades em caso de desligamento do servidor
+    this.current.addEventListener( 'shut-down', sockets.shutDown );
+
+    // Evento para exibir mensagens de notificação acionadas pelo servidor
+    this.current.addEventListener( 'notify-user', sockets.notifyUser );
 
     // Evento para se gerar uma partida após o encontro de um oponente adequado
     this.current.addEventListener( 'match-created', sockets.createMatch );
@@ -53,6 +54,24 @@ defineProperties: {
 
     // Evento para a progressão de uma parada de destino
     this.current.addEventListener( 'progress-fate-break', sockets.progressFateBreak );
+  }
+
+  // Encerra atividades em caso de desligamento do servidor
+  sockets.shutDown = function ( shutDownReason = 'error' ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'manual', 'error' ].includes( shutDownReason ) );
+
+    // Notifica a usuário sobre encerramento das atividades, e recarrega a tela após seu consentimento
+    new m.AlertModal( {
+      text: m.languages.notices.getMiscText( `server-shut-down-${ shutDownReason }` ),
+      action: () => location.reload()
+    } ).insert();
+  }
+
+  // Exibe mensagens de notificação acionadas pelo servidor
+  sockets.notifyUser = function ( messageName, messageConfig = {}, classNames = [] ) {
+    // Exibição da mensagem
+    return m.noticeBar.show( m.languages.notices.getInvalidationText( messageName, messageConfig ), ...classNames );
   }
 
   // Vincula ao socket do servidor dados diversos

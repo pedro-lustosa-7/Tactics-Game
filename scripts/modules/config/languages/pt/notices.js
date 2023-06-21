@@ -685,6 +685,10 @@ import * as m from '../../../../modules.js';
   notices.getMiscText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'server-shut-down-manual':
+        return 'O servidor do jogo foi desligado. Por conta disso, tuas atividades atuais serão perdidas.';
+      case 'server-shut-down-error':
+        return 'O servidor do jogo foi desligado, por ter encontrado um erro. Ele está sendo reiniciado ou deverá o ser em breve, mas não é possível reenviar a ele tuas atividades atuais, pelo que o jogo será reiniciado.';
       case 'failed-request':
         return 'Um erro de rede ocorreu. Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
       case 'small-screen':
