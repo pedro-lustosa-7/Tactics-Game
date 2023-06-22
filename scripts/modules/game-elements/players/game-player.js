@@ -44,10 +44,7 @@ defineProperties: {
     /// Paridade
     player.parity = '';
 
-    /// Indica se jogador é uma inteligência artificial
-    player.isAi = false;
-
-    /// Indica se jogador atendeu uma condição de vitória ou não
+    /// Indica se jogador deve vencer a rodada em que estiver
     player.isToWin = false;
 
     /// Pontos de destino

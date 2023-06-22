@@ -98,16 +98,30 @@ import * as m from '../../../../modules.js';
         return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido`;
       case 'fate-break-raging-surge-prevent-emboldened':
         return `${ config.orc.content.designation.full } não ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de encorajado`;
-      case 'notify-round-winner':
-        return `Esta rodada foi concluída. Seu vencedor é ${ config.winner.user.account.displayName }.`;
+      case 'notify-round-winner-self':
+        return 'Parabéns. Esta rodada foi concluída, e tu és o vencedor.';
+      case 'notify-round-winner-opponent':
+        return 'Esta rodada foi concluída, e teu oponente é o vencedor.';
+      case 'notify-round-winner-other':
+        return `Esta rodada foi concluída. Seu vencedor é o ${ m.languages.keywords.getParity( config.winner.parity ).toLowerCase() }.`;
       case 'notify-round-draw':
-        return `Esta rodada foi concluída, tendo terminado em empate.`;
-      case 'exit-match-screen':
-        return 'Realmente desejas abandonar a partida atual?';
+        return 'Esta rodada foi concluída, tendo terminado em empate.';
+      case 'leave-match':
+        return 'Realmente desejas sair da partida atual?';
+      case 'concede-match':
+        return 'Ao desistires, esta partida será concluída, e seu resultado será computado como derrota para ti e vitória para teu oponente. Realmente desejas realizar essa ação?';
+      case 'win-by-concession-player':
+        return 'Teu oponente acaba de desistir desta partida. Por conta disso, tu és o vencedor.';
+      case 'win-by-concession-other':
+        return `O ${ m.languages.keywords.getParity( config.loser.parity ).toLowerCase() } acaba de desistir desta partida. Por conta disso, o ${ m.languages.keywords.getParity( config.winner.parity ).toLowerCase() } é o vencedor.`;
+      case 'abort-match-by-disconnect-player':
+        return 'Teu oponente acaba de se desconectar desta partida. Por conta disso, a partida será abortada.';
+      case 'abort-match-by-disconnect-other':
+        return `O ${ m.languages.keywords.getParity( config.aborter.parity ).toLowerCase() } acaba de se desconectar desta partida. Por conta disso, a partida será abortada.`;
       case 'name-deck-set':
         return `Nomeia este ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
       case 'name-deck-set-placeholder':
-        return `Apenas letras latinas e dígitos`;
+        return 'Apenas letras latinas e dígitos';
       case 'alert-deck-set-editing':
         return 'Ao salvar a edição de um baralho, suas estatísticas sobre partidas são zeradas. Caso não desejes isso, deves cancelar esta edição e editar uma cópia desse baralho.';
       case 'confirm-deck-set-saving': {
@@ -447,6 +461,13 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `O ${ player } escolheu ${ decision } o ponto de destino.`;
+      }
+      case 'awaiting-player-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
+
+        // Retorno do texto
+        return `Aguardando decisão do ${ player }.`;
       }
       default:
         return m.languages.defaultFallback;

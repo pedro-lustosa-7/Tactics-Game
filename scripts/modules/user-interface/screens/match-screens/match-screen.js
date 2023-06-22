@@ -72,24 +72,45 @@ defineProperties: {
 
     /// Sai da tela atual
     matchScreen.exit = function ( event ) {
-      // Valida execução da função se via evento de teclado
-      if( event?.type == 'keydown' && event.key != 'Escape' ) return;
+      // Para caso função seja executada via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
+        if( event.repeat ) return;
+
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.key != 'Escape' ) return;
+      }
+
+      // Identificadores
+      var match =  m.GameMatch.current,
+          userPlayer = m.GamePlayer.current;
 
       // Retorna modal confirmando sobre saída da tela
       return new m.ConfirmationModal( {
-        text: m.languages.notices.getModalText( 'exit-match-screen' ),
-        acceptAction: () => leaveScreen.call( matchScreen ),
+        text: m.languages.notices.getModalText( userPlayer && !match.isSimulation ? 'concede-match' : 'leave-match' ),
+        acceptAction: () => leaveScreen(),
         isFromUser: true
       } ).insert();
 
       // Executa procedimentos para a saída provocada da tela
       function leaveScreen() {
-        // Identificadores
-        var { match } = this,
-            userPlayers = [ match?.players.odd, match?.players.even ].filter( player => player?.user == m.GameUser.current );
+        // Para caso usuário a sair da partida seja um jogador e partida não seja uma simulação
+        if( userPlayer && !match.isSimulation ) {
+          // Indica que jogador a desistir da partida deve perder
+          userPlayer.isToWin = false;
 
-        // Caso usuário que saiu tenha sido um jogador da eventual partida atual, indica que esse jogador agora é controlado pela IA
-        if( userPlayers.length ) userPlayers.forEach( player => player.isAi = true );
+          // Indica que jogador a permanecer na partida deve ganhar
+          match.players[ userPlayer.parity == 'odd' ? 'even' : 'odd' ].isToWin = true;
+
+          // Indica que partida foi concluída
+          match.stats.isFinished = true;
+
+          // Propaga decisão do jogador de desistir da partida
+          m.sockets.current.emit( 'concede-match', {
+            matchName: match.name,
+            data: { playerParity: userPlayer.parity }
+          } );
+        }
 
         // Altera tela da partida para a de abertura
         return m.GameScreen.change( new m.OpeningScreen() );
@@ -1111,7 +1132,7 @@ Object.defineProperties( MatchScreen, {
               triggers: [ configIcon ],
               options: {
                 exit: {
-                  text: configMenuTexts.exit,
+                  text: m.GamePlayer.current && !gameMatch.isSimulation ? configMenuTexts.concede : configMenuTexts.exit,
                   action: this.exit
                 }
               },
@@ -1225,8 +1246,14 @@ Object.defineProperties( MatchScreen, {
       if( m.app.isInDevelopment )
         for( let key of [ 'gameMatch', 'matchPlayers', 'matchDecks', 'matchFlow', 'field', 'pools', 'infoBar', 'timers' ] ) delete window[ key ];
 
-      // Encerra partida atual, caso exista
-      this.match?.finish();
+      // Para caso exista uma partida atual
+      if( this.match ) {
+        // Encerra partida
+        this.match.finish();
+
+        // Caso partida não seja uma simulação, retira socket do usuário de salas lhe associadas
+        if( !this.match.isSimulation ) m.sockets.current.emit( 'leave-match', this.match.name );
+      }
     }
   },
   // Controla estágio sendo exibido no contedor do fluxo

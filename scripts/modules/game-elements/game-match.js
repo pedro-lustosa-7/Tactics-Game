@@ -142,8 +142,17 @@ defineProperties: {
       // Inicia rodada
       this.flow.round.begin();
 
-      // Atualiza servidor sobre estado da partida e de jogadores
-      this.updateServer();
+      // Para caso usuário seja um dos jogadores da partida e ela não seja uma simulação
+      if( m.GamePlayer.current && !this.isSimulation ) {
+        // Identificadores
+        let dataPath = `matches.${ this.name }.playerParity`;
+
+        // Caso usuário seja o ímpar, atualiza servidor sobre estado da partida e de jogadores
+        if( m.GamePlayer.current.parity == 'odd' ) this.updateServer();
+
+        // Envia evento para atualização da paridade do jogador no servidor
+        m.sockets.setData( { [ dataPath ]: m.GamePlayer.current.parity } );
+      }
 
       // Adiciona evento para controlar avanço do fluxo
       window.addEventListener( 'keydown', this.flow.controlProgress );
@@ -185,15 +194,14 @@ defineProperties: {
 
     /// Atualiza servidor sobre estatísticas da partida e de seus jogadores
     match.updateServer = async function () {
-      // Identificadores
-      var matchPlayers = [ this.players.odd, this.players.even ],
-          firstHumanPlayer = matchPlayers.find( player => !player.isAi );
-
       // Não executa função caso partida seja uma simulação
       if( this.isSimulation ) return false;
 
-      // Não executa função caso usuário alvo não seja o primeiro usuário humano ainda existente na partida
-      if( firstHumanPlayer?.user.name != m.GameUser.current.name ) return false;
+      // Não executa função caso usuário não seja um dos jogadores da partida
+      if( !m.GamePlayer.current ) return false;
+
+      // Identificadores
+      var matchPlayers = this.players.get( 'all' );
 
       // Salva no servidor estatísticas da partida
       m.app.sendHttpRequest( {
@@ -686,6 +694,9 @@ defineProperties: {
 
     /// Atualiza sincronização do fluxo
     flow.updateSynchronization = function ( eventData = {} ) {
+      // Não executa função caso partida lhe relativa não exista mais
+      if( GameMatch.current?.flow != this ) return false;
+
       // Identificadores
       var { eventCategory, eventType, eventTarget } = eventData;
 
@@ -707,6 +718,9 @@ defineProperties: {
 
     /// Avança fluxo, em alguns casos após certo intervalo
     flow.advance = function () {
+      // Não executa função caso partida lhe relativa não exista mais
+      if( GameMatch.current?.flow != this ) return false;
+
       // Não executa função caso fluxo já esteja programado para ser avançado
       if( this.advanceTimeout ) return false;
 
@@ -825,6 +839,9 @@ defineProperties: {
 
     /// Suspende fluxo
     flow.suspend = function () {
+      // Não executa função caso partida lhe relativa não exista mais
+      if( GameMatch.current?.flow != this ) return false;
+
       // Não executa função caso partida não esteja ativa
       if( !this.parity ) return false;
 
@@ -860,6 +877,9 @@ defineProperties: {
 
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
+
+      // Não executa função caso partida lhe relativa não exista mais
+      if( GameMatch.current?.flow != flow ) return;
 
       // Não executa função caso usuário não seja o controlador do fluxo
       if( m.GamePlayer.current != GameMatch.current.players.get( 'flow-controller' ) ) return;
@@ -906,6 +926,9 @@ defineProperties: {
 
     /// Condensa fluxo atual da partida em uma string a representar uma cadeia das unidades de fluxo atuais
     flow.toChain = function () {
+      // Não executa função caso partida lhe relativa não exista mais
+      if( GameMatch.current?.flow != this ) return false;
+
       // Identificadores
       var flowState = [];
 
@@ -1014,7 +1037,10 @@ defineProperties: {
     else {
       // Gera componente avisando sobre decisão do jogador da parada de destino
       fateBreakComponent = new m.AlertModal( {
-        text: fateBreakText + m.languages.notices.getModalText( ...playerModalArguments ) + '.'
+        text: fateBreakText + m.languages.notices.getModalText( ...playerModalArguments ) + '.',
+        action: () => fateBreakComponent = new m.StaticBar( {
+          text: m.languages.notices.getChoiceText( 'awaiting-player-choice', { playerParity: player.parity } )
+        } ).insert()
       } ).insert();
     }
 

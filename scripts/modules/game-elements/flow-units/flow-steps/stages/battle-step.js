@@ -42,8 +42,7 @@ defineProperties: {
     step.checkEndConditions = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, eventTarget } = eventData,
-          { players: matchPlayers, environments: matchEnvironments, flow: matchFlow } = m.GameMatch.current,
-          finishStep = () => m.events.flowChangeEnd.finish.add( eventTarget, matchFlow.step.progress, { context: matchFlow.step, once: true } );
+          { stats: matchStats, players: matchPlayers, environments: matchEnvironments, flow: matchFlow } = m.GameMatch.current;
 
       // Validação
       if( m.app.isInDevelopment )
@@ -85,6 +84,17 @@ defineProperties: {
 
         // Avança fluxo
         return finishStep();
+      }
+
+      // Funções
+
+      /// Conclui etapa atual
+      function finishStep() {
+        // Indica que partida foi concluída
+        matchStats.isFinished = true;
+
+        // Adiciona evento para concluir etapa após conclusão de turno ou período intersticial atual
+        m.events.flowChangeEnd.finish.add( eventTarget, matchFlow.step.progress, { context: matchFlow.step, once: true } )
       }
     }
   }

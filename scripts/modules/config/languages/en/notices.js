@@ -98,16 +98,30 @@ import * as m from '../../../../modules.js';
         return `have ${ config.orc.content.designation.full } gain ${ config.markers } enraged ${ config.markers == 1 ? 'marker' : 'markers' }`;
       case 'fate-break-raging-surge-prevent-emboldened':
         return `not have ${ config.orc.content.designation.full } gain ${ config.markers } emboldened ${ config.markers == 1 ? 'marker' : 'markers' }`;
-      case 'notify-round-winner':
-        return `This round was finished. Its winner is ${ config.winner.user.account.displayName }.`;
+      case 'notify-round-winner-self':
+        return 'Congratulations. This round has ended, and you are the winner.';
+      case 'notify-round-winner-opponent':
+        return 'This round has ended, and your opponent is the winner.';
+      case 'notify-round-winner-other':
+        return `This round was finished. Its winner is the ${ m.languages.keywords.getParity( config.winner.parity ).toLowerCase() } player.`;
       case 'notify-round-draw':
-        return `This round was finished, having ended in a draw.`;
-      case 'exit-match-screen':
-        return 'Do you really want to leave the current match?';
+        return 'This round was finished, having ended in a draw.';
+      case 'leave-match':
+        return 'Do you really want to leave from the current match?';
+      case 'concede-match':
+        return 'If you concede, this match will be finished, and its result will be computed as a loss for you and a win for your opponent. Do you really want to do this action?';
+      case 'win-by-concession-player':
+        return 'Your opponent has just conceded this match. Because of this, you are the winner.';
+      case 'win-by-concession-other':
+        return `${ m.languages.keywords.getParity( config.loser.parity ) } has just conceded this match. Because of this, ${ m.languages.keywords.getParity( config.winner.parity ).toLowerCase() } is the winner.`;
+      case 'abort-match-by-disconnect-player':
+        return 'Your opponent has just disconnected from this match. Because of this, the match will be aborted.';
+      case 'abort-match-by-disconnect-other':
+        return `${ m.languages.keywords.getParity( config.aborter.parity ) } has just disconnected from this match. Because of this, the match will be aborted.`;
       case 'name-deck-set':
         return `Name this ${ config.isDeckSet ? 'deck set' : 'deck' }.`;
       case 'name-deck-set-placeholder':
-        return `Latin letters and digits only`;
+        return 'Latin letters and digits only';
       case 'alert-deck-set-editing':
         return 'When saving the edition of a deck, its statistics about matches are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
       case 'confirm-deck-set-saving': {
@@ -447,6 +461,13 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ player } chose ${ decision } the fate point.`;
+      }
+      case 'awaiting-player-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
+
+        // Retorno do texto
+        return `Awaiting ${ player }'s decision.`;
       }
       default:
         return m.languages.defaultFallback;

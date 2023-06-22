@@ -25,6 +25,12 @@ defineProperties: {
     // Evento para se gerar uma partida após o encontro de um oponente adequado
     this.current.addEventListener( 'match-created', sockets.createMatch );
 
+    // Evento para concluir uma partida, por força da desistência de um jogador
+    this.current.addEventListener( 'concede-match', sockets.concedeMatch );
+
+    // Evento para abortar uma partida, por força da desconexão de um jogador
+    this.current.addEventListener( 'abort-match', sockets.abortMatch );
+
     // Evento para se acionar uma ação propagada
     this.current.addEventListener( 'execute-action', sockets.executeAction );
 
@@ -65,7 +71,7 @@ defineProperties: {
     new m.AlertModal( {
       text: m.languages.notices.getMiscText( `server-shut-down-${ shutDownReason }` ),
       action: () => location.reload()
-    } ).insert();
+    } ).replace();
   }
 
   // Exibe mensagens de notificação acionadas pelo servidor
@@ -103,6 +109,65 @@ defineProperties: {
       matchUsers: matchUsers,
       matchDecks: [ matchUsers[ 0 ].decks[ 0 ], matchUsers[ 1 ].decks[ 0 ] ]
     } ) );
+  }
+
+  // Conclui uma partida, por força da desistência de um jogador
+  sockets.concedeMatch = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { playerParity } = data;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+
+    // Identificadores pós-validação
+    var loser = m.GameMatch.current.players[ playerParity ],
+        winner = m.GameMatch.current.players[ playerParity == 'odd' ? 'even' : 'odd' ],
+        modalText = 'win-by-concession-' + ( m.GamePlayer.current ? 'player' : 'other' );
+
+    // Indica que jogador que desistiu da partida deve perder
+    loser.isToWin = false;
+
+    // Indica que jogador que permaneceu na partida deve ganhar
+    winner.isToWin = true;
+
+    // Indica que partida foi concluída
+    m.GameMatch.current.stats.isFinished = true;
+
+    // Notifica usuário sobre conclusão da partida por desistência de um jogador
+    return new m.AlertModal( {
+      text: m.languages.notices.getModalText( modalText, { winner: winner, loser: loser } ),
+      action: () => m.GameScreen.change( new m.OpeningScreen() )
+    } ).replace();
+  }
+
+  // Aborta uma partida, por força da desconexão de um jogador
+  sockets.abortMatch = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores pré-validação
+    var { data = {} } = config,
+        { playerParity } = data;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+
+    // Identificadores pós-validação
+    var aborter = m.GameMatch.current.players[ playerParity ],
+        modalText = 'abort-match-by-disconnect-' + ( m.GamePlayer.current ? 'player' : 'other' );
+
+    // Caso usuário seja o jogador restante, atualiza no servidor dados da partida
+    if( m.GamePlayer.current ) m.GameMatch.current.updateServer();
+
+    // Notifica usuário sobre encerramento da partida por desconexão de um jogador
+    return new m.AlertModal( {
+      text: m.languages.notices.getModalText( modalText, { aborter: aborter } ),
+      action: () => m.GameScreen.change( new m.OpeningScreen() )
+    } ).replace();
   }
 
   // Propaga uma ação para o oponente de uma partida

@@ -112,6 +112,7 @@ import * as m from '../../../../modules.js';
     // Para o menu de configurações da tela de partidas
     components.matchConfigMenu = function () {
       return {
+        concede: 'Desistir',
         exit: 'Sair'
       };
     }

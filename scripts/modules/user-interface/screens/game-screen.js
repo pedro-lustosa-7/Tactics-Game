@@ -109,6 +109,9 @@ defineProperties: {
       // Remove tela
       m.app.pixi.stage.removeChild( this );
 
+      // Remove e destrói outros eventuais elementos ainda diretamente no estágio
+      while( m.app.pixi.stage.children.length ) m.app.pixi.stage.removeChild( m.app.pixi.stage.children[ 0 ] ).destroy( { children: true } );
+
       // Remove condição de tela atual
       GameScreen.current = null;
 
