@@ -280,38 +280,39 @@ defineProperties: {
     // Músicas
     soundTracks: {},
     // Efeitos sonoros
-    soundEffects: {}
-  };
+    soundEffects: {},
+    // Define volume inicial de áudios
+    setStartingVolume: function ( audioVolume ) {
+      // Identificadores
+      var audioTypes = [ 'soundTracks', 'soundEffects' ];
 
-  // Métodos não configuráveis de 'assets.audios'
-  Object.defineProperties( assets.audios, {
-    // Retorna objeto com áudios de dado tipo
-    getByType: {
-      value: function ( audioType = '', defaultVolume = 1 ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( audioTypes.every( key => audioVolume[ key ] >= 0 ) );
+
+      // Itera por tipos de áudio
+      for( let type of audioTypes ) {
         // Identificadores
-        var audiosObject = {},
-            audiosList = document.querySelectorAll( `audio[ data-type="${ audioType }" ]` );
+        let targetAudios = Object.values( this[ type ] );
 
-        // Itera por áudios
-        for( let audio of audiosList ) {
-          // Atribui a áudio seu volume padrão
-          audio.volume = defaultVolume;
-
-          // Popula objeto de áudios
-          audiosObject[ audio.dataset.name ] = audio;
-        }
-
-        // Retorna objeto de áudios
-        return audiosObject;
+        // Atribui a áudio seu volume inicial
+        for( let audio of targetAudios ) audio.volume = audioVolume[ type ];
       }
     }
-  } );
+  };
 
-  // Captura de áudios
+  // Captura músicas e efeitos sonoros
+  ( function () {
+    // Identificadores
+    var audioTypes = [ 'track', 'effect' ];
 
-  /// Músicas
-  assets.audios.soundTracks = assets.audios.getByType( 'track', .25 );
+    // Itera por tipos de áudio
+    for( let type of audioTypes ) {
+      // Identificadores
+      let targetAudios = document.querySelectorAll( `audio[ data-type="${ type }" ]` ),
+          targetProperty = 'sound' + type[ 0 ].toUpperCase() + type.slice( 1 ) + 's';
 
-  /// Efeitos sonoros
-  assets.audios.soundEffects = assets.audios.getByType( 'effect', .1 )
+      // Registra áudios no objetivo de seu respectivo tipo
+      for( let audio of targetAudios ) assets.audios[ targetProperty ][ audio.dataset.name ] = audio;
+    }
+  } )();
 }

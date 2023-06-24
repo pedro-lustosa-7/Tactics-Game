@@ -152,6 +152,9 @@ Object.defineProperties( LoadingScreen, {
         var userData = data[ 1 ],
             gameUser = m.GameUser.current = new m.GameUser( { userData: userData } );
 
+        // Define volume inicial de áudios
+        m.assets.audios.setStartingVolume( userData.preferences.audioVolume );
+
         // Atualiza transparência do texto de iniciar
         startText.alpha = 1;
 

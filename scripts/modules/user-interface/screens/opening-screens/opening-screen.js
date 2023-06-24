@@ -339,7 +339,7 @@ Object.defineProperties( OpeningScreen, {
           soundTrackBar = audioContainer.addChild( new m.ManualProgressBar( {
             name: 'sound-tracks',
             caption: modalTexts.soundTracks,
-            startDegree: Object.values( m.assets.audios.soundTracks )[0].volume,
+            startDegree: Object.values( m.assets.audios.soundTracks )[ 0 ].volume,
             action: ( currentDegree ) => Object.values( m.assets.audios.soundTracks ).forEach( audio => audio.volume = currentDegree ),
             isToShowDegree: true,
             styleData: { barBorderRadius: 10 }
@@ -347,7 +347,7 @@ Object.defineProperties( OpeningScreen, {
           soundEffectBar = audioContainer.addChild( new m.ManualProgressBar( {
             name: 'sound-effects',
             caption: modalTexts.soundEffects,
-            startDegree: Object.values( m.assets.audios.soundEffects )[0].volume,
+            startDegree: Object.values( m.assets.audios.soundEffects )[ 0 ].volume,
             action: ( currentDegree ) => Object.values( m.assets.audios.soundEffects ).forEach( audio => audio.volume = currentDegree ),
             isToShowDegree: true,
             styleData: { barBorderRadius: 10 }
@@ -359,8 +359,29 @@ Object.defineProperties( OpeningScreen, {
       // Inserção da modal com barras de progresso
       return new m.AlertModal( {
         name: 'audio-modal',
-        component: audioContainer
+        component: audioContainer,
+        action: updateAudioPreferences
       } ).insert();
+
+      // Funções
+
+      /// Salva no servidor ajustes ao volume dos áudios
+      function updateAudioPreferences() {
+        // Identificadores
+        var audioVolume = {
+          soundTracks: Number( soundTrackBar.container.bar.degree.toFixed( 2 ) ),
+          soundEffects: Number( soundEffectBar.container.bar.degree.toFixed( 2 ) )
+        },
+        updateTarget = m.GameUser.current.name == m.GameUser.globalUser ? 'session' : 'user';
+
+        // Envia requisição para atualização das preferências de usuário
+        m.app.sendHttpRequest( {
+          path: `/actions/update-${ updateTarget }${ location.search }`,
+          method: 'PATCH',
+          headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+          body: JSON.stringify( { dataObject: { 'preferences.audioVolume': audioVolume } } )
+        } );
+      }
     }
   },
   // Mostra atalhos de telas que os têm
