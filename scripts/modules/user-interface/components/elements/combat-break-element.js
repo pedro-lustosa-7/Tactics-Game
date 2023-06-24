@@ -134,7 +134,8 @@ export const CombatBreakElement = function ( config = {} ) {
             pointsDisplayer = sectionBody.pointsDisplayer = sectionBody.addChild( new PIXI.Graphics() ),
             plusArrow = sectionBody.plusArrow = sectionBody.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
             assignedPoints = sectionBody.assignedPoints = sectionBody.addChild( new PIXI.BitmapText( sectionObject.assignedPoints.toString(), bodyStyle ) ),
-            dices = pointsDisplayer.dices = [];
+            dices = pointsDisplayer.dices = [],
+            pointSources = pointsDisplayer.pointSources = {};
 
         // Define os pontos mínimos e máximos que podem haver no visualizador
         [ bodySection.minPoints, bodySection.maxPoints ] = [ Number( assignedPoints.text ), 10 ];
@@ -148,6 +149,9 @@ export const CombatBreakElement = function ( config = {} ) {
         // Adiciona dados iniciais ao visualizador de pontos
         for( let i = 0; i < Math.abs( bodySection.minPoints ); i++ )
           dices.push( pointsDisplayer.addChild( elementBody.buildDie( bodySection, [ 'attackModifiers', 'defenseModifiers' ].includes( sectionName ) ) ) );
+
+        // Registra quantidade de pontos que provém dos pontos iniciais no visualizador de pontos
+        pointSources.base = bodySection.minPoints;
 
         // Atribuição de textos suspensos
 
@@ -560,6 +564,30 @@ defineProperties: {
     /// Execução da parada de combate
     component.currentExecution = null;
 
+    /// Inseri parada de combate
+    component.insert = function ( progressAction, isValid = false ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( typeof progressAction == 'function' );
+        m.oAssert( typeof isValid == 'boolean' );
+      }
+
+      // Gera modal da parada de combate
+      new m.InteractionModal( {
+        name: 'combat-break',
+        component: this,
+        action: progressAction,
+        isToKeepAfterAction: true,
+        isValid: isValid
+      } ).replace();
+
+      // Sinaliza início da parada de combate
+      m.events.breakStart.combat.emit( m.GameMatch.current, { combatBreak: this } );
+
+      // Retorna parada de combate
+      return this;
+    }
+
     /// Retorna modificadores de ataque ou defesa da parada
     component.getCombatModifiers = function ( being ) {
       // Validação
@@ -568,7 +596,7 @@ defineProperties: {
       // Identificadores
       var { attacker, defender } = this,
           { maneuver, maneuverSource } = being == attacker ? this.attack : ( this.defense ?? {} ),
-          modifierDices = this.body.sections[ being == attacker ? 'attackModifiers' : 'defenseModifiers' ]?.body.pointsDisplayer.dices,
+          { pointSources } = this.body.sections[ being == attacker ? 'attackModifiers' : 'defenseModifiers' ]?.body.pointsDisplayer ?? {},
           beingManeuvers = being.content.stats.effectivity.maneuvers,
           maneuverRank = [ 'primary', 'secondary' ].find( rank => beingManeuvers[ rank ] == maneuverSource ),
           modifiers = {};
@@ -635,8 +663,14 @@ defineProperties: {
       if( maneuver instanceof m.ManeuverDodge && this.attack.maneuver instanceof m.ManeuverThrow )
         modifiers.throwPenalty = -2;
 
-      // Caso dados existam, captura modificador de agilidade
-      if( modifierDices ) modifiers.agility = modifierDices.filter( dieContainer => dieContainer.icon.name == 'agility' ).length;
+      // Itera por origem dos pontos de modificadores
+      for( let pointSource in pointSources ) {
+        // Filtra pontos inicialmente atribuídos
+        if( pointSource == 'base' ) continue;
+
+        // Atribui pontos da origem alvo ao objeto de modificadores
+        modifiers[ pointSource ] = pointSources[ pointSource ];
+      }
 
       // Trata modificadores para que estejam dentro de suas delimitações mínima e máxima
       for( let modifier in modifiers ) modifiers[ modifier ] = Math.max( -5, Math.min( 5, modifiers[ modifier ] ) );
@@ -964,6 +998,9 @@ defineProperties: {
 
       // Remove do canvas modal da parada do combate
       modal.remove();
+
+      // Sinaliza fim da parada de combate
+      m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: this } );
     }
 
     // Atribuição de propriedades de 'body'
@@ -1107,13 +1144,16 @@ defineProperties: {
     }
 
     /// Adiciona ponto a um visualizador de pontos
-    rootBody.addPoint = function ( bodySection ) {
+    rootBody.addPoint = function ( bodySection, source = 'agility' ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+        m.oAssert( [ 'agility' ].includes( source ) );
+      }
 
       // Identificadores
       var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
-          { dices } = pointsDisplayer;
+          { dices, pointSources } = pointsDisplayer;
 
       // Não executa função caso seção esteja desabilitada
       if( !bodySection.isEnabled ) return false;
@@ -1132,18 +1172,24 @@ defineProperties: {
       /// De pontos atribuídos
       assignedPoints.text = Number( assignedPoints.text ) + 1;
 
+      // Atualiza registro sobre quantidade de pontos da origem passada
+      pointSources[ source ] = source in pointSources ? pointSources[ source ] + 1 : 1;
+
       // Controla dados do visualizador de pontos, em função da quantidade atual de pontos atribuídos
       return Number( assignedPoints.text ) > 0 ? this.addDie( bodySection ) : this.removeDie( bodySection );
     }
 
     /// Remove ponto de um visualizador de pontos
-    rootBody.removePoint = function ( bodySection ) {
+    rootBody.removePoint = function ( bodySection, source = 'agility' ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.values( this.sections ).some( section => section == bodySection ) );
+        m.oAssert( [ 'agility' ].includes( source ) );
+      }
 
       // Identificadores
       var { availablePoints, pointsDisplayer, assignedPoints } = bodySection.body,
-          { dices } = pointsDisplayer;
+          { dices, pointSources } = pointsDisplayer;
 
       // Não executa função caso seção esteja desabilitada
       if( !bodySection.isEnabled ) return false;
@@ -1158,6 +1204,9 @@ defineProperties: {
 
       /// De pontos atribuídos
       assignedPoints.text = Number( assignedPoints.text ) - 1;
+
+      // Atualiza registro sobre quantidade de pontos da origem passada
+      pointSources[ source ] = source in pointSources ? pointSources[ source ] - 1 : -1;
 
       // Controla dados do visualizador de pontos, em função da quantidade atual de pontos atribuídos
       return Number( assignedPoints.text ) < 0 ? this.addDie( bodySection ) : this.removeDie( bodySection );

@@ -1171,7 +1171,7 @@ Object.defineProperties( MatchScreen, {
       /// Adiciona evento para desfazer filtros de exibição de cartas
       window.addEventListener( 'keyup', MatchScreen.showAllCards );
 
-      /// Adiciona evento de alternamento da exibição das seções de cartas
+      /// Adiciona evento de alternamento da exibição das designações de cartas
       window.addEventListener( 'keydown', MatchScreen.toggleCardDesignations );
 
       /// Adiciona evento para na barra de informações alternar visibilidade entre o componente de preparo e o de atividade

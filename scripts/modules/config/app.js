@@ -84,8 +84,8 @@ defineProperties: {
     /// Registro do objeto do Pixi no plugin do Gsap
     PixiPlugin.registerPIXI( PIXI );
 
-    // Cria socket de conexão do usuário com o jogo
-    m.sockets.create();
+    // Executa configurações do socket a conectar usuário com o servidor
+    m.sockets.init();
 
     // Executa configurações da barra de notificações
     m.noticeBar.init();
@@ -208,6 +208,30 @@ defineProperties: {
     hoverTextContainer.parent.removeChild( hoverTextContainer ).destroy( { children: true } );
   }
 
+  // Bloqueia interação com o jogo
+  app.blockInteraction = function () {
+    // Validação
+    if( this.isInDevelopment ) m.oAssert( this.isToStopEventPropagation >= 0 );
+
+    // Impede eventos por padrão bloqueáveis
+    this.isToStopEventPropagation++;
+
+    // Altera cursor para indicar bloqueio, e desabilita eventos de clique
+    [ this.view.parentElement.style.cursor, this.view.style.pointerEvents ] = [ 'wait', 'none' ];
+  }
+
+  // Desbloqueia interação com o jogo
+  app.unblockInteraction = function () {
+    // Validação
+    if( this.isInDevelopment ) m.oAssert( this.isToStopEventPropagation > 0 );
+
+    // Reverte impedimento de eventos por padrão bloqueáveis
+    this.isToStopEventPropagation--;
+
+    // Se já aplicável, restaura aparência do cursor, e interatividade com o canvas
+    if( !this.isToStopEventPropagation ) [ this.view.parentElement.style.cursor, this.view.style.pointerEvents ] = [ '', '' ];
+  }
+
   // Envia requisição de Http
   app.sendHttpRequest = function ( config = {} ) {
     // Identificadores
@@ -226,14 +250,8 @@ defineProperties: {
       m.oAssert( [ onEnd, onLoad, onError ].every( value => !value || typeof value == 'function' ) );
     }
 
-    // Para caso ações do usuário devam ser bloqueadas durante requisição
-    if( isToBlock ) {
-      // Impede eventos por padrão bloqueáveis
-      app.isToStopEventPropagation++;
-
-      // Altera cursor para indicar que requisição está em andamento, e desabilita eventos de clique
-      [ app.view.parentElement.style.cursor, app.view.style.pointerEvents ] = [ 'wait', 'none' ];
-    }
+    // Caso ações do usuário devam ser bloqueadas durante requisição, realiza bloqueio
+    if( isToBlock ) app.blockInteraction();
 
     // Retorna promessa com execução da requisição
     return new Promise( function ( resolve, reject ) {
@@ -256,18 +274,11 @@ defineProperties: {
       if( onEnd ) request.addEventListener( 'loadend', () => onEnd( request ) );
 
       // Caso tela tenha sido bloqueada, adiciona evento para a desbloquear
-      if( isToBlock )
-        request.addEventListener( 'loadend', function () {
-          // Restaura aparência do cursor, e interatividade com o canvas
-          [ app.view.parentElement.style.cursor, app.view.style.pointerEvents ] = [ '', '' ];
-
-          // Reverte impedimento de eventos por padrão bloqueáveis
-          app.isToStopEventPropagation--;
-        } );
+      if( isToBlock ) request.addEventListener( 'loadend', () => app.unblockInteraction() );
 
       // Caso requisição deva notificar usuário sobre eventual erro de rede, adiciona essa operação
       if( !isSilentError )
-        request.addEventListener( 'error', () => m.noticeBar.show( m.languages.notices.getMiscText( 'failed-request' ), 'lifted' ) );
+        request.addEventListener( 'error', () => m.noticeBar.show( m.languages.notices.getNetworkText( 'failed-request' ), 'lifted' ) );
 
       // Envia requisição
       request.send( body );

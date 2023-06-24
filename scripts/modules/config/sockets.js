@@ -8,28 +8,37 @@ export const sockets = {};
 
 /// Propriedades iniciais
 defineProperties: {
-  // Socket para conexão com o jogo
+  // Socket para conexão com o servidor
   sockets.current = null;
 
-  // Cria e configura socket de conexão do usuário com o jogo
-  sockets.create = function () {
+  // Cria e configura socket de conexão do usuário com o servidor
+  sockets.init = function () {
     // Criação do socket
     this.current = io( '/game' );
 
-    // Evento para encerrar atividades em caso de desligamento do servidor
-    this.current.addEventListener( 'shut-down', sockets.shutDown );
+    // Evento para, após eventuais reconexões, restaurar no servidor dados perdidos ante uma desconexão
+    this.current.addEventListener( 'connect', sockets.resendData );
 
-    // Evento para exibir mensagens de notificação acionadas pelo servidor
+    // Evento para tratar desconexões do socket com o servidor
+    this.current.addEventListener( 'disconnect', sockets.handleDisconnection );
+
+    // Evento para exibir mensagens de notificreconnect-to-matchação acionadas pelo servidor
     this.current.addEventListener( 'notify-user', sockets.notifyUser );
 
     // Evento para se gerar uma partida após o encontro de um oponente adequado
-    this.current.addEventListener( 'match-created', sockets.createMatch );
+    this.current.addEventListener( 'create-match', sockets.createMatch );
 
-    // Evento para concluir uma partida, por força da desistência de um jogador
-    this.current.addEventListener( 'concede-match', sockets.concedeMatch );
+    // Evento para preparar usuário na partida para seu fim programado, devido à desconexão de um jogador
+    this.current.addEventListener( 'schedule-match-abort-by-disconnect', sockets.scheduleMatchAbortByDisconnect );
+
+    // Evento para tratar reconexões de um jogador à partida em que se estiver
+    this.current.addEventListener( 'handle-match-reconnections', sockets.handleMatchReconnections );
 
     // Evento para abortar uma partida, por força da desconexão de um jogador
     this.current.addEventListener( 'abort-match', sockets.abortMatch );
+
+    // Evento para concluir uma partida, por força da desistência de um jogador
+    this.current.addEventListener( 'concede-match', sockets.concedeMatch );
 
     // Evento para se acionar uma ação propagada
     this.current.addEventListener( 'execute-action', sockets.executeAction );
@@ -60,18 +69,70 @@ defineProperties: {
 
     // Evento para a progressão de uma parada de destino
     this.current.addEventListener( 'progress-fate-break', sockets.progressFateBreak );
+
+    // Evento para encerrar atividades em caso de desligamento do servidor
+    this.current.addEventListener( 'shut-down', sockets.shutDown );
   }
 
-  // Encerra atividades em caso de desligamento do servidor
-  sockets.shutDown = function ( shutDownReason = 'error' ) {
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( [ 'manual', 'error' ].includes( shutDownReason ) );
+  // Atualiza dados do usuário acessando o jogo no socket do servidor
+  sockets.updateUserData = async function () {
+    // Captura dos dados do usuário acessando o jogo
+    var userData = await m.GameUser.loadData();
 
-    // Notifica a usuário sobre encerramento das atividades, e recarrega a tela após seu consentimento
-    new m.AlertModal( {
-      text: m.languages.notices.getMiscText( `server-shut-down-${ shutDownReason }` ),
-      action: () => location.reload()
-    } ).replace();
+    // Vincula ao socket do servidor dados pertinentes do usuário alvo
+    await sockets.current.emitWithAck( 'set-data', { 'user.name': userData.name, 'user.ranking': userData.ranking, 'user.matches': userData.matches } );
+
+    // Retorna dados do usuário
+    return userData;
+  }
+
+  // Após eventuais reconexões, restaura no servidor dados perdidos ante uma desconexão
+  sockets.resendData = async function () {
+    // Caso não exista uma partida real em andamento, desconsidera reconexão
+    if( !m.GameMatch.current || m.GameMatch.current.isSimulation ) return;
+
+    // Identificadores
+    var playerParity = m.GamePlayer.current?.parity;
+
+    // Reatualiza socket do servidor com dados do usuário atual
+    await sockets.updateUserData();
+
+    // Reconecta socket à sala da partida
+    sockets.current.emit( 'reconnect-to-match', { matchName: m.GameMatch.current.name, playerParity: playerParity ?? '' } );
+
+    // Caso usuário seja um jogador, trata sua reconexão à partida
+    if( playerParity ) sockets.handleMatchReconnections( playerParity );
+  }
+
+  // Trata desconexões do socket com o servidor
+  sockets.handleDisconnection = function () {
+    // Caso não exista uma partida real em andamento e não se esteja procurando uma, desconsidera desconexão
+    if( !m.GameMatch.isInMatchmaking && ( !m.GameMatch.current || m.GameMatch.current.isSimulation ) ) return;
+
+    // Para caso se esteja procurando uma partida
+    if( m.GameMatch.isInMatchmaking ) {
+      // Indica que uma partida não está mais sendo procurada
+      m.GameMatch.isInMatchmaking = false;
+
+      // Notifica a usuário sobre problemas de rede
+      return m.noticeBar.show( m.languages.notices.getNetworkText( 'failed-request' ), 'lifted' );
+    }
+
+    // Para caso usuário não seja um jogador da partida em andamento
+    if( !m.GamePlayer.current ) {
+      // Programa notificação sobre remoção da partida
+      setTimeout( function () {
+        return new m.AlertModal( {
+          text: m.languages.notices.getNetworkText( 'removed-from-match-by-disconnect' )
+        } ).insert();
+      }, 5 );
+
+      // Altera tela do usuário para a de abertura
+      return m.GameScreen.change( new m.OpeningScreen() );
+    }
+
+    // Prepara usuário para fim programado da partida em andamento
+    sockets.scheduleMatchAbortByDisconnect( m.GamePlayer.current.parity );
   }
 
   // Exibe mensagens de notificação acionadas pelo servidor
@@ -80,15 +141,31 @@ defineProperties: {
     return m.noticeBar.show( m.languages.notices.getInvalidationText( messageName, messageConfig ), ...classNames );
   }
 
-  // Vincula ao socket do servidor dados diversos
-  sockets.setData = async function ( dataObject = {} ) {
-    await this.current.emitWithAck( 'set-data', dataObject );
-  }
+  // Inicia procura por uma partida
+  sockets.enterMatchmaking = async function () {
+    // Não executa função caso usuário a procurar uma partida seja o global
+    if( m.GameUser.current.name == m.GameUser.globalUser )
+      return new m.AlertModal( {
+        text: m.languages.notices.getModalText( 'only-users-allowed' )
+      } ).insert();
 
-  // Entra na criação de partidas
-  sockets.enterMatchmaking = function () {
-    // Indica que jogador alvo aguarda criação de uma partida
-    this.current.emit( 'enter-matchmaking' );
+    // Não executa função caso ambiente seja o de produção
+    if( !m.app.isInDevelopment )
+      return new m.AlertModal( {
+        text: m.languages.notices.getModalText( 'multiplayer-not-available' )
+      } ).insert();
+
+    // Não executa função caso socket não esteja conectado
+    if( !sockets.current.connected ) return m.noticeBar.show( m.languages.notices.getNetworkText( 'failed-request' ), 'lifted' );
+
+    // Envia a socket dados atualizados do usuário
+    await sockets.updateUserData();
+
+    // Indica que uma partida está sendo procurada
+    m.GameMatch.isInMatchmaking = true;
+
+    // Emite evento para entrada na sala de procura por partidas
+    m.sockets.current.emit( 'enter-matchmaking' )
   }
 
   // Gera uma nova partida
@@ -103,12 +180,81 @@ defineProperties: {
     // Identificadores
     var matchUsers = usersData.map( userData => userData.name == m.GameUser.current.name ? m.GameUser.current : new m.GameUser( { userData: userData } ) );
 
+    // Indica que uma partida não está mais sendo procurada
+    m.GameMatch.isInMatchmaking = false;
+
     // Navega para a tela de partidas
     return m.GameScreen.change( new m.MatchScreen( {
       matchName: matchName,
       matchUsers: matchUsers,
       matchDecks: [ matchUsers[ 0 ].decks[ 0 ], matchUsers[ 1 ].decks[ 0 ] ]
     } ) );
+  }
+
+  // Prepara usuário na partida para seu fim programado, devido à desconexão de um jogador
+  sockets.scheduleMatchAbortByDisconnect = function ( playerParity ) {
+    // Identificadores
+    var isSelf = m.GamePlayer.current?.parity == playerParity;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+
+    // Programa evento para abortar partida
+    m.GameMatch.current.abortTimeout = setTimeout( sockets.abortMatch.bind( sockets ), 1000 * 60, playerParity );
+
+    // Bloqueia interação com o jogo
+    m.app.blockInteraction();
+
+    // Notifica usuário sobre problema de conectividade
+    m.noticeBar.show( m.languages.notices.getNetworkText( 'match-disconnect-' + ( isSelf ? 'player' : 'other' ), { playerParity: playerParity } ) );
+  }
+
+  // Trata reconexões de um jogador à partida em que se estiver
+  sockets.handleMatchReconnections = function ( playerParity ) {
+    // Identificadores
+    var isSelf = m.GamePlayer.current?.parity == playerParity;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+
+    // Cancela eventual evento para a finalização da partida
+    m.GameMatch.current.abortTimeout &&= clearTimeout( m.GameMatch.current.abortTimeout ) ?? null;
+
+    // Notifica sobre reconexão bem-sucedida do usuário alvo
+    m.noticeBar.show(
+      m.languages.notices.getNetworkText( 'match-reconnect-' + ( isSelf ? 'player' : 'other' ), { playerParity: playerParity } ), 'green', 'fast'
+    );
+
+    // Desbloqueia interação com o jogo
+    m.app.unblockInteraction();
+  }
+
+  // Aborta uma partida, por força da desconexão de um jogador
+  sockets.abortMatch = function ( playerParity ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
+
+    // Identificadores
+    var modalText = 'abort-match-by-disconnect-' + ( m.GamePlayer.current?.parity == playerParity ? 'player' : 'other' );
+
+    // Desbloqueia interação com o jogo
+    m.app.unblockInteraction();
+
+    // Caso usuário seja o jogador não desconectado, atualiza no servidor dados da partida
+    if( m.GamePlayer.current && m.GamePlayer.current.parity != playerParity ) m.GameMatch.current.updateServer();
+
+    // Programa notificação sobre encerramento da partida por desconexão de um jogador
+    setTimeout( function () {
+      return new m.AlertModal( {
+        text: m.languages.notices.getNetworkText( modalText, { playerParity: playerParity } )
+      } ).insert();
+    }, 5 );
+
+    // Altera tela do usuário para a de abertura
+    m.GameScreen.change( new m.OpeningScreen() );
   }
 
   // Conclui uma partida, por força da desistência de um jogador
@@ -144,32 +290,6 @@ defineProperties: {
     } ).replace();
   }
 
-  // Aborta uma partida, por força da desconexão de um jogador
-  sockets.abortMatch = function ( config = {} ) {
-    // Não executa função caso não exista mais uma partida ativa
-    if( !m.GameMatch.current ) return;
-
-    // Identificadores pré-validação
-    var { data = {} } = config,
-        { playerParity } = data;
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
-
-    // Identificadores pós-validação
-    var aborter = m.GameMatch.current.players[ playerParity ],
-        modalText = 'abort-match-by-disconnect-' + ( m.GamePlayer.current ? 'player' : 'other' );
-
-    // Caso usuário seja o jogador restante, atualiza no servidor dados da partida
-    if( m.GamePlayer.current ) m.GameMatch.current.updateServer();
-
-    // Notifica usuário sobre encerramento da partida por desconexão de um jogador
-    return new m.AlertModal( {
-      text: m.languages.notices.getModalText( modalText, { aborter: aborter } ),
-      action: () => m.GameScreen.change( new m.OpeningScreen() )
-    } ).replace();
-  }
-
   // Propaga uma ação para o oponente de uma partida
   sockets.propagateAction = function ( eventData = {} ) {
     // Não executa função caso ação já seja uma propagada
@@ -190,7 +310,7 @@ defineProperties: {
         flowChain = gameMatch.flow.toChain();
 
     // Emite evento para propagação da ação
-    this.current.emit( 'propagate-action', { matchName: gameMatch.name, flowChain: flowChain, actionObject: actionObject } );
+    sockets.current.emit( 'propagate-action', { matchName: gameMatch.name, flowChain: flowChain, actionObject: actionObject } );
   }
 
   // Executa uma ação propagada
@@ -534,5 +654,26 @@ defineProperties: {
 
     // Progride parada de destino
     m.GameMatch.fateBreakExecution.next( value );
+  }
+
+  // Encerra atividades em caso de desligamento do servidor
+  sockets.shutDown = function ( shutDownReason = 'error' ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 'manual', 'error' ].includes( shutDownReason ) );
+
+    // Não executa função caso usuário não esteja em uma partida real, e não esteja procurando uma
+    if( !m.GameMatch.isInMatchmaking && ( !m.GameMatch.current || m.GameMatch.current.isSimulation ) ) return;
+
+    // Força indicação de que usuário não está mais buscando uma partida
+    m.GameMatch.isInMatchmaking = false;
+
+    // Nulifica eventual partida atual
+    m.GameMatch.current = null;
+
+    // Notifica a usuário sobre encerramento das atividades, e recarrega a tela após seu consentimento
+    new m.AlertModal( {
+      text: m.languages.notices.getNetworkText( `server-shut-down-${ shutDownReason }` ),
+      action: () => location.reload()
+    } ).replace();
   }
 }

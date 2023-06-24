@@ -964,7 +964,7 @@ Object.defineProperties( DeckBuildingScreen, {
       /// Adiciona evento de inativação de todos os filtros de dadas seções
       window.addEventListener( 'keydown', DeckBuildingScreen.inactivateSectionFilters );
 
-      /// Adiciona evento de alternamento da exibição das seções de cartas
+      /// Adiciona evento de alternamento da exibição das designações de cartas
       window.addEventListener( 'keydown', DeckBuildingScreen.toggleCardDesignations );
 
       /// Adiciona evento de alternamento do modo de layout

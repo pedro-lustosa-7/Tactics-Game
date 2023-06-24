@@ -114,10 +114,6 @@ import * as m from '../../../../modules.js';
         return 'Teu oponente acaba de desistir desta partida. Por conta disso, tu és o vencedor.';
       case 'win-by-concession-other':
         return `O ${ m.languages.keywords.getParity( config.loser.parity ).toLowerCase() } acaba de desistir desta partida. Por conta disso, o ${ m.languages.keywords.getParity( config.winner.parity ).toLowerCase() } é o vencedor.`;
-      case 'abort-match-by-disconnect-player':
-        return 'Teu oponente acaba de se desconectar desta partida. Por conta disso, a partida será abortada.';
-      case 'abort-match-by-disconnect-other':
-        return `O ${ m.languages.keywords.getParity( config.aborter.parity ).toLowerCase() } acaba de se desconectar desta partida. Por conta disso, a partida será abortada.`;
       case 'name-deck-set':
         return `Nomeia este ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
       case 'name-deck-set-placeholder':
@@ -702,16 +698,39 @@ import * as m from '../../../../modules.js';
     }
   }
 
-  // Para notificações diversas
-  notices.getMiscText = function ( textName, config = {} ) {
+  // Para notificações relacionadas à conectividade e afins
+  notices.getNetworkText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
+      case 'failed-request':
+        return 'Um erro de rede ocorreu. Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
       case 'server-shut-down-manual':
         return 'O servidor do jogo foi desligado. Por conta disso, tuas atividades atuais serão perdidas.';
       case 'server-shut-down-error':
         return 'O servidor do jogo foi desligado, por ter encontrado um erro. Ele está sendo reiniciado ou deverá o ser em breve, mas não é possível reenviar a ele tuas atividades atuais, pelo que o jogo será reiniciado.';
-      case 'failed-request':
-        return 'Um erro de rede ocorreu. Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
+      case 'removed-from-match-by-disconnect':
+        return 'Por conta de problemas de conexão, foi preciso te remover da partida em que estavas.';
+      case 'match-disconnect-player':
+        return 'Tua conexão com o servidor foi perdida. Se não conseguirmos a restaurar em até 1 minuto, esta partida será abortada.';
+      case 'match-disconnect-other':
+        return `O ${ m.languages.keywords.getParity( config.playerParity ).toLowerCase() } se desconectou do servidor. Caso ele não se reconecte em até 1 minuto, esta partida será abortada.`;
+      case 'match-reconnect-player':
+        return `Foste reconectado ao servidor.`;
+      case 'match-reconnect-other':
+        return `O ${ m.languages.keywords.getParity( config.playerParity ).toLowerCase() } foi reconectado ao servidor.`;
+      case 'abort-match-by-disconnect-player':
+        return 'Não está sendo possível te reconectar ao servidor. Por conta disso, a partida em que estavas foi abortada.';
+      case 'abort-match-by-disconnect-other':
+        return `Não foi possível reconectar o ${ m.languages.keywords.getParity( config.playerParity ).toLowerCase() } ao servidor. Por conta disso, a partida em que estavas foi abortada.`;
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações diversas
+  notices.getMiscText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
       case 'small-screen':
         return 'Este jogo requer uma tela de exibição de ao menos 1240 píxeis de largura e 620 píxeis de altura.';
       case 'no-webgl':

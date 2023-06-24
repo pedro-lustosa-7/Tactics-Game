@@ -130,12 +130,12 @@ Object.defineProperties( LoadingScreen, {
       this.addChild( textsContainer );
 
       // Realiza carregamento de ativos, e de dados do usuário
-      Promise.all( [ loadAssets(), loadUserData() ] ).then(
+      Promise.all( [ loadAssets(), m.GameUser.loadData() ] ).then(
         // Executa operações finais após carregamento dos ativos
         finishLoading,
 
         // Informa a usuário eventual erro ao se tentar carregar ativos
-        () => m.noticeBar.show( m.languages.notices.getMiscText( 'failed-request' ), 'lifted' )
+        () => m.noticeBar.show( m.languages.notices.getNetworkText( 'failed-request' ), 'lifted' )
       );
 
       // Funções
@@ -144,24 +144,6 @@ Object.defineProperties( LoadingScreen, {
       function loadAssets() {
         // Retorna promessa a ser cumprida após carregamento dos ativos
         return new Promise( ( resolve, reject ) => loader.load( () => resolve( true ) ) );
-      }
-
-      /// Carrega dados do usuário alvo
-      async function loadUserData() {
-        // Carregamento e captura dos dados do usuário
-        var userData = await m.app.sendHttpRequest( {
-          path: `/actions/load-user-data${ location.search }`,
-          method: 'PATCH',
-          headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
-          isSilentError: true,
-          onLoad: ( request ) => JSON.parse( request.response )
-        } );
-
-        // Vincula ao socket do servidor dados pertinentes do usuário alvo
-        await m.sockets.setData( { 'user.name': userData.name, 'user.ranking': userData.ranking, 'user.matches': userData.matches } );
-
-        // Retorna dados do usuário alvo
-        return userData;
       }
 
       /// Ações a serem executadas após conclusão de carregamento dos ativos

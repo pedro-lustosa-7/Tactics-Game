@@ -415,18 +415,14 @@ defineProperties: {
               defender: defender,
               attack: attack,
               defense: defense
-            } ),
-            combatBreakModal = new m.InteractionModal( {
-              name: 'combat-break',
-              component: combatBreak,
-              action: progressCombatBreakExecution,
-              isToKeepAfterAction: true,
-              isValid: isAttackingPlayer
-            } ).replace(),
-            { submitButton } = combatBreakModal.content.inputsSet;
+            } );
 
-        // Sinaliza início da parada de combate
-        m.events.breakStart.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
+        // Inseri na tela parada de combate, vinculando sua progressão à função 'progressCombatBreakExecution'
+        combatBreak.insert( progressCombatBreakExecution, isAttackingPlayer );
+
+        // Captura modal em que parada de combate está, e seu botão de submissão
+        var combatBreakModal = combatBreak.parent,
+            { submitButton } = combatBreakModal.content.inputsSet;
 
         // Inicia execução da parada de combate, e aguarda sua resolução
         yield ( combatBreak.currentExecution = progressCombatBreak() ).next();
@@ -474,9 +470,6 @@ defineProperties: {
 
         // Remove parada de combate
         combatBreak.remove();
-
-        // Sinaliza fim da parada de combate
-        m.events.breakEnd.combat.emit( m.GameMatch.current, { combatBreak: combatBreak } );
       }
 
       // Finaliza acionamento da ação

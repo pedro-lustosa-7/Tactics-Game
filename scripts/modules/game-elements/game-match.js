@@ -85,6 +85,9 @@ defineProperties: {
   // Execução atual de 'GameMatch.executeFateBreak'
   GameMatch.fateBreakExecution = null;
 
+  /// Indica se uma partida está sendo procurada
+  GameMatch.isInMatchmaking = false;
+
   // Iniciação de propriedades
   GameMatch.init = function ( match ) {
     // Validação
@@ -112,6 +115,9 @@ defineProperties: {
 
     /// Fluxo
     match.flow = {};
+
+    /// Indica se existe alguma operação programada para abortar esta partida
+    match.abortTimeout = null;
 
     /// Inicia uma partida
     match.begin = function () {
@@ -151,7 +157,7 @@ defineProperties: {
         if( m.GamePlayer.current.parity == 'odd' ) this.updateServer();
 
         // Envia evento para atualização da paridade do jogador no servidor
-        m.sockets.setData( { [ dataPath ]: m.GamePlayer.current.parity } );
+        m.sockets.current.emit( 'set-data', { [ dataPath ]: m.GamePlayer.current.parity } );
       }
 
       // Adiciona evento para controlar avanço do fluxo

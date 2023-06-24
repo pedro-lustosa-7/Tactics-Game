@@ -99,4 +99,19 @@ defineProperties: {
     /// Incompletudes
     matches.unfinished = 0;
   }
+
+  // Carrega dados do usuário acessando o jogo
+  GameUser.loadData = async function () {
+    // Carregamento dos dados do usuário
+    var userData = await m.app.sendHttpRequest( {
+      path: `/actions/load-user-data${ location.search }`,
+      method: 'PATCH',
+      headers: [ [ 'content-type', 'application/json' ], [ 'requires-auth', '1' ] ],
+      isSilentError: true,
+      onLoad: ( request ) => JSON.parse( request.response )
+    } );
+
+    // Retorno dos dados do usuário
+    return userData;
+  }
 }

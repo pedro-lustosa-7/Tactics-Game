@@ -669,7 +669,7 @@ Object.defineProperties( DeckViewingScreen, {
       /// Adiciona evento de mudança do componente visível do conteúdo em molduras
       window.addEventListener( 'keydown', DeckViewingScreen.changeFrameContentComponent );
 
-      /// Adiciona evento de alternamento da exibição das seções de cartas
+      /// Adiciona evento de alternamento da exibição das designações de cartas
       window.addEventListener( 'keydown', DeckViewingScreen.toggleCardDesignations );
 
       /// Adiciona evento para mostrar atalhos da tela
