@@ -485,6 +485,50 @@ defineProperties: {
     /// Designação completa
     designation.full = '';
 
+    /// Retorna um número que aponta posição da carta em seu baralho em relação a outras cartas com a mesma designação
+    designation.getIndex = function () {
+      // Identificadores pré-validação
+      var deck = ( card.deck ?? card.summoner.deck );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.Deck );
+
+      // Identificadores pós-validação
+      var sameDesignationCards =
+            card.isEmbedded ? card.attacher.attachments.embedded.filter( deckCard => card.content.designation.full == deckCard.content.designation.full ) :
+            card.isToken ?
+              deck.cards.reduce( ( accumulator, current ) =>
+                accumulator.concat( current.summons?.filter( token => card.content.designation.title == token.content.designation.title ) ?? [] ), []
+              ) :
+            deck.cards.filter( deckCard => card.content.designation.full == deckCard.content.designation.full );
+
+      // Retorna posição da carta ante as demais de mesma designação
+      return sameDesignationCards.indexOf( card );
+    }
+
+    /// Retorna um sufixo a complementar uma designação completa, para que carta seja identificável em relação a outras da partida
+    designation.getSuffix = function () {
+      // Identificadores pré-validação
+      var deck = ( card.deck ?? card.summoner.deck );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.Deck );
+
+      // Identificadores pós-validação
+      var cardSuffix = '',
+          cardParity = deck.owner.parity,
+          cardIndex = this.getIndex();
+
+      // Se aplicável, adiciona ao sufixo da carta paridade de seu jogador
+      if( cardParity ) cardSuffix += ' ' + m.languages.keywords.getParity( cardParity );
+
+      // Se aplicável, adiciona incremento do índice da posição da carta em seu baralho em relação a outras de mesma designação
+      if( cardIndex ) cardSuffix += ' ' + ++cardIndex;
+
+      // Retorna sufixo da carta
+      return cardSuffix;
+    }
+
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 

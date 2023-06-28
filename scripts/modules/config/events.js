@@ -116,6 +116,12 @@ defineProperties: {
   // Para fim de mudanças em condições
   events.conditionChangeEnd = {};
 
+  // Para início de registro de eventos de uma partida
+  events.logChangeStart = {};
+
+  // Para fim de registro de eventos de uma partida
+  events.logChangeEnd = {};
+
   // Métodos não configuráveis de 'events'
   Object.defineProperties( events, {
     // Adiciona evento
@@ -2688,6 +2694,58 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'condition-change-end-decrease', 'condition-change-end-markers', 'condition-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'logChangeStart'
+  logChangeStart: {
+    // Identificadores
+    let logChangeStart = events.logChangeStart;
+
+    // Qualquer mudança de registro
+    logChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'log-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'log-change-start-any', target, handler, config )
+    };
+
+    // Inserção de um novo registro
+    logChangeStart.insert = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'log-change-start-insert', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'log-change-start-insert', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'log-change-start-insert', 'log-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'logChangeEnd'
+  logChangeEnd: {
+    // Identificadores
+    let logChangeEnd = events.logChangeEnd;
+
+    // Qualquer mudança de registro
+    logChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'log-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'log-change-end-any', target, handler, config )
+    };
+
+    // Inserção de um novo registro
+    logChangeEnd.insert = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'log-change-end-insert', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'log-change-end-insert', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'log-change-end-insert', 'log-change-end-any' );
       }
     };
   }

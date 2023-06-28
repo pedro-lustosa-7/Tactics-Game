@@ -52,6 +52,9 @@ export const GameAction = function ( config = {} ) {
 
   // Eventos
 
+  /// Para criar entrada de registro da ação na partida
+  m.events.actionChangeStart.commit.add( this, eventData => gameMatch.log.addEntry( { event: eventData.eventTarget } ) );
+
   /// Para partidas reais e ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
   if( !gameMatch.isSimulation && !this.isPropagated )
     m.events.actionChangeStart.commit.add( this, m.sockets.propagateAction, { context: m.sockets } );

@@ -473,7 +473,7 @@ import * as m from '../../../../modules.js';
   // Para notificações sobre registros de ações
   notices.getActionLog = function ( textName, config = {} ) {
     // Identificadores
-    var { action } = config;
+    var { action, isFull = false } = config;
 
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
@@ -518,10 +518,15 @@ import * as m from '../../../../modules.js';
       }
       case 'action-deploy': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.name.replace( /^.+-/g, '' );
+
+        // Caso registro seja o completo, complementa nome do acionante com sufixo que o discrimina ante outras cartas de mesma designação na partida
+        if( isFull ) committerName += committer.content.designation.getSuffix();
 
         // Retorno do texto
-        return `${ committer.content.designation.full } was deployed to ${ target.name.replace( /^.+-/g, '' ) }.`;
+        return `${ committerName } was deployed to ${ targetName }.`;
       }
       case 'action-disengage': {
         // Identificadores
@@ -614,7 +619,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action;
 
         // Retorno do texto
-        return `${ committer.content.designation.full } was swapped with ${ target.content.designation.full }.`;
+        return `"${ committer.content.designation.full }" was swapped with "${ target.content.designation.full }".`;
       }
       case 'action-transfer': {
         // Identificadores

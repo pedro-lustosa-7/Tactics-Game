@@ -120,7 +120,7 @@ defineProperties: {
     // Atribuição de propriedades de 'frames'
     let frames = matchScreen.frames;
 
-    /// Controla visibilidade de molduras
+    /// Controla visibilidade de molduras, e o conteúdo a ser exibido nelas
     frames.controlVisibility = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, eventTarget } = eventData;
@@ -129,23 +129,23 @@ defineProperties: {
       if( m.app.isInDevelopment )
         m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.ArrangementStep );
 
-      // Altera visibilidade de molduras em função de se etapa do arranjo foi iniciada ou encerrada
+      // Executa operações em função de se etapa do arranjo foi iniciada ou encerrada
       switch( eventType ) {
         case 'begin':
-          // Oculta molduras das reservas
-          for( let frame of [ 0, 1 ] ) this[ frame ].hide();
+          // Oculta molduras das reservas, e as configura para que exibam registros da partida atual
+          for( let frame of [ 0, 1 ] ) this[ frame ].hide().content.init( 'arrangement-step-log' );
 
-          // Exibe molduras do campo
-          for( let frame of [ 2, 3 ] ) this[ frame ].show();
+          // Exibe molduras do campo, e limpa seu conteúdo
+          for( let frame of [ 2, 3 ] ) this[ frame ].show().content.clear();
 
           // Encerra operação
           break;
         case 'finish':
-          // Oculta molduras campo
-          for( let frame of [ 2, 3 ] ) this[ frame ].hide();
+          // Oculta molduras do campo, e as configura para que exibam registros da partida atual
+          for( let frame of [ 2, 3 ] ) this[ frame ].hide().content.init( 'deployment-step-log' );
 
-          // Exibe molduras das reservas
-          for( let frame of [ 0, 1 ] ) this[ frame ].show();
+          // Exibe molduras das reservas, e limpa seu conteúdo
+          for( let frame of [ 0, 1 ] ) this[ frame ].show().content.clear();
       }
     }
 
@@ -1150,13 +1150,16 @@ Object.defineProperties( MatchScreen, {
       /// Adiciona evento para o controle do estágio sendo exibido no contedor do fluxo
       window.addEventListener( 'keydown', MatchScreen.controlDisplayedStage );
 
-      /// Adiciona evento de definição da moldura em foco
+      /// Adiciona evento para a definição da moldura em foco
       window.addEventListener( 'keydown', MatchScreen.setFocusedFrame );
 
-      /// Adiciona evento de exibição das molduras da tela
+      /// Adiciona evento para a exibição das molduras da tela
       window.addEventListener( 'keydown', MatchScreen.toggleFrame );
 
-      /// Adiciona evento de mudança do componente visível do conteúdo em molduras
+      /// Adiciona evento para a exibição de registros da partida atual
+      window.addEventListener( 'keydown', MatchScreen.showLog );
+
+      /// Adiciona evento para a mudança do componente visível do conteúdo em molduras
       window.addEventListener( 'keydown', MatchScreen.changeFrameContentComponent );
 
       /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
@@ -1233,7 +1236,7 @@ Object.defineProperties( MatchScreen, {
     value: function () {
       // Remove eventos 'keydown'
       for( let handler of [
-        MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.changeFrameContentComponent,
+        MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.showLog, MatchScreen.changeFrameContentComponent,
         MatchScreen.showCardsByActivity, MatchScreen.showCardsByReadiness, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardDesignations,
         MatchScreen.toggleInfoBarCardComponent, this.showScreenShortcuts, this.exit
       ] )
@@ -1310,6 +1313,32 @@ Object.defineProperties( MatchScreen, {
       return event.preventDefault();
     }
   },
+  // Exibe registros da partida atual na moldura indicada
+  showLog: {
+    value: function ( event ) {
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || !event.ctrlKey || event.shiftKey || !event.altKey ) return;
+
+      // Apenas executa função caso haja uma partida em andamento
+      if( !m.GameMatch.current ) return;
+
+      // Identifica moldura alvo
+      var matchFlow = m.GameMatch.current.flow,
+          targetFrame = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ];
+
+      // Não continua função caso moldura já esteja exibindo registros da partida
+      if( targetFrame.content.type == 'match-log' ) return;
+
+      // Exibe registros da unidade de fluxo de maior preferência
+      targetFrame.content.init( ( matchFlow.period?.name ?? matchFlow.step?.name ?? 'round' ) + '-log' );
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
   // Altera componente visível do conteúdo em molduras
   changeFrameContentComponent: {
     value: function ( event ) {
@@ -1322,9 +1351,9 @@ Object.defineProperties( MatchScreen, {
       // Identificadores
       var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
           targetComponent =
-            event.shiftKey && event.ctrlKey ? targetFrameContent.container?.info.cardCommand :
-            event.shiftKey                  ? targetFrameContent.container?.info.cardEffects :
-            event.ctrlKey                   ? targetFrameContent.container?.info.cardStats : null;
+            event.shiftKey && event.ctrlKey ? targetFrameContent.container?.info?.cardCommand :
+            event.shiftKey                  ? targetFrameContent.container?.info?.cardEffects :
+            event.ctrlKey                   ? targetFrameContent.container?.info?.cardStats : null;
 
       // Alteração do componente visível na moldura
       if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );

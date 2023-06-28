@@ -34,24 +34,13 @@ export const FlowMove = function ( config = {} ) {
       // Atribuição do nome de exibição
       this.displayName = m.languages.keywords.getFlow( this.flowType );
     }
+
     // Para caso jogada esteja vinculada a um ente
     else {
       // Identificadores
       let matchFlow = m.GameMatch.current.flow,
-          [ sourceTitle, sourceRace ] = [ source.content.designation.title, source.content.typeset.race ],
           moveId = matchFlow.moves[ moveParity ].filter( move => move.source == source ).length + 1,
-          cardId = ( function () {
-            // Identificadores
-            var sourceDeck = ( source.deck ?? source.summoner.deck ),
-                sameDesignationBeings = !source.isToken ?
-                  sourceDeck.cards.beings.filter( being => source.content.designation.full == being.content.designation.full ) :
-                  sourceDeck.cards.reduce( ( accumulator, current ) =>
-                    accumulator.concat( current.summons?.[ sourceRace ]?.filter( token => sourceTitle == token.content.designation.title ) ?? [] ), []
-                  );
-
-            // Retorna posição do ente a que jogada pertence ante os demais de mesma designação
-            return sameDesignationBeings.indexOf( source ) + 1;
-          } )();
+          cardId = source.content.designation.getIndex() + 1;
 
       // Atribuição do nome
       this.name = `${ moveParity }-${ this.name }-${ moveId }-${ source.name }-${ cardId }`;

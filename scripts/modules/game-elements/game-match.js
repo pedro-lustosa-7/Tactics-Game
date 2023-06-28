@@ -116,6 +116,9 @@ defineProperties: {
     /// Fluxo
     match.flow = {};
 
+    /// Objeto para registro de eventos na partida
+    match.log = {};
+
     /// Indica se existe alguma operação programada para abortar esta partida
     match.abortTimeout = null;
 
@@ -183,6 +186,9 @@ defineProperties: {
 
       // Desconfigura ambientes
       this.environments.unconfig();
+
+      // Limpa conteúdo de molduras na tela
+      for( let frame of m.GameScreen.current.frames ) frame.content.clear();
 
       // Remove eventos 'keydown'
       for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
@@ -956,6 +962,50 @@ defineProperties: {
 
     /// Jogadas do jogador par
     moves.even = [];
+
+    // Atribuição de propriedades de 'log'
+    var matchLog = match.log;
+
+    /// Objeto para inserção de registros de eventos na partida
+    matchLog.body = {};
+
+    /// Adiciona entrada de registro de evento
+    matchLog.addEntry = function ( config ) {
+      // Identificadores pré-validação
+      var { event, flowChain = flow.toChain() } = config;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( event instanceof m.GameAction );
+        m.oAssert( flowChain && typeof flowChain == 'string' );
+      }
+
+      // Identificadores pós-validação
+      var stageLogs = this.body[ flowChain ] ??= {},
+          currentEvents = stageLogs.events ??= [],
+          eventData = event instanceof m.GameAction ? configAction() : {};
+
+      // Indica início do registro do evento
+      m.events.logChangeStart.insert.emit( match, { event: event, data: eventData, flowChain: flowChain } );
+
+      // Atualiza arranjo de eventos do estágio alvo
+      currentEvents.push( eventData );
+
+      // Indica fim do registro do evento
+      m.events.logChangeEnd.insert.emit( match, { event: event, data: eventData, flowChain: flowChain } );
+
+      // Funções
+
+      /// Configura o objeto de evento para ações
+      function configAction() {
+        // Retorna objeto relativo a eventos que sejam ações
+        return {
+          name: event.name,
+          object: event.toObject(),
+          description: m.languages.notices.getActionLog( event.name, { action: event, isFull: true } )
+        };
+      }
+    }
   }
 
   // Retorna paradas ativas na partida atual

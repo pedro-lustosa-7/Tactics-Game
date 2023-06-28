@@ -73,6 +73,12 @@ defineProperties: {
     // Adiciona eventos para atualizar estado do uso de teclas de controle
     for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, app.updateKeysPressed );
 
+    // Adiciona evento para tratar configurações do aplicativo segundo sua visibilidade
+    document.addEventListener( 'visibilitychange', app.handleVisibilityChange );
+
+    // Adiciona evento para tratar configurações do aplicativo segundo perda de foco
+    window.addEventListener( 'blur', app.handleBlurChange );
+
     // Impede propagação de eventos 'keydown' quando isso for desejado
     window.addEventListener( 'keydown', app.stopEventPropagation );
 
@@ -290,9 +296,6 @@ defineProperties: {
     // Atualiza estado do uso de teclas de controle
     updateKeysPressed: {
       value: function ( event ) {
-        // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
-        if( event.repeat ) return;
-
         // Identifica tecla de controle alvo – se alguma –, e retorna seu estado de uso
         switch( event.key ) {
           case 'Control':
@@ -302,6 +305,35 @@ defineProperties: {
           case 'Alt':
             return app.keysPressed.alt = event.type == 'keydown' ? true : false;
         }
+      }
+    },
+    // Trata configurações do aplicativo segundo sua visibilidade
+    handleVisibilityChange: {
+      value: function ( event ) {
+        // Apenas executa função quando aplicativo tiver sido ocultado
+        if( document.visibilityState != "hidden" ) return;
+
+        // Identificadores
+        var playingSoundTrack = Object.values( m.GameScreen.current.soundTracks ).find( audio => !audio.paused );
+
+        // Para caso exista uma música sendo tocada
+        if( playingSoundTrack ) {
+          // Interrompe música
+          playingSoundTrack.pause();
+
+          // Adiciona evento para retomar música após aplicativo estar novamente visível
+          document.addEventListener( 'visibilitychange', () => playingSoundTrack.play(), { once: true } );
+        }
+
+        // Indica que todas as teclas de controle não estão mais sendo pressionadas
+        for( let key in app.keysPressed ) app.keysPressed[ key ] = false;
+      }
+    },
+    // Trata configurações do aplicativo segundo perda de foco
+    handleBlurChange: {
+      value: function ( event ) {
+        // Indica que todas as teclas de controle não estão mais sendo pressionadas
+        for( let key in app.keysPressed ) app.keysPressed[ key ] = false;
       }
     },
     // Impedi propagação imediata de eventos 'keydown' quando isso for desejado

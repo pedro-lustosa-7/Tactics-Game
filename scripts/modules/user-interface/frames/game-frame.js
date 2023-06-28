@@ -213,6 +213,9 @@ defineProperties: {
       /// Para caso seja uma casa
       else if( targetContent instanceof m.CardSlot ) this.buildCardSlot( targetContent )
 
+      /// Para caso seja um registro de logs
+      else if( typeof targetContent == 'string' && targetContent.endsWith( '-log' ) ) this.buildLog( targetContent )
+
       /// Para caso seja um conteúdo genérico
       else {
         // Inseri conteúdo na moldura, e o captura
@@ -2535,7 +2538,7 @@ defineProperties: {
       }
     }
 
-    /// Atualiza conteúdo do baralho passado na moldura
+    /// Atualiza conteúdo do baralho na moldura
     content.updateDeck = function ( targetDeck ) {
       // Validação
       if( m.app.isInDevelopment ) {
@@ -2730,6 +2733,7 @@ defineProperties: {
       }
     }
 
+    /// Atualiza conteúdo da casa na moldura
     content.updateCardSlot = function ( eventData ) {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.type == 'card-slot' );
@@ -2742,6 +2746,187 @@ defineProperties: {
 
       // Inicia atualização do conteúdo da casa
       return this.buildCardSlot( sourceSlot, true );
+    }
+
+    /// Monta registro de eventos ocorridos na partida em que se estiver
+    content.buildLog = function ( sourceStage, isUpdate = false, page = 1 ) {
+      // Identificadores
+      var { flow: matchFlow, log: { body: matchLog } } = m.GameMatch.current,
+          stageName = sourceStage.replace( /-log$/, '' ),
+          displayLog = this.container ??= frame.addChild( new PIXI.Container() ),
+          logMarginX = frame.width * .015,
+          frameTexts = m.languages.components.logFrame();
+
+      // Configurações iniciais
+      startConfig: {
+        // Não executa bloco caso moldura deva ser apenas atualizada
+        if( isUpdate ) break startConfig;
+
+        // Definição do tipo de conteúdo
+        this.type = 'match-log';
+
+        // Captura indicador sobre estágio de referência para exibição dos registros de eventos
+        displayLog.source = sourceStage;
+
+        // Posicionamento horizontal do contedor do conteúdo
+        displayLog.x = logMarginX;
+
+        // Adiciona evento para atualização dos registros da partida
+        m.events.logChangeEnd.any.add( m.GameMatch.current, this.updateLog, { context: this } );
+      }
+
+      // Elaboração do conteúdo da moldura
+      buildContent: {
+        // Quando ainda não existente, montagem e captura do cabeçalho
+        displayLog.heading ??= displayLog.addChild( buildHeading() );
+
+        // Caso moldura deva ser atualizada, remove corpo atual
+        if( isUpdate ) displayLog.removeChild( displayLog.body ).destroy( { children: true } );
+
+        // Montagem e captura do corpo
+        displayLog.body = displayLog.addChild( buildBody() );
+      }
+
+      // Funções
+
+      /// Monta cabeçalho
+      function buildHeading() {
+        // Identificadores
+        var headingContainer = new PIXI.Container(),
+            textStyle = {
+              fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -20
+            },
+            headingTitle = headingContainer.title = headingContainer.addChild( new PIXI.BitmapText( frameTexts.getTitle( stageName ), textStyle ) ),
+            headingArrows = headingContainer.arrows = [],
+            nextArrow = headingContainer.arrows.nextArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
+            previousArrow = headingContainer.arrows.previousArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] );
+
+        // Adiciona setas do cabeçalho ao arranjo de setas
+        headingArrows.push( nextArrow, previousArrow );
+
+        // Itera por setas
+        for( let arrow of headingArrows ) {
+          // Redimensiona seta alvo
+          arrow.oScaleByGreaterSize( 15 );
+
+          // Ajusta ponto âncora da seta alvo
+          arrow.anchor.set( .5 );
+
+          // Adiciona seta alvo ao contedor do cabeçalho
+          headingContainer.addChild( arrow );
+
+          // Torna seta alvo interativa
+          arrow.buttonMode = arrow.interactive = true;
+        }
+
+        // Rotaciona seta para exibição de entradas de registro anteriores
+        previousArrow.angle = 180;
+
+        // Posicionamentos
+
+        /// Do título
+        headingTitle.position.set( ( frame.width - logMarginX * 2 ) * .5 - headingTitle.width * .5, 0 );
+
+        /// Da seta para avanço de registros
+        nextArrow.position.set( nextArrow.width * .5, 11.5 );
+
+        /// Da seta para retorno de registros
+        previousArrow.position.set( ( frame.width - logMarginX * 2 ) - previousArrow.width * .5, 11.5 );
+
+        /// Do cabeçalho
+        headingContainer.y = 6;
+
+        // Retorna cabeçalho
+        return headingContainer;
+      }
+
+      /// Monta corpo dos registros
+      function buildBody() {
+        // Identificadores
+        var bodyContainer = new PIXI.Container();
+
+        // Define cadeias de fluxo a terem eventos exibidos
+        setFlowChains: {
+          // Identificadores
+          var flowChains = [],
+              stageSnippet = new RegExp( `(^|\.)${ stageName }(\.|$)` );
+
+          // Itera por cadeias de fluxo já decorridas
+          for( let flowChain in matchLog ) {
+            // Filtra rodadas que não sejam a atual
+            if( !flowChain.startsWith( matchFlow.round?.name ?? '' ) ) continue;
+
+            // Filtra cadeias de fluxo sem o nome do estágio alvo
+            if( !stageSnippet.test( flowChain ) ) continue;
+
+            // Adiciona cadeia de fluxo alvo ao arranjo de cadeias de fluxo a ter o registro exibido
+            flowChains.push( flowChain );
+          }
+
+          // Ordena cadeias de fluxo pertinentes da mais recente a mais antiga
+          flowChains.reverse();
+        }
+
+        // Exibe registros de cadeias de fluxo alvo
+        buildLogs: {
+          // Identificadores
+          let textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -15, maxWidth: frame.width - logMarginX * 2
+              },
+              [ outerMarginY, innerMarginY ] = [ 6, 4 ],
+              maxHeight = frame.height - displayLog.heading.y - displayLog.heading.height;
+
+          // Itera por cadeias de fluxo alvo
+          flowChainLoop: for( let flowChain of flowChains ) {
+            // Identificadores
+            let eventsToLog = matchLog[ flowChain ].events,
+                flowChainText = m.FlowUnit.displayFlowChain( flowChain.slice( flowChain.search( stageName ) + stageName.length + 1 ) );
+
+            // Itera por eventos  a serem registrados
+            eventsLoop: for( let eventData of eventsToLog ) {
+              // Identificadores
+              let entryContainer = new PIXI.Container(),
+                  actionDescription = eventData.description,
+                  textToLog = flowChainText + ': ' + actionDescription,
+                  logEntry = entryContainer.addChild( new PIXI.BitmapText( textToLog, textStyle ) ),
+                  previousEntry = bodyContainer.children.slice( -1 ).pop(),
+                  marginY = previousEntry ? innerMarginY : 0;
+
+              // Caso adição do registro de log atual ultrapasse altura máxima permitida, encerra inserção de registros
+              if( bodyContainer.height + marginY + entryContainer.height > maxHeight ) break flowChainLoop;
+
+              // Adiciona entrada
+              bodyContainer.addChild( entryContainer );
+
+              // Posiciona entrada
+              entryContainer.y = previousEntry ? previousEntry.y + previousEntry.height + marginY : outerMarginY;
+            }
+          }
+        }
+
+        // Posiciona contedor de registros abaixo do cabeçalho
+        bodyContainer.y = displayLog.heading.y + displayLog.heading.height;
+
+        // Retorna contedor de registros
+        return bodyContainer;
+      }
+    }
+
+    /// Atualiza conteúdo dos registros da partida para o estágio atual
+    content.updateLog = function ( eventData ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.type == 'match-log' );
+
+      // Identificadores
+      var { flowChain } = eventData,
+          sourceStage = this.container.source,
+          stageSnippet = new RegExp( `(^|\.)${ sourceStage.replace( /-log$/, '' ) }(\.|$)` );
+
+      // Apenas executa função caso evento tenha ocorrido na cadeia de fluxo sendo exibida
+      if( !stageSnippet.test( flowChain ) ) return;
+
+      // Inicia atualização dos registros da partida
+      return this.buildLog( sourceStage, true );
     }
 
     /// Monta menu de componentes da moldura
@@ -3013,6 +3198,12 @@ defineProperties: {
         case 'card-slot':
           // Remove evento de atualização de dados da casa
           m.events.attachabilityChangeEnd.attachment.remove( this.container.source, this.updateCardSlot, { context: this } );
+
+          // Encerra operação
+          break;
+        case 'match-log':
+          // Remove evento para atualização dos registros da partida
+          m.events.logChangeEnd.any.remove( m.GameMatch.current, this.updateLog, { context: this } );
       }
 
       // Remove conteúdo da moldura, e o destrói

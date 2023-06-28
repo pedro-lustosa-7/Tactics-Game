@@ -8,8 +8,8 @@ export { GameUser } from './modules/game-user.js';
 //// Utilitários
 export { oAssert } from './modules/config/vendors/utils/assert.js';
 import './modules/config/vendors/utils/object-assign-by-copy.js';
-import './modules/config/vendors/utils/kebad-to-camel.js';
-import './modules/config/vendors/utils/to-proper-noun.js';
+import './modules/config/vendors/utils/string-kebad-to-camel.js';
+import './modules/config/vendors/utils/string-to-proper-noun.js';
 import './modules/config/vendors/utils/array-cycle.js';
 import './modules/config/vendors/utils/array-chunk.js';
 

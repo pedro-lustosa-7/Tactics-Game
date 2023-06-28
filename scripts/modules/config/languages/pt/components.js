@@ -601,6 +601,21 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para a moldura de registro de partidas
+    components.logFrame = function () {
+      return {
+        getTitle: function ( stageName ) {
+          // Identificadores
+          var stageText = m.languages.keywords.getFlow( stageName.replace( /(^|-)\d+?(-|$)/g, '' ) ),
+              stageNumber = stageName.replace( /\D/g, '' ),
+              preposition = [ 'Turno', 'Período', 'Bloco', 'Segmento' ].some( flowUnit => stageText.startsWith( flowUnit ) ) ? 'do' : 'da';
+
+          // Retorna texto do cabeçalho do registro de eventos
+          return `Eventos ${ preposition } ${ stageText }${ stageNumber ? ' ' + stageNumber : '' }`;
+        }
+      };
+    }
+
     // Para a moldura de escolha do comandante
     components.commanderFrame = function () {
       return {

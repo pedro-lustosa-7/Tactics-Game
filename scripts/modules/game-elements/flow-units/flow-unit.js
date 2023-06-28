@@ -264,28 +264,44 @@ defineProperties: {
     return stagesArray;
   }
 
-  // Formata uma cadeia de fluxo passada
-  FlowUnit.parseFlowChain = function ( flowChain ) {
+  // Adapta cadeia de fluxo passada para um formato textual
+  FlowUnit.displayFlowChain = function ( flowChain ) {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( flowChain && typeof flowChain == 'string' );
 
     // Identificadores
-    var flowUnits = [ 'round', 'phase', 'step', 'turn', 'period', 'block', 'segment', 'parity' ],
+    var flowUnits = {
+          'round': 'R*', 'phase': '*P', 'step': '*S', 'turn': 'T*', 'period': '*P', 'block': 'B*', 'segment': 'S*', 'parity': 'P*'
+        },
         flowChainArray = flowChain.split( '.' ),
-        flowObject = {};
+        flowText = '';
 
     // Itera por unidades de fluxo
-    for( flowUnit of flowUnits ) {
+    for( let flowUnit in flowUnits ) {
       // Identificadores
-      let regExp = new RegExp( `(^|-)${ flowUnit }(-|$)` ),
-          stageName = flowChainArray.find( stage => regExp.test( stage ) );
+      let flowId = flowUnits[ flowUnit ],
+          regExp = new RegExp( `(^|-)${ flowUnit }(-|$)` ),
+          stageName = flowChainArray.find( stage => regExp.test( stage ) )?.replace( regExp, '' ),
+          charIndex = stageName == 'allocation' ? 1 : 0;
 
-      // Adiciona ao objeto do fluxo nome do estágio encontrado que for relativo à unidade de fluxo alvo
-      flowObject[ flowUnit ] = stageName ?? null;
+      // Filtra unidades de fluxo sem estágio encontrado
+      if( !stageName ) continue;
+
+      // Para turnos, ajusta nome do estágio de modo que apenas releve seu número
+      if( flowUnit == 'turn' ) stageName = stageName.replace( /\D/g, '' )
+
+      // Para blocos dos períodos intersticiais, troca posição da sigla do bloco em sua abreviação
+      else if( flowUnit == 'block' && !/\d/.test( stageName ) ) flowId = '*B'
+
+      // Para paridades, substitui palavra indicadora da paridade por um número a lhe indicar
+      else if( flowUnit == 'parity' ) stageName = stageName == 'odd' ? '1' : '2';
+
+      // Cria trecho abreviado relativo ao estágio alvo
+      flowText += flowId.replace( '*', stageName[ charIndex ].toUpperCase() ) + '-';
     }
 
-    // Retorna objeto do fluxo
-    return flowObject;
+    // Retorna texto sobre cadeia de fluxo, com separador final removido
+    return flowText.replace( /-$/, '' );
   }
 }
 

@@ -600,6 +600,20 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para a moldura de registro de partidas
+    components.logFrame = function () {
+      return {
+        getTitle: function ( stageName ) {
+          // Identificadores
+          var stageText = m.languages.keywords.getFlow( stageName.replace( /(^|-)\d+?(-|$)/g, '' ) ),
+              stageNumber = stageName.replace( /\D/g, '' );
+
+          // Retorna texto do cabeçalho do registro de eventos
+          return `${ stageText }${ stageNumber ? ' ' + stageNumber : '' } Log`;
+        }
+      };
+    }
+
     // Para a moldura de escolha do comandante
     components.commanderFrame = function () {
       return {
