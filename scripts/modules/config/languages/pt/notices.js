@@ -520,10 +520,10 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { committer, target } = action,
             committerName = committer.content.designation.full,
-            targetName = target.name.replace( /^.+-/g, '' );
+            targetName = isFull ? target.name : target.name.replace( /^.+-/g, '' );
 
-        // Caso registro seja o completo, complementa nome do acionante com sufixo que o discrimina ante outras cartas de mesma designação na partida
-        if( isFull ) committerName += committer.content.designation.getSuffix();
+        // Caso registro seja o completo, complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+        if( isFull ) committerName += committer.content.designation.getIndex( true );
 
         // Retorno do texto
         return `${ committerName } mobilizou-se em ${ targetName }.`;
@@ -595,11 +595,27 @@ import * as m from '../../../../modules.js';
       }
       case 'action-summon': {
         // Identificadores
-        let { committer, target, token } = action;
+        let { committer, target, token } = action,
+            committerName = committer.content.designation.full,
+            tokenName = token.content.designation.full,
+            targetName = isFull ? target.name : target.name.replace( /^.+-/g, '' );
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para a ficha
+          tokenName += token.content.designation.getIndex( true, committer.deck );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } convocou ` +
-               `${ token.content.designation.full } em ${ target.name.replace( /^.+-/g, '' ) }.`;
+        return `${ committerName } convocou ${ tokenName } em ${ targetName }.`;
       }
       case 'action-sustain': {
         // Identificadores

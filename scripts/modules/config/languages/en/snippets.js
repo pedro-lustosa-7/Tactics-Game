@@ -138,6 +138,35 @@ import * as m from '../../../../modules.js';
     // Algo em
     snippets.getSomethingIn = ( location, thing = '' ) => thing ? `${ thing } in ${ location }` : `In ${ location }`;
 
+    // Casa em que carta está
+    snippets.getCardPosition = function ( card, isShort = false ) {
+      // Identificadores
+      var positionText = '',
+          slotName = card.slot?.name ?? '';
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+
+      // Caso carta não esteja em nenhuma casa, encerra função
+      if( !slotName ) return positionText;
+
+      // Caso nome abreviado da casa deva ser retornado, converte para ele seu nome completo
+      if( isShort ) slotName = slotName.replace( /^.+-/g, '' );
+
+      // Adiciona ao texto a ser retornado casa em que carta está
+      positionText += `in ${ slotName }`;
+
+      // Caso casa seja uma zona de engajamento, adiciona em que lado carta está
+      if( card.slot instanceof m.EngagementZone )
+        positionText += `; ${ m.languages.keywords.getParity( ( card.deck ?? card.summoner.deck ).owner.parity ).toLowerCase() } side`;
+
+      // Coloca entre parênteses conteúdo a ser retornado
+      positionText = positionText.replace( /(.*)/, ' ($1)' );
+
+      // Retorna texto com localização da carta
+      return positionText;
+    }
+
     // Ordem
     snippets.order = 'Order';
 

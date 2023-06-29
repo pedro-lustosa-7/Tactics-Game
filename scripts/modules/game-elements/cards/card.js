@@ -486,47 +486,28 @@ defineProperties: {
     designation.full = '';
 
     /// Retorna um número que aponta posição da carta em seu baralho em relação a outras cartas com a mesma designação
-    designation.getIndex = function () {
+    designation.getIndex = function ( isAsText = false, targetDeck = null ) {
       // Identificadores pré-validação
-      var deck = ( card.deck ?? card.summoner.deck );
+      var deck = ( card.deck ?? card.summoner?.deck ?? targetDeck );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.Deck );
 
       // Identificadores pós-validação
       var sameDesignationCards =
-            card.isEmbedded ? card.attacher.attachments.embedded.filter( deckCard => card.content.designation.full == deckCard.content.designation.full ) :
+            card.isEmbedded ? card.attacher.attachments.embedded.filter( attachment => card.content.designation.full == attachment.content.designation.full ) :
             card.isToken ?
               deck.cards.reduce( ( accumulator, current ) =>
                 accumulator.concat( current.summons?.filter( token => card.content.designation.title == token.content.designation.title ) ?? [] ), []
               ) :
-            deck.cards.filter( deckCard => card.content.designation.full == deckCard.content.designation.full );
+            deck.cards.filter( deckCard => card.content.designation.full == deckCard.content.designation.full ),
+          cardIndex = !card.isEmbedded && deck == targetDeck ? sameDesignationCards.length : sameDesignationCards.indexOf( card );
 
-      // Retorna posição da carta ante as demais de mesma designação
-      return sameDesignationCards.indexOf( card );
-    }
+      // Caso índice deva ser retornado enquanto um íntegro, encerra função
+      if( !isAsText ) return cardIndex;
 
-    /// Retorna um sufixo a complementar uma designação completa, para que carta seja identificável em relação a outras da partida
-    designation.getSuffix = function () {
-      // Identificadores pré-validação
-      var deck = ( card.deck ?? card.summoner.deck );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.Deck );
-
-      // Identificadores pós-validação
-      var cardSuffix = '',
-          cardParity = deck.owner.parity,
-          cardIndex = this.getIndex();
-
-      // Se aplicável, adiciona ao sufixo da carta paridade de seu jogador
-      if( cardParity ) cardSuffix += ' ' + m.languages.keywords.getParity( cardParity );
-
-      // Se aplicável, adiciona incremento do índice da posição da carta em seu baralho em relação a outras de mesma designação
-      if( cardIndex ) cardSuffix += ' ' + ++cardIndex;
-
-      // Retorna sufixo da carta
-      return cardSuffix;
+      // Caso índice deva ser retornado enquanto um texto, omite-o para caso ele seja o primeiro, e retorna-o incrementado nos demais casos
+      return cardIndex ? ' ' + ++cardIndex : '';
     }
 
     // Atribuição de propriedades de 'content.typeset'

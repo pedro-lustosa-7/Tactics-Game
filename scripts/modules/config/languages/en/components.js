@@ -603,14 +603,15 @@ import * as m from '../../../../modules.js';
     // Para a moldura de registro de partidas
     components.logFrame = function () {
       return {
-        getTitle: function ( stageName ) {
+        getTitle: function ( stageName, stageNumber ) {
           // Identificadores
-          var stageText = m.languages.keywords.getFlow( stageName.replace( /(^|-)\d+?(-|$)/g, '' ) ),
-              stageNumber = stageName.replace( /\D/g, '' );
+          var stageText = m.languages.keywords.getFlow( stageName.replace( /(^|-)\d+?(-|$)/g, '' ) );
 
           // Retorna texto do cabeçalho do registro de eventos
           return `${ stageText }${ stageNumber ? ' ' + stageNumber : '' } Log`;
-        }
+        },
+        nextArrow: 'View later events',
+        previousArrow: 'View previous events'
       };
     }
 

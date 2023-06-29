@@ -6,3 +6,6 @@
 
 # Arquivo de log de acessos ao site
 /users-log.txt
+
+# Diretório para anotações temporárias
+/docs/tmp/

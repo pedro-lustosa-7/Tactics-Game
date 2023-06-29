@@ -1006,6 +1006,31 @@ defineProperties: {
         };
       }
     }
+
+    /// Na cadeia de fluxo passada, indica qual trecho deve ser usado como referência para a montagem do registro de eventos
+    matchLog.getLogStage = function ( flowChain = flow.toChain() ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( typeof flowChain == 'string' );
+
+      // Identificadores
+      var targetStages = [
+        /(?<=\.)(arrangement|deployment|allocation)-step(-\d+)?(?=\.)/,
+        /(?<=\.)battle-turn-\d+\.(pre-combat-break|combat|post-combat-break|redeployment)-period(?=\.)/,
+        /^round-\d+/
+      ];
+
+      // Itera por expressões de estágios possíveis
+      for( let stage of targetStages ) {
+        // Identificadores
+        let stageName = stage.exec( flowChain )?.shift();
+
+        // Caso estágio preferencial tenha sido encontrado, retorna-o
+        if( stageName ) return stageName + '-log';
+      }
+
+      // Indica que não foi encontrado um estágio preferencial
+      return false;
+    }
   }
 
   // Retorna paradas ativas na partida atual

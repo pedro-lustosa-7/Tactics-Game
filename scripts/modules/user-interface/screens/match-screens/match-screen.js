@@ -129,11 +129,15 @@ defineProperties: {
       if( m.app.isInDevelopment )
         m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.ArrangementStep );
 
+      // Identificadores
+      var arrangementName = eventTarget.name,
+          deploymentName = arrangementName.replace( 'arrangement', 'deployment' );
+
       // Executa operações em função de se etapa do arranjo foi iniciada ou encerrada
       switch( eventType ) {
         case 'begin':
           // Oculta molduras das reservas, e as configura para que exibam registros da partida atual
-          for( let frame of [ 0, 1 ] ) this[ frame ].hide().content.init( 'arrangement-step-log' );
+          for( let frame of [ 0, 1 ] ) this[ frame ].hide().content.init( `${ arrangementName }-log` );
 
           // Exibe molduras do campo, e limpa seu conteúdo
           for( let frame of [ 2, 3 ] ) this[ frame ].show().content.clear();
@@ -142,7 +146,7 @@ defineProperties: {
           break;
         case 'finish':
           // Oculta molduras do campo, e as configura para que exibam registros da partida atual
-          for( let frame of [ 2, 3 ] ) this[ frame ].hide().content.init( 'deployment-step-log' );
+          for( let frame of [ 2, 3 ] ) this[ frame ].hide().content.init( `${ deploymentName }-log` );
 
           // Exibe molduras das reservas, e limpa seu conteúdo
           for( let frame of [ 0, 1 ] ) this[ frame ].show().content.clear();
@@ -1332,8 +1336,8 @@ Object.defineProperties( MatchScreen, {
       // Não continua função caso moldura já esteja exibindo registros da partida
       if( targetFrame.content.type == 'match-log' ) return;
 
-      // Exibe registros da unidade de fluxo de maior preferência
-      targetFrame.content.init( ( matchFlow.period?.name ?? matchFlow.step?.name ?? 'round' ) + '-log' );
+      // Exibe registro de eventos do estágio preferencial para o momento atual
+      targetFrame.content.init( m.GameMatch.current.log.getLogStage() );
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();
