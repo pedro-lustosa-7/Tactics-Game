@@ -610,8 +610,10 @@ import * as m from '../../../../modules.js';
           // Retorna texto do cabeçalho do registro de eventos
           return `${ stageText }${ stageNumber ? ' ' + stageNumber : '' } Log`;
         },
+        beginArrow: 'View the most previous events',
+        previousArrow: 'View previous events',
         nextArrow: 'View later events',
-        previousArrow: 'View previous events'
+        endArrow: 'View the most later events'
       };
     }
 
@@ -664,6 +666,7 @@ import * as m from '../../../../modules.js';
             trigger: '"1" key',
             combinations: [
               { description: 'Toggle visibility' },
+              { description: 'Show logs', ctrlKey: true, altKey: true },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
               { description: 'Toggle stats', ctrlKey: true },
               { description: 'Toggle effects', shiftKey: true },
@@ -674,6 +677,7 @@ import * as m from '../../../../modules.js';
             trigger: '"2" key',
             combinations: [
               { description: 'Toggle visibility' },
+              { description: 'Show logs', ctrlKey: true, altKey: true },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
               { description: 'Toggle stats', ctrlKey: true },
               { description: 'Toggle effects', shiftKey: true },
@@ -684,6 +688,7 @@ import * as m from '../../../../modules.js';
             trigger: '"3" key',
             combinations: [
               { description: 'Toggle visibility' },
+              { description: 'Show logs', ctrlKey: true, altKey: true },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
               { description: 'Toggle stats', ctrlKey: true },
               { description: 'Toggle effects', shiftKey: true },
@@ -694,6 +699,7 @@ import * as m from '../../../../modules.js';
             trigger: '"4" key',
             combinations: [
               { description: 'Toggle visibility' },
+              { description: 'Show logs', ctrlKey: true, altKey: true },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
               { description: 'Toggle stats', ctrlKey: true },
               { description: 'Toggle effects', shiftKey: true },

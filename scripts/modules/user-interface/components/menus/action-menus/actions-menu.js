@@ -137,12 +137,16 @@ defineProperties: {
     /// Oculta menu de ações
     menu.hide = function () {
       // Identificadores
-      var subMenuOptions = Object.values( this.options ).filter( option => option.subMenu );
+      var subMenuOptions = Object.values( this.options ).filter( option => option.subMenu ),
+          hoverText = m.GameScreen.current.children.find( child => child.name?.endsWith( 'actions-menu-hover-text' ) );
 
-      // Ocultamento dos submenus
+      // Remove texto suspenso do menu ou de um de seus submenus, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
+      // Oculta submenus
       for( let option of subMenuOptions ) option.subMenu.visible = false;
 
-      // Ocultamento do menu
+      // Oculta menu
       this.visible = false;
 
       // Retorna menu

@@ -479,42 +479,111 @@ import * as m from '../../../../modules.js';
     switch( textName ) {
       case 'action-abort': {
         // Identificadores
-        let { committer, actionToAbort } = action;
+        let { committer, actionToAbort } = action,
+            committerName = committer.content.designation.full,
+            actionToAbortName = m.languages.keywords.getAction( actionToAbort.name ).toLowerCase();
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } aborted ` +
-               `"${ m.languages.keywords.getAction( actionToAbort.name ).toLowerCase() }".`;
+        return `${ committerName } aborted "${ actionToAbortName }".`;
       }
       case 'action-absorb': {
         // Identificadores
         let { committer, manaToAbsorb, manaReceiver } = action,
+            committerName = committer.content.designation.full,
+            manaToAbsorbSnippet = `${ manaToAbsorb } mana point${ manaToAbsorb == 1 ? '' : 's' }`,
             receiverSnippet = committer == manaReceiver ? '' : ` via ${ manaReceiver.content.designation.title }`;
 
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          // Caso alvo a receber o mana não seja acionante, indica em que casa está
+          if( committer != manaReceiver ) receiverSnippet += m.languages.snippets.getCardPosition( manaReceiver );
+        }
+
         // Retorno do texto
-        return `${ committer.content.designation.full } absorbed ` +
-               `${ manaToAbsorb } mana ${ manaToAbsorb == 1 ? 'point' : 'points' }${ receiverSnippet }.`;
+        return `${ committerName } absorbed ${ manaToAbsorbSnippet }${ receiverSnippet }.`;
       }
       case 'action-attack': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } will attack ${ target.content.designation.full }.`;
+        return `${ committerName } will attack ${ targetName }.`;
       }
       case 'action-channel': {
         // Identificadores
-        let { committer, target: spell } = action,
+        let matchFlow = m.GameMatch.current.flow,
+            { committer, target: spell, manaToAssign } = action,
             { target: spellTarget } = spell,
-            matchFlow = m.GameMatch.current.flow,
-            tenseSnippet = matchFlow.period instanceof m.CombatPeriod && committer.actions.spentFlowCost < action.flowCost ? 'will channel' : 'channeled',
+            committerName = committer.content.designation.full,
+            spellName = spell.content.designation.full,
+            tenseSnippet = matchFlow.period instanceof m.CombatPeriod && action.flowCost && !action.isCommitted ? 'will channel' : 'channeled',
             spellTargetSnippet =
               spellTarget == committer ? ' on themself' :
+              spellTarget instanceof m.Item ? ` on ${ spellTarget.content.designation.title }` :
               spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
-              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '';
+              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '',
+            manaToAssignSnippet = isFull && manaToAssign ?
+              `, via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }` : '';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          // Complementa nome da magia com indicação de em que casa está
+          spellName += m.languages.snippets.getCardPosition( spell );
+
+          // Para caso alvo da magia seja uma carta que não o acionante
+          if( spellTarget instanceof m.Card && spellTarget != committer ) {
+            // Para entes e equipamentos embutidos, complementa nome do alvo da magia com índice de sua posição no baralho ante outras cartas com a mesma designação
+            if( spellTarget instanceof m.Being || spellTarget.isEmbedded ) spellTargetSnippet += spellTarget.content.designation.getIndex( true );
+
+            // Complementa nome do alvo da magia com indicação de em que casa está
+            spellTargetSnippet += m.languages.snippets.getCardPosition( spellTarget );
+          }
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } ${ tenseSnippet } ` +
-               `${ spell.content.designation.full }${ spellTargetSnippet }.`;
+        return `${ committerName } ${ tenseSnippet } ${ spellName }${ spellTargetSnippet }${ manaToAssignSnippet }.`;
       }
       case 'action-deploy': {
         // Identificadores
@@ -530,68 +599,185 @@ import * as m from '../../../../modules.js';
       }
       case 'action-disengage': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = isFull ? target.name : target.name.replace( /^.+-/g, '' ),
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will disengage' : 'disengaged';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } will disengage to ` +
-               `${ target.name.replace( /^.+-/g, '' ) }.`;
+        return `${ committerName } ${ tenseSnippet } to ${ targetName }.`;
       }
       case 'action-engage': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target, formerSlot } = action,
+            committerName = committer.content.designation.full,
+            targetName = isFull ? target.name : target.name.replace( /^.+-/g, '' ),
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will engage' : 'engaged';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer, formerSlot );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } will engage in ` +
-               `${ target.name }.`;
+        return `${ committerName } ${ tenseSnippet } in ${ targetName }.`;
       }
       case 'action-equip': {
         // Identificadores
-        let { committer, target, itemAttacher } = action;
+        let { committer, target, itemAttacher } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.title,
+            itemAttacherSnippet = itemAttacher == committer ? '' : ' to ' + itemAttacher.content.designation.title;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Quando um equipamento embutido, para o vinculante do alvo
+          if( itemAttacher.isEmbedded ) itemAttacherSnippet += itemAttacher.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+
+          /// Para o vinculante do alvo
+          itemAttacherSnippet += itemAttacher == committer ? '' : m.languages.snippets.getCardPosition( itemAttacher );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } equipped ` +
-               `${ target.content.designation.title }${ itemAttacher == committer ? '' : ' to ' + itemAttacher.content.designation.title }.`;
+        return `${ committerName } equipped ${ targetName }${ itemAttacherSnippet }.`;
       }
       case 'action-expel': {
         // Identificadores
         let { committer } = action,
-            tenseSnippet = committer.actions.spentFlowCost < action.flowCost ?
-              'will expel Metoth mana points' : 'expelled 1 Metoth mana point';
+            committerName = committer.content.designation.full,
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will expel Metoth mana points' : 'expelled 1 Metoth mana point';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } ${ tenseSnippet }.`;
+        return `${ committerName } ${ tenseSnippet }.`;
       }
       case 'action-handle': {
         // Identificadores
         let { committer, target } = action,
-            operationText = target.isInUse ? 'put to disuse' : 'put to use';
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.title,
+            operationText = target.isInUse ? 'disuse' : 'use';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Quando um equipamento embutido, para o alvo
+          if( target.isEmbedded ) targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } ${ operationText } ` +
-               `${ target.content.designation.title }${ target.isEmbedded ? ' (Embedded)' : '' }.`;
+        return `${ committerName } put to ${ operationText } ${ targetName }.`;
       }
       case 'action-intercept': {
         // Identificadores
-        let { committer, target, interceptedBeing } = action;
+        let { committer, target, interceptedBeing } = action,
+            committerName = committer.content.designation.full,
+            targetName = isFull ? target.name : target.name.replace( /^.+-/g, '' ),
+            interceptedBeingName = interceptedBeing.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o ente interceptado
+          interceptedBeingName += interceptedBeing.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o ente interceptado
+          interceptedBeingName += m.languages.snippets.getCardPosition( interceptedBeing );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } intercepted ` +
-               `${ interceptedBeing.content.designation.full } in ${ target.name }.`;
+        return `${ committerName } intercepted ${ interceptedBeingName } in ${ targetName }.`;
       }
       case 'action-relocate': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target, formerSlot } = action,
+            committerName = committer.content.designation.full,
+            targetName = isFull ? target.name : target.name.replace( /^.+-/g, '' );
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer, formerSlot );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } was relocated to ${ target.name.replace( /^.+-/g, '' ) }.`;
+        return `${ committerName } was relocated to ${ targetName }.`;
       }
       case 'action-retreat': {
         // Identificadores
         let { committer } = action,
-            tenseSnippet = committer.actions.spentFlowCost < action.flowCost ? 'will retreat' : 'retreated';
+            committerName = committer.content.designation.full,
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will retreat' : 'retreated';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } ${ tenseSnippet }.`;
+        return `${ committerName } ${ tenseSnippet }.`;
       }
       case 'action-summon': {
         // Identificadores
@@ -619,48 +805,137 @@ import * as m from '../../../../modules.js';
       }
       case 'action-sustain': {
         // Identificadores
-        let { committer, target: spell } = action,
+        let { committer, target: spell, manaToAssign } = action,
             { target: spellTarget } = spell,
+            committerName = committer.content.designation.full,
+            spellName = spell.content.designation.full,
             spellTargetSnippet =
               spellTarget == committer ? ' on themself' :
+              spellTarget instanceof m.Item ? ` on ${ spellTarget.content.designation.title }` :
               spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
-              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '';
+              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '',
+            manaToAssignSnippet = isFull && manaToAssign ?
+              `, via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }` : '';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          // Complementa nome da magia com indicação de em que casa está
+          spellName += m.languages.snippets.getCardPosition( spell );
+
+          // Para caso alvo da magia seja uma carta que não o acionante
+          if( spellTarget instanceof m.Card && spellTarget != committer ) {
+            // Para entes e equipamentos embutidos, complementa nome do alvo da magia com índice de sua posição no baralho ante outras cartas com a mesma designação
+            if( spellTarget instanceof m.Being || spellTarget.isEmbedded ) spellTargetSnippet += spellTarget.content.designation.getIndex( true );
+
+            // Complementa nome do alvo da magia com indicação de em que casa está
+            spellTargetSnippet += m.languages.snippets.getCardPosition( spellTarget );
+          }
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } sustained ` +
-               `${ spell.content.designation.full }${ spellTargetSnippet }.`;
+        return `${ committerName } sustained ${ spellName }${ spellTargetSnippet }${ manaToAssignSnippet }.`;
       }
       case 'action-swap': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full;
 
         // Retorno do texto
-        return `"${ committer.content.designation.full }" was swapped with "${ target.content.designation.full }".`;
+        return `"${ committerName }" was swapped with "${ targetName }".`;
       }
       case 'action-transfer': {
         // Identificadores
         let { committer, target, itemOwner, itemAttacher } = action,
-            ownerSnippet = itemOwner == itemAttacher ?
-              itemOwner.content.designation.full : `${ itemAttacher.content.designation.title } of ${ itemOwner.content.designation.full }`;
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.title,
+            ownerName = itemOwner.content.designation.full,
+            itemAttacherSnippet = itemOwner == itemAttacher ? '' : `${ itemAttacher.content.designation.title }`;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o novo dono do alvo
+          ownerName += itemOwner.content.designation.getIndex( true );
+
+          /// Quando um equipamento embutido, para o novo vinculante do alvo
+          if( itemAttacher.isEmbedded ) itemAttacherSnippet += itemAttacher.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+
+          /// Para o novo dono do alvo
+          ownerName += m.languages.snippets.getCardPosition( itemOwner );
+
+          /// Para o novo vinculante do alvo, se diferente do novo dono
+          if( itemOwner != itemAttacher ) itemAttacherSnippet += m.languages.snippets.getCardPosition( itemAttacher );
+        }
+
+        // Caso haja conteúdo no trecho sobre vinculante, concatena a ele separador
+        if( itemAttacherSnippet ) itemAttacherSnippet += ' of ';
 
         // Retorno do texto
-        return `${ committer.content.designation.full } transferred ` +
-               `${ target.content.designation.title } to ${ ownerSnippet }.`;
+        return `${ committerName } transferred ${ targetName } to ${ itemAttacherSnippet }${ ownerName }.`;
       }
       case 'action-unequip': {
         // Identificadores
-        let { committer, target } = action;
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.title;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Quando um equipamento embutido, para o alvo
+          if( target.isEmbedded ) targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } unequipped ` +
-               `${ target.content.designation.title }.`;
+        return `${ committerName } unequipped ${ targetName }.`;
       }
       case 'action-unsummon': {
         // Identificadores
-        let { committer } = action;
+        let { committer } = action,
+            committerName = committer.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `${ committer.content.designation.full } was unsummoned.`;
+        return `${ committerName } was unsummoned.`;
       }
       default:
         return m.languages.defaultFallback;
@@ -756,14 +1031,24 @@ import * as m from '../../../../modules.js';
         return 'This game requires a display screen that is at least 1240 pixels wide and 620 pixels high.';
       case 'no-webgl':
         return 'This game requires a browser that supports WebGL.';
-      case 'action-no-longer-valid': {
+      case 'action-prevented': {
         // Identificadores
-        let actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
-            committerName = config.action.committer.content.designation.title,
-            slotName = config.action.committer.slot.name.replace( /^.+-/, '' );
+        let { action, action: { committer }, isFull = false, isInvalid = false } = config,
+            actionName = m.languages.keywords.getAction( action.name ).toLowerCase(),
+            committerName = committer.content.designation.full,
+            validitySnippet = isInvalid ? ', as it is no longer valid' : '';
+
+        // Para caso descrição deva ser uma completa
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
 
         // Retorno do texto
-        return `The "${ actionName }" action of ${ committerName } (In ${ slotName }) was prevented, as it is no longer valid.`;
+        return `The "${ actionName }" action of ${ committerName } was prevented${ validitySnippet }.`;
       }
       case 'deck-viewing-no-selected-row':
         return 'There is no row selected for this operation.';

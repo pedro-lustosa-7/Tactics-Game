@@ -137,6 +137,9 @@ defineProperties: {
       // Sinaliza fim do acionamento da ação
       m.events.actionChangeEnd.commit.emit( this, { actionCommitter: this.committer, actionTarget: this.target } );
 
+      // Redefine acionamento da ação
+      this.isCommitted = false;
+
       // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso esse jogador não tenha entes preparados
       if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) ) matchFlow.progress();
 

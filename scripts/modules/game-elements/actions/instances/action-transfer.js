@@ -41,6 +41,9 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.RedeploymentPeriod ];
 
+    /// Componentes a serem animados pela ação
+    action.animationTargets = [ 'committer', 'target', 'itemOwner' ];
+
     /// Identifica nome da superação
     action.superActionName = 'action-move';
 

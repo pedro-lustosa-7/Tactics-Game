@@ -31,6 +31,9 @@ export const ActionSustain = function ( config = {} ) {
 
   /// Atribuição do custo de mana da ação
   this.manaToAssign = target.content.stats.current.manaCost.toSustain;
+
+  /// Remoção do evento para registrar acionamento da ação
+  m.events.actionChangeStart.commit.remove( this, m.GameMatch.current.log.addEntry, { context: m.GameMatch.current.log } );
 }
 
 /// Propriedades do construtor

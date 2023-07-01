@@ -56,6 +56,9 @@ defineProperties: {
     /// Indica se ação deve ser animada no momento de sua progressão
     action.isToAnimateAtProgress = false;
 
+    /// Casa em que acionante está ao acionar a ação
+    action.formerSlot = null;
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -66,6 +69,9 @@ defineProperties: {
 
       // Validação padrão do custo de fluxo de ações
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
+
+      // Captura casa atual de acionante
+      this.formerSlot = committer.slot;
 
       // Define alvo da ação
       setTarget: {
@@ -172,6 +178,12 @@ defineProperties: {
 
       // Indica que ação foi revalidada com sucesso
       return true;
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Nulifica registro da casa em que acionante estava ao acionar ação
+      this.formerSlot = null;
     }
 
     // Atribuição de propriedades de 'commitment'

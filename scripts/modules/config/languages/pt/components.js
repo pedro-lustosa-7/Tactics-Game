@@ -612,8 +612,10 @@ import * as m from '../../../../modules.js';
           // Retorna texto do cabeçalho do registro de eventos
           return `Eventos ${ preposition } ${ stageText }${ stageNumber ? ' ' + stageNumber : '' }`;
         },
+        beginArrow: 'Ver eventos mais anteriores',
+        previousArrow: 'Ver eventos anteriores',
         nextArrow: 'Ver eventos posteriores',
-        previousArrow: 'Ver eventos anteriores'
+        endArrow: 'Ver eventos mais posteriores'
       };
     }
 
@@ -666,6 +668,7 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "1"',
             combinations: [
               { description: 'Alternar visibilidade' },
+              { description: 'Exibir registros', ctrlKey: true, altKey: true },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
               { description: 'Alternar estatísticas', ctrlKey: true },
               { description: 'Alternar efeitos', shiftKey: true },
@@ -676,6 +679,7 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "2"',
             combinations: [
               { description: 'Alternar visibilidade' },
+              { description: 'Exibir registros', ctrlKey: true, altKey: true },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
               { description: 'Alternar estatísticas', ctrlKey: true },
               { description: 'Alternar efeitos', shiftKey: true },
@@ -686,6 +690,7 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "3"',
             combinations: [
               { description: 'Alternar visibilidade' },
+              { description: 'Exibir registros', ctrlKey: true, altKey: true },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
               { description: 'Alternar estatísticas', ctrlKey: true },
               { description: 'Alternar efeitos', shiftKey: true },
@@ -696,6 +701,7 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "4"',
             combinations: [
               { description: 'Alternar visibilidade' },
+              { description: 'Exibir registros', ctrlKey: true, altKey: true },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
               { description: 'Alternar estatísticas', ctrlKey: true },
               { description: 'Alternar efeitos', shiftKey: true },

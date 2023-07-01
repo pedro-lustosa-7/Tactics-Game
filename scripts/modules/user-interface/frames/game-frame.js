@@ -85,6 +85,19 @@ defineProperties: {
 
     /// Exibe moldura
     frame.show = function () {
+      // Não executa função caso moldura já esteja visível
+      if( this.visible ) return this;
+
+      // Identificadores
+      var hoverText = m.GameScreen.current.children.find( child => child.name?.endsWith( '-hover-text' ) ),
+          actionsMenu = m.GameScreen.current.children.find( child => child.name?.endsWith( 'actions-menu' ) && !child.isSubMenu );
+
+      // Caso um texto suspenso esteja sendo exibido e cursor esteja na área em que aparecerá moldura, remove o texto suspenso
+      if( hoverText && this.oCheckCursorOver() ) m.app.removeHoverText( hoverText );
+
+      // Caso um menu de ações esteja sendo exibido e esteja na área em que aparecerá moldura, oculta menu
+      if( actionsMenu && this.oCheckElementOver( actionsMenu ) ) actionsMenu.hide();
+
       // Oculta elemento substituto da moldura, se aplicável
       if( this.substitute ) this.substitute.visible = false;
 
@@ -97,8 +110,11 @@ defineProperties: {
 
     /// Oculta moldura
     frame.hide = function () {
+      // Não executa função caso moldura já esteja oculta
+      if( !this.visible ) return this;
+
       // Identificadores
-      var hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( this.name + '-' ) && child.name?.endsWith( '-hover-text' ) );
+      var hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( this.name + '-' ) && child.name.endsWith( '-hover-text' ) );
 
       // Remove texto suspenso de moldura, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
@@ -2766,7 +2782,7 @@ defineProperties: {
       }
 
       // Caso página a ser exibida seja a '0', exibe registros de um estágio de referência posterior ao atual
-      if( !page ) return changeLog();
+      if( !page ) return changeLog( 'advance' );
 
       // Configurações iniciais
       startConfig: {
@@ -2798,7 +2814,7 @@ defineProperties: {
         displayLog.body = displayLog.addChild( buildBody() );
 
         // Caso página desejada não tenha sido alcançada, exibe registros de um estágio de referência anterior ao atual
-        if( displayLog.body.page != page ) return changeLog( true );
+        if( displayLog.body.page != page ) return changeLog( 'regress' );
       }
 
       // Retorna conteúdo da moldura
@@ -2819,16 +2835,19 @@ defineProperties: {
               new PIXI.BitmapText( frameTexts.getTitle( stageLastName, stageNumber ), textStyle )
             ),
             headingArrows = headingContainer.arrows = [],
+            beginArrow = headingContainer.arrows.beginArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrowDouble ] ),
+            previousArrow = headingContainer.arrows.previousArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
             nextArrow = headingContainer.arrows.nextArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
-            previousArrow = headingContainer.arrows.previousArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] );
-
-        // Adiciona setas do cabeçalho ao arranjo de setas
-        headingArrows.push( nextArrow, previousArrow );
+            endArrow = headingContainer.arrows.endArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrowDouble ] ),
+            [ arrowMarginX, arrowMarginY ] = [ 20, 11.5 ];
 
         // Itera por setas
-        for( let arrowName of [ 'nextArrow', 'previousArrow' ] ) {
+        for( let arrowName of [ 'beginArrow', 'previousArrow', 'nextArrow', 'endArrow' ] ) {
           // Identificadores
           let arrow = headingContainer.arrows[ arrowName ];
+
+          // Adiciona seta ao arranjo de setas
+          headingArrows.push( arrow );
 
           // Redimensiona seta alvo
           arrow.oScaleByGreaterSize( 15 );
@@ -2852,33 +2871,40 @@ defineProperties: {
           arrow.addListener( 'mouseover', m.app.showHoverText );
         }
 
-        // Rotaciona seta para exibição de entradas de registro anteriores
-        previousArrow.angle = 180;
+        // Rotaciona setas para exibição de entradas de registro posteriores
+        for( let arrow of [ nextArrow, endArrow ] ) arrow.angle = 180;
 
         // Posicionamentos
 
         /// Do título
         headingTitle.position.set( ( frame.width - logMarginX * 2 ) * .5 - headingTitle.width * .5, 0 );
 
-        /// Da seta para avanço de registros
-        nextArrow.position.set( nextArrow.width * .5, 11.5 );
-
-        /// Da seta para retorno de registros
-        previousArrow.position.set( ( frame.width - logMarginX * 2 ) - previousArrow.width * .5, 11.5 );
+        /// Das setas
+        headingContainer.arrows.forEach( ( arrow, index ) => arrow.position.set( arrow.width * .5 + index * arrowMarginX, arrowMarginY ) );
 
         /// Do cabeçalho
         headingContainer.y = 6;
 
         // Eventos
 
-        /// Para exibição de eventos posteriores
-        nextArrow.addListener( 'click', () =>
-          m.assets.audios.soundEffects[ frame.content.buildLog( sourceStage, true, displayLog.body.page - 1 ) ? 'click-next' : 'click-deny' ].play()
+        /// Para exibição dos eventos mais anteriores
+        beginArrow.addListener( 'click', () =>
+          m.assets.audios.soundEffects[ changeLog( 'toFirst' ) ? 'click-previous' : 'click-deny' ].play()
         );
 
         /// Para exibição de eventos anteriores
         previousArrow.addListener( 'click', () =>
           m.assets.audios.soundEffects[ frame.content.buildLog( sourceStage, true, displayLog.body.page + 1 ) ? 'click-previous' : 'click-deny' ].play()
+        );
+
+        /// Para exibição de eventos posteriores
+        nextArrow.addListener( 'click', () =>
+          m.assets.audios.soundEffects[ frame.content.buildLog( sourceStage, true, displayLog.body.page - 1 ) ? 'click-next' : 'click-deny' ].play()
+        );
+
+        /// Para exibição dos eventos mais posteriores
+        endArrow.addListener( 'click', () =>
+          m.assets.audios.soundEffects[ changeLog( 'toLast' ) ? 'click-next' : 'click-deny' ].play()
         );
 
         // Retorna cabeçalho
@@ -2924,7 +2950,7 @@ defineProperties: {
           // Itera por cadeias de fluxo alvo
           flowChainLoop: for( let flowChain of flowChains ) {
             // Identificadores
-            let eventsToLog = matchLog.body[ flowChain ].events,
+            let eventsToLog = matchLog.body[ flowChain ].events.slice().reverse(),
                 flowChainText = m.FlowUnit.displayFlowChain( flowChain.slice( flowChain.search( stageName ) + stageName.length + 1 ) );
 
             // Itera por eventos a serem registrados
@@ -2986,13 +3012,26 @@ defineProperties: {
         return bodyContainer;
       }
 
-      /// Avança registro de eventos para um estágio de referência mais posterior ao atual
-      function changeLog( isToRegress = false ) {
+      /// Altera registros sendo exibidos
+      function changeLog( changeType ) {
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( [ 'toFirst', 'regress', 'advance', 'toLast' ].includes( changeType ) );
+
         // Identificadores
         var matchLogs = Object.keys( matchLog.body ),
-            findMethod = isToRegress ? 'findIndex' : 'findLastIndex',
-            stageNameIndex = matchLogs[ findMethod ]( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) && stageSnippet.test( flowChain ) ),
-            newStage = matchLog.getLogStage( matchLogs[ isToRegress ? stageNameIndex - 1 : stageNameIndex + 1 ] ?? '' );
+            newStage = ( function () {
+              // Identifica estágio de referência alvo segundo argumento recebido
+              switch( changeType ) {
+                case 'toFirst':
+                  return toFirst();
+                case 'regress':
+                  return regress();
+                case 'advance':
+                  return advance();
+                case 'toLast':
+                  return toLast();
+              }
+            } )();
 
         // Caso não tenha sido encontrado um novo estágio, indica isso
         if( !newStage ) return false;
@@ -3002,6 +3041,56 @@ defineProperties: {
 
         // Indica que um novo estágio de referência está sendo exibido
         return true;
+
+        // Funções
+
+        /// Retorna aos registros mais anteriores
+        function toFirst() {
+          // Identificadores
+          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) );
+
+          // Caso não haja nenhum registro para a rodada atual, indica que operação não é possível
+          if( stageNameIndex == -1 ) return false;
+
+          // Retorna estágio de referência mais anterior da rodada em que se estiver
+          return matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
+        }
+
+        /// Exibe registros anteriores aos atuais
+        function regress() {
+          // Identificadores
+          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) && stageSnippet.test( flowChain ) );
+
+          // Caso não haja nenhum registro do estágio de referência atual, assume que ele é o mais posterior da partida e retorna resultado de 'toLast'
+          if( stageNameIndex == -1 ) return toLast();
+
+          // Retorna estágio de referência anterior ao atual
+          return matchLog.getLogStage( matchLogs[ stageNameIndex - 1 ] ?? '' );
+        }
+
+        /// Exibe registros posteriores aos atuais
+        function advance() {
+          // Identificadores
+          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) && stageSnippet.test( flowChain ) );
+
+          // Caso não haja nenhum registro do estágio de referência atual, assume que ele é o mais posterior da partida e indica que não é possível avançar
+          if( stageNameIndex == -1 ) return false;
+
+          // Retorna estágio de referência posterior ao atual
+          return matchLog.getLogStage( matchLogs[ stageNameIndex + 1 ] ?? '' );
+        }
+
+        /// Retorna aos registros mais posteriores
+        function toLast() {
+          // Identificadores
+          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) );
+
+          // Caso não haja nenhum registro para a rodada atual, indica que operação não é possível
+          if( stageNameIndex == -1 ) return false;
+
+          // Retorna estágio de referência mais posterior da rodada em que se estiver
+          return matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
+        }
       }
     }
 

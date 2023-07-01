@@ -139,10 +139,11 @@ import * as m from '../../../../modules.js';
     snippets.getSomethingIn = ( location, thing = '' ) => thing ? `${ thing } em ${ location }` : `Em ${ location }`;
 
     // Casa em que carta está
-    snippets.getCardPosition = function ( card, isShort = false ) {
+    snippets.getCardPosition = function ( card, slot, isShort = false ) {
       // Identificadores
       var positionText = '',
-          slotName = card.slot?.name ?? '';
+          targetSlot = slot ?? card.slot ?? card.summoner?.slot,
+          slotName = targetSlot?.name ?? '';
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
@@ -154,10 +155,10 @@ import * as m from '../../../../modules.js';
       if( isShort ) slotName = slotName.replace( /^.+-/g, '' );
 
       // Adiciona ao texto a ser retornado casa em que carta está
-      positionText += `em ${ slotName }`;
+      positionText += `Em ${ slotName }`;
 
       // Caso casa seja uma zona de engajamento, adiciona em que lado carta está
-      if( card.slot instanceof m.EngagementZone )
+      if( targetSlot instanceof m.EngagementZone )
         positionText += `; lado ${ m.languages.keywords.getParity( ( card.deck ?? card.summoner.deck ).owner.parity ).toLowerCase() }`;
 
       // Coloca entre parênteses conteúdo a ser retornado

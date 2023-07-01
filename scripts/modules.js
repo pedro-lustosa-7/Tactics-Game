@@ -17,7 +17,7 @@ import './modules/config/vendors/utils/array-chunk.js';
 import './modules/config/vendors/pixi/double-click-event.js';
 import './modules/config/vendors/pixi/text-input.js';
 import './modules/config/vendors/pixi/scale-by-greater-size.js';
-import './modules/config/vendors/pixi/check-cursor-over.js';
+import './modules/config/vendors/pixi/check-over.js';
 
 //// Do jogo
 import { app } from './modules/config/app.js';

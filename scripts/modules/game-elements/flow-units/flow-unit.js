@@ -296,8 +296,11 @@ defineProperties: {
       // Para paridades, substitui palavra indicadora da paridade por um número a lhe indicar
       else if( flowUnit == 'parity' ) stageName = stageName == 'odd' ? '1' : '2';
 
+      // Elabora identificador do estágio alvo, em função de se ele aponta para um número ou palavra
+      let stageId = /^\d+/.test( stageName ) ? stageName.slice( 0, stageName.search( /\D|$/ ) ) : stageName[ charIndex ].toUpperCase();
+
       // Cria trecho abreviado relativo ao estágio alvo
-      flowText += flowId.replace( '*', stageName[ charIndex ].toUpperCase() ) + '-';
+      flowText += flowId.replace( '*', stageId ) + '-';
     }
 
     // Retorna texto sobre cadeia de fluxo, com separador final removido

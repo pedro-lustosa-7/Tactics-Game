@@ -970,9 +970,9 @@ defineProperties: {
     matchLog.body = {};
 
     /// Adiciona entrada de registro de evento
-    matchLog.addEntry = function ( config ) {
+    matchLog.addEntry = function ( eventData = {} ) {
       // Identificadores pré-validação
-      var { event, flowChain = flow.toChain() } = config;
+      var { eventType, eventTarget: event, flowChain = flow.toChain() } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -983,26 +983,37 @@ defineProperties: {
       // Identificadores pós-validação
       var stageLogs = this.body[ flowChain ] ??= {},
           currentEvents = stageLogs.events ??= [],
-          eventData = event instanceof m.GameAction ? configAction() : {};
+          logData = event instanceof m.GameAction ? configAction() : false;
+
+      // Caso não haja dados a serem registrados, não continua função
+      if( !logData ) return false;
 
       // Indica início do registro do evento
-      m.events.logChangeStart.insert.emit( match, { event: event, data: eventData, flowChain: flowChain } );
+      m.events.logChangeStart.insert.emit( match, { event: event, data: logData, flowChain: flowChain } );
 
       // Atualiza arranjo de eventos do estágio alvo
-      currentEvents.push( eventData );
+      currentEvents.push( logData );
 
       // Indica fim do registro do evento
-      m.events.logChangeEnd.insert.emit( match, { event: event, data: eventData, flowChain: flowChain } );
+      m.events.logChangeEnd.insert.emit( match, { event: event, data: logData, flowChain: flowChain } );
 
       // Funções
 
       /// Configura o objeto de evento para ações
       function configAction() {
+        // Não executa função caso ação tenha sido concluída e ainda não acionada, visto que o registro seria uma cópia do sobre o acionamento da ação
+        if( eventType == 'finish' && !event.isCommitted ) return false;
+
+        // Identificadores
+        var description = eventType == 'prevent' ?
+              m.languages.notices.getMiscText( 'action-prevented', { action: event, isFull: true } ) :
+              m.languages.notices.getActionLog( event.name, { action: event, isFull: true } );
+
         // Retorna objeto relativo a eventos que sejam ações
         return {
           name: event.name,
           object: event.toObject(),
-          description: m.languages.notices.getActionLog( event.name, { action: event, isFull: true } )
+          description: description
         };
       }
     }

@@ -9,7 +9,7 @@ export const ActionRelocate = function ( config = {} ) {
   ActionRelocate.init( this );
 
   // Identificadores
-  var { committer } = config,
+  var { committer, formerSlot } = config,
       matchFlow = m.GameMatch.current?.flow;
 
   // Validação
@@ -20,6 +20,9 @@ export const ActionRelocate = function ( config = {} ) {
   }
 
   // Configurações pré-superconstrutor
+
+  /// Se aplicável, registra casa de referência em que acionante estava
+  this.formerSlot = formerSlot ?? this.formerSlot;
 
   /// Em períodos do combate, ajusta subtipo de acionamento para parcial
   if( matchFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial'
@@ -54,6 +57,9 @@ defineProperties: {
 
     /// Identifica nome da superação
     action.superActionName = 'action-move';
+
+    /// Casa de referência em que acionante estava, para ações 'posicionar' mútuas que levaram o acionante a ser retirado do campo
+    action.formerSlot = null;
 
     /// Executa operação da ação
     action.execute = function * () {
@@ -134,7 +140,7 @@ defineProperties: {
       if( target instanceof m.FieldGridSlot && target.card ) {
         // Identificadores
         let currentOccupant = target.card,
-            relocateAction = new ActionRelocate( { committer: currentOccupant, target: committer.slot, isPropagated: true } );
+            relocateAction = new ActionRelocate( { committer: currentOccupant, target: committer.slot, formerSlot: target, isPropagated: true } );
 
         // Remove do campo acionante e ocupante atual de alvo
         for( let card of [ committer, currentOccupant ] ) target.environment.remove( card );
@@ -145,6 +151,12 @@ defineProperties: {
 
       // Posiciona acionante em casa alvo
       target.environment.put( committer, target.name );
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Nulifica casa de referência em que acionante estava
+      this.formerSlot = null;
     }
 
     // Atribuição de propriedades de 'commitment'

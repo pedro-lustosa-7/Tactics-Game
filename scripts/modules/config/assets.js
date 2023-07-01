@@ -265,6 +265,7 @@ defineProperties: {
       // Miscelânia
       misc: {
         arrow: 'arrow',
+        arrowDouble: 'arrow-double',
         star: 'star',
         coin: 'coin',
         moves: 'moves',

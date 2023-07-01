@@ -52,8 +52,9 @@ export const GameAction = function ( config = {} ) {
 
   // Eventos
 
-  /// Para criar entrada de registro da ação na partida
-  m.events.actionChangeStart.commit.add( this, eventData => gameMatch.log.addEntry( { event: eventData.eventTarget } ) );
+  /// Para criar entrada de registro da ação na partida, quando acionada, concluída ou impedida
+  for( let eventName of [ 'commit', 'finish', 'prevent' ] )
+    m.events.actionChangeStart[ eventName ].add( this, gameMatch.log.addEntry, { context: gameMatch.log } );
 
   /// Para partidas reais e ações não propagadas, propaga para outros sockets na partida ação, quando a ser acionada
   if( !gameMatch.isSimulation && !this.isPropagated )
@@ -232,6 +233,9 @@ defineProperties: {
       // Sinaliza fim do acionamento da ação
       m.events.actionChangeEnd.commit.emit( this, { actionCommitter: committer, actionTarget: target } );
 
+      // Caso ação não tenha custo de fluxo ou não seja o período do combate, redefine acionamento da ação
+      if( !this.flowCost || !isCombatPeriod ) this.isCommitted = false;
+
       // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso seja o período do combate e o jogador não tenha entes preparados
       if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
         matchFlow.progress();
@@ -297,7 +301,7 @@ defineProperties: {
       if( this.revalidate && !this.revalidate() ) {
         // Notifica usuário sobre ação a ser impedida
         m.noticeBar.show(
-          m.languages.notices.getMiscText( 'action-no-longer-valid', { action: this } ),
+          m.languages.notices.getMiscText( 'action-prevented', { action: this, isInvalid: true } ),
           !m.GameMatch.isSimulation && m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ) ? 'green' : 'red'
         );
 
@@ -316,6 +320,9 @@ defineProperties: {
 
       // Para caso ação ainda deva ser pós-executada posteriormente
       else {
+        // Registra execução atual da ação
+        m.GameMatch.current.log.addEntry( { eventTarget: this } );
+
         // Zera custo de fluxo gasto do acionante com ação alvo
         committer.actions.spentFlowCost = 0;
 
@@ -412,6 +419,9 @@ defineProperties: {
 
       // Indica que execução atual da ação foi encerrada, e nulifica seu alvo
       this.currentExecution = this.target = null;
+
+      // Redefine acionamento da ação
+      this.isCommitted = false;
 
       // Retorna ação
       return this;
