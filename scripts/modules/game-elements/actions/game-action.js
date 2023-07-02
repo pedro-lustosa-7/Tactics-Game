@@ -125,6 +125,9 @@ defineProperties: {
     /// Indica se ação foi acionada
     action.isCommitted = false;
 
+    /// Indica se ação foi registrada
+    action.isLogged = false;
+
     /// Indica se ação é uma propagada
     action.isPropagated = false;
 
@@ -378,15 +381,16 @@ defineProperties: {
       if( !this.currentExecution ) return false;
 
       // Identificadores
-      var { committer: actionCommitter, target: actionTarget } = this;
+      var { committer: actionCommitter, target: actionTarget } = this,
+          match = m.GameMatch.current;
 
       // Sinaliza início do cancelamento da ação
       m.events.actionChangeStart.cancel.emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
       // Caso partida não seja uma simulação e cancelamento da ação deva ser propagado, realiza operação
-      if( !m.GameMatch.current.isSimulation && isToPropagate )
+      if( !match.isSimulation && isToPropagate )
         m.sockets.current.emit( 'cancel-action', {
-          matchName: m.GameMatch.current.name,
+          matchName: match.name,
           data: {
             playerParity: m.GamePlayer.current.parity,
             actionName: this.name,
@@ -394,6 +398,17 @@ defineProperties: {
             actionIndex: GameAction.currents.indexOf( this )
           }
         } );
+
+      // Para caso ação já tenha sido registrada
+      if( this.isLogged ) {
+        // Identificadores
+        let matchLogs = Object.keys( match.log.body );
+
+        // Retira registro sobre a ação
+        match.log.removeEntry( {
+          description: m.languages.notices.getActionLog( this.name, { action: this, isFull: true } )
+        }, matchLogs[ matchLogs.indexOf( match.flow.toChain() ) - this.flowCost ] );
+      }
 
       // Encerra execução da ação
       this.dispose();
@@ -420,8 +435,8 @@ defineProperties: {
       // Indica que execução atual da ação foi encerrada, e nulifica seu alvo
       this.currentExecution = this.target = null;
 
-      // Redefine acionamento da ação
-      this.isCommitted = false;
+      // Redefine indicadores de informações sobre a ação
+      this.isLogged = this.isCommitted = false;
 
       // Retorna ação
       return this;

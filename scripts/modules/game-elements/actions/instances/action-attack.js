@@ -430,6 +430,9 @@ defineProperties: {
         // Inicia execução da parada de combate, e aguarda sua resolução
         yield ( combatBreak.currentExecution = progressCombatBreak() ).next();
 
+        // Registra resultado da parada de combate
+        m.GameMatch.current.log.addEntry( { eventTarget: combatBreak } );
+
         // Mostra resultado final da parada de combate
         displayFinalResult: {
           // Identificadores
@@ -547,8 +550,8 @@ defineProperties: {
           // Não executa bloco caso ataque da parada seja 'Reprimir'
           if( attack.maneuver instanceof m.ManeuverRepress ) break assignedPointsReduction;
 
-          // Captura pontos atribuídos à parada de combate por jogadores
-          Object.assign( assignedPoints, combatBreak.getPlayerAssignedPoints() );
+          // Captura pontos atribuídos à parada de combate
+          Object.assign( assignedPoints, combatBreak.getAssignedPoints() );
 
           // Para caso ataque da parada seja 'Arrebatar'
           if( attack.maneuver instanceof m.ManeuverRapture ) {
@@ -568,10 +571,10 @@ defineProperties: {
               defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.spendPoints( defense.maneuver, assignedPoints.defense );
 
           // Reduz pontos de agilidade usados nos modificadores de ataque, se aplicável
-          if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackAgilityModifiers, 'agility' );
+          if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackModifiers.agility ?? 0, 'agility' );
 
           // Reduz pontos de agilidade usados nos modificadores de defesa, se aplicável
-          if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseAgilityModifiers, 'agility' );
+          if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseModifiers.agility ?? 0, 'agility' );
 
           // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
           if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack );

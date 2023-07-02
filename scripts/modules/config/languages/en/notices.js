@@ -521,7 +521,8 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { committer, target } = action,
             committerName = committer.content.designation.full,
-            targetName = target.content.designation.full;
+            targetName = target.content.designation.full,
+            freeAttackSnippet = '';
 
         // Para caso registro seja o completo
         if( isFull ) {
@@ -540,10 +541,14 @@ import * as m from '../../../../modules.js';
 
           /// Para o alvo
           targetName += m.languages.snippets.getCardPosition( target );
+
+          // Caso ataque seja livre, aponta isso e o que o causou
+          if( action.commitment.type == 'free'  ) freeAttackSnippet +=
+            `, via a ${ m.languages.snippets.getFreeAttack( m.ActionAttack.freeAttackExecution?.name ?? '' ).toLowerCase() }`.replace( /\.$/, '' );
         }
 
         // Retorno do texto
-        return `${ committerName } will attack ${ targetName }.`;
+        return `${ committerName } will attack ${ targetName }${ freeAttackSnippet }.`;
       }
       case 'action-channel': {
         // Identificadores
@@ -939,6 +944,82 @@ import * as m from '../../../../modules.js';
       }
       default:
         return m.languages.defaultFallback;
+    }
+  }
+
+  // Para notificações sobre resultados de eventos
+  notices.getOutcome = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'combat-break': {
+        // Identificadores
+        let { combatBreak, isFull } = config,
+            { attack, defense, attacker, defender } = combatBreak,
+            attackerName = attacker.content.designation.full,
+            defenderName = defender.content.designation.full,
+            attackName = `"${ m.languages.keywords.getManeuver( attack.maneuver.name ).toLowerCase() }"`,
+            defenseSnippet = defense ? `, against "${ m.languages.keywords.getManeuver( defense.maneuver.name ).toLowerCase() }"` : '',
+            inflictedPoints = combatBreak.gaugeInflictedAttack(),
+            inflictedPointsSnippet =
+              inflictedPoints ? `${ inflictedPoints } inflicted attack point${ inflictedPoints == 1 ? '' : 's' }` :
+                                'no inflicted attack points',
+            finalSnippet = '';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Identificadores
+          let assignedPoints = combatBreak.getAssignedPoints(),
+              attackModifiers = Object.values( assignedPoints.attackModifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 ),
+              defenseModifiers = Object.values( assignedPoints.defenseModifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 ),
+              dynamicModifiers = {
+                attack: attackModifiers - assignedPoints.attackModifiers.base, defense: defenseModifiers - assignedPoints.defenseModifiers.base
+              };
+
+          // Complementa nome das cartas com índice de suas posições no baralho ante outras cartas com a mesma designação
+
+          /// Para o atacante
+          attackerName += attacker.content.designation.getIndex( true );
+
+          /// Para o defensor
+          defenderName += defender.content.designation.getIndex( true );
+
+          // Complementa nome das cartas com indicação de em que casa estão
+
+          /// Para o atacante
+          attackerName += m.languages.snippets.getCardPosition( attacker );
+
+          /// Para o defensor
+          defenderName += m.languages.snippets.getCardPosition( defender );
+
+          // Adiciona pontos de fontes de manobras usados na parada de combate
+
+          /// Para o ataque
+          attackName += ` (${ assignedPoints.attack }P)`;
+
+          /// Para a defesa, quando existente
+          if( defenseSnippet ) defenseSnippet += ` (${ assignedPoints.defense }P)`;
+
+          // Adiciona quantos pontos provieram de modificadores dinâmicos
+
+          /// Para o modificador de ataque
+          attackModifiers += ` (${ dynamicModifiers.attack } dynamic)`;
+
+          /// Para o modificador de defesa
+          defenseModifiers += ` (${ dynamicModifiers.defense } dynamic)`;
+
+          // Define trecho final
+          finalSnippet = `The final modifier points were ${ attackModifiers } of attack and ${ defenseModifiers } of defense, resulting in ${ inflictedPointsSnippet }`;
+        }
+
+        // Do contrário
+        else {
+          // Define trecho final
+          finalSnippet = `This resulted in ${ inflictedPointsSnippet }`;
+        }
+
+        // Retorno do texto
+        return `${ attackerName } attacked ${ defenderName } with ${ attackName }${ defenseSnippet }. ${ finalSnippet }.`;
+      }
     }
   }
 

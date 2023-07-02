@@ -685,8 +685,8 @@ defineProperties: {
       return modifiers;
     }
 
-    /// Retorna pontos atribuídos à parada por jogadores
-    component.getPlayerAssignedPoints = function () {
+    /// Retorna pontos atribuídos à parada
+    component.getAssignedPoints = function () {
       // Identificadores
       var bodySections = this.body.sections,
           assignedPoints = {};
@@ -696,10 +696,8 @@ defineProperties: {
         // Captura pontos de ataque e de defesa atribuídos
         assignedPoints[ key ] = Number( bodySections[ key ].body.assignedPoints.text );
 
-        // Captura modificadores de agilidade atribuídos
-        assignedPoints[ key + 'AgilityModifiers' ] = bodySections[ key + 'Modifiers' ].body.pointsDisplayer.dices.filter( container =>
-          container.icon.name == 'agility'
-        ).length;
+        // Captura pontos de modificadores atribuídos
+        assignedPoints[ key + 'Modifiers' ] = bodySections[ key + 'Modifiers' ].body.pointsDisplayer.pointSources;
       }
 
       // Retorna pontos atribuídos

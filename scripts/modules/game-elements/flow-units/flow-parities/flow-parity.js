@@ -36,6 +36,9 @@ export const FlowParity = function ( config = {} ) {
   /// Abertura de jogadas, e preparo dos entes
   m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.openMoves( eventData ) );
 
+  /// Registro da cadeia de fluxo atual
+  m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.log.addFlowChain( eventData ) );
+
   /// Sincronização do fluxo entre sockets de uma partida
   m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.flow.updateSynchronization( eventData ) );
 }

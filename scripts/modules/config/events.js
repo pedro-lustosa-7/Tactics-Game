@@ -2722,6 +2722,18 @@ defineProperties: {
         return events.emitEvents( target, eventData, 'log-change-start-insert', 'log-change-start-any' );
       }
     };
+
+    // Remoção de um novo registro
+    logChangeStart.delete = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'log-change-start-delete', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'log-change-start-delete', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'log-change-start-delete', 'log-change-start-any' );
+      }
+    };
   }
 
   // Atribuição de propriedades de 'logChangeEnd'
@@ -2746,6 +2758,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'log-change-end-insert', 'log-change-end-any' );
+      }
+    };
+
+    // Remoção de um novo registro
+    logChangeEnd.delete = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'log-change-end-delete', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'log-change-end-delete', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'log-change-end-delete', 'log-change-end-any' );
       }
     };
   }

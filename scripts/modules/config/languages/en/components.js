@@ -610,10 +610,10 @@ import * as m from '../../../../modules.js';
           // Retorna texto do cabeçalho do registro de eventos
           return `${ stageText }${ stageNumber ? ' ' + stageNumber : '' } Log`;
         },
-        beginArrow: 'View the most previous events',
+        beginArrow: 'View stage with the most previous events',
         previousArrow: 'View previous events',
         nextArrow: 'View later events',
-        endArrow: 'View the most later events'
+        endArrow: 'View stage with the most later events'
       };
     }
 

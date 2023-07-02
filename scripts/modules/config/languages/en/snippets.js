@@ -120,6 +120,21 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Tipo de ataque livre
+    snippets.getFreeAttack = function ( freeAttackName ) {
+      // Identifica texto a ser retornado em função do nome do ataque livre passado
+      switch( freeAttackName.slice( 0, freeAttackName.search( /-free-attack-/ ) ) ) {
+        case 'melee-range':
+          return 'Free attack triggered by melee range.';
+        case 'engage-action':
+          return 'Free attack triggered by the "engage" action.';
+        case 'raging-surge':
+          return `Free attack triggered by the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
+        default:
+          return 'Free attack.';
+      }
+    }
+
     // Nome de uma jogada
     snippets.getMoveName = ( moveId, source, cardId ) =>
       m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' of ' +

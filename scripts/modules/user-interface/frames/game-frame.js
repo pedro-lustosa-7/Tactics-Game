@@ -3018,7 +3018,8 @@ defineProperties: {
         if( m.app.isInDevelopment ) m.oAssert( [ 'toFirst', 'regress', 'advance', 'toLast' ].includes( changeType ) );
 
         // Identificadores
-        var matchLogs = Object.keys( matchLog.body ),
+        var currentRoundName = matchFlow.round?.name ?? '',
+            matchLogs = Object.keys( matchLog.body ),
             newStage = ( function () {
               // Identifica estágio de referência alvo segundo argumento recebido
               switch( changeType ) {
@@ -3047,49 +3048,63 @@ defineProperties: {
         /// Retorna aos registros mais anteriores
         function toFirst() {
           // Identificadores
-          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) );
+          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length ),
+              newStage = matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
 
-          // Caso não haja nenhum registro para a rodada atual, indica que operação não é possível
-          if( stageNameIndex == -1 ) return false;
+          // Para caso estágio sendo atualmente exibido seja o mais anterior
+          if( displayLog.source == newStage ) {
+            // Caso página de registros do estágio já seja a primeira, indica que não é possível realizar a operação
+            if( displayLog.body.page == 1 ) return false;
+
+            // Mostra a primeira página de registros do estágio alvo
+            frame.content.buildLog( newStage, true );
+          }
 
           // Retorna estágio de referência mais anterior da rodada em que se estiver
-          return matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
+          return newStage;
         }
 
         /// Exibe registros anteriores aos atuais
         function regress() {
           // Identificadores
-          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) && stageSnippet.test( flowChain ) );
+          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( currentRoundName ) && stageSnippet.test( flowChain ) ),
+              newFlowChain = matchLogs.slice( 0, stageNameIndex ).reverse().find(
+                flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length
+              ) ?? '';
 
-          // Caso não haja nenhum registro do estágio de referência atual, assume que ele é o mais posterior da partida e retorna resultado de 'toLast'
-          if( stageNameIndex == -1 ) return toLast();
-
-          // Retorna estágio de referência anterior ao atual
-          return matchLog.getLogStage( matchLogs[ stageNameIndex - 1 ] ?? '' );
+          // Retorna primeiro estágio de referência anterior ao atual que tenha eventos
+          return matchLog.getLogStage( newFlowChain );
         }
 
         /// Exibe registros posteriores aos atuais
         function advance() {
           // Identificadores
-          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) && stageSnippet.test( flowChain ) );
+          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( currentRoundName ) && stageSnippet.test( flowChain ) ),
+              newFlowChain = matchLogs.slice( stageNameIndex + 1 ).find(
+                flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length
+              ) ?? '';
 
-          // Caso não haja nenhum registro do estágio de referência atual, assume que ele é o mais posterior da partida e indica que não é possível avançar
-          if( stageNameIndex == -1 ) return false;
-
-          // Retorna estágio de referência posterior ao atual
-          return matchLog.getLogStage( matchLogs[ stageNameIndex + 1 ] ?? '' );
+          // Retorna primeiro estágio de referência posterior ao atual que tenha eventos
+          return matchLog.getLogStage( newFlowChain );
         }
 
         /// Retorna aos registros mais posteriores
         function toLast() {
           // Identificadores
-          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( matchFlow.round?.name ?? '' ) );
+          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length ),
+              newStage = matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
 
-          // Caso não haja nenhum registro para a rodada atual, indica que operação não é possível
-          if( stageNameIndex == -1 ) return false;
+          // Para caso estágio sendo atualmente exibido seja o mais posterior
+          if( displayLog.source == newStage ) {
+            // Caso página de registros do estágio já seja a primeira, indica que não é possível realizar a operação
+            if( displayLog.body.page == 1 ) return false;
+
+            // Mostra a primeira página de registros do estágio alvo
+            frame.content.buildLog( newStage, true );
+          }
 
           // Retorna estágio de referência mais posterior da rodada em que se estiver
-          return matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
+          return newStage;
         }
       }
     }

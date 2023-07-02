@@ -612,10 +612,10 @@ import * as m from '../../../../modules.js';
           // Retorna texto do cabeçalho do registro de eventos
           return `Eventos ${ preposition } ${ stageText }${ stageNumber ? ' ' + stageNumber : '' }`;
         },
-        beginArrow: 'Ver eventos mais anteriores',
+        beginArrow: 'Ver estágio com eventos mais anteriores',
         previousArrow: 'Ver eventos anteriores',
         nextArrow: 'Ver eventos posteriores',
-        endArrow: 'Ver eventos mais posteriores'
+        endArrow: 'Ver estágio com eventos mais posteriores'
       };
     }
 

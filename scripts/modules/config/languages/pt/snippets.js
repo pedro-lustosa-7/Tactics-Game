@@ -120,6 +120,21 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Tipo de ataque livre
+    snippets.getFreeAttack = function ( freeAttackName ) {
+      // Identifica texto a ser retornado em função do nome do ataque livre passado
+      switch( freeAttackName.slice( 0, freeAttackName.search( /-free-attack-/ ) ) ) {
+        case 'melee-range':
+          return 'Ataque livre provocado pelo alcance próximo.';
+        case 'engage-action':
+          return 'Ataque livre provocado pela ação "engajar".';
+        case 'raging-surge':
+          return `Ataque livre provocado pela característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
+        default:
+          return 'Ataque livre.';
+      }
+    }
+
     // Nome de uma jogada
     snippets.getMoveName = ( moveId, source, cardId ) =>
       m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +

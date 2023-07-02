@@ -969,6 +969,22 @@ defineProperties: {
     /// Objeto para inserção de registros de eventos na partida
     matchLog.body = {};
 
+    /// Adiciona cadeia de fluxo para o registro de eventos
+    matchLog.addFlowChain = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData,
+          flowChain = flow.toChain();
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
+        m.oAssert( !( flowChain in this.body ) );
+      }
+
+      // Adiciona cadeia de fluxo atual, para controle de eventos
+      this.body[ flowChain ] = { events: [] };
+    }
+
     /// Adiciona entrada de registro de evento
     matchLog.addEntry = function ( eventData = {} ) {
       // Identificadores pré-validação
@@ -976,14 +992,13 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( event instanceof m.GameAction );
-        m.oAssert( flowChain && typeof flowChain == 'string' );
+        m.oAssert( [ m.GameAction, m.CombatBreakElement ].some( constructor => event instanceof constructor ) );
+        m.oAssert( this.body[ flowChain ]?.events );
       }
 
       // Identificadores pós-validação
-      var stageLogs = this.body[ flowChain ] ??= {},
-          currentEvents = stageLogs.events ??= [],
-          logData = event instanceof m.GameAction ? configAction() : false;
+      var currentEvents = this.body[ flowChain ].events,
+          logData = event instanceof m.GameAction ? configAction() : event instanceof m.CombatBreakElement ? configCombatBreak() : false;
 
       // Caso não haja dados a serem registrados, não continua função
       if( !logData ) return false;
@@ -1009,13 +1024,53 @@ defineProperties: {
               m.languages.notices.getMiscText( 'action-prevented', { action: event, isFull: true } ) :
               m.languages.notices.getActionLog( event.name, { action: event, isFull: true } );
 
+        // Indica que ação foi registrada
+        event.isLogged = true;
+
         // Retorna objeto relativo a eventos que sejam ações
         return {
           name: event.name,
           object: event.toObject(),
-          description: description
+          description: description,
+          type: 'action'
         };
       }
+
+      /// Configura o objeto de evento para paradas de combate
+      function configCombatBreak() {
+        // Retorna objeto relativo a resultados de paradas de combate
+        return {
+          name: event.name,
+          description: m.languages.notices.getOutcome( 'combat-break', { combatBreak: event, isFull: true } ),
+          type: 'combat-break'
+        };
+      }
+    }
+
+    /// Remove entrada de registro de evento
+    matchLog.removeEntry = function ( logData, flowChain = flow.toChain() ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( logData.constructor == Object );
+        m.oAssert( this.body[ flowChain ]?.events );
+      }
+
+      // Identificadores
+      var { events } = this.body[ flowChain ],
+          dataKeys = Object.keys( logData ),
+          targetEvent = events.find( event => dataKeys.every( key => event[ key ] == logData[ key ] ) );
+
+      // Não executa função caso um evento para remoção não tenha sido encontrado
+      if( !targetEvent ) return false;
+
+      // Indica início da remoção do evento
+      m.events.logChangeStart.delete.emit( match, { event: targetEvent, flowChain: flowChain } );
+
+      // Remove evento alvo
+      events.splice( events.indexOf( targetEvent ), 1 );
+
+      // Indica fim da remoção do evento
+      m.events.logChangeEnd.delete.emit( match, { event: targetEvent, flowChain: flowChain } );
     }
 
     /// Na cadeia de fluxo passada, indica qual trecho deve ser usado como referência para a montagem do registro de eventos
