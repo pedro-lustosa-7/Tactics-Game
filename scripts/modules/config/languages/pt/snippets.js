@@ -135,6 +135,19 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Tipo de parada de destino
+    snippets.getFateBreak = function ( fateBreakName ) {
+      // Identifica texto a ser retornado em função do nome do ataque livre passado
+      switch( fateBreakName.slice( 0, fateBreakName.search( /-fate-break-/ ) ) ) {
+        case 'prevent-actions':
+          return 'Parada de destino relativa ao interrompimento de ações por conta do dano infligido.';
+        case 'raging-surge':
+          return `Parada de destino relativa à característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
+        default:
+          return 'Parada de destino.';
+      }
+    }
+
     // Nome de uma jogada
     snippets.getMoveName = ( moveId, source, cardId ) =>
       m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +

@@ -232,23 +232,19 @@ defineProperties: {
     /// Previne eventuais ações de ente após ele sofrer dano
     being.preventActionsOnDamage = function ( eventData = {} ) {
       // Identificadores pré-validação
-      var { eventCategory, eventType, mainDamage, validDamages } = eventData;
+      var { eventCategory, eventType, mainDamage, damagePoints } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( eventCategory == 'damage-change' && eventType == 'suffer' );
         m.oAssert( mainDamage instanceof m.GameDamage );
-        m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
+        m.oAssert( Number.isInteger( damagePoints ) && damagePoints > 0 );
       };
 
       // Identificadores pós-validação
-      var damagePoints = validDamages.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 ),
-          beingAttributes = this.content.stats.attributes,
+      var beingAttributes = this.content.stats.attributes,
           targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
           beingActions = m.GameAction.currents.filter( action => action.committer == this );
-
-      // Não executa função caso não tenha havido dano
-      if( !damagePoints ) return;
 
       // Não executa função caso ente não tenha ações em andamento
       if( !beingActions.length ) return;

@@ -953,7 +953,7 @@ import * as m from '../../../../modules.js';
     switch( textName ) {
       case 'combat-break': {
         // Identificadores
-        let { combatBreak, isFull } = config,
+        let { combatBreak, isFull = false } = config,
             { attack, defense, attacker, defender } = combatBreak,
             attackerName = attacker.content.designation.full,
             defenderName = defender.content.designation.full,
@@ -1020,6 +1020,59 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ attackerName } attacked ${ defenderName } with ${ attackName }${ defenseSnippet }. ${ finalSnippet }.`;
       }
+      case 'inflicted-damage': {
+        // Identificadores
+        let { damages, damageTarget: being, isToBeRemoved = false, isFull = false } = config,
+            beingName = being.content.designation.full,
+            damageTypeSnippet = damages[ 0 ].isCritical ? 'critical ' : damages[ 0 ].isGraze ? 'grazed ' : '',
+            damageText = '';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do ente com índice de sua posição no baralho ante outras cartas com a mesma designação
+          beingName += being.content.designation.getIndex( true );
+
+          // Complementa nome do ente com indicação de em que casa está
+          beingName += m.languages.snippets.getCardPosition( being );
+        }
+
+        // Define início do texto sobre danos sofridos
+        damageText += `${ beingName } suffered a ${ damageTypeSnippet }damage of `;
+
+        // Itera por danos infligidos
+        for( let damage of damages ) {
+          // Identificadores
+          let { totalPoints } = damage;
+
+          // Adiciona pontos de dano alvo ao texto sobre danos infligidos
+          damageText += `${ totalPoints } ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } point${ totalPoints == 1 ? '' : 's' }, and `;
+        }
+
+        // Remove separador final do dano infligido
+        damageText = damageText.replace( /, and $/, '' );
+
+        // Adiciona informação sobre se ente foi removido por conta do dano
+        if( isToBeRemoved ) damageText += ', having been removed';
+
+        // Finaliza sentença
+        damageText += `.`;
+
+        // Retorno do texto
+        return damageText;
+      }
+      case 'fate-break': {
+        // Identificadores
+        let { fateBreakName, fateBreakResult, decidingPlayer } = config,
+            playerName = m.languages.keywords.getParity( decidingPlayer.parity ).toLowerCase(),
+            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ),
+            useSnippet = fateBreakResult.player ? 'used a fate point' : 'did not use a fate point',
+            contestationSnippet = fateBreakResult.opponent ? ', and was contested' : '';
+
+        // Retorno do texto
+        return `It was made a ${ fateBreakSnippet }. The ${ playerName } player ${ useSnippet }${ contestationSnippet }.`;
+      }
+      default:
+        return m.languages.defaultFallback;
     }
   }
 

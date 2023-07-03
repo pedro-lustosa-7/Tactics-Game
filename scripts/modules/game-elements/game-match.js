@@ -992,13 +992,19 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ m.GameAction, m.CombatBreakElement ].some( constructor => event instanceof constructor ) );
+        m.oAssert(
+          [ m.GameAction, m.GameDamage, m.CombatBreakElement ].some( constructor => event instanceof constructor ) ||
+          event && event == GameMatch.fateBreakExecution
+        );
         m.oAssert( this.body[ flowChain ]?.events );
       }
 
       // Identificadores pós-validação
       var currentEvents = this.body[ flowChain ].events,
-          logData = event instanceof m.GameAction ? configAction() : event instanceof m.CombatBreakElement ? configCombatBreak() : false;
+          logData = event instanceof m.GameAction ? configAction() :
+                    event instanceof m.GameDamage ? configDamage() :
+                    event instanceof m.CombatBreakElement ? configCombatBreak() :
+                    event == GameMatch.fateBreakExecution ? configFateBreak() : false;
 
       // Caso não haja dados a serem registrados, não continua função
       if( !logData ) return false;
@@ -1030,9 +1036,28 @@ defineProperties: {
         // Retorna objeto relativo a eventos que sejam ações
         return {
           name: event.name,
+          type: 'action',
           object: event.toObject(),
-          description: description,
-          type: 'action'
+          description: description
+        };
+      }
+
+      /// Configura o objeto de evento para danos
+      function configDamage() {
+        // Identificadores
+        var { mainDamage, validDamages, damageTarget: being, isToBeRemoved } = eventData,
+            mainValidDamage = validDamages[ 0 ];
+
+        // Caso dano não seja o principal a ser infligido, não executa função
+        if( event != mainValidDamage ) return false;
+
+        // Retorna objeto relativo a danos infligidos
+        return {
+          name: mainDamage.name,
+          type: 'damage',
+          description: m.languages.notices.getOutcome( 'inflicted-damage', {
+            damages: validDamages, damageTarget: being, isToBeRemoved: isToBeRemoved, isFull: true
+          } )
         };
       }
 
@@ -1041,8 +1066,23 @@ defineProperties: {
         // Retorna objeto relativo a resultados de paradas de combate
         return {
           name: event.name,
-          description: m.languages.notices.getOutcome( 'combat-break', { combatBreak: event, isFull: true } ),
-          type: 'combat-break'
+          type: 'combat-break',
+          description: m.languages.notices.getOutcome( 'combat-break', { combatBreak: event, isFull: true } )
+        };
+      }
+
+      /// Configura o objeto de evento para paradas de destino
+      function configFateBreak() {
+        // Identificadores
+        var { fateBreakResult, decidingPlayer } = eventData;
+
+        // Retorna objeto relativo a resultados de paradas de destino
+        return {
+          name: event.name,
+          type: 'fate-break',
+          description: m.languages.notices.getOutcome( 'fate-break', {
+            fateBreakName: event.name, fateBreakResult: fateBreakResult, decidingPlayer: decidingPlayer
+          } )
         };
       }
     }
@@ -1149,19 +1189,22 @@ defineProperties: {
         opponent = this.current.players[ opponentParity ],
         isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent,
         opponentFatePoints = opponent.fatePoints,
-        fateBreakText = '';
+        fateBreakText = '',
+        isToUseFatePoint = {
+          player: false, opponent: false
+        };
 
     // Registra nome da parada de destino
     this.fateBreakExecution.name = name;
 
     // Caso jogador alvo e seu ente não tenham pontos de destino, encerra função
-    if( !playerFatePoints.current.get() && !playerBeing?.content.stats.fatePoints ) return finishExecution( false, true );
+    if( !playerFatePoints.current.get() && !playerBeing?.content.stats.fatePoints ) return finishExecution( true );
 
     // Sinaliza início da parada de destino
     m.events.breakStart.fate.emit( this.current, { player: player, opponent: opponent, isContestable: isContestable } );
 
     // Caso parada de destino tenha sido nulificada, encerra função
-    if( !this.fateBreakExecution ) return finishExecution( false, true );
+    if( !this.fateBreakExecution ) return finishExecution( true );
 
     // Define texto padrão introdutório do componente da parada de destino
     fateBreakText = m.languages.notices.getModalText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
@@ -1192,26 +1235,26 @@ defineProperties: {
     }
 
     // Captura decisão sobre uso do ponto de destino
-    let isToUseFatePoint = yield;
+    isToUseFatePoint.player = yield;
 
     // Caso usuário não seja o jogador responsável pela decisão, informa decisão a usuário
     if( !isDecidingPlayer )
       m.noticeBar.show(
-        m.languages.notices.getChoiceText( 'fate-break-choice', { playerParity: player.parity, isToUse: isToUseFatePoint } ),
-        isOpponent && !isToUseFatePoint ? 'green' : 'red'
+        m.languages.notices.getChoiceText( 'fate-break-choice', { playerParity: player.parity, isToUse: isToUseFatePoint.player } ),
+        isOpponent && !isToUseFatePoint.player ? 'green' : 'red'
       );
 
     // Caso jogador tenha optado por não usar ponto de destino, encerra função
-    if( !isToUseFatePoint ) return finishExecution();
+    if( !isToUseFatePoint.player ) return finishExecution();
 
     // Gasta 1 ponto de destino do jogador, ou de seu ente
     playerBeing?.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
 
     // Caso ponto de destino não seja contestável, encerra função
-    if( !isContestable ) return finishExecution( true );
+    if( !isContestable ) return finishExecution();
 
     // Caso oponente e seu ente não tenham pontos de destino, encerra função
-    if( !opponentFatePoints.current.get() && !opponentBeing?.content.stats.fatePoints ) return finishExecution( true );
+    if( !opponentFatePoints.current.get() && !opponentBeing?.content.stats.fatePoints ) return finishExecution();
 
     // Remove da tela modal atual
     fateBreakComponent.remove();
@@ -1242,17 +1285,17 @@ defineProperties: {
     }
 
     // Captura decisão do oponente sobre uso do ponto de destino
-    isToUseFatePoint = yield;
+    isToUseFatePoint.opponent = yield;
 
     // Caso usuário não seja o jogador contestante, informa-o sobre sua decisão
     if( !isOpponent )
       m.noticeBar.show(
-        m.languages.notices.getChoiceText( 'fate-break-contestation-choice', { playerParity: opponent.parity, isToUse: isToUseFatePoint } ),
-        isDecidingPlayer && !isToUseFatePoint ? 'green' : 'red'
+        m.languages.notices.getChoiceText( 'fate-break-contestation-choice', { playerParity: opponent.parity, isToUse: isToUseFatePoint.opponent } ),
+        isDecidingPlayer && !isToUseFatePoint.opponent ? 'green' : 'red'
       );
 
     // Caso oponente tenha optado por não usar ponto de destino, encerra função
-    if( !isToUseFatePoint ) return finishExecution( true );
+    if( !isToUseFatePoint.opponent ) return finishExecution();
 
     // Gasta 1 ponto de destino do oponente, ou de seu ente
     opponentBeing?.content.stats.fatePoints ? opponentBeing.content.stats.fatePoints-- : opponentFatePoints.decrease( 1 );
@@ -1279,7 +1322,14 @@ defineProperties: {
     }
 
     /// Encerra execução da parada de destino atual
-    function finishExecution( wasUsed = false, isToSkipEvent = false ) {
+    function finishExecution( isToSkipEvent = false ) {
+      // Identificadores
+      var wasSuccess = isToUseFatePoint.player && !isToUseFatePoint.opponent;
+
+      // Quando uma parada de destino tiver de fato ocorrido, registra seu resultado
+      if( !isToSkipEvent )
+        GameMatch.current.log.addEntry( { eventTarget: GameMatch.fateBreakExecution, fateBreakResult: isToUseFatePoint, decidingPlayer: player } );
+
       // Nulifica iterador da parada de destino
       GameMatch.fateBreakExecution = null;
 
@@ -1287,12 +1337,12 @@ defineProperties: {
       fateBreakComponent?.remove();
 
       // Quando existirem, executa função de sucesso ou fracasso da parada, segundo uso bem-sucedido ou não de seu ponto de destino
-      wasUsed ? successAction?.() : failureAction?.();
+      wasSuccess ? successAction?.() : failureAction?.();
 
-      // Sinaliza fim da parada de destino, quando aplicável
+      // Quando uma parada de destino tiver de fato ocorrido, sinaliza seu fim
       if( !isToSkipEvent )
         m.events.breakEnd.fate.emit( GameMatch.current, {
-          player: player, opponent: opponent, isContestable: isContestable, wasSuccess: wasUsed
+          player: player, opponent: opponent, isContestable: isContestable, wasSuccess: wasSuccess
         } );
     }
   }

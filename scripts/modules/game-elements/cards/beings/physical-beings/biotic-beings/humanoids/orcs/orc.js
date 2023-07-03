@@ -117,23 +117,20 @@ defineProperties: {
 
   // Ativação do efeito da característica 'ragingSurge'
   Orc.triggerRagingSurge = function * ( eventData = {} ) {
-    // Identificadores pré-validação
-    var { eventCategory, eventType, eventTarget: orc, mainDamage, validDamages } = eventData;
+    // Identificadores
+    var { eventCategory, eventType, eventTarget: orc, mainDamage, damagePoints } = eventData;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( eventCategory == 'damage-change' && eventType == 'suffer' );
       m.oAssert( orc instanceof this );
       m.oAssert( mainDamage instanceof m.GameDamage );
-      m.oAssert( validDamages.every( damage => damage instanceof m.GameDamage ) );
+      m.oAssert( Number.isInteger( damagePoints ) && damagePoints > 0 );
     }
 
     // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
     while( m.GameMatch.getActiveBreaks().length )
       yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution.next() ), { once: true } );
-
-    // Identificadores pós-validação
-    var damagePoints = validDamages.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 );
 
     // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
     if( damagePoints < 10 ) return;
@@ -172,7 +169,7 @@ defineProperties: {
 
       // Programa parada de destino para determinar condição a ser aplicada ou atualizada
       let targetCondition = yield m.GameMatch.programFateBreak( player, {
-        name: `raging-surge-fata-break-${ orc.getMatchId() }`,
+        name: `raging-surge-fate-break-${ orc.getMatchId() }`,
         playerBeing: damager,
         opponentBeing: orc,
         isContestable: true,

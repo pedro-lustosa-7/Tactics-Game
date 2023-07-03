@@ -172,13 +172,20 @@ defineProperties: {
           // Identificadores
           let targetBeing = this.target,
               beingAttributes = targetBeing.content.stats.attributes,
-              fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } );
+              fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } ),
+              dataToEmit = {
+                mainDamage: fireDamage,
+                validDamages: [ fireDamage ],
+                damageTarget: targetBeing,
+                damagePoints: fireDamage.totalPoints,
+                isToBeRemoved: fireDamage.totalPoints >= beingAttributes.current.health
+              };
 
           // Sinaliza início do sofrimento do dano
-          m.events.damageChangeStart.suffer.emit( targetBeing, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
+          m.events.damageChangeStart.suffer.emit( targetBeing, dataToEmit );
 
           // Sinaliza início do infligimento do dano
-          m.events.damageChangeStart.inflict.emit( fireDamage, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
+          m.events.damageChangeStart.inflict.emit( fireDamage, dataToEmit );
 
           // Reduz pontos de vida do alvo da condição
           beingAttributes.reduce( fireDamage.totalPoints, 'health' );
@@ -187,10 +194,10 @@ defineProperties: {
           if( !beingAttributes.current.health ) targetBeing.inactivate( 'withdrawn' );
 
           // Sinaliza fim do infligimento do dano
-          m.events.damageChangeEnd.inflict.emit( fireDamage, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
+          m.events.damageChangeEnd.inflict.emit( fireDamage, dataToEmit );
 
           // Sinaliza fim do sofrimento do dano
-          m.events.damageChangeEnd.suffer.emit( targetBeing, { mainDamage: fireDamage, validDamages: [ fireDamage ], damageTarget: targetBeing } );
+          m.events.damageChangeEnd.suffer.emit( targetBeing, dataToEmit );
         }
 
         // Subtrai dano infligido de dano de fogo total a ser infligido

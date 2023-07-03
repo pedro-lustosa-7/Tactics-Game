@@ -25,6 +25,9 @@ export const GameDamage = function ( config = {} ) {
 
   /// Atribuição de propriedades
   for( let key of [ 'singlePoints', 'totalPoints', 'source', 'maneuver' ] ) this[ key ] = config[ key ] || this[ key ];
+
+  /// Evento para registrar danos infligidos
+  m.events.damageChangeStart.inflict.add( this, m.GameMatch.current.log.addEntry, { context: m.GameMatch.current.log } );
 }
 
 /// Propriedades do construtor
@@ -168,9 +171,17 @@ defineProperties: {
       // Identificadores
       var allDamages = [ this ].concat( this.collateralDamages ),
           damagesToInflict = allDamages.filter( damage => damage.totalPoints && ( !damage.validateInfliction || damage.validateInfliction( being ) ) ),
+          damagePoints = damagesToInflict.reduce( ( accumulator, current ) => accumulator += current.totalPoints, 0 ),
           fireDamages = allDamages.filter( damage => this instanceof m.DamageFire ),
           beingAttributes = being.content.stats.attributes,
-          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy';
+          targetAttribute = 'health' in beingAttributes.current ? 'health' : 'energy',
+          dataToEmit = {
+            mainDamage: this,
+            validDamages: damagesToInflict,
+            damageTarget: being,
+            damagePoints: damagePoints,
+            isToBeRemoved: damagePoints >= beingAttributes.current[ targetAttribute ]
+          };
 
       // Não executa função caso ente não esteja ativo
       if( !being.activity == 'active' ) return false;
@@ -182,10 +193,10 @@ defineProperties: {
       if( !damagesToInflict.length ) return false;
 
       // Se aplicável, sinaliza para infligidor início do infligimento do dano
-      if( this.source ) m.events.damageChangeStart.inflict.emit( this.source, { mainDamage: this, validDamages: damagesToInflict, damageTarget: being } );
+      if( this.source ) m.events.damageChangeStart.inflict.emit( this.source, dataToEmit );
 
       // Sinaliza para sofredor início do sofrimento do dano
-      m.events.damageChangeStart.suffer.emit( being, { mainDamage: this, validDamages: damagesToInflict, damageTarget: being } );
+      m.events.damageChangeStart.suffer.emit( being, dataToEmit );
 
       // Itera por danos a serem infligidos
       for( let damage of damagesToInflict ) {
@@ -193,7 +204,7 @@ defineProperties: {
         if( !being.activity == 'active' ) break;
 
         // Sinaliza para dano início de seu infligimento
-        m.events.damageChangeStart.inflict.emit( damage, { mainDamage: this, validDamages: damagesToInflict, damageTarget: being } );
+        m.events.damageChangeStart.inflict.emit( damage, dataToEmit );
 
         // Reduz pontos de [vida/energia] do alvo
         beingAttributes.reduce( damage.totalPoints, targetAttribute );
@@ -202,14 +213,14 @@ defineProperties: {
         if( !beingAttributes.current[ targetAttribute ] ) being.inactivate( 'withdrawn' );
 
         // Sinaliza para dano fim de seu infligimento
-        m.events.damageChangeEnd.inflict.emit( damage, { mainDamage: this, validDamages: damagesToInflict, damageTarget: being } );
+        m.events.damageChangeEnd.inflict.emit( damage, dataToEmit );
       }
 
       // Sinaliza para sofredor fim do sofrimento do dano
-      m.events.damageChangeEnd.suffer.emit( being, { mainDamage: this, validDamages: damagesToInflict, damageTarget: being } );
+      m.events.damageChangeEnd.suffer.emit( being, dataToEmit );
 
       // Se aplicável, sinaliza para infligidor fim do infligimento do dano
-      if( this.source ) m.events.damageChangeEnd.inflict.emit( this.source, { mainDamage: this, validDamages: damagesToInflict, damageTarget: being } );
+      if( this.source ) m.events.damageChangeEnd.inflict.emit( this.source, dataToEmit );
 
       // Retorna dano
       return this;
