@@ -177,7 +177,8 @@ defineProperties: {
 
         /// De mudança de atividade
         for( let action of [
-          m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionDeploy, m.ActionRetreat
+          m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionLeech, m.ActionDeploy,
+          m.ActionRetreat
         ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
@@ -196,6 +197,10 @@ defineProperties: {
         /// De mudança de mana
         for( let action of [ m.ActionExpel ] )
           m.events.cardContentEnd.mana.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de energia
+        for( let action of [ m.ActionLeech ] )
+          m.events.cardContentEnd.energy.remove( being, action.controlAvailability, { context: action } );
       }
 
       // Identifica estado de preparo atual do ente alvo, e quando aplicável executa função lhe atinente
@@ -332,6 +337,23 @@ defineProperties: {
 
           /// De entrada em casa do campo
           m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionExpel.controlAvailability, { context: m.ActionExpel } );
+        }
+
+        // Controle de 'vampirizar'
+        leechControl: {
+          // Caso ente alvo não seja um espírito ou demônio, encerra bloco
+          if( ![ m.Spirit, m.Demon ].some( constructor => being instanceof constructor ) ) break leechControl;
+
+          // Executa controle de 'Vampirizar'
+          m.ActionLeech.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Vampirizar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionLeech.controlAvailability, { context: m.ActionLeech } );
+
+          /// De mudança de energia
+          m.events.cardContentEnd.energy.add( being, m.ActionLeech.controlAvailability, { context: m.ActionLeech } );
         }
 
         // Controle de 'mobilizar'

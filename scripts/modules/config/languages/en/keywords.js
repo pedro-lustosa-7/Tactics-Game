@@ -770,6 +770,8 @@ import * as m from '../../../../modules.js';
           return 'Handle';
         case 'intercept':
           return 'Intercept';
+        case 'leech':
+          return 'Leech';
         case 'mana-bolt':
           return 'Mana Bolt';
         case 'move':
@@ -798,8 +800,6 @@ import * as m from '../../../../modules.js';
           return 'Unequip';
         case 'unsummon':
           return 'Unsummon';
-        case 'vampirize':
-          return 'Vampirize';
         default:
           return m.languages.defaultFallback;
       }

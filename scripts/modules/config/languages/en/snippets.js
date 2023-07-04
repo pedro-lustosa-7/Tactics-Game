@@ -88,6 +88,8 @@ import * as m from '../../../../modules.js';
         }
         case 'action-expel':
           return `Expelling (In ${ action.target.name.replace( /^.+-/, '' ) })` + finishmentText;
+        case 'action-leech':
+          return `Leeching ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
         default:
           return '';
       }
@@ -101,7 +103,7 @@ import * as m from '../../../../modules.js';
             currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
             currentParityIndex = matchFlow.segment.children.indexOf( matchFlow.parity ),
             parityModifier = 0,
-            isToSustain = [ 'action-sustain', 'action-expel' ].includes( action.name ),
+            isToSustain = [ 'action-sustain', 'action-expel', 'action-leech' ].includes( action.name ),
             targetSegment, targetBlock;
 
         // Caso paridade do acionante ainda esteja por vir no segmento atual, incrementa modificador de paridade

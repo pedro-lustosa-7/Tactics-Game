@@ -1488,7 +1488,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Sem que os ocupantes soubessem, o acantonamento fora envolto em uma esfera mágica hostil à vida. Toda vitalidade lá foi gradualmente sugada, e quem não saiu a tempo adoeceu até ser medicado com morte.',
                 effects:
-                  'Em pré-combates, entes bióticos na grade do campo do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
+                  'Em pré-combates, entes bióticos na grade do campo do oponente ganham 2 marcadores de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
               };
             case 'hypergravity':
               return {
@@ -1542,7 +1542,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Enquanto circundava o acampamento, a powthe moldava com sua magia uma muralha de mana sólido. Passou-se uma tarde até que essa muralha cercasse o local, mas ela protegeu todos lá durante a noite.',
                 effects:
-                  'Dono deve estar em tua grade do campo. Esta magia afeta todas as casas na: fileira de dono, se ela for a B; grade de dono, do contrário.\n\n' +
+                  'Dono deve estar em tua grade do campo. Esta magia afeta todas as casas na: fileira de dono, se ela for a A; grade de dono, do contrário.\n\n' +
                   'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: disparos mágicos; as ações "atacar", "mover", "engajar", "interceptar" e "desengajar"; posicionamentos de ajuste.'
               };
             case 'voltaic-outburst':

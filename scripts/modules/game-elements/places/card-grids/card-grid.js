@@ -64,8 +64,8 @@ export const CardGrid = function ( config = {} ) {
         fromCharCode = Object.keys( this.rows )[0].charCodeAt(),
         toNextCharCode = ( char ) => ++char;
 
-    // No caso da grade ímpar do campo, ajusta configurações para que casas da grade continuem sendo distribuídas de cima para baixo
-    if( environment instanceof m.Field && this.owner?.parity == 'odd' )
+    // No caso da grade par do campo, ajusta configurações para que casas da grade sejam distribuídas na ordem correta
+    if( environment instanceof m.Field && this.owner?.parity == 'even' )
       [ fromCharCode, toNextCharCode ] = [ 64 + rows, ( char ) => --char ];
 
     // Itera por fileiras da grade

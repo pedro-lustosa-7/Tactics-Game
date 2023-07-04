@@ -9,7 +9,7 @@ export const ActionExpel = function ( config = {} ) {
   ActionExpel.init( this );
 
   // Identificadores
-  var { committer, target } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {

@@ -816,7 +816,7 @@ import * as m from '../../../../modules.js';
           return 'Transferir';
         case 'swap':
           return 'Trocar';
-        case 'vampirize':
+        case 'leech':
           return 'Vampirizar';
         default:
           return m.languages.defaultFallback;

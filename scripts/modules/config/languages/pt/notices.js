@@ -229,6 +229,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo não deve ser um comandante.';
       case 'target-must-be-humanoid':
         return 'O alvo deve ser um humanoide.';
+      case 'target-must-have-less-will-than-committer':
+        return 'A vontade do alvo deve ser menor que a do acionante.';
       case 'target-must-be-owned-by-committer':
         return 'O alvo deve ser um pertence do acionante.';
       case 'target-attacher-must-be-in-use':
@@ -312,6 +314,8 @@ import * as m from '../../../../modules.js';
         return 'O convocante não deve exceder o limite de anjos seus atualmente ativos.';
       case 'salamanders-above-summoner-limit':
         return 'O convocante não deve exceder o limite de salamandras suas atualmente ativas.';
+      case 'leech-must-target-unleeched-target':
+        return 'O alvo não deve estar sendo mirado por outra ação "vampirizar".';
       case 'attack-invalid-target-type':
         return `Esse ataque apenas pode mirar ${ config.targetType }.`;
       case 'attack-invalid-range':
@@ -676,7 +680,7 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { committer } = action,
             committerName = committer.content.designation.full,
-            tenseSnippet = action.flowCost && !action.isCommitted ? 'expelirá pontos de mana de Metoth' : 'expeliu 1 ponto de mana de Metoth';
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'expelirá mana' : 'expeliu 1 ponto de mana';
 
         // Para caso registro seja o completo
         if( isFull ) {
@@ -747,6 +751,41 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } interceptou ${ interceptedBeingName } em ${ targetName }.`;
+      }
+      case 'action-leech': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full,
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'vampirizará' : 'vampirizou',
+            energyPoints = Math.round( target.content.stats.attributes.current.stamina * .5 ),
+            finalSnippet = '';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o ente interceptado
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Caso ação tenha sido acionada, adiciona quantidade de pontos de energia restaurados
+        if( action.isCommitted )
+          finalSnippet += `, restaurando ${ energyPoints } ponto${ energyPoints == 1 ? '' : 's' } de energia`;
+
+        // Retorno do texto
+        return `${ committerName } ${ tenseSnippet } ${ targetName }${ finalSnippet }.`;
       }
       case 'action-relocate': {
         // Identificadores

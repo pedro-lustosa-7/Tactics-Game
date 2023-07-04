@@ -1489,7 +1489,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Unbeknown to the occupants, the cantonment had been enveloped in a magical sphere hostile to life. All vitality there was slowly sucked out, and those who did not leave in time were taken by illness.',
                 effects:
-                  'In pre-combats, biotic beings in the opponent\'s field grid gain 1 diseased marker per battle turn ended since this spell came into its current use.'
+                  'In pre-combats, biotic beings in the opponent\'s field grid gain 2 diseased markers per battle turn ended since this spell came into its current use.'
               };
             case 'hypergravity':
               return {
@@ -1543,7 +1543,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'As she encircled the camp, the powthe molded with her magic a wall of solid mana. It took an afternoon before this wall surrounded the place, but it protected everyone there during the night.',
                 effects:
-                  'Owner must be in your field grid. This spell affects all card slots on: owner\'s row, if it is B; owner\'s grid, otherwise.\n\n' +
+                  'Owner must be in your field grid. This spell affects all card slots on: owner\'s row, if it is A; owner\'s grid, otherwise.\n\n' +
                   'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magical shots; the "attack", "move", "engage", "intercept", and "disengage" actions; adjustment placements.'
               };
             case 'voltaic-outburst':

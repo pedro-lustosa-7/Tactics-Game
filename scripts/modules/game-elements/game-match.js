@@ -990,6 +990,9 @@ defineProperties: {
       // Identificadores pré-validação
       var { eventType, eventTarget: event, flowChain = flow.toChain() } = eventData;
 
+      // Caso não haja uma paridade ativa no momento do registro, ajusta cadeia de fluxo para que ela seja a última existente
+      if( flowChain == flow.toChain() && !flow.parity ) flowChain = Object.keys( this.body ).pop();
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert(

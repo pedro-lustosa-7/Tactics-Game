@@ -229,6 +229,8 @@ import * as m from '../../../../modules.js';
         return 'The target must not be a commander.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
+      case 'target-must-have-less-will-than-committer':
+        return 'Target\'s will must be less than that of the committer.';
       case 'target-must-be-owned-by-committer':
         return 'The target must be owned by the committer.';
       case 'target-attacher-must-be-in-use':
@@ -312,6 +314,8 @@ import * as m from '../../../../modules.js';
         return 'The summoner must not exceed the limit of their currently active angels.';
       case 'salamanders-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active salamanders.';
+      case 'leech-must-target-unleeched-target':
+        return 'The target must not be being targeted by another "leech" action.';
       case 'attack-invalid-target-type':
         return `This attack can only target ${ config.targetType }.`;
       case 'attack-invalid-range':
@@ -676,7 +680,7 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { committer } = action,
             committerName = committer.content.designation.full,
-            tenseSnippet = action.flowCost && !action.isCommitted ? 'will expel Metoth mana points' : 'expelled 1 Metoth mana point';
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will expel mana' : 'expelled 1 mana point';
 
         // Para caso registro seja o completo
         if( isFull ) {
@@ -747,6 +751,41 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } intercepted ${ interceptedBeingName } in ${ targetName }.`;
+      }
+      case 'action-leech': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full,
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will leech' : 'leeched',
+            energyPoints = Math.round( target.content.stats.attributes.current.stamina * .5 ),
+            finalSnippet = '';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o ente interceptado
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Caso ação tenha sido acionada, adiciona quantidade de pontos de energia restaurados
+        if( action.isCommitted )
+          finalSnippet += `, restoring ${ energyPoints } energy point${ energyPoints == 1 ? '' : 's' }`;
+
+        // Retorno do texto
+        return `${ committerName } ${ tenseSnippet } ${ targetName }${ finalSnippet }.`;
       }
       case 'action-relocate': {
         // Identificadores
