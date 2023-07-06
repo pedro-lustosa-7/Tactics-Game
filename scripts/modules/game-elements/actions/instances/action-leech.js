@@ -119,7 +119,7 @@ defineProperties: {
       // Invalida ação caso alvo não esteja mais ativo
       if( target.activity != 'active' ) return false;
 
-      // Invalida ação caso vontade de alvo seja maior que a de acionante
+      // Invalida ação caso vontade de alvo não seja menor que a de acionante
       if( targetAttributes.current.will >= committerAttributes.current.will ) return false;
 
       // Indica que ação foi revalidada com sucesso

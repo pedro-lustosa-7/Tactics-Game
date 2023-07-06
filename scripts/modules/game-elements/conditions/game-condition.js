@@ -6,7 +6,10 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameCondition = function ( config = {} ) {
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'condition-' ) );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'condition-' ) );
+    m.oAssert( [ 'pre-combat-break-period', 'combat-period' ].includes( this.maxExpireStageName ) );
+  }
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
@@ -38,17 +41,23 @@ defineProperties: {
     /// Estágio em que condição é antecipadamente removida
     condition.expireStage = null;
 
+    /// Nome do estágio limite para remoção da condição
+    condition.maxExpireStageName = '';
+
     // Aplica condição a um ente
     condition.apply = function ( target, expireStage, gainedMarkers = 1 ) {
+      // Identificadores pré-validação
+      var matchFlow = m.GameMatch.current.flow;
+
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( m.GameMatch.current.flow.phase instanceof m.BattlePhase );
+        m.oAssert( matchFlow.phase instanceof m.BattlePhase );
         m.oAssert( !this.target || this.target == target );
         m.oAssert( target instanceof m.Being );
         m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
 
-      // Identificadores
+      // Identificadores pós-validação
       var currentCondition = target.conditions.find( condition => condition.name == this.name ),
           eventTargets = [ this, target ];
 
@@ -69,6 +78,10 @@ defineProperties: {
 
       // Atualiza dados da condição
       updateData.call( this );
+
+      // Se condição deve ser removida até o fim do período do combate, adiciona evento para sua remoção nesse momento
+      if( this.maxExpireStageName == 'combat-period' )
+        m.events.flowChangeEnd.finish.add( matchFlow.turn.getChild( 'combat-period' ), this.drop, { context: this, once: true } );
 
       // Sinaliza aos alvos pertinentes fim da aplicação da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
@@ -137,7 +150,8 @@ defineProperties: {
     // Remove condição de seu ente
     condition.drop = function () {
       // Identificadores
-      var { target } = this,
+      var matchFlow = m.GameMatch.current.flow,
+          { target } = this,
           conditionIndex = target?.conditions.indexOf( this ),
           eventTargets = [ this, target ];
 
@@ -158,6 +172,10 @@ defineProperties: {
 
       // Nulifica alvo da condição e estágio de expiração
       this.expireStage = this.target = null;
+
+      // Se condição seria removida até o fim do período do combate, remove evento para sua remoção nesse momento
+      if( this.maxExpireStageName == 'combat-period' )
+        m.events.flowChangeEnd.finish.remove( matchFlow.turn.getChild( 'combat-period' ), this.drop, { context: this } );
 
       // Sinaliza aos alvos pertinentes fim da remoção da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.drop.emit( eventTarget, { condition: this, conditionTarget: target } );

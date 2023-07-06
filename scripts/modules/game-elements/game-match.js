@@ -996,8 +996,8 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert(
-          [ m.GameAction, m.GameDamage, m.CombatBreakElement ].some( constructor => event instanceof constructor ) ||
-          event && event == GameMatch.fateBreakExecution
+          event && event == GameMatch.fateBreakExecution ||
+          [ m.GameAction, m.GameDamage, m.GameCondition, m.CombatBreakElement ].some( constructor => event instanceof constructor )
         );
         m.oAssert( this.body[ flowChain ]?.events );
       }
@@ -1006,6 +1006,7 @@ defineProperties: {
       var currentEvents = this.body[ flowChain ].events,
           logData = event instanceof m.GameAction ? configAction() :
                     event instanceof m.GameDamage ? configDamage() :
+                    event instanceof m.GameCondition ? configCondition() :
                     event instanceof m.CombatBreakElement ? configCombatBreak() :
                     event == GameMatch.fateBreakExecution ? configFateBreak() : false;
 
@@ -1060,6 +1061,22 @@ defineProperties: {
           type: 'damage',
           description: m.languages.notices.getOutcome( 'inflicted-damage', {
             damages: validDamages, damageTarget: being, isToBeRemoved: isToBeRemoved, isFull: true
+          } )
+        };
+      }
+
+      /// Configura o objeto de evento para condições
+      function configCondition() {
+        // Identificadores
+        var { conditionTarget = event.target, markers = 0 } = eventData,
+            outcomeName = [ 'apply', 'increase' ].includes( eventType ) ? 'condition-gained' : 'condition-removed';
+
+        // Retorna objeto relativo a condições alteradas
+        return {
+          name: event.name,
+          type: 'condition',
+          description: m.languages.notices.getOutcome( outcomeName, {
+            condition: event, being: conditionTarget, markers: markers
           } )
         };
       }

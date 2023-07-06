@@ -87,9 +87,11 @@ import * as m from '../../../../modules.js';
           ) : '' ) + ')' + finishmentText;
         }
         case 'action-expel':
-          return `Expelindo (Em ${ action.target.name.replace( /^.+-/, '' ) })` + finishmentText;
+          return `Expelindo ${ snippets.getCardPosition( action.committer ) }` + finishmentText;
         case 'action-leech':
           return `Vampirizando ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
+        case 'action-possess':
+          return `Possuindo ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
         default:
           return '';
       }
@@ -145,6 +147,8 @@ import * as m from '../../../../modules.js';
           return 'Parada de destino relativa ao interrompimento de ações por conta do dano infligido.';
         case 'raging-surge':
           return `Parada de destino relativa à característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
+        case 'action-possess':
+          return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ) }".`;
         default:
           return 'Parada de destino.';
       }

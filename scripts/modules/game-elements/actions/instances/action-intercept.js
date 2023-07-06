@@ -16,7 +16,7 @@ export const ActionIntercept = function ( config = {} ) {
     m.oAssert( committer instanceof m.PhysicalBeing );
     m.oAssert( committer.activity == 'active' );
     m.oAssert( [ 'prepared', 'exhausted' ].includes( committer.readiness.status ) );
-    m.oAssert( committer.slot.name.replace( /^.+-/, '' )[0] == 'A' );
+    m.oAssert( committer.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B' );
     m.oAssert( m.GameAction.currents.some( action => action instanceof m.ActionEngage ) );
   }
 
@@ -131,7 +131,7 @@ defineProperties: {
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-intercept' ),
         cardOwner = ( card.deck ?? card.summoner.deck ).owner,
-        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[0] == 'A';
+        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B';
 
     // Validação
     if( m.app.isInDevelopment ) {

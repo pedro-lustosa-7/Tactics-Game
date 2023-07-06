@@ -87,9 +87,11 @@ import * as m from '../../../../modules.js';
           ) : '' ) + ')' + finishmentText;
         }
         case 'action-expel':
-          return `Expelling (In ${ action.target.name.replace( /^.+-/, '' ) })` + finishmentText;
+          return `Expelling ${ snippets.getCardPosition( action.committer ) }` + finishmentText;
         case 'action-leech':
           return `Leeching ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
+        case 'action-possess':
+          return `Possessing ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
         default:
           return '';
       }
@@ -145,6 +147,8 @@ import * as m from '../../../../modules.js';
           return 'Fate break regarding the interruption of actions due to the damage inflicted.';
         case 'raging-surge':
           return `Fate break regarding the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
+        case 'action-possess':
+          return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ) }" action.`;
         default:
           return 'Fate break.';
       }

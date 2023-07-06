@@ -27,17 +27,19 @@ defineProperties: {
     /// Nome
     condition.name = 'condition-stunned';
 
+    /// Nome do estágio limite para remoção da condição
+    condition.maxExpireStageName = 'combat-period';
+
     /// Inicia efeitos da condição
     condition.begin = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, conditionTarget: target } = eventData,
-          combatPeriod = m.GameMatch.current.flow.period,
           targetMoves = m.GameMatch.current.flow.moves.filter( move => move.source == target );
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.BioticBeing );
-        m.oAssert( combatPeriod instanceof m.CombatPeriod );
+        m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
       }
 
       // Adiciona a ente condição de indefeso
@@ -51,9 +53,6 @@ defineProperties: {
         // Conclui jogada
         move.develop( 1 );
       }
-
-      // Adiciona evento para remoção padrão da condição
-      m.events.flowChangeEnd.finish.add( combatPeriod, this.drop, { context: this, once: true } );
 
       // Retorna condição
       return this;

@@ -10,6 +10,14 @@ export const GradedCondition = function ( config = {} ) {
 
   // Superconstrutor
   m.GameCondition.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Evento para registrar ganho de marcadores da condição
+  m.events.conditionChangeEnd.increase.add( this, m.GameMatch.current.log.addEntry, { context: m.GameMatch.current.log } );
+
+  /// Evento para registrar perda de marcadores da condição
+  m.events.conditionChangeEnd.decrease.add( this, m.GameMatch.current.log.addEntry, { context: m.GameMatch.current.log } );
 }
 
 /// Propriedades do construtor

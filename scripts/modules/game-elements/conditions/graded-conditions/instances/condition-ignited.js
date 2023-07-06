@@ -32,6 +32,9 @@ defineProperties: {
     /// Nome
     condition.name = 'condition-ignited';
 
+    /// Nome do estágio limite para remoção da condição
+    condition.maxExpireStageName = 'combat-period';
+
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 3;
 
@@ -52,9 +55,6 @@ defineProperties: {
 
       // Para entes bióticos, adiciona a ente condição de indefeso
       if( target instanceof m.BioticBeing ) new m.ConditionIncapacitated().apply( target, this.expireStage );
-
-      // Adiciona evento para remoção padrão da condição
-      m.events.flowChangeEnd.finish.add( matchFlow.period, this.drop, { context: this, once: true } );
 
       // Adiciona evento para diminuir 1 marcador da condição ao fim do segmento atual
       m.events.flowChangeStart.finish.add( matchFlow.segment, () => this.target ? this.decrease() : null, { context: this, once: true } );

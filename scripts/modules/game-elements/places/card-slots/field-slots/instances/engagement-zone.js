@@ -76,11 +76,11 @@ defineProperties: {
           // Captura nome abreviado da casa alvo
           let slotName = slot.name.slice( -2 );
 
-          // Filtra casas da vanguarda
-          if( slotName[0] != 'A' ) continue;
+          // Filtra casas da retaguarda
+          if( slotName[ 0 ] != 'B' ) continue;
 
           // Filtra casas de colunas diferentes da em que zona de engajamento está
-          if( slotName[1] != this.name[1] ) continue;
+          if( slotName[ 1 ] != this.name[ 1 ] ) continue;
 
           // Adiciona casa ao arranjo de casas
           cardSlots.push( slot );

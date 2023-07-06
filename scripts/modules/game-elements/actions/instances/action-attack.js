@@ -140,8 +140,9 @@ defineProperties: {
       // Redefine acionamento da ação
       this.isCommitted = false;
 
-      // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso esse jogador não tenha entes preparados
-      if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) ) matchFlow.progress();
+      // Programa avanço do fluxo caso não haja mais jogadas abertas do controlador do fluxo, ou caso ele não tenha entes preparados
+      if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) )
+        setTimeout( () => matchFlow.progress() );
 
       // Retorna ação
       return this;

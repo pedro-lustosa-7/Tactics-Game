@@ -645,7 +645,7 @@ import * as m from '../../../../modules.js';
                   'Quando desembainhada, da Espada que Resplandece irradia uma luminância como a de um brilhante sol. De toque suave e ardor penetrante, quem fita essa luz tem o coração aquecido, e a alma iluminada.',
                 effects:
                   'Em pré-combates ou tão logo seja usada, dono e outros entes bióticos teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
-                  'Remove de dono e dos em sua casa a condição "apossado", e impede que eles a ganhem.\n\n' +
+                  'Remove de dono e dos em sua casa a condição "possuído", e impede que eles a ganhem.\n\n' +
                   'Fichas na casa de dono: sendo pertences, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.'
               };
             case 'battle-axe':
@@ -1269,7 +1269,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
                   'Dono restaura 1 ponto de mana de Metoth por ponto de energia de alvo, que é então findado.\n\n' +
-                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono se torna repreparado e apossado.'
+                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono se torna repreparado e possuído.'
               };
             case 'scavenge':
               return {
@@ -1345,7 +1345,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Curandeiros enothes costumam acompanhar exércitos em operações de guerra, resguardando a saúde de seus oficiais contra mazelas de origem mundana ou mágica.',
                 effects:
-                  'Remove de alvo as condições "enfraquecido", "desalentado", "enfermo" e "apossado", e impede que ele as ganhe.'
+                  'Remove de alvo as condições "enfraquecido", "desalentado", "enfermo" e "possuído", e impede que ele as ganhe.'
               };
             case 'growth':
               return {
@@ -1777,7 +1777,7 @@ import * as m from '../../../../modules.js';
                   'A maioria, pouco capaz de pensar por si mesma, leva uma vida subserviente a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
                 effects:
                   'Aborta ações de alvo, e o ocupa durante o uso desta magia.\n\n' +
-                  'Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, ele se torna apossado, e esta magia é desusada.\n\n' +
+                  'Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, ele se torna possuído, e esta magia é desusada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'astral-projection':

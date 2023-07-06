@@ -90,7 +90,7 @@ import * as m from '../../../../modules.js';
         return `The opponent has spent 1 fate point to ${ config.effect }. Do you want to contest it${ config.isEmbedded ? ' with an embedded point' : '' }?`;
       case 'fate-break-contestation-other':
         return `${ m.languages.keywords.getParity( config.player.parity ) } is considering contesting the fate point use${ config.isEmbedded ? ', with an embedded point' : '' }.`;
-      case 'fate-break-keep-actions-in-progress':
+      case 'fate-break-prevent-actions':
         return `not have the actions in progress of ${ config.committer.content.designation.full } prevented`;
       case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
         return `have ${ config.orc.content.designation.full } gain ${ config.markers } enraged ${ config.markers == 1 ? 'marker' : 'markers' }, instead of emboldened`;
@@ -98,6 +98,8 @@ import * as m from '../../../../modules.js';
         return `have ${ config.orc.content.designation.full } gain ${ config.markers } enraged ${ config.markers == 1 ? 'marker' : 'markers' }`;
       case 'fate-break-raging-surge-prevent-emboldened':
         return `not have ${ config.orc.content.designation.full } gain ${ config.markers } emboldened ${ config.markers == 1 ? 'marker' : 'markers' }`;
+      case 'fate-break-action-possess':
+        return `have the "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" action of ${ config.action.committer.content.designation.full } against ${ config.action.target.content.designation.full } prevented`;
       case 'notify-round-winner-self':
         return 'Congratulations. This round has ended, and you are the winner.';
       case 'notify-round-winner-opponent':
@@ -227,10 +229,16 @@ import * as m from '../../../../modules.js';
         return 'The target\'s usage must be dynamic.';
       case 'target-must-not-be-commander':
         return 'The target must not be a commander.';
+      case 'target-must-be-biotic-being':
+        return 'The target must be a biotic being.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
       case 'target-must-have-less-will-than-committer':
-        return 'Target\'s will must be less than that of the committer.';
+        return 'Committer\'s will must be greater than that of the target.';
+      case 'target-must-have-less-stamina-than-committer-energy':
+        return 'Committer\'s energy must be greater than twice target\'s stamina.';
+      case 'target-must-have-less-experience-than-committer-power':
+        return 'Committer\'s power must be greater than target\'s experience level.';
       case 'target-must-be-owned-by-committer':
         return 'The target must be owned by the committer.';
       case 'target-attacher-must-be-in-use':
@@ -316,6 +324,10 @@ import * as m from '../../../../modules.js';
         return 'The summoner must not exceed the limit of their currently active salamanders.';
       case 'leech-must-target-unleeched-target':
         return 'The target must not be being targeted by another "leech" action.';
+      case 'possess-must-target-unpossessed-target':
+        return 'The target must not be being targeted by another "possess" action.';
+      case 'must-not-be-with-possess-condition':
+        return 'The target must not have the "possessed" condition.';
       case 'attack-invalid-target-type':
         return `This attack can only target ${ config.targetType }.`;
       case 'attack-invalid-range':
@@ -776,7 +788,7 @@ import * as m from '../../../../modules.js';
           /// Para o acionante
           committerName += m.languages.snippets.getCardPosition( committer );
 
-          /// Para o ente interceptado
+          /// Para o alvo
           targetName += m.languages.snippets.getCardPosition( target );
         }
 
@@ -786,6 +798,35 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet } ${ targetName }${ finalSnippet }.`;
+      }
+      case 'action-possess': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full,
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will possess' : 'possessed';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } ${ tenseSnippet } ${ targetName }.`;
       }
       case 'action-relocate': {
         // Identificadores
@@ -1109,6 +1150,84 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `It was made a ${ fateBreakSnippet }. The ${ playerName } player ${ useSnippet }${ contestationSnippet }.`;
+      }
+      case 'condition-gained': {
+        // Identificadores
+        let { condition, being, markers } = config,
+            beingName = being.content.designation.full,
+            conditionName = m.languages.keywords.getCondition( condition.name ).toLowerCase(),
+            [ markersSnippet, finalSnippet ] = [ '', '' ];
+
+        // Complementa nome do ente com índice de sua posição no baralho ante outras cartas com a mesma designação
+        beingName += being.content.designation.getIndex( true );
+
+        // Complementa nome do ente com indicação de em que casa está
+        beingName += m.languages.snippets.getCardPosition( being );
+
+        // Para caso condição seja gradativa
+        if( condition instanceof m.GradedCondition ) {
+          // Complementa texto com marcadores da condição ganhos
+          markersSnippet += `${ markers } marker${ markers == 1 ? '' : 's' } of `;
+        }
+
+        // Para caso condição seja binária
+        else if( condition instanceof m.BinaryCondition ) {
+          // Inicia texto do trecho de finalização
+          finalSnippet += ', which will expire by the ';
+
+          // Conclui texto do trecho de finalização segundo estágio de expiração
+          finalSnippet += ( function () {
+            // Identificadores
+            var expireStage = condition.expireStage ?? m.GameMatch.current.flow.turn.getChild( condition.maxExpireStageName ),
+                expireStageName = m.languages.keywords.getFlow( expireStage.name ).toLowerCase();
+
+            // Retorno do final do trecho para caso estágio seja um período intersticial
+            if( expireStage instanceof m.BreakPeriod ) return `start of the next ${ expireStageName }`;
+
+            // Retorno do final do trecho para caso estágio seja um período do combate
+            if( expireStage instanceof m.CombatPeriod ) return `end of the ${ expireStageName }`;
+
+            // Retorno do final do trecho para caso estágio seja um bloco
+            if( expireStage instanceof m.FlowBlock ) return `end of ${ expireStage.displayName.toLowerCase() }`;
+
+            // Captura nome do bloco em que estágio de expiração está
+            let blockName = expireStage.getParent( 'block' ).displayName.toLowerCase();
+
+            // Retorno do final do trecho para caso estágio seja um segmento
+            if( expireStage instanceof m.FlowSegment ) return `end of ${ expireStage.displayName.toLowerCase() } of ${ blockName }`;
+
+            // Captura nome do segmento em que estágio de expiração está
+            let segmentName = expireStage.getParent( 'segment' ).displayName.toLowerCase();
+
+            // Retorno do final do trecho para caso estágio seja uma paridade
+            if( expireStage instanceof m.FlowParity ) return `end of ${ expireStageName } of ${ segmentName } of ${ blockName }`;
+          } )();
+        }
+
+        // Retorno do texto
+        return `${ beingName } gained ${ markersSnippet }the "${ conditionName }" condition${ finalSnippet }.`;
+      }
+      case 'condition-removed': {
+        // Identificadores
+        let { condition, being, markers } = config,
+            beingName = being.content.designation.full,
+            conditionName = m.languages.keywords.getCondition( condition.name ).toLowerCase(),
+            markersSnippet = '';
+
+        // Complementa nome do ente com índice de sua posição no baralho ante outras cartas com a mesma designação
+        beingName += being.content.designation.getIndex( true );
+
+        // Complementa nome do ente com indicação de em que casa está
+        beingName += m.languages.snippets.getCardPosition( being );
+
+        // Para caso condição seja gradativa e ainda haja ao menos um marcador na condição
+        if( condition instanceof m.GradedCondition && condition.markers ) {
+          // Complementa texto com marcadores da condição perdidos
+          markersSnippet += `${ markers } marker${ markers == 1 ? '' : 's' } of `;
+        }
+
+        // Retorno do texto
+        return `${ beingName } lost ${ markersSnippet }the "${ conditionName }" condition.`;
       }
       default:
         return m.languages.defaultFallback;

@@ -239,9 +239,9 @@ defineProperties: {
       // Caso ação não tenha custo de fluxo ou não seja o período do combate, redefine acionamento da ação
       if( !this.flowCost || !isCombatPeriod ) this.isCommitted = false;
 
-      // Avança fluxo caso não haja mais jogadas abertas do jogador da paridade alvo, ou caso seja o período do combate e o jogador não tenha entes preparados
+      // Programa avanço do fluxo caso não haja mais jogadas abertas do controlador do fluxo, ou caso seja o período do combate e ele não tenha entes preparados
       if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
-        matchFlow.progress();
+        setTimeout( () => matchFlow.progress() );
 
       // Retorna ação
       return this;
@@ -319,7 +319,7 @@ defineProperties: {
       if( this.isToAnimateAtProgress ) await this.animate();
 
       // Realiza execução pós-acionamento da ação, e conclui ação caso não sejam sinalizadas novas re-execuções
-      if( this.currentExecution.next().done ) this.complete( 'finish' )
+      if( ( await this.currentExecution.next() ).done ) this.complete( 'finish' )
 
       // Para caso ação ainda deva ser pós-executada posteriormente
       else {

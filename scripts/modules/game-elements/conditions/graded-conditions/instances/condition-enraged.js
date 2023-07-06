@@ -32,6 +32,9 @@ defineProperties: {
     /// Nome
     condition.name = 'condition-enraged';
 
+    /// Nome do estágio limite para remoção da condição
+    condition.maxExpireStageName = 'pre-combat-break-period';
+
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 5;
 

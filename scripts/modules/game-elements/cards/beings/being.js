@@ -255,7 +255,7 @@ defineProperties: {
       // Prepara parada de destino sobre mantimento de ações
       setFateBreak: {
         // Identificadores
-        let matchPlayers = [ 'odd', 'even' ].map( parity => m.GameMatch.current.players[ parity ] ),
+        let matchPlayers = m.GameMatch.current.players.get( 'all' ),
             beingPlayer = ( this.deck ?? this.summoner.deck ).owner,
             damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
             player = damager && beingPlayer.hasCard( damager ) ? matchPlayers.find( player => player != beingPlayer ) : beingPlayer;
@@ -267,7 +267,7 @@ defineProperties: {
           opponentBeing: damager,
           isContestable: true,
           failureAction: () => m.GameAction.preventAllActions( beingActions ),
-          playerModalArguments: [ 'fate-break-keep-actions-in-progress', { committer: this } ]
+          playerModalArguments: [ 'fate-break-prevent-actions', { committer: this } ]
         } );
       }
     }

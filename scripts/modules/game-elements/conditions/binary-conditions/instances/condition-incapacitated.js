@@ -27,16 +27,18 @@ defineProperties: {
     /// Nome
     condition.name = 'condition-incapacitated';
 
+    /// Nome do estágio limite para remoção da condição
+    condition.maxExpireStageName = 'combat-period';
+
     /// Inicia efeitos da condição
     condition.begin = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType, conditionTarget: target } = eventData,
-          combatPeriod = m.GameMatch.current.flow.period;
+      var { eventCategory, eventType, conditionTarget: target } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.Being );
-        m.oAssert( combatPeriod instanceof m.CombatPeriod );
+        m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
       }
 
       // Impede ações em andamento do ente
@@ -47,9 +49,6 @@ defineProperties: {
 
       // Atualiza disponibilidade do ente
       target.readiness.update();
-
-      // Adiciona evento para remoção padrão da condição
-      m.events.flowChangeEnd.finish.add( combatPeriod, this.drop, { context: this, once: true } );
 
       // Retorna condição
       return this;

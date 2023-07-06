@@ -177,8 +177,8 @@ defineProperties: {
 
         /// De mudança de atividade
         for( let action of [
-          m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionLeech, m.ActionDeploy,
-          m.ActionRetreat
+          m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionLeech, m.ActionPossess,
+          m.ActionDeploy, m.ActionRetreat
         ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
@@ -356,6 +356,20 @@ defineProperties: {
           m.events.cardContentEnd.energy.add( being, m.ActionLeech.controlAvailability, { context: m.ActionLeech } );
         }
 
+        // Controle de 'possuir'
+        possessControl: {
+          // Caso ente alvo não seja um espírito ou demônio, encerra bloco
+          if( ![ m.Spirit, m.Demon ].some( constructor => being instanceof constructor ) ) break possessControl;
+
+          // Executa controle de 'Possuir'
+          m.ActionPossess.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Possuir'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionPossess.controlAvailability, { context: m.ActionPossess } );
+        }
+
         // Controle de 'mobilizar'
         deployControl: {
           // Caso ente alvo não seja um goblin, encerra bloco
@@ -435,6 +449,38 @@ defineProperties: {
 
       // Retorna arranjo de paridades
       return paritiesArray;
+    }
+
+    /// Retorna um estágio do período tendo como referência desvio a partir de outro estágio do período, de mesma unidade do fluxo
+    period.getStageFrom = function ( referenceStage, deviation ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ m.FlowBlock, m.FlowSegment, m.FlowParity ].some( constructor => referenceStage instanceof constructor ) );
+        m.oAssert( referenceStage.getParent( 'period' ) == this );
+        m.oAssert( Number.isInteger( deviation ) );
+      }
+
+      // Identificadores
+      var targetStages = getTargetStages.call( this ),
+          referenceStageIndex = targetStages.indexOf( referenceStage ),
+          targetStage = targetStages[ referenceStageIndex + deviation ] ?? null;
+
+      // Retorna estágio que corresponder ao desvio passado
+      return targetStage;
+
+      // Funções
+
+      /// Retorna arranjo com todos os estágios do período que tenham a mesma unidade de fluxo que o de referência
+      function getTargetStages() {
+        // Para caso estágio de referência seja um bloco
+        if( referenceStage instanceof m.FlowBlock ) return this.children;
+
+        // Para caso estágio de referência seja um segmento
+        if( referenceStage instanceof m.FlowSegment ) return this.children.flatMap( block => block.children );
+
+        // Para caso estágio de referência seja uma paridade
+        return this.getParities().flat().filter( parityStage => parityStage.parity == referenceStage.parity );
+      }
     }
   }
 }

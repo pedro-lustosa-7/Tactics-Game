@@ -15,7 +15,7 @@ export const ActionEngage = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.PhysicalBeing );
     m.oAssert( committer.activity == 'active' );
-    m.oAssert( committer.slot instanceof m.EngagementZone || committer.slot.name.replace( /^.+-/, '' )[0] == 'A' );
+    m.oAssert( committer.slot instanceof m.EngagementZone || committer.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B' );
   }
 
   // Superconstrutor
@@ -203,7 +203,7 @@ defineProperties: {
         actionIndex = card.actions.findIndex( action => action.name == 'action-engage' ),
         cardOwner = ( card.deck ?? card.summoner.deck ).owner,
         isInEngagementZone = card.slot instanceof m.EngagementZone,
-        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[0] == 'A',
+        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B',
         validSlots = card.slot?.getAdjacentSlots?.().filter(
           slot => slot instanceof m.EngagementZone && slot.cards[ cardOwner.parity ].length < m.EngagementZone.maxCards
         );

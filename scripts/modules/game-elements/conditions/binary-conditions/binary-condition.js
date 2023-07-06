@@ -10,6 +10,14 @@ export const BinaryCondition = function ( config = {} ) {
 
   // Superconstrutor
   m.GameCondition.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Evento para registrar ganho da condição
+  m.events.conditionChangeEnd.apply.add( this, m.GameMatch.current.log.addEntry, { context: m.GameMatch.current.log } );
+
+  /// Evento para registrar perda da condição
+  m.events.conditionChangeEnd.drop.add( this, m.GameMatch.current.log.addEntry, { context: m.GameMatch.current.log } );
 }
 
 /// Propriedades do construtor

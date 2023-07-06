@@ -603,6 +603,7 @@ export { ActionExpel } from './modules/game-elements/actions/instances/action-ex
 export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';
 export { ActionIntercept } from './modules/game-elements/actions/instances/action-intercept.js';
 export { ActionLeech } from './modules/game-elements/actions/instances/action-leech.js';
+export { ActionPossess } from './modules/game-elements/actions/instances/action-possess.js';
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
 export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';
@@ -655,6 +656,7 @@ export { GameCondition } from './modules/game-elements/conditions/game-condition
 export { BinaryCondition } from './modules/game-elements/conditions/binary-conditions/binary-condition.js';
 export { ConditionIncapacitated } from './modules/game-elements/conditions/binary-conditions/instances/condition-incapacitated.js';
 export { ConditionStunned } from './modules/game-elements/conditions/binary-conditions/instances/condition-stunned.js';
+export { ConditionPossessed } from './modules/game-elements/conditions/binary-conditions/instances/condition-possessed.js';
 
 ///// Condições Graduais
 export { GradedCondition } from './modules/game-elements/conditions/graded-conditions/graded-condition.js';

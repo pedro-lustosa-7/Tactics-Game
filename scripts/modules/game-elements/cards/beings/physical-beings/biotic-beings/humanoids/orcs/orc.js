@@ -158,7 +158,7 @@ defineProperties: {
       if( [ emboldenedMarkers, enragedMarkers ].every( markers => markers >= maxMarkers ) ) break setupMarkers;
 
       // Identificadores para a parada de destino
-      let matchPlayers = [ 'odd', 'even' ].map( parity => m.GameMatch.current.players[ parity ] ),
+      let matchPlayers = m.GameMatch.current.players.get( 'all' ),
           beingPlayer = ( orc.deck ?? orc.summoner.deck ).owner,
           damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
           player = matchPlayers.find( player => player != beingPlayer ),
