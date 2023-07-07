@@ -65,16 +65,13 @@ defineProperties: {
     item.activate = function ( attacher ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ];
+          formerActivity = this.activity;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( deck instanceof m.MainDeck );
-        m.oAssert( attacher.activity == 'active' );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( attacher.activity == 'active' );
 
       // Sinaliza início da mudança de atividade, se aplicável
-      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this );
+      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
 
       // Equipa equipamentos vinculáveis e externos, ou encerra função caso isso não tenha sido possível
       if( this.isToAttach && !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
@@ -85,7 +82,7 @@ defineProperties: {
         this.activity = 'active';
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
+        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
       }
 
       // Usa equipamento, se estático
@@ -117,11 +114,10 @@ defineProperties: {
     item.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ];
+          formerActivity = this.activity;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( deck instanceof m.MainDeck );
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
 
         // Para vinculados embutidos
@@ -132,12 +128,12 @@ defineProperties: {
       if( this.activity == newActivity ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
+      m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
 
       // Para caso equipamento seja do baralho
       if( this.deck ) {
         // Quando fora da banca, coloca equipamento na banca
-        if( !( this.slot?.environment instanceof m.Table ) ) deck.owner.pool.put( this );
+        if( !( this.slot?.environment instanceof m.Table ) ) this.deck.owner.pool.put( this );
       }
 
       // Para equipamentos ativos, desequipa equipamento, ou, se ele for invinculável ou embutido, apenas o desusa
@@ -147,7 +143,7 @@ defineProperties: {
       this.activity = newActivity;
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
+      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
 
       // Retorna equipamento
       return this;

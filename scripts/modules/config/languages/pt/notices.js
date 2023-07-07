@@ -199,8 +199,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma casa de uma grade do campo.';
       case 'target-must-be-unoccupied-card-slot':
         return 'O alvo deve ser uma casa desocupada.';
-      case 'target-must-be-player-card-slot':
-        return 'O alvo deve ser uma casa de tua grade.';
+      case 'target-must-be-from-committer-field-grid':
+        return 'O alvo deve ser uma casa da grade do campo de acionante.';
       case 'target-must-be-engagement-zone':
         return 'O alvo deve ser uma zona de engajamento.';
       case 'target-must-be-adjacent-engagement-zone':
@@ -215,10 +215,12 @@ import * as m from '../../../../modules.js';
         return 'O alvo não deve ter atingido o limite de ocupantes teus.';
       case 'target-must-be-card':
         return 'O alvo deve ser uma carta.';
-      case 'target-must-be-player-card':
+      case 'target-must-be-from-player':
         return 'O alvo deve ser uma carta tua.';
       case 'target-must-be-from-side-deck':
         return 'O alvo deve ser uma carta de teu baralho coadjuvante.';
+      case 'target-must-be-from-committer-deck':
+        return 'O alvo deve ser uma carta do baralho de acionante.';
       case 'target-must-be-active':
         return 'O alvo deve estar ativo.';
       case 'target-must-be-suspended':

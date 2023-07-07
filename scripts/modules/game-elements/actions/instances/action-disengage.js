@@ -63,7 +63,7 @@ defineProperties: {
       if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
 
       // Quando ainda não definido, define alvo da ação como casa do jogador do acionante adjacente à zona de engajamento
-      this.target ??= committer.slot.getAdjacentGridSlots( ( committer.deck ?? committer.summoner.deck ).owner.parity );
+      this.target ??= committer.slot.getAdjacentGridSlots( committer.getRelationships().owner.parity );
 
       // Aciona ação
       return this.commit();
@@ -73,7 +73,7 @@ defineProperties: {
     action.revalidate = function () {
       // Identificadores
       var { committer, target } = this,
-          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner;
+          committerOwner = committer.getRelationships().owner;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -116,7 +116,7 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-disengage' ),
-        cardOwner = ( card.deck ?? card.summoner.deck ).owner,
+        cardOwner = card.getRelationships().owner,
         ownerParity = cardOwner.parity,
         isInEngagementZone = card.slot instanceof m.EngagementZone;
 

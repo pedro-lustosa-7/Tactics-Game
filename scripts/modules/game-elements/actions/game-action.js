@@ -212,7 +212,7 @@ defineProperties: {
         // Captura jogada aberta do controlador do fluxo
         let targetMove = matchFlow.period instanceof m.CombatPeriod ?
               matchFlow.moves.find( move => move.source == committer && move.isOpen ) :
-              matchFlow.moves.find( move => move.source == ( committer.deck ?? committer.summoner.deck ).owner && move.isOpen );
+              matchFlow.moves.find( move => move.source == committer.getRelationships().owner && move.isOpen );
 
         // Desenvolve jogada alvo
         targetMove.develop( this.commitment.degree );
@@ -249,13 +249,14 @@ defineProperties: {
 
     /// Progama progressão da ação em períodos do combate
     action.programProgress = function () {
-      // Identificadores
-      var matchFlow = m.GameMatch.current.flow,
-          playerParities = matchFlow.period.getPlayerParities( ( this.committer.deck ?? this.committer.summoner.deck ).owner ),
-          nextParity = playerParities[ playerParities.indexOf( matchFlow.parity ) + 1 ];
+      // Identificadores pré-validação
+      var matchFlow = m.GameMatch.current.flow;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( matchFlow.period instanceof m.CombatPeriod );
+
+      // Identificadores pós-validação
+      var nextParity = matchFlow.period.getStageFrom( matchFlow.parity, 1 );
 
       // Caso haja uma próxima paridade válida, adiciona evento para progredir ação
       if( nextParity ) m.events.flowChangeEnd.begin.add( nextParity, this.progress, { context: this, once: true } );

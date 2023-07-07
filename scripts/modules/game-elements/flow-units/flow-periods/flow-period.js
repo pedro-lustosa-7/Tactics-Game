@@ -34,18 +34,6 @@ defineProperties: {
 
     /// Tipo de fluxo
     period.flowType = 'period';
-
-    /// Retorna um arranjo com apenas as paridades de um jogador específico
-    period.getPlayerParities = function ( player ) {
-      // Identificadores
-      var periodParities = this.getParities().flat();
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( player instanceof m.GamePlayer );
-
-      // Retorna paridades do período que sejam do jogador passado
-      return periodParities.filter( parityStage => parityStage.parity == player.parity );
-    }
   }
 }
 

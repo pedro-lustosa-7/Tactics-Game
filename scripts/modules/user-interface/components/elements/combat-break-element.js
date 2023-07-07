@@ -886,7 +886,7 @@ defineProperties: {
       var { attacker, defender, footer: { fateIcons } } = this,
           targetParity = [ 'odd', 'even' ].find( parity => fateIcons[ parity ] == fateIcon ),
           targetPlayer = isValidPlayer ? m.GameMatch.current.players[ targetParity ] : m.GamePlayer.current,
-          attackerPlayer = ( attacker.deck ?? attacker.summoner.deck ).owner,
+          attackerPlayer = attacker.getRelationships().controller,
           targetBeing = targetPlayer == attackerPlayer ? attacker : defender,
           combatBreakTexts = m.languages.components.combatBreak(),
           hoverText = m.app.pixi.stage.children.find( child => child.name == 'combat-break-footer-hover-text' );
@@ -964,8 +964,9 @@ defineProperties: {
     component.getFateModifier = function () {
       // Identificadores
       var { attacker, footer: { fateIcons } } = this,
-          attackerIcon = fateIcons[ ( attacker.deck ?? attacker.summoner.deck ).owner.parity ],
-          defenderIcon = Object.values( fateIcons ).find( icon => icon != attackerIcon ),
+          attackerRelationships = attacker.getRelationships(),
+          attackerIcon = fateIcons[ attackerRelationships.controller.parity ],
+          defenderIcon = fateIcons[ attackerRelationships.opponent.parity ],
           fateModifier = 0;
 
       // Caso um ponto de destino esteja para ser usado em favor do atacante, incrementa modificador de destino

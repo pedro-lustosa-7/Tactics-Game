@@ -80,7 +80,7 @@ defineProperties: {
       // Identificadores
       var { committer, target: targetSpell } = this,
           { target: spellTarget } = targetSpell,
-          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner,
+          committerOwner = committer.getRelationships().owner,
           formerIsQuiet = m.app.isQuiet;
 
       // Validação

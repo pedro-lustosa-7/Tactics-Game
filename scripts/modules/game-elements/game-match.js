@@ -741,10 +741,11 @@ defineProperties: {
 
       // Identificadores
       var currentParity = this.parity.parity,
-          isParityWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
-          isParityWithActionsInProgress = m.GameAction.currents.some(
-            action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
+          isWithOpenMoves = this.moves.some( checkOpenness ),
+          isWithActionsInProgress = m.GameAction.currents.some( action =>
+            action.committer instanceof m.Being && action.committer.getRelationships().controller.parity == currentParity
           ),
+          currentParityMoves = this.parity.parent.children.flatMap( parityStage => parityStage.children ).filter( checkOpenness ),
           flowChain = this.toChain();
 
       // Para caso usuário não seja o controlador do fluxo
@@ -761,10 +762,10 @@ defineProperties: {
       }
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, avança o fluxo quase imediatamente
-      if( !isParityWithOpenMoves && !isParityWithActionsInProgress ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 5 )
+      if( !isWithOpenMoves && !isWithActionsInProgress ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 5 )
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
-      else if( !this.parity.children.some( move => move.isOpen ) ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 )
+      else if( !currentParityMoves.length ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 )
 
       // Do contrário
       else {
@@ -795,6 +796,11 @@ defineProperties: {
             matchName: match.name,
             data: { flowChain: flowChain, method: 'progress' }
           } );
+      }
+
+      /// Verifica se jogada alvo pode ser acionada na paridade atual
+      function checkOpenness( move ) {
+        return move.isOpen && ( move.source.parity == currentParity || move.source.getRelationships?.().controller.parity == currentParity );
       }
     }
 

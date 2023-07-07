@@ -76,8 +76,7 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
-          committerOwner = committerDeck.owner;
+      var committerOwner = this.committer.getRelationships().owner;
 
       // Validação do componente
       if( target instanceof m.Card )

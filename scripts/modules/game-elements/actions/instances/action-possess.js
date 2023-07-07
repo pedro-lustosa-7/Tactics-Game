@@ -51,49 +51,33 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Se ainda inexistente, define alvo da ação
-      this.target ??= yield this.selectTarget( 'choose-target-being' );
+      let target = this.target ??= yield this.selectTarget( 'choose-target-being' );
 
       // Aciona ação
       await this.commit();
 
       // Inicia parada de destino sobre interrompimento da ação
-      setFateBreak: {
-        // Identificadores
-        let matchPlayers = m.GameMatch.current.players.get( 'all' ),
-            committerPlayer = ( committer.deck ?? committer.summoner.deck ).owner,
-            player = matchPlayers.find( player => player != committerPlayer );
+      yield m.GameMatch.programFateBreak( committer.getRelationships().opponent, {
+        name: `action-possess-fate-break-${ committer.getMatchId() }`,
+        playerBeing: this.target,
+        opponentBeing: committer,
+        isContestable: committer instanceof m.Demon,
+        successAction: () => action.complete( 'prevent' ),
+        failureAction: () => action.currentExecution.next(),
+        playerModalArguments: [ 'fate-break-action-possess', { action: this } ]
+      } );
 
-        // Programa parada de destino para determinar condição a ser aplicada ou atualizada
-        let targetCondition = yield m.GameMatch.programFateBreak( player, {
-          name: `action-possess-fate-break-${ committer.getMatchId() }`,
-          playerBeing: this.target,
-          opponentBeing: committer,
-          isContestable: committer instanceof m.Demon,
-          successAction: () => action.complete( 'prevent' ),
-          failureAction: interruptActions.bind( this ),
-          playerModalArguments: [ 'fate-break-action-possess', { action: this } ]
-        } );
-      }
+      // Impede ações em andamento do alvo
+      m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
+
+      // Adiciona ação ao arranjo de efeitos que tornam o alvo ocupado
+      target.readiness.relatedEffects.occupied.unshift( this );
+
+      // Atualiza disponibilidade do alvo
+      target.readiness.update();
 
       // Retorna ação
       return this;
-
-      // Funções
-
-      /// Interrompe ações de alvo, e o ocupa
-      function interruptActions() {
-        // Identificadores
-        var { target } = this;
-
-        // Impede ações em andamento do alvo
-        m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
-
-        // Adiciona ação ao arranjo de efeitos que tornam o alvo ocupado
-        target.readiness.relatedEffects.occupied.unshift( this );
-
-        // Atualiza disponibilidade do alvo
-        target.readiness.update();
-      }
     }
 
     /// Valida alvo da ação
@@ -184,7 +168,7 @@ defineProperties: {
       var { actionCommitter: committer, actionTarget: target } = eventData,
           matchFlow = m.GameMatch.current.flow,
           expireStage = matchFlow.period.getStageFrom( matchFlow.parity, committer.content.stats.attributes.current.power - 1 ),
-          possessedCondition = new m.ConditionPossessed();
+          possessedCondition = new m.ConditionPossessed( { controller: committer.getRelationships().controller } );
 
       // Reduz energia de acionante
       committer.content.stats.attributes.reduce( target.content.stats.attributes.current.stamina * 2, 'energy' );

@@ -199,8 +199,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be a card slot in a field grid.';
       case 'target-must-be-unoccupied-card-slot':
         return 'The target must be an unoccupied card slot.';
-      case 'target-must-be-player-card-slot':
-        return 'The target must be a card slot in your grid.';
+      case 'target-must-be-from-committer-field-grid':
+        return 'The target must be a card slot from the committer\'s field grid.';
       case 'target-must-be-engagement-zone':
         return 'The target must be an engagement zone.';
       case 'target-must-be-adjacent-engagement-zone':
@@ -215,10 +215,12 @@ import * as m from '../../../../modules.js';
         return 'The target must not have reached the limit of your occupants.';
       case 'target-must-be-card':
         return 'The target must be a card.';
-      case 'target-must-be-player-card':
+      case 'target-must-be-from-player':
         return 'The target must be a card of yours.';
       case 'target-must-be-from-side-deck':
         return 'The target must be a card of your side deck.';
+      case 'target-must-be-from-committer-deck':
+        return 'The target must be a card from the committer\'s deck.';
       case 'target-must-be-active':
         return 'The target must be an active card.';
       case 'target-must-be-suspended':

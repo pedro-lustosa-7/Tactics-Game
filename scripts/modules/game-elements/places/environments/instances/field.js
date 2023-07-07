@@ -122,8 +122,8 @@ defineProperties: {
     /// Coloca carta no ambiente
     field.put = function ( card, slotName ) {
       // Identificadores
-      var deck = card.deck ?? card.summoner.deck,
-          fieldSlots = this.grids[ deck.owner.parity ].slots.concat( this.divider.slots ),
+      var { owner } = card.getRelationships(),
+          fieldSlots = this.grids[ owner.parity ].slots.concat( this.divider.slots ),
           slot = fieldSlots.find( slot => slot.name.endsWith( slotName ) ),
           formerSlot = card.slot;
 
@@ -138,13 +138,13 @@ defineProperties: {
       if( slot.card ) return false;
 
       // Para zonas de engajamento, não coloca carta caso zona de engajamento já tenha alcançado o limite de cartas do jogador alvo
-      if( slot.cards?.[ deck.owner.parity ].length >= m.EngagementZone.maxCards ) return false;
+      if( slot.cards?.[ owner.parity ].length >= m.EngagementZone.maxCards ) return false;
 
       // Sinaliza início da entrada de ocupante
       for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeStart.enter.emit( eventTarget, { slot: slot, card: card } );
 
       // Retira carta do ambiente em que estiver, se aplicável
-      if( card.slot ) card.slot.environment instanceof Field ? this.remove( card ) : deck.owner.pool.remove( card );
+      if( card.slot ) card.slot.environment instanceof Field ? this.remove( card ) : owner.pool.remove( card );
 
       // Define casa alvo como a em que carta está
       card.slot = slot;
@@ -161,7 +161,7 @@ defineProperties: {
         slot.toStyle( 'inUse' );
 
         // Adiciona carta ao arranjo de cartas em sua grade
-        this.grids[ deck.owner.parity ].cards.push( card );
+        this.grids[ owner.parity ].cards.push( card );
 
         // Define carta como a que ocupa casa alvo
         slot.card = card;
@@ -176,10 +176,10 @@ defineProperties: {
         card.toSize( 'engagementZone' );
 
         // Adiciona carta aos arranjos pertinentes da divisória
-        for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.push( card );
+        for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ owner.parity ] ] ) cardsArray.push( card );
 
         // Atualiza posição e tamanho de cartas do jogador alvo na zona de engajamento alvo
-        slot.updateCards( deck.owner.parity );
+        slot.updateCards( owner.parity );
       }
 
       // Inseri carta na casa
@@ -195,8 +195,8 @@ defineProperties: {
     /// Remove carta no ambiente
     field.remove = function ( card ) {
       // Identificadores
-      var deck = card.deck ?? card.summoner.deck,
-          fieldSlots = this.grids[ deck.owner.parity ].slots.concat( this.divider.slots ),
+      var { owner } = card.getRelationships(),
+          fieldSlots = this.grids[ owner.parity ].slots.concat( this.divider.slots ),
           slot = fieldSlots.find( slot => card.slot == slot );
 
       // Validação
@@ -217,7 +217,7 @@ defineProperties: {
         slot.toStyle( 'empty' );
 
         // Retira carta do arranjo de cartas em sua grade
-        this.grids[ deck.owner.parity ].cards.splice( this.grids[ deck.owner.parity ].cards.indexOf( card ), 1 );
+        this.grids[ owner.parity ].cards.splice( this.grids[ owner.parity ].cards.indexOf( card ), 1 );
 
         // Remove relação de casa com sua carta
         slot.card =  null;
@@ -226,10 +226,10 @@ defineProperties: {
       // Para zonas de engajamento
       else if( slot instanceof m.EngagementZone ) {
         // Retira carta dos arranjos pertinentes da divisória
-        for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.splice( cardsArray.indexOf( card ), 1 );
+        for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ owner.parity ] ] ) cardsArray.splice( cardsArray.indexOf( card ), 1 );
 
         // Atualiza posição e tamanho de cartas do jogador alvo na zona de engajamento alvo
-        slot.updateCards( deck.owner.parity );
+        slot.updateCards( owner.parity );
 
         // Restaura dimensões originais do símbolo da carta
         card.body.symbol.scale.set( 1 );

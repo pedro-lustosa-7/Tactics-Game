@@ -359,10 +359,10 @@ defineProperties: {
       }
 
       // Caso função tenha sido acionada via o desenvolvimento de uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
-      if( eventCategory == 'move-change' ) targetParities.push( move.source.parity ?? ( move.source.deck ?? move.source.summoner.deck ).owner.parity )
+      if( eventCategory == 'move-change' ) targetParities.push( move.source.parity ?? move.source.getRelationships().owner.parity )
 
       // Caso função tenha sido acionada via uma mudança de atividade, adiciona ao arranjo de paridades a do jogador do ente alvo
-      else if( eventCategory == 'card-activity' ) targetParities.push( ( eventTarget.deck ?? eventTarget.summoner?.deck ).owner.parity )
+      else if( eventCategory == 'card-activity' ) targetParities.push( eventTarget.getRelationships().owner.parity )
 
       // Do contrário, adiciona ambas as paridades ao arranjo de paridades
       else targetParities.push( 'odd', 'even' );
@@ -495,7 +495,7 @@ defineProperties: {
       // Identificadores
       var { eventTarget: being, eventCategory } = eventData,
           { decks: matchDecks, flow: matchFlow } = matchScreen.match,
-          targetParities = !being ? [ 'odd', 'even' ] : [ ( being.deck ?? being.summoner.deck ).owner.parity ],
+          targetParities = !being ? [ 'odd', 'even' ] : [ being.getRelationships().owner.parity ],
           matchScreenTexts = m.languages.components.matchScreen();
 
       // Validação

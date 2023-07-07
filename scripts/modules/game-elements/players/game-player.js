@@ -62,20 +62,6 @@ defineProperties: {
     /// Rol
     player.pool = null;
 
-    /// Indica se jogador tem a carta passada
-    player.hasCard = function ( card ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
-
-      // Identificadores
-      var playerCards = this.gameDeck.cards.concat(
-            this.gameDeck.cards.flatMap( playerCard => playerCard.summons ?? [] ), this.gameDeck.sideDeck?.cards ?? []
-          );
-
-      // Retorna se uma das cartas atuais do jogador é a passada
-      return playerCards.some( playerCard => playerCard == card );
-    }
-
     // Atribuição de propriedades de 'fatePoints'
     let fatePoints = player.fatePoints;
 

@@ -64,7 +64,7 @@ defineProperties: {
 
       // Define o ente alvo da interceptação como o do oponente engajando em alvo
       this.interceptedBeing = m.GameAction.currents.find( action =>
-        action instanceof m.ActionEngage && action.target == this.target && ( action.committer.deck ?? action.committer.summoner.deck ).owner != committer.owner
+        action instanceof m.ActionEngage && action.target == this.target && action.committer.getRelationships().owner != committer.getRelationships().owner
       ).committer;
 
       // Aciona ação
@@ -74,8 +74,7 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
-          committerOwner = committerDeck.owner;
+      var committerOwner = this.committer.getRelationships().owner;
 
       // Validação do componente
       if( target instanceof m.Card )
@@ -130,7 +129,7 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-intercept' ),
-        cardOwner = ( card.deck ?? card.summoner.deck ).owner,
+        cardOwner = card.getRelationships().owner,
         isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B';
 
     // Validação
@@ -150,7 +149,7 @@ defineProperties: {
 
       // Identificadores relativos a ações 'engajar' em andamento
       let engageActions = m.GameAction.currents.filter( action => action instanceof m.ActionEngage ),
-          enemyEngagers = engageActions.map( action => action.committer ).filter( being => ( being.deck ?? being.summoner.deck ).owner != cardOwner ),
+          enemyEngagers = engageActions.map( action => action.committer ).filter( being => being.getRelationships().owner != cardOwner ),
           emptySlots = engageActions.filter( action => enemyEngagers.includes( action.committer ) && !action.target.length ).map( action => action.target );
 
       // Caso não haja zonas de engajamento vazias miradas pela ação 'engajar' de um ente adversário, invalida habilitação da ação
@@ -185,7 +184,7 @@ defineProperties: {
   // Realiza verificações de disponibilidade de ação para suas cartas alvo
   ActionIntercept.checkAvailability = function ( engager ) {
     // Identificadores
-    var engagerParity = ( engager.deck ?? engager.summoner.deck ).owner.parity,
+    var engagerParity = engager.getRelationships().owner.parity,
         targetSkip = engagerParity == 'odd' ? 'skipOdd' : 'skipEven',
         targetCards = m.GameMatch.current.decks.getAllCards( { [ targetSkip ]: true, skipAssets: true, skipSideDeck: true } ).filter(
           being => being.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == this.controlAvailability )

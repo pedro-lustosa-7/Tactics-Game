@@ -88,19 +88,18 @@ defineProperties: {
     spell.activate = function ( channeler ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ],
+          formerActivity = this.activity,
           channelerSpells = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( deck instanceof m.MainDeck );
         m.oAssert( this.activity == 'suspended' );
         m.oAssert( !this.owner );
         m.oAssert( !channelerSpells.includes( this ) );
       }
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart.active.emit( this );
+      m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
 
       // Identifica que canalizador passado é o dono da magia
       this.owner = channeler;
@@ -112,7 +111,7 @@ defineProperties: {
       this.activity = 'active';
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
+      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
 
       // Retorna magia
       return this;
@@ -122,12 +121,11 @@ defineProperties: {
     spell.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ],
+          formerActivity = this.activity,
           channelerSpells = this.owner?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( deck instanceof m.MainDeck );
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
         m.oAssert( !channelerSpells || channelerSpells.includes( this ) );
       }
@@ -136,12 +134,12 @@ defineProperties: {
       if( formerActivity == newActivity ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
+      m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
 
       // Para caso magia seja do baralho
       if( this.deck ) {
         // Quando fora da banca, coloca magia na banca, ou encerra função caso isso não tenha sido possível
-        if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
+        if( !( this.slot?.environment instanceof m.Table ) && !this.deck.owner.pool.put( this ) ) return false;
       }
 
       // Desusa magias em uso
@@ -160,7 +158,7 @@ defineProperties: {
       this.activity = newActivity;
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
+      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
 
       // Retorna magia
       return this;

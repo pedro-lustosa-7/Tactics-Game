@@ -114,13 +114,10 @@ defineProperties: {
     being.activate = function ( slotName ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.MainDeck );
+          [ formerActivity, formerUsage ] = [ this.activity, this.isInUse ];
 
       // Sinaliza início da mudança de atividade, se aplicável
-      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this );
+      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
 
       // Sinaliza início da mudança de uso, se aplicável
       if( !formerUsage ) m.events.cardUseStart.useIn.emit( this, { useTarget: this } );
@@ -138,7 +135,7 @@ defineProperties: {
       this.isInUse = true;
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
+      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( !formerUsage ) m.events.cardUseEnd.useIn.emit( this, { useTarget: this } );
@@ -150,13 +147,10 @@ defineProperties: {
     /// Inativa ente
     being.inactivate = function ( newActivity ) {
       // Identificadores
-      var [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
+      var [ formerActivity, formerUsage ] = [ this.activity, this.isInUse ];
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( deck instanceof m.MainDeck );
-        m.oAssert( [ 'suspended', 'withdrawn', 'ended', 'unlinked' ].includes( newActivity ) );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( [ 'suspended', 'withdrawn', 'ended', 'unlinked' ].includes( newActivity ) );
 
       // Caso atividade passada seja a alheia ou ente não seja um de baralho, alheia-o
       if( newActivity == 'unlinked' || !this.deck ) return this.unlink();
@@ -168,10 +162,10 @@ defineProperties: {
       if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
+      m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
 
       // Quando fora da banca, coloca ente na banca
-      if( !( this.slot?.environment instanceof m.Table ) ) deck.owner.pool.put( this );
+      if( !( this.slot?.environment instanceof m.Table ) ) this.deck.owner.pool.put( this );
 
       // Altera atividade
       this.activity = newActivity;
@@ -183,7 +177,7 @@ defineProperties: {
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
+      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
 
       // Retorna ente
       return this;
@@ -255,10 +249,9 @@ defineProperties: {
       // Prepara parada de destino sobre mantimento de ações
       setFateBreak: {
         // Identificadores
-        let matchPlayers = m.GameMatch.current.players.get( 'all' ),
-            beingPlayer = ( this.deck ?? this.summoner.deck ).owner,
+        let { controller: beingPlayer, opponent: beingOpponent } = this.getRelationships(),
             damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
-            player = damager && beingPlayer.hasCard( damager ) ? matchPlayers.find( player => player != beingPlayer ) : beingPlayer;
+            player = damager?.getRelationships().controller == beingPlayer ? beingOpponent : beingPlayer;
 
         // Programa parada de destino para decidir se ações do ente serão impedidas
         return m.GameMatch.programFateBreak( player, {

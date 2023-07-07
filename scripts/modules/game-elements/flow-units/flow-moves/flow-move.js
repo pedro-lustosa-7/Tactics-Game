@@ -150,7 +150,7 @@ defineProperties: {
     move.remove = function () {
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
-          moveParity = move.source.parity ?? ( move.source.deck ?? move.source.summoner.deck ).owner.parity,
+          moveParity = move.source.parity ?? move.source.getRelationships().owner.parity,
           moveGeneralIndex = matchFlow.moves.indexOf( move ),
           moveParityIndex = matchFlow.moves[ moveParity ].indexOf( move ),
           flowRostrum = this.getParent( 'period' ) ?? this.getParent( 'turn' ),

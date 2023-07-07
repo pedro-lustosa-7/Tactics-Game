@@ -171,8 +171,7 @@ defineProperties: {
     action.validateTarget = function ( target ) {
       // Identificadores
       var { token } = this,
-          committerDeck = this.committer.deck,
-          committerOwner = committerDeck?.owner;
+          [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ];
 
       // Validação para caso ficha a ser convocada seja um golem
       if( token instanceof m.Golem ) {
@@ -181,8 +180,8 @@ defineProperties: {
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card' ) );
 
         // Validação do jogador
-        if( committerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
-          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
+        if( committerOwner != targetOwner )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-deck' ) );
 
         // Validação da raça
         if( !( target instanceof m.Humanoid ) )
@@ -223,7 +222,7 @@ defineProperties: {
 
         // Validação do jogador
         if( committerOwner != target.owner )
-          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card-slot' ) );
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-field-grid' ) );
       }
 
       // Prossegue com execução da ação

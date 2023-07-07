@@ -218,14 +218,21 @@ defineProperties: {
 
   // Monta menu de ações
   ActionsMenu.build = function ( eventData = {} ) {
+    // Identificadores pré-validação
+    var { target: card, type: eventType } = eventData,
+        match = m.GameMatch.current;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( eventType == 'rightclick' );
+
     // Não executa função caso não haja uma partida atual
-    if( !m.GameMatch.current ) return;
+    if( !match ) return;
 
     // Não executa função caso fluxo não esteja suspenso
-    if( !m.GameMatch.current.flow.isSuspended ) return;
+    if( !match.flow.isSuspended ) return;
 
     // Não executa função caso usuário não seja o controlador do fluxo
-    if( m.GamePlayer.current != m.GameMatch.current.players.get( 'flow-controller' ) ) return;
+    if( m.GamePlayer.current != match.players.get( 'flow-controller' ) ) return;
 
     // Não executa função caso haja uma parada em andamento
     if( m.GameMatch.getActiveBreaks().length ) return;
@@ -233,19 +240,15 @@ defineProperties: {
     // Não executa função caso haja uma barra estática sendo exibida
     if( m.GameScreen.current.children.some( child => child.name?.endsWith( '-static-bar' ) && child.visible ) ) return;
 
-    // Identificadores
-    var { target: card, type: eventType } = eventData,
-        mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
+    // Identificadores pós-validação
+    var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
         currentMenu = m.GameScreen.current.children.find( child => child.name?.endsWith( '-actions-menu' ) && !child.isSubMenu );
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( eventType == 'rightclick' );
 
     // Caso já exista um menu de ações na tela, remove-o
     if( currentMenu ) currentMenu.disposeOnBlur( { target: card, type: eventType } );
 
-    // Não continua função caso carta alvo não seja do controlador do fluxo
-    if( m.GameMatch.current.flow.parity.parity != ( card.deck ?? card.summoner.deck ).owner.parity ) return;
+    // Não continua função caso carta alvo não seja controlada pelo jogador alvo
+    if( m.GamePlayer.current != card.getRelationships().controller ) return;
 
     // Não continua função caso carta alvo não tenha ações
     if( !card.actions.length ) return;

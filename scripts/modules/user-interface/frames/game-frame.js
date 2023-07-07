@@ -3570,14 +3570,14 @@ defineProperties: {
             // Tela de partidas
             case 'match-screen': {
               // Identificadores
-              let deck = card.deck ?? card.summoner.deck;
+              let owner = card.getRelationships().owner;
 
               // Atribui moldura em função da paridade do jogador da carta
-              switch( deck.owner.parity ) {
+              switch( owner.parity ) {
                 case 'odd':
-                  return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[2] : screenFrames[0];
+                  return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[ 2 ] : screenFrames[ 0 ];
                 case 'even':
-                  return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[3] : screenFrames[1];
+                  return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[ 3 ] : screenFrames[ 1 ];
               }
             }
             // Tela de montagem de baralhos

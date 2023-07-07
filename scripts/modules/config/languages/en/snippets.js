@@ -99,7 +99,7 @@ import * as m from '../../../../modules.js';
       // Retorna texto sobre previsão de [conclusão/sustentação] da ação alvo
       function getFinishmentText() {
         // Identificadores
-        var actionPlayer = ( action.committer.deck ?? action.committer.summoner.deck ).owner,
+        var actionPlayer = action.committer.getRelationships().controller,
             matchFlow = m.GameMatch.current.flow,
             flowSegments = matchFlow.period.children.flatMap( block => block.children ),
             currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
@@ -193,7 +193,7 @@ import * as m from '../../../../modules.js';
 
       // Caso casa seja uma zona de engajamento, adiciona em que lado carta está
       if( targetSlot instanceof m.EngagementZone )
-        positionText += `; ${ m.languages.keywords.getParity( ( card.deck ?? card.summoner.deck ).owner.parity ).toLowerCase() } side`;
+        positionText += `; ${ m.languages.keywords.getParity( card.getRelationships().owner.parity ).toLowerCase() } side`;
 
       // Coloca entre parênteses conteúdo a ser retornado
       positionText = positionText.replace( /(.*)/, ' ($1)' );

@@ -62,8 +62,7 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
+      var [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ];
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -71,7 +70,7 @@ defineProperties: {
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-deck' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Item ) && this.committer != target )

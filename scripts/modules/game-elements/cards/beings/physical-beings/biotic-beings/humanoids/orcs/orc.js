@@ -158,17 +158,15 @@ defineProperties: {
       if( [ emboldenedMarkers, enragedMarkers ].every( markers => markers >= maxMarkers ) ) break setupMarkers;
 
       // Identificadores para a parada de destino
-      let matchPlayers = m.GameMatch.current.players.get( 'all' ),
-          beingPlayer = ( orc.deck ?? orc.summoner.deck ).owner,
+      let { opponent: orcOpponent } = orc.getRelationships(),
           damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
-          player = matchPlayers.find( player => player != beingPlayer ),
           modalText = 'fate-break-raging-surge-' + (
             emboldenedMarkers >= maxMarkers ? 'gain-enraged' : enragedMarkers >= maxMarkers ? 'prevent-emboldened' : 'gain-enraged-prevent-emboldened'
           ),
           modalArguments = [ modalText, { orc: orc, markers: markersToGain } ];
 
       // Programa parada de destino para determinar condição a ser aplicada ou atualizada
-      let targetCondition = yield m.GameMatch.programFateBreak( player, {
+      let targetCondition = yield m.GameMatch.programFateBreak( orcOpponent, {
         name: `raging-surge-fate-break-${ orc.getMatchId() }`,
         playerBeing: damager,
         opponentBeing: orc,

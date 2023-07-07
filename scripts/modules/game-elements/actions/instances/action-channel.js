@@ -244,8 +244,7 @@ defineProperties: {
     /// Valida magia da ação
     action.validateSpell = function ( target ) {
       // Identificadores
-      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
+      var [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ],
           channelerPaths = this.committer.content.stats.combativeness.channeling.paths;
 
       // Validação do componente
@@ -254,7 +253,7 @@ defineProperties: {
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-deck' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Spell ) )
@@ -316,7 +315,7 @@ defineProperties: {
       // Identificadores
       var { committer, target: targetSpell } = this,
           { target: spellTarget } = targetSpell,
-          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner,
+          committerOwner = committer.getRelationships().owner,
           formerIsQuiet = m.app.isQuiet;
 
       // Validação
@@ -407,7 +406,7 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-channel' ),
-        cardOwner = ( card.deck ?? card.summoner.deck ).owner;
+        cardOwner = card.getRelationships().owner;
 
     // Validação
     if( m.app.isInDevelopment ) {

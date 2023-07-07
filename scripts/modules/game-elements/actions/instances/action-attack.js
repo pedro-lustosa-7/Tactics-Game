@@ -152,9 +152,8 @@ defineProperties: {
     action.execute = async function * () {
       // Identificadores
       var { committer, target: defender, attack } = this,
-          attackingPlayer = m.GameMatch.current.players[ ( committer.deck ?? committer.summoner.deck ).owner.parity ],
+          { controller: attackingPlayer, opponent } = committer.getRelationships(),
           isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
-          opponent = m.GameMatch.current.players[ attackingPlayer.parity == 'odd' ? 'even' : 'odd' ],
           isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent,
           attackScope = attack.maneuver.range.replace( /\d/g, '' ),
           attackExtension = attack.maneuver.range.replace( /\D/g, '' ),
@@ -809,9 +808,7 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var { committer, attack: { maneuver, maneuver: { targetType } } } = this,
-          [ committerDeck, targetDeck ] = [ committer.deck ?? committer.summoner.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ];
+      var { committer, attack: { maneuver, maneuver: { targetType } } } = this;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -842,7 +839,7 @@ defineProperties: {
     action.revalidate = function () {
       // Identificadores
       var { committer, attack: { maneuver } } = this,
-          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner;
+          committerOwner = committer.getRelationships().owner;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -869,7 +866,7 @@ defineProperties: {
       var enabledAttacks = {},
           { committer } = this,
           committerManeuvers = committer.content.stats.effectivity.maneuvers,
-          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner,
+          committerOwner = committer.getRelationships().owner,
           { field } = m.GameMatch.current.environments,
           fieldCards = [ ...field.grids.odd.cards, ...field.divider.cards, ...field.grids.even.cards ];
 
@@ -994,9 +991,8 @@ defineProperties: {
     if( !validAttacks.length ) return finishAttack( false, true );
 
     // Identificadores para condução da parada de ataque livre
-    let attackingPlayer = m.GameMatch.current.players[ ( committer.deck ?? committer.summoner.deck ).owner.parity ],
+    let { controller: attackingPlayer, opponent } = committer.getRelationships(),
         isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
-        opponent = m.GameMatch.current.players[ attackingPlayer.parity == 'odd' ? 'even' : 'odd' ],
         isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent;
 
     // Sinaliza início da parada de ataque livre

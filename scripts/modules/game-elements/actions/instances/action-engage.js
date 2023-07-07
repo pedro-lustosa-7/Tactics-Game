@@ -101,7 +101,7 @@ defineProperties: {
       // Verifica se é possível realizar um ataque livre
       checkFreeAttack: {
         // Identificadores
-        let oppositeParity = ( committer.deck ?? committer.summoner.deck ).owner.parity == 'odd' ? 'even' : 'odd',
+        let oppositeParity = committer.getRelationships().owner.parity == 'odd' ? 'even' : 'odd',
             opponentBeing = engagementZone.getAdjacentGridSlots( oppositeParity ).card;
 
         // Encerra bloco caso ente adversário adjacente à nova zona de engajamento do acionante não exista ou não seja um ente físico
@@ -135,8 +135,7 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
-          committerOwner = committerDeck.owner;
+      var committerOwner = this.committer.getRelationships().owner;
 
       // Validação do componente
       if( target instanceof m.Card )
@@ -162,7 +161,7 @@ defineProperties: {
     action.revalidate = function () {
       // Identificadores
       var { committer, target } = this,
-          committerOwner = ( committer.deck ?? committer.summoner.deck ).owner;
+          committerOwner = committer.getRelationships().owner;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -201,7 +200,7 @@ defineProperties: {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
         actionIndex = card.actions.findIndex( action => action.name == 'action-engage' ),
-        cardOwner = ( card.deck ?? card.summoner.deck ).owner,
+        cardOwner = card.getRelationships().owner,
         isInEngagementZone = card.slot instanceof m.EngagementZone,
         isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B',
         validSlots = card.slot?.getAdjacentSlots?.().filter(

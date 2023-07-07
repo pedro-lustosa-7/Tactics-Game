@@ -56,7 +56,7 @@ defineProperties: {
     action.validateTarget = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
+          [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ],
           formerActivity = this.committer.activity;
 
       // Validação do componente
@@ -65,7 +65,7 @@ defineProperties: {
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-card' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-player' ) );
 
       // Validação do baralho
       if( committerDeck.sideDeck != targetDeck )

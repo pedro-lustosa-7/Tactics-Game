@@ -8,8 +8,19 @@ export const ConditionPossessed = function ( config = {} ) {
   // Iniciação de propriedades
   ConditionPossessed.init( this );
 
+  // Identificadores
+  var { controller } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( controller instanceof m.GamePlayer );
+
   // Superconstrutor
   m.BinaryCondition.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição do jogador a controlar o alvo da condição
+  this.controller = controller;
 }
 
 /// Propriedades do construtor
@@ -29,6 +40,24 @@ defineProperties: {
 
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = 'combat-period';
+
+    /// Jogador que controla alvo da condição
+    condition.controller = null;
+
+    /// Encerra efeitos da condição
+    condition.finish = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, conditionTarget: target } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof m.Being );
+
+      // Impede ações em andamento do alvo da condição
+      m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
+
+      // Retorna condição
+      return this;
+    }
   }
 }
 

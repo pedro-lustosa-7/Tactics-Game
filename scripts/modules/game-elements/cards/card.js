@@ -170,7 +170,7 @@ defineProperties: {
     /// Alheia carta
     card.unlink = function () {
       // Identificadores
-      var [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
+      var [ formerActivity, formerUsage ] = [ this.activity, this.isInUse ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -182,13 +182,13 @@ defineProperties: {
       if( formerActivity == 'unlinked' ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart.unlinked.emit( this );
+      m.events.cardActivityStart.unlinked.emit( this, { formerActivity: formerActivity, newActivity: 'unlinked' } );
 
       // Sinaliza início da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
 
       // Se carta estiver em um ambiente, retira-a de lá
-      if( this.slot ) this.slot.environment instanceof m.Field ? this.slot.environment.remove( this ) : deck.owner.pool.remove( this, true );
+      if( this.slot ) this.slot.environment instanceof m.Field ? this.slot.environment.remove( this ) : this.deck.owner.pool.remove( this, true );
 
       // Alheia carta
       this.activity = 'unlinked';
@@ -200,7 +200,7 @@ defineProperties: {
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.unlinked.emit( this, { formerActivity: formerActivity } );
+      m.events.cardActivityEnd.unlinked.emit( this, { formerActivity: formerActivity, newActivity: 'unlinked' } );
 
       // Retorna carta
       return this;
@@ -283,6 +283,45 @@ defineProperties: {
         // Centralização do conteúdo da seção
         cardFront[ section ].content.x = cardFront.background.width * .5 - cardFront[ section ].content.width * .5;
       }
+    }
+
+    /// Retorna relações da carta com [usuários/jogadores]
+    card.getRelationships = function () {
+      // Identificadores
+      var relationships = {};
+
+      // Identifica dono da carta, enquanto sendo o usuário ou jogador que a tem em seu baralho
+      relationships.owner = ( this.deck ?? this.summoner.deck ).owner;
+
+      // Identifica usuário que tem carta em seu baralho
+      relationships.user = relationships.owner instanceof m.GameUser ? relationships.owner : relationships.owner?.user;
+
+      // Identifica jogador que tem carta em seu baralho
+      relationships.player = relationships.owner instanceof m.GamePlayer ? relationships.owner : null;
+
+      // Para caso carta tenha um jogador lhe vinculado
+      if( relationships.player ) {
+        // Identifica jogador que atualmente controla a carta
+        relationships.controller = ( this instanceof m.Being ?
+          this.conditions.find( condition => condition instanceof m.ConditionPossessed )?.controller :
+          this.owner?.conditions.find( condition => condition instanceof m.ConditionPossessed )?.controller
+        ) ?? relationships.player;
+
+        // Identifica jogador adversário ao que controla a carta
+        relationships.opponent = m.GameMatch.current.players.get( 'all' ).find( player => player != relationships.controller );
+      }
+
+      // Do contrário
+      else {
+        // Identifica quem atualmente controla a carta
+        relationships.controller = relationships.owner;
+
+        // Identifica jogador adversário ao que controla a carta
+        relationships.opponent = null;
+      }
+
+      // Retorna relações da carta
+      return relationships;
     }
 
     /// Retorna um identificador único para a carta em relação a uma partida
