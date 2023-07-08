@@ -9,7 +9,7 @@ export const CardGrid = function ( config = {} ) {
   CardGrid.init( this );
 
   // Identificadores
-  var { name, environment, owner, rows, columns, namePrefix = '' } = config,
+  var { name, environment, owner, rows, columns, namePrefix = '', isReverse = false } = config,
       [ gridRows, gridColumns ] = [ {}, {} ];
 
 
@@ -19,6 +19,7 @@ export const CardGrid = function ( config = {} ) {
     m.oAssert( [ m.Field, m.Table, m.Reserve ].some( constructor => environment instanceof constructor ) );
     m.oAssert( !owner || owner instanceof m.GamePlayer );
     m.oAssert( [ rows, columns ].every( number => Number.isInteger( number ) && number >= 1 && number <= 6 ) );
+    m.oAssert( typeof isReverse == 'boolean' );
   }
 
   // Superconstrutor
@@ -64,9 +65,8 @@ export const CardGrid = function ( config = {} ) {
         fromCharCode = Object.keys( this.rows )[0].charCodeAt(),
         toNextCharCode = ( char ) => ++char;
 
-    // No caso da grade par do campo, ajusta configurações para que casas da grade sejam distribuídas na ordem correta
-    if( environment instanceof m.Field && this.owner?.parity == 'even' )
-      [ fromCharCode, toNextCharCode ] = [ 64 + rows, ( char ) => --char ];
+    // Ajusta configurações para o caso de grades que precisem ser alfabetadas em ordem inversa
+    if( isReverse ) [ fromCharCode, toNextCharCode ] = [ 64 + rows, ( char ) => --char ];
 
     // Itera por fileiras da grade
     for( let row = 1, charCode = fromCharCode; row <= rows; row++, charCode = toNextCharCode( charCode ) ) {

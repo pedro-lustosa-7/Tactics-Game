@@ -666,26 +666,30 @@ Object.defineProperties( MatchScreen, {
 
       // Monta molduras da tela
       configScreenFrames: {
+        // Identificadores
+        let topGrid = field.grids.odd.y < field.grids.even.y ? field.grids.odd : field.grids.even,
+            lowerGrid = topGrid == field.grids.odd ? field.grids.even : field.grids.odd;
+
         // Montagem das molduras
 
         /// Do rol ímpar
         pools.odd.addChild( new m.GameFrame( {
-          name: 'frame-1', type: 'poolFrame', substitute: pools.odd.reserve, y: pools.odd.reserve.y - m.Pool.paddingY * .5
+          name: 'frame-1', type: 'poolFrame', substitute: pools.odd.reserve, y: pools.odd.reserve.y
         } ) );
 
         /// Do rol par
         pools.even.addChild( new m.GameFrame( {
-          name: 'frame-2', type: 'poolFrame', substitute: pools.even.reserve, y: pools.even.reserve.y - m.Pool.paddingY * .5
+          name: 'frame-2', type: 'poolFrame', substitute: pools.even.reserve, y: pools.even.reserve.y
         } ) );
 
-        /// Da grade ímpar do campo
+        /// Da grade superior do campo
         field.addChild( new m.GameFrame( {
-          name: 'frame-3', type: 'fieldFrame', substitute: field.grids.odd, y: field.grids.odd.y - m.Field.paddingY * .5
+          name: 'frame-3', type: 'fieldFrame', substitute: topGrid, y: topGrid.y - m.Field.paddingY
         } ) );
 
-        /// Da grade par do campo
+        /// Da grade inferior do campo
         field.addChild( new m.GameFrame( {
-          name: 'frame-4', type: 'fieldFrame', substitute: field.grids.even, y: field.grids.even.y - m.Field.paddingY * .5
+          name: 'frame-4', type: 'fieldFrame', substitute: lowerGrid, y: lowerGrid.y
         } ) );
 
         // Eventos

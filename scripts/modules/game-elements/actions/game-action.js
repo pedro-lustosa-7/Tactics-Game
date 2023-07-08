@@ -672,7 +672,7 @@ defineProperties: {
 
       // Identificadores
       let field = sourceSlot.environment,
-          fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ],
+          fieldSlots = field.getSlots(),
           fieldRows = fieldSlots.oChunk( value => value.name.endsWith( '1' ) ),
           sourceRowIndex = fieldRows.findIndex( row => row.includes( sourceSlot ) ),
           targetRowIndex = fieldRows.findIndex( row => row.includes( targetSlot ) ),

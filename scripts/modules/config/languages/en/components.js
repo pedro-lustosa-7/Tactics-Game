@@ -662,7 +662,7 @@ import * as m from '../../../../modules.js';
             trigger: '"Down Arrow" key',
             combinations: []
           }, {
-            description: 'Manipulate odd side frame',
+            description: 'Manipulate left frame',
             trigger: '"1" key',
             combinations: [
               { description: 'Toggle visibility' },
@@ -673,7 +673,7 @@ import * as m from '../../../../modules.js';
               { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipulate even side frame',
+            description: 'Manipulate right frame',
             trigger: '"2" key',
             combinations: [
               { description: 'Toggle visibility' },
@@ -684,7 +684,7 @@ import * as m from '../../../../modules.js';
               { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipulate odd central frame',
+            description: 'Manipulate top-middle frame',
             trigger: '"3" key',
             combinations: [
               { description: 'Toggle visibility' },
@@ -695,7 +695,7 @@ import * as m from '../../../../modules.js';
               { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipulate even central frame',
+            description: 'Manipulate bottom-middle frame',
             trigger: '"4" key',
             combinations: [
               { description: 'Toggle visibility' },

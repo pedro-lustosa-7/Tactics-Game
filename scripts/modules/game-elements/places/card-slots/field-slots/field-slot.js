@@ -50,7 +50,7 @@ defineProperties: {
     slot.getSlotAt = function ( row, column ) {
       // Identificadores
       var field = this.environment,
-          fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ],
+          fieldSlots = field.getSlots(),
           fieldRows = fieldSlots.oChunk( value => value.name.endsWith( '1' ) ),
           slotRowIndex = fieldRows.findIndex( row => row.includes( this ) ),
           slotColumnIndex = fieldRows[ slotRowIndex ].findIndex( slot => slot == this ),
@@ -109,7 +109,7 @@ defineProperties: {
 
     // Identificadores
     var field = m.GameMatch.current.environments.field,
-        fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ];
+        fieldSlots = field.getSlots();
 
     // Retorna casa com o nome do identificador passado
     return fieldSlots.find( slot => slot.name == matchId ) ?? false;

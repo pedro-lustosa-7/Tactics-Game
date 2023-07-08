@@ -22,8 +22,10 @@ defineProperties: {
   // Identifica se jogo deve omitir exibição na tela de mensagens sobre invalidações e afins
   app.isQuiet = false;
 
-  // Indica se propagação de eventos deve ser impedida
-  app.isToStopEventPropagation = 0;
+  // Indica se interatividade com o jogo deve ser bloqueada
+  app.blockInteractionCount = {
+    all: 0, keydown: 0
+  };
 
   // Identifica teclas de controle pressionadas
   app.keysPressed = {
@@ -79,8 +81,8 @@ defineProperties: {
     // Adiciona evento para tratar configurações do aplicativo segundo perda de foco
     window.addEventListener( 'blur', app.handleBlurChange );
 
-    // Impede propagação de eventos 'keydown' quando isso for desejado
-    window.addEventListener( 'keydown', app.stopEventPropagation );
+    // Impede propagação de eventos 'keydown', quando isso for desejado
+    window.addEventListener( 'keydown', app.stopKeydownPropagation );
 
     // Configura Gsap
 
@@ -217,10 +219,10 @@ defineProperties: {
   // Bloqueia interação com o jogo
   app.blockInteraction = function () {
     // Validação
-    if( this.isInDevelopment ) m.oAssert( this.isToStopEventPropagation >= 0 );
+    if( this.isInDevelopment ) m.oAssert( this.blockInteractionCount.all >= 0 );
 
-    // Impede eventos por padrão bloqueáveis
-    this.isToStopEventPropagation++;
+    // Indica que interatividade com o jogo está bloqueada
+    this.blockInteractionCount.all++;
 
     // Altera cursor para indicar bloqueio, e desabilita eventos de clique
     [ this.view.parentElement.style.cursor, this.view.style.pointerEvents ] = [ 'wait', 'none' ];
@@ -229,13 +231,13 @@ defineProperties: {
   // Desbloqueia interação com o jogo
   app.unblockInteraction = function () {
     // Validação
-    if( this.isInDevelopment ) m.oAssert( this.isToStopEventPropagation > 0 );
+    if( this.isInDevelopment ) m.oAssert( this.blockInteractionCount.all > 0 );
 
-    // Reverte impedimento de eventos por padrão bloqueáveis
-    this.isToStopEventPropagation--;
+    // Reverte uma instância indicando que interatividade com o jogo está bloqueada
+    this.blockInteractionCount.all--;
 
     // Se já aplicável, restaura aparência do cursor, e interatividade com o canvas
-    if( !this.isToStopEventPropagation ) [ this.view.parentElement.style.cursor, this.view.style.pointerEvents ] = [ '', '' ];
+    if( !this.blockInteractionCount.all ) [ this.view.parentElement.style.cursor, this.view.style.pointerEvents ] = [ '', '' ];
   }
 
   // Envia requisição de Http
@@ -336,11 +338,14 @@ defineProperties: {
         for( let key in app.keysPressed ) app.keysPressed[ key ] = false;
       }
     },
-    // Impedi propagação imediata de eventos 'keydown' quando isso for desejado
-    stopEventPropagation: {
+    // Impedi propagação imediata de eventos 'keydown', quando isso for desejado
+    stopKeydownPropagation: {
       value: function ( event ) {
+        // Validação
+        if( app.isInDevelopment ) m.oAssert( event.type == 'keydown' );
+
         // Bloqueio de eventos
-        if( app.isToStopEventPropagation ) return event.stopImmediatePropagation();
+        if( [ 'all', 'keydown' ].some( key => app.blockInteractionCount[ key ] ) ) return event.stopImmediatePropagation();
       }
     },
     // Controla exibição do menu de contexto do navegador, para que não conflite com a exibição de menus de contexto do jogo

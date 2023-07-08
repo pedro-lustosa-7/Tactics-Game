@@ -130,8 +130,8 @@ defineProperties: {
       // Oculta barra de notificações, quando estiver visível
       m.noticeBar.hide();
 
-      // Impede eventos por padrão bloqueáveis
-      m.app.isToStopEventPropagation++;
+      // Impede eventos 'keydown'
+      m.app.blockInteractionCount.keydown++;
 
       // Tratamento da tela
       adjustScreen: {
@@ -254,8 +254,8 @@ defineProperties: {
         // Nulificação da modal atualmente inserida
         GameModal.current = null;
 
-        // Reverte impedimento de eventos por padrão bloqueáveis
-        m.app.isToStopEventPropagation--;
+        // Reverte impedimento de eventos 'keydown'
+        m.app.blockInteractionCount.keydown--;
 
         // Sinaliza fim da remoção da modal
         m.events.modalChangeEnd.remove.emit( this );

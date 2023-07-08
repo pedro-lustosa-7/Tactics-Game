@@ -156,7 +156,9 @@ defineProperties: {
       if( !emptySlots.length ) break controlValidation;
 
       // Identificadores relativos às casas válidas para habilitação da ação
-      let rowIndex = cardOwner.parity == 'odd' ? 1 : -1,
+      let field = card.slot.environment,
+          topParity = field.grids.odd.y < field.grids.even.y ? 'odd' : 'even',
+          rowIndex = cardOwner.parity == topParity ? 1 : -1,
           adjacentSlots = [ card.slot.getSlotAt( rowIndex, -1 ), card.slot.getSlotAt( rowIndex, 1 ) ].filter( slot => slot ),
           adjacentTargetSlots = adjacentSlots.filter( slot => emptySlots.includes( slot ) );
 

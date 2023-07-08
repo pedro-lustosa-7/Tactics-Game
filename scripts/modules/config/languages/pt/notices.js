@@ -1325,6 +1325,8 @@ import * as m from '../../../../modules.js';
         return 'Este jogo requer uma tela de exibição de ao menos 1240 píxeis de largura e 620 píxeis de altura.';
       case 'no-webgl':
         return 'Este jogo requer um navegador que suporte WebGL.';
+      case 'player-parity':
+        return `Tu és o jogador ${ m.languages.keywords.getParity( config.parity ).toLowerCase() }.`;
       case 'action-prevented': {
         // Identificadores
         let { action, action: { committer }, isFull = false, isInvalid = false } = config,

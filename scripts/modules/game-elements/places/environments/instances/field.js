@@ -8,11 +8,17 @@ export const Field = function ( config = {} ) {
   // Iniciação de propriedades
   Field.init( this );
 
-  // Identificadores
-  var { owners } = config;
+  // Identificadores pré-validação
+  var { owners, upperGrid = 'odd' } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( Object.values( owners ).every( owner => owner instanceof m.GamePlayer ) );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( Object.values( owners ).every( owner => owner instanceof m.GamePlayer ) );
+    m.oAssert( [ 'odd', 'even' ].includes( upperGrid ) );
+  }
+
+  // Identificadores pós-validação
+  var lowerGrid = upperGrid == 'odd' ? 'even' : 'odd';
 
   // Superconstrutor
   m.Environment.call( this, config );
@@ -32,7 +38,8 @@ export const Field = function ( config = {} ) {
         environment: this,
         rows: Field.gridRowsQuantity,
         columns: Field.gridColumnsQuantity,
-        namePrefix: Field.charId + 1
+        namePrefix: Field.charId + 1,
+        isReverse: upperGrid == 'even'
       } ),
       even: new m.CardGrid( {
         name: 'field-even-grid',
@@ -40,26 +47,21 @@ export const Field = function ( config = {} ) {
         environment: this,
         rows: Field.gridRowsQuantity,
         columns: Field.gridColumnsQuantity,
-        namePrefix: Field.charId + 2
+        namePrefix: Field.charId + 2,
+        isReverse: upperGrid == 'odd'
       } )
     };
 
     // Posicionamento
 
-    /// Grade ímpar
-    grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
+    /// Grade superior
+    grids[ upperGrid ].position.set( this.width * .5 - grids[ upperGrid ].width * .5, Field.paddingY );
 
-    /// Grade par
-    grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
+    /// Grade inferior
+    grids[ lowerGrid ].position.set( this.width * .5 - grids[ lowerGrid ].width * .5, this.height - ( grids[ lowerGrid ].height + Field.paddingY ) );
 
-    // Itera por grades
-    for( let parity in grids ) {
-      // Vincula grade com seu dono
-      owners[ parity ].fieldGrid = grids[ parity ];
-
-      // Inseri grade no campo
-      this.addChild( grids[ parity ] );
-    }
+    // Vincula grades a seu respectivo dono, e as inseri no campo
+    for( let parity of [ 'odd', 'even' ] ) owners[ parity ].fieldGrid = this.addChild( grids[ parity ] );
   }
 
   /// Configurações da divisória
@@ -267,6 +269,16 @@ defineProperties: {
       return removedCards;
     }
 
+    /// Retorna casas do campo, na ordem em que estão dispostas
+    field.getSlots = function () {
+      // Identificadores
+      var fieldGrids = [ this.grids.odd, this.divider, this.grids.even ].sort( ( a, b ) => a.y - b.y ),
+          fieldSlots = fieldGrids.flatMap( grid => grid.slots );
+
+      // Retorno das casas do campo
+      return fieldSlots;
+    }
+
     /// Aplica posicionamentos de ajuste
     field.applyAdjustmentPlacements = function () {
       // Itera por paridades
@@ -274,7 +286,7 @@ defineProperties: {
         // Identificadores
         let fieldGrid = this.grids[ parity ],
             gridColumns = Object.values( fieldGrid.columns ),
-            [ rearguardIndex, vanguardIndex ] = parity == 'odd' ? [ 0, 1 ] : [ 1, 0 ];
+            [ rearguardIndex, vanguardIndex ] = fieldGrid.y < this.divider.y ? [ 0, 1 ] : [ 1, 0 ];
 
         // Itera por colunas da grade alvo
         for( let column of gridColumns ) {

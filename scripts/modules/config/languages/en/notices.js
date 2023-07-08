@@ -1325,6 +1325,8 @@ import * as m from '../../../../modules.js';
         return 'This game requires a display screen that is at least 1240 pixels wide and 620 pixels high.';
       case 'no-webgl':
         return 'This game requires a browser that supports WebGL.';
+      case 'player-parity':
+        return `You are the ${ m.languages.keywords.getParity( config.parity ).toLowerCase() } player.`;
       case 'action-prevented': {
         // Identificadores
         let { action, action: { committer }, isFull = false, isInvalid = false } = config,

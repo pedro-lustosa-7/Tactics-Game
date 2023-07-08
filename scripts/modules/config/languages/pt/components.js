@@ -664,7 +664,7 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "Seta para baixo"',
             combinations: []
           }, {
-            description: 'Manipular moldura ímpar lateral',
+            description: 'Manipular moldura esquerda',
             trigger: 'Tecla "1"',
             combinations: [
               { description: 'Alternar visibilidade' },
@@ -675,7 +675,7 @@ import * as m from '../../../../modules.js';
               { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipular moldura par lateral',
+            description: 'Manipular moldura direita',
             trigger: 'Tecla "2"',
             combinations: [
               { description: 'Alternar visibilidade' },
@@ -686,7 +686,7 @@ import * as m from '../../../../modules.js';
               { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipular moldura ímpar central',
+            description: 'Manipular moldura central superior',
             trigger: 'Tecla "3"',
             combinations: [
               { description: 'Alternar visibilidade' },
@@ -697,7 +697,7 @@ import * as m from '../../../../modules.js';
               { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipular moldura par central',
+            description: 'Manipular moldura central inferior',
             trigger: 'Tecla "4"',
             combinations: [
               { description: 'Alternar visibilidade' },

@@ -8,7 +8,7 @@ export const GameMatch = function ( config = {} ) {
   // Iniciação de propriedades
   GameMatch.init( this );
 
-  // Identificadores
+  // Identificadores pré-validação
   var { name, users, decks } = config;
 
   // Validação
@@ -18,6 +18,11 @@ export const GameMatch = function ( config = {} ) {
     m.oAssert( users.every( user => user instanceof m.GameUser ) );
     m.oAssert( decks.every( ( deck, index ) => deck instanceof m.MainDeck && deck.owner == users[ index ] ) );
   }
+
+  // Identificadores pós-validação
+  var matchNumber = Number( name.replace( /\D/g, '' ) ),
+      oddUser = users.oCycle( matchNumber ),
+      evenUser = users.oCycle( matchNumber + 1 );
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
@@ -32,11 +37,6 @@ export const GameMatch = function ( config = {} ) {
 
   /// Configuração dos jogadores
   configPlayers: {
-    // Identificadores
-    let matchNumber = Number( this.name.replace( /\D/g, '' ) ),
-        oddUser = users.oCycle( matchNumber ),
-        evenUser = users.oCycle( matchNumber + 1 );
-
     // Gera jogadores da partida
     Object.assign( this.players, {
       odd: new m.GamePlayer( { parity: 'odd', user: oddUser } ),
@@ -69,7 +69,8 @@ export const GameMatch = function ( config = {} ) {
   configEnvironments: {
     // Gera campo
     this.environments.field = new m.Field( {
-      owners: { odd: this.players.odd, even: this.players.even }
+      owners: { odd: this.players.odd, even: this.players.even },
+      upperGrid: oddUser == m.GameUser.current ? 'even' : 'odd'
     } );
 
     // Gera róis
@@ -134,7 +135,7 @@ defineProperties: {
       GameMatch.current = this;
 
       // Define jogador atual como o igual ao usuário atual
-      m.GamePlayer.current = [ this.players.odd, this.players.even ].find( player => player.user == m.GameUser.current ) ?? null;
+      m.GamePlayer.current = this.players.get( 'all' ).find( player => player.user == m.GameUser.current ) ?? null;
 
       // Dispõe ambientes
       this.environments.arrange();
@@ -161,6 +162,9 @@ defineProperties: {
 
         // Envia evento para atualização da paridade do jogador no servidor
         m.sockets.current.emit( 'set-data', { [ dataPath ]: m.GamePlayer.current.parity } );
+
+        // Indica paridade do jogador vinculado ao usuário
+        m.noticeBar.show( m.languages.notices.getMiscText( 'player-parity', { parity: m.GamePlayer.current.parity } ), 'green' );
       }
 
       // Adiciona evento para controlar avanço do fluxo
@@ -534,7 +538,7 @@ defineProperties: {
     /// Configura ambientes da partida
     environments.config = function () {
       // Identificadores
-      var fieldSlots = [ ...this.field.grids.odd.slots, ...this.field.divider.slots, ...this.field.grids.even.slots ],
+      var fieldSlots = this.field.getSlots(),
           engagementZones = this.field.divider.slots;
 
       // Itera por casas do campo
@@ -589,7 +593,7 @@ defineProperties: {
     /// Desconfigura ambientes da partida
     environments.unconfig = function () {
       // Identificadores
-      var fieldSlots = [ ...this.field.grids.odd.slots, ...this.field.divider.slots, ...this.field.grids.even.slots ],
+      var fieldSlots = this.field.getSlots(),
           engagementZones = this.field.divider.slots;
 
       // Itera por casas do campo

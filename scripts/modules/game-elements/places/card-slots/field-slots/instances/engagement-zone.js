@@ -118,19 +118,22 @@ defineProperties: {
     /// Atualiza posição e tamanho de cartas em zona de engajamento
     slot.updateCards = function ( ...parities ) {
       // Identificadores
-      var parities = parities.length ? parities : [ 'odd', 'even' ],
+      var field = this.environment,
+          parities = parities.length ? parities : [ 'odd', 'even' ],
           areaWidth = EngagementZone.width,
-          areaHeight = ( EngagementZone.height - EngagementZone.innerMargin ) / 2,
+          areaHeight = ( EngagementZone.height - EngagementZone.innerMargin ) * .5,
+          topParity = field.grids.odd.y < field.grids.even.y ? 'odd' : 'even',
           startY = {
-            odd: 0, even: EngagementZone.height / 2 + EngagementZone.innerMargin / 2
+            odd: topParity == 'odd' ? 0 : EngagementZone.height * .5 + EngagementZone.innerMargin * .5,
+            even: topParity == 'even' ? 0 : EngagementZone.height * .5 + EngagementZone.innerMargin * .5
           },
           putAt = {
             startX: ( symbol ) => 0,
             centerX: ( symbol ) => areaWidth * .5 - symbol.width * .5,
             endX: ( symbol ) => areaWidth - symbol.width,
-            closeY: ( symbol, parity ) => parity == 'odd' ? areaHeight - symbol.height + startY[ parity ] : startY[ parity ],
+            closeY: ( symbol, parity ) => parity == topParity ? areaHeight - symbol.height + startY[ parity ] : startY[ parity ],
             centerY: ( symbol, parity ) => areaHeight * .5 - symbol.height * .5 + startY[ parity ],
-            farY: ( symbol, parity ) => parity == 'odd' ? startY[ parity ] : areaHeight - symbol.height + startY[ parity ]
+            farY: ( symbol, parity ) => parity == topParity ? startY[ parity ] : areaHeight - symbol.height + startY[ parity ]
           },
           adjustsByLength = {
             1: {
