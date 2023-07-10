@@ -149,12 +149,6 @@ defineProperties: {
         text: m.languages.notices.getModalText( 'only-users-allowed' )
       } ).insert();
 
-    // Não executa função caso ambiente seja o de produção
-    if( !m.app.isInDevelopment )
-      return new m.AlertModal( {
-        text: m.languages.notices.getModalText( 'multiplayer-not-available' )
-      } ).insert();
-
     // Não executa função caso socket não esteja conectado
     if( !sockets.current.connected ) return m.noticeBar.show( m.languages.notices.getNetworkText( 'failed-request' ), 'lifted' );
 
@@ -263,8 +257,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { playerParity } = data;
+    var { data: configData = {} } = config,
+        { playerParity } = configData;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( [ 'odd', 'even' ].includes( playerParity ) );
@@ -384,8 +378,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { actionName, actionCommitterId, actionIndex, value, isMatchId = false } = data;
+    var { data: configData = {} } = config,
+        { actionName, actionCommitterId, actionIndex, value, isMatchId = false } = configData;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -414,8 +408,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { playerParity, actionName, actionCommitterId, actionIndex } = data;
+    var { data: configData = {} } = config,
+        { playerParity, actionName, actionCommitterId, actionIndex } = configData;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -447,8 +441,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { flowChain, method } = data;
+    var { data: configData = {} } = config,
+        { flowChain, method } = configData;
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -491,8 +485,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores
-    var { data = {} } = config,
-        { freeAttackName, value } = data;
+    var { data: configData = {} } = config,
+        { freeAttackName, value } = configData;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( freeAttackName && typeof freeAttackName == 'string' );
@@ -513,8 +507,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { combatBreakName = '', assignedPoints: newAssignedPoints } = data,
+    var { data: configData = {} } = config,
+        { combatBreakName = '', assignedPoints: newAssignedPoints } = configData,
         combatBreak = m.app.pixi.stage.getChildByName( combatBreakName, 2 );
 
     // Validação
@@ -558,8 +552,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { combatBreakName = '' } = data,
+    var { data: configData = {} } = config,
+        { combatBreakName = '' } = configData,
         combatBreak = m.app.pixi.stage.getChildByName( combatBreakName, 2 );
 
     // Validação
@@ -584,7 +578,7 @@ defineProperties: {
     // Itera por paridades
     for( let parity of [ 'odd', 'even' ] ) {
       // Identificadores
-      let isToUseFatePoint = Boolean( data[ parity ] ),
+      let isToUseFatePoint = Boolean( configData[ parity ] ),
           fateIcon = fateIcons[ parity ];
 
       // Se aplicável, atualiza indicador de se jogador alvo deve ou não usar pontos de destino
@@ -601,8 +595,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores pré-validação
-    var { data = {} } = config,
-        { combatBreakName = '', playerParity, actionIndex } = data,
+    var { data: configData = {} } = config,
+        { combatBreakName = '', playerParity, actionIndex } = configData,
         combatBreak = m.app.pixi.stage.getChildByName( combatBreakName, 2 );
 
     // Validação
@@ -640,8 +634,8 @@ defineProperties: {
     if( !m.GameMatch.current ) return;
 
     // Identificadores
-    var { data = {} } = config,
-        { fateBreakName, value } = data;
+    var { data: configData = {} } = config,
+        { fateBreakName, value } = configData;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( fateBreakName && typeof fateBreakName == 'string' );

@@ -1126,9 +1126,9 @@ defineProperties: {
       }
 
       // Identificadores
-      var { events } = this.body[ flowChain ],
+      var { events: logEvents } = this.body[ flowChain ],
           dataKeys = Object.keys( logData ),
-          targetEvent = events.find( event => dataKeys.every( key => event[ key ] == logData[ key ] ) );
+          targetEvent = logEvents.find( event => dataKeys.every( key => event[ key ] == logData[ key ] ) );
 
       // Não executa função caso um evento para remoção não tenha sido encontrado
       if( !targetEvent ) return false;
@@ -1137,7 +1137,7 @@ defineProperties: {
       m.events.logChangeStart.delete.emit( match, { event: targetEvent, flowChain: flowChain } );
 
       // Remove evento alvo
-      events.splice( events.indexOf( targetEvent ), 1 );
+      logEvents.splice( logEvents.indexOf( targetEvent ), 1 );
 
       // Indica fim da remoção do evento
       m.events.logChangeEnd.delete.emit( match, { event: targetEvent, flowChain: flowChain } );
