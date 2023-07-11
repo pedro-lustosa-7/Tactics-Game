@@ -149,6 +149,8 @@ import * as m from '../../../../modules.js';
           return `Parada de destino relativa à característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
         case 'action-possess':
           return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ) }".`;
+        case 'spell-poke':
+          return `Parada de destino relativa à magia "Cutucar".`;
         default:
           return 'Parada de destino.';
       }

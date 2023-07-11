@@ -8,7 +8,7 @@ import * as m from '../../../../modules.js';
   // Identificadores
   const notices = m.languages.notices = {};
 
-  // Para textos em modais
+  // Para textos diversos em modais
   notices.getModalText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
@@ -82,24 +82,6 @@ import * as m from '../../../../modules.js';
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
-      case 'fate-break-heading-player':
-        return `Desejas gastar 1 ponto de destino${ config.isEmbedded ? ' embutido' : '' } ${ config.isContestable ? 'contestável' : 'incontestável' } para que `;
-      case 'fate-break-heading-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está avaliando gastar 1 ponto de destino${ config.isEmbedded ? ' embutido' : '' } ${ config.isContestable ? 'contestável' : 'incontestável' } para que `;
-      case 'fate-break-contestation-player':
-        return `O oponente gastou 1 ponto de destino para que ${ config.effect }. Desejas o contestar${ config.isEmbedded ? ' com um ponto embutido' : '' }?`;
-      case 'fate-break-contestation-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está avaliando contestar o uso do ponto de destino${ config.isEmbedded ? ', com um ponto embutido' : '' }.`;
-      case 'fate-break-prevent-actions':
-        return `${ config.committer.content.designation.full } não tenha suas ações em andamento impedidas`;
-      case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
-        return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido, em vez de encorajado`;
-      case 'fate-break-raging-surge-gain-enraged':
-        return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido`;
-      case 'fate-break-raging-surge-prevent-emboldened':
-        return `${ config.orc.content.designation.full } não ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de encorajado`;
-      case 'fate-break-action-possess':
-        return `a ação "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" de ${ config.action.committer.content.designation.full } contra ${ config.action.target.content.designation.full } seja impedida`;
       case 'notify-round-winner-self':
         return 'Parabéns. Esta rodada foi concluída, e tu és o vencedor.';
       case 'notify-round-winner-opponent':
@@ -342,6 +324,8 @@ import * as m from '../../../../modules.js';
         return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
       case 'target-occupant-able-to-do-distinct-move':
         return 'O ocupante atual do alvo deve ser capaz de desenvolver uma jogada distinta da do acionante.';
+      case 'target-must-be-commiting-channel-or-sustain':
+        return 'O alvo deve estar ocupado com "canalizar" ou "sustentar".';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1233,6 +1217,33 @@ import * as m from '../../../../modules.js';
       }
       default:
         return m.languages.defaultFallback;
+    }
+  }
+
+  // Para textos sobre paradas de destino
+  notices.getFateBreakText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'fate-break-heading-player':
+        return `Desejas gastar 1 ponto de destino${ config.isEmbedded ? ' embutido' : '' } ${ config.isContestable ? 'contestável' : 'incontestável' } para que `;
+      case 'fate-break-heading-other':
+        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está avaliando gastar 1 ponto de destino${ config.isEmbedded ? ' embutido' : '' } ${ config.isContestable ? 'contestável' : 'incontestável' } para que `;
+      case 'fate-break-contestation-player':
+        return `O oponente gastou 1 ponto de destino para que ${ config.effect }. Desejas o contestar${ config.isEmbedded ? ' com um ponto embutido' : '' }?`;
+      case 'fate-break-contestation-other':
+        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está avaliando contestar o uso do ponto de destino${ config.isEmbedded ? ', com um ponto embutido' : '' }.`;
+      case 'fate-break-prevent-actions':
+        return `${ config.committer.content.designation.full } não tenha suas ações em andamento impedidas`;
+      case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
+        return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido, em vez de encorajado`;
+      case 'fate-break-raging-surge-gain-enraged':
+        return `${ config.orc.content.designation.full } ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de enfurecido`;
+      case 'fate-break-raging-surge-prevent-emboldened':
+        return `${ config.orc.content.designation.full } não ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de encorajado`;
+      case 'fate-break-action-possess':
+        return `a ação "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" de ${ config.action.committer.content.designation.full } contra ${ config.action.target.content.designation.full } seja impedida`;
+      case 'fate-break-spell-poke':
+        return `o efeito da magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } contra ${ config.spell.target.content.designation.full } seja negado`;
     }
   }
 

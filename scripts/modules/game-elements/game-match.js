@@ -1237,7 +1237,7 @@ defineProperties: {
     if( !this.fateBreakExecution ) return finishExecution( true );
 
     // Define texto padrão introdutório do componente da parada de destino
-    fateBreakText = m.languages.notices.getModalText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
+    fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
       player: player,
       isEmbedded: Boolean( playerBeing?.content.stats.fatePoints ),
       isContestable: isContestable
@@ -1247,7 +1247,7 @@ defineProperties: {
     if( isDecidingPlayer ) {
       // Gera componente para decisão sobre uso do ponto de destino
       fateBreakComponent = new m.ConfirmationModal( {
-        text: fateBreakText + m.languages.notices.getModalText( ...playerModalArguments ) + '?',
+        text: fateBreakText + m.languages.notices.getFateBreakText( ...playerModalArguments ) + '?',
         acceptAction: () => progressExecution( true ),
         declineAction: () => progressExecution( false )
       } ).insert();
@@ -1257,7 +1257,7 @@ defineProperties: {
     else {
       // Gera componente avisando sobre decisão do jogador da parada de destino
       fateBreakComponent = new m.AlertModal( {
-        text: fateBreakText + m.languages.notices.getModalText( ...playerModalArguments ) + '.',
+        text: fateBreakText + m.languages.notices.getFateBreakText( ...playerModalArguments ) + '.',
         action: () => fateBreakComponent = new m.StaticBar( {
           text: m.languages.notices.getChoiceText( 'awaiting-player-choice', { playerParity: player.parity } )
         } ).insert()
@@ -1290,9 +1290,9 @@ defineProperties: {
     fateBreakComponent.remove();
 
     // Define texto padrão do componente de contestação da parada de destino
-    fateBreakText = m.languages.notices.getModalText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {
+    fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {
       player: opponent,
-      effect: m.languages.notices.getModalText( ...playerModalArguments ),
+      effect: m.languages.notices.getFateBreakText( ...playerModalArguments ),
       isEmbedded: Boolean( opponentBeing?.content.stats.fatePoints )
     } );
 

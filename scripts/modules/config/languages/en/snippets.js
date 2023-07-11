@@ -149,6 +149,8 @@ import * as m from '../../../../modules.js';
           return `Fate break regarding the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
         case 'action-possess':
           return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ) }" action.`;
+        case 'spell-poke':
+          return `Fate break regarding the "Poke" spell.`;
         default:
           return 'Fate break.';
       }

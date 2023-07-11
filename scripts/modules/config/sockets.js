@@ -328,7 +328,7 @@ defineProperties: {
         actionParameters = {},
         lastQueuedAction = m.GameAction.progressQueue.oCycle( -1 ) ?? null,
         topmostAction = m.GameAction.currents[ 0 ],
-        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 15 );
+        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 50 );
 
     // Caso ainda não esteja lá, adiciona objeto da ação ao arranjo de ações a serem executadas
     if( executionQueue.indexOf( actionObject ) == -1 ) executionQueue.push( actionObject );

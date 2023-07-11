@@ -5,11 +5,16 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const mixinDurationable = function () {
+  // Identificadores
+  var spell = this;
+
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( this instanceof m.Spell );
 
   // Atribui propriedades segundo duração da magia alvo
   switch( this.content.typeset.duration ) {
+    case 'immediate':
+      return getImmediateProperties.call( this );
     case 'sustained':
       return getSustainedProperties.call( this );
     case 'persistent':
@@ -18,9 +23,43 @@ export const mixinDurationable = function () {
       return {};
   }
 
+  // Retorna propriedades de magias imediatas
+  function getImmediateProperties() {
+    // Atribuição de propriedades iniciais
+
+    /// Encerra uso da magia
+    this.finishUse = function () {
+      // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
+      while( m.GameMatch.getActiveBreaks().length )
+        return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
+
+      // Desusa magia
+      return this.disuse();
+    }
+  }
+
   // Retorna propriedades de magias sustentadas
   function getSustainedProperties() {
     // Atribuição de propriedades iniciais
+
+    /// Encerra uso da magia
+    this.finishUse = function () {
+      // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
+      while( m.GameMatch.getActiveBreaks().length )
+        return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
+
+      // Não executa função caso dono esteja com ao menos 3 marcadores de enfurecido
+      if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) return;
+
+      // Gera ação 'sustentar'
+      let actionSustain = new m.ActionSustain( { committer: this.owner, target: this, isPropagated: true } );
+
+      // Executa ação 'sustentar'
+      ( actionSustain.currentExecution = actionSustain.execute() ).next();
+
+      // Atualiza texto suspenso sobre preparo do dono, quando aplicável
+      m.Being.updateReadinessText( { currentTarget: this.owner } );
+    }
 
     /// Sustenta magia
     this.sustain = function ( actionSustain ) {
@@ -93,6 +132,35 @@ export const mixinDurationable = function () {
 
     /// Indica segmento de uso da magia
     this.usageSegment = null;
+
+    /// Encerra uso da magia
+    this.finishUse = function () {
+      // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
+      while( m.GameMatch.getActiveBreaks().length )
+        return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
+
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          spellStats = this.content.stats,
+          framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
+
+      // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
+      spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
+
+      // Registra segmento de uso
+      this.usageSegment = matchFlow.step instanceof m.BattleStep ?
+        matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
+          segment => segment.name.endsWith( '-' + spellStats.current.potency )
+        );
+
+      // Atualiza segmento de uso nas molduras que atualmente exibem a carta
+      framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
+
+      // Programa evento de redução da potência da magia via seu custo de persistência
+      m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'battle-turn' ),
+        () => this.usageSegment ? m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } ) : null,
+      { context: this, once: true } );
+    }
 
     /// Aplica custo de persistência da magia
     this.applyToPersistCost = function ( eventData = {} ) {

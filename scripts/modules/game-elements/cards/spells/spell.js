@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Spell = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats, stats: { current: { manaCost: currentManaCost } } } } = this;
+  var { content, content: { typeset, stats, effects, stats: { current: { manaCost: currentManaCost } } } } = this;
 
   // Adiciona propriedades dependentes da duração da magia
   m.mixinDurationable.call( this );
@@ -55,6 +55,15 @@ export const Spell = function ( config = {} ) {
   m.Card.call( this, config );
 
   // Eventos
+
+  /// Caso magia tenha um efeito a ser provocado com seu uso, adiciona evento para o provocar
+  if( effects.useEffect ) m.events.cardUseEnd.useIn.add( this, effects.useEffect, { context: effects } );
+
+  /// Caso magia tenha operações pós-uso a serem feitas, adiciona evento para as realizar
+  if( this.finishUse ) m.events.cardUseEnd.useIn.add( this, this.finishUse );
+
+  /// Caso magia tenha um efeito a ser provocado com sua sustentação, adiciona evento para o provocar
+  if( effects.sustainEffect ) m.events.cardUseEnd.sustain.add( this, effects.sustainEffect, { context: effects } );
 
   /// Para controlar atividade de magias que entrarem em desuso
   m.events.cardUseEnd.useOut.add( this, this.adjustDisuseActivity );
@@ -203,57 +212,6 @@ defineProperties: {
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
-
-      // Realiza operações pós-uso segundo duração da magia
-      switch( this.content.typeset.duration ) {
-        // Para magias imediatas
-        case 'immediate':
-          // Desusa magia
-          return this.disuse();
-        // Para magias sustentadas
-        case 'sustained': {
-          // Não executa bloco caso dono esteja com ao menos 3 marcadores de enfurecido
-          if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) break;
-
-          // Gera ação 'sustentar'
-          let actionSustain = new m.ActionSustain( { committer: this.owner, target: this, isPropagated: true } );
-
-          // Executa ação 'sustentar'
-          ( actionSustain.currentExecution = actionSustain.execute() ).next();
-
-          // Atualiza texto suspenso sobre preparo do dono, quando aplicável
-          m.Being.updateReadinessText( { currentTarget: this.owner } );
-
-          // Encerra operação
-          break;
-        }
-        // Para magias persistentes
-        case 'persistent': {
-          // Identificadores
-          let matchFlow = m.GameMatch.current.flow,
-              framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
-
-          // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
-          spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
-
-          // Registra segmento de uso
-          this.usageSegment = matchFlow.step instanceof m.BattleStep ?
-            matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
-              segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
-            );
-
-          // Atualiza segmento de uso nas molduras que atualmente exibem a carta
-          framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardData' ] } ) );
-
-          // Programa evento de redução da potência da magia via seu custo de persistência
-          m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'battle-turn' ),
-            () => this.usageSegment ? m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } ) : null,
-          { context: this, once: true } );
-
-          // Encerra operação
-          break;
-        }
-      }
 
       // Retorna magia
       return this;
