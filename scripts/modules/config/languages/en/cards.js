@@ -1240,7 +1240,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a [persistent/permanent] spell in use.\n\n' +
                   'Disuses target. If that does not remove target, you can then spend 1 contestable fate point to withdraw target.\n\n' +
-                  'This spell\'s minimum mana cost is equal to target\'s current potency.'
+                  'This spell\'s mana cost is equal to the minimum needed for its potency to be no less than that of the target.'
               };
             case 'freeze':
               return {
@@ -1260,7 +1260,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be occupied with "channel", whose targeted spell must have mana assigned to it.\n\n' +
                   'Prevents target\'s action and withdraws – or ends, if you spend 1 incontestable fate point – the spell targeted by that action.\n\n' +
-                  'This spell\'s minimum mana cost is equal to half the predicted potency of the spell being channeled by target.'
+                  'This spell\'s mana cost is equal to the minimum needed for its potency to be no less than the predicted of target\'s spell.'
               };
             case 'consume':
               return {

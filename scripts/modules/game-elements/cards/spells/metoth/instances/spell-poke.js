@@ -73,15 +73,18 @@ defineProperties: {
     effects.currentExecution = null;
 
     /// Valida o alvo da magia
-    effects.validateTarget = function ( target ) {
+    effects.validateTarget = function ( target, action ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+      }
 
       // Identificadores
-      var targetActions = m.GameAction.currents.filter( action => action.committer == target );
+      var targetActions = m.GameAction.currents.filter( gameAction => gameAction.committer == target );
 
       // Invalida magia caso alvo não esteja acionando uma ação "canalizar" ou "sustentar"
-      if( !targetActions.some( action => [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) ) )
+      if( !targetActions.some( gameAction => [ m.ActionChannel, m.ActionSustain ].some( constructor => gameAction instanceof constructor ) ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-commiting-channel-or-sustain' ) );
 
       // Indica que alvo é válido
@@ -91,11 +94,11 @@ defineProperties: {
     /// Provoca efeito relativo ao uso da magia
     effects.useEffect = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType, eventTarget: spell } = eventData;
+      var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && spell instanceof m.Spell );
+        m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
         m.oAssert( !this.currentExecution );
       }
 

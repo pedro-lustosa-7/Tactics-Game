@@ -1174,7 +1174,7 @@ defineProperties: {
     // Identificadores
     var activeBreaks = [];
 
-    // Caso não haja uma partida em andamento, encerra função
+    // Encerra função caso não haja uma partida em andamento
     if( !this.current ) return activeBreaks;
 
     // Se uma parada de destino estiver ativa, registra-a

@@ -77,11 +77,13 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `${ config.manaPoints } mana points will be spent including the polarity burden. Do you still want to commit the action?`;
+        return `${ config.manaPoints } mana points will be spent including the polarity burden. Do you wish to proceed?`;
       case 'assign-mana-to-absorb':
         return 'Assign the mana to be absorbed.';
       case 'assign-mana-to-absorb-placeholder':
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
+      case 'confirm-spell-mana-cost':
+        return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' }. Do you wish to proceed?`;
       case 'notify-round-winner-self':
         return 'Congratulations. This round has ended, and you are the winner.';
       case 'notify-round-winner-opponent':
@@ -207,6 +209,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be an active card.';
       case 'target-must-be-suspended':
         return 'The target must be a suspended card.';
+      case 'target-must-be-in-use':
+        return 'The target must be in use.';
       case 'target-must-be-in-disuse':
         return 'The target must not be in use.';
       case 'target-usage-must-be-dynamic':
@@ -326,6 +330,10 @@ import * as m from '../../../../modules.js';
         return 'The target\'s current occupant must be able to develop a move distinct from the committer\'s.';
       case 'target-must-be-commiting-channel-or-sustain':
         return 'The target must be occupied with "channel" or "sustain".';
+      case 'target-must-be-persistent-or-permanent-spell':
+        return 'The target must be a [persistent/permanent] spell.';
+      case 'spell-must-be-able-to-have-no-less-potency-than-target':
+        return 'This spell\'s predicted potency must not be less than target\'s potency.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1244,6 +1252,8 @@ import * as m from '../../../../modules.js';
         return `have the "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" action of ${ config.action.committer.content.designation.full } against ${ config.action.target.content.designation.full } prevented`;
       case 'fate-break-spell-poke':
         return `the effect of the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } against ${ config.spell.target.content.designation.full } negated`;
+      case 'fate-break-spell-tear':
+        return `the "${ config.spell.target.content.designation.title }" spell of ${ config.spell.target.owner.content.designation.full } withdrawn`;
     }
   }
 

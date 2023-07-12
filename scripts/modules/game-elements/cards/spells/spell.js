@@ -495,7 +495,7 @@ defineProperties: {
     }
 
     // Validação do alvo da magia segundo seu efeito, se aplicável
-    if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target ) ) return false;
+    if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target, action ) ) return false;
 
     // Indica que alvo da magia foi validado com sucesso
     return true;

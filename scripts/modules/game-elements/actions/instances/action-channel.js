@@ -111,28 +111,36 @@ defineProperties: {
         if( !targetSpell.content.stats.current.manaCost.toChannel.min ) break setManaCost;
 
         // Identificadores
-        let spellPath = targetSpell.content.typeset.path,
-            manaCost = targetSpell.content.stats.current.manaCost.toChannel,
-            channelerMana = committer.content.stats.combativeness.channeling.mana,
-            adjustedMana = {
-              min: targetSpell.applyPolarityBurden( manaCost.min, committer ),
-              max: targetSpell.applyPolarityBurden( manaCost.max, committer )
-            },
-            modal;
+        let modal;
 
-        // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
-        [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
-          this.manaToAssign = manaCost.min :
-          yield modal = new m.PromptModal( {
-            name: 'mana-cost-modal',
-            text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
-            inputConfig: configManaCostModal.bind( this ),
-            action: assignMana.bind( this ),
-            isToKeepAfterAction: true
-          } ).insert();
+        // Caso magia tenha função própria para definir custo de mana, executa essa função e aguarda sua resolução
+        if( targetSpell.content.effects.setManaToChannel ) this.manaToAssign = yield targetSpell.content.effects.setManaToChannel( this )
 
-        // Remove modal para definição do mana, quando existente
-        modal?.remove();
+        // Do contrário, aplica definição padrão do mana
+        else {
+          // Identificadores
+          let spellPath = targetSpell.content.typeset.path,
+              manaCost = targetSpell.content.stats.current.manaCost.toChannel,
+              channelerMana = committer.content.stats.combativeness.channeling.mana,
+              adjustedMana = {
+                min: targetSpell.applyPolarityBurden( manaCost.min, committer ),
+                max: targetSpell.applyPolarityBurden( manaCost.max, committer )
+              };
+
+          // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
+          [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
+            this.manaToAssign = manaCost.min :
+            yield modal = new m.PromptModal( {
+              name: 'mana-cost-modal',
+              text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
+              inputConfig: configManaCostModal.bind( this ),
+              action: assignMana.bind( this ),
+              isToKeepAfterAction: true
+            } ).insert();
+
+          // Remove modal para definição do mana, quando existente
+          modal?.remove();
+        }
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
         if( spellTarget instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( this.manaToAssign, committer ) ) )
@@ -168,7 +176,9 @@ defineProperties: {
       // Aciona ação
       return this.commit();
 
-      // Atribui o mana para canalização da magia
+      // Funções
+
+      /// Atribui o mana para canalização da magia
       function assignMana () {
         // Identificadores
         var promptModal = m.app.pixi.stage.children.find( child => child.name == 'mana-cost-modal' ),
@@ -188,7 +198,7 @@ defineProperties: {
         return this.currentExecution.next();
       }
 
-      // Configura custo de mana
+      /// Configura custo de mana
       function configManaCostModal( targetModal, targetInput ) {
         // Identificadores
         var { htmlInput } = targetInput,

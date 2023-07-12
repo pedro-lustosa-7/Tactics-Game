@@ -34,6 +34,17 @@ export const mixinChanneling = function () {
       base: {},
       // Mana atual
       current: {},
+      // Retorna mana disponível para uso
+      getAvailable: function ( path ) {
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( path in this.current );
+
+        // Identificadores
+        var availableMana = this.current[ path ];
+
+        // Retorna mana da senda alvo disponível para uso
+        return availableMana;
+      },
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
       restore: function ( number, path ) {
         // Validação

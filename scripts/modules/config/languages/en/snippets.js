@@ -151,6 +151,8 @@ import * as m from '../../../../modules.js';
           return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ) }" action.`;
         case 'spell-poke':
           return `Fate break regarding the "Poke" spell.`;
+        case 'spell-tear':
+          return `Fate break regarding the "Tear" spell.`;
         default:
           return 'Fate break.';
       }

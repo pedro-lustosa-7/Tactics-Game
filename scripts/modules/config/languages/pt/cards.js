@@ -1239,7 +1239,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
                   'Desusa alvo. Se isso não remover alvo, podes então gastar 1 ponto de destino contestável para o afastar.\n\n' +
-                  'O custo de mana mínimo desta magia é igual à potência atual de alvo.'
+                  'O custo de mana desta magia é igual ao mínimo preciso para que sua potência não seja menor que a de alvo.'
               };
             case 'freeze':
               return {
@@ -1259,7 +1259,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
                   'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino incontestável – a magia mirada por essa ação.\n\n' +
-                  'O custo de mana mínimo desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.'
+                  'O custo de mana desta magia é igual ao mínimo preciso para que sua potência não seja menor que à prevista para a magia de alvo.'
               };
             case 'consume':
               return {

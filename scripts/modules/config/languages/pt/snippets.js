@@ -151,6 +151,8 @@ import * as m from '../../../../modules.js';
           return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ) }".`;
         case 'spell-poke':
           return `Parada de destino relativa à magia "Cutucar".`;
+        case 'spell-tear':
+          return `Parada de destino relativa à magia "Rasgar".`;
         default:
           return 'Parada de destino.';
       }

@@ -77,11 +77,13 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `Serão gastos ${ config.manaPoints } pontos de mana incluindo o ônus de polaridade. Ainda desejas acionar a ação?`;
+        return `Serão gastos ${ config.manaPoints } pontos de mana incluindo o ônus de polaridade. Desejas proceder?`;
       case 'assign-mana-to-absorb':
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
+      case 'confirm-spell-mana-cost':
+        return `Ao ser usada, esta magia gastará ${ config.manaPoints } ponto${ config.manaPoints == 1 ? '' : 's' } de mana. Desejas proceder?`;
       case 'notify-round-winner-self':
         return 'Parabéns. Esta rodada foi concluída, e tu és o vencedor.';
       case 'notify-round-winner-opponent':
@@ -207,6 +209,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar ativo.';
       case 'target-must-be-suspended':
         return 'O alvo deve estar suspenso.';
+      case 'target-must-be-in-use':
+        return 'O alvo deve estar em uso.';
       case 'target-must-be-in-disuse':
         return 'O alvo não deve estar em uso.';
       case 'target-usage-must-be-dynamic':
@@ -326,6 +330,10 @@ import * as m from '../../../../modules.js';
         return 'O ocupante atual do alvo deve ser capaz de desenvolver uma jogada distinta da do acionante.';
       case 'target-must-be-commiting-channel-or-sustain':
         return 'O alvo deve estar ocupado com "canalizar" ou "sustentar".';
+      case 'target-must-be-persistent-or-permanent-spell':
+        return 'O alvo deve ser uma magia persistente ou permanente.';
+      case 'spell-must-be-able-to-have-no-less-potency-than-target':
+        return 'A potência prevista desta magia não deve ser menor que a de alvo.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1244,6 +1252,8 @@ import * as m from '../../../../modules.js';
         return `a ação "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" de ${ config.action.committer.content.designation.full } contra ${ config.action.target.content.designation.full } seja impedida`;
       case 'fate-break-spell-poke':
         return `o efeito da magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } contra ${ config.spell.target.content.designation.full } seja negado`;
+      case 'fate-break-spell-tear':
+        return `a magia "${ config.spell.target.content.designation.title }" de ${ config.spell.target.owner.content.designation.full } seja afastada`;
     }
   }
 
