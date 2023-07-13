@@ -93,6 +93,9 @@ defineProperties: {
     /// Indica se magia é disparada
     spell.isShot = false;
 
+    /// Indica se magia deve gastar mana atribuído
+    spell.isToSkipManaSpending = false;
+
     /// Ativa magia
     spell.activate = function ( channeler ) {
       // Identificadores
@@ -197,8 +200,9 @@ defineProperties: {
 
       // Para caso haja mana atribuído para a magia
       if( actionChannel.manaToAssign ) {
-        // Gasta o mana para a canalização da magia
-        this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionChannel.manaToAssign ), spellPath );
+        // Se aplicável, gasta o mana para a canalização da magia
+        if( !this.isToSkipManaSpending )
+          this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionChannel.manaToAssign ), spellPath );
 
         // Define custo de uso inicial da magia
         spellStats.current.manaCost.usage = actionChannel.manaToAssign;
@@ -357,14 +361,23 @@ defineProperties: {
       // Desvincula magia de vinculante, quando existente
       this.attacher?.detach( this );
 
+      // Para magias sustentadas
+      if( this.content.typeset.duration == 'sustained' ) {
+        // Redefine indicação de se magia não deve (mais) ser sustentada
+        this.isToStopSustain = false;
+      }
+
       // Para magias persistentes
-      if( this.content.typeset.duration == 'persistent' ) {
+      else if( this.content.typeset.duration == 'persistent' ) {
         // Nulifica segmento de uso
         this.usageSegment = null;
 
         // Redefine custo de persistência
         this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
       }
+
+      // Quando aplicável, limpa dados próprios da magia
+      this.clearCustomData?.();
     }
 
     // Atribuição de propriedades de 'maxAttachments'

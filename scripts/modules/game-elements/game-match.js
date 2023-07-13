@@ -1104,14 +1104,14 @@ defineProperties: {
       /// Configura o objeto de evento para paradas de destino
       function configFateBreak() {
         // Identificadores
-        var { fateBreakResult, decidingPlayer } = eventData;
+        var { fateBreakResult, decidingPlayer, isContestable } = eventData;
 
         // Retorna objeto relativo a resultados de paradas de destino
         return {
           name: event.name,
           type: 'fate-break',
           description: m.languages.notices.getOutcome( 'fate-break', {
-            fateBreakName: event.name, fateBreakResult: fateBreakResult, decidingPlayer: decidingPlayer
+            fateBreakName: event.name, fateBreakResult: fateBreakResult, decidingPlayer: decidingPlayer, isContestable: isContestable
           } )
         };
       }
@@ -1358,7 +1358,12 @@ defineProperties: {
 
       // Quando uma parada de destino tiver de fato ocorrido, registra seu resultado
       if( !isToSkipEvent )
-        GameMatch.current.log.addEntry( { eventTarget: GameMatch.fateBreakExecution, fateBreakResult: isToUseFatePoint, decidingPlayer: player } );
+        GameMatch.current.log.addEntry( {
+          eventTarget: GameMatch.fateBreakExecution,
+          fateBreakResult: isToUseFatePoint,
+          decidingPlayer: player,
+          isContestable: isContestable
+        } );
 
       // Nulifica iterador da parada de destino
       GameMatch.fateBreakExecution = null;
@@ -1372,7 +1377,10 @@ defineProperties: {
       // Quando uma parada de destino tiver de fato ocorrido, sinaliza seu fim
       if( !isToSkipEvent )
         m.events.breakEnd.fate.emit( GameMatch.current, {
-          player: player, opponent: opponent, isContestable: isContestable, wasSuccess: wasSuccess
+          player: player,
+          opponent: opponent,
+          isContestable: isContestable,
+          wasSuccess: wasSuccess
         } );
     }
   }

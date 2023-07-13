@@ -51,14 +51,20 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.committer );
 
-      // Retorna objeto a representar ação
-      return {
+      // Identificadores
+      var actionObject = {
         constructorName: this.constructor.name,
         committer: this.committer.getMatchId(),
         target: this.target.getMatchId(),
         spellTarget: this.target.target?.getMatchId() ?? null,
         manaToAssign: this.manaToAssign
       };
+
+      // Caso magia alvo da ação tenha dados próprios a serem passados, passa-os
+      if( this.target.addToActionObject ) Object.assign( actionObject, this.target.addToActionObject( this ) );
+
+      // Retorna objeto a representar ação
+      return actionObject;
     }
 
     /// Prepara ação propagada para ser executada
@@ -77,6 +83,9 @@ defineProperties: {
 
       // Atribui à ação mana a ser gasto via ela
       this.manaToAssign = manaToAssign;
+
+      // Caso magia alvo da ação tenha dados próprios a serem registrados, registra-os
+      this.target.prepareActionExecution?.( action, actionObject );
     }
 
     /// Executa operação da ação
@@ -90,8 +99,21 @@ defineProperties: {
       // Se ainda inexistente, define alvo da ação
       let targetSpell = this.target ??= yield this.selectTarget( 'choose-target-spell' );
 
-      // Se ainda inexistente e quando aplicável, define alvo da magia
-      let spellTarget = targetSpell.target ??= !targetSpell.content.typeset.attachability ? null : yield this.selectTarget( 'choose-target-for-spell' );
+      // Determinação do alvo da magia
+      setSpellTarget: {
+        // Não executa bloco caso alvo da magia já tenha sido definido
+        if( targetSpell.target ) break setSpellTarget;
+
+        // Não executa bloco caso magia não tenha um alvo
+        if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
+
+        // Caso magia tenha função própria para definir alvo, executa essa função e aguarda sua resolução
+        if( targetSpell.content.effects.setChannelingTarget )
+          targetSpell.target = yield setTimeout( () => targetSpell.content.effects.setChannelingTarget( action ) )
+
+        // Do contrário, executa definição padrão do alvo
+        else targetSpell.target = yield this.selectTarget( 'choose-target-for-spell' );
+      }
 
       // Determinação do custo de fluxo
       setFlowCost: {
@@ -114,9 +136,9 @@ defineProperties: {
         let modal;
 
         // Caso magia tenha função própria para definir custo de mana, executa essa função e aguarda sua resolução
-        if( targetSpell.content.effects.setManaToChannel ) this.manaToAssign = yield targetSpell.content.effects.setManaToChannel( this )
+        if( targetSpell.content.effects.setManaToChannel ) this.manaToAssign = yield setTimeout( () => targetSpell.content.effects.setManaToChannel( action ) )
 
-        // Do contrário, aplica definição padrão do mana
+        // Do contrário, executa definição padrão do mana
         else {
           // Identificadores
           let spellPath = targetSpell.content.typeset.path,
@@ -143,7 +165,7 @@ defineProperties: {
         }
 
         // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
-        if( spellTarget instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( this.manaToAssign, committer ) ) )
+        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( this.manaToAssign, committer ) ) )
           return this.cancel();
 
         // Captura mana a ser atribuído após aplicação do ônus de polaridade

@@ -597,7 +597,7 @@ defineProperties: {
     let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );
 
     // Emite som de desfecho da validação
-    validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
+    m.assets.audios.soundEffects[ validationResult ? 'click-next' : 'click-deny' ].play();
 
     // Caso validação tenha sido bem-sucedida, remove barra de seleção do alvo da ação
     if( validationResult ) actionBar.remove();

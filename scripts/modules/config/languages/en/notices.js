@@ -60,6 +60,8 @@ import * as m from '../../../../modules.js';
         return 'Select the target embedded item.';
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
+      case 'select-spell-path-for-spell-effect':
+        return 'Select the path to be affected by the spell.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Assign the mana for the spell\'s channeling';
@@ -332,8 +334,18 @@ import * as m from '../../../../modules.js';
         return 'The target must be occupied with "channel" or "sustain".';
       case 'target-must-be-persistent-or-permanent-spell':
         return 'The target must be a [persistent/permanent] spell.';
+      case 'target-must-be-channeling-spell':
+        return 'The target must be channeling a spell.';
+      case 'target-must-be-channeling-spell-with-assigned-mana':
+        return 'The spell being channeled by the target must have mana assigned to it.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target':
         return 'This spell\'s predicted potency must not be less than target\'s potency.';
+      case 'spell-must-be-able-to-have-no-less-potency-than-target-spell':
+        return 'This spell\'s predicted potency must not be less than the predicted potency of target\'s spell.';
+      case 'committer-must-have-paths-other-than-metoth':
+        return 'The committer must have levels in other paths besides Metoth.';
+      case 'committer-must-have-paths-with-restorable-mana':
+        return 'The committer needs to have non-Metoth paths whose current mana is below the base value.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1136,14 +1148,14 @@ import * as m from '../../../../modules.js';
       }
       case 'fate-break': {
         // Identificadores
-        let { fateBreakName, fateBreakResult, decidingPlayer } = config,
-            playerName = m.languages.keywords.getParity( decidingPlayer.parity ).toLowerCase(),
+        let { fateBreakName, fateBreakResult, decidingPlayer, isContestable } = config,
+            playerName = m.languages.keywords.getParity( decidingPlayer.parity ),
             fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ),
             useSnippet = fateBreakResult.player ? 'used a fate point' : 'did not use a fate point',
             contestationSnippet = fateBreakResult.opponent ? ', and was contested' : '';
 
         // Retorno do texto
-        return `It was made a ${ fateBreakSnippet }. The ${ playerName } player ${ useSnippet }${ contestationSnippet }.`;
+        return `${ playerName } resolved ${ isContestable ? 'a contestable' : 'an incontestable' } ${ fateBreakSnippet }. That player ${ useSnippet }${ contestationSnippet }.`;
       }
       case 'condition-gained': {
         // Identificadores
@@ -1253,7 +1265,9 @@ import * as m from '../../../../modules.js';
       case 'fate-break-spell-poke':
         return `the effect of the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } against ${ config.spell.target.content.designation.full } negated`;
       case 'fate-break-spell-tear':
-        return `the "${ config.spell.target.content.designation.title }" spell of ${ config.spell.target.owner.content.designation.full } withdrawn`;
+        return `the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } withdrawn`;
+      case 'fate-break-spell-suppress':
+        return `the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } ended`;
     }
   }
 

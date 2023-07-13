@@ -29,12 +29,16 @@ export const mixinDurationable = function () {
 
     /// Encerra uso da magia
     this.finishUse = function () {
+      console.log( 'Starting finishUse: ' + m.GameMatch.getActiveBreaks() );
+
       // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
       while( m.GameMatch.getActiveBreaks().length )
         return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
 
+      console.log( 'Ending finishUse: ' + m.GameMatch.getActiveBreaks() );
+
       // Desusa magia
-      return this.disuse();
+      return setTimeout( () => spell.disuse() );
     }
   }
 
@@ -42,23 +46,32 @@ export const mixinDurationable = function () {
   function getSustainedProperties() {
     // Atribuição de propriedades iniciais
 
+    /// Indica se magia não deve (mais) ser sustentada
+    this.isToStopSustain = false;
+
     /// Encerra uso da magia
     this.finishUse = function () {
-      // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
-      while( m.GameMatch.getActiveBreaks().length )
-        return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
+      // Atrasa execução da função, para que todos os eventos de uso sejam completados
+      return setTimeout( ( function () {
+        // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
+        while( m.GameMatch.getActiveBreaks().length )
+          return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
 
-      // Não executa função caso dono esteja com ao menos 3 marcadores de enfurecido
-      if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) return;
+        // Desusa magia caso ela não deva ser sustentada
+        if( this.isToStopSustain ) return this.disuse();
 
-      // Gera ação 'sustentar'
-      let actionSustain = new m.ActionSustain( { committer: this.owner, target: this, isPropagated: true } );
+        // Desusa magia caso dono esteja com ao menos 3 marcadores de enfurecido
+        if( this.owner.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) return this.disuse();
 
-      // Executa ação 'sustentar'
-      ( actionSustain.currentExecution = actionSustain.execute() ).next();
+        // Gera ação 'sustentar'
+        let actionSustain = new m.ActionSustain( { committer: this.owner, target: this, isPropagated: true } );
 
-      // Atualiza texto suspenso sobre preparo do dono, quando aplicável
-      m.Being.updateReadinessText( { currentTarget: this.owner } );
+        // Executa ação 'sustentar'
+        ( actionSustain.currentExecution = actionSustain.execute() ).next();
+
+        // Atualiza texto suspenso sobre preparo do dono, quando aplicável
+        m.Being.updateReadinessText( { currentTarget: this.owner } );
+      } ).bind( this ) );
     }
 
     /// Sustenta magia
@@ -85,14 +98,18 @@ export const mixinDurationable = function () {
       // Sinaliza início da sustentação
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.sustain.emit( eventTarget, { sustainTarget: this } );
 
-      // Gasta o mana para a sustentação da magia
-      this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionSustain.manaToAssign ), path );
+      // Se aplicável, gasta o mana para a sustentação da magia
+      if( !this.isToSkipManaSpending )
+        this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionSustain.manaToAssign ), path );
 
       // Incrementa custo de uso da magia
       spellMana.usage += actionSustain.manaToAssign;
 
       // Sinaliza fim da sustentação
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.sustain.emit( eventTarget, { sustainTarget: this } );
+
+      // Conclui ação de sustentação caso magia não deva mais ser sustentada
+      if( this.isToStopSustain ) return false;
 
       // Para caso magia tenha custo de mana para sustentação
       if( actionSustain.manaToAssign ) {

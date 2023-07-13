@@ -59,6 +59,124 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Execução atual do efeito da magia
+    effects.currentExecution = null;
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+      }
+
+      // Identificadores
+      var channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == target && gameAction instanceof m.ActionChannel ),
+          channeler = action.committer,
+          allowedMana = action.manaToAssign || channeler.content.stats.combativeness.channeling.mana.getAvailable( 'metoth' );
+
+      // Invalida magia caso alvo não esteja canalizando uma magia
+      if( !channelAction )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-channeling-spell' ) );
+
+      // Invalida magia caso magia sendo canalizada por alvo não tenha mana atribuído
+      if( !channelAction.manaToAssign )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-channeling-spell-with-assigned-mana' ) );
+
+      // Invalida magia caso potência prevista da magia alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
+      if( channelAction.target.gaugePotency( channelAction.manaToAssign, target ) > spell.gaugePotency( allowedMana, channeler ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-target-spell' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
+    /// Define o mana a ser usado pela magia
+    effects.setManaToChannel = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
+
+      // Identificadores
+      var { committer: channeler } = action,
+          channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == spell.target && gameAction instanceof m.ActionChannel ),
+          manaToAssign = 1;
+
+      // Enquanto mana a ser atribuído for menor que a potência prevista da magia de alvo, incrementa-o em 1
+      while( spell.gaugePotency( manaToAssign, channeler ) < channelAction.target.gaugePotency( channelAction.manaToAssign, spell.target ) ) manaToAssign++;
+
+      // Informa usuário sobre mana previsto para uso, e aguarda seu consentimento
+      return new m.ConfirmationModal( {
+        text: m.languages.notices.getModalText( 'confirm-spell-mana-cost', { manaPoints: manaToAssign } ),
+        acceptAction: () => action.currentExecution.next( manaToAssign ),
+        declineAction: () => action.cancel()
+      } ).replace();
+    }
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+        m.oAssert( !this.currentExecution );
+      }
+
+      // Captura e inicia execução da magia
+      ( this.currentExecution = executeEffect() ).next();
+
+      // Função para início da execução da magia
+      function * executeEffect() {
+        // Identificadores
+        var { owner, target: targetChanneler } = spell,
+            channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == targetChanneler && gameAction instanceof m.ActionChannel ),
+            targetSpell = channelAction.target;
+
+        // Impede a ação de alvo
+        channelAction.complete( 'prevent' );
+
+        // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
+
+        // Para caso magia de alvo não esteja findada ou alheada
+        if( ![ 'ended', 'unlinked' ].includes( targetSpell.activity ) ) {
+          // Lança parada de destino sobre findamento do alvo
+          m.GameMatch.programFateBreak( owner.getRelationships().controller, {
+            name: `spell-suppress-fate-break-${ owner.getMatchId() }`,
+            playerBeing: owner,
+            opponentBeing: targetChanneler,
+            isContestable: false,
+            successAction: () => effects.currentExecution.next( true ),
+            failureAction: () => effects.currentExecution.next( false ),
+            playerModalArguments: [ 'fate-break-spell-suppress', { spell: targetSpell } ]
+          } );
+
+          // Aguarda resolução da parada de destino
+          let wasUsedFatePoint = yield;
+
+          // Caso parada de destino tenha sido bem-sucedida, finda alvo da magia; do contrário, afasta-o
+          targetSpell.inactivate( wasUsedFatePoint ? 'ended' : 'withdrawn' );
+        }
+
+        // Nulifica execução atual do efeito da magia
+        effects.currentExecution = null;
+      }
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 60;
   }
 
   // Ordem inicial das variações desta carta na grade

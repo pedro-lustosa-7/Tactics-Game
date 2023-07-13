@@ -162,7 +162,7 @@ defineProperties: {
             isContestable: true,
             successAction: () => effects.currentExecution.next( true ),
             failureAction: () => effects.currentExecution.next( false ),
-            playerModalArguments: [ 'fate-break-spell-tear', { spell: spell } ]
+            playerModalArguments: [ 'fate-break-spell-tear', { spell: target } ]
           } );
 
           // Aguarda resolução da parada de destino

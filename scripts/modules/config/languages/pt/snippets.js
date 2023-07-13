@@ -153,6 +153,8 @@ import * as m from '../../../../modules.js';
           return `Parada de destino relativa à magia "Cutucar".`;
         case 'spell-tear':
           return `Parada de destino relativa à magia "Rasgar".`;
+        case 'spell-suppress':
+          return `Parada de destino relativa à magia "Suprimir".`;
         default:
           return 'Parada de destino.';
       }

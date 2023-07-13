@@ -60,6 +60,8 @@ import * as m from '../../../../modules.js';
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
+      case 'select-spell-path-for-spell-effect':
+        return 'Seleciona a senda a sofrer o efeito da magia.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Atribui o mana para a canalização da magia';
@@ -332,8 +334,18 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar ocupado com "canalizar" ou "sustentar".';
       case 'target-must-be-persistent-or-permanent-spell':
         return 'O alvo deve ser uma magia persistente ou permanente.';
+      case 'target-must-be-channeling-spell':
+        return 'O alvo deve estar canalizando uma magia.';
+      case 'target-must-be-channeling-spell-with-assigned-mana':
+        return 'A magia sendo canalizada por alvo deve ter mana lhe atribuído.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target':
         return 'A potência prevista desta magia não deve ser menor que a de alvo.';
+      case 'spell-must-be-able-to-have-no-less-potency-than-target-spell':
+        return 'A potência prevista desta magia não deve ser menor que a prevista da magia de alvo.';
+      case 'committer-must-have-paths-other-than-metoth':
+        return 'O acionante precisa ter níveis em outras sendas além de Metoth.';
+      case 'committer-must-have-paths-with-restorable-mana':
+        return 'O acionante precisa ter sendas que não Metoth cujo mana atual esteja abaixo do base.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1136,14 +1148,14 @@ import * as m from '../../../../modules.js';
       }
       case 'fate-break': {
         // Identificadores
-        let { fateBreakName, fateBreakResult, decidingPlayer } = config,
+        let { fateBreakName, fateBreakResult, decidingPlayer, isContestable } = config,
             playerName = m.languages.keywords.getParity( decidingPlayer.parity ).toLowerCase(),
-            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ),
+            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ).replace( /^parada de destino ?/, '' ),
             useSnippet = fateBreakResult.player ? 'usou um ponto de destino' : 'não usou um ponto de destino',
             contestationSnippet = fateBreakResult.opponent ? ', e foi contestado' : '';
 
         // Retorno do texto
-        return `Foi feita uma ${ fateBreakSnippet }. O ${ playerName } ${ useSnippet }${ contestationSnippet }.`;
+        return `O ${ playerName } resolveu uma parada de destino ${ isContestable ? 'contestável' : 'incontestável' } ${ fateBreakSnippet }. Ele ${ useSnippet }${ contestationSnippet }.`;
       }
       case 'condition-gained': {
         // Identificadores
@@ -1253,7 +1265,9 @@ import * as m from '../../../../modules.js';
       case 'fate-break-spell-poke':
         return `o efeito da magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } contra ${ config.spell.target.content.designation.full } seja negado`;
       case 'fate-break-spell-tear':
-        return `a magia "${ config.spell.target.content.designation.title }" de ${ config.spell.target.owner.content.designation.full } seja afastada`;
+        return `a magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } seja afastada`;
+      case 'fate-break-spell-suppress':
+        return `a magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } seja findada`;
     }
   }
 

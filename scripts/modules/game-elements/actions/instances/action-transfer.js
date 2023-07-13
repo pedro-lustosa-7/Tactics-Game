@@ -123,7 +123,7 @@ defineProperties: {
                             // Prossegue com execução da ação
                             return action.currentExecution.next();
                           }
-                        }
+                        };
                       } ),
                       isToKeepAfterAction: true
                     } );

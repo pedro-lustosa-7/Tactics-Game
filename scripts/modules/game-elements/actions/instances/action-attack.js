@@ -382,7 +382,7 @@ defineProperties: {
                   // Progride execução do ataque
                   action.currentExecution.next( index );
                 }
-              }
+              };
             } )
           } ).replace();
 
@@ -1054,7 +1054,7 @@ defineProperties: {
                 attack.maneuverSource.source ? `${ attack.maneuverSource.source.content.designation.title } – ` : ''
               ) + attack.maneuverSource.currentPoints + 'P)',
               action: () => progressExecution( index )
-            }
+            };
           } )
         } ).replace();
 

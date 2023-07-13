@@ -153,6 +153,8 @@ import * as m from '../../../../modules.js';
           return `Fate break regarding the "Poke" spell.`;
         case 'spell-tear':
           return `Fate break regarding the "Tear" spell.`;
+        case 'spell-suppress':
+          return `Fate break regarding the "Suppress" spell.`;
         default:
           return 'Fate break.';
       }
