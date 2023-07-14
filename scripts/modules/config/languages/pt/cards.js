@@ -1170,9 +1170,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O mana empregado por outras sendas não é mais que uma derivação do de Metoth, que está em seu estado bruto.',
                 effects:
-                  'Alvo deve ser dono, que escolhe 1 de suas sendas que não Metoth.\n\n' +
+                  'Alvo deve ser dono, que escolhe 1 senda sua afora Metoth.\n\n' +
                   'Ao ser [usada/sustentada], restaura 1 ponto de mana da senda escolhida por dono.\n\n' +
-                  'Esta magia é desusada tão logo o mana atual da senda escolhida seja igual a seu mana base.'
+                  'O mana gasto por esta magia apenas é subtraído do mana de Metoth. Em adição, esta magia é desusada tão logo o mana atual da senda escolhida por dono seja igual a seu mana base.'
               };
             case 'orchestrate':
               return {
@@ -1269,7 +1269,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
                   'Dono restaura 1 ponto de mana de Metoth por ponto de energia de alvo, que é então findado.\n\n' +
-                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono se torna repreparado e possuído.'
+                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono é repreparado e possuído pelo oponente.'
               };
             case 'scavenge':
               return {

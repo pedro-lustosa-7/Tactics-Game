@@ -346,6 +346,12 @@ import * as m from '../../../../modules.js';
         return 'The committer must have levels in other paths besides Metoth.';
       case 'committer-must-have-paths-with-restorable-mana':
         return 'The committer needs to have non-Metoth paths whose current mana is below the base value.';
+      case 'owner-current-metoth-mana-must-be-less-than-base':
+        return 'The committer\'s current Metoth mana must be less than their base mana.';
+      case 'target-must-be-tulpa-or-spirit':
+        return 'The target must be a tulpa or spirit.';
+      case 'target-energy-must-not-be-greater-than-committer-metoth-mana':
+        return 'Target\'s energy must not be greater than the owner\'s base Metoth mana.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1263,11 +1269,13 @@ import * as m from '../../../../modules.js';
       case 'fate-break-action-possess':
         return `have the "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" action of ${ config.action.committer.content.designation.full } against ${ config.action.target.content.designation.full } prevented`;
       case 'fate-break-spell-poke':
-        return `the effect of the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } against ${ config.spell.target.content.designation.full } negated`;
+        return `have the effect of the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } against ${ config.spell.target.content.designation.full } negated`;
       case 'fate-break-spell-tear':
-        return `the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } withdrawn`;
+        return `have the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } withdrawn`;
       case 'fate-break-spell-suppress':
-        return `the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } ended`;
+        return `have the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } ended`;
+      case 'fate-break-spell-consume':
+        return `not have ${ config.spell.owner.content.designation.full } becoming reprepared and possessed`;
     }
   }
 

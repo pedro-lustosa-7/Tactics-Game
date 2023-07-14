@@ -102,7 +102,7 @@ defineProperties: {
       if( !m.Spell.validateManaCost( this ) ) return false;
 
       // Invalida ação caso acionante não atenda mais aos requisitos definidos pela magia para sua canalização
-      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer ) ) return false;
+      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer, this ) ) return false;
 
       // Invalida ação caso acionante esteja com ao menos 3 marcadores de enfurecido
       if( committer.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) return false;

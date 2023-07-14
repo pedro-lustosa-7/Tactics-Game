@@ -101,6 +101,9 @@ defineProperties: {
 
     // Atualiza estágio de término da condição
     condition.updateStage = function ( expireStage ) {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow;
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.target instanceof m.Being );
@@ -128,7 +131,7 @@ defineProperties: {
       // Para caso exista tanto um estágio de término atual quanto tenha sido passado um novo estágio de término
       else if( this.expireStage && expireStage ) {
         // Identifica se estágio de término atual deve ou não ser sobrescrito pelo novo
-        let isToOverride = this.expireStage.getChild( expireStage.name ) != expireStage && expireStage.checkIfIsAfter( this.expireStage );
+        let isToOverride = this.expireStage.getChild( expireStage.name ) != expireStage && expireStage.checkIfIsAfter( this.expireStage, matchFlow.phase );
 
         // Para caso estágio atual deva ser sobrescrito pelo novo
         if( isToOverride ) {

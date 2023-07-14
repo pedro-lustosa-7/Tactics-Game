@@ -494,7 +494,7 @@ defineProperties: {
     // Caso não haja uma parada de ataque livre com o mesmo nome da passada, re-executa função quando uma nova parada de ataque livre for gerada
     if( m.ActionAttack.freeAttackExecution?.name != freeAttackName )
       return m.events.breakStart.freeAttack.add( m.GameMatch.current, () =>
-        setTimeout( sockets.progressFreeAttackBreak.bind( sockets, config ), 0 ),
+        setTimeout( sockets.progressFreeAttackBreak.bind( sockets, config ) ),
       { once: true } );
 
     // Progride parada de ataque livre
@@ -517,7 +517,7 @@ defineProperties: {
     // Caso ainda não haja uma parada de combate com o nome passado, re-executa função quando uma nova parada de combate for gerada
     if( !combatBreak )
       return m.events.breakStart.combat.add( m.GameMatch.current, () =>
-        setTimeout( sockets.progressCombatBreakBody.bind( sockets, config ), 0 ),
+        setTimeout( sockets.progressCombatBreakBody.bind( sockets, config ) ),
       { once: true } );
 
     // Identificadores pós-validação
@@ -562,7 +562,7 @@ defineProperties: {
     // Caso ainda não haja uma parada de combate com o nome passado, re-executa função quando uma nova parada de combate for gerada
     if( !combatBreak )
       return m.events.breakStart.combat.add( m.GameMatch.current, () =>
-        setTimeout( sockets.progressCombatBreakOvertime.bind( sockets, config ), 0 ),
+        setTimeout( sockets.progressCombatBreakOvertime.bind( sockets, config ) ),
       { once: true } );
 
     // Identificadores pós-validação
@@ -609,7 +609,7 @@ defineProperties: {
     // Caso ainda não haja uma parada de combate com o nome passado, re-executa função quando uma nova parada de combate for gerada
     if( !combatBreak )
       return m.events.breakStart.combat.add( m.GameMatch.current, () =>
-        setTimeout( sockets.cancelCombatBreak.bind( sockets, config ), 0 ),
+        setTimeout( sockets.cancelCombatBreak.bind( sockets, config ) ),
       { once: true } );
 
     // Identificadores pós-validação
@@ -643,7 +643,7 @@ defineProperties: {
     // Caso não haja uma parada de destino com o mesmo nome da passada, re-executa função quando uma nova parada de destino for gerada
     if( m.GameMatch.fateBreakExecution?.name != fateBreakName )
       return m.events.breakStart.fate.add( m.GameMatch.current, () =>
-        setTimeout( sockets.progressFateBreak.bind( sockets, config ), 0 ),
+        setTimeout( sockets.progressFateBreak.bind( sockets, config ) ),
       { once: true } );
 
     // Progride parada de destino

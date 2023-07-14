@@ -1171,9 +1171,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The mana employed by other paths is nothing more than a derivation of that from Metoth, which is in its raw state.',
                 effects:
-                  'Target must be owner, who chooses 1 of their paths other than Metoth.\n\n' +
+                  'Target must be owner, who chooses 1 non-Metoth path of theirs.\n\n' +
                   'When [used/sustained], restores 1 mana point of the path chosen by owner.\n\n' +
-                  'This spell is disused once the current mana of the chosen path equals its base mana.'
+                  'The mana spent by this spell only decreases the mana from Metoth. In addition, this spell is disused once the current mana of the path chosen by owner equals its base mana.'
               };
             case 'orchestrate':
               return {
@@ -1268,9 +1268,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Spiritual energy is convertible into mana, at the cost of the spirit\'s absorption. However, the spirit\'s consciousness lingers for a while, and can exert a certain amount of control over the absorber.',
                 effects:
-                  'Target must be a spirit or tulpa, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
+                  'Target must be a tulpa or spirit, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
                   'Owner restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
-                  'If target is a spirit, then in case you do not spend 1 contestable fate point owner becomes reprepared and possessed.'
+                  'If target is a spirit, in case you then do not spend 1 contestable fate point owner is reprepared and possessed by the opponent.'
               };
             case 'scavenge':
               return {

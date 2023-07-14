@@ -281,19 +281,16 @@ defineProperties: {
       setupMove: {
         // Identificadores
         let ownerParity = token.summoner.deck.owner.parity,
-            flowSegments = matchFlow.period.children.flatMap( block => block.children ),
-            segmentNumber = token.content.stats.attributes.current.initiative,
-            moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ segmentNumber }` ),
-            moveParity = moveSegment.getChild( `${ ownerParity }-parity` ),
-            [ moveSegmentIndex, currentSegmentIndex ] = [ flowSegments.indexOf( moveSegment ), flowSegments.indexOf( matchFlow.segment ) ],
-            [ moveParityIndex, currentParityIndex ] = [ moveSegment.children.indexOf( moveParity ), moveSegment.children.indexOf( matchFlow.parity ) ];
+            tokenSegmentNumber = token.content.stats.attributes.current.initiative,
+            moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ tokenSegmentNumber }` ),
+            moveParity = moveSegment.getChild( `${ ownerParity }-parity` );
 
         // Gera jogada para a ficha, e a adiciona ao palco do fluxo atual
         let move = new m.FlowMove( { parent: moveParity, source: token } ).add();
 
-        // Para caso segmento de preparo da ficha já tenha se passado ou seja o atual
-        if( moveSegmentIndex < currentSegmentIndex || moveSegmentIndex == currentSegmentIndex && moveParityIndex <= currentParityIndex ) {
-          // Abre jogada da ficha
+        // Para caso segmento de preparo da ficha já tenha se passado, ou seja o atual e paridade da ficha já tenha se passado
+        if( !moveParity.checkIfIsAfter( matchFlow.parity, matchFlow.period ) ) {
+          // Abre jogada
           move.isOpen = true;
 
           // Atualiza disponibilidade da ficha
@@ -1190,6 +1187,18 @@ defineProperties: {
     return activeBreaks;
   }
 
+  // Programa iniciação de uma parada de destino
+  GameMatch.programFateBreak = function ( player, config = {} ) {
+    // Caso uma parada de destino já esteja em andamento, torna a executar esta função após seu término
+    if( this.fateBreakExecution ) m.events.breakEnd.fate.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
+
+    // Inicia parada de destino
+    this.fateBreakExecution = this.executeFateBreak( player, config );
+
+    // Executa parada de destino
+    return setTimeout( () => GameMatch.fateBreakExecution.next() );
+  }
+
   // Executa uma parada de destino
   GameMatch.executeFateBreak = function * ( player, config = {} ) {
     // Identificadores pré-validação
@@ -1227,14 +1236,14 @@ defineProperties: {
     // Registra nome da parada de destino
     this.fateBreakExecution.name = name;
 
-    // Caso jogador alvo e seu ente não tenham pontos de destino, encerra função
-    if( !playerFatePoints.current.get() && !playerBeing?.content.stats.fatePoints ) return finishExecution( true );
-
     // Sinaliza início da parada de destino
     m.events.breakStart.fate.emit( this.current, { player: player, opponent: opponent, isContestable: isContestable } );
 
     // Caso parada de destino tenha sido nulificada, encerra função
     if( !this.fateBreakExecution ) return finishExecution( true );
+
+    // Caso jogador alvo e seu ente não tenham pontos de destino, encerra parada de destino
+    if( !playerFatePoints.current.get() && !playerBeing?.content.stats.fatePoints ) return finishExecution( true );
 
     // Define texto padrão introdutório do componente da parada de destino
     fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
@@ -1352,12 +1361,12 @@ defineProperties: {
     }
 
     /// Encerra execução da parada de destino atual
-    function finishExecution( isToSkipEvent = false ) {
+    function finishExecution( isToSkipLog = false ) {
       // Identificadores
       var wasSuccess = isToUseFatePoint.player && !isToUseFatePoint.opponent;
 
-      // Quando uma parada de destino tiver de fato ocorrido, registra seu resultado
-      if( !isToSkipEvent )
+      // Caso registro sobre parada de destino não deva ser omitido, executa-o
+      if( !isToSkipLog )
         GameMatch.current.log.addEntry( {
           eventTarget: GameMatch.fateBreakExecution,
           fateBreakResult: isToUseFatePoint,
@@ -1374,27 +1383,9 @@ defineProperties: {
       // Quando existirem, executa função de sucesso ou fracasso da parada, segundo uso bem-sucedido ou não de seu ponto de destino
       wasSuccess ? successAction?.() : failureAction?.();
 
-      // Quando uma parada de destino tiver de fato ocorrido, sinaliza seu fim
-      if( !isToSkipEvent )
-        m.events.breakEnd.fate.emit( GameMatch.current, {
-          player: player,
-          opponent: opponent,
-          isContestable: isContestable,
-          wasSuccess: wasSuccess
-        } );
+      // Sinaliza fim da parada de destino
+      m.events.breakEnd.fate.emit( GameMatch.current, { player: player, opponent: opponent, isContestable: isContestable, wasSuccess: wasSuccess } );
     }
-  }
-
-  // Programa iniciação de uma parada de destino
-  GameMatch.programFateBreak = function ( player, config = {} ) {
-    // Caso uma parada de destino já esteja em andamento, torna a executar esta função após seu término
-    if( this.fateBreakExecution ) m.events.breakEnd.fate.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
-
-    // Inicia parada de destino
-    this.fateBreakExecution = this.executeFateBreak( player, config );
-
-    // Executa parada de destino
-    return setTimeout( () => GameMatch.fateBreakExecution.next() );
   }
 }
 

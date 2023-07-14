@@ -934,7 +934,25 @@ defineProperties: {
     }
   }
 
-  // Executa eventual ataque livre
+  // Programa iniciação de uma parada de ataque livre
+  ActionAttack.programFreeAttack = function ( committer, config = {} ) {
+    // Para caso já exista um ataque livre em andamento
+    if( this.freeAttackExecution ) {
+      // Caso função de finalização do ataque livre exista, executa-a após intervalo
+      if( config.finishAction ) setTimeout( config.finishAction, 0, false );
+
+      // Encerra função
+      return;
+    }
+
+    // Inicia parada de ataque livre
+    this.freeAttackExecution = this.executeFreeAttack( committer, config );
+
+    // Executa parada de ataque livre
+    return setTimeout( () => ActionAttack.freeAttackExecution.next() );
+  }
+
+  // Executa uma parada de ataque livre
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
     var { name, defender = null, getValidAttacks = () => true, finishAction, confirmModalArguments } = config,
@@ -956,17 +974,28 @@ defineProperties: {
       m.oAssert( !confirmModalArguments[ 1 ] || confirmModalArguments[ 1 ].constructor == Object );
     }
 
+    // Identificadores pós-validação
+    var { controller: attackingPlayer, opponent } = committer.getRelationships(),
+        isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
+        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent;
+
     // Registra nome do ataque livre
     this.freeAttackExecution.name = name;
 
+    // Sinaliza início da parada de ataque livre
+    m.events.breakStart.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, opponent: opponent, committer: committer } );
+
+    // Caso parada de ataque livre tenha sido nulificada, encerra função
+    if( !this.freeAttackExecution ) return finishAttack();
+
     // Não aciona ataque livre caso acionante não esteja ativo
-    if( committer.activity != 'active' ) return finishAttack( false, true );
+    if( committer.activity != 'active' ) return finishAttack();
 
     // Não aciona ataque livre caso acionante esteja ocupado
-    if( committer.readiness.status == 'occupied' ) return finishAttack( false, true );
+    if( committer.readiness.status == 'occupied' ) return finishAttack();
 
     // Não aciona ataque livre caso acionante já esteja cometendo alguma ação
-    if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack( false, true );
+    if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
 
     // Identificadores para validação de manobras
     let committerManeuvers = committer.content.stats.effectivity.maneuvers,
@@ -976,7 +1005,7 @@ defineProperties: {
         } ) );
 
     // Não aciona ataque livre caso acionante não tenha ataques válidos
-    if( !validAttacks.length ) return finishAttack( false, true );
+    if( !validAttacks.length ) return finishAttack();
 
     // Gera ataque livre, e captura ataques lhe habilitados
     let committerAttack = new ActionAttack( {
@@ -988,18 +1017,7 @@ defineProperties: {
     validAttacks = validAttacks.filter( attackObject => enabledAttacks.some( attack => attack == attackObject.maneuver ) );
 
     // Não aciona ataque livre caso acionante não tenha mais ataques válidos
-    if( !validAttacks.length ) return finishAttack( false, true );
-
-    // Identificadores para condução da parada de ataque livre
-    let { controller: attackingPlayer, opponent } = committer.getRelationships(),
-        isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
-        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent;
-
-    // Sinaliza início da parada de ataque livre
-    m.events.breakStart.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, committer: committer } );
-
-    // Caso parada de ataque livre tenha sido nulificada, encerra função
-    if( !this.freeAttackExecution ) return finishAttack( false, true );
+    if( !validAttacks.length ) return finishAttack();
 
     // Para caso usuário seja o a desferir ataque livre
     if( isAttackingPlayer ) {
@@ -1100,7 +1118,7 @@ defineProperties: {
     }
 
     /// Encerra execução da parada de ataque livre atual
-    function finishAttack( wasCommited = false, isToSkipEvent = false ) {
+    function finishAttack( wasCommited = false ) {
       // Nulifica iterador do ataque livre
       ActionAttack.freeAttackExecution = null;
 
@@ -1111,29 +1129,8 @@ defineProperties: {
       finishAction?.( wasCommited );
 
       // Sinaliza fim da parada de ataque livre
-      if( !isToSkipEvent )
-        m.events.breakEnd.freeAttack.emit( m.GameMatch.current, {
-          player: attackingPlayer, committer: committer, wasCommited: wasCommited
-        } );
+      m.events.breakEnd.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, opponent: opponent, committer: committer, wasCommited: wasCommited } );
     }
-  }
-
-  // Programa iniciação de uma parada de ataque livre
-  ActionAttack.programFreeAttack = function ( committer, config = {} ) {
-    // Para caso já exista um ataque livre em andamento
-    if( this.freeAttackExecution ) {
-      // Caso função de finalização do ataque livre exista, executa-a após intervalo
-      if( config.finishAction ) setTimeout( config.finishAction, 0, false );
-
-      // Encerra função
-      return;
-    }
-
-    // Inicia parada de ataque livre
-    this.freeAttackExecution = this.executeFreeAttack( committer, config );
-
-    // Executa parada de ataque livre
-    return setTimeout( () => ActionAttack.freeAttackExecution.next() );
   }
 }
 

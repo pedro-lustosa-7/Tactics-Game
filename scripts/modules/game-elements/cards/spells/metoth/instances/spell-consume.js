@@ -56,6 +56,133 @@ defineProperties: {
 
     /// Custo de fluxo para canalização
     currentFlowCost.toChannel = 1;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Execução atual do efeito da magia
+    effects.currentExecution = null;
+
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( action instanceof m.ActionChannel );
+      }
+
+      // Identificadores
+      var ownerMana = owner.content.stats.combativeness.channeling.mana;
+
+      // Invalida dono caso seu mana atual de Metoth seja igual ou maior que seu mana base
+      if( ownerMana.current.metoth >= ownerMana.base.metoth )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-current-metoth-mana-must-be-less-than-base' ) );
+
+      // Indica que dono é válido
+      return true;
+    }
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+      }
+
+      // Identificadores
+      var channeler = action.committer;
+
+      // Invalida magia caso alvo não seja uma tulpa ou um espírito
+      if( ![ m.Tulpa, m.Spirit ].some( constructor => target instanceof constructor ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-tulpa-or-spirit' ) );
+
+      // Invalida magia caso energia de alvo seja maior que o mana base de Metoth de acionante
+      if( target.content.stats.attributes.current.energy > channeler.content.stats.combativeness.channeling.mana.base.metoth )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-energy-must-not-be-greater-than-committer-metoth-mana' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+        m.oAssert( !this.currentExecution );
+      }
+
+      // Captura e inicia execução da magia
+      ( this.currentExecution = executeEffect() ).next();
+
+      // Função para início da execução da magia
+      function * executeEffect() {
+        // Identificadores
+        var { owner, target } = spell,
+            ownerMana = owner.content.stats.combativeness.channeling.mana,
+            targetEnergy = target.content.stats.attributes.current.energy;
+
+        // Restaura mana de Metoth de dono
+        ownerMana.restore( targetEnergy, 'metoth' );
+
+        // Finda alvo
+        target.inactivate( 'ended' );
+
+        // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
+
+        // Para caso alvo seja um espírito
+        if( target instanceof m.Spirit ) {
+          // Identificadores
+          let { controller: ownerController, opponent: ownerOpponent } = owner.getRelationships();
+
+          // Lança parada de destino sobre possessão de dono
+          m.GameMatch.programFateBreak( ownerController, {
+            name: `spell-consume-fate-break-${ owner.getMatchId() }`,
+            playerBeing: owner,
+            opponentBeing: target,
+            isContestable: true,
+            successAction: () => effects.currentExecution.next( true ),
+            failureAction: () => effects.currentExecution.next( false ),
+            playerModalArguments: [ 'fate-break-spell-consume', { spell: spell } ]
+          } );
+
+          // Aguarda resolução da parada de destino
+          let wasUsedFatePoint = yield;
+
+          // Para caso parada de destino não tenha sido bem-sucedida
+          if( !wasUsedFatePoint ) {
+            // Identificadores
+            let possessedCondition = new m.ConditionPossessed( { controller: ownerOpponent } );
+
+            // Remove eventual condição 'possuído' já existente em dono
+            owner.conditions.find( condition => condition instanceof m.ConditionPossessed )?.drop();
+
+            // Reprepara dono
+            owner.reprepare();
+
+            // Torna dono possuído
+            possessedCondition.apply( owner );
+          }
+        }
+
+        // Nulifica execução atual do efeito da magia
+        effects.currentExecution = null;
+      }
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 60;
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -155,6 +155,8 @@ import * as m from '../../../../modules.js';
           return `Parada de destino relativa à magia "Rasgar".`;
         case 'spell-suppress':
           return `Parada de destino relativa à magia "Suprimir".`;
+        case 'spell-consume':
+          return `Parada de destino relativa à magia "Consumir".`;
         default:
           return 'Parada de destino.';
       }

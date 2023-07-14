@@ -220,14 +220,14 @@ defineProperties: {
     }
 
     /// Indica se estágio está após estágio passado
-    flowUnit.checkIfIsAfter = function ( stage ) {
+    flowUnit.checkIfIsAfter = function ( stage, onset = m.GameMatch.current.flow.round ) {
       // Identificadores
-      var matchStages = FlowUnit.getAllStages(),
+      var matchStages = FlowUnit.getAllStages( [ onset ] ),
           [ firstIndex, secondIndex ] = [ matchStages.indexOf( this ), matchStages.indexOf( stage ) ];
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( stage instanceof FlowUnit );
+        m.oAssert( [ stage, onset ].every( value => value instanceof FlowUnit ) );
         m.oAssert( [ firstIndex, secondIndex ].every( index => index != -1 ) );
       }
 

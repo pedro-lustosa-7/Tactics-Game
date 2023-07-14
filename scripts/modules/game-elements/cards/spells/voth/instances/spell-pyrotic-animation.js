@@ -66,18 +66,21 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Valida dono
-    effects.validateOwner = function ( owner ) {
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( !spell.isInUse );
         m.oAssert( owner instanceof m.Being );
         m.oAssert( owner.content.stats.combativeness?.channeling );
         m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( action instanceof m.ActionChannel );
       }
 
-      // Validação do nível em Powth
-      if( !owner.content.stats.combativeness.channeling.paths.powth.skill )
+      // Identificadores
+      var { channeling } = owner.content.stats.combativeness;
+
+      // Invalida dono caso ele não tenha níveis em Powth
+      if( !channeling.paths.powth.skill )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'must-be-powthe-owner' ) );
 
       // Indica que dono é válido

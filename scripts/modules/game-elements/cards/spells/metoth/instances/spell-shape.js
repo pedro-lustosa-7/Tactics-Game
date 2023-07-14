@@ -120,6 +120,35 @@ defineProperties: {
     /// Execução atual do efeito da magia
     effects.currentExecution = null;
 
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
+      }
+
+      // Identificadores
+      var { channeling } = owner.content.stats.combativeness,
+          allowedPaths = Object.keys( channeling.paths ).filter( path => path != 'metoth' && channeling.paths[ path ].skill );
+
+      // Invalida dono caso ele não tenha níveis em nenhuma senda que não Metoth
+      if( !allowedPaths.length )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-have-paths-other-than-metoth' ) );
+
+      // Ajusta sendas permitidas para que apenas sejam consideradas sendas cujo mana atual esteja abaixo do base
+      allowedPaths = allowedPaths.filter( path => channeling.mana.current[ path ] < channeling.mana.base[ path ] );
+
+      // Invalida dono caso ele esteja sem sendas com mana atual abaixo do base
+      if( !allowedPaths.length )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-have-paths-with-restorable-mana' ) );
+
+      // Indica que dono é válido
+      return true;
+    }
+
     /// Define o alvo da magia
     effects.setChannelingTarget = function ( action ) {
       // Validação
@@ -128,34 +157,9 @@ defineProperties: {
       // Identificadores
       var channeler = action.committer,
           { channeling } = channeler.content.stats.combativeness,
-          allowedPaths = Object.keys( channeling.paths ).filter( path => path != 'metoth' && channeling.paths[ path ].skill );
-
-      // Para caso acionante não tenha níveis em nenhuma senda que não Metoth
-      if( !allowedPaths.length ) {
-        // Emite som de invalidação
-        m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-        // Notifica usuário sobre invalidação da magia
-        m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-have-paths-other-than-metoth' ) );
-
-        // Cancela ação
-        return action.cancel();
-      }
-
-      // Ajusta sendas permitidas para que apenas sejam consideradas sendas cujo mana atual esteja abaixo do base
-      allowedPaths = allowedPaths.filter( path => channeling.mana.current[ path ] < channeling.mana.base[ path ] );
-
-      // Para caso acionante esteja sem sendas com mana atual abaixo do base
-      if( !allowedPaths.length ) {
-        // Emite som de invalidação
-        m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-        // Notifica usuário sobre invalidação da magia
-        m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-have-paths-with-restorable-mana' ) );
-
-        // Cancela ação
-        return action.cancel();
-      }
+          allowedPaths = Object.keys( channeling.paths ).filter(
+            path => path != 'metoth' && channeling.paths[ path ].skill && channeling.mana.current[ path ] < channeling.mana.base[ path ]
+          );
 
       // Para caso haja apenas uma senda a ser escolhida para o efeito
       if( allowedPaths.length == 1 ) {

@@ -330,7 +330,7 @@ defineProperties: {
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável
-      if( target.content.effects.validateOwner && !target.content.effects.validateOwner( this.committer ) ) return false;
+      if( target.content.effects.validateOwner && !target.content.effects.validateOwner( this.committer, this ) ) return false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -372,7 +372,7 @@ defineProperties: {
       if( committer.actions.spentFlowCost > targetSpell.content.stats.current.flowCost.maxChanneling ) return false;
 
       // Invalida ação caso acionante não atenda mais requisitos definidos pela magia para sua canalização
-      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer ) ) return false;
+      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer, this ) ) return false;
 
       // Para magias com alvo
       if( spellTarget ) {

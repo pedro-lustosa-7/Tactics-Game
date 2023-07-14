@@ -183,6 +183,39 @@ defineProperties: {
       return this;
     }
 
+    /// Reprepara ente
+    being.reprepare = function () {
+      // Apenas executa função caso ente esteja ativo, ou caso ele seja um goblin suspenso
+      if( this.activity != 'active' && ( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) ) return false;
+
+      // Apenas executa função caso se esteja no período do combate
+      if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return false;
+
+      // Apenas executa função caso ente já tenha uma ou mais jogadas geradas
+      if( m.GameMatch.current.flow.moves.every( move => move.source != this ) ) return false;
+
+      // Apenas executa função caso ente esteja sem jogadas a serem desenvolvidas
+      if( m.GameMatch.current.flow.moves.some( move => move.source == this && move.development < 1 ) ) return false;
+
+      // Identificadores
+      var beingOwner = this.getRelationships().owner,
+          matchFlow = m.GameMatch.current.flow,
+          segmentParities = matchFlow.segment.children,
+          moveParity = segmentParities.find( parityStage => parityStage.parity == beingOwner.parity );
+
+      // Adiciona nova jogada para o ente
+      let move = new m.FlowMove( { parent: moveParity, source: this } ).add();
+
+      // Para caso paridade em que jogada foi inserida já tenha se passado
+      if( !moveParity.checkIfIsAfter( matchFlow.parity, matchFlow.segment ) ) {
+        // Abre jogada
+        move.isOpen = true;
+
+        // Atualiza disponibilidade do ente
+        this.readiness.update();
+      }
+    }
+
     /// Retorna cópia da carta de ente
     being.copy = function () {
       // Para comandantes

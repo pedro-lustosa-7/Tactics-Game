@@ -155,6 +155,8 @@ import * as m from '../../../../modules.js';
           return `Fate break regarding the "Tear" spell.`;
         case 'spell-suppress':
           return `Fate break regarding the "Suppress" spell.`;
+        case 'spell-consume':
+          return `Fate break regarding the "Consume" spell.`;
         default:
           return 'Fate break.';
       }

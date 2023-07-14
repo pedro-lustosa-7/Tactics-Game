@@ -72,18 +72,21 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Valida dono
-    effects.validateOwner = function ( owner ) {
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( !spell.isInUse );
         m.oAssert( owner instanceof m.Being );
         m.oAssert( owner.content.stats.combativeness?.channeling );
         m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( action instanceof m.ActionChannel );
       }
 
-      // Validação da polaridade
-      if( owner.content.stats.combativeness.channeling.paths[ spell.content.typeset.path ].polarity != 'negative' )
+      // Identificadores
+      var { channeling } = owner.content.stats.combativeness;
+
+      // Invalida dono caso sua polaridade em Voth não seja negativa
+      if( channeling.paths[ spell.content.typeset.path ].polarity != 'negative' )
         return m.noticeBar.show( m.languages.notices.getInvalidationText(
           'spell-wrong-voth-polarity-owner', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
         ) );

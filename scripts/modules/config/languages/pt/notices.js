@@ -346,6 +346,12 @@ import * as m from '../../../../modules.js';
         return 'O acionante precisa ter níveis em outras sendas além de Metoth.';
       case 'committer-must-have-paths-with-restorable-mana':
         return 'O acionante precisa ter sendas que não Metoth cujo mana atual esteja abaixo do base.';
+      case 'owner-current-metoth-mana-must-be-less-than-base':
+        return 'O mana atual de Metoth de acionante deve ser menor que seu mana base.';
+      case 'target-must-be-tulpa-or-spirit':
+        return 'O alvo deve ser uma tulpa ou um espírito.';
+      case 'target-energy-must-not-be-greater-than-committer-metoth-mana':
+        return 'A energia de alvo não deve ser maior que o mana base de Metoth de dono.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1268,6 +1274,8 @@ import * as m from '../../../../modules.js';
         return `a magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } seja afastada`;
       case 'fate-break-spell-suppress':
         return `a magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } seja findada`;
+      case 'fate-break-spell-consume':
+        return `${ config.spell.owner.content.designation.full } não seja repreparado e possuído`;
     }
   }
 

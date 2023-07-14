@@ -133,7 +133,7 @@ defineProperties: {
         // Para caso exista um estágio de término atual
         if( newExpireStage ) {
           // Encerra bloco caso estágio de término atual de incendiado não seja posterior ao atual da condição de indefeso
-          if( incapacitatedStage.getChild( newExpireStage.name ) == newExpireStage || !newExpireStage.checkIfIsAfter( incapacitatedStage ) )
+          if( incapacitatedStage.getChild( newExpireStage.name ) == newExpireStage || !newExpireStage.checkIfIsAfter( incapacitatedStage, matchFlow.phase ) )
             break updateIncapacitatedStage;
         }
 
