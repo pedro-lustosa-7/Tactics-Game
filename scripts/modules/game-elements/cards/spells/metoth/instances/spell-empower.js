@@ -27,6 +27,12 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-empower';
 
+    /// Indica que magia é um modificador de outras magias
+    spell.isSpellModifier = true;
+
+    /// Valor a ser multiplicado pelo custo de mana da magia modificada, a fim de se determinar custo de mana da magia modificadora
+    spell.modifierMultiplier = .5;
+
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 
@@ -59,6 +65,117 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Execução atual do efeito da magia
+    effects.currentExecution = null;
+
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( action instanceof m.ActionChannel );
+      }
+
+      // Identificadores
+      var { spellModifiers } = action,
+          ownerGarments = Object.values( owner.garments ?? {} );
+
+      // Invalida dono caso uma magia de mesmo nome já esteja no arranjo de magias modificadoras da ação
+      if( spellModifiers.some( spellModifier => spellModifier.name == spell.name ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-modifier-must-be-distinct' ) );
+
+      // Invalida dono caso ele esteja vinculado ao traje 'Manto dos Arcanistas'
+      if( ownerGarments.length == 1 && ownerGarments[ 0 ].source instanceof m.GarmentRobeOfTheMagi )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-with-robe-of-the-magi' ) );
+
+      // Indica que dono é válido
+      return true;
+    }
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.spellModifiers.includes( spell ) );
+      }
+
+      // Identificadores
+      var targetStats = target.content.stats.current,
+          spellModifierIndex = action.spellModifiers.indexOf( spell ),
+          validationResult;
+
+      // Caso alvo seja outra magia modificadora, valida-o em função da validade de sua canalização por acionante
+      if( target.isSpellModifier ) return action.validateSpell( target );
+
+      // Invalida magia caso alvo não tenha custo de mana para canalização
+      if( !targetStats.manaCost.toChannel.min )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-channeling-mana-cost' ) );
+
+      // Para caso magia modificadora não seja a primeira escolhida na cadeia de magias
+      if( spellModifierIndex ) {
+        // Captura resultado da magia modificadora anterior a esta
+        validationResult = action.spellModifiers[ spellModifierIndex - 1 ].content.effects.validateTarget( target, action );
+      }
+
+      // Do contrário
+      else {
+        // Aplica à magia alvo todos os ajustes devidos de modificadores
+        action.spellModifiers.forEach( spellModifier => spellModifier.content.effects.applyModifier?.( target ) );
+
+        // Verifica se alvo é canalizável por acionante, e captura resultado da validação
+        validationResult = action.validateSpell( target );
+
+        // Desfaz da magia alvo todos os ajustes devidos de modificadores
+        action.spellModifiers.forEach( spellModifier => spellModifier.content.effects.dropModifier?.( target ) );
+      }
+
+      // Retorna resultado da validação de canalização de alvo
+      return validationResult;
+    }
+
+    /// Aplica modificação relacionada à magia
+    effects.applyModifier = function ( target ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof m.Spell );
+        m.oAssert( !target.isSpellModifier );
+      }
+
+      // Aplica alteração à magia alvo
+      target.isToEmpower = true;
+
+      // Retorna alvo
+      return target;
+    }
+
+    /// Desfaz modificação relacionada à magia
+    effects.dropModifier = function ( target ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof m.Spell );
+        m.oAssert( !target.isSpellModifier );
+      }
+
+      // Desfaz alteração assumidamente aplicada à magia alvo
+      target.isToEmpower = false;
+
+      // Retorna alvo
+      return target;
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 60;
   }
 
   // Ordem inicial das variações desta carta na grade

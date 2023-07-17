@@ -214,6 +214,9 @@ defineProperties: {
         // Atualiza disponibilidade do ente
         this.readiness.update();
       }
+
+      // Retorna ente
+      return this;
     }
 
     /// Retorna cópia da carta de ente
@@ -839,12 +842,15 @@ defineProperties: {
 
     // Itera por entes da partida
     for( let being of matchBeings ) {
+      // Identificadores
+      let beingMoves = m.GameMatch.current.flow.moves.filter( move => move.source == being );
+
       // Desprepara ente
       being.readiness.change( 'unprepared' );
 
       // Para criaturas, define adiantamento do ente para o próximo combate
       if( !being.content.stats.command )
-        being.readiness.isForwarded = m.GameMatch.current.flow.moves.some( move => move.source == being && move.development == 0 );
+        being.readiness.isForwarded = Boolean( beingMoves.length ) && beingMoves.every( move => !move.development );
     }
   }
 

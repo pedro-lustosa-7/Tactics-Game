@@ -1269,8 +1269,8 @@ import * as m from '../../../../modules.js';
                   'Spiritual energy is convertible into mana, at the cost of the spirit\'s absorption. However, the spirit\'s consciousness lingers for a while, and can exert a certain amount of control over the absorber.',
                 effects:
                   'Target must be a tulpa or spirit, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
-                  'Owner restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
-                  'If target is a spirit, in case you then do not spend 1 contestable fate point owner is reprepared and possessed by the opponent.'
+                  'Owner is reprepared and restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
+                  'If target is a spirit, in case you then do not spend 1 contestable fate point owner becomes possessed by the opponent.'
               };
             case 'scavenge':
               return {
@@ -1288,9 +1288,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Channelers who have mastered the channeling process are able to use their mana to quicken their spells\' channeling.',
                 effects:
-                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost; with channeling flow cost.\n\n' +
+                  'Target must be a spell of yours channelable by owner, with mana cost, and with channeling flow cost.\n\n' +
                   'Starts a channeling of target in which its flow cost is reduced by 1.\n\n' +
-                  'This spell\'s mana cost is: equal to half that for channeling target; spent at the same time as target\'s mana cost.'
+                  'This spell\'s mana cost is: equal to half of that for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'extend':
               return {
@@ -1298,9 +1298,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Channelers who have mastered the channeling process are able to use their mana to extend their spells\' range.',
                 effects:
-                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost; with a range between R1 and R4.\n\n' +
+                  'Target must be a spell of yours channelable by owner, with mana cost, and with between R1 and R4 range.\n\n' +
                   'Starts a channeling of target in which its range increases by 1.\n\n' +
-                  'This spell\'s mana cost is: equal to half that for channeling target; spent at the same time as target\'s mana cost.'
+                  'This spell\'s mana cost is: equal to half of that for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'empower':
               return {
@@ -1308,9 +1308,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Channelers who have mastered the channeling process are able to channel potent spells using less mana than usual.',
                 effects:
-                  'Target must be a spell: of yours suspended or of owner; in disuse; with mana cost.\n\n' +
+                  'Target must be a spell of yours channelable by owner, and with mana cost.\n\n' +
                   'Starts a channeling of target in which its potency, once set, is doubled, as well as its persistence cost, if any.\n\n' +
-                  'This spell\'s mana cost is: equal to half that for channeling target; spent at the same time as target\'s mana cost.'
+                  'This spell\'s mana cost is: equal to half of that for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'reflect':
               return {

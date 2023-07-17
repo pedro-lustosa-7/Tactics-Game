@@ -41,10 +41,16 @@ defineProperties: {
     action.targetStages = [ m.AllocationStep, m.CombatPeriod ];
 
     /// Componentes a serem animados pela ação
-    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target' ];
+    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target', 'spellModifiers' ];
+
+    /// Magias modificadoras da magia final canalizada pela ação
+    action.spellModifiers = [];
 
     /// Mana a ser atribuído para a canalização da magia
     action.manaToAssign = 0;
+
+    /// Mana a ser atribuído para a canalização dos modificadores da magia
+    action.modifierManaToAssign = 0;
 
     /// Converte ação em um objeto literal
     action.toObject = function () {
@@ -57,7 +63,9 @@ defineProperties: {
         committer: this.committer.getMatchId(),
         target: this.target.getMatchId(),
         spellTarget: this.target.target?.getMatchId() ?? null,
-        manaToAssign: this.manaToAssign
+        spellModifiers: this.spellModifiers.map( spellModifier => spellModifier.getMatchId() ),
+        manaToAssign: this.manaToAssign,
+        modifierManaToAssign: this.modifierManaToAssign
       };
 
       // Caso magia alvo da ação tenha dados próprios a serem passados, passa-os
@@ -70,19 +78,32 @@ defineProperties: {
     /// Prepara ação propagada para ser executada
     action.prepareExecution = function ( actionObject = {} ) {
       // Identificadores pré-validação
-      var { spellTarget, manaToAssign } = actionObject;
+      var { spellTarget: spellTargetId, spellModifiers } = actionObject;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( !spellTarget || typeof spellTarget == 'string' );
-        m.oAssert( Number.isInteger( manaToAssign ) && manaToAssign >= 0 );
+        m.oAssert( !spellTargetId || typeof spellTargetId == 'string' );
+        m.oAssert( Array.isArray( spellModifiers ) && spellModifiers.every( spellModifierId => spellModifierId && typeof spellModifierId == 'string' ) );
+        m.oAssert( [ 'manaToAssign', 'modifierManaToAssign' ].every( key => Number.isInteger( actionObject[ key ] ) && actionObject[ key ] >= 0 ) );
       }
 
       // Quando existente, atribui à ação o alvo de sua magia
-      if( spellTarget ) this.target.target = m.data.getFromMatchId( spellTarget );
+      if( spellTargetId ) this.target.target = m.data.getFromMatchId( spellTargetId );
 
       // Atribui à ação mana a ser gasto via ela
-      this.manaToAssign = manaToAssign;
+      for( let key of [ 'manaToAssign', 'modifierManaToAssign' ] ) this[ key ] = actionObject[ key ];
+
+      // Para caso haja modificadores da magia
+      for( let spellModifierId of spellModifiers ) {
+        // Identificadores
+        let spellModifier = m.Card.getFromMatchId( spellModifierId );
+
+        // Adiciona magia modificadora ao arranjo de magias modificadoras da ação
+        this.spellModifiers.push( spellModifier );
+
+        // Quando aplicável, aplica modificação da magia modificadora
+        spellModifier.content.effects.applyModifier?.( this.target );
+      }
 
       // Caso magia alvo da ação tenha dados próprios a serem registrados, registra-os
       this.target.prepareActionExecution?.( action, actionObject );
@@ -104,7 +125,22 @@ defineProperties: {
         // Não executa bloco caso alvo da magia já tenha sido definido
         if( targetSpell.target ) break setSpellTarget;
 
-        // Não executa bloco caso magia não tenha um alvo
+        // Não executa bloco caso magia mirada pela ação não tenha um alvo
+        if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
+
+        // Para enquanto alvo da ação for uma magia modificadora
+        while( targetSpell.isSpellModifier ) {
+          // Adiciona alvo da ação ao arranjo de magias modificadoras da ação
+          this.spellModifiers.push( targetSpell );
+
+          // Redefine magia alvo da ação, enquanto o alvo da magia modificadora
+          targetSpell = this.target = yield this.selectTarget( 'choose-target-for-spell-chain' );
+        }
+
+        // Aplica eventuais modificadores de magia ao alvo da ação
+        this.spellModifiers.forEach( spellModifier => spellModifier.content.effects.applyModifier?.( targetSpell ) );
+
+        // Encerra bloco caso magia mirada pela ação não tenha um alvo
         if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
 
         // Caso magia tenha função própria para definir alvo, executa essa função e aguarda sua resolução
@@ -132,68 +168,56 @@ defineProperties: {
         // Não executa bloco caso magia não tenha custo de mana para canalização
         if( !targetSpell.content.stats.current.manaCost.toChannel.min ) break setManaCost;
 
-        // Identificadores
-        let modal;
-
         // Caso magia tenha função própria para definir custo de mana, executa essa função e aguarda sua resolução
         if( targetSpell.content.effects.setManaToChannel ) this.manaToAssign = yield setTimeout( () => targetSpell.content.effects.setManaToChannel( action ) )
 
         // Do contrário, executa definição padrão do mana
         else {
           // Identificadores
-          let spellPath = targetSpell.content.typeset.path,
-              manaCost = targetSpell.content.stats.current.manaCost.toChannel,
-              channelerMana = committer.content.stats.combativeness.channeling.mana,
-              adjustedMana = {
-                min: targetSpell.applyPolarityBurden( manaCost.min, committer ),
-                max: targetSpell.applyPolarityBurden( manaCost.max, committer )
+          let assignableMana = {
+                min: this.getMinAssignableMana(), max: this.getMaxAssignableMana()
               };
 
           // Define custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
-          [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
-            this.manaToAssign = manaCost.min :
-            yield modal = new m.PromptModal( {
+          assignableMana.min == assignableMana.max ?
+            this.manaToAssign = assignableMana.min :
+            yield new m.PromptModal( {
               name: 'mana-cost-modal',
-              text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
-              inputConfig: configManaCostModal.bind( this ),
-              action: assignMana.bind( this ),
-              isToKeepAfterAction: true
+              text: m.languages.notices.getModalText( 'assign-mana-cost', {
+                polarityBurden: assignableMana.max != targetSpell.applyPolarityBurden( assignableMana.max, committer )
+              } ),
+              inputConfig: configManaCostModal.bind( this, assignableMana ),
+              action: assignMana.bind( this )
             } ).insert();
-
-          // Remove modal para definição do mana, quando existente
-          modal?.remove();
         }
 
-        // Caso alvo da magia seja um anão e ela tenha sido invalidada por característica 'antimagicEssence', cancela ação
-        if( targetSpell.target instanceof m.Dwarf && !m.Dwarf.validatePotency( targetSpell, targetSpell.gaugePotency( this.manaToAssign, committer ) ) )
-          return this.cancel();
-
-        // Captura mana a ser atribuído após aplicação do ônus de polaridade
+        // Captura mana a ser gasto após aplicação do ônus de polaridade
         let manaToSpend = targetSpell.applyPolarityBurden( this.manaToAssign, committer );
 
-        // Para caso mana a ser atribuído seja modificável pelo ônus de polaridade
-        if( this.manaToAssign != manaToSpend ) {
-          // Gera modal explicitando valor final do mana a ser gasto, e confirmando se jogador deseja prosseguir ação
-          modal = new m.ConfirmationModal( {
+        // Caso mana a ser atribuído seja modificável pelo ônus de polaridade, gera modal explicitando valor final do mana a ser gasto, e confirmando operação
+        if( this.manaToAssign != manaToSpend )
+          yield new m.ConfirmationModal( {
             text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
-            acceptAction: () => action.currentExecution.next( true ),
-            declineAction: () => action.currentExecution.next( false ),
-            isToKeepAfterAction: true
+            acceptAction: () => action.currentExecution.next(),
+            declineAction: () => action.cancel()
           } ).insert();
 
-          // Captura decisão do jogador
-          let isToProgressAction = yield;
+        // Captura mana a ser gasto por modificadores da magia
+        this.modifierManaToAssign = this.getModifierMana();
 
-          // Remove modal para confirmar prosseguimento da ação
-          modal.remove();
-
-          // Caso jogador não deseje prosseguir ação, cancela-a
-          if( !isToProgressAction ) return this.cancel();
-        }
+        // Caso haja mana a ser gasto por modificadores, gera modal indicando seu valor, e confirmando operação
+        if( this.modifierManaToAssign )
+          yield new m.ConfirmationModal( {
+            text: m.languages.notices.getModalText( 'confirm-mana-cost-with-spell-modifiers', {
+              manaPoints: this.modifierManaToAssign, spellModifiers: this.spellModifiers
+            } ),
+            acceptAction: () => action.currentExecution.next(),
+            declineAction: () => action.cancel()
+          } ).insert();
       }
 
-      // Ativa magia, caso ela ainda não o tenha sido
-      if( targetSpell.activity != 'active' ) targetSpell.activate( committer );
+      // Ativa magias que ainda não estiverem ativas
+      [ targetSpell ].concat( this.spellModifiers ).forEach( spell => spell.activate( committer ) );
 
       // Aciona ação
       return this.commit();
@@ -221,56 +245,52 @@ defineProperties: {
       }
 
       /// Configura custo de mana
-      function configManaCostModal( targetModal, targetInput ) {
+      function configManaCostModal( assignableMana, targetModal, targetInput ) {
         // Identificadores
         var { htmlInput } = targetInput,
-            { path: spellPath, duration: spellDuration } = this.target.content.typeset,
-            { manaCost } = this.target.content.stats.current,
-            channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ spellPath ],
-            adjustedMaxMana = Math.min( channelerMana, manaCost.toChannel.max );
+            isPersistentSpell = this.target.content.typeset.duration == 'persistent',
+            { manaCost } = this.target.content.stats.current;
 
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( targetModal instanceof m.PromptModal );
           m.oAssert( targetInput instanceof PIXI.TextInput );
           m.oAssert( targetInput.name == 'mana-cost-modal-input' );
-          m.oAssert( spellDuration != 'persistent' || manaCost.toPersist );
+          m.oAssert( !isPersistentSpell || manaCost.toPersist );
         }
-
-        // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
-        while( channelerMana < this.target.applyPolarityBurden( adjustedMaxMana, this.committer ) ) adjustedMaxMana--;
-
-        // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
-        if( spellDuration == 'persistent' )
-          while( adjustedMaxMana % manaCost.toPersist ) adjustedMaxMana--;
 
         // Configura propriedades do campo de inserção
 
         /// Texto de aviso
         targetInput.placeholder = m.languages.notices.getModalText( 'assign-mana-cost-placeholder', {
-          isPersistent: spellDuration == 'persistent',
-          minMana: spellDuration == 'persistent' ? manaCost.toPersist : manaCost.toChannel.min,
-          maxMana: adjustedMaxMana
+          isPersistent: isPersistentSpell,
+          minMana: assignableMana.min,
+          maxMana: assignableMana.max
         } );
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 2;
 
-        // Evento para limitar caracteres usáveis para dígitos
+        // Eventos
+
+        /// Para limitar caracteres usáveis para dígitos
         targetInput.addListener( 'input', () => htmlInput.value = htmlInput.value.replace( /\D/g, '' ) );
 
-        // Evento para definir validade do campo de inserção
+        /// Para definir validade do campo de inserção
         targetInput.addListener( 'input', () => targetInput.isValid =
-          htmlInput.value >= manaCost.toChannel.min && htmlInput.value <= adjustedMaxMana &&
-          ( spellDuration != 'persistent' || htmlInput.value % manaCost.toPersist == 0 )
+          htmlInput.value >= assignableMana.min && htmlInput.value <= assignableMana.max &&
+          ( !isPersistentSpell || htmlInput.value % manaCost.toPersist == 0 )
         );
       }
     }
 
     /// Valida alvos da ação
     action.validateTarget = function ( target ) {
-      // Delega validação em função do alvo a ser definido
-      return !this.target ? this.validateSpell( target ) : this.validateSpellTarget( target );
+      // Delega validação em função do alvo a ser definido, e captura resultado da validação
+      var validationResult = !this.target ? this.validateSpell( target ) : this.validateSpellTarget( target );
+
+      // Se alvo foi validado com sucesso, prossegue com execução da ação
+      return validationResult ? this.currentExecution.next( target ) : false;
     }
 
     /// Valida magia da ação
@@ -332,14 +352,14 @@ defineProperties: {
       // Validação do dono da magia segundo seu efeito, se aplicável
       if( target.content.effects.validateOwner && !target.content.effects.validateOwner( this.committer, this ) ) return false;
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Valida alvo da magia
     action.validateSpellTarget = function ( target ) {
-      // Prossegue com execução da ação em função do resultado da validação do alvo da magia
-      return m.Spell.validateTarget( this, target ) ? this.currentExecution.next( target ) : false;
+      // Indica se alvo é válido ou não tendo como referência resultado da função de validação do alvo
+      return m.Spell.validateTarget( this, target ) ? true : false;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
@@ -365,8 +385,20 @@ defineProperties: {
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
       if( committer.slot.getController() != committerOwner ) return false;
 
-      // Invalida ação caso acionante não possa mais pagar custo de mana atribuído para a canalização da magia
-      if( !m.Spell.validateManaCost( this ) ) return false;
+      // Para magias com mana a ser gasto
+      if( this.manaToAssign ) {
+        // Força para ativada configuração 'isQuiet'
+        m.app.isQuiet = true;
+
+        // Captura resultado da validação do custo de mana
+        let validationResult = m.Spell.validateManaCost( this );
+
+        // Restaura configuração 'isQuiet' para seu valor original
+        m.app.isQuiet = formerIsQuiet;
+
+        // Invalida ação caso acionante não possa pagar custo de mana atribuído para a canalização da magia
+        if( !validationResult ) return false;
+      }
 
       // Invalida ação caso custo de fluxo gasto esteja acima do máximo para canalização
       if( committer.actions.spentFlowCost > targetSpell.content.stats.current.flowCost.maxChanneling ) return false;
@@ -380,13 +412,13 @@ defineProperties: {
         m.app.isQuiet = true;
 
         // Captura resultado da validação do alvo da magia
-        let isValidSpellTarget = m.Spell.validateTarget( this );
+        let validationResult = m.Spell.validateTarget( this );
 
         // Restaura configuração 'isQuiet' para seu valor original
         m.app.isQuiet = formerIsQuiet;
 
         // Invalida ação caso alvo de sua magia não seja mais válido
-        if( !isValidSpellTarget ) return false;
+        if( !validationResult ) return false;
       }
 
       // Indica que ação foi revalidada com sucesso
@@ -408,7 +440,19 @@ defineProperties: {
       var { eventType, actionTarget: spell } = eventData;
 
       // Zera estatísticas da ação sobre custo de fluxo e mana a ser atribuído
-      for( let key of [ 'flowCost', 'manaToAssign' ] ) this[ key ] = 0;
+      for( let key of [ 'flowCost', 'manaToAssign', 'modifierManaToAssign' ] ) this[ key ] = 0;
+
+      // Itera por arranjo de magias modificadoras
+      while( this.spellModifiers.length ) {
+        // Identificadores
+        let spellModifier = this.spellModifiers[ 0 ];
+
+        // Quando aplicável, desfaz alteração do modificador
+        if( spell && !spell.isSpellModifier ) spellModifier.content.effects.dropModifier?.( spell );
+
+        // Remove modificador alvo
+        this.spellModifiers.shift();
+      }
 
       // Encerra função caso ação tenha sido concluída
       if( eventType == 'finish' ) return;
@@ -421,6 +465,91 @@ defineProperties: {
 
       // Caso dono da magia alvo da ação seja um gnomo, suspende magia, segundo característica 'sharedMagic'
       if( spell.owner instanceof m.Gnome ) spell.inactivate( 'suspended' );
+    }
+
+    /// Retorna quantidade mínima de mana permitido para ser atribuído à ação
+    action.getMinAssignableMana = function ( target = this.target ) {
+      // Não executa função caso acionante da ação ainda não tenha sido definido
+      if( !this.committer ) return 0;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof m.Spell );
+        m.oAssert( !this.target || target == this.target || this.target.isSpellModifier );
+      }
+
+      // Identificadores
+      var spellTarget = target.target,
+          assignableMana = target.content.stats.current.manaCost.toChannel.min,
+          formerIsQuiet = m.app.isQuiet;
+
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
+
+      // Caso alvo da magia seja um anão, incrementa quantidade mínima até que ela valide característica 'antimagicEssence'
+      if( spellTarget instanceof m.Dwarf )
+        while( !m.Dwarf.validatePotency( this, assignableMana ) ) assignableMana++;
+
+      // Caso magia seja uma persistente, ajusta mana mínimo para que seja um múltiplo do custo de persistência
+      if( target.content.typeset.duration == 'persistent' )
+        while( assignableMana % target.content.stats.current.manaCost.toPersist ) assignableMana++;
+
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
+      // Retorna quantidade mínima de mana atribuível
+      return assignableMana;
+    }
+
+    /// Retorna quantidade máxima de mana permitido para ser atribuído à ação
+    action.getMaxAssignableMana = function ( target = this.target ) {
+      // Não executa função caso acionante da ação ainda não tenha sido definido
+      if( !this.committer ) return 0;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof m.Spell );
+        m.oAssert( !this.target || target == this.target || this.target.isSpellModifier );
+      }
+
+      // Identificadores
+      var { committer: channeler, spellModifiers } = this,
+          targetPath = target.content.typeset.path,
+          channelerMana = channeler.content.stats.combativeness.channeling.mana,
+          pathMana = channelerMana.current[ targetPath ],
+          metothMana = channelerMana.current.metoth,
+          totalMana = channelerMana.current.total,
+          spellMaxMana = target.content.stats.current.manaCost.toChannel.max,
+          assignableMana = Math.min( pathMana, spellMaxMana );
+
+      // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
+      while( pathMana < target.applyPolarityBurden( assignableMana, channeler ) ) assignableMana--;
+
+      // Define mana a ser gasto por modificadores da magia
+      let modifierMana = this.getModifierMana( assignableMana );
+
+      // Ajusta mana máximo para canalização e mana de modificadores da magia enquanto forem maiores que o mana total ou de Metoth do canalizador
+      while( metothMana < modifierMana || totalMana < assignableMana + modifierMana || targetPath == 'metoth' && metothMana < assignableMana + modifierMana )
+        modifierMana = this.getModifierMana( --assignableMana );
+
+      // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
+      if( target.content.typeset.duration == 'persistent' )
+        while( assignableMana % target.content.stats.current.manaCost.toPersist ) assignableMana--;
+
+      // Retorna quantidade máxima de mana atribuível
+      return assignableMana;
+    }
+
+    /// Retorna mana a ser gasto por modificadores da magia, tomando como referência quantidade de mana passada ou atribuída para a magia principal
+    action.getModifierMana = function ( manaToAssign = this.manaToAssign ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !this.manaToAssign || manaToAssign == this.manaToAssign );
+
+      // Identificadores
+      var { spellModifiers } = this;
+
+      // Retorna mana a ser gasto por modificadores da magia
+      return Math.round( manaToAssign * spellModifiers.reduce( ( accumulator, current ) => accumulator += current.modifierMultiplier ?? 0, 0 ) );
     }
 
     // Atribuição de propriedades de 'commitment'

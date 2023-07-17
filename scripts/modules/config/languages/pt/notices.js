@@ -80,6 +80,24 @@ import * as m from '../../../../modules.js';
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
         return `Serão gastos ${ config.manaPoints } pontos de mana incluindo o ônus de polaridade. Desejas proceder?`;
+      case 'confirm-mana-cost-with-spell-modifiers': {
+        // Identificadores
+        let { manaPoints, spellModifiers } = config,
+            modalText = '';
+
+        // Adiciona ao texto da modal pontos de mana que serão gastos
+        modalText += manaPoints == 1 ? `${ manaPoints } ponto de mana de Metoth será gasto ` : `${ manaPoints } pontos de mana de Metoth serão gastos `;
+
+        // Adiciona ao texto da modal origem do uso dos pontos de mana
+        modalText += spellModifiers.length == 1 ?
+          `pela magia "${ spellModifiers[ 0 ].content.designation.title }".` : `ao todo pelas magias modificando a magia principal.`;
+
+        // Adiciona ao texto solicitação de confirmação
+        modalText += ' Desejas proceder?';
+
+        // Retorna texto
+        return modalText;
+      }
       case 'assign-mana-to-absorb':
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
@@ -275,7 +293,10 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser de uma senda na que o acionante tenha ao menos 1 nível.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
-        let noticeText = 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo';
+        let noticeText = 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo ';
+
+        // Adiciona identificação da magia alvo
+        noticeText += config.isWithModifier ? 'da magia final da cadeia' : 'do alvo';
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
         if( config.polarityBurden ) noticeText += ', incluindo o ônus de polaridade';
@@ -286,8 +307,14 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
+      case 'target-modifier-mana-cost-must-be-paid':
+        return 'O acionante deve ter mana de Metoth suficiente para pagar ao menos o custo mínimo requerido pelas magias modificadoras.';
+      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana':
+        return 'O acionante deve ter mana de Metoth suficiente para pagar o custo da magia final da cadeia somado ao custo das magias modificadoras.';
+      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana':
+        return 'O acionante deve ter mana total suficiente para pagar o custo da magia final da cadeia somado ao custo das magias modificadoras.';
       case 'target-invalid-by-antimagic-essence':
-        return `Sendo o alvo da magia um anão, sua potência prevista não deve ser menor que ${ config.minPotency }.`;
+        return `Sendo o alvo da magia um anão, a potência prevista da magia deve poder ser ao menos ${ config.minPotency }.`;
       case 'spell-over-max-channeling-flow-cost':
         return 'O custo de fluxo de canalização atual da magia não deve ultrapassar 5.';
       case 'spell-invalid-range':
@@ -339,9 +366,9 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-channeling-spell-with-assigned-mana':
         return 'A magia sendo canalizada por alvo deve ter mana lhe atribuído.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target':
-        return 'A potência prevista desta magia não deve ser menor que a de alvo.';
+        return 'O acionante não tem mana suficiente para que a potência desta magia não seja menor que a de alvo.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target-spell':
-        return 'A potência prevista desta magia não deve ser menor que a prevista da magia de alvo.';
+        return 'O acionante não tem mana suficiente para que a potência desta magia não seja menor que a prevista da magia de alvo.';
       case 'committer-must-have-paths-other-than-metoth':
         return 'O acionante precisa ter níveis em outras sendas além de Metoth.';
       case 'committer-must-have-paths-with-restorable-mana':
@@ -352,6 +379,16 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma tulpa ou um espírito.';
       case 'target-energy-must-not-be-greater-than-committer-metoth-mana':
         return 'A energia de alvo não deve ser maior que o mana base de Metoth de dono.';
+      case 'spell-modifier-must-be-distinct':
+        return 'A magia escolhida não pode ser uma já escolhida nesta cadeia de magias.';
+      case 'owner-must-not-be-with-robe-of-the-magi':
+        return 'Dono não deve estar com o efeito de "Manto dos Arcanistas" ativo.';
+      case 'target-must-have-channeling-mana-cost':
+        return 'O alvo deve ter custo de mana para canalização.';
+      case 'target-must-have-channeling-flow-cost':
+        return 'O alvo deve ter custo de fluxo para canalização.';
+      case 'target-must-have-r1-to-r4-range':
+        return 'O alcance de alvo deve ser entre R1 e R4.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -391,6 +428,8 @@ import * as m from '../../../../modules.js';
         return 'Escolhe a magia alvo, com um duplo clique.';
       case 'choose-target-for-spell':
         return 'Escolhe o alvo da magia, com um duplo clique e, para casas, pressionando "Ctrl".';
+      case 'choose-target-for-spell-chain':
+        return 'Escolhe a próxima magia da cadeia de magias.';
       case 'choose-target-item-or-committer':
         return 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.';
       case 'choose-new-owner':
@@ -581,7 +620,7 @@ import * as m from '../../../../modules.js';
       case 'action-channel': {
         // Identificadores
         let matchFlow = m.GameMatch.current.flow,
-            { committer, target: spell, manaToAssign } = action,
+            { committer, target: spell, manaToAssign, modifierManaToAssign, spellModifiers } = action,
             { target: spellTarget } = spell,
             committerName = committer.content.designation.full,
             spellName = spell.content.designation.full,
@@ -591,8 +630,7 @@ import * as m from '../../../../modules.js';
               spellTarget instanceof m.Item ? ` em ${ spellTarget.content.designation.title }` :
               spellTarget instanceof m.Card ? ` em ${ spellTarget.content.designation.full }` :
               spellTarget instanceof m.CardSlot ? ` em ${ spellTarget.name }` : '',
-            manaToAssignSnippet = isFull && manaToAssign ?
-              `, via ${ manaToAssign } ponto${ manaToAssign == 1 ? '' : 's' } de mana atribuído${ manaToAssign == 1 ? '' : 's' }` : '';
+            endSnippet = '';
 
         // Para caso registro seja o completo
         if( isFull ) {
@@ -615,8 +653,56 @@ import * as m from '../../../../modules.js';
           }
         }
 
+        // Formula trecho final
+        setEndSnippet: {
+          // Apenas executa bloco caso registro seja o completo
+          if( !isFull ) break setEndSnippet;
+
+          // Identificadores
+          let manaToAssignSnippet = !manaToAssign ?
+                '' : `via ${ manaToAssign } ponto${ manaToAssign == 1 ? '' : 's' } de mana atribuído${ manaToAssign == 1 ? '' : 's' }`,
+              spellModifiersSnippet = !spellModifiers.length ?
+                '' : `também gastando ${ modifierManaToAssign } ponto${ modifierManaToAssign == 1 ? '' : 's' } de mana`;
+
+          // Apenas executa bloco caso haja ao menos 1 informação a constituir trecho final
+          if( [ manaToAssignSnippet, spellModifiersSnippet ].every( snippet => !snippet ) ) break setEndSnippet;
+
+          // Adiciona a trecho final separador
+          endSnippet += ', ';
+
+          // Para caso haja mana atribuído
+          if( manaToAssignSnippet ) {
+            // Identificadores
+            let manaWithPolarityBurden = spell.applyPolarityBurden( manaToAssign );
+
+            // Adiciona a trecho final mana atribuído
+            endSnippet += manaToAssignSnippet;
+
+            // Quando houver ônus de polaridade, adiciona essa informação
+            if( manaToAssign != manaWithPolarityBurden ) endSnippet += ` (${ manaWithPolarityBurden } pontos gastos, com o ônus de polaridade)`;
+          }
+
+          // Encerra bloco caso não exista trecho sobre magias modificadoras
+          if( !spellModifiersSnippet ) break setEndSnippet;
+
+          // Caso exista conteúdo no trecho sobre mana atribuído, adiciona a trecho final separador
+          if( manaToAssignSnippet ) endSnippet += ' e ';
+
+          // Adiciona a trecho final mana gasto com magias modificadoras
+          endSnippet += spellModifiersSnippet;
+
+          // Adiciona a trecho final informações sobre magias modificadoras
+          endSnippet += spellModifiers.length == 1 ? ` com a magia ` : ` ao todo com as magias: `;
+
+          // Adiciona ao trecho final nome das magias modificadoras
+          for( let spellModifier of spellModifiers ) endSnippet += `"${ spellModifier.content.designation.title }", `;
+
+          // Remove separador final sobre magias modificadoras
+          endSnippet = endSnippet.replace( /, $/, '' );
+        }
+
         // Retorno do texto
-        return `${ committerName } ${ tenseSnippet } ${ spellName }${ spellTargetSnippet }${ manaToAssignSnippet }.`;
+        return `${ committerName } ${ tenseSnippet } ${ spellName }${ spellTargetSnippet }${ endSnippet }.`;
       }
       case 'action-deploy': {
         // Identificadores
@@ -932,6 +1018,15 @@ import * as m from '../../../../modules.js';
 
             // Complementa nome do alvo da magia com indicação de em que casa está
             spellTargetSnippet += m.languages.snippets.getCardPosition( spellTarget );
+          }
+
+          // Para caso haja mana atribuído
+          if( manaToAssignSnippet ) {
+            // Identificadores
+            let manaWithPolarityBurden = spell.applyPolarityBurden( manaToAssign );
+
+            // Quando aplicável, adiciona a trecho de mana atribuído o custo com o ônus de polaridade
+            if( manaToAssign != manaWithPolarityBurden ) manaToAssignSnippet += ` (${ manaWithPolarityBurden } pontos gastos, com o ônus de polaridade)`;
           }
         }
 
@@ -1275,7 +1370,7 @@ import * as m from '../../../../modules.js';
       case 'fate-break-spell-suppress':
         return `a magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } seja findada`;
       case 'fate-break-spell-consume':
-        return `${ config.spell.owner.content.designation.full } não seja repreparado e possuído`;
+        return `${ config.spell.owner.content.designation.full } não se torne possuído`;
     }
   }
 

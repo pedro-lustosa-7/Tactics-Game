@@ -152,7 +152,10 @@ defineProperties: {
     /// Define o alvo da magia
     effects.setChannelingTarget = function ( action ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionChannel );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
 
       // Identificadores
       var channeler = action.committer,

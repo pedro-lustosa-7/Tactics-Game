@@ -90,11 +90,11 @@ defineProperties: {
     /// Indica se magia deve ser vinculada ao alvo
     spell.isToAttach = false;
 
-    /// Indica se magia é disparada
-    spell.isShot = false;
-
     /// Indica se magia deve gastar mana atribuído
     spell.isToSkipManaSpending = false;
+
+    /// Indica se magia deve ser empoderada
+    spell.isToEmpower = false;
 
     /// Ativa magia
     spell.activate = function ( channeler ) {
@@ -105,10 +105,13 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( this.activity == 'suspended' );
-        m.oAssert( !this.owner );
-        m.oAssert( !channelerSpells.includes( this ) );
+        m.oAssert( [ 'suspended', 'active' ].includes( this.activity ) );
+        m.oAssert( !this.owner || this.owner == channeler );
+        m.oAssert( this.activity == 'active' || !channelerSpells.includes( this ) );
       }
+
+      // Encerra função caso magia já esteja ativa
+      if( this.activity == 'active' ) return this;
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
@@ -200,15 +203,23 @@ defineProperties: {
 
       // Para caso haja mana atribuído para a magia
       if( actionChannel.manaToAssign ) {
+        // Identificadores
+        let ownerMana = this.owner.content.stats.combativeness.channeling.mana;
+
         // Se aplicável, gasta o mana para a canalização da magia
-        if( !this.isToSkipManaSpending )
-          this.owner.content.stats.combativeness.channeling.mana.reduce( this.applyPolarityBurden( actionChannel.manaToAssign ), spellPath );
+        if( !this.isToSkipManaSpending ) ownerMana.reduce( this.applyPolarityBurden( actionChannel.manaToAssign ), spellPath );
+
+        // Quando existente, gasta mana oriundo de modificadores da magia
+        ownerMana.reduce( actionChannel.modifierManaToAssign, 'metoth' );
 
         // Define custo de uso inicial da magia
         spellStats.current.manaCost.usage = actionChannel.manaToAssign;
 
         // Define potência da magia
         this.setPotency( this.gaugePotency( actionChannel.manaToAssign ) );
+
+        // Para magias persistentes, ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
+        spellStats.current.manaCost.toPersist &&= this.gaugePotency( spellStats.current.manaCost.toPersist );
       }
 
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
@@ -293,10 +304,12 @@ defineProperties: {
     spell.gaugePotency = function ( manaPoints, channeler = this.owner ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( manaPoints >= 0 );
-        m.oAssert( Number.isInteger( manaPoints ) );
+        m.oAssert( Number.isInteger( manaPoints ) && manaPoints >= 0 );
         m.oAssert( !this.owner || this.owner == channeler );
       }
+
+      // Caso magia deva ser empoderada, dobra pontos de mana passados
+      if( this.isToEmpower ) manaPoints *= 2;
 
       // Retorna mana ajustado
       return manaPoints;
@@ -501,11 +514,8 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-component' ) );
     }
 
-    // Para caso ação seja canalizar e magia tenha mana atribuído
-    if( action instanceof m.ActionChannel && action.manaToAssign ) {
-      // Caso alvo seja um anão, valida-o ante a característica 'antimagicEssence'
-      if( target instanceof m.Dwarf && !m.Dwarf.validatePotency( spell, spell.gaugePotency( action.manaToAssign ) ) ) return false;
-    }
+    // Caso ação seja canalizar e alvo seja um anão, valida este ante a característica 'antimagicEssence'
+    if( action instanceof m.ActionChannel && target instanceof m.Dwarf && !m.Dwarf.validatePotency( action ) ) return false;
 
     // Validação do alvo da magia segundo seu efeito, se aplicável
     if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target, action ) ) return false;
@@ -523,20 +533,39 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
       m.oAssert( spell instanceof m.Spell );
-      m.oAssert( !action.target || spell == action.target );
+      m.oAssert( !action.target || spell == action.target || action.target.isSpellModifier );
       m.oAssert( channeler?.content.stats.combativeness.channeling );
     }
 
     // Identificadores pós-validação
-    var channelerMana = channeler.content.stats.combativeness.channeling.mana.current[ spell.content.typeset.path ],
-        manaCost = !action.target ? spell.content.stats.current.manaCost.toChannel.min : action.manaToAssign,
-        adjustedManaCost = spell.applyPolarityBurden( manaCost, channeler );
+    var { spellModifiers = [] } = action,
+        spellManaCost = spell.content.stats.current.manaCost,
+        channelerMana = channeler.content.stats.combativeness.channeling.mana,
+        totalMana = channelerMana.current.total,
+        pathMana = channelerMana.current[ spell.content.typeset.path ],
+        metothMana = channelerMana.current.metoth,
+        manaToAssign = action.manaToAssign || spellManaCost.toChannel.min,
+        adjustedManaToAssign = spell.applyPolarityBurden( manaToAssign, channeler ),
+        modifierManaToAssign = action.modifierManaToAssign || action.getModifierMana?.( manaToAssign ) || 0;
 
     // Invalida custo de mana caso ele esteja acima do mana disponível a seu canalizador
-    if( channelerMana < adjustedManaCost )
-      return !action.target ?
-        m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-mana-cost-must-be-paid', { polarityBurden: manaCost != adjustedManaCost } ) ) :
-        false;
+    if( pathMana < adjustedManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-mana-cost-must-be-paid', {
+        isWithModifier: !spell.isSpellModifier && spellModifiers.length,
+        polarityBurden: manaToAssign != adjustedManaToAssign
+      } ) );
+
+    // Invalida custo de mana caso custo de mana dos modificadores esteja acima do mana disponível de Metoth de seu canalizador
+    if( metothMana < modifierManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-modifier-mana-cost-must-be-paid' ) );
+
+    // Invalida custo de mana caso magia seja de Metoth e seu custo de mana somado ao dos modificadores esteja acima do mana disponível de Metoth de seu canalizador
+    if( spell.content.typeset.path == 'metoth' && metothMana < adjustedManaToAssign + modifierManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana' ) );
+
+    // Invalida custo de mana caso ele somado ao dos modificadores esteja acima do mana total de seu canalizador
+    if( totalMana < adjustedManaToAssign + modifierManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana' ) );
 
     // Indica que custo de mana foi validado com sucesso
     return true;

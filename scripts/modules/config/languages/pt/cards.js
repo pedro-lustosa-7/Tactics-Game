@@ -1268,8 +1268,8 @@ import * as m from '../../../../modules.js';
                   'A energia espiritual é convertível em mana, à custa da absorção do portador. Porém, a consciência do absorvido não é extinta de imediato, e até isso ocorrer pode ter certo controle sobre o absorvedor.',
                 effects:
                   'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
-                  'Dono restaura 1 ponto de mana de Metoth por ponto de energia de alvo, que é então findado.\n\n' +
-                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono é repreparado e possuído pelo oponente.'
+                  'Dono é repreparado e restaura 1 ponto de mana de Metoth por ponto de energia de alvo, que é então findado.\n\n' +
+                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono se torna possuído pelo oponente.'
               };
             case 'scavenge':
               return {
@@ -1287,7 +1287,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Canalizadores que dominam o processo de canalização conseguem usar seu mana para acelerar a canalização de suas magias.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e com custo de fluxo para canalização.\n\n' +
+                  'Alvo deve ser uma magia tua canalizável por dono, com custo de mana, e com custo de fluxo para canalização.\n\n' +
                   'Inicia uma canalização de alvo em que seu custo de fluxo é reduzido em 1.\n\n' +
                   'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
               };
@@ -1297,7 +1297,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Canalizadores que dominam o processo de canalização conseguem usar seu mana para estender o alcance de suas magias.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
+                  'Alvo deve ser uma magia tua canalizável por dono, com custo de mana, e com alcance entre R1 e R4.\n\n' +
                   'Inicia uma canalização de alvo em que seu alcance aumenta em 1.\n\n' +
                   'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
               };
@@ -1307,7 +1307,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Canalizadores que dominam o processo de canalização conseguem canalizar magias potentes usando menos mana que o usual.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso e com custo de mana.\n\n' +
+                  'Alvo deve ser uma magia tua canalizável por dono, e com custo de mana.\n\n' +
                   'Inicia uma canalização de alvo em que sua potência, após aferida, é dobrada, assim como seu custo de persistência, se existente.\n\n' +
                   'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
               };

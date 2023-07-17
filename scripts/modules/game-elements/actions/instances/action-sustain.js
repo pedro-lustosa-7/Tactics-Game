@@ -98,8 +98,20 @@ defineProperties: {
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
       if( committer.slot.getController() != committerOwner ) return false;
 
-      // Invalida ação caso acionante não possa pagar custo de mana atribuído para a sustentação da magia
-      if( !m.Spell.validateManaCost( this ) ) return false;
+      // Para magias com mana a ser gasto
+      if( this.manaToAssign ) {
+        // Força para ativada configuração 'isQuiet'
+        m.app.isQuiet = true;
+
+        // Captura resultado da validação do custo de mana
+        let validationResult = m.Spell.validateManaCost( this );
+
+        // Restaura configuração 'isQuiet' para seu valor original
+        m.app.isQuiet = formerIsQuiet;
+
+        // Invalida ação caso acionante não possa pagar custo de mana atribuído para a sustentação da magia
+        if( !validationResult ) return false;
+      }
 
       // Invalida ação caso acionante não atenda mais aos requisitos definidos pela magia para sua canalização
       if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer, this ) ) return false;
@@ -113,13 +125,13 @@ defineProperties: {
         m.app.isQuiet = true;
 
         // Captura resultado da validação do alvo da magia
-        let isValidSpellTarget = m.Spell.validateTarget( this );
+        let validationResult = m.Spell.validateTarget( this );
 
         // Restaura configuração 'isQuiet' para seu valor original
         m.app.isQuiet = formerIsQuiet;
 
         // Invalida ação caso alvo de sua magia não seja mais válido
-        if( !isValidSpellTarget ) return false;
+        if( !validationResult ) return false;
       }
 
       // Indica que ação foi revalidada com sucesso

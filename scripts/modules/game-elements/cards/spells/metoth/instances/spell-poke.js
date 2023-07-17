@@ -78,6 +78,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof typeset.attachability );
         m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
       }
 
       // Identificadores

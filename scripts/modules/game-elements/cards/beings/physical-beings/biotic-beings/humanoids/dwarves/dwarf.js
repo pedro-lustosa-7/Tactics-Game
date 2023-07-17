@@ -138,19 +138,22 @@ defineProperties: {
     deck.credits.spent += totalCredits - currentCredits;
   }
 
-  // Validação de potência passada ante a característica 'antimagicEssence'
-  Dwarf.validatePotency = function ( spell, predictedPotency ) {
-    // Identificadores
-    var spellPath = spell.content.typeset.path,
-        minPotency = 5;
+  // Validação de potência da magia de ação passada ante a característica 'antimagicEssence'
+  Dwarf.validatePotency = function ( action = {}, manaToAssign = action.manaToAssign ) {
+    // Identificadores pré-validação
+    var { target: spell } = action;
 
     // Validação
     if( m.app.isInDevelopment ) {
+      m.oAssert( action instanceof m.ActionChannel );
       m.oAssert( spell instanceof m.Spell );
-      m.oAssert( !spell.isInUse );
-      m.oAssert( predictedPotency >= 0 );
-      m.oAssert( Number.isInteger( predictedPotency ) );
     }
+
+    // Identificadores pós-validação
+    var spellPath = spell.content.typeset.path,
+        allowedMana = manaToAssign || action.getMaxAssignableMana(),
+        predictedPotency = spell.gaugePotency( allowedMana, action.committer ),
+        minPotency = 5;
 
     // Caso magia seja de Enoth ou Voth e sua potência prevista seja menor que a mínima permitida pela característica, indica que ela é inválida
     if( [ 'enoth', 'voth' ].includes( spellPath ) && predictedPotency < minPotency )

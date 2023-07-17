@@ -72,12 +72,13 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof typeset.attachability );
         m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
       }
 
       // Identificadores
       var channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == target && gameAction instanceof m.ActionChannel ),
           channeler = action.committer,
-          allowedMana = action.manaToAssign || channeler.content.stats.combativeness.channeling.mana.getAvailable( 'metoth' );
+          allowedMana = action.manaToAssign || action.getMaxAssignableMana();
 
       // Invalida magia caso alvo não esteja canalizando uma magia
       if( !channelAction )

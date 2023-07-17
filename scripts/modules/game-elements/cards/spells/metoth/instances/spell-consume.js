@@ -90,6 +90,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof typeset.attachability );
         m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
       }
 
       // Identificadores
@@ -128,6 +129,9 @@ defineProperties: {
             ownerMana = owner.content.stats.combativeness.channeling.mana,
             targetEnergy = target.content.stats.attributes.current.energy;
 
+        // Reprepara dono
+        owner.reprepare();
+
         // Restaura mana de Metoth de dono
         ownerMana.restore( targetEnergy, 'metoth' );
 
@@ -164,9 +168,6 @@ defineProperties: {
 
             // Remove eventual condição 'possuído' já existente em dono
             owner.conditions.find( condition => condition instanceof m.ConditionPossessed )?.drop();
-
-            // Reprepara dono
-            owner.reprepare();
 
             // Torna dono possuído
             possessedCondition.apply( owner );

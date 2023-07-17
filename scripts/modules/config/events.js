@@ -719,6 +719,30 @@ defineProperties: {
       }
     };
 
+    // Mudança de custo de fluxo
+    cardContentStart.flowCost = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-flow-cost', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-flow-cost', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-flow-cost', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança de alcance
+    cardContentStart.range = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-range', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-range', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-range', 'card-content-start-any' );
+      }
+    };
+
     // Mudança de potência
     cardContentStart.potency = {
       // Adiciona evento
@@ -1002,6 +1026,30 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-end-mana-faoth', 'card-content-end-mana', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de custo de fluxo
+    cardContentEnd.flowCost = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-flow-cost', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-flow-cost', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-flow-cost', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de alcance
+    cardContentEnd.range = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-range', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-range', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-range', 'card-content-end-any' );
       }
     };
 

@@ -19,6 +19,11 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( spell instanceof Powth );
 
+    // Atribuição de propriedades iniciais
+
+    /// Indica se magia é disparada
+    spell.isShot = false;
+
     // Atribuição de propriedades de 'content.typeset'
     let typeset = spell.content.typeset;
 

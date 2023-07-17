@@ -161,9 +161,6 @@ export const mixinDurationable = function () {
           spellStats = this.content.stats,
           framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
 
-      // Ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
-      spellStats.current.manaCost.toPersist = this.gaugePotency( spellStats.current.manaCost.toPersist );
-
       // Registra segmento de uso
       this.usageSegment = matchFlow.step instanceof m.BattleStep ?
         matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(

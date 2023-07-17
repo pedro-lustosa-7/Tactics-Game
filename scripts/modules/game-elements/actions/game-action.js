@@ -448,9 +448,7 @@ defineProperties: {
       // Identificadores
       var promisesArray = [],
           isCombatPeriod = m.GameMatch.current.flow.period instanceof m.CombatPeriod,
-          animationTargets = this.animationTargets.flatMap(
-            animationTarget => [ animationTarget.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this ), animationTarget ]
-          ).oChunk( target => target instanceof m.Card || [ undefined, null ].includes( target ), true ).filter( set => set[ 0 ] instanceof m.Card );
+          animationTargets = setAnimationTargets.call( this );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.currentExecution && this.committer );
@@ -511,6 +509,32 @@ defineProperties: {
 
       // Retorna ação
       return this;
+
+      // Funções
+
+      /// Define alvos a serem animados
+      function setAnimationTargets() {
+        // Identificadores
+        var animationTargets = [];
+
+        // Itera por nomes de alvos da ação a serem animados
+        for( let propertiesPath of this.animationTargets ) {
+          // Identificadores
+          let targetValues = [ propertiesPath.split( '.' ).reduce( ( accumulator, current ) => accumulator?.[ current ], this ) ].flat();
+
+          // Adiciona alvos da animação ao arranjo pertinente, junto com sua propriedade de referência
+          for( let targetValue of targetValues ) animationTargets.push( targetValue, propertiesPath );
+        }
+
+        // Segmenta alvos da animação em arranjos encabeçados por cada carta a sofrer animação
+        animationTargets = animationTargets.oChunk( target => target instanceof m.Card || [ undefined, null ].includes( target ), true );
+
+        // Remove do arranjo de alvos da animação segmentos que não forem encabeçados por um alvo
+        animationTargets = animationTargets.filter( set => set[ 0 ] instanceof m.Card );
+
+        // Retorna alvos a serem animados
+        return animationTargets;
+      }
     }
 
     /// Converte ação em um objeto literal
