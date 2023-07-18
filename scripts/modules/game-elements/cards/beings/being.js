@@ -128,10 +128,10 @@ defineProperties: {
       // Encerra função caso ente já esteja ativo
       if( formerActivity == 'active' ) return this;
 
-      // Altera atividade
+      // Altera atividade para ativa
       this.activity = 'active';
 
-      // Identifica que ente está sendo usado
+      // Indica que ente está em uso
       this.isInUse = true;
 
       // Sinaliza fim da mudança de atividade
@@ -167,10 +167,10 @@ defineProperties: {
       // Quando fora da banca, coloca ente na banca
       if( !( this.slot?.environment instanceof m.Table ) ) this.deck.owner.pool.put( this );
 
-      // Altera atividade
+      // Altera atividade para a passada
       this.activity = newActivity;
 
-      // Identifica que ente não está sendo usado
+      // Indica que ente não está em uso
       this.isInUse = false;
 
       // Sinaliza fim da mudança de uso, se aplicável

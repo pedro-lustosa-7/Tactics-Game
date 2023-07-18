@@ -193,7 +193,7 @@ defineProperties: {
       // Alheia carta
       this.activity = 'unlinked';
 
-      // Identifica que carta não está mais sendo usada
+      // Indica que carta não está mais em uso
       this.isInUse = false;
 
       // Sinaliza fim da mudança de uso, se aplicável
@@ -566,6 +566,9 @@ defineProperties: {
 
     /// Descrição
     effects.description = '';
+
+    /// Indica se efeito está ativo
+    effects.isEnabled = false;
 
     // Atribuição de propriedades de 'coins'
     let coins = card.coins;

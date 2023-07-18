@@ -183,14 +183,14 @@ export const mixinDurationable = function () {
 
       // Identificadores
       var { usageSegment } = this,
-          spellStats = this.content.stats,
+          { stats: spellStats, effects: spellEffects } = this.content,
           { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == usageSegment );
 
-      // Ajusta potência da magia para que de seu valor atual seja reduzido seu custo de persistência
-      this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
+      // Caso efeito da magia esteja ativo, ajusta potência da magia para que de seu valor atual seja reduzido seu custo de persistência
+      if( spellEffects.isEnabled ) this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
 
       // Caso potência atual da magia ainda não tenha chegado a 0
       if( spellStats.current.potency ) {

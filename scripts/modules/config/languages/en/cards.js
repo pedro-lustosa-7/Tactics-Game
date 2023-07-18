@@ -1210,8 +1210,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In nature, free mana is concentrated in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
-                  'If its range allows, every magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to this spell\'s target: changes the target to that of this spell, if it is a card slot; is negated, otherwise.\n\n' +
-                  'In addition, until target reaches its attachable mana limit, the mana in card slots adjacent to it – from left to right and then from top to bottom – is transferred to it.'
+                  'In post-combats, until target reaches its attachable mana limit, transfers to it the mana attached to adjacent card slots, in clockwise order of precedence.\n\n' +
+                  'In addition, occupants in target cannot be directly targeted by magical shots from spells whose potency is no greater than twice that of this spell.'
               };
             case 'wither':
               return {
@@ -1249,8 +1249,8 @@ import * as m from '../../../../modules.js';
                   'Even when a channeler has enough power to confront mighty spells, sometimes the channeler just needs them to be silent for a while.',
                 effects:
                   'Target must be a [persistent/permanent] spell in use.\n\n' +
-                  'Disables target\'s effects, but prevents its current potency from being reduced by its persistence cost, if any.\n\n' +
-                  'This spell persists for only 1 turn, and its minimum mana cost is equal to half target\'s current potency.'
+                  'Disables target\'s effects, and prevents its potency from being reduced by its persistence cost, if present.\n\n' +
+                  'This spell persists for only 1 turn, and its mana cost is equal to the minimum needed for its potency to be no less than half that of the target.'
               };
             case 'suppress':
               return {

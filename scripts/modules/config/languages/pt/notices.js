@@ -367,6 +367,8 @@ import * as m from '../../../../modules.js';
         return 'A magia sendo canalizada por alvo deve ter mana lhe atribuído.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target':
         return 'O acionante não tem mana suficiente para que a potência desta magia não seja menor que a de alvo.';
+      case 'spell-must-be-able-to-have-no-less-potency-than-half-target':
+        return 'O acionante não tem mana suficiente para que a potência desta magia não seja menor que metade da de alvo.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target-spell':
         return 'O acionante não tem mana suficiente para que a potência desta magia não seja menor que a prevista da magia de alvo.';
       case 'committer-must-have-paths-other-than-metoth':

@@ -93,7 +93,7 @@ defineProperties: {
     /// Indica se magia deve gastar mana atribuído
     spell.isToSkipManaSpending = false;
 
-    /// Indica se magia deve ser empoderada
+    /// Indica se magia deve ser potencializada
     spell.isToEmpower = false;
 
     /// Ativa magia
@@ -157,8 +157,8 @@ defineProperties: {
         if( !( this.slot?.environment instanceof m.Table ) && !this.deck.owner.pool.put( this ) ) return false;
       }
 
-      // Desusa magias em uso
-      if( this.isInUse ) this.disuse();
+      // Desusa magia, quando estiver em uso
+      this.disuse();
 
       // Procedimentos para magias com um dono
       if( this.owner ) {
@@ -225,6 +225,9 @@ defineProperties: {
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
       if( this.isToAttach ) this.target.attach( this );
 
+      // Caso magia tenha uma função própria para ativação do efeito, executa-a; do contrário, indica que seu efeito está ativo
+      this.content.effects.isEnabled = Boolean( this.content.effects.enable?.() ?? true );
+
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
@@ -240,6 +243,9 @@ defineProperties: {
       // Sinaliza início da mudança de uso
       for( let eventTarget of [ this, this.owner ] )
         if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Caso magia tenha uma função própria para desativação do efeito, executa-a; do contrário, indica que seu efeito está inativo
+      this.content.effects.isEnabled = !( this.content.effects.disable?.() ?? true );
 
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
@@ -273,10 +279,7 @@ defineProperties: {
       var formerPotency = this.content.stats.current.potency;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( Number.isInteger( number ) );
-        m.oAssert( number <= this.content.stats.current.manaCost.maxUsage );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( number ) && number <= this.content.stats.current.manaCost.maxUsage );
 
       // Caso seja menor que 0, ajusta potência a ser atribuída para esse valor
       number = Math.max( number, 0 );
@@ -308,8 +311,11 @@ defineProperties: {
         m.oAssert( !this.owner || this.owner == channeler );
       }
 
-      // Caso magia deva ser empoderada, dobra pontos de mana passados
+      // Caso magia deva ser potencializada, dobra pontos de mana passados
       if( this.isToEmpower ) manaPoints *= 2;
+
+      // Ajusta pontos de mana para que não ultrapassem custo máximo de uso da magia
+      manaPoints = Math.min( manaPoints, this.content.stats.current.manaCost.maxUsage );
 
       // Retorna mana ajustado
       return manaPoints;

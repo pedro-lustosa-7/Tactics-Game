@@ -69,9 +69,6 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Execução atual do efeito da magia
-    effects.currentExecution = null;
-
     /// Valida o dono da magia
     effects.validateOwner = function ( owner, action ) {
       // Validação

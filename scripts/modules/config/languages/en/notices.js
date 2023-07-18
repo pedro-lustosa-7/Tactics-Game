@@ -367,6 +367,8 @@ import * as m from '../../../../modules.js';
         return 'The spell being channeled by the target must have mana assigned to it.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target':
         return 'The committer does not have enough mana for this spell\'s potency to be no less than the target\'s.';
+      case 'spell-must-be-able-to-have-no-less-potency-than-half-target':
+        return 'The committer does not have enough mana for this spell\'s potency to be no less than half of the target\'s.';
       case 'spell-must-be-able-to-have-no-less-potency-than-target-spell':
         return 'The committer does not have enough mana for this spell\'s potency to be no less than the predicted potency of target\'s spell.';
       case 'committer-must-have-paths-other-than-metoth':

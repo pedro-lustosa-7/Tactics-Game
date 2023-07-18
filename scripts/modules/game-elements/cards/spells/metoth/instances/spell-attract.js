@@ -49,7 +49,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'R2';
+    currentStats.range = 'R3';
 
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
@@ -61,10 +61,57 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 2;
+    currentManaCostToChannel.min = 1;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 8;
+    currentManaCostToChannel.max = 4;
+
+    /// Ativa efeito da magia
+    effects.enable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return false;
+
+      // Identificadores
+      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
+
+      // Adiciona evento para preparar efeito a ocorrer no pós-combate
+      m.events.flowChangeEnd.begin.add( postCombat, postCombat.setSpellEffect, { context: spell } );
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Desativa efeito da magia
+    effects.disable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return this;
+
+      // Identificadores
+      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
+
+      // Remove evento para preparar efeito a ocorrer no pós-combate
+      m.events.flowChangeEnd.begin.remove( postCombat, postCombat.setSpellEffect, { context: spell } );
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Aplica efeito da magia a ser resolvido no pós-combate
+    effects.applyPostCombatEffect = function () {
+
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 20;
   }
 
   // Ordem inicial das variações desta carta na grade

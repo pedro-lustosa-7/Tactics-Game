@@ -88,6 +88,29 @@ defineProperties: {
       // Retorna arranjo de paridades
       return paritiesArray;
     }
+
+    /// Prepara efeito de uma magia a ocorrer neste período intersticial
+    period.setSpellEffect = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var spell = this,
+          { eventCategory, eventType, eventTarget: period } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( spell instanceof m.Spell );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+      }
+
+      // Identificadores pós-validação
+      var spellOwner = spell.getRelationships().owner,
+          spellBlock = period.getChild( 'spell-block' ),
+          effectSegment = spellBlock.getChild( `segment-${ spell.content.stats.current.potency }` ),
+          effectParity = effectSegment.getChild( `${ spellOwner.parity }-parity` ),
+          method = period.name.startsWith( 'pre-combat' ) ? 'applyPreCombatEffect' : 'applyPostCombatEffect';
+
+      // Adiciona evento para provocar efeito da magia no início do estágio pertinente
+      m.events.flowChangeEnd.begin.add( effectParity, spell.content.effects[ method ], { context: spell.content.effects, once: true } );
+    }
   }
 }
 

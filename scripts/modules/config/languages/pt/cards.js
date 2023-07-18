@@ -1209,8 +1209,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem aumentar a atração mágica de um local, de modo a temporariamente reproduzir tal fenômeno.',
                 effects:
-                  'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e cujo alvo [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes a ele – da esquerda para direita e, então, de cima para baixo – lhe é transferido.'
+                  'Em pós-combates, até que alvo atinja seu limite de mana vinculável transfere para ele o mana vinculado a casas adjacentes, sob ordem de precedência igual ao sentido horário.\n\n' +
+                  'Em adição, ocupantes em alvo não podem ser o alvo direto de disparos mágicos de magias cuja potência não seja maior que o dobro da desta magia.'
               };
             case 'wither':
               return {
@@ -1248,8 +1248,8 @@ import * as m from '../../../../modules.js';
                   'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.',
                 effects:
                   'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
-                  'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
-                  'Esta magia persiste por apenas 1 turno, e seu custo de mana mínimo é igual à metade da potência atual de alvo.'
+                  'Desabilita os efeitos de alvo, e impede que sua potência seja reduzida por seu custo de persistência, se existente.\n\n' +
+                  'Esta magia persiste por apenas 1 turno, e seu custo de mana é igual ao mínimo preciso para que sua potência não seja menor que metade da de alvo.'
               };
             case 'suppress':
               return {

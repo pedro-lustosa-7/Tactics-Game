@@ -336,7 +336,7 @@ import * as m from '../../../../modules.js';
         attachmentText += attachment.content.designation.title;
 
         // Inclui adendo sobre origem de alvo
-        attachmentText += attachment.isEmbedded ? ` (Embedded` : ` (In ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`;
+        attachmentText += attachment.isEmbedded ? ' (Embedded' : ` (In ${ attachment.slot.name }`;
 
         // Inclui cartas vinculadas a alvo, se existentes
         if( directCardAttachments.length ) {
@@ -347,7 +347,7 @@ import * as m from '../../../../modules.js';
           attachmentText += directCardAttachments.map( subAttachment =>
             ( subAttachment.isEmbedded ? 'embedded ' : '' ) +
             subAttachment.content.designation.title.toLowerCase() +
-            ( subAttachment.isEmbedded ? '' : ` in ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )
+            ( subAttachment.isEmbedded ? '' : ` in ${ subAttachment.slot.name }` )
           ).join( ', ' );
         }
 

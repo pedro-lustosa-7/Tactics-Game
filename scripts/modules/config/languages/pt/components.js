@@ -339,7 +339,7 @@ import * as m from '../../../../modules.js';
         if( attachment.content.typeset.grade == 'masterpiece' ) attachmentText += ` ${ m.languages.keywords.getItemGrade( 'masterpiece' ) }`;
 
         // Inclui adendo sobre origem de alvo
-        attachmentText += attachment.isEmbedded ? ` (Embutido` : ` (Em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`;
+        attachmentText += attachment.isEmbedded ? ' (Embutido' : ` (Em ${ attachment.slot.name }`;
 
         // Inclui cartas vinculadas a alvo, se existentes
         if( directCardAttachments.length ) {
@@ -349,7 +349,7 @@ import * as m from '../../../../modules.js';
           // Acrescenta nome de vinculados
           attachmentText += directCardAttachments.map( subAttachment =>
             subAttachment.content.designation.title.toLowerCase() +
-            ( subAttachment.isEmbedded ? ' embutido' : ` em ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )
+            ( subAttachment.isEmbedded ? ' embutido' : ` em ${ subAttachment.slot.name }` )
           ).join( ', ' );
         }
 

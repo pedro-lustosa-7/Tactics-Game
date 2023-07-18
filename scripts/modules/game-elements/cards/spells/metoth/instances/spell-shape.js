@@ -117,9 +117,6 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Execução atual do efeito da magia
-    effects.currentExecution = null;
-
     /// Valida o dono da magia
     effects.validateOwner = function ( owner, action ) {
       // Validação
@@ -217,35 +214,23 @@ defineProperties: {
 
     /// Aplica efeito da magia
     effects.apply = function () {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !this.currentExecution );
+      // Identificadores
+      var { owner, targetPath } = spell,
+          { channeling } = owner.content.stats.combativeness,
+          pathsWithMostMana = Object.keys( channeling.paths ).filter( path => channeling.mana.current[ path ] == channeling.mana.current.total );
 
-      // Captura e inicia execução da magia
-      ( this.currentExecution = executeEffect() ).next();
+      // Reduz 1 ponto de mana de Metoth
+      channeling.mana.current.metoth = Math.max( 0, channeling.mana.current.metoth - 1 );
 
-      // Função para início da execução da magia
-      function * executeEffect() {
-        // Identificadores
-        var { owner, targetPath } = spell,
-            { channeling } = owner.content.stats.combativeness,
-            pathsWithMostMana = Object.keys( channeling.paths ).filter( path => channeling.mana.current[ path ] == channeling.mana.current.total );
+      // Caso Metoth seja a senda com mais mana atual, e a única que atende esse critério, reduz também mana total
+      if( pathsWithMostMana.length == 1 && pathsWithMostMana[ 0 ] == 'metoth' )
+        channeling.mana.current.total = Math.max( 0, channeling.mana.current.total - 1 );
 
-        // Reduz 1 ponto de mana de Metoth
-        channeling.mana.current.metoth = Math.max( 0, channeling.mana.current.metoth - 1 );
+      // Restaura 1 ponto de mana da senda alvo
+      channeling.mana.restore( 1, targetPath );
 
-        // Caso Metoth seja a senda com mais mana atual, e a única que atende esse critério, reduz também mana total
-        if( pathsWithMostMana.length == 1 && pathsWithMostMana[ 0 ] == 'metoth' )
-          channeling.mana.current.total = Math.max( 0, channeling.mana.current.total - 1 );
-
-        // Restaura 1 ponto de mana da senda alvo
-        channeling.mana.restore( 1, targetPath );
-
-        // Caso mana atual da senda alvo não seja menor que o base, indica que magia não deve (mais) ser sustentada
-        if( channeling.mana.current[ targetPath ] >= channeling.mana.base[ targetPath ] ) spell.isToStopSustain = true;
-
-        // Nulifica execução atual do efeito da magia
-        effects.currentExecution = null;
-      }
+      // Caso mana atual da senda alvo não seja menor que o base, indica que magia não deve (mais) ser sustentada
+      if( channeling.mana.current[ targetPath ] >= channeling.mana.base[ targetPath ] ) spell.isToStopSustain = true;
     }
 
     // Atribuição de propriedades de 'coins'
