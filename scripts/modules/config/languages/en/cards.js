@@ -1210,7 +1210,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In nature, free mana is concentrated in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
-                  'In post-combats, until target reaches its attachable mana limit, transfers to it the mana attached to adjacent card slots, in clockwise order of precedence.\n\n' +
+                  'In post-combats, until target reaches its attachable mana limit, transfers to it the mana attached to adjacent card slots, under this precedence: rows C, B, A; opponent\'s grid, your grid; columns 4, 3, 2, 1.\n\n' +
                   'In addition, occupants in target cannot be directly targeted by magical shots from spells whose potency is no greater than twice that of this spell.'
               };
             case 'wither':

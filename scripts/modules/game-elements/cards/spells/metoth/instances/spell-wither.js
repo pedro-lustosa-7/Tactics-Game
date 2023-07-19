@@ -64,7 +64,7 @@ defineProperties: {
     currentManaCostToChannel.min = 2;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 8;
+    currentManaCostToChannel.max = 4;
   }
 
   // Ordem inicial das variações desta carta na grade

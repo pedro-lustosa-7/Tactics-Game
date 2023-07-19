@@ -71,6 +71,9 @@ export const Spell = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Arranjo para registrar validações sobre o alvo de magias, e que sejam oriundas de efeitos
+  Spell.customValidateTarget = [];
+
   // Iniciação de propriedades
   Spell.init = function ( spell ) {
     // Chama 'init' ascendente
@@ -180,7 +183,7 @@ defineProperties: {
     }
 
     /// Usa magia
-    spell.use = function ( actionChannel ) {
+    spell.use = function ( action ) {
       // Identificadores
       var spellPath = this.content.typeset.path,
           spellStats = this.content.stats;
@@ -192,7 +195,7 @@ defineProperties: {
         m.oAssert( !this.isInUse );
         m.oAssert( !this.content.typeset.attachability || this.target );
         m.oAssert( !this.isToAttach || this.target.maxAttachments?.spell );
-        m.oAssert( actionChannel instanceof m.ActionChannel );
+        m.oAssert( action instanceof m.ActionChannel );
       }
 
       // Sinaliza início da mudança de uso
@@ -202,31 +205,31 @@ defineProperties: {
       this.isInUse = true;
 
       // Para caso haja mana atribuído para a magia
-      if( actionChannel.manaToAssign ) {
+      if( action.manaToAssign ) {
         // Identificadores
         let ownerMana = this.owner.content.stats.combativeness.channeling.mana;
 
         // Se aplicável, gasta o mana para a canalização da magia
-        if( !this.isToSkipManaSpending ) ownerMana.reduce( this.applyPolarityBurden( actionChannel.manaToAssign ), spellPath );
+        if( !this.isToSkipManaSpending ) ownerMana.reduce( this.applyPolarityBurden( action.manaToAssign ), spellPath );
 
         // Quando existente, gasta mana oriundo de modificadores da magia
-        ownerMana.reduce( actionChannel.modifierManaToAssign, 'metoth' );
+        ownerMana.reduce( action.modifierManaToAssign, 'metoth' );
 
         // Define custo de uso inicial da magia
-        spellStats.current.manaCost.usage = actionChannel.manaToAssign;
+        spellStats.current.manaCost.usage = action.manaToAssign;
 
         // Define potência da magia
-        this.setPotency( this.gaugePotency( actionChannel.manaToAssign ) );
+        this.setPotency( this.gaugePotency( action ) );
 
         // Para magias persistentes, ajusta custo de persistência da magia, tendo como referência mesmos ajustes feitos à sua potência
-        spellStats.current.manaCost.toPersist &&= this.gaugePotency( spellStats.current.manaCost.toPersist );
+        spellStats.current.manaCost.toPersist &&= this.gaugePotency( action, spellStats.current.manaCost.toPersist );
       }
 
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
       if( this.isToAttach ) this.target.attach( this );
 
-      // Caso magia tenha uma função própria para ativação do efeito, executa-a; do contrário, indica que seu efeito está ativo
-      this.content.effects.isEnabled = Boolean( this.content.effects.enable?.() ?? true );
+      // Executa operação para ativação do efeito da magia
+      this.content.effects.enable();
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
@@ -244,8 +247,8 @@ defineProperties: {
       for( let eventTarget of [ this, this.owner ] )
         if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
-      // Caso magia tenha uma função própria para desativação do efeito, executa-a; do contrário, indica que seu efeito está inativo
-      this.content.effects.isEnabled = !( this.content.effects.disable?.() ?? true );
+      // Executa operação para inativação do efeito da magia
+      this.content.effects.disable();
 
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
@@ -303,12 +306,12 @@ defineProperties: {
       return this;
     }
 
-    /// Calcula potência da magia tendo como referência mana passado
-    spell.gaugePotency = function ( manaPoints, channeler = this.owner ) {
+    /// Calcula potência prevista da magia
+    spell.gaugePotency = function ( action, manaPoints = action?.manaToAssign || action?.getMaxAssignableMana() ) {
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
         m.oAssert( Number.isInteger( manaPoints ) && manaPoints >= 0 );
-        m.oAssert( !this.owner || this.owner == channeler );
       }
 
       // Caso magia deva ser potencializada, dobra pontos de mana passados
@@ -525,6 +528,15 @@ defineProperties: {
 
     // Validação do alvo da magia segundo seu efeito, se aplicável
     if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target, action ) ) return false;
+
+    // Validação do alvo da magia segundo o efeito de outras cartas, quando aplicável
+    for( let validationObject of this.customValidateTarget ) {
+      // Filtra validações não aplicáveis a esse alvo
+      if( !validationObject.checkIfCanValidate( target, action ) ) continue;
+
+      // Valida alvo, e caso ele seja inválido, indica isso
+      if( !validationObject.validate( target, action ) ) return false;
+    }
 
     // Indica que alvo da magia foi validado com sucesso
     return true;

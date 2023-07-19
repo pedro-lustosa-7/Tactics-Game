@@ -82,9 +82,7 @@ defineProperties: {
       }
 
       // Identificadores
-      var channeler = action.committer,
-          targetDuration = target.content.typeset.duration,
-          allowedMana = action.manaToAssign || action.getMaxAssignableMana();
+      var targetDuration = target.content.typeset.duration;
 
       // Invalida magia caso alvo não seja uma magia persistente ou permanente
       if( ![ 'persistent', 'permanent' ].includes( targetDuration ) )
@@ -95,7 +93,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-use' ) );
 
       // Invalida magia caso potência de alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
-      if( target.content.stats.current.potency > spell.gaugePotency( allowedMana, channeler ) )
+      if( target.content.stats.current.potency > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-target' ) );
 
       // Indica que alvo é válido
@@ -111,13 +109,12 @@ defineProperties: {
       }
 
       // Identificadores
-      var { committer: channeler } = action,
-          { target } = spell,
+      var { target } = spell,
           targetPotency = target.content.stats.current.potency,
           manaToAssign = 1;
 
-      // Enquanto mana a ser atribuído for menor que a potência de alvo, incrementa-o em 1
-      while( spell.gaugePotency( manaToAssign, channeler ) < targetPotency ) manaToAssign++;
+      // Enquanto potência prevista do mana a ser atribuído for menor que a potência de alvo, incrementa em 1 o mana
+      while( spell.gaugePotency( action, manaToAssign ) < targetPotency ) manaToAssign++;
 
       // Informa usuário sobre mana previsto para uso, e aguarda seu consentimento
       return new m.ConfirmationModal( {

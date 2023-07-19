@@ -82,9 +82,7 @@ defineProperties: {
       }
 
       // Identificadores
-      var channeler = action.committer,
-          targetDuration = target.content.typeset.duration,
-          allowedMana = action.manaToAssign || action.getMaxAssignableMana();
+      var targetDuration = target.content.typeset.duration;
 
       // Invalida magia caso alvo não seja uma magia persistente ou permanente
       if( ![ 'persistent', 'permanent' ].includes( targetDuration ) )
@@ -95,7 +93,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-use' ) );
 
       // Invalida magia caso metade da potência de alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
-      if( Math.round( target.content.stats.current.potency * .5 ) > spell.gaugePotency( allowedMana, channeler ) )
+      if( Math.round( target.content.stats.current.potency * .5 ) > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-half-target' ) );
 
       // Indica que alvo é válido
@@ -111,13 +109,12 @@ defineProperties: {
       }
 
       // Identificadores
-      var { committer: channeler } = action,
-          { target } = spell,
+      var { target } = spell,
           targetHalfPotency = Math.round( target.content.stats.current.potency * .5 ),
           manaToAssign = 1;
 
-      // Enquanto mana a ser atribuído for menor que a potência de alvo, incrementa-o em 1
-      while( spell.gaugePotency( manaToAssign, channeler ) < targetHalfPotency ) manaToAssign++;
+      // Enquanto potência prevista do mana a ser atribuído for menor que metade da potência de alvo, incrementa em 1 o mana
+      while( spell.gaugePotency( action, manaToAssign ) < targetHalfPotency ) manaToAssign++;
 
       // Define custo de persistência da magia como igual ao mana a ser atribuído
       spell.content.stats.current.manaCost.toPersist = manaToAssign;
@@ -141,8 +138,11 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
 
-      // Caso magia alvo tenha uma função própria para desativação do efeito, executa-a; do contrário, indica que seu efeito está inativo
-      target.content.effects.isEnabled = !( target.content.effects.disable?.() ?? true );
+      // Executa operação para inativação do efeito de alvo
+      target.content.effects.disable();
+
+      // Indica que efeito da magia está ativo
+      this.isEnabled = true;
 
       // Retorna magia
       return spell;
@@ -151,7 +151,7 @@ defineProperties: {
     /// Desativa efeito da magia
     effects.disable = function () {
       // Não executa função caso magia não esteja em uso
-      if( !spell.isInUse ) return this;
+      if( !spell.isInUse ) return spell;
 
       // Identificadores
       var { target } = spell;
@@ -159,8 +159,11 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
 
-      // Caso magia alvo tenha uma função própria para ativação do efeito, executa-a; do contrário, indica que seu efeito está ativo
-      target.content.effects.isEnabled = Boolean( target.content.effects.enable?.() ?? true );
+      // Executa operação para ativação do efeito de alvo
+      target.content.effects.enable();
+
+      // Indica que efeito da magia está inativo
+      this.isEnabled = false;
 
       // Retorna magia
       return spell;

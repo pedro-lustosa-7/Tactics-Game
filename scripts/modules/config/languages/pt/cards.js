@@ -1209,7 +1209,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem aumentar a atração mágica de um local, de modo a temporariamente reproduzir tal fenômeno.',
                 effects:
-                  'Em pós-combates, até que alvo atinja seu limite de mana vinculável transfere para ele o mana vinculado a casas adjacentes, sob ordem de precedência igual ao sentido horário.\n\n' +
+                  'Em pós-combates, até que alvo atinja seu limite de mana vinculável transfere para ele o mana vinculado a casas adjacentes, sob esta precedência: fileiras C, B, A; grade do oponente, tua grade; colunas 4, 3, 2, 1.\n\n' +
                   'Em adição, ocupantes em alvo não podem ser o alvo direto de disparos mágicos de magias cuja potência não seja maior que o dobro da desta magia.'
               };
             case 'wither':

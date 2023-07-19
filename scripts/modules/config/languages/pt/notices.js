@@ -391,6 +391,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ter custo de fluxo para canalização.';
       case 'target-must-have-r1-to-r4-range':
         return 'O alcance de alvo deve ser entre R1 e R4.';
+      case 'spell-potency-must-be-greater-than-spell-attract-potency':
+        return 'O acionante não tem mana suficiente para que a potência desta magia seja maior que o dobro daquela da magia "Atrair" vinculada à casa em que alvo está.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

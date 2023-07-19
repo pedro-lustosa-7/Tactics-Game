@@ -108,8 +108,15 @@ defineProperties: {
           effectParity = effectSegment.getChild( `${ spellOwner.parity }-parity` ),
           method = period.name.startsWith( 'pre-combat' ) ? 'applyPreCombatEffect' : 'applyPostCombatEffect';
 
-      // Adiciona evento para provocar efeito da magia no início do estágio pertinente
+      // Eventos
+
+      /// Para provocar efeito da magia no início do estágio pertinente
       m.events.flowChangeEnd.begin.add( effectParity, spell.content.effects[ method ], { context: spell.content.effects, once: true } );
+
+      /// Para, ao fim do período intersticial, remover evento para provocar efeito da magia no início do estágio pertinente, para caso não tenha sido provocado
+      m.events.flowChangeEnd.finish.add( period, () =>
+        m.events.flowChangeEnd.begin.remove( effectParity, spell.content.effects[ method ], { context: spell.content.effects } ),
+      { once: true } );
     }
   }
 }

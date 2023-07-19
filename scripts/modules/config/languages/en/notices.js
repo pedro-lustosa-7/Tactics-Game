@@ -391,6 +391,8 @@ import * as m from '../../../../modules.js';
         return 'The target must have channeling flow cost.';
       case 'target-must-have-r1-to-r4-range':
         return 'The target\'s range must be between R1 and R4.';
+      case 'spell-potency-must-be-greater-than-spell-attract-potency':
+        return 'The committer does not have enough mana for this spell\'s potency to be greater than twice that of the "Attract" spell attached to the card slot in which the target is.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

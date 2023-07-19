@@ -105,34 +105,27 @@ defineProperties: {
           break setProperties;
         }
 
-        // Gera modal para seleção do vinculante do equipamento mirado pela ação
-        let modal = new m.SelectModal( {
-                      text: m.languages.notices.getModalText( 'select-item-attacher' ),
-                      inputsArray: this.validAttachers.map( function ( attacher ) {
-                        return {
-                          text: attacher.content.designation.title + ' (' +
-                            ( attacher.isEmbedded ?
-                                m.languages.snippets.embedded :
-                                m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
-                            ) +
-                          ')',
-                          action: function () {
-                            // Define vinculante do equipamento mirado pela ação como o escolhido pelo jogador
-                            action.itemAttacher = attacher;
+        // Gera modal para seleção do vinculante do equipamento mirado pela ação, e aguarda essa seleção
+        yield new m.SelectModal( {
+          text: m.languages.notices.getModalText( 'select-item-attacher' ),
+          inputsArray: this.validAttachers.map( function ( attacher ) {
+            return {
+              text: attacher.content.designation.title + ' (' +
+                ( attacher.isEmbedded ?
+                    m.languages.snippets.embedded :
+                    m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
+                ) +
+              ')',
+              action: function () {
+                // Define vinculante do equipamento mirado pela ação como o escolhido pelo jogador
+                action.itemAttacher = attacher;
 
-                            // Prossegue com execução da ação
-                            return action.currentExecution.next();
-                          }
-                        };
-                      } ),
-                      isToKeepAfterAction: true
-                    } );
-
-        // Inseri modal na tela, e aguarda escolha do vinculante
-        yield modal.insert();
-
-        // Remove modal para seleção do vinculante do equipamento
-        modal.remove();
+                // Prossegue com execução da ação
+                return action.currentExecution.next();
+              }
+            };
+          } )
+        } ).insert();
       }
 
       // Aciona ação

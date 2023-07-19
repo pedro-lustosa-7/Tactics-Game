@@ -99,20 +99,13 @@ defineProperties: {
         // Não executa bloco caso quantidade de mana a ser absorvida já tenha sido definida
         if( this.manaToAbsorb ) break setManaToAbsorb;
 
-        // Gera modal para definição da quantidade de mana a ser absorvida
-        let modal = new m.PromptModal( {
+        // Gera modal para definição da quantidade de mana a ser absorvida, e aguarda definição dessa quantidade
+        yield new m.PromptModal( {
           name: 'mana-absorption-modal',
           text: m.languages.notices.getModalText( 'assign-mana-to-absorb' ),
           inputConfig: configManaAbsorptionModal.bind( this ),
-          action: assignMana.bind( this ),
-          isToKeepAfterAction: true
-        } );
-
-        // Inseri na tela modal, e interrompe execução da função para que usuário defina a quantidade de mana a ser absorvida
-        yield modal.insert();
-
-        // Remove modal sobre mana a ser absorvido
-        modal.remove();
+          action: assignMana.bind( this )
+        } ).insert();
       }
 
       // Aciona ação

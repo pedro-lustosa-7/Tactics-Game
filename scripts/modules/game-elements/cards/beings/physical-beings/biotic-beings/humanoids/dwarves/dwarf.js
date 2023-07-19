@@ -152,7 +152,7 @@ defineProperties: {
     // Identificadores pós-validação
     var spellPath = spell.content.typeset.path,
         allowedMana = manaToAssign || action.getMaxAssignableMana(),
-        predictedPotency = spell.gaugePotency( allowedMana, action.committer ),
+        predictedPotency = spell.gaugePotency( action, allowedMana ),
         minPotency = 5;
 
     // Caso magia seja de Enoth ou Voth e sua potência prevista seja menor que a mínima permitida pela característica, indica que ela é inválida

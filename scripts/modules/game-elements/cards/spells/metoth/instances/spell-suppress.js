@@ -76,9 +76,7 @@ defineProperties: {
       }
 
       // Identificadores
-      var channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == target && gameAction instanceof m.ActionChannel ),
-          channeler = action.committer,
-          allowedMana = action.manaToAssign || action.getMaxAssignableMana();
+      var channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == target && gameAction instanceof m.ActionChannel );
 
       // Invalida magia caso alvo não esteja canalizando uma magia
       if( !channelAction )
@@ -89,7 +87,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-channeling-spell-with-assigned-mana' ) );
 
       // Invalida magia caso potência prevista da magia alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
-      if( channelAction.target.gaugePotency( channelAction.manaToAssign, target ) > spell.gaugePotency( allowedMana, channeler ) )
+      if( channelAction.target.gaugePotency( channelAction ) > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-target-spell' ) );
 
       // Indica que alvo é válido
@@ -105,12 +103,11 @@ defineProperties: {
       }
 
       // Identificadores
-      var { committer: channeler } = action,
-          channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == spell.target && gameAction instanceof m.ActionChannel ),
+      var channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == spell.target && gameAction instanceof m.ActionChannel ),
           manaToAssign = 1;
 
-      // Enquanto mana a ser atribuído for menor que a potência prevista da magia de alvo, incrementa-o em 1
-      while( spell.gaugePotency( manaToAssign, channeler ) < channelAction.target.gaugePotency( channelAction.manaToAssign, spell.target ) ) manaToAssign++;
+      // Enquanto potência prevista do mana a ser atribuído for menor que a potência prevista da magia de alvo, incrementa em 1 o mana
+      while( spell.gaugePotency( action, manaToAssign ) < channelAction.target.gaugePotency( channelAction ) ) manaToAssign++;
 
       // Informa usuário sobre mana previsto para uso, e aguarda seu consentimento
       return new m.ConfirmationModal( {

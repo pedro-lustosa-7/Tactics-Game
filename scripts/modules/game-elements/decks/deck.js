@@ -282,6 +282,7 @@ defineProperties: {
 
           // Atribuição de pontuação comparativa
           for( let card of [ a, b ] ) {
+            // Identificadores
             let cardValue = '';
 
             // Por tipo primitivo
@@ -334,7 +335,7 @@ defineProperties: {
           }
 
           // Compara valor da primeira carta com a segunda, e as ordena crescentemente
-          return cardValues[0] - cardValues[1];
+          return cardValues[ 0 ] - cardValues[ 1 ];
         } );
       }
 

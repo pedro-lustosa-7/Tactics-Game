@@ -567,8 +567,32 @@ defineProperties: {
     /// Descrição
     effects.description = '';
 
-    /// Indica se efeito está ativo
+    /// Indica se efeito da carta está ativo
     effects.isEnabled = false;
+
+    /// Ativa efeito da carta
+    effects.enable = function () {
+      // Não executa função caso carta não esteja em uso
+      if( !card.isInUse ) return false;
+
+      // Indica que efeito da carta está ativo
+      this.isEnabled = true;
+
+      // Retorna carta
+      return card;
+    }
+
+    /// Desativa efeito da carta
+    effects.disable = function () {
+      // Não executa função caso carta não esteja em uso
+      if( !card.isInUse ) return card;
+
+      // Indica que efeito da carta está inativo
+      this.isEnabled = false;
+
+      // Retorna carta
+      return card;
+    }
 
     // Atribuição de propriedades de 'coins'
     let coins = card.coins;

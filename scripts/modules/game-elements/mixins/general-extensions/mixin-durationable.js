@@ -29,13 +29,9 @@ export const mixinDurationable = function () {
 
     /// Encerra uso da magia
     this.finishUse = function () {
-      console.log( 'Starting finishUse: ' + m.GameMatch.getActiveBreaks() );
-
       // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
       while( m.GameMatch.getActiveBreaks().length )
         return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
-
-      console.log( 'Ending finishUse: ' + m.GameMatch.getActiveBreaks() );
 
       // Desusa magia
       return setTimeout( () => spell.disuse() );
