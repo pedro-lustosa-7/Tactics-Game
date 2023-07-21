@@ -86,6 +86,78 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
+        m.oAssert( action.target == spell );
+      }
+
+      // Identificadores
+      var weakenedCondition = target.conditions.find( condition => condition instanceof m.ConditionWeakened );
+
+      // Invalida magia caso alvo esteja com quantidade máxima de marcadores de enfraquecido
+      if( weakenedCondition && weakenedCondition.markers >= weakenedCondition.maxMarkers )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-weakened-markers' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Delega operação para função em comum com 'sustainEffect'
+      return this.apply();
+    }
+
+    /// Provoca efeito relativo à sustentação da magia
+    effects.sustainEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'sustain' && eventTarget == spell );
+
+      // Delega operação para função em comum com 'useEffect'
+      return this.apply();
+    }
+
+    /// Aplica efeito da magia
+    effects.apply = function () {
+      // Identificadores
+      var { target } = spell,
+          strengthenedCondition = target.conditions.find( condition => condition instanceof m.ConditionStrengthened );
+
+      // Caso alvo tenha condição 'fortalecido', decrementa em 1 seus marcadores e encerra função
+      if( strengthenedCondition ) return strengthenedCondition.decrease();
+
+      // Captura ou gera condição 'enfraquecido'
+      let weakenedCondition = target.conditions.find( condition => condition instanceof m.ConditionWeakened ) ?? new m.ConditionWeakened();
+
+      // Aplica a alvo condição 'enfraquecido', ou incrementa em 1 seu marcador
+      weakenedCondition.apply( target );
+
+      // Caso marcadores de enfraquecido tenham atingido seu limite, indica que magia não deve (mais) ser sustentada
+      if( weakenedCondition.markers >= weakenedCondition.maxMarkers ) spell.isToStopSustain = true;
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

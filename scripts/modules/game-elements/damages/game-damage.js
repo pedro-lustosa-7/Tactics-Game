@@ -209,9 +209,6 @@ defineProperties: {
         // Reduz pontos de [vida/energia] do alvo
         beingAttributes.reduce( damage.totalPoints, targetAttribute );
 
-        // Caso [vida/energia] do alvo tenha sido zerada, remove-o
-        if( !beingAttributes.current[ targetAttribute ] ) being.inactivate( 'withdrawn' );
-
         // Sinaliza para dano fim de seu infligimento
         m.events.damageChangeEnd.inflict.emit( damage, dataToEmit );
       }

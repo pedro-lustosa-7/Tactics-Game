@@ -661,6 +661,8 @@ export { ConditionPossessed } from './modules/game-elements/conditions/binary-co
 ///// Condições Graduais
 export { GradedCondition } from './modules/game-elements/conditions/graded-conditions/graded-condition.js';
 export { ConditionIgnited } from './modules/game-elements/conditions/graded-conditions/instances/condition-ignited.js';
+export { ConditionStrengthened } from './modules/game-elements/conditions/graded-conditions/instances/condition-strengthened.js';
+export { ConditionWeakened } from './modules/game-elements/conditions/graded-conditions/instances/condition-weakened.js';
 export { ConditionEmboldened } from './modules/game-elements/conditions/graded-conditions/instances/condition-emboldened.js';
 export { ConditionEnraged } from './modules/game-elements/conditions/graded-conditions/instances/condition-enraged.js';
 

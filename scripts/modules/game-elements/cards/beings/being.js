@@ -34,8 +34,14 @@ export const Being = function ( config = {} ) {
     this.gridOrder = this.constructor.gridOrder;
   }
 
-  /// Montagem do objeto de registro de mudanças em atributos
-  for( let attribute in attributes.current ) attributes.changes[ attribute ] = [];
+  /// Itera por atributos manipuláveis via modificadores
+  for( let attribute of [ 'stamina', 'will' ] ) {
+    // Filtra atributos que não existam no ente alvo
+    if( !( attribute in attributes.current ) ) continue;
+
+    // Gera arranjo para registro de modificações no atributo alvo
+    attributes.changes[ attribute ] = [];
+  }
 
   /// Atribuição de manobras
 
@@ -257,6 +263,22 @@ defineProperties: {
 
       // Retorna objeto literal do ente
       return dataObject;
+    }
+
+    /// Remove ente caso algum de seus atributos-chave chege a 0
+    being.removeOnLackOfAttribute = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType } = eventData,
+          beingAttributes = this.content.stats.attributes;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'card-content' && [ 'health', 'energy', 'stamina', 'will' ].includes( eventType ) );
+        m.oAssert( eventType in beingAttributes.current );
+      }
+
+      // Caso atributo alvo tenha sido ajustado para 0, afasta seu ente
+      if( !beingAttributes.current[ eventType ] ) this.inactivate( 'withdrawn' );
     }
 
     /// Previne eventuais ações de ente após ele sofrer dano

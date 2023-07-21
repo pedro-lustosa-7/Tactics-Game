@@ -393,6 +393,10 @@ import * as m from '../../../../modules.js';
         return 'The target\'s range must be between R1 and R4.';
       case 'spell-potency-must-be-greater-than-spell-attract-potency':
         return 'The committer does not have enough mana for this spell\'s potency to be greater than twice that of the "Attract" spell attached to the card slot in which the target is.';
+      case 'target-must-not-have-max-strengthened-markers':
+        return 'The target must not have the maximum number of strengthened markers.';
+      case 'target-must-not-have-max-weakened-markers':
+        return 'The target must not have the maximum number of weakened markers.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -664,7 +668,7 @@ import * as m from '../../../../modules.js';
 
           // Identificadores
           let manaToAssignSnippet = !manaToAssign ?
-                '' : `, via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }`,
+                '' : `via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }`,
               spellModifiersSnippet = !spellModifiers.length ?
                 '' : `also spending ${ modifierManaToAssign } mana point${ modifierManaToAssign == 1 ? '' : 's' }`;
 

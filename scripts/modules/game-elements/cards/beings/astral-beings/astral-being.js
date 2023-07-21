@@ -13,6 +13,12 @@ export const AstralBeing = function ( config = {} ) {
 
   // Superconstrutor
   m.Being.call( this, config );
+
+  // Eventos
+
+  /// Para afastar ente astral caso sua energia ou vontade chegue a 0
+  for( let eventName of [ 'energy', 'will' ] )
+    m.events.cardContentEnd[ eventName ].add( this, this.removeOnLackOfAttribute );
 }
 
 /// Propriedades do construtor

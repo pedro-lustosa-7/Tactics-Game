@@ -7,6 +7,11 @@ import * as m from '../../../../../../modules.js';
 export const BioticBeing = function ( config = {} ) {
   // Superconstrutor
   m.PhysicalBeing.call( this, config );
+
+  // Eventos
+
+  /// Para afastar ente biótico caso seu vigor ou vontade chegue a 0
+  for( let eventName of [ 'stamina', 'will' ] ) m.events.cardContentEnd[ eventName ].add( this, this.removeOnLackOfAttribute );
 }
 
 /// Propriedades do construtor

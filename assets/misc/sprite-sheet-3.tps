@@ -211,21 +211,25 @@
             <key type="filename">../images/source/cards/goblins/goblin-veteran-crossbowman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-axeman.png</key>
+            <key type="filename">../images/source/cards/humans/human-elite-bowman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-axeman.png</key>
+            <key type="filename">../images/source/cards/humans/human-regular-bowman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-axeman.png</key>
+            <key type="filename">../images/source/cards/humans/human-rookie-bowman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-rookie-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-axeman.png</key>
+            <key type="filename">../images/source/cards/humans/human-veteran-bowman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-veteran-spearman.png</key>
@@ -398,6 +402,10 @@
                     <filename>../images/source/cards/humans/human-veteran-slingman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-swordsman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-bowman.png</filename>
                 </array>
             </struct>
         </map>

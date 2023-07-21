@@ -35,6 +35,9 @@ defineProperties: {
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = 'pre-combat-break-period';
 
+    /// Tipo de alvo a que condição se aplica
+    condition.targetType = m.BioticBeing;
+
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 5;
 

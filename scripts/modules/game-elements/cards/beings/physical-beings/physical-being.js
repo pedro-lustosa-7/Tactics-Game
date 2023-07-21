@@ -16,6 +16,11 @@ export const PhysicalBeing = function ( config = {} ) {
 
   // Superconstrutor
   m.Being.call( this, config );
+
+  // Eventos
+
+  /// Para afastar ente físico caso sua vida chegue a 0
+  m.events.cardContentEnd.health.add( this, this.removeOnLackOfAttribute );
 }
 
 /// Propriedades do construtor

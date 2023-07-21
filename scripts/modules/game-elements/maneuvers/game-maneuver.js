@@ -70,6 +70,9 @@ defineProperties: {
       // Caso modificador passado já exista, remove o antigo
       if( currentModifierIndex != -1 ) this.dropModifier( statName, modifierName );
 
+      // Não continua função caso valor do modificador passado seja 0
+      if( !number ) return this;
+
       // Caso estatística alvo seja o alcance, realiza alteração adaptada
       if( statName == 'range' ) statHeading[ lastKey ] = this.range.replace( /\d/g, '' ) + ( Number( this.range.replace( /\D/g, '' ) ) + number )
 

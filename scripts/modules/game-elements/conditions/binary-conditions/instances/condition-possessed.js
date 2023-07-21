@@ -41,6 +41,9 @@ defineProperties: {
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = 'combat-period';
 
+    /// Tipo de alvo a que condição se aplica
+    condition.targetType = m.BioticBeing;
+
     /// Jogador que controla alvo da condição
     condition.controller = null;
 
@@ -50,7 +53,7 @@ defineProperties: {
       var { eventCategory, eventType, conditionTarget: target } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof m.Being );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof this.targetType );
 
       // Impede ações em andamento do alvo da condição
       m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );

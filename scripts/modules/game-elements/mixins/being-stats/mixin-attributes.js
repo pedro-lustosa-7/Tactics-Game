@@ -17,12 +17,11 @@ export const mixinAttributes = function () {
     /// Para registro de mudanças nos atributos
     changes: {},
     // Aumenta valor atual de atributo segundo íntegro passado
-    increase: function ( number, attribute, modifierName = '' ) {
+    increase: function ( number, attribute ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
-        m.oAssert( !modifierName || typeof modifierName == 'string' );
       }
 
       // Identificadores
@@ -41,9 +40,6 @@ export const mixinAttributes = function () {
       // Atualiza valor do atributo alvo
       this.current[ attribute ] += effectiveNumber;
 
-      // Caso tenha sido passado um nome de modificador, registra ou atualiza alteração
-      if( modifierName ) this.updateModifier( attribute, effectiveNumber, modifierName );
-
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, number: effectiveNumber } );
 
@@ -51,12 +47,11 @@ export const mixinAttributes = function () {
       return this;
     },
     // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
-    decrease: function ( number, attribute, modifierName = '' ) {
+    decrease: function ( number, attribute ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
-        m.oAssert( !modifierName || typeof modifierName == 'string' );
       }
 
       // Identificadores
@@ -75,9 +70,6 @@ export const mixinAttributes = function () {
       // Atualiza valor do atributo alvo
       this.current[ attribute ] -= effectiveNumber;
 
-      // Caso tenha sido passado um nome de modificador, registra ou atualiza alteração
-      if( modifierName ) this.updateModifier( attribute, -effectiveNumber, modifierName );
-
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, number: effectiveNumber } );
 
@@ -85,12 +77,11 @@ export const mixinAttributes = function () {
       return this;
     },
     // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
-    restore: function ( number, attribute, modifierName = '' ) {
+    restore: function ( number, attribute ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
-        m.oAssert( !modifierName || typeof modifierName == 'string' );
       }
 
       // Identificadores
@@ -107,9 +98,6 @@ export const mixinAttributes = function () {
       // Atualiza valor do atributo alvo
       this.current[ attribute ] += effectiveNumber;
 
-      // Caso tenha sido passado um nome de modificador, registra ou atualiza alteração
-      if( modifierName ) this.updateModifier( attribute, effectiveNumber, modifierName );
-
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, number: effectiveNumber } );
 
@@ -117,12 +105,11 @@ export const mixinAttributes = function () {
       return this;
     },
     // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
-    reduce: function ( number, attribute, modifierName = '' ) {
+    reduce: function ( number, attribute ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
-        m.oAssert( !modifierName || typeof modifierName == 'string' );
       }
 
       // Identificadores
@@ -138,9 +125,6 @@ export const mixinAttributes = function () {
 
       // Atualiza valor do atributo alvo
       this.current[ attribute ] -= effectiveNumber;
-
-      // Caso tenha sido passado um nome de modificador, registra ou atualiza alteração
-      if( modifierName ) this.updateModifier( attribute, -effectiveNumber, modifierName );
 
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, number: effectiveNumber } );
@@ -173,7 +157,7 @@ export const mixinAttributes = function () {
         this.current[ attribute ] += effectiveNumber;
 
         // Limpa modificadores de atributo alvo
-        while( this.changes[ attribute ].length ) this.changes[ attribute ].pop();
+        while( this.changes[ attribute ]?.length ) this.changes[ attribute ].pop();
 
         // Sinaliza fim da mudança de atributo
         if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'reset', attribute: attribute, number: effectiveNumber } );
@@ -182,30 +166,50 @@ export const mixinAttributes = function () {
       // Retorna atributos
       return this;
     },
-    // Registra ou atualiza modificador passado
-    updateModifier: function ( attribute, number, modifierName ) {
+    // Atualiza um atributo que possa ser atualizado via a conjunção de seus modificadores
+    updateModificableAttribute: function ( attribute, number, modifierName ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.changes );
-        m.oAssert( number && Number.isInteger( number ) );
+        m.oAssert( Number.isInteger( number ) );
         m.oAssert( modifierName && typeof modifierName == 'string' );
       }
 
       // Identificadores
-      var attributeModifiers = this.changes[ attribute ],
-          modifierIndex = attributeModifiers.findIndex( modifierObject => modifierObject.name == modifierName );
+      var attributeModifiers = this.changes[ attribute ];
 
-      // Caso modificador passado ainda não exista, adiciona-o ao registro de atributos
-      if( modifierIndex == -1 ) attributeModifiers.push( { name: modifierName, value: number  } )
+      // Adiciona ou atualiza modificação ao atributo alvo
+      updateModifiers: {
+        // Identificadores
+        let modifierIndex = attributeModifiers.findIndex( modifierObject => modifierObject.name == modifierName );
 
-      // Do contrário
-      else {
-        // Atualiza valor do modificador
-        attributeModifiers[ modifierIndex ].value += number;
+        // Caso modificador passado ainda não exista, adiciona-o ao registro de atributos
+        if( modifierIndex == -1 ) attributeModifiers.push( { name: modifierName, value: number  } )
 
-        // Caso valor atual do modificador seja 0, remove-o
-        if( !attributeModifiers[ modifierIndex ].value ) attributeModifiers.splice( modifierIndex, 1 );
+        // Do contrário
+        else {
+          // Atualiza valor do modificador
+          attributeModifiers[ modifierIndex ].value = number;
+
+          // Caso valor atual do modificador seja 0, remove-o
+          if( !attributeModifiers[ modifierIndex ].value ) attributeModifiers.splice( modifierIndex, 1 );
+        }
       }
+
+      // Atualiza valor do atributo alvo
+      updateAttribute: {
+        // Identificadores
+        let [ baseValue, currentValue ] = [ this.base[ attribute ], this.current[ attribute ] ],
+            modifiersSum = attributeModifiers.reduce( ( accumulator, current ) => accumulator += current.value, 0 ),
+            finalResult = Math.max( 0, Math.min( 10, baseValue + modifiersSum ) ),
+            valueToApply = currentValue - finalResult;
+
+        // Realiza ajuste no atributo alvo
+        valueToApply < 0 ? this.increase( Math.abs( valueToApply ), attribute ) : this.reduce( valueToApply, attribute );
+      }
+
+      // Retorna atributos
+      return this;
     }
   }
 };

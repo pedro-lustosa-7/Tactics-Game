@@ -30,32 +30,11 @@ defineProperties: {
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = 'pre-combat-break-period';
 
+    /// Tipo de alvo a que condição se aplica
+    condition.targetType = m.BioticBeing;
+
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 5;
-
-    /// Inicia efeitos da condição
-    condition.begin = function ( eventData = {} ) {
-      // Identificadores
-      var { eventCategory, eventType, conditionTarget: target } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.BioticBeing );
-
-      // Retorna condição
-      return this;
-    }
-
-    /// Encerra efeitos da condição
-    condition.finish = function ( eventData = {} ) {
-      // Identificadores
-      var { eventCategory, eventType, conditionTarget: target } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof m.BioticBeing );
-
-      // Retorna condição
-      return this;
-    }
 
     /// Retorna bônus de ataque da condição
     condition.getAttackBonus = function ( markers = this.markers ) {

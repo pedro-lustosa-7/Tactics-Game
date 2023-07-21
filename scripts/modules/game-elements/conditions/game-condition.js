@@ -44,6 +44,9 @@ defineProperties: {
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = '';
 
+    /// Tipo de alvo a que condição se aplica
+    condition.targetType = m.Being;
+
     // Aplica condição a um ente
     condition.apply = function ( target, expireStage, gainedMarkers = 1 ) {
       // Identificadores pré-validação
@@ -53,7 +56,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( matchFlow.phase instanceof m.BattlePhase );
         m.oAssert( !this.target || this.target == target );
-        m.oAssert( target instanceof m.Being );
+        m.oAssert( target instanceof this.targetType );
         m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
 
@@ -76,12 +79,12 @@ defineProperties: {
       // Registra alvo da condição
       this.target = target;
 
-      // Atualiza dados da condição
-      updateData.call( this );
-
       // Se condição deve ser removida até o fim do período do combate, adiciona evento para sua remoção nesse momento
       if( this.maxExpireStageName == 'combat-period' )
         m.events.flowChangeEnd.finish.add( matchFlow.turn.getChild( 'combat-period' ), this.drop, { context: this, once: true } );
+
+      // Atualiza dados da condição
+      updateData.call( this );
 
       // Sinaliza aos alvos pertinentes fim da aplicação da condição
       for( let eventTarget of eventTargets ) m.events.conditionChangeEnd.apply.emit( eventTarget, { condition: this, conditionTarget: target } );
@@ -106,7 +109,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( this.target instanceof m.Being );
+        m.oAssert( this.target instanceof this.targetType );
         m.oAssert( !expireStage || expireStage instanceof m.FlowUnit && [ 'period', 'block', 'segment', 'parity' ].includes( expireStage.flowType ) );
       }
 

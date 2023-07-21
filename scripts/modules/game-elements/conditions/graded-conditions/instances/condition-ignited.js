@@ -35,6 +35,9 @@ defineProperties: {
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = 'combat-period';
 
+    /// Tipo de alvo a que condição se aplica
+    condition.targetType = m.PhysicalBeing;
+
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 3;
 
@@ -49,7 +52,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.PhysicalBeing );
+        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof this.targetType );
         m.oAssert( matchFlow.period instanceof m.CombatPeriod );
       }
 
@@ -69,7 +72,7 @@ defineProperties: {
       var { eventCategory, eventType, conditionTarget: target } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof m.PhysicalBeing );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof this.targetType );
 
       // Zera dano total a ser infligido
       this.damageToInflict = 0;
@@ -189,9 +192,6 @@ defineProperties: {
 
           // Reduz pontos de vida do alvo da condição
           beingAttributes.reduce( fireDamage.totalPoints, 'health' );
-
-          // Caso vida do alvo tenha sido zerada, remove-o
-          if( !beingAttributes.current.health ) targetBeing.inactivate( 'withdrawn' );
 
           // Sinaliza fim do infligimento do dano
           m.events.damageChangeEnd.inflict.emit( fireDamage, dataToEmit );

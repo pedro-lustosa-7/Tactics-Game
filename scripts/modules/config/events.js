@@ -656,66 +656,10 @@ defineProperties: {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana', target, handler, config )
-    };
-
-    // Mudança de mana de Metoth
-    cardContentStart.manaMetoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-metoth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-metoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-mana-metoth', 'card-content-start-mana', 'card-content-start-any' );
-      }
-    };
-
-    // Mudança de mana de Enoth
-    cardContentStart.manaEnoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-enoth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-enoth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-mana-enoth', 'card-content-start-mana', 'card-content-start-any' );
-      }
-    };
-
-    // Mudança de mana de Powth
-    cardContentStart.manaPowth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-powth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-powth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-mana-powth', 'card-content-start-mana', 'card-content-start-any' );
-      }
-    };
-
-    // Mudança de mana de Voth
-    cardContentStart.manaVoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-voth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-voth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-mana-voth', 'card-content-start-mana', 'card-content-start-any' );
-      }
-    };
-
-    // Mudança de mana de Faoth
-    cardContentStart.manaFaoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-faoth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-faoth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-mana-faoth', 'card-content-start-mana', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-mana', 'card-content-start-any' );
       }
     };
 
@@ -808,6 +752,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-start-conductivity', 'card-content-start-effectivity', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança de dano
+    cardContentStart.damage = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-damage', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-damage', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-damage', 'card-content-start-effectivity', 'card-content-start-any' );
       }
     };
 
@@ -966,66 +922,10 @@ defineProperties: {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana', target, handler, config )
-    };
-
-    // Mudança de mana de Metoth
-    cardContentEnd.manaMetoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-metoth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-metoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-mana-metoth', 'card-content-end-mana', 'card-content-end-any' );
-      }
-    };
-
-    // Mudança de mana de Enoth
-    cardContentEnd.manaEnoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-enoth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-enoth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-mana-enoth', 'card-content-end-mana', 'card-content-end-any' );
-      }
-    };
-
-    // Mudança de mana de Powth
-    cardContentEnd.manaPowth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-powth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-powth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-mana-powth', 'card-content-end-mana', 'card-content-end-any' );
-      }
-    };
-
-    // Mudança de mana de Voth
-    cardContentEnd.manaVoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-voth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-voth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-mana-voth', 'card-content-end-mana', 'card-content-end-any' );
-      }
-    };
-
-    // Mudança de mana de Faoth
-    cardContentEnd.manaFaoth = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-faoth', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-faoth', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-mana-faoth', 'card-content-end-mana', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-mana', 'card-content-end-any' );
       }
     };
 
@@ -1118,6 +1018,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-end-conductivity', 'card-content-end-effectivity', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de dano
+    cardContentEnd.damage = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-damage', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-damage', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-damage', 'card-content-end-effectivity', 'card-content-end-any' );
       }
     };
 

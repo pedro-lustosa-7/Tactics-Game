@@ -30,6 +30,9 @@ defineProperties: {
     /// Nome do estágio limite para remoção da condição
     condition.maxExpireStageName = 'combat-period';
 
+    /// Tipo de alvo a que condição se aplica
+    condition.targetType = m.BioticBeing;
+
     /// Inicia efeitos da condição
     condition.begin = function ( eventData = {} ) {
       // Identificadores
@@ -38,7 +41,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.BioticBeing );
+        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof this.targetType );
         m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
       }
 

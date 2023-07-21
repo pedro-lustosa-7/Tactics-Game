@@ -37,7 +37,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof m.Being );
+        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof this.targetType );
         m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
       }
 
@@ -62,7 +62,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof m.Being );
+        m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof this.targetType );
         m.oAssert( conditionIndex > -1 );
       }
 
