@@ -1337,7 +1337,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Before the fight, the orc chieftain was assisted by a shaman, who provided his body with hyper-regenerative capabilities. Thus, the injuries he suffered only made him fight more fiercely.',
                 effects:
-                  'In post-combats, target restores a percentage of their base health, equal to 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
+                  'In post-combats, target restores a percentage of their base health, equal to 10% per point of this spell\'s potency plus 5% per point of target\'s stamina.\n\n' +
                   'The percentage of health to be restored is adjusted to 90% if it exceeds this value.'
               };
             case 'body-cleansing':
@@ -1383,7 +1383,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gloriously equipped, our champion won all his battles, until the one in which a villainous channeler was in the audience. That night, his entire body necrosed, and left us with a dying man in agony.',
                 effects:
-                  'In post-combats, target loses a percentage of their base health, equal to 55% minus 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
+                  'In post-combats, target loses a percentage of their base health, equal to 55% plus 10% per point of this spell\'s potency and minus 5% per point of target\'s stamina.\n\n' +
                   'The percentage of health to be lost is adjusted to 90% if it exceeds this value.'
               };
             case 'heartstop':
@@ -1392,8 +1392,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'After my infiltration of the camp, the captain, shortly after I spotted him, was stricken with a fatal cardiac arrest. His subordinates thought it was a death of natural causes.',
                 effects:
-                  'Withdraws target.\n\n' +
-                  'This spell\'s minimum mana cost is equal to target\'s stamina.'
+                  'Target\'s stamina must be less than 5.\n\n' +
+                  'Withdraws target.'
               };
             case 'shrinkage':
               return {

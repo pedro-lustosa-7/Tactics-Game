@@ -55,7 +55,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'R1';
+    currentStats.range = 'R0';
 
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
@@ -67,10 +67,54 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 1;
+    currentManaCostToChannel.min = 2;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 4;
+    currentManaCostToChannel.max = 2;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
+
+      // Identificadores
+      var targetAttributes = target.content.stats.attributes;
+
+      // Invalida magia caso vigor de alvo não seja menor que 5
+      if( targetAttributes.current.stamina >= 5 )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-less-than-5-stamina' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Identificadores pós-validação
+      var { target } = spell;
+
+      // Afasta alvo
+      target.inactivate( 'withdrawn' );
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

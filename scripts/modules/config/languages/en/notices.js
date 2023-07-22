@@ -391,12 +391,12 @@ import * as m from '../../../../modules.js';
         return 'The target must have channeling flow cost.';
       case 'target-must-have-r1-to-r4-range':
         return 'The target\'s range must be between R1 and R4.';
-      case 'spell-potency-must-be-greater-than-spell-attract-potency':
-        return 'The committer does not have enough mana for this spell\'s potency to be greater than twice that of the "Attract" spell attached to the card slot in which the target is.';
       case 'target-must-not-have-max-strengthened-markers':
         return 'The target must not have the maximum number of strengthened markers.';
       case 'target-must-not-have-max-weakened-markers':
         return 'The target must not have the maximum number of weakened markers.';
+      case 'target-must-have-less-than-5-stamina':
+        return 'Target\'s stamina must be less than 5.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1215,6 +1215,8 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ attackerName } attacked ${ defenderName } with ${ attackName }${ defenseSnippet }. ${ finalSnippet }.`;
       }
+      case 'combat-break-result':
+        return 'This is the result of the combat break.';
       case 'inflicted-damage': {
         // Identificadores
         let { damages, damageTarget: being, isToBeRemoved = false, isFull = false } = config,
@@ -1343,6 +1345,43 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ beingName } lost ${ markersSnippet }the "${ conditionName }" condition.`;
+      }
+      case 'action-prevented': {
+        // Identificadores
+        let { action, action: { committer }, isFull = false, isInvalid = false } = config,
+            actionName = m.languages.keywords.getAction( action.name ).toLowerCase(),
+            committerName = committer.content.designation.full,
+            validitySnippet = isInvalid ? ', as it is no longer valid' : '';
+
+        // Para caso descrição deva ser uma completa
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
+
+        // Retorno do texto
+        return `The "${ actionName }" action of ${ committerName } was prevented${ validitySnippet }.`;
+      }
+      case 'magical-shot-prevented-by-attract': {
+        // Identificadores
+        let spellName = config.spell.content.designation.full,
+            targetName = config.target.content.designation.full,
+            snippetTense = config.presentTense ? 'prevents' : 'prevented';
+
+        // Retorno do texto
+        return `The "Attract" spell ${ snippetTense } "${ spellName }" from affecting ${ targetName }.`;
+      }
+      case 'condition-prevented-by-body-cleasing': {
+        // Identificadores
+        let conditionName = m.languages.keywords.getCondition( config.conditionName ).toLowerCase(),
+            targetName = config.target.content.designation.full,
+            snippetTense = config.presentTense ? 'prevents' : 'prevented';
+
+        // Retorno do texto
+        return `The "Body Cleansing" spell ${ snippetTense } ${ targetName } from receiving the "${ conditionName }" condition.`;
       }
       default:
         return m.languages.defaultFallback;
@@ -1473,29 +1512,8 @@ import * as m from '../../../../modules.js';
         return 'This game requires a browser that supports WebGL.';
       case 'player-parity':
         return `You are the ${ m.languages.keywords.getParity( config.parity ).toLowerCase() } player.`;
-      case 'action-prevented': {
-        // Identificadores
-        let { action, action: { committer }, isFull = false, isInvalid = false } = config,
-            actionName = m.languages.keywords.getAction( action.name ).toLowerCase(),
-            committerName = committer.content.designation.full,
-            validitySnippet = isInvalid ? ', as it is no longer valid' : '';
-
-        // Para caso descrição deva ser uma completa
-        if( isFull ) {
-          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
-          committerName += committer.content.designation.getIndex( true );
-
-          // Complementa nome do acionante com indicação de em que casa está
-          committerName += m.languages.snippets.getCardPosition( committer );
-        }
-
-        // Retorno do texto
-        return `The "${ actionName }" action of ${ committerName } was prevented${ validitySnippet }.`;
-      }
       case 'deck-viewing-no-selected-row':
         return 'There is no row selected for this operation.';
-      case 'combat-break-result':
-        return 'This is the result of the combat break.';
       default:
         return m.languages.defaultFallback;
     }

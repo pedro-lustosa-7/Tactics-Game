@@ -14,6 +14,9 @@ export const SpellBodyCleansing = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Condições afetadas pelo efeito da magia
+  SpellBodyCleansing.conditionsToPrevent = [ 'condition-weakened', 'condition-unlivened', 'condition-diseased', 'condition-possessed' ];
+
   // Iniciação de propriedades
   SpellBodyCleansing.init = function ( spell ) {
     // Chama 'init' ascendente
@@ -70,7 +73,78 @@ defineProperties: {
     currentManaCostToChannel.min = 1;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 4;
+    currentManaCostToChannel.max = 2;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Ativa efeito da magia
+    effects.enable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return false;
+
+      // Identificadores pré-validação
+      var { target: being } = spell;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( being instanceof typeset.attachability );
+
+      // Identificadores pós-validação
+      var { conditionsToPrevent } = SpellBodyCleansing,
+          beingConditions = being.conditions.filter( condition => conditionsToPrevent.includes( condition.name ) );
+
+      // Remove do alvo da magia condições atuais indesejadas
+      for( let beingCondition of beingConditions ) beingCondition.drop();
+
+      // Indica que efeito da magia está ativo
+      this.isEnabled = true;
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Desativa efeito da magia
+    effects.disable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return spell;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
+
+      // Indica que efeito da magia está inativo
+      this.isEnabled = false;
+
+      // Retorna magia
+      return spell;
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
+  }
+
+  // Valida aplicação de uma condição ante efeito da magia
+  SpellBodyCleansing.validateConditionApply = function( target, conditionName, isBeforeApply = false ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( target instanceof m.Being );
+      m.oAssert( conditionName && typeof conditionName == 'string' );
+      m.oAssert( typeof isBeforeApply == 'boolean' );
+    }
+
+    // Valida aplicação da condição caso ela não seja uma das condições abarcadas por esta magia
+    if( !this.conditionsToPrevent.includes( conditionName ) ) return true;
+
+    // Valida aplicação da condição caso não exista uma magia 'Purificação Corporal' ativa em alvo
+    if( !target.getAllCardAttachments( 'external' ).filter( attachment => attachment instanceof this ).find( spell => spell.content.effects.isEnabled ) )
+      return true;
+
+    // Notifica que aplicação da condição a alvo foi impedida
+    return m.noticeBar.show( m.languages.notices.getOutcome(
+      'condition-prevented-by-body-cleasing', { target: target, conditionName: conditionName, presentTense: isBeforeApply }
+    ), isBeforeApply || target.getRelationships().opponent == m.GamePlayer.current ? 'red' : 'green' );
   }
 
   // Ordem inicial das variações desta carta na grade

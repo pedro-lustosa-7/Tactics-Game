@@ -67,6 +67,9 @@ defineProperties: {
       // Não executa função caso ente alvo não esteja ativo
       if( target.activity != 'active' ) return false;
 
+      // Valida aplicação da condição ante eventual magia 'Purificação Corporal' em alvo
+      if( !m.SpellBodyCleansing.validateConditionApply( target, condition.name ) ) return false;
+
       // Caso ente alvo já tenha condição, apenas atualiza seus dados
       if( currentCondition ) return updateData.call( currentCondition );
 

@@ -68,6 +68,25 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
+
+      // Invalida magia caso alvo não possa ser mirado devido à validação de 'Atrair'
+      if( !m.SpellAttract.validateMagicalShot( target, action, true ) ) return false;
+
+      // Indica que alvo é válido
+      return true;
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

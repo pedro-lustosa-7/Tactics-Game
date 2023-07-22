@@ -123,6 +123,9 @@ defineProperties: {
       if( ( target.content.typeset.experience?.level ?? 0 ) >= committerAttributes.current.power )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-less-experience-than-committer-power' ) );
 
+      // Validação da aplicação da condição 'possuído' ante 'Purificação Corporal'
+      if( !m.SpellBodyCleansing.validateConditionApply( target, 'condition-possessed', true ) ) return false;
+
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
     }
@@ -132,7 +135,8 @@ defineProperties: {
       // Identificadores
       var { committer, target } = this,
           committerAttributes = committer.content.stats.attributes,
-          targetAttributes = target.content.stats.attributes;
+          targetAttributes = target.content.stats.attributes,
+          formerIsQuiet = m.app.isQuiet;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -157,6 +161,21 @@ defineProperties: {
 
       // Invalida ação caso nível de experiência de alvo não seja menor que poder de acionante
       if( ( target.content.typeset.experience?.level ?? 0 ) >= committerAttributes.current.power ) return false;
+
+      // Invalida ação caso condição 'possuído' não possa mais ser aplicada devido à magia 'Purificação Corporal'
+      bodyCleasingValidation: {
+        // Força para ativada configuração 'isQuiet'
+        m.app.isQuiet = true;
+
+        // Captura resultado da validação
+        let validationResult = m.SpellBodyCleansing.validateConditionApply( target, 'condition-possessed' );
+
+        // Restaura configuração 'isQuiet' para seu valor original
+        m.app.isQuiet = formerIsQuiet;
+
+        // Invalida ação caso resultado da validação seja negativo
+        if( !validationResult ) return false;
+      }
 
       // Indica que ação foi revalidada com sucesso
       return true;

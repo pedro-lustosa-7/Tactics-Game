@@ -67,10 +67,76 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 1;
+    currentManaCostToChannel.min = 2;
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Ativa efeito da magia
+    effects.enable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return false;
+
+      // Identificadores
+      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
+
+      // Adiciona evento para preparar efeito a ocorrer no pós-combate
+      m.events.flowChangeEnd.begin.add( postCombat, postCombat.setSpellEffect, { context: spell } );
+
+      // Indica que efeito da magia está ativo
+      this.isEnabled = true;
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Desativa efeito da magia
+    effects.disable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return spell;
+
+      // Identificadores
+      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
+
+      // Remove evento para preparar efeito a ocorrer no pós-combate
+      m.events.flowChangeEnd.begin.remove( postCombat, postCombat.setSpellEffect, { context: spell } );
+
+      // Indica que efeito da magia está inativo
+      this.isEnabled = false;
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Aplica efeito da magia a ser resolvido no pós-combate
+    effects.applyPostCombatEffect = function () {
+      // Não executa função caso efeito da magia não esteja mais ativo
+      if( !this.isEnabled ) return;
+
+      // Identificadores
+      var { target: being } = spell,
+          beingAttributes = being.content.stats.attributes,
+          percentage = Math.min( .9, .55 + spell.content.stats.current.potency * .1 - beingAttributes.current.stamina * .05 ),
+          healthToReduce = Math.round( beingAttributes.base.health * percentage );
+
+      // Reduz vida do alvo da magia
+      beingAttributes.reduce( healthToReduce, 'health' );
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

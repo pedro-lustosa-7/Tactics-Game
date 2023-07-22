@@ -100,11 +100,15 @@ defineProperties: {
       }
 
       // Identificadores
-      var weakenedCondition = target.conditions.find( condition => condition instanceof m.ConditionWeakened );
+      var weakenedCondition = target.conditions.find( condition => condition instanceof m.ConditionWeakened ),
+          strengthenedCondition = target.conditions.find( condition => condition instanceof m.ConditionStrengthened );
 
       // Invalida magia caso alvo esteja com quantidade máxima de marcadores de enfraquecido
       if( weakenedCondition && weakenedCondition.markers >= weakenedCondition.maxMarkers )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-weakened-markers' ) );
+
+      // Invalida magia caso alvo esteja sem condição fortalecido e vinculado à magia 'Purificação Corporal'
+      if( !strengthenedCondition && !m.SpellBodyCleansing.validateConditionApply( target, 'condition-weakened', true ) ) return false;
 
       // Indica que alvo é válido
       return true;

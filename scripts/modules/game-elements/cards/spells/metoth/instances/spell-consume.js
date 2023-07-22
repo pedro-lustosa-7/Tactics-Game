@@ -142,8 +142,14 @@ defineProperties: {
         while( m.GameMatch.getActiveBreaks().length )
           yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
 
-        // Para caso alvo seja um espírito
-        if( target instanceof m.Spirit ) {
+        // Possui dono
+        possessOwner: {
+          // Não executa bloco caso alvo não seja um espírito
+          if( !( target instanceof m.Spirit ) ) break possessOwner;
+
+          // Não executa bloco caso dono esteja vinculado à magia 'Purificação Corporal'
+          if( !m.SpellBodyCleansing.validateConditionApply( owner, 'condition-possessed' ) ) break possessOwner;
+
           // Identificadores
           let { controller: ownerController, opponent: ownerOpponent } = owner.getRelationships();
 

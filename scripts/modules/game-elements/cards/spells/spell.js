@@ -71,9 +71,6 @@ export const Spell = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Arranjo para registrar validações sobre o alvo de magias, e que sejam oriundas de efeitos
-  Spell.customValidateTarget = [];
-
   // Iniciação de propriedades
   Spell.init = function ( spell ) {
     // Chama 'init' ascendente
@@ -528,15 +525,6 @@ defineProperties: {
 
     // Validação do alvo da magia segundo seu efeito, se aplicável
     if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target, action ) ) return false;
-
-    // Validação do alvo da magia segundo o efeito de outras cartas, quando aplicável
-    for( let validationObject of this.customValidateTarget ) {
-      // Filtra validações não aplicáveis a esse alvo
-      if( !validationObject.checkIfCanValidate( target, action ) ) continue;
-
-      // Valida alvo, e caso ele seja inválido, indica isso
-      if( !validationObject.validate( target, action ) ) return false;
-    }
 
     // Indica que alvo da magia foi validado com sucesso
     return true;

@@ -122,7 +122,6 @@ export { CommanderGaspar } from './modules/game-elements/cards/beings/physical-b
 if( app.isInDevelopment )
   import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
 
-
 ////////// Lutadores
 export { HumanMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-maceman.js';
 export { HumanSwordsman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-swordsman.js';

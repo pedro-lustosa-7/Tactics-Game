@@ -83,48 +83,11 @@ defineProperties: {
       // Adiciona evento para preparar efeito a ocorrer no pós-combate
       m.events.flowChangeEnd.begin.add( postCombat, postCombat.setSpellEffect, { context: spell } );
 
-      // Adiciona validação para ocupantes em alvo que sejam diretamente mirados por disparos mágicos
-      m.Spell.customValidateTarget.push( {
-        name: spell.getMatchId(),
-        checkIfCanValidate: checkIfCanValidate,
-        validate: validate
-      } );
-
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
 
       // Retorna magia
       return spell;
-
-      // Funções
-
-      /// Para verificar se alvo pode ser validado
-      function checkIfCanValidate( spellTarget, action ) {
-        // Caso ação não seja 'canalizar', invalida validação
-        if( !( action instanceof m.ActionChannel ) ) return false;
-
-        // Caso magia da ação não seja um disparo mágico, invalida validação
-        if( !action.target.isShot ) return false;
-
-        // Caso alvo da magia não seja um ente, invalida validação
-        if( !( spellTarget instanceof m.Being ) ) return false;
-
-        // Caso casa em que alvo da magia esteja não seja a vinculada a esta magia, invalida validação
-        if( spellTarget.slot != spell.target ) return false;
-
-        // Indica que alvo pode ser validado
-        return true;
-      }
-
-      /// Para validar o alvo
-      function validate( spellTarget, action ) {
-        // Caso potência prevista da magia da ação não seja maior que o dobro desta, invalida seu alvo
-        if( action.target.gaugePotency( action ) <= spell.content.stats.current.potency * 2 )
-          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-potency-must-be-greater-than-spell-attract-potency' ) );
-
-        // Indica que alvo é válido
-        return true;
-      }
     }
 
     /// Desativa efeito da magia
@@ -133,17 +96,13 @@ defineProperties: {
       if( !spell.isInUse ) return spell;
 
       // Identificadores
-      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' ),
-          validationIndex = m.Spell.customValidateTarget.findIndex( validationObject => validationObject.name == spell.getMatchId() );
+      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
       // Remove evento para preparar efeito a ocorrer no pós-combate
       m.events.flowChangeEnd.begin.remove( postCombat, postCombat.setSpellEffect, { context: spell } );
-
-      // Caso validação da magia exista no arranjo de validações próprias de alvos de magias, retira-a de lá
-      if( validationIndex != -1 ) m.Spell.customValidateTarget.splice( validationIndex, 1 );
 
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
@@ -215,6 +174,40 @@ defineProperties: {
 
     /// Atual
     coins.current = 20;
+  }
+
+  // Valida aplicação de uma magia a um ente em uma casa vinculada a 'Atrair'
+  SpellAttract.validateMagicalShot = function( target, action, isBeforeApply = false ) {
+    // Identificadores
+    var { target: spell } = action;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( target instanceof m.Being );
+      m.oAssert( action instanceof m.ActionChannel );
+      m.oAssert( spell instanceof m.Spell );
+      m.oAssert( typeof isBeforeApply == 'boolean' );
+    }
+
+    // Valida aplicação da magia caso ela não seja um disparo mágico
+    if( !spell.isShot ) return true;
+
+    // Valida aplicação da magia caso casa em que alvo esteja não seja uma do campo
+    if( !( target.slot instanceof m.FieldSlot ) ) return true;
+
+    // Captura eventuais magias 'Atrair' em alvo
+    let attractSpells = target.slot.getAllCardAttachments().filter( attachment => attachment instanceof this && attachment.content.effects.isEnabled );
+
+    // Valida aplicação da magia caso casa em que alvo esteja não esteja vinculada a nenhuma magia 'Atrair'
+    if( !attractSpells.length ) return true;
+
+    // Valida aplicação da magia caso sua potência prevista seja maior que o dobro da de cada magia 'Atrair' em alvo
+    if( attractSpells.every( attractSpell => spell.gaugePotency( action ) > attractSpell.content.stats.current.potency * 2 ) ) return true;
+
+    // Notifica que aplicação da condição a alvo foi impedida
+    return m.noticeBar.show( m.languages.notices.getOutcome(
+      'magical-shot-prevented-by-attract', { target: target, spell: spell, presentTense: isBeforeApply }
+    ), isBeforeApply || target.getRelationships().opponent == m.GamePlayer.current ? 'red' : 'green' );
   }
 
   // Ordem inicial das variações desta carta na grade

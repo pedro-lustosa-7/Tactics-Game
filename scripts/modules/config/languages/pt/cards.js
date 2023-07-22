@@ -1336,7 +1336,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Antes do combate, o chefe da tribo orque foi assistido por uma xamã, que proveu seu corpo de capacidades hiper-regenerativas. Assim, os ferimentos que sofreu apenas o fizeram lutar mais ferozmente.',
                 effects:
-                  'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
+                  'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 10% por ponto de potência desta magia mais 5% por ponto de vigor de alvo.\n\n' +
                   'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.'
               };
             case 'body-cleansing':
@@ -1382,7 +1382,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gloriosamente equipado, nosso campeão vencia todas suas batalhas, até a em que na plateia estava um vil canalizador. Naquela noite, seu corpo inteiro necrosou, e nos deixou com um moribundo agonizado.',
                 effects:
-                  'Em pós-combates, alvo perde um percentual de sua vida base, igual a 55% menos 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
+                  'Em pós-combates, alvo perde um percentual de sua vida base, igual a 55% mais 10% por ponto de potência desta magia e menos 5% por ponto de vigor de alvo.\n\n' +
                   'O percentual de vida a ser perdida é ajustado para 90% caso ultrapasse esse valor.'
               };
             case 'heartstop':
@@ -1391,8 +1391,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
                 effects:
-                  'Afasta alvo.\n\n' +
-                  'O custo de mana mínimo desta magia é igual ao vigor de alvo.'
+                  'O vigor de alvo deve ser menor que 5.\n\n' +
+                  'Afasta alvo.'
               };
             case 'shrinkage':
               return {

@@ -1038,7 +1038,7 @@ defineProperties: {
 
         // Identificadores
         var description = eventType == 'prevent' ?
-              m.languages.notices.getMiscText( 'action-prevented', { action: event, isFull: true } ) :
+              m.languages.notices.getOutcome( 'action-prevented', { action: event, isFull: true } ) :
               m.languages.notices.getActionLog( event.name, { action: event, isFull: true } );
 
         // Indica que ação foi registrada

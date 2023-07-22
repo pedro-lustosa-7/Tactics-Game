@@ -438,7 +438,7 @@ defineProperties: {
           // Identificadores
           let bar = new m.StaticBar( {
                 name: 'combat-break-result',
-                text: m.languages.notices.getMiscText( 'combat-break-result' ),
+                text: m.languages.notices.getOutcome( 'combat-break-result' ),
                 isStageChild: true
               } ),
               buttonBitmap = submitButton.bitmap;
