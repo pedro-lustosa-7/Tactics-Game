@@ -41,7 +41,7 @@ defineProperties: {
     action.targetStages = [ m.AllocationStep, m.CombatPeriod ];
 
     /// Componentes a serem animados pela ação
-    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target', 'spellModifiers' ];
+    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target', 'target.extraTargets', 'spellModifiers' ];
 
     /// Magias modificadoras da magia final canalizada pela ação
     action.spellModifiers = [];
@@ -143,9 +143,18 @@ defineProperties: {
         // Encerra bloco caso magia mirada pela ação não tenha um alvo
         if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
 
-        // Caso magia tenha função própria para definir alvo, executa essa função e aguarda sua resolução
-        if( targetSpell.content.effects.setChannelingTarget )
-          targetSpell.target = yield setTimeout( () => targetSpell.content.effects.setChannelingTarget( action ) )
+        // Para caso magia tenha função própria para definir alvo
+        if( targetSpell.content.effects.setChannelingTarget ) {
+          // Identificadores
+          let spellEffects = targetSpell.content.effects,
+              executionResult = yield setTimeout( () => spellEffects.setChannelingTarget( action ) );
+
+          // Enquanto efeito da magia estiver em execução, atualiza-o sobre resultados que chegarem a esta função
+          while( spellEffects.currentExecution && !spellEffects.currentExecution.next( executionResult ).done ) executionResult = yield;
+
+          // Caso alvo da magia não tenha sido definido dentro de sua função de definição própria, define-o como igual ao último resultado dessa função
+          targetSpell.target ??= executionResult;
+        }
 
         // Do contrário, executa definição padrão do alvo
         else targetSpell.target = yield this.selectTarget( 'choose-target-for-spell' );

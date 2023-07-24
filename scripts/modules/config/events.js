@@ -14,6 +14,12 @@ defineProperties: {
   // Para fim de mudanças de telas
   events.screenChangeEnd = {};
 
+  // Para início de mudanças de barra estática
+  events.staticBarChangeStart = {};
+
+  // Para fim de mudanças de barra estática
+  events.staticBarChangeEnd = {};
+
   // Para início de mudanças de modal
   events.modalChangeStart = {};
 
@@ -250,6 +256,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'screen-change-end-leave', 'screen-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'staticBarChangeStart'
+  staticBarChangeStart: {
+    // Identificadores
+    let staticBarChangeStart = events.staticBarChangeStart;
+
+    // Qualquer mudança de barra estática
+    staticBarChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'static-bar-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'static-bar-change-start-any', target, handler, config )
+    };
+
+    // Inserção de barra estática
+    staticBarChangeStart.insert = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'static-bar-change-start-insert', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'static-bar-change-start-insert', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'static-bar-change-start-insert', 'static-bar-change-start-any' );
+      }
+    };
+
+    // Remoção de barra estática
+    staticBarChangeStart.remove = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'static-bar-change-start-remove', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'static-bar-change-start-remove', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'static-bar-change-start-remove', 'static-bar-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'staticBarChangeEnd'
+  staticBarChangeEnd: {
+    // Identificadores
+    let staticBarChangeEnd = events.staticBarChangeEnd;
+
+    // Qualquer mudança de barra estática
+    staticBarChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'static-bar-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'static-bar-change-end-any', target, handler, config )
+    };
+
+    // Inserção de barra estática
+    staticBarChangeEnd.insert = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'static-bar-change-end-insert', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'static-bar-change-end-insert', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'static-bar-change-end-insert', 'static-bar-change-end-any' );
+      }
+    };
+
+    // Remoção de barra estática
+    staticBarChangeEnd.remove = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'static-bar-change-end-remove', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'static-bar-change-end-remove', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'static-bar-change-end-remove', 'static-bar-change-end-any' );
       }
     };
   }

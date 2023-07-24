@@ -1364,9 +1364,10 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
-                  'Owner chooses 2 distinct targets, inclusively.\n\n' +
-                  'The first target transfers the physical damage they have suffered so far in the current combat to the second target, which is withdrawn if this damage exceeds their current health.\n\n' +
-                  'When used, if owner is not the second target, the opponent can spend 1 contestable fate point to have them be.'
+                  'Owner chooses 2 distinct targets. ' +
+                  'The first transfers the physical damage they have suffered in the current combat until the start of the channeling to the second, which is withdrawn if the damage exceeds their health. ' +
+                  'When used, if owner is not a target, they can be the second if the opponent spend 1 contestable fate point.\n\n' +
+                  'This spell\'s mana cost is equal to the minimum needed for its potency to be no less than 1/5 of the damage to be transferred.'
               };
             case 'weakness':
               return {
@@ -2104,7 +2105,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Raging Surge',
             description:
-              'When suffering at least 10 damage points via an attack, orcs, in this order, gain: for every 2 extra damage points, 1 emboldened marker or, if the opponent spends 1 contestable fate point, 1 enraged marker; 1 free attack, against a target chosen by their player.'
+              'In combats, when suffering at least 10 damage points at once, orcs, in this order, gain: for every 2 extra damage points, 1 emboldened marker or, if the opponent spends 1 contestable fate point, 1 enraged marker; 1 free attack, against a target chosen by their player.'
           };
         case 'powerful-shots':
           return {

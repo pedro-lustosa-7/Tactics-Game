@@ -129,7 +129,7 @@ defineProperties: {
           healthToReduce = Math.round( beingAttributes.base.health * percentage );
 
       // Reduz vida do alvo da magia
-      beingAttributes.reduce( healthToReduce, 'health' );
+      new m.DamageRaw( { singlePoints: healthToReduce, totalPoints: healthToReduce, source: spell } ).inflictPoints( being );
     }
 
     // Atribuição de propriedades de 'coins'

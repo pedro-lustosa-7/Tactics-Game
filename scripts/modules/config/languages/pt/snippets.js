@@ -150,16 +150,27 @@ import * as m from '../../../../modules.js';
         case 'action-possess':
           return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ) }".`;
         case 'spell-poke':
-          return `Parada de destino relativa à magia "Cutucar".`;
+          return 'Parada de destino relativa à magia "Cutucar".';
         case 'spell-tear':
-          return `Parada de destino relativa à magia "Rasgar".`;
+          return 'Parada de destino relativa à magia "Rasgar".';
         case 'spell-suppress':
-          return `Parada de destino relativa à magia "Suprimir".`;
+          return 'Parada de destino relativa à magia "Suprimir".';
         case 'spell-consume':
-          return `Parada de destino relativa à magia "Consumir".`;
+          return 'Parada de destino relativa à magia "Consumir".';
+        case 'spell-pain-twist':
+          return 'Parada de destino relativa à magia "Dor Encaminhada".';
         default:
           return 'Parada de destino.';
       }
+    }
+
+    // Trecho para alvos de magias
+    snippets.getSpellTargetSnippet = function ( target, committer ) {
+      // Retorna trecho tendo como referência identidade do alvo passado
+      return target == committer ? ' em si' :
+             target instanceof m.Item ? ` em ${ target.content.designation.title }` :
+             target instanceof m.Card ? ` em ${ target.content.designation.full }` :
+             target instanceof m.CardSlot ? ` em ${ target.name }` : '';
     }
 
     // Nome de uma jogada

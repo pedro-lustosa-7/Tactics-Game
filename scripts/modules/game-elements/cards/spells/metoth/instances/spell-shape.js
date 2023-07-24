@@ -161,13 +161,16 @@ defineProperties: {
             path => path != 'metoth' && channeling.paths[ path ].skill && channeling.mana.current[ path ] < channeling.mana.base[ path ]
           );
 
+      // Define o alvo da magia como seu dono
+      spell.target = action.committer;
+
       // Para caso haja apenas uma senda a ser escolhida para o efeito
       if( allowedPaths.length == 1 ) {
         // Registra senda a sofrer efeito da magia
         spell.targetPath = allowedPaths[ 0 ];
 
         // Continua execução da ação
-        return action.currentExecution.next( action.committer );
+        return action.currentExecution.next();
       }
 
       // Inseri modal para seleção da senda a sofrer efeito da magia
@@ -181,7 +184,7 @@ defineProperties: {
               spell.targetPath = path;
 
               // Prossegue com execução da ação
-              return action.currentExecution.next( action.committer );
+              return action.currentExecution.next();
             }
           };
         } )

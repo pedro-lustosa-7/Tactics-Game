@@ -126,10 +126,16 @@ defineProperties: {
       var { target: being } = spell,
           beingAttributes = being.content.stats.attributes,
           percentage = Math.min( .9, spell.content.stats.current.potency * .1 + beingAttributes.current.stamina * .05 ),
-          healthToRestore = Math.round( beingAttributes.base.health * percentage );
+          healthToRestore = Math.min( beingAttributes.base.health - beingAttributes.current.health, Math.round( beingAttributes.base.health * percentage ) );
+
+      // Encerra função caso não haja vida a ser restaurada
+      if( healthToRestore <= 0 ) return;
 
       // Restaura vida do alvo da magia
       beingAttributes.restore( healthToRestore, 'health' );
+
+      // Registra restauração da vida
+      m.GameMatch.current.log.addEntry( { eventType: 'heal', eventTarget: healthToRestore, healTarget: being, source: spell } );
     }
 
     // Atribuição de propriedades de 'coins'

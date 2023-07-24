@@ -604,6 +604,8 @@ import * as m from '../../../../modules.js';
           return 'Choque';
         case 'mana':
           return 'Mana';
+        case 'raw':
+          return 'Bruto';
         case 'ether':
           return 'Éter';
         default:

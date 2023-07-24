@@ -104,6 +104,8 @@ import * as m from '../../../../modules.js';
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
       case 'confirm-spell-mana-cost':
         return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' }. Do you wish to proceed?`;
+      case 'confirm-spell-mana-cost-and-inflicted-damage':
+        return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' } and will transfer up to ${ config.damagePoints } damage point${ config.damagePoints == 1 ? '' : 's' }. Do you wish to proceed?`;
       case 'notify-round-winner-self':
         return 'Congratulations. This round has ended, and you are the winner.';
       case 'notify-round-winner-opponent':
@@ -397,6 +399,10 @@ import * as m from '../../../../modules.js';
         return 'The target must not have the maximum number of weakened markers.';
       case 'target-must-have-less-than-5-stamina':
         return 'Target\'s stamina must be less than 5.';
+      case 'damage-giver-must-have-suffered-physical-damage':
+        return 'The target must have suffered physical damage in the current combat.';
+      case 'damage-receiver-must-be-different-from-damage-giver':
+        return 'The target receiving the damage must be different from the one transferring the damage.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -446,6 +452,10 @@ import * as m from '../../../../modules.js';
         return 'Choose the token\'s card slot, with a double-click while holding down "Ctrl".';
       case 'choose-target-for-golem':
         return 'Choose the troop to be ended for the summoning, with a double-click.';
+      case 'choose-target-for-give-damage':
+        return 'Choose the target to transfer damage points from.';
+      case 'choose-target-for-receive-damage':
+        return 'Choose the target to transfer damage points to.';
       case 'choose-attack-points-player':
         return 'Assign the combat break\'s attack points.';
       case 'choose-attack-points-other':
@@ -633,11 +643,8 @@ import * as m from '../../../../modules.js';
             committerName = committer.content.designation.full,
             spellName = spell.content.designation.full,
             tenseSnippet = matchFlow.period instanceof m.CombatPeriod && action.flowCost && !action.isCommitted ? 'will channel' : 'channeled',
-            spellTargetSnippet =
-              spellTarget == committer ? ' on themself' :
-              spellTarget instanceof m.Item ? ` on ${ spellTarget.content.designation.title }` :
-              spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
-              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '',
+            spellTargetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, committer ),
+            spellExtraTargetsSnippet = '',
             endSnippet = '';
 
         // Para caso registro seja o completo
@@ -659,6 +666,12 @@ import * as m from '../../../../modules.js';
             // Complementa nome do alvo da magia com indicação de em que casa está
             spellTargetSnippet += m.languages.snippets.getCardPosition( spellTarget );
           }
+
+          // Itera por eventuais alvos adicionais da magia
+          for( let extraTarget of spell.extraTargets ) spellExtraTargetsSnippet += m.languages.snippets.getSpellTargetSnippet( extraTarget, committer ) + ', ';
+
+          // Ajusta separador final do eventual trecho sobre alvos adicionais
+          spellExtraTargetsSnippet = spellExtraTargetsSnippet.replace( /, $/, ' and ' );
         }
 
         // Formula trecho final
@@ -710,7 +723,7 @@ import * as m from '../../../../modules.js';
         }
 
         // Retorno do texto
-        return `${ committerName } ${ tenseSnippet } ${ spellName }${ spellTargetSnippet }${ endSnippet }.`;
+        return `${ committerName } ${ tenseSnippet } ${ spellName }${ spellExtraTargetsSnippet }${ spellTargetSnippet }${ endSnippet }.`;
       }
       case 'action-deploy': {
         // Identificadores
@@ -1000,11 +1013,7 @@ import * as m from '../../../../modules.js';
             { target: spellTarget } = spell,
             committerName = committer.content.designation.full,
             spellName = spell.content.designation.full,
-            spellTargetSnippet =
-              spellTarget == committer ? ' on themself' :
-              spellTarget instanceof m.Item ? ` on ${ spellTarget.content.designation.title }` :
-              spellTarget instanceof m.Card ? ` on ${ spellTarget.content.designation.full }` :
-              spellTarget instanceof m.CardSlot ? ` on ${ spellTarget.name }` : '',
+            spellTargetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, committer ),
             manaToAssignSnippet = isFull && manaToAssign ?
               `, via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }` : '';
 
@@ -1239,10 +1248,12 @@ import * as m from '../../../../modules.js';
         // Itera por danos infligidos
         for( let damage of damages ) {
           // Identificadores
-          let { totalPoints } = damage;
+          let { type, totalPoints } = damage,
+              damageSnippet = type == 'raw' ?
+                `"${ damage.source.content.designation.title }"` : m.languages.keywords.getDamage( damage.name ).toLowerCase();
 
           // Adiciona pontos de dano alvo ao texto sobre danos infligidos
-          damageText += `${ totalPoints } ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() } point${ totalPoints == 1 ? '' : 's' }, and `;
+          damageText += `${ totalPoints } point${ totalPoints == 1 ? '' : 's' } from ${ damageSnippet }, and `;
         }
 
         // Remove separador final do dano infligido
@@ -1256,6 +1267,24 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return damageText;
+      }
+      case 'healed-damage': {
+        // Identificadores
+        let { healedDamage, healTarget: being, source, isFull = false } = config,
+            beingName = being.content.designation.full,
+            sourceName = source.content.designation.title;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do ente com índice de sua posição no baralho ante outras cartas com a mesma designação
+          beingName += being.content.designation.getIndex( true );
+
+          // Complementa nome do ente com indicação de em que casa está
+          beingName += m.languages.snippets.getCardPosition( being );
+        }
+
+        // Retorno do texto
+        return `${ beingName } restored ${ healedDamage } health point${ healedDamage == 1 ? '' : 's' } via "${ sourceName }".`;
       }
       case 'fate-break': {
         // Identificadores
@@ -1418,6 +1447,8 @@ import * as m from '../../../../modules.js';
         return `have the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } ended`;
       case 'fate-break-spell-consume':
         return `not have ${ config.spell.owner.content.designation.full } becoming possessed`;
+      case 'fate-break-pain-twist':
+        return `change from ${ config.spell.target.content.designation.full } to ${ config.spell.owner.content.designation.full } the being receiving up to ${ config.spell.damageToAssign } damage point${ config.spell.damageToAssign == 1 ? '' : 's' } via "${ config.spell.content.designation.title }"`;
     }
   }
 

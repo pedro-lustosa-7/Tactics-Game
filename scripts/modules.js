@@ -647,6 +647,7 @@ export { DamageFire } from './modules/game-elements/damages/instances/damage-fir
 export { DamageShock } from './modules/game-elements/damages/instances/damage-shock.js';
 export { DamageMana } from './modules/game-elements/damages/instances/damage-mana.js';
 export { DamageEther } from './modules/game-elements/damages/instances/damage-ether.js';
+export { DamageRaw } from './modules/game-elements/damages/instances/damage-raw.js';
 
 //// Condições
 export { GameCondition } from './modules/game-elements/conditions/game-condition.js';

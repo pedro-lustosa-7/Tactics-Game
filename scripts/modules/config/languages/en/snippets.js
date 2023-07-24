@@ -150,16 +150,27 @@ import * as m from '../../../../modules.js';
         case 'action-possess':
           return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ) }" action.`;
         case 'spell-poke':
-          return `Fate break regarding the "Poke" spell.`;
+          return 'Fate break regarding the "Poke" spell.';
         case 'spell-tear':
-          return `Fate break regarding the "Tear" spell.`;
+          return 'Fate break regarding the "Tear" spell.';
         case 'spell-suppress':
-          return `Fate break regarding the "Suppress" spell.`;
+          return 'Fate break regarding the "Suppress" spell.';
         case 'spell-consume':
-          return `Fate break regarding the "Consume" spell.`;
+          return 'Fate break regarding the "Consume" spell.';
+        case 'spell-pain-twist':
+          return 'Fate break regarding the "Pain Twist" spell.';
         default:
           return 'Fate break.';
       }
+    }
+
+    // Trecho para alvos de magias
+    snippets.getSpellTargetSnippet = function ( target, committer ) {
+      // Retorna trecho tendo como referência identidade do alvo passado
+      return target == committer ? ' on themself' :
+             target instanceof m.Item ? ` on ${ target.content.designation.title }` :
+             target instanceof m.Card ? ` on ${ target.content.designation.full }` :
+             target instanceof m.CardSlot ? ` on ${ target.name }` : '';
     }
 
     // Nome de uma jogada

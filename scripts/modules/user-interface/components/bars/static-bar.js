@@ -140,6 +140,9 @@ defineProperties: {
       // Não executa função caso barra já esteja inserida
       if( this.parent ) return this;
 
+      // Sinaliza início da inserção da barra
+      m.events.staticBarChangeStart.insert.emit( this );
+
       // Identificadores
       var parentComponent = this.isStageChild ? m.app.pixi.stage : m.GameScreen.current,
           currentStaticBar = parentComponent.children.find( child => child.name?.endsWith( '-static-bar' ) && child.visible );
@@ -149,6 +152,9 @@ defineProperties: {
 
       // Inseri barra atual no ascendente alvo
       parentComponent.addChild( this );
+
+      // Sinaliza fim da inserção da barra
+      m.events.staticBarChangeEnd.insert.emit( this );
 
       // Retorna barra
       return this;
@@ -168,11 +174,17 @@ defineProperties: {
           hoverText = parentComponent.children.find( child => child.name == 'static-bar-hover-text' ),
           nextStaticBar = parentComponent.children.findLast( child => child.name?.endsWith( '-static-bar' ) && child != this );
 
+      // Sinaliza início da remoção da barra
+      m.events.staticBarChangeStart.remove.emit( this );
+
       // Remove texto suspenso da barra, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
 
       // Remove barra, e a destrói
       parentComponent.removeChild( this ).destroy( { children: true } );
+
+      // Sinaliza fim da remoção da barra
+      m.events.staticBarChangeEnd.remove.emit( this );
 
       // Caso barra removida tenha estado visível e exista ao menos uma outra barra estática, revela-a
       if( wasVisible && nextStaticBar ) nextStaticBar.visible = true;

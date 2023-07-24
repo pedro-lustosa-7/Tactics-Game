@@ -586,6 +586,8 @@ import * as m from '../../../../modules.js';
           return 'Shock';
         case 'mana':
           return 'Mana';
+        case 'raw':
+          return 'Raw';
         case 'ether':
           return 'Ether';
         default:

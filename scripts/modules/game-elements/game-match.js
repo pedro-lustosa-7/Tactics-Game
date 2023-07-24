@@ -1002,20 +1002,22 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( event );
         m.oAssert(
-          event && event == GameMatch.fateBreakExecution ||
-          [ m.GameAction, m.GameDamage, m.GameCondition, m.CombatBreakElement ].some( constructor => event instanceof constructor )
+          [ m.CombatBreakElement, m.GameAction, m.GameCondition, m.GameDamage ].some( constructor => event instanceof constructor ) ||
+          event == GameMatch.fateBreakExecution || typeof event == 'number'
         );
         m.oAssert( this.body[ flowChain ]?.events );
       }
 
       // Identificadores pós-validação
       var currentEvents = this.body[ flowChain ].events,
-          logData = event instanceof m.GameAction ? configAction() :
-                    event instanceof m.GameDamage ? configDamage() :
+          logData = event instanceof m.CombatBreakElement ? configCombatBreak() :
+                    event == GameMatch.fateBreakExecution ? configFateBreak() :
+                    event instanceof m.GameAction ? configAction() :
                     event instanceof m.GameCondition ? configCondition() :
-                    event instanceof m.CombatBreakElement ? configCombatBreak() :
-                    event == GameMatch.fateBreakExecution ? configFateBreak() : false;
+                    event instanceof m.GameDamage ? configDamage() :
+                    eventType == 'heal' ? configHeal() : false;
 
       // Caso não haja dados a serem registrados, não continua função
       if( !logData ) return false;
@@ -1030,63 +1032,6 @@ defineProperties: {
       m.events.logChangeEnd.insert.emit( match, { event: event, data: logData, flowChain: flowChain } );
 
       // Funções
-
-      /// Configura o objeto de evento para ações
-      function configAction() {
-        // Não executa função caso ação tenha sido concluída e ainda não acionada, visto que o registro seria uma cópia do sobre o acionamento da ação
-        if( eventType == 'finish' && !event.isCommitted ) return false;
-
-        // Identificadores
-        var description = eventType == 'prevent' ?
-              m.languages.notices.getOutcome( 'action-prevented', { action: event, isFull: true } ) :
-              m.languages.notices.getActionLog( event.name, { action: event, isFull: true } );
-
-        // Indica que ação foi registrada
-        event.isLogged = true;
-
-        // Retorna objeto relativo a eventos que sejam ações
-        return {
-          name: event.name,
-          type: 'action',
-          object: event.toObject(),
-          description: description
-        };
-      }
-
-      /// Configura o objeto de evento para danos
-      function configDamage() {
-        // Identificadores
-        var { mainDamage, validDamages, damageTarget: being, isToBeRemoved } = eventData,
-            mainValidDamage = validDamages[ 0 ];
-
-        // Caso dano não seja o principal a ser infligido, não executa função
-        if( event != mainValidDamage ) return false;
-
-        // Retorna objeto relativo a danos infligidos
-        return {
-          name: mainDamage.name,
-          type: 'damage',
-          description: m.languages.notices.getOutcome( 'inflicted-damage', {
-            damages: validDamages, damageTarget: being, isToBeRemoved: isToBeRemoved, isFull: true
-          } )
-        };
-      }
-
-      /// Configura o objeto de evento para condições
-      function configCondition() {
-        // Identificadores
-        var { conditionTarget = event.target, markers = 0 } = eventData,
-            outcomeName = [ 'apply', 'increase' ].includes( eventType ) ? 'condition-gained' : 'condition-removed';
-
-        // Retorna objeto relativo a condições alteradas
-        return {
-          name: event.name,
-          type: 'condition',
-          description: m.languages.notices.getOutcome( outcomeName, {
-            condition: event, being: conditionTarget, markers: markers
-          } )
-        };
-      }
 
       /// Configura o objeto de evento para paradas de combate
       function configCombatBreak() {
@@ -1110,6 +1055,85 @@ defineProperties: {
           description: m.languages.notices.getOutcome( 'fate-break', {
             fateBreakName: event.name, fateBreakResult: fateBreakResult, decidingPlayer: decidingPlayer, isContestable: isContestable
           } )
+        };
+      }
+
+      /// Configura o objeto de evento para ações
+      function configAction() {
+        // Não executa função caso ação tenha sido concluída e ainda não acionada, visto que o registro seria uma cópia do sobre o acionamento da ação
+        if( eventType == 'finish' && !event.isCommitted ) return false;
+
+        // Identificadores
+        var description = eventType == 'prevent' ?
+              m.languages.notices.getOutcome( 'action-prevented', { action: event, isFull: true } ) :
+              m.languages.notices.getActionLog( event.name, { action: event, isFull: true } );
+
+        // Indica que ação foi registrada
+        event.isLogged = true;
+
+        // Retorna objeto relativo a eventos que sejam ações
+        return {
+          name: event.name,
+          type: 'action',
+          object: event.toObject(),
+          description: description
+        };
+      }
+
+      /// Configura o objeto de evento para condições
+      function configCondition() {
+        // Identificadores
+        var { conditionTarget = event.target, markers = 0 } = eventData,
+            outcomeName = [ 'apply', 'increase' ].includes( eventType ) ? 'condition-gained' : 'condition-removed';
+
+        // Retorna objeto relativo a condições alteradas
+        return {
+          name: event.name,
+          type: 'condition',
+          description: m.languages.notices.getOutcome( outcomeName, {
+            condition: event, being: conditionTarget, markers: markers
+          } )
+        };
+      }
+
+      /// Configura o objeto de evento para danos
+      function configDamage() {
+        // Identificadores
+        var { mainDamage, validDamages, damageTarget, isToBeRemoved } = eventData,
+            mainValidDamage = validDamages[ 0 ];
+
+        // Caso dano não seja o principal a ser infligido, não executa função
+        if( event != mainValidDamage ) return false;
+
+        // Retorna objeto relativo a danos infligidos
+        return {
+          name: mainDamage.name,
+          type: 'damage',
+          description: m.languages.notices.getOutcome( 'inflicted-damage', {
+            damages: validDamages, damageTarget: damageTarget, isToBeRemoved: isToBeRemoved, isFull: true
+          } ),
+          damageTarget: damageTarget,
+          inflictedDamages: Object.fromEntries( validDamages.map( damage => [ damage.name.replace( /^damage-/, '' ), damage.totalPoints ] ) )
+        };
+      }
+
+      /// Configura o objeto de evento para curas
+      function configHeal() {
+        // Identificadores
+        var { healTarget, source } = eventData;
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( event ) && event > 0 );
+
+        // Retorna objeto relativo a dano curado
+        return {
+          name: source.name,
+          type: 'heal',
+          description: m.languages.notices.getOutcome( 'healed-damage', {
+            healedDamage: event, healTarget: healTarget, source: source, isFull: true
+          } ),
+          healTarget: healTarget,
+          healedDamage: event
         };
       }
     }

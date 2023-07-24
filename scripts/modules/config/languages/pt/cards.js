@@ -1363,9 +1363,10 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Em grandes batalhas, às vezes enothes ladeiam escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes que retornam da vanguarda. Quando tudo dá certo.',
                 effects:
-                  'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
-                  'O primeiro alvo transfere o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
-                  'Ao ser usada, caso dono não seja o segundo alvo, o oponente pode gastar 1 ponto de destino contestável para que ele o seja.'
+                  'Dono escolhe 2 alvos distintos. ' +
+                  'O primeiro alvo transfere o dano físico que até o início desta canalização sofreu no combate atual ao segundo, que é afastado caso tal dano exceda sua vida. ' +
+                  'Caso dono não seja um alvo, ao ser usada o oponente pode gastar 1 ponto de destino contestável para que ele seja o segundo.\n\n' +
+                  'O custo de mana desta magia é igual ao mínimo preciso para que sua potência não seja menor que 1/5 do dano a ser transferido.'
               };
             case 'weakness':
               return {
@@ -2103,7 +2104,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Surto Raivoso',
             description:
-              'Ao sofrerem ao menos 10 pontos de dano via um ataque, orques, nesta ordem, ganham: a cada 2 pontos de dano adicionais, 1 marcador de encorajado ou, caso o oponente gaste 1 ponto de destino contestável, de enfurecido; 1 ataque livre, contra um alvo à escolha de seu jogador.'
+              'Em combates, ao sofrerem ao menos 10 pontos de dano de uma vez, orques, nesta ordem, ganham: a cada 2 pontos de dano adicionais, 1 marcador de encorajado ou, caso o oponente gaste 1 ponto de destino contestável, de enfurecido; 1 ataque livre, contra um alvo à escolha de seu jogador.'
           };
         case 'powerful-shots':
           return {

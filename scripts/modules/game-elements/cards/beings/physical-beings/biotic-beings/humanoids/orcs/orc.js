@@ -132,11 +132,14 @@ defineProperties: {
     while( m.GameMatch.getActiveBreaks().length )
       yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution.next() ), { once: true } );
 
-    // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
-    if( damagePoints < 10 ) return;
+    // Não executa função caso período não seja o do combate
+    if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return;
 
     // Não executa função caso o orque não esteja ativo
     if( orc.activity != 'active' ) return;
+
+    // Não executa função caso pontos de dano infligidos tenham sido inferiores a 10
+    if( damagePoints < 10 ) return;
 
     // Preparo e atribuição dos marcadores de condições
     setupMarkers: {

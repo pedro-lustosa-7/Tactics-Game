@@ -96,6 +96,9 @@ defineProperties: {
     /// Indica se magia deve ser potencializada
     spell.isToEmpower = false;
 
+    /// Arranjo para alvos adicionais da magia, quando aplicável
+    spell.extraTargets = [];
+
     /// Ativa magia
     spell.activate = function ( channeler ) {
       // Identificadores
@@ -370,6 +373,9 @@ defineProperties: {
 
       // Nulifica alvo da magia
       this.target = null;
+
+      // Limpa arranjo de alvos adicionais da magia
+      while( this.extraTargets.length ) this.extraTargets.shift();
 
       // Zera custo de uso da magia
       this.content.stats.current.manaCost.usage = 0;

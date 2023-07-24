@@ -11,7 +11,7 @@ export const GameDamage = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'damage-' ) );
-    m.oAssert( [ 'physical', 'elemental', 'astral' ].includes( this.type ) );
+    m.oAssert( [ 'physical', 'elemental', 'astral', 'raw' ].includes( this.type ) );
     m.oAssert( Number.isInteger( singlePoints ) && singlePoints > 0 );
     m.oAssert( !totalPoints || Number.isInteger( totalPoints ) && totalPoints >= 0 );
     m.oAssert( !source || source instanceof m.Card );
