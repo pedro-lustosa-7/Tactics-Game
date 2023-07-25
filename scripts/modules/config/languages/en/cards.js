@@ -1482,7 +1482,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A powerful healing energy circulated through the fort we were in. When the soldiers returned, no matter how bad the condition of the wounded was, within a short time they were all fully healed.',
                 effects:
-                  'In pre-combats, biotic beings in your field grid restore their health to the base value.'
+                  'Biotic beings in your field grid: in pre-combats, restore their health to the base value; lose the "weakened", "unlivened", "diseased", and "possessed" conditions, and are prevented from gaining them.\n\n' +
+                  'This spell clashes with "Abiosphere" while in use by the opponent.'
               };
             case 'abiosphere':
               return {
@@ -1490,7 +1491,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Unbeknown to the occupants, the cantonment had been enveloped in a magical sphere hostile to life. All vitality there was slowly sucked out, and those who did not leave in time were taken by illness.',
                 effects:
-                  'In pre-combats, biotic beings in the opponent\'s field grid gain 2 diseased markers per battle turn ended since this spell came into its current use.'
+                  'In pre-combats, biotic beings in the opponent\'s field grid gain 2 diseased markers per battle turn ended since this spell came into its current use.\n\n' +
+                  'This spell clashes with "Sanctuary" while in use by the opponent.'
               };
             case 'hypergravity':
               return {

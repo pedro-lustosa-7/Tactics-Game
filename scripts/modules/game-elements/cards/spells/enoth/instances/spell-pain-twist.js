@@ -331,9 +331,6 @@ defineProperties: {
           // Aplica dano ao ente a receber dano
           new m.DamageRaw( { singlePoints: damageToAssign, totalPoints: damageToAssign, source: spell } ).inflictPoints( damageReceiver );
         }
-
-        // Nulifica execução atual do efeito da magia
-        effects.currentExecution = null;
       }
     }
   }

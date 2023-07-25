@@ -328,7 +328,7 @@ defineProperties: {
         actionParameters = {},
         lastQueuedAction = m.GameAction.progressQueue.oCycle( -1 ) ?? null,
         topmostAction = m.GameAction.currents[ 0 ],
-        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), 50 );
+        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), m.app.timeoutDelay.average );
 
     // Caso ainda não esteja lá, adiciona objeto da ação ao arranjo de ações a serem executadas
     if( executionQueue.indexOf( actionObject ) == -1 ) executionQueue.push( actionObject );
@@ -393,7 +393,7 @@ defineProperties: {
 
     // Caso ação capturada não seja a esperada, executa esta função novamente após certo tempo
     if( action?.name != actionName || action?.committer != m.Card.getFromMatchId( actionCommitterId ) )
-      return setTimeout( sockets.progressAction.bind( sockets, config ), 500 );
+      return setTimeout( sockets.progressAction.bind( sockets, config ), m.app.timeoutDelay.long );
 
     // Caso valor a ser passado para a progressão da ação seja um Id da partida, converte-o para seu respectivo componente
     if( isMatchId ) value = m.data.getFromMatchId( value );
@@ -423,7 +423,7 @@ defineProperties: {
 
     // Caso ação capturada não seja a esperada, executa esta função novamente após certo tempo
     if( action?.name != actionName || action?.committer != m.Card.getFromMatchId( actionCommitterId ) )
-      return setTimeout( sockets.cancelAction.bind( sockets, config ), 500 );
+      return setTimeout( sockets.cancelAction.bind( sockets, config ), m.app.timeoutDelay.long );
 
     // Notifica usuário sobre cancelamento da ação
     m.noticeBar.show( m.languages.notices.getChoiceText( 'canceling-action', {
@@ -461,7 +461,7 @@ defineProperties: {
 
     // Tenta controlar o fluxo da partida, e em caso de fracasso torna a executar esta função após certo tempo
     if( !m.GameMatch.current.flow[ method ]() )
-      setTimeout( sockets.controlFlowProgress.bind( sockets, config ), 500 );
+      setTimeout( sockets.controlFlowProgress.bind( sockets, config ), m.app.timeoutDelay.long );
   }
 
   // Avança o fluxo de uma partida, após sincronização de todos seus participantes

@@ -183,6 +183,9 @@ import * as m from '../../../../modules.js';
           // Adiciona modificador de 'enfurecido', se existente
           if( modifiers.enraged ) hoverText += `\n  ${ modifiers.enraged } da condição "${ m.languages.keywords.getCondition( 'enraged' ).toLowerCase() }"`;
 
+          // Adiciona modificador de 'enfermo', se existente
+          if( modifiers.diseased ) hoverText += `\n  ${ modifiers.diseased } da condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }"`;
+
           // Adiciona modificador de agilidade, se existente
           if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } da ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 

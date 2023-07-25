@@ -169,9 +169,6 @@ defineProperties: {
           // Caso parada de destino tenha sido bem-sucedida, afasta alvo da magia
           if( wasUsedFatePoint ) target.inactivate( 'withdrawn' );
         }
-
-        // Nulifica execução atual do efeito da magia
-        effects.currentExecution = null;
       }
     }
 

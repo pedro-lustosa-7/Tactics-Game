@@ -41,42 +41,42 @@ defineProperties: {
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 5;
 
-    /// Retorna penalidade de defesa da condição
-    condition.getDefensePenalty = function ( markers = this.markers ) {
-      // Retorna penalidade segundo quantidade atual de marcadores da condição
-      for( let i = 5, penalty = -3; penalty; i -= 2, penalty++ )
-        if( i <= markers ) return penalty;
+    /// Retorna modificador de defesa da condição
+    condition.getDefenseModifier = function ( markers = this.markers ) {
+      // Retorna modificador segundo quantidade atual de marcadores da condição
+      for( let i = 5, modifier = -3; modifier; i -= 2, modifier++ )
+        if( i <= markers ) return modifier;
 
-      // Retorna ausência de penalidade
+      // Retorna ausência de modificador
       return 0;
     }
 
-    /// Retorna penalidade de custo de fluxo de magias
-    condition.getFlowCostPenalty = function ( markers = this.markers ) {
-      // Retorna penalidade segundo quantidade atual de marcadores da condição
-      for( let i = 4, penalty = 2; penalty; i -= 2, penalty-- )
-        if( i <= markers ) return penalty;
+    /// Retorna modificador de custo de fluxo de magias
+    condition.getFlowCostModifier = function ( markers = this.markers ) {
+      // Retorna modificador segundo quantidade atual de marcadores da condição
+      for( let i = 4, modifier = 2; modifier; i -= 2, modifier-- )
+        if( i <= markers ) return modifier;
 
-      // Retorna ausência de penalidade
+      // Retorna ausência de modificador
       return 0;
     }
 
     /// Atualiza custo de fluxo de eventual ação 'canalizar' do acionante
     condition.updateSpellFlowCost = function ( eventData = {} ) {
       // Não executa função caso alvo da condição não seja um canalizador
-      if( !this.target?.content.stats.combativeness.channeling ) return false;
+      if( !this.target?.content.stats.combativeness.channeling ) return;
 
       // Identificadores
       var { eventCategory, eventType, markers } = eventData,
           channelAction = m.GameAction.currents.find( action => action.committer == this.target && action instanceof m.ActionChannel ),
           signedMarkers = eventType == 'increase' ? markers : -markers,
-          flowCostModifier = this.getFlowCostPenalty() - this.getFlowCostPenalty( this.markers - signedMarkers );
+          flowCostModifier = this.getFlowCostModifier() - this.getFlowCostModifier( this.markers - signedMarkers );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && [ 'increase', 'decrease' ].includes( eventType ) && markers > 0 );
 
       // Não executa função caso não haja uma ação 'canalizar' em andamento
-      if( !channelAction ) return false;
+      if( !channelAction ) return;
 
       // Atualiza custo de fluxo da magia em andamento
       channelAction.flowCost += flowCostModifier;

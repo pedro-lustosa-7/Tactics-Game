@@ -74,14 +74,17 @@ defineProperties: {
       // Não executa função caso magia não esteja em uso
       if( !spell.isInUse ) return false;
 
+      // Não executa função caso efeito já esteja ativo
+      if( this.isEnabled ) return spell;
+
       // Identificadores
-      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
+      var postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
       // Adiciona evento para preparar efeito a ocorrer no pós-combate
-      m.events.flowChangeEnd.begin.add( postCombat, postCombat.setSpellEffect, { context: spell } );
+      m.events.flowChangeEnd.begin.add( postCombat, postCombat.scheduleEffect, { context: spell } );
 
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
@@ -92,17 +95,17 @@ defineProperties: {
 
     /// Desativa efeito da magia
     effects.disable = function () {
-      // Não executa função caso magia não esteja em uso
-      if( !spell.isInUse ) return spell;
+      // Não executa função caso efeito já esteja inativo
+      if( !this.isEnabled ) return spell;
 
       // Identificadores
-      var postCombat = matchFlow.round.getChild( 'post-combat-break-period' );
+      var postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
       // Remove evento para preparar efeito a ocorrer no pós-combate
-      m.events.flowChangeEnd.begin.remove( postCombat, postCombat.setSpellEffect, { context: spell } );
+      m.events.flowChangeEnd.begin.remove( postCombat, postCombat.scheduleEffect, { context: spell } );
 
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
@@ -113,7 +116,7 @@ defineProperties: {
 
     /// Aplica efeito da magia a ser resolvido no pós-combate
     effects.applyPostCombatEffect = function () {
-      // Não executa função caso efeito da magia não esteja mais ativo
+      // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return;
 
       // Não executa função caso casa mirada pela magia já tenha alcançado seu limite de mana vinculável

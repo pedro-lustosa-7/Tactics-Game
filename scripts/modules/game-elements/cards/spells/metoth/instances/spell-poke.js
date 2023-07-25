@@ -130,9 +130,6 @@ defineProperties: {
 
         // Caso oponente tenha optado por não usar ponto de destino, impede ação do alvo da magia
         if( !wasUsedFatePoint ) targetAction.complete( 'prevent' );
-
-        // Nulifica execução atual do efeito da magia
-        effects.currentExecution = null;
       }
     }
 

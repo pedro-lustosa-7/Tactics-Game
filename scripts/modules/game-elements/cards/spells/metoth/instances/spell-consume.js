@@ -147,8 +147,9 @@ defineProperties: {
           // Não executa bloco caso alvo não seja um espírito
           if( !( target instanceof m.Spirit ) ) break possessOwner;
 
-          // Não executa bloco caso dono esteja vinculado à magia 'Purificação Corporal'
-          if( !m.SpellBodyCleansing.validateConditionApply( owner, 'condition-possessed' ) ) break possessOwner;
+          // Não executa bloco caso dono esteja vinculado à magia 'Purificação Corporal', ou caso magia 'Santuário' esteja ativa em sua grade
+          if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, 'condition-possessed' ) ) )
+            break possessOwner;
 
           // Identificadores
           let { controller: ownerController, opponent: ownerOpponent } = owner.getRelationships();
@@ -179,9 +180,6 @@ defineProperties: {
             possessedCondition.apply( owner );
           }
         }
-
-        // Nulifica execução atual do efeito da magia
-        effects.currentExecution = null;
       }
     }
 

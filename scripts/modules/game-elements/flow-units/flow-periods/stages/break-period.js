@@ -89,34 +89,92 @@ defineProperties: {
       return paritiesArray;
     }
 
-    /// Prepara efeito de uma magia a ocorrer neste período intersticial
-    period.setSpellEffect = function ( eventData = {} ) {
+    /// Programa um efeito para ocorrer em um estágio do período
+    period.scheduleEffect = function ( eventData = {} ) {
       // Identificadores pré-validação
-      var spell = this,
+      var source = this,
           { eventCategory, eventType, eventTarget: period } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( spell instanceof m.Spell );
+        m.oAssert( [ m.Card, m.GameCondition ].some( constructor => source instanceof constructor ) );
         m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
       }
 
       // Identificadores pós-validação
-      var spellOwner = spell.getRelationships().owner,
-          spellBlock = period.getChild( 'spell-block' ),
-          effectSegment = spellBlock.getChild( `segment-${ spell.content.stats.current.potency }` ),
-          effectParity = effectSegment.getChild( `${ spellOwner.parity }-parity` ),
-          method = period.name.startsWith( 'pre-combat' ) ? 'applyPreCombatEffect' : 'applyPostCombatEffect';
+      var sourceCard = source instanceof m.Card ? source : source.source,
+          effectStage = period.getStageForEffect( sourceCard ),
+          method = period.name.startsWith( 'pre-combat' ) ? 'applyPreCombatEffect' : 'applyPostCombatEffect',
+          methodPath = source instanceof m.Card ? source.content.effects : source;
+
+      // Caso não tenha sido encontrado um estágio para o efeito, não executa função
+      if( !effectStage ) return;
 
       // Eventos
 
-      /// Para provocar efeito da magia no início do estágio pertinente
-      m.events.flowChangeEnd.begin.add( effectParity, spell.content.effects[ method ], { context: spell.content.effects, once: true } );
+      /// Para provocar efeito no início do estágio pertinente
+      m.events.flowChangeEnd.begin.add( effectStage, methodPath[ method ], { context: methodPath, once: true } );
 
-      /// Para, ao fim do período intersticial, remover evento para provocar efeito da magia no início do estágio pertinente, para caso não tenha sido provocado
-      m.events.flowChangeEnd.finish.add( period, () =>
-        m.events.flowChangeEnd.begin.remove( effectParity, spell.content.effects[ method ], { context: spell.content.effects } ),
+      /// Para, ao fim do período intersticial, remover evento para provocar efeito no início do estágio pertinente, para caso não tenha sido provocado
+      m.events.flowChangeEnd.finish.add( period,
+        () => m.events.flowChangeEnd.begin.remove( effectStage, methodPath[ method ], { context: methodPath } ),
       { once: true } );
+    }
+
+    /// Retorna estágio em que efeito da carta de referência deve ocorrer
+    period.getStageForEffect = function ( card ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+
+      // Identificadores
+      var cardOwner = card.getRelationships().owner;
+
+      // Delega operação em função do tipo primitivo da carta passada
+      return card instanceof m.Being ? getBeingStage() : card instanceof m.Item ? getItemStage() : card instanceof m.Spell ? getSpellStage() : null;
+
+      // Funções
+
+      /// Retorna estágio em que efeito do ente passado deve ocorrer
+      function getBeingStage() {
+        // Não executa função caso ente não tenha iniciativa
+        if( !card.content.stats.attributes.current.initiative ) return null;
+
+        // Identificadores
+        var beingBlock = period.getChild( 'being-block' ),
+            effectSegment = beingBlock.getChild( `segment-${ card.content.stats.attributes.current.initiative }` ),
+            effectParity = effectSegment.getChild( `${ cardOwner.parity }-parity` );
+
+        // Retorna paridade em que efeito deve ocorrer
+        return effectParity;
+      }
+
+      /// Retorna estágio em que efeito do equipamento passado deve ocorrer
+      function getItemStage() {
+        // Não executa função caso equipamento não tenha um dono, ou esse dono não tenha iniciativa
+        if( !card.owner?.content.stats.attributes.current.initiative ) return null;
+
+        // Identificadores
+        var itemBlock = period.getChild( 'item-block' ),
+            effectSegment = itemBlock.getChild( `segment-${ card.owner.content.stats.attributes.current.initiative }` ),
+            effectParity = effectSegment.getChild( `${ cardOwner.parity }-parity` );
+
+        // Retorna paridade em que efeito deve ocorrer
+        return effectParity;
+      }
+
+      /// Retorna estágio em que efeito da magia passada deve ocorrer
+      function getSpellStage() {
+        // Não executa função caso magia não tenha potência
+        if( !card.content.stats.current.potency ) return null;
+
+        // Identificadores
+        var spellBlock = period.getChild( 'spell-block' ),
+            effectSegment = spellBlock.getChild( `segment-${ card.content.stats.current.potency }` ),
+            effectParity = effectSegment.getChild( `${ cardOwner.parity }-parity` );
+
+        // Retorna paridade em que efeito deve ocorrer
+        return effectParity;
+      }
     }
   }
 }

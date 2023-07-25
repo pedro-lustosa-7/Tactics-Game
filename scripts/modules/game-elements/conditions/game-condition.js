@@ -67,8 +67,8 @@ defineProperties: {
       // Não executa função caso ente alvo não esteja ativo
       if( target.activity != 'active' ) return false;
 
-      // Valida aplicação da condição ante eventual magia 'Purificação Corporal' em alvo
-      if( !m.SpellBodyCleansing.validateConditionApply( target, condition.name ) ) return false;
+      // Valida aplicação da condição ante magias 'Santuário' e 'Purificação Corporal'
+      if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, condition.name ) ) ) return false;
 
       // Caso ente alvo já tenha condição, apenas atualiza seus dados
       if( currentCondition ) return updateData.call( currentCondition );
@@ -181,6 +181,9 @@ defineProperties: {
 
       // Nulifica alvo da condição e estágio de expiração
       this.expireStage = this.target = null;
+
+      // Quando aplicável, nulifica execução atual da condição
+      this.currentExecution &&= null;
 
       // Se condição seria removida até o fim do período do combate, remove evento para sua remoção nesse momento
       if( this.maxExpireStageName == 'combat-period' )

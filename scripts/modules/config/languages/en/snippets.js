@@ -148,7 +148,7 @@ import * as m from '../../../../modules.js';
         case 'raging-surge':
           return `Fate break regarding the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
         case 'action-possess':
-          return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ) }" action.`;
+          return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ).toLowerCase() }" action.`;
         case 'spell-poke':
           return 'Fate break regarding the "Poke" spell.';
         case 'spell-tear':
@@ -159,6 +159,8 @@ import * as m from '../../../../modules.js';
           return 'Fate break regarding the "Consume" spell.';
         case 'spell-pain-twist':
           return 'Fate break regarding the "Pain Twist" spell.';
+        case 'condition-diseased':
+          return `Fate break regarding the "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition.`;
         default:
           return 'Fate break.';
       }

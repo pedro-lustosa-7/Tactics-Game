@@ -148,7 +148,7 @@ import * as m from '../../../../modules.js';
         case 'raging-surge':
           return `Parada de destino relativa à característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
         case 'action-possess':
-          return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ) }".`;
+          return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ).toLowerCase() }".`;
         case 'spell-poke':
           return 'Parada de destino relativa à magia "Cutucar".';
         case 'spell-tear':
@@ -159,6 +159,8 @@ import * as m from '../../../../modules.js';
           return 'Parada de destino relativa à magia "Consumir".';
         case 'spell-pain-twist':
           return 'Parada de destino relativa à magia "Dor Encaminhada".';
+        case 'condition-diseased':
+          return `Parada de destino relativa à condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }".`;
         default:
           return 'Parada de destino.';
       }

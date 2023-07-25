@@ -817,8 +817,9 @@ defineProperties: {
       for( let key of [ 'executionQueue', 'progressQueue' ] )
         if( m.GameAction[ key ].length ) return false;
 
-      // Não executa função caso haja paradas em andamento
-      if( GameMatch.getActiveBreaks().length ) return false;
+      // Caso haja paradas em andamento, executa esta função novamente após término de alguma
+      if( GameMatch.getActiveBreaks().length )
+        return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( flow.progress.bind( this ), m.app.timeoutDelay.average ), { once: true } );
 
       // Identificadores
       var parityTimer = m.GameScreen.current.timers[ this.parity.parity ],

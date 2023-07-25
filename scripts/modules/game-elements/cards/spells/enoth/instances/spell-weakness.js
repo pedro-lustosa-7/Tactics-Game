@@ -107,8 +107,12 @@ defineProperties: {
       if( weakenedCondition && weakenedCondition.markers >= weakenedCondition.maxMarkers )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-weakened-markers' ) );
 
-      // Invalida magia caso alvo esteja sem condição fortalecido e vinculado à magia 'Purificação Corporal'
-      if( !strengthenedCondition && !m.SpellBodyCleansing.validateConditionApply( target, 'condition-weakened', true ) ) return false;
+      // Valida magia caso alvo esteja com a condição fortalecido
+      if( strengthenedCondition ) return true;
+
+      // Invalida magia caso alvo esteja vinculado à magia 'Purificação Corporal', ou caso magia 'Santuário' esteja ativa em sua grade
+      if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, 'condition-weakened', true ) ) )
+        return false;
 
       // Indica que alvo é válido
       return true;

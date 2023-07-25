@@ -575,6 +575,9 @@ defineProperties: {
       // Não executa função caso carta não esteja em uso
       if( !card.isInUse ) return false;
 
+      // Não executa função caso efeito já esteja ativo
+      if( this.isEnabled ) return card;
+
       // Indica que efeito da carta está ativo
       this.isEnabled = true;
 
@@ -584,8 +587,8 @@ defineProperties: {
 
     /// Desativa efeito da carta
     effects.disable = function () {
-      // Não executa função caso carta não esteja em uso
-      if( !card.isInUse ) return card;
+      // Não executa função caso efeito já esteja inativo
+      if( !this.isEnabled ) return card;
 
       // Indica que efeito da carta está inativo
       this.isEnabled = false;

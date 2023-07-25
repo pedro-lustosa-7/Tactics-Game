@@ -1481,7 +1481,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Uma poderosa energia curativa circulava pelo forte em que estávamos. Quando os soldados retornavam, não importava quão ruim fosse a situação dos feridos, em pouco tempo todos eram plenamente curados.',
                 effects:
-                  'Em pré-combates, entes bióticos em tua grade do campo restauram sua vida para o valor base.'
+                  'Entes bióticos em tua grade do campo: em pré-combates, restauram sua vida para o valor base; perdem as condições "enfraquecido", "desalentado", "enfermo" e "possuído", e são impedidos de as ganhar.\n\n' +
+                  'Esta magia disputa com "Abiosfera", enquanto em uso pelo oponente.'
               };
             case 'abiosphere':
               return {
@@ -1489,7 +1490,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Sem que os ocupantes soubessem, o acantonamento fora envolto em uma esfera mágica hostil à vida. Toda vitalidade lá foi gradualmente sugada, e quem não saiu a tempo adoeceu até ser medicado com morte.',
                 effects:
-                  'Em pré-combates, entes bióticos na grade do campo do oponente ganham 2 marcadores de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
+                  'Em pré-combates, entes bióticos na grade do campo do oponente ganham 2 marcadores de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.\n\n' +
+                  'Esta magia disputa com "Santuário", enquanto em uso pelo oponente.'
               };
             case 'hypergravity':
               return {

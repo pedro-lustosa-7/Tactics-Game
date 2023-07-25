@@ -165,8 +165,11 @@ defineProperties: {
         // Define custo de fluxo da ação como igual ao do para canalização da magia alvo
         this.flowCost = targetSpell.content.stats.current.flowCost.toChannel;
 
-        // Acrescenta penalidade de custo de fluxo de condições que a tenham
-        committer.conditions.filter( condition => condition.getFlowCostPenalty ).forEach( condition => this.flowCost += condition.getFlowCostPenalty() );
+        // Acrescenta modificadores de custo de fluxo de condições que os tenham
+        committer.conditions.filter( condition => condition.getFlowCostModifier ).forEach( condition => this.flowCost += condition.getFlowCostModifier() );
+
+        // Ajusta para 0 custo de fluxo da ação caso ele seja menor que esse valor
+        this.flowCost = Math.max( this.flowCost, 0 );
       }
 
       // Determinação do custo de mana para canalização

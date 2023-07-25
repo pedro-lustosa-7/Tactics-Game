@@ -665,6 +665,7 @@ export { ConditionStrengthened } from './modules/game-elements/conditions/graded
 export { ConditionWeakened } from './modules/game-elements/conditions/graded-conditions/instances/condition-weakened.js';
 export { ConditionEmboldened } from './modules/game-elements/conditions/graded-conditions/instances/condition-emboldened.js';
 export { ConditionEnraged } from './modules/game-elements/conditions/graded-conditions/instances/condition-enraged.js';
+export { ConditionDiseased } from './modules/game-elements/conditions/graded-conditions/instances/condition-diseased.js';
 
 //// Misturas
 

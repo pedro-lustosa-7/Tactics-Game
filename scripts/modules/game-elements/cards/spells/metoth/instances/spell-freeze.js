@@ -132,6 +132,9 @@ defineProperties: {
       // Não executa função caso magia não esteja em uso
       if( !spell.isInUse ) return false;
 
+      // Não executa função caso efeito já esteja ativo
+      if( this.isEnabled ) return spell;
+
       // Identificadores
       var { target } = spell;
 
@@ -150,8 +153,8 @@ defineProperties: {
 
     /// Desativa efeito da magia
     effects.disable = function () {
-      // Não executa função caso magia não esteja em uso
-      if( !spell.isInUse ) return spell;
+      // Não executa função caso efeito já esteja inativo
+      if( !this.isEnabled ) return spell;
 
       // Identificadores
       var { target } = spell;

@@ -36,13 +36,13 @@ defineProperties: {
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 5;
 
-    /// Retorna bônus de ataque da condição
-    condition.getAttackBonus = function ( markers = this.markers ) {
-      // Retorna bônus segundo quantidade atual de marcadores da condição
-      for( let i = 5, bonus = 3; bonus; i -= 2, bonus-- )
-        if( i <= markers ) return bonus;
+    /// Retorna modificador de ataque da condição
+    condition.getAttackModifier = function ( markers = this.markers ) {
+      // Retorna modificador segundo quantidade atual de marcadores da condição
+      for( let i = 5, modifier = 3; modifier; i -= 2, modifier-- )
+        if( i <= markers ) return modifier;
 
-      // Retorna ausência de bônus
+      // Retorna ausência de modificador
       return 0;
     }
   }

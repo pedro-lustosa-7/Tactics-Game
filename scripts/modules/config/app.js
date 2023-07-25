@@ -32,6 +32,11 @@ defineProperties: {
     ctrl: false, shift: false, alt: false
   };
 
+  // Para controle de funções a serem executadas após certo intervalo
+  app.timeoutDelay = {
+    short: 25, average: 50, long: 500
+  };
+
   // Indica se existe alguma operação programada para exibir um texto suspenso
   app.hoverTextTimeout = null;
 

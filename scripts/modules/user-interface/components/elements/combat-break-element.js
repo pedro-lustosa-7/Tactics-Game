@@ -622,6 +622,15 @@ defineProperties: {
         if( maneuverSource.source.content.typeset.wielding == 'multi-handed' && !being.hands.available ) modifiers.multiHandedWeapon = -2;
       }
 
+      // Penalidade relativa à condição 'enfermo'
+      diseasedPenalty: {
+        // Identificadores
+        let diseasedCondition = being.conditions.find( condition => condition instanceof m.ConditionDiseased );
+
+        // Caso ente esteja enfermo, captura modificador da condição
+        if( diseasedCondition ) modifiers.diseased = diseasedCondition.getManeuverModifier();
+      }
+
       // Para caso ataque seja próximo
       if( this.attack.maneuver.range.startsWith( 'M' ) ) {
         // Para caso ente seja o atacante
@@ -629,8 +638,8 @@ defineProperties: {
           // Identificadores
           let emboldenedCondition = being.conditions.find( condition => condition instanceof m.ConditionEmboldened );
 
-          // Caso ente esteja encorajado, captura bônus da condição
-          if( emboldenedCondition ) modifiers.emboldened = emboldenedCondition.getAttackBonus();
+          // Caso ente esteja encorajado, captura modificador da condição
+          if( emboldenedCondition ) modifiers.emboldened = emboldenedCondition.getAttackModifier();
         }
 
         // Para caso ente seja o defensor
@@ -638,8 +647,8 @@ defineProperties: {
           // Identificadores
           let enragedCondition = being.conditions.find( condition => condition instanceof m.ConditionEnraged );
 
-          // Caso ente esteja enfurecido, captura penalidade da condição
-          if( enragedCondition ) modifiers.enraged = enragedCondition.getDefensePenalty();
+          // Caso ente esteja enfurecido, captura modificador da condição
+          if( enragedCondition ) modifiers.enraged = enragedCondition.getDefenseModifier();
         }
       }
 

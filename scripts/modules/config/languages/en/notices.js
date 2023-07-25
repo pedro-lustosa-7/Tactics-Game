@@ -1412,6 +1412,15 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `The "Body Cleansing" spell ${ snippetTense } ${ targetName } from receiving the "${ conditionName }" condition.`;
       }
+      case 'condition-prevented-by-sanctuary': {
+        // Identificadores
+        let conditionName = m.languages.keywords.getCondition( config.conditionName ).toLowerCase(),
+            targetName = config.target.content.designation.full,
+            snippetTense = config.presentTense ? 'prevents' : 'prevented';
+
+        // Retorno do texto
+        return `The "Sanctuary" spell ${ snippetTense } ${ targetName } from receiving the "${ conditionName }" condition.`;
+      }
       default:
         return m.languages.defaultFallback;
     }
@@ -1449,6 +1458,8 @@ import * as m from '../../../../modules.js';
         return `not have ${ config.spell.owner.content.designation.full } becoming possessed`;
       case 'fate-break-pain-twist':
         return `change from ${ config.spell.target.content.designation.full } to ${ config.spell.owner.content.designation.full } the being receiving up to ${ config.spell.damageToAssign } damage point${ config.spell.damageToAssign == 1 ? '' : 's' } via "${ config.spell.content.designation.title }"`;
+      case 'fate-break-diseased':
+        return `have ${ config.being.content.designation.full } withdrawn by the "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition`;
     }
   }
 

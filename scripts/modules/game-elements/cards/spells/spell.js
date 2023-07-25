@@ -401,6 +401,9 @@ defineProperties: {
         this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
       }
 
+      // Quando aplicável, nulifica execução atual do efeito da magia
+      this.content.effects.currentExecution &&= null;
+
       // Quando aplicável, limpa dados próprios da magia
       this.clearCustomData?.();
     }

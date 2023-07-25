@@ -123,8 +123,9 @@ defineProperties: {
       if( ( target.content.typeset.experience?.level ?? 0 ) >= committerAttributes.current.power )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-less-experience-than-committer-power' ) );
 
-      // Validação da aplicação da condição 'possuído' ante 'Purificação Corporal'
-      if( !m.SpellBodyCleansing.validateConditionApply( target, 'condition-possessed', true ) ) return false;
+      // Validação da aplicação da condição 'possuído' ante 'Santuário' e 'Purificação Corporal'
+      if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, 'condition-possessed', true ) ) )
+        return false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -162,13 +163,15 @@ defineProperties: {
       // Invalida ação caso nível de experiência de alvo não seja menor que poder de acionante
       if( ( target.content.typeset.experience?.level ?? 0 ) >= committerAttributes.current.power ) return false;
 
-      // Invalida ação caso condição 'possuído' não possa mais ser aplicada devido à magia 'Purificação Corporal'
-      bodyCleasingValidation: {
+      // Invalida ação caso condição 'possuído' não possa mais ser aplicada devido às magias 'Santuário' ou 'Purificação Corporal'
+      spellValidation: {
         // Força para ativada configuração 'isQuiet'
         m.app.isQuiet = true;
 
         // Captura resultado da validação
-        let validationResult = m.SpellBodyCleansing.validateConditionApply( target, 'condition-possessed' );
+        let validationResult = [ m.SpellSanctuary, m.SpellBodyCleansing ].every(
+              constructor => constructor.validateConditionApply( target, 'condition-possessed' )
+            );
 
         // Restaura configuração 'isQuiet' para seu valor original
         m.app.isQuiet = formerIsQuiet;

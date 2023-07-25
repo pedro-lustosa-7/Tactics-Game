@@ -1413,6 +1413,15 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `A magia "Purificação Corporal" ${ snippetTense } a aplicação da condição "${ conditionName }" em ${ targetName }.`;
       }
+      case 'condition-prevented-by-sanctuary': {
+        // Identificadores
+        let conditionName = m.languages.keywords.getCondition( config.conditionName ).toLowerCase(),
+            targetName = config.target.content.designation.full,
+            snippetTense = config.presentTense ? 'impede' : 'impediu';
+
+        // Retorno do texto
+        return `A magia "Santuário" ${ snippetTense } a aplicação da condição "${ conditionName }" em ${ targetName }.`;
+      }
       default:
         return m.languages.defaultFallback;
     }
@@ -1450,6 +1459,8 @@ import * as m from '../../../../modules.js';
         return `${ config.spell.owner.content.designation.full } não se torne possuído`;
       case 'fate-break-pain-twist':
         return `o ente a receber até ${ config.spell.damageToAssign } ponto${ config.spell.damageToAssign == 1 ? '' : 's' } de dano via "${ config.spell.content.designation.title }" seja ${ config.spell.owner.content.designation.full }, em vez de ${ config.spell.target.content.designation.full }`;
+      case 'fate-break-diseased':
+        return `${ config.being.content.designation.full } seja afastado pela condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }"`;
     }
   }
 
