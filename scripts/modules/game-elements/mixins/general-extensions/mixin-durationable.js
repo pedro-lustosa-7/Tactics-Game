@@ -179,17 +179,21 @@ export const mixinDurationable = function () {
 
       // Identificadores
       var { usageSegment } = this,
-          { stats: spellStats, effects: spellEffects } = this.content,
+          spellStats = this.content.stats,
           { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == usageSegment );
 
-      // Caso efeito da magia esteja ativo, ajusta potência da magia para que de seu valor atual seja reduzido seu custo de persistência
-      if( spellEffects.isEnabled ) this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
+      // Caso magia não esteja vinculada a 'Congelar', ajusta sua potência para que de seu valor atual seja reduzido seu custo de persistência
+      if( !this.attachments.external.some( attachment => attachment instanceof m.SpellFreeze && attachment.content.effects.isEnabled ) )
+        this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
 
       // Caso potência atual da magia ainda não tenha chegado a 0
       if( spellStats.current.potency ) {
+        // Refaz eventuais disputas mágicas relativas à magia, também controlando habilitação de seu efeito
+        this.handleSpellClash();
+
         // Caso período atual seja um intersticial, atualiza segmento de uso ao seu fim
         if( m.GameMatch.current.flow.period instanceof m.BreakPeriod )
           return m.events.flowChangeEnd.finish.add( m.GameMatch.current.flow.period, updateUsageSegment, { context: this, once: true } );

@@ -1247,7 +1247,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.',
                 effects:
-                  'Alvo deve ser uma magia [persistente/permanente] em uso.\n\n' +
+                  'Alvo deve ser uma magia [persistente/permanente] cujo efeito esteja habilitado.\n\n' +
                   'Desabilita os efeitos de alvo, e impede que sua potência seja reduzida por seu custo de persistência, se existente.\n\n' +
                   'Esta magia persiste por apenas 1 turno, e seu custo de mana é igual ao mínimo preciso para que sua potência não seja menor que metade da de alvo.'
               };

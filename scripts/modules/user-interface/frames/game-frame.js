@@ -312,7 +312,7 @@ defineProperties: {
         displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
 
         /// Adiciona eventos de atualização de dados da carta
-        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'conditionChangeEnd' ] )
+        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'cardEffectEnd', 'conditionChangeEnd' ] )
           m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
 
         // Inserção de elementos
@@ -481,11 +481,39 @@ defineProperties: {
 
         // Elaboração do texto suspenso do ícone do título
         iconHoverText: {
-          // Não executa bloco caso carta alvo não tenha condições
-          if( !sourceCard.conditions?.length ) break iconHoverText;
+          // Identificadores
+          let hoverText = ( sourceCard instanceof m.Being ? buildBeingHoverText() : buildAssetsHoverText() ).trim();
+
+          // Não executa bloco caso um texto suspenso não tenha sido definido
+          if( !hoverText ) break iconHoverText;
+
+          // Configurações do ícone
+
+          /// Interatividade
+          titleIcon.interactive = true;
+
+          /// Definição do texto suspenso
+          titleIcon.hoverText = hoverText;
+
+          /// Nome do texto suspenso
+          titleIcon.hoverTextName = `${ frame.name }-fixedContent-hover-text`;
+
+          /// Evento para exibição do texto suspenso
+          titleIcon.addListener( 'mouseover', m.app.showHoverText );
+        }
+
+        // Retorna contedor do título
+        return titleContainer;
+
+        // Funções
+
+        /// Elabora texto suspenso para ícones de entes
+        function buildBeingHoverText() {
+          // Não executa função caso ente alvo não tenha condições
+          if( !sourceCard.conditions.length ) return '';
 
           // Identificadores
-          let hoverText = '',
+          var hoverText = '',
               binaryConditions = sourceCard.conditions.filter( condition => condition instanceof m.BinaryCondition ),
               gradedConditions = sourceCard.conditions.filter( condition => condition instanceof m.GradedCondition );
 
@@ -512,23 +540,18 @@ defineProperties: {
             }
           }
 
-          // Configurações do ícone
-
-          /// Interatividade
-          titleIcon.interactive = true;
-
-          /// Definição do texto suspenso
-          titleIcon.hoverText = hoverText.trimEnd();
-
-          /// Nome do texto suspenso
-          titleIcon.hoverTextName = `${ frame.name }-fixedContent-hover-text`;
-
-          /// Evento para exibição do texto suspenso
-          titleIcon.addListener( 'mouseover', m.app.showHoverText );
+          // Retorna texto suspenso
+          return hoverText;
         }
 
-        // Retorna contedor do título
-        return titleContainer;
+        /// Elabora texto suspenso para ícones de ativos
+        function buildAssetsHoverText() {
+          // Não executa função caso carta alvo não esteja em uso, ou seu efeito esteja ativo
+          if( !sourceCard.isInUse || sourceCard.content.effects.isEnabled ) return '';
+
+          // Indica que efeito da carta alvo está inativo
+          return frameTexts.disabledEffect;
+        }
       }
 
       /// Monta seções de dados para humanoides
@@ -3387,7 +3410,7 @@ defineProperties: {
       switch( this.type ) {
         case 'card':
           // Remove eventos de atualização de dados da carta
-          for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'conditionChangeEnd' ] )
+          for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'cardEffectEnd', 'conditionChangeEnd' ] )
             m.events[ scopeName ].any.remove( this.container.source, this.updateCard, { context: this } );
 
           // Encerra operação

@@ -717,7 +717,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.FlowParity );
 
       // Caso partida seja uma simulação, avança o fluxo automaticamente
-      if( match.isSimulation ) return setTimeout( this.advance.bind( this ), 0 );
+      if( match.isSimulation ) return setTimeout( this.advance.bind( this ) );
 
       // Monta barra sobre notificação de aguardo de sincronização do fluxo da partida
       new m.StaticBar( {

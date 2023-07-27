@@ -1248,7 +1248,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Even when a channeler has enough power to confront mighty spells, sometimes the channeler just needs them to be silent for a while.',
                 effects:
-                  'Target must be a [persistent/permanent] spell in use.\n\n' +
+                  'Target must be a [persistent/permanent] spell whose effect is enabled.\n\n' +
                   'Disables target\'s effects, and prevents its potency from being reduced by its persistence cost, if present.\n\n' +
                   'This spell persists for only 1 turn, and its mana cost is equal to the minimum needed for its potency to be no less than half that of the target.'
               };

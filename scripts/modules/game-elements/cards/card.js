@@ -578,8 +578,14 @@ defineProperties: {
       // Não executa função caso efeito já esteja ativo
       if( this.isEnabled ) return card;
 
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( card );
+
       // Indica que efeito da carta está ativo
       this.isEnabled = true;
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( card );
 
       // Retorna carta
       return card;
@@ -590,8 +596,14 @@ defineProperties: {
       // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return card;
 
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( card );
+
       // Indica que efeito da carta está inativo
       this.isEnabled = false;
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( card );
 
       // Retorna carta
       return card;

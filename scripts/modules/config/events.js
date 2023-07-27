@@ -68,6 +68,12 @@ defineProperties: {
   // Para fim de mudanças no uso de cartas
   events.cardUseEnd = {};
 
+  // Para início de mudanças na ativação de efeitos
+  events.cardEffectStart = {};
+
+  // Para fim de mudanças na ativação de efeitos
+  events.cardEffectEnd = {};
+
   // Para início de mudanças em convocações
   events.summonChangeStart = {};
 
@@ -1772,6 +1778,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-use-end-sustain', 'card-use-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'cardEffectStart'
+  cardEffectStart: {
+    // Identificadores
+    let cardEffectStart = events.cardEffectStart;
+
+    // Qualquer mudança de efeito
+    cardEffectStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-effect-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-effect-start-any', target, handler, config )
+    };
+
+    // Habilitação de um efeito
+    cardEffectStart.enable = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-effect-start-enable', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-effect-start-enable', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-effect-start-enable', 'card-effect-start-any' );
+      }
+    };
+
+    // Desabilitação de um efeito
+    cardEffectStart.disable = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-effect-start-disable', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-effect-start-disable', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-effect-start-disable', 'card-effect-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'cardEffectEnd'
+  cardEffectEnd: {
+    // Identificadores
+    let cardEffectEnd = events.cardEffectEnd;
+
+    // Qualquer mudança de efeito
+    cardEffectEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-effect-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-effect-end-any', target, handler, config )
+    };
+
+    // Habilitação de um efeito
+    cardEffectEnd.enable = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-effect-end-enable', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-effect-end-enable', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-effect-end-enable', 'card-effect-end-any' );
+      }
+    };
+
+    // Desabilitação de um efeito
+    cardEffectEnd.disable = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-effect-end-disable', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-effect-end-disable', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-effect-end-disable', 'card-effect-end-any' );
       }
     };
   }

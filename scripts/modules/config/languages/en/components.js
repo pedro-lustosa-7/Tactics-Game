@@ -326,6 +326,9 @@ import * as m from '../../../../modules.js';
       // Popula dados da moldura em função do tipo do componente alvo
       getFrameData();
 
+      // Adiciona à moldura texto sobre inativação do efeito da carta
+      frameData.disabledEffect = 'Disabled effect';
+
       // Adiciona à moldura operação para popular dados dos textos suspensos sobre cartas na seção de vinculados
       frameData.getCardAttachment = function ( attachment ) {
         // Identificadores

@@ -92,6 +92,10 @@ defineProperties: {
       if( !target.isInUse )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-use' ) );
 
+      // Invalida magia caso o efeito de alvo não esteja ativo
+      if( !target.content.effects.isEnabled )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-effect-must-be-enabled' ) );
+
       // Invalida magia caso metade da potência de alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
       if( Math.round( target.content.stats.current.potency * .5 ) > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-half-target' ) );
@@ -141,11 +145,17 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
 
-      // Executa operação para inativação do efeito de alvo
-      target.content.effects.disable();
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
 
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
+
+      // Refaz eventuais disputas mágicas relativas a alvo, sempre desativando seu efeito
+      target.handleSpellClash( true );
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( spell );
 
       // Retorna magia
       return spell;
@@ -162,11 +172,17 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
 
-      // Executa operação para ativação do efeito de alvo
-      target.content.effects.enable();
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( spell );
 
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
+
+      // Refaz eventuais disputas mágicas relativas a alvo, ativando seu efeito quando aplicável
+      target.handleSpellClash();
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( spell );
 
       // Retorna magia
       return spell;

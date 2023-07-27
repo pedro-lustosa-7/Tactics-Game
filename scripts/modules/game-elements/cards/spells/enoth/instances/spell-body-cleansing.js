@@ -96,11 +96,17 @@ defineProperties: {
       var { conditionsToPrevent } = SpellBodyCleansing,
           beingConditions = being.conditions.filter( condition => conditionsToPrevent.includes( condition.name ) );
 
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
+
       // Remove do alvo da magia condições atuais indesejadas
       for( let beingCondition of beingConditions ) beingCondition.drop();
 
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( spell );
 
       // Retorna magia
       return spell;
@@ -114,8 +120,14 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( spell );
+
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( spell );
 
       // Retorna magia
       return spell;

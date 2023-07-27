@@ -33,6 +33,29 @@ defineProperties: {
     /// Magia Oposta
     spell.oppositeSpell = m.SpellAbiosphere;
 
+    /// Grade a sofrer efeito da magia
+    spell.targetGrid = null;
+
+    /// Adiciona magias adicionas para disputas mágicas
+    spell.addClashingSpells = function () {
+      // Identificadores
+      var clashingSpells = [],
+          targetGrid = this.targetGrid ?? m.GameMatch.current.environments.field.grids[ this.getRelationships().controller.parity ],
+          playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
+
+      // Adiciona ao arranjo de magias disputantes magias 'Abiosfera' que mirem a mesma grade desta magia
+      clashingSpells = clashingSpells.concat( playerSpells.filter( card => card instanceof m.SpellAbiosphere && card.targetGrid == targetGrid ) );
+
+      // Retorna magias disputantes
+      return clashingSpells;
+    }
+
+    /// Limpa dados próprios da magia
+    spell.clearCustomData = function () {
+      // Nulifica grade a sofrer efeito da magia
+      this.targetGrid = null;
+    }
+
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 
@@ -86,8 +109,11 @@ defineProperties: {
       // Identificadores
       var { conditionsToPrevent } = SpellSanctuary,
           preCombat = m.GameMatch.current.flow.round.getChild( 'pre-combat-break-period' ),
-          fieldGrid = m.GameMatch.current.environments.field.grids[ spell.getRelationships().owner.parity ],
+          fieldGrid = spell.targetGrid ??= m.GameMatch.current.environments.field.grids[ spell.getRelationships().controller.parity ],
           bioticBeings = fieldGrid.cards.filter( card => card instanceof m.BioticBeing );
+
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
 
       // Itera por entes bióticos na grade alvo
       for( let being of bioticBeings ) {
@@ -104,6 +130,9 @@ defineProperties: {
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
 
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( spell );
+
       // Retorna magia
       return spell;
     }
@@ -116,11 +145,17 @@ defineProperties: {
       // Identificadores
       var preCombat = m.GameMatch.current.flow.round.getChild( 'pre-combat-break-period' );
 
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( spell );
+
       // Remove evento para preparar efeito a ocorrer no pré-combate
       m.events.flowChangeEnd.begin.remove( preCombat, preCombat.scheduleEffect, { context: spell } );
 
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( spell );
 
       // Retorna magia
       return spell;
@@ -132,7 +167,7 @@ defineProperties: {
       if( !this.isEnabled ) return;
 
       // Identificadores
-      var fieldGrid = m.GameMatch.current.environments.field.grids[ spell.getRelationships().owner.parity ],
+      var fieldGrid = spell.targetGrid,
           bioticBeings = fieldGrid.cards.filter( card => card instanceof m.BioticBeing );
 
       // Itera por entes bióticos na grade alvo
@@ -178,11 +213,11 @@ defineProperties: {
     if( !( target.slot instanceof m.FieldGridSlot ) ) return true;
 
     // Identificadores para prosseguir validações
-    let playerDeck = target.getRelationships().owner.gameDeck,
-        beingSpells = playerDeck.cards.beings.flatMap( being => being.content.stats.combativeness?.channeling?.paths.enoth.spells );
+    let targetGrid = target.slot.parent,
+        playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
 
     // Valida aplicação da condição caso não exista uma magia 'Santuário' ativa para a grade do ente alvo
-    if( !beingSpells.some( spell => spell instanceof this && spell.content.effects.isEnabled ) ) return true;
+    if( !playerSpells.some( card => card instanceof this && card.targetGrid == targetGrid && card.content.effects.isEnabled ) ) return true;
 
     // Notifica que aplicação da condição a alvo foi impedida
     return m.noticeBar.show( m.languages.notices.getOutcome(

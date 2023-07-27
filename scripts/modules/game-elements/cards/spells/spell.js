@@ -228,8 +228,8 @@ defineProperties: {
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
       if( this.isToAttach ) this.target.attach( this );
 
-      // Executa operação para ativação do efeito da magia
-      this.content.effects.enable();
+      // Resolve resolução de eventuais disputas mágicas, ativando o efeito da magia quando aplicável
+      this.handleSpellClash();
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
@@ -247,8 +247,8 @@ defineProperties: {
       for( let eventTarget of [ this, this.owner ] )
         if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
-      // Executa operação para inativação do efeito da magia
-      this.content.effects.disable();
+      // Resolve resolução de eventuais disputas mágicas, sempre desativando o efeito desta magia
+      this.handleSpellClash( true );
 
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
@@ -322,6 +322,93 @@ defineProperties: {
 
       // Retorna mana ajustado
       return manaPoints;
+    }
+
+    /// Verifica resolução de uma disputa mágica
+    spell.handleSpellClash = function ( isExclusive = false ) {
+      // Não executa função caso magia não esteja em uso
+      if( !this.isInUse ) return this;
+
+      // Identificadores
+      var spellTitle = this.content.designation.title,
+          clashingSpells = [];
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( typeof isExclusive == 'boolean' );
+
+      // Caso magia tenha um vinculante, adiciona ao arranjo de magias disputantes magias de mesmo título vinculadas ao mesmo alvo
+      if( this.attacher )
+        clashingSpells = clashingSpells.concat( this.attacher.attachments.external.filter( card => card.content.designation.title == spellTitle ) )
+
+      // Do contrário
+      else {
+        // Identificadores
+        let playerSpells = this.getRelationships().owner.gameDeck.cards.spells;
+
+        // Adiciona ao arranjo de magias disputantes magias em uso de mesmo título, do mesmo jogador e sem um alvo direto
+        clashingSpells = clashingSpells.concat( playerSpells.filter( card => card.isInUse && card.content.designation.title == spellTitle ) );
+      }
+
+      // Quando aplicável, adiciona ao arranjo de magias disputantes magias especificadas pela carta alvo
+      clashingSpells = clashingSpells.concat( this.addClashingSpells?.() ?? [] );
+
+      // Para caso magia alvo não deva ser incluída na disputa mágica
+      if( isExclusive ) {
+        // Se existente lá, retira magia alvo do arranjo de magias disputantes
+        if( clashingSpells.indexOf( this ) != -1 ) clashingSpells.splice( clashingSpells.indexOf( this ), 1 );
+
+        // Desabilita efeito da magia alvo
+        this.content.effects.disable();
+      }
+
+      // Filtra magias que estejam vinculadas à magia 'Congelar'
+      clashingSpells = clashingSpells.filter( card => !card.attachments.external.some( attachment =>
+        attachment instanceof m.SpellFreeze && attachment.content.effects.isEnabled
+      ) );
+
+      // Encerra função caso não haja magias disputantes
+      if( !clashingSpells.length ) return this;
+
+      // Ordena magias disputantes
+      clashingSpells.sort( sortClashingSpells.bind( this ) );
+
+      // Desabilita efeito das magias que não a primeira no arranjo de magias disputantes
+      clashingSpells.slice( 1 ).forEach( card => card.content.effects.disable() );
+
+      // Habilita efeito da primeira magia no arranjo de magias disputantes
+      clashingSpells[ 0 ].content.effects.enable();
+
+      // Retorna magia alvo
+      return this;
+
+      // Funções
+
+      /// Ordena magias disputantes
+      function sortClashingSpells( a, b ) {
+        // Identificadores
+        var cardValues = [];
+
+        // Atribuição de pontuação comparativa
+        for( let card of [ a, b ] ) {
+          // Identificadores
+          let cardValue = '';
+
+          // Por potência atual
+          cardValue += card.content.stats.current.potency;
+
+          // Por ativação do efeito
+          cardValue += card.content.effects.isEnabled ? '1' : '0';
+
+          // Por identidade da carta
+          cardValue += card == this ? '1' : '0';
+
+          // Captura da pontuação da carta
+          cardValues.push( Number( cardValue ) );
+        }
+
+        // Compara valor da primeira carta com a segunda, e as ordena decrescentemente
+        return cardValues[ 1 ] - cardValues[ 0 ];
+      }
     }
 
     /// Aplica ônus de polaridade a mana passado, quando aplicável

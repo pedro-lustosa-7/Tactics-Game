@@ -77,6 +77,9 @@ defineProperties: {
       // Não executa função caso efeito já esteja ativo
       if( this.isEnabled ) return spell;
 
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
+
       // Identificadores
       var postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
 
@@ -88,6 +91,9 @@ defineProperties: {
 
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( spell );
 
       // Retorna magia
       return spell;
@@ -104,11 +110,17 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( spell );
+
       // Remove evento para preparar efeito a ocorrer no pós-combate
       m.events.flowChangeEnd.begin.remove( postCombat, postCombat.scheduleEffect, { context: spell } );
 
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( spell );
 
       // Retorna magia
       return spell;

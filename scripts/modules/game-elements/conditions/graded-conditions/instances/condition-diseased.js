@@ -146,9 +146,9 @@ defineProperties: {
       // Função para início da execução do efeito
       function * executeEffect() {
         // Identificadores
-        var being = this.target,
+        var being = condition.target,
             beingStamina = being.content.stats.attributes.current.stamina,
-            remainingStamina = beingStamina - this.markers;
+            remainingStamina = beingStamina - condition.markers;
 
         // Caso vigor do alvo da condição seja maior que quantidade de marcadores por mais de 1 ponto, encerra função
         if( remainingStamina > 1 ) return condition.currentExecution = null;

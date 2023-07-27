@@ -235,6 +235,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar em uso.';
       case 'target-must-be-in-disuse':
         return 'O alvo não deve estar em uso.';
+      case 'target-effect-must-be-enabled':
+        return 'O efeito do alvo deve estar habilitado.';
       case 'target-usage-must-be-dynamic':
         return 'O uso do alvo deve ser dinâmico.';
       case 'target-must-not-be-commander':
