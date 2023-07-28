@@ -187,47 +187,58 @@ export const mixinAttachable = function () {
     },
     // Atualiza estado de cartas vinculadas ao componente
     updateCardAttachments: function () {
-      // Identificadores
-      var updateItem = ( function () {
-        // Identificadores
-        var component = this;
+      // Delega atualização de cartas vinculadas segundo tipo primitivo do vinculante
+      return this instanceof m.Spell ? updateSpellAttachments.call( this ) : updateAttachments.call( this );
 
-        // Define função de atualização em função de atividade do componente
-        switch( component.activity ) {
-          case 'unlinked':
-            return ( attachment ) => attachment.unlink();
-          case 'active':
-            return ( attachment ) => attachment.activate( component );
-          default:
-            return ( attachment ) => attachment.inactivate( component.activity );
-        }
-      } ).call( this );
+      // Funções
 
-      // Itera por tipos de vinculação de cartas
-      for( let type of [ 'embedded', 'external' ] ) {
-        // Cria arranjo de cartas atualmente vinculadas ao componente
-        let attachments = this.attachments[ type ].slice();
+      /// Atualiza vinculados de entes e equipamentos
+      function updateAttachments() {
+        // Define função para controlar vinculados que sejam equipamentos
+        var updateItem = ( function () {
+              // Define função de atualização em função de atividade do componente
+              switch( this.activity ) {
+                case 'unlinked':
+                  return ( attachment ) => attachment.unlink();
+                case 'active':
+                  return ( attachment ) => attachment.activate( this );
+                default:
+                  return ( attachment ) => attachment.inactivate( this.activity );
+              }
+            } ).call( this );
 
-        // Itera por vinculados
-        for( let attachment of attachments ) {
-          // Para caso vinculado seja um equipamento
-          if( attachment instanceof m.Item ) {
-            // Atualiza estado do equipamento
-            updateItem( attachment );
+        // Itera por tipos de vinculação
+        for( let type of [ 'embedded', 'external' ] ) {
+          // Cria arranjo de cartas atualmente vinculadas ao componente
+          let attachments = this.attachments[ type ].slice();
 
-            // Encerra operação para vinculado alvo
-            continue;
+          // Itera por vinculados
+          for( let attachment of attachments ) {
+            // Caso vinculado seja um equipamento, atualiza seu estado
+            if( attachment instanceof m.Item ) updateItem( attachment )
+
+            // Do contrário, caso vinculado seja uma magia
+            else if( attachment instanceof m.Spell ) {
+              // Filtra magias cujo vinculante esteja ativo
+              if( this.activity == 'active' ) continue;
+
+              // Desusa magia, desde que o vinculante não esteja suspenso ou a magia não seja permanente
+              if( this.activity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) attachment.disuse();
+            }
           }
-
-          // Filtra vinculados cujo vinculante esteja ativo
-          if( this.activity == 'active' ) continue;
-
-          // Para caso vinculado seja uma magia
-          if( attachment instanceof m.Spell ) {
-            // Atualiza estado da magia, desde que atividade do vinculante não seja a suspensa ou que a duração da magia não seja a permanente
-            if( this.activity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) attachment.disuse();
-          }
         }
+      }
+
+      /// Atualiza vinculados de magias
+      function updateSpellAttachments() {
+        // Desconsidera operação caso magia esteja em uso
+        if( this.isInUse ) return;
+
+        // Cria arranjo de cartas atualmente vinculadas à magia
+        let attachments = this.attachments.external.slice();
+
+        // Desusa vinculados
+        attachments.forEach( attachment => attachment.disuse() );
       }
     }
   }

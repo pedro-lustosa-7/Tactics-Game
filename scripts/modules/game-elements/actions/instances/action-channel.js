@@ -162,14 +162,25 @@ defineProperties: {
 
       // Determinação do custo de fluxo
       setFlowCost: {
-        // Define custo de fluxo da ação como igual ao do para canalização da magia alvo
-        this.flowCost = targetSpell.content.stats.current.flowCost.toChannel;
+        // Identificadores
+        let spellFlowCost = targetSpell.content.stats.current.flowCost,
+            conditionModifiers = committer.conditions.map( condition => condition.getFlowCostModifier?.() ).filter( modifier => modifier ),
+            finalModifier = conditionModifiers.reduce( ( accumulator, current ) => accumulator += current, 0 );
 
-        // Acrescenta modificadores de custo de fluxo de condições que os tenham
-        committer.conditions.filter( condition => condition.getFlowCostModifier ).forEach( condition => this.flowCost += condition.getFlowCostModifier() );
+        // Para caso haja um modificador de custo de fluxo a ser adicionado
+        if( finalModifier ) {
+          // Sinaliza início da mudança de custo de fluxo
+          m.events.cardContentStart.flowCost.emit( targetSpell, { changeNumber: finalModifier } );
 
-        // Ajusta para 0 custo de fluxo da ação caso ele seja menor que esse valor
-        this.flowCost = Math.max( this.flowCost, 0 );
+          // Adiciona modificador ao custo de fluxo atual da magia
+          spellFlowCost.toChannel = Math.max( spellFlowCost.toChannel + finalModifier, 0 );
+
+          // Sinaliza fim da mudança de custo de fluxo
+          m.events.cardContentEnd.flowCost.emit( targetSpell, { changeNumber: finalModifier } );
+        }
+
+        // Define custo de fluxo da ação como igual ao do para canalização da magia
+        this.flowCost = spellFlowCost.toChannel;
       }
 
       // Determinação do custo de mana para canalização
@@ -466,11 +477,14 @@ defineProperties: {
         this.spellModifiers.shift();
       }
 
-      // Encerra função caso ação tenha sido concluída
-      if( eventType == 'finish' ) return;
-
       // Encerra função caso alvo não tenha sido definido
       if( !spell ) return;
+
+      // Redefine para valor base custo de fluxo de canalização da magia
+      spell.content.stats.current.flowCost.toChannel = spell.content.stats.base.flowCost.toChannel;
+
+      // Encerra função caso ação tenha sido concluída
+      if( eventType == 'finish' ) return;
 
       // Limpa dados da magia alvo da ação
       spell.clearData();

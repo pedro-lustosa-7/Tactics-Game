@@ -257,7 +257,7 @@ defineProperties: {
       // Configura filtro de cor
 
       /// Nomeação do filtro
-      colorFilter.name = 'activeFilter';
+      colorFilter.name = 'active-filter';
 
       /// Aplicação de escala de cinza
       colorFilter.greyscale( .5 );
@@ -282,7 +282,7 @@ defineProperties: {
 
       // Captura índice do filtro de cor de atividade
       var activeFilterIndex = this.activeFilters.indexOf( targetFilter ),
-          activeColorFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'activeFilter' );
+          activeColorFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'active-filter' );
 
       // Remove filtro do arranjo de filtros ativos
       if( activeFilterIndex != -1 ) this.activeFilters.splice( activeFilterIndex, 1 );
@@ -329,7 +329,7 @@ defineProperties: {
       // Configura filtro de cor
 
       /// Nomeação do filtro
-      colorFilter.name = 'blockedFilter';
+      colorFilter.name = 'blocked-filter';
 
       /// Aplicação de escala de cinza
       colorFilter.greyscale( .30 );
@@ -350,7 +350,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
 
       // Captura índice do filtro de cor de bloqueio
-      var blockedColorFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'blockedFilter' );
+      var blockedColorFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'blocked-filter' );
 
       // Remove filtro de cor de bloqueio
       if( blockedColorFilterIndex != -1 ) targetFilter.filters.splice( blockedColorFilterIndex, 1 ).pop().destroy( { children: true } );

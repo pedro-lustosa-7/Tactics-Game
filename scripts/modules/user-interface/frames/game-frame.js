@@ -271,49 +271,7 @@ defineProperties: {
         this.type = 'card';
 
         // Atribuição de propriedades
-        [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, sourceCard.body.build.call( {}, frame.type, true ), new PIXI.Container() ];
-
-        // Controle de visibilidade das seções de designação da carta
-        displayCard.body.updateDesignationVisibility = sourceCard.body.updateDesignationVisibility;
-
-        // Torna imagem da carta interativa
-        displayCard.body.front.interactive = true;
-
-        // Arranjo a conter componentes no corpo do contedor de informações
-        displayCard.info.bodyComponents = [];
-
-        // Componentes do contedor de informações
-        for( let componentName of [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
-          // Cria e inseri componente
-          let targetComponent = displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
-
-          // Nomeia componente
-          targetComponent.name = componentName;
-
-          // Cria objeto de seções do componente
-          targetComponent.sections = {};
-
-          // Filtra 'cardHeading'
-          if( componentName == 'cardHeading' ) continue;
-
-          // Inseri componente na lista de componentes do corpo do contedor de informações
-          displayCard.info.bodyComponents.push( targetComponent );
-
-          // Define visibilidade padrão do componente
-          targetComponent.visible = false;
-        }
-
-        // Torna visível primeiro componente do contedor de informações
-        displayCard.info.bodyComponents[0].visible = true;
-
-        // Adição de eventos
-
-        /// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
-        displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
-
-        /// Adiciona eventos de atualização de dados da carta
-        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'cardEffectEnd', 'conditionChangeEnd' ] )
-          m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
+        [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, buildBody(), buildInfo() ];
 
         // Inserção de elementos
 
@@ -450,6 +408,76 @@ defineProperties: {
       return this;
 
       // Funções
+
+      /// Monta imagem da carta a ser exibida
+      function buildBody() {
+        // Identificadores
+        var cardBody = sourceCard.body.build.call( {}, frame.type, true );
+
+        // Transmite métodos do corpo da carta original para o da carta da moldura
+        for( let method of [ 'applyGrayScale', 'dropGrayScale', 'updateDesignationVisibility' ] ) cardBody[ method ] = sourceCard.body[ method ];
+
+        // Caso carta original esteja com filtro de tons de cinza, aplica-o à carta da moldura
+        if( sourceCard.body.front.background.filters.some( filter => filter.name == 'gray-scale-filter' ) ) cardBody.applyGrayScale();
+
+        // Torna imagem da carta interativa
+        cardBody.front.interactive = true;
+
+        // Eventos
+
+        /// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
+        cardBody.front.addListener( 'mouseover', toggleFlavorComponent );
+
+        /// Para aplicar filtro de tons de cinza à carta na moldura quando seu efeito tiver sido inativado
+        m.events.cardEffectEnd.disable.add( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
+
+        /// Para remover filtro de tons de cinza da carta na moldura quando seu efeito tiver sido ativado, ou quando ela tiver entrada em desuso
+        for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] )
+          eventPath.add( sourceCard, cardBody.dropGrayScale, { context: cardBody } );
+
+        // Retorna corpo da carta
+        return cardBody;
+      }
+
+      /// Monta contedor de informações da carta
+      function buildInfo() {
+        // Identificadores
+        var cardInfo = new PIXI.Container();
+
+        // Define arranjo a conter componentes do corpo do contedor de informações
+        cardInfo.bodyComponents = [];
+
+        // Itera por nome dos componentes do contedor de informações
+        for( let componentName of [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
+          // Gera e inseri componente
+          let targetComponent = cardInfo[ componentName ] = cardInfo.addChild( new PIXI.Container() );
+
+          // Nomeia componente
+          targetComponent.name = componentName;
+
+          // Cria objeto de seções do componente
+          targetComponent.sections = {};
+
+          // Filtra 'cardHeading'
+          if( componentName == 'cardHeading' ) continue;
+
+          // Inseri componente na lista de componentes do corpo do contedor de informações
+          cardInfo.bodyComponents.push( targetComponent );
+
+          // Define visibilidade padrão do componente
+          targetComponent.visible = false;
+        }
+
+        // Torna visível primeiro componente do contedor de informações
+        cardInfo.bodyComponents[ 0 ].visible = true;
+
+        // Adiciona eventos de atualização de dados da carta
+        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'cardEffectEnd', 'conditionChangeEnd' ] )
+          m.events[ scopeName ].any.add( sourceCard, frame.content.updateCard, { context: frame.content } );
+
+        // Retorna contedor de informações
+        return cardInfo;
+      }
 
       /// Monta título da carta a ser exibida
       function buildTitle() {
@@ -2166,6 +2194,34 @@ defineProperties: {
           }
         }
       }
+
+      /// Altera conteúdo visível no contedor de informações para o da temática da carta durante tempo em que cursor pairar em sua imagem
+      function toggleFlavorComponent( event = {} ) {
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( event.type == 'mouseover' );
+
+        // Identificadores
+        var visibleComponent = displayCard.info.bodyComponents.find( component => component.visible ),
+            { cardFlavor } = displayCard.info;
+
+        // Não executa função caso temática da carta já esteja visível
+        if( cardFlavor == visibleComponent ) return;
+
+        // Adiciona evento para restaurar visibilidade de componente atualmente visível no contedor de informações
+        displayCard.body.front.once( 'mouseout', resetVisibleComponent );
+
+        // Troca visibilidade entre a temática da carta e o componente atualmente visível
+        return frame.content.changeVisibleComponent( cardFlavor );
+
+        // Restaura visibilidade do componente originalmente visível no corpo do contedor de informações
+        function resetVisibleComponent() {
+          // Não executa função caso componente visível não seja mais o da temática da carta
+          if( !cardFlavor.visible ) return;
+
+          // Restauração da visibilidade
+          return frame.content.changeVisibleComponent( visibleComponent );
+        }
+      }
     }
 
     /// Atualiza conteúdo de carta na moldura
@@ -3408,13 +3464,25 @@ defineProperties: {
 
       // Operações em função do tipo da moldura
       switch( this.type ) {
-        case 'card':
+        case 'card': {
+          // Identificadores
+          let displayCard = this.container,
+              [ sourceCard, cardBody ] = [ displayCard.source, displayCard.body ];
+
+          // Remove evento de aplicação de filtro de tons de cinza
+          m.events.cardEffectEnd.disable.remove( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
+
+          // Remove eventos de remoção de filtro de tons de cinza
+          for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] )
+            eventPath.remove( sourceCard, cardBody.dropGrayScale, { context: cardBody } );
+
           // Remove eventos de atualização de dados da carta
           for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd', 'cardEffectEnd', 'conditionChangeEnd' ] )
-            m.events[ scopeName ].any.remove( this.container.source, this.updateCard, { context: this } );
+            m.events[ scopeName ].any.remove( sourceCard, this.updateCard, { context: this } );
 
           // Encerra operação
           break;
+        }
         case 'card-slot':
           // Remove evento de atualização de dados da casa
           m.events.attachabilityChangeEnd.attachment.remove( this.container.source, this.updateCardSlot, { context: this } );
@@ -3517,34 +3585,6 @@ defineProperties: {
 
       // Determina qual componente será o novo a estar visível, e o revela
       return this.changeVisibleComponent( component == visibleComponent ? firstComponent : component );
-    }
-
-    /// Altera conteúdo visível no contedor de informações de cartas para o de sua temática durante tempo em que cursor pairar em sua imagem
-    content.toggleCardFlavor = function() {
-      // Apenas executa função se em moldura existir uma carta
-      if( this.type != 'card' ) return false;
-
-      // Identificadores
-      var visibleComponent = this.container.info.bodyComponents.find( component => component.visible ),
-          cardFlavor = this.container.info.cardFlavor;
-
-      // Não executa função caso temática da carta já esteja visível
-      if( cardFlavor == visibleComponent ) return;
-
-      // Adiciona evento para restaurar visibilidade de componente atualmente visível no contedor de informações
-      this.container.body.front.once( 'mouseout', resetVisibleComponent );
-
-      // Troca visibilidade entre a temática da carta e o componente atualmente visível
-      return this.changeVisibleComponent( cardFlavor );
-
-      // Restaura visibilidade do componente originalmente visível no corpo do contedor de informações
-      function resetVisibleComponent() {
-        // Não executa função caso componente visível não seja mais o da temática da carta
-        if( !cardFlavor.visible ) return;
-
-        // Restauração da visibilidade
-        return frame.content.changeVisibleComponent( visibleComponent );
-      }
     }
   }
 

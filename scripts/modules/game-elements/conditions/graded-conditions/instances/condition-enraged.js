@@ -66,20 +66,40 @@ defineProperties: {
       // Não executa função caso alvo da condição não seja um canalizador
       if( !this.target?.content.stats.combativeness.channeling ) return;
 
-      // Identificadores
-      var { eventCategory, eventType, markers } = eventData,
-          channelAction = m.GameAction.currents.find( action => action.committer == this.target && action instanceof m.ActionChannel ),
-          signedMarkers = eventType == 'increase' ? markers : -markers,
-          flowCostModifier = this.getFlowCostModifier() - this.getFlowCostModifier( this.markers - signedMarkers );
+      // Identificadores pré-validação
+      var { eventCategory, eventType, markers } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && [ 'increase', 'decrease' ].includes( eventType ) && markers > 0 );
 
-      // Não executa função caso não haja uma ação 'canalizar' em andamento
+      // Captura magia sendo atualmente canalizada pelo alvo da condição
+      let channelAction = m.GameAction.currents.find( action => action.committer == this.target && action instanceof m.ActionChannel );
+
+      // Encerra função caso não haja uma ação 'canalizar' em andamento
       if( !channelAction ) return;
 
-      // Atualiza custo de fluxo da magia em andamento
-      channelAction.flowCost += flowCostModifier;
+      // Captura modificador de custo de fluxo a ser adicionado
+      let signedMarkers = eventType == 'increase' ? markers : -markers,
+          flowCostModifier = this.getFlowCostModifier() - this.getFlowCostModifier( this.markers - signedMarkers );
+
+      // Encerra função caso não haja um modificador de custo de fluxo a ser adicionado
+      if( !flowCostModifier ) return;
+
+      // Captura de dados sobre magia da ação
+      let spell = channelAction.target,
+          spellFlowCost = spell.content.stats.current.flowCost;
+
+      // Sinaliza início da mudança de custo de fluxo
+      m.events.cardContentStart.flowCost.emit( spell, { changeNumber: flowCostModifier } );
+
+      // Atualiza custo de fluxo da magia relativa à ação
+      spellFlowCost.toChannel = Math.max( spellFlowCost.toChannel + flowCostModifier, 0 );
+
+      // Atualiza custo de fluxo da ação em andamento
+      channelAction.flowCost = spellFlowCost.toChannel;
+
+      // Sinaliza fim da mudança de custo de fluxo
+      m.events.cardContentEnd.flowCost.emit( spell, { changeNumber: flowCostModifier } );
     }
   }
 }

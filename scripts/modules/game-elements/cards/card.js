@@ -65,6 +65,12 @@ export const Card = function ( config = {} ) {
   /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
 
+  // Para aplicar filtro de tons de cinza à carta quando seu efeito tiver sido inativado
+  m.events.cardEffectEnd.disable.add( this, this.body.applyGrayScale, { context: this.body } );
+
+  // Para remover filtro de tons de cinza da carta quando seu efeito tiver sido ativado, ou quando ela tiver entrada em desuso
+  for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] ) eventPath.add( this, this.body.dropGrayScale, { context: this.body } );
+
   /// Para atualizar atividade de vinculados de carta segundo mudanças na atividade dessa carta
   m.events.cardActivityEnd.any.add( this, this.updateCardAttachments );
 
@@ -415,7 +421,7 @@ defineProperties: {
       // Monta verso da carta
       if( !isOnlyFront ) buildBack.call( this );
 
-      // Retorna alvo
+      // Retorna corpo da carta
       return this;
 
       // Monta frente da carta
@@ -435,6 +441,9 @@ defineProperties: {
 
         /// Medidas
         [ front.background.width, front.background.height ] = [ cardWidth, cardHeight ];
+
+        /// Iniciação do arranjo de filtros
+        front.background.filters = [];
 
         // Configurações do cabeçalho e do rodapé
         for( let section of [ heading, footer ] ) {
@@ -480,6 +489,43 @@ defineProperties: {
         // Inserção dos componentes
         back.addChild( back.background );
       }
+    }
+
+    /// Aplica à frente da carta filtro de tons de cinza
+    body.applyGrayScale = function () {
+      // Não executa função caso já exista um filtro de tons de cinza
+      if( this.front.background.filters.some( filter => filter.name == 'gray-scale-filter' ) ) return this;
+
+      // Identificadores
+      var frontBackground = this.front.background,
+          colorFilter = new PIXI.filters.ColorMatrixFilter();
+
+      // Configura filtro de cor
+
+      /// Nomeação do filtro
+      colorFilter.name = 'gray-scale-filter';
+
+      /// Aplicação de escala de cinza
+      colorFilter.greyscale( .5 );
+
+      // Adiciona filtro de cor ao arranjo de filtros da frente da carta
+      frontBackground.filters.push( colorFilter );
+
+      // Retorna corpo da carta
+      return this;
+    }
+
+    /// Remove da frente da carta filtro de tons de cinza
+    body.dropGrayScale = function () {
+      // Identificadores
+      var frontBackground = this.front.background,
+          filterIndex = frontBackground.filters.findIndex( filter => filter.name == 'gray-scale-filter' );
+
+      // Caso filtro de tons de cinza exista, remove-o do arranjo de filtros
+      if( filterIndex != -1 ) frontBackground.filters.splice( filterIndex, 1 ).pop().destroy( { children: true } );
+
+      // Retorna corpo da carta
+      return this;
     }
 
     /// Atualiza exibição das seções de designação de carta

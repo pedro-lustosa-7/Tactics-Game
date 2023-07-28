@@ -56,6 +56,9 @@ export const Spell = function ( config = {} ) {
 
   // Eventos
 
+  /// Para atualizar atividade de vinculados da magia segundo seu desuso
+  m.events.cardUseEnd.useOut.add( this, this.updateCardAttachments );
+
   /// Caso magia tenha um efeito a ser provocado com seu uso, adiciona evento para o provocar
   if( effects.useEffect ) m.events.cardUseEnd.useIn.add( this, effects.useEffect, { context: effects } );
 
