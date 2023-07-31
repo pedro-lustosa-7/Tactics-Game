@@ -77,14 +77,11 @@ defineProperties: {
       // Não executa função caso efeito já esteja ativo
       if( this.isEnabled ) return spell;
 
-      // Indica início da ativação do efeito
-      m.events.cardEffectStart.enable.emit( spell );
-
       // Identificadores
       var postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
 
       // Adiciona evento para preparar efeito a ocorrer no pós-combate
       m.events.flowChangeEnd.begin.add( postCombat, postCombat.scheduleEffect, { context: spell } );
@@ -106,9 +103,6 @@ defineProperties: {
 
       // Identificadores
       var postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
       // Indica início da inativação do efeito
       m.events.cardEffectStart.disable.emit( spell );

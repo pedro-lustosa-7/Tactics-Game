@@ -259,7 +259,7 @@ defineProperties: {
         m.oAssert( sourceCard instanceof m.Card );
         m.oAssert( !isUpdate || sourceCard == displayCard.source );
         m.oAssert( !isUpdate || componentsToUpdate.length );
-        m.oAssert( componentsToUpdate.every( component => [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand' ].includes( component ) ) );
+        m.oAssert( componentsToUpdate.every( component => [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects' ].includes( component ) ) );
       }
 
       // Configurações iniciais
@@ -329,12 +329,12 @@ defineProperties: {
         // Comando
         if( sourceCard.content.stats.command && ( !isUpdate || componentsToUpdate.includes( 'cardCommand' ) ) ) buildCommandSections( sourceCard );
 
+        // Efeitos
+        if( sourceCard.content.effects.description && ( !isUpdate || componentsToUpdate.includes( 'cardEffects' ) ) )
+          displayCard.info.cardEffects.sections.description = displayCard.info.cardEffects.addChild( buildTextBlock( sourceCard.content.effects.description ) );
+
         // Caso moldura deva ser apenas atualizada, encerra bloco
         if( isUpdate ) break buildInfoContent;
-
-        // Efeitos
-        if( sourceCard.content.effects.description )
-          displayCard.info.cardEffects.sections.description = displayCard.info.cardEffects.addChild( buildTextBlock( sourceCard.content.effects.description ) );
 
         // Epígrafe
         displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildTextBlock( sourceCard.content.epigraph ) );
@@ -2231,14 +2231,14 @@ defineProperties: {
         m.oAssert( this.type == 'card' );
         m.oAssert(
           !eventData.targetComponents ||
-          eventData.targetComponents.every( component => [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand' ].includes( component ) )
+          eventData.targetComponents.every( component => [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects' ].includes( component ) )
         );
       }
 
       // Identificadores
       var [ displayCard, sourceCard ] = [ this.container, this.container.source ],
           cardInfo = displayCard.info,
-          { targetComponents = [ 'cardHeading', 'cardData', 'cardStats' ] } = eventData;
+          { targetComponents = setTargetComponents() } = eventData;
 
       // Itera por componentes atualizáveis da carta
       for( let componentName of targetComponents ) {
@@ -2254,6 +2254,36 @@ defineProperties: {
 
       // Inicia atualização do conteúdo da carta
       return this.buildCard( sourceCard, true, targetComponents );
+
+      // Funções
+
+      /// Define seções padrão a serem atualizadas
+      function setTargetComponents() {
+        // Identificadores
+        var { eventCategory, eventType } = eventData;
+
+        // Para eventos de efeito e condições, atualiza apenas cabeçalho
+        if( [ 'card-effect', 'condition-change' ].includes( eventCategory ) ) return [ 'cardHeading' ];
+
+        // Para eventos de vinculação, atualiza apenas seção de dados
+        if( eventCategory == 'attachability-change' ) return [ 'cardData' ];
+
+        // Para eventos de uso, atualiza seção de dados e de estatísticas
+        if( eventCategory == 'card-use' ) return [ 'cardData', 'cardStats' ];
+
+        // Define seções padrão a partir do tipo de evento
+        switch( eventType ) {
+          case 'size':
+            return [ 'cardData', 'cardEffects' ];
+          case 'flow-cost':
+          case 'potency':
+          case 'item-in':
+          case 'item-out':
+            return [ 'cardData' ];
+          default:
+            return [ 'cardData', 'cardStats' ];
+        }
+      }
     }
 
     /// Monta conteúdo do baralho a ser exibido

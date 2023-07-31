@@ -23,7 +23,8 @@ defineProperties: {
         'human-rookie-swordsman', 'human-regular-swordsman', 'human-veteran-swordsman', 'human-elite-swordsman',
         'human-rookie-spearman', 'human-regular-spearman', 'human-veteran-spearman', 'human-elite-spearman',
         'human-rookie-slingman', 'human-regular-slingman', 'human-veteran-slingman', 'human-elite-slingman',
-        'human-rookie-bowman', 'human-regular-bowman', 'human-veteran-bowman', 'human-elite-bowman'
+        'human-rookie-bowman', 'human-regular-bowman', 'human-veteran-bowman', 'human-elite-bowman',
+        'human-rookie-crossbowman', 'human-regular-crossbowman', 'human-veteran-crossbowman', 'human-elite-crossbowman'
       ]
     }, {
       name: 'Bryan F. Rosado',

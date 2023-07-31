@@ -92,6 +92,9 @@ defineProperties: {
       // Identifica que equipamento está sendo usado
       this.isInUse = true;
 
+      // Habilita efeito do equipamento
+      this.content.effects.enable();
+
       // Sinaliza fim da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
@@ -114,6 +117,9 @@ defineProperties: {
 
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Desabilita efeito do equipamento
+      this.content.effects.disable();
 
       // Remove equipamento de vinculante
       switch( rank ) {

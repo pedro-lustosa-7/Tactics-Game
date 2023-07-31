@@ -2,7 +2,7 @@
 
 "commander-the-magnate":
 {
-	"frame": {"x":1580,"y":2548,"w":300,"h":420},
+	"frame": {"x":732,"y":2740,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -10,7 +10,7 @@
 },
 "dwarf-elite-axeman":
 {
-	"frame": {"x":1156,"y":2436,"w":300,"h":420},
+	"frame": {"x":308,"y":3700,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -18,23 +18,23 @@
 },
 "dwarf-elite-crossbowman":
 {
-	"frame": {"x":732,"y":2436,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":308,"y":3276,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-elite-maceman":
 {
-	"frame": {"x":308,"y":2436,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":308,"y":2852,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-elite-spearman":
 {
-	"frame": {"x":1276,"y":2132,"w":300,"h":420},
+	"frame": {"x":1580,"y":2548,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -42,7 +42,7 @@
 },
 "dwarf-elite-swordsman":
 {
-	"frame": {"x":852,"y":2132,"w":300,"h":420},
+	"frame": {"x":1156,"y":2436,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -50,7 +50,7 @@
 },
 "dwarf-regular-axeman":
 {
-	"frame": {"x":428,"y":2132,"w":300,"h":420},
+	"frame": {"x":732,"y":2436,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -58,23 +58,23 @@
 },
 "dwarf-regular-crossbowman":
 {
-	"frame": {"x":4,"y":3396,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":308,"y":2436,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-regular-maceman":
 {
-	"frame": {"x":4,"y":2972,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":1276,"y":2132,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-regular-spearman":
 {
-	"frame": {"x":4,"y":2132,"w":300,"h":420},
+	"frame": {"x":852,"y":2132,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -82,15 +82,15 @@
 },
 "dwarf-regular-swordsman":
 {
-	"frame": {"x":4,"y":2548,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":428,"y":2132,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-rookie-axeman":
 {
-	"frame": {"x":1700,"y":2124,"w":300,"h":420},
+	"frame": {"x":4,"y":3396,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -98,15 +98,15 @@
 },
 "dwarf-rookie-crossbowman":
 {
-	"frame": {"x":1276,"y":1828,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":4,"y":2972,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-rookie-maceman":
 {
-	"frame": {"x":852,"y":1828,"w":300,"h":420},
+	"frame": {"x":4,"y":2132,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -114,31 +114,31 @@
 },
 "dwarf-rookie-spearman":
 {
-	"frame": {"x":428,"y":1828,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":4,"y":2548,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-rookie-swordsman":
 {
-	"frame": {"x":4,"y":1828,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":1700,"y":2124,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-veteran-axeman":
 {
-	"frame": {"x":1700,"y":1700,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":1276,"y":1828,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "dwarf-veteran-crossbowman":
 {
-	"frame": {"x":1276,"y":1524,"w":300,"h":420},
+	"frame": {"x":852,"y":1828,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -146,7 +146,7 @@
 },
 "dwarf-veteran-maceman":
 {
-	"frame": {"x":852,"y":1524,"w":300,"h":420},
+	"frame": {"x":428,"y":1828,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -154,7 +154,7 @@
 },
 "dwarf-veteran-spearman":
 {
-	"frame": {"x":428,"y":1524,"w":300,"h":420},
+	"frame": {"x":4,"y":1828,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -162,23 +162,31 @@
 },
 "dwarf-veteran-swordsman":
 {
-	"frame": {"x":4,"y":1524,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":1700,"y":1700,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "human-elite-axeman":
 {
-	"frame": {"x":1700,"y":1276,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":1276,"y":1524,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "human-elite-bowman":
 {
-	"frame": {"x":1276,"y":1220,"w":300,"h":420},
+	"frame": {"x":852,"y":1524,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-elite-crossbowman":
+{
+	"frame": {"x":428,"y":1524,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -186,7 +194,7 @@
 },
 "human-elite-maceman":
 {
-	"frame": {"x":852,"y":1220,"w":300,"h":420},
+	"frame": {"x":4,"y":1524,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -194,15 +202,15 @@
 },
 "human-elite-slingman":
 {
-	"frame": {"x":428,"y":1220,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":1700,"y":1276,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "human-elite-spearman":
 {
-	"frame": {"x":4,"y":1220,"w":300,"h":420},
+	"frame": {"x":1276,"y":1220,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -210,7 +218,7 @@
 },
 "human-elite-swordsman":
 {
-	"frame": {"x":1276,"y":916,"w":300,"h":420},
+	"frame": {"x":852,"y":1220,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -218,7 +226,7 @@
 },
 "human-regular-axeman":
 {
-	"frame": {"x":852,"y":916,"w":300,"h":420},
+	"frame": {"x":428,"y":1220,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -226,7 +234,15 @@
 },
 "human-regular-bowman":
 {
-	"frame": {"x":428,"y":916,"w":300,"h":420},
+	"frame": {"x":4,"y":1220,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-regular-crossbowman":
+{
+	"frame": {"x":1276,"y":916,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -234,7 +250,7 @@
 },
 "human-regular-maceman":
 {
-	"frame": {"x":4,"y":916,"w":300,"h":420},
+	"frame": {"x":852,"y":916,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -242,15 +258,15 @@
 },
 "human-regular-slingman":
 {
-	"frame": {"x":1700,"y":852,"w":300,"h":420},
-	"rotated": false,
+	"frame": {"x":428,"y":916,"w":300,"h":420},
+	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "human-regular-spearman":
 {
-	"frame": {"x":1276,"y":612,"w":300,"h":420},
+	"frame": {"x":4,"y":916,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -258,15 +274,15 @@
 },
 "human-regular-swordsman":
 {
-	"frame": {"x":852,"y":612,"w":300,"h":420},
-	"rotated": true,
+	"frame": {"x":1700,"y":852,"w":300,"h":420},
+	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
 "human-rookie-axeman":
 {
-	"frame": {"x":428,"y":612,"w":300,"h":420},
+	"frame": {"x":1276,"y":612,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -274,7 +290,15 @@
 },
 "human-rookie-bowman":
 {
-	"frame": {"x":4,"y":612,"w":300,"h":420},
+	"frame": {"x":852,"y":612,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-rookie-crossbowman":
+{
+	"frame": {"x":428,"y":612,"w":300,"h":420},
 	"rotated": true,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
@@ -282,13 +306,21 @@
 },
 "human-rookie-maceman":
 {
+	"frame": {"x":4,"y":612,"w":300,"h":420},
+	"rotated": true,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
+	"sourceSize": {"w":300,"h":420}
+},
+"human-rookie-slingman":
+{
 	"frame": {"x":1700,"y":428,"w":300,"h":420},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-slingman":
+"human-rookie-spearman":
 {
 	"frame": {"x":1276,"y":308,"w":300,"h":420},
 	"rotated": true,
@@ -296,7 +328,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-spearman":
+"human-rookie-swordsman":
 {
 	"frame": {"x":852,"y":308,"w":300,"h":420},
 	"rotated": true,
@@ -304,7 +336,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-rookie-swordsman":
+"human-veteran-axeman":
 {
 	"frame": {"x":428,"y":308,"w":300,"h":420},
 	"rotated": true,
@@ -312,7 +344,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-veteran-axeman":
+"human-veteran-bowman":
 {
 	"frame": {"x":4,"y":308,"w":300,"h":420},
 	"rotated": true,
@@ -320,7 +352,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":420},
 	"sourceSize": {"w":300,"h":420}
 },
-"human-veteran-bowman":
+"human-veteran-crossbowman":
 {
 	"frame": {"x":1700,"y":4,"w":300,"h":420},
 	"rotated": false,
@@ -368,6 +400,6 @@
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
 	"related_multi_packs": [ "sprite-sheet-3.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:86e6b94178316b69f7232bd04f0024fb:9fc075cca7e5358108791ef020024a13:45e244bc9db246496b1bba8db95340a2$"
+	"smartupdate": "$TexturePacker:SmartUpdate:119965a65edf40be4a8e0966c4f05708:73976e3a6c4e07b585fcb16d16532db1:45e244bc9db246496b1bba8db95340a2$"
 }
 }

@@ -120,8 +120,7 @@ defineProperties: {
       // Itera por fontes de manobras
       for( let key of [ 'primary', 'secondary', 'natural' ] ) {
         // Identificadores
-        let maneuverSource = beingManeuvers[ key ],
-            eventTarget = key == 'natural' ? being : maneuverSource.source;
+        let maneuverSource = beingManeuvers[ key ];
 
         // Para manobras naturais, ajusta fonte de manobras
         if( key == 'natural' ) maneuverSource = maneuverSource.current
@@ -139,14 +138,8 @@ defineProperties: {
           // Filtra ataques que não sejam de uma das manobras aplicáveis
           if( !maneuverName ) continue;
 
-          // Sinaliza início da mudança de dano
-          m.events.cardContentStart.damage.emit( eventTarget, { maneuver: attack, damage: damageName, changeNumber: damageToChange } );
-
           // Aplica ao dano da manobra alvo modificador da condição
           attack.applyModifier( `damage-${ damageName }`, damageModifier, this.name );
-
-          // Sinaliza fim da mudança de dano
-          m.events.cardContentEnd.damage.emit( eventTarget, { maneuver: attack, damage: damageName, changeNumber: damageToChange } );
         }
       }
     }
@@ -183,15 +176,9 @@ defineProperties: {
         // Filtra ataques que não sejam de uma das manobras aplicáveis
         if( !maneuverName ) continue;
 
-        // Sinaliza início da mudança de dano
-        m.events.cardContentStart.damage.emit( weapon, { maneuver: attack, damage: damageName, changeNumber: damageModifier } );
-
         // Controla entrada ou saída de modificador de dano à manobra alvo
         eventType == 'use-in' ?
           attack.applyModifier( `damage-${ damageName }`, damageModifier, this.name ) : attack.dropModifier( `damage-${ damageName }`, this.name );
-
-        // Sinaliza fim da mudança de dano
-        m.events.cardContentEnd.damage.emit( weapon, { maneuver: attack, damage: damageName, changeNumber: damageModifier } );
       }
     }
 

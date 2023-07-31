@@ -53,11 +53,8 @@ export const HumanSorcerer = function ( config = {} ) {
       /// Enoth
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 1 ];
 
-      /// Powth
-      channeling.paths.powth.skill = 1;
-
-      /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 1 ];
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 1 ];
 
       // Encerra operação
       break;
@@ -66,13 +63,16 @@ export const HumanSorcerer = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 2 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 1 ];
 
       /// Powth
-      channeling.paths.powth.skill = 2;
+      channeling.paths.powth.skill = 1;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 1 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 1 ];
 
       // Encerra operação
       break;
@@ -84,7 +84,10 @@ export const HumanSorcerer = function ( config = {} ) {
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 2 ];
 
       /// Powth
-      channeling.paths.powth.skill = 3;
+      channeling.paths.powth.skill = 1;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 1 ];
 
       /// Faoth
       [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
@@ -96,13 +99,16 @@ export const HumanSorcerer = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Enoth
-      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 3 ];
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 2 ];
 
       /// Powth
-      channeling.paths.powth.skill = 3;
+      channeling.paths.powth.skill = 2;
+
+      /// Voth
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 2 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
   }
 
   /// Definição de configurações finais de canalização

@@ -405,6 +405,14 @@ import * as m from '../../../../modules.js';
         return 'The target must have suffered physical damage in the current combat.';
       case 'damage-receiver-must-be-different-from-damage-giver':
         return 'The target receiving the damage must be different from the one transferring the damage.';
+      case 'target-must-have-size':
+        return 'The target must have size.';
+      case 'target-size-must-be-smaller-than-large':
+        return 'Target\'s size must be smaller than large.';
+      case 'target-size-must-be-larger-than-small':
+        return 'Target\'s size must be larger than small.';
+      case 'target-must-have-less-attachments-with-size-for-spell':
+        return 'The target must have less embedded attachments with size, so that the committer can pay the minimum mana required by the spell.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

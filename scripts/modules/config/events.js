@@ -647,6 +647,18 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-any', target, handler, config )
     };
 
+    // Mudança de tamanho
+    cardContentStart.size = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-size', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-size', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-size', 'card-content-start-any' );
+      }
+    };
+
     // Mudança de atributo
     cardContentStart.attribute = {
       // Adiciona evento
@@ -763,18 +775,6 @@ defineProperties: {
       }
     };
 
-    // Mudança de alcance
-    cardContentStart.range = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-range', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-range', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-range', 'card-content-start-any' );
-      }
-    };
-
     // Mudança de potência
     cardContentStart.potency = {
       // Adiciona evento
@@ -843,6 +843,18 @@ defineProperties: {
       }
     };
 
+    // Mudança de recuperação
+    cardContentStart.recovery = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-recovery', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-recovery', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-recovery', 'card-content-start-effectivity', 'card-content-start-any' );
+      }
+    };
+
     // Mudança de dano
     cardContentStart.damage = {
       // Adiciona evento
@@ -852,6 +864,30 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-start-damage', 'card-content-start-effectivity', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança de penetração
+    cardContentStart.penetration = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-penetration', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-penetration', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-penetration', 'card-content-start-effectivity', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança de alcance
+    cardContentStart.range = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-range', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-range', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-range', 'card-content-start-effectivity', 'card-content-start-any' );
       }
     };
 
@@ -911,6 +947,18 @@ defineProperties: {
       add: ( target, handler, config ) => events.addEvent( 'card-content-end-any', target, handler, config ),
       // Remove evento
       remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-any', target, handler, config )
+    };
+
+    // Mudança de tamanho
+    cardContentEnd.size = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-size', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-size', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-size', 'card-content-end-any' );
+      }
     };
 
     // Mudança de atributo
@@ -1029,18 +1077,6 @@ defineProperties: {
       }
     };
 
-    // Mudança de alcance
-    cardContentEnd.range = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-range', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-range', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-range', 'card-content-end-any' );
-      }
-    };
-
     // Mudança de potência
     cardContentEnd.potency = {
       // Adiciona evento
@@ -1109,6 +1145,18 @@ defineProperties: {
       }
     };
 
+    // Mudança de recuperação
+    cardContentEnd.recovery = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-recovery', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-recovery', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-recovery', 'card-content-end-effectivity', 'card-content-end-any' );
+      }
+    };
+
     // Mudança de dano
     cardContentEnd.damage = {
       // Adiciona evento
@@ -1118,6 +1166,30 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-end-damage', 'card-content-end-effectivity', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de penetração
+    cardContentEnd.penetration = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-penetration', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-penetration', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-penetration', 'card-content-end-effectivity', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de alcance
+    cardContentEnd.range = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-range', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-range', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-range', 'card-content-end-effectivity', 'card-content-end-any' );
       }
     };
 

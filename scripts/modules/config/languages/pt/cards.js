@@ -548,11 +548,7 @@ import * as m from '../../../../modules.js';
       function getItemData() {
         // Identificadores
         var { equipage: cardEquipage, size: cardSize, grade: cardGrade } = card.content.typeset,
-            cardName = card.name,
-            sizeIndex = cardName.match( new RegExp( '(?<=^|-)' + cardSize + '-' ) )?.index;
-
-        // Quando aplicável, ajusta nome da carta para que apenas leve em consideração o que vier após seu tamanho
-        if( typeof sizeIndex == 'number' ) cardName = cardName.slice( sizeIndex + cardSize.length + 1 );
+            cardName = card.name.replace( /((ordinary)|(masterpiece))(-|$)/, '' ).replace( /((small)|(medium)|(large))(-|$)/, '' ).replace( /-$/, '' );
 
         // Define subtítulo da carta
         cardData.subtitle = m.languages.keywords.getEquipage( cardEquipage );
@@ -1353,9 +1349,10 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Antigamente, era comum a gladiadores enfrentarem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, tinham uma altura equivalente a de 2 humanos adultos.',
                 effects:
-                  'O tamanho de alvo deve ser menor que grande.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior que o atual, sofrendo no processo os ajustes relativos a mudanças de tamanho.\n\n' +
-                  'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
+                  'Alvo deve ter tamanho, que deve ser menor que grande.\n\n' +
+                  'Alvo e seus vinculados embutidos com tamanho o mudam para o acima do atual, sofrendo os ajustes pertinentes. ' +
+                  'Ao ser usada ou desusada, suspende vinculados externos de alvo com tamanho.\n\n' +
+                  'Esta magia pode persistir por até 3 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado embutido de alvo com tamanho.'
               };
             case 'pain-twist':
               return {
@@ -1364,7 +1361,7 @@ import * as m from '../../../../modules.js';
                   'Em grandes batalhas, às vezes enothes ladeiam escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes que retornam da vanguarda. Quando tudo dá certo.',
                 effects:
                   'Dono escolhe 2 alvos distintos. ' +
-                  'O primeiro alvo transfere o dano físico que até o início desta canalização sofreu no combate atual ao segundo, que é afastado caso tal dano exceda sua vida. ' +
+                  'O primeiro alvo transfere o dano físico que até o início da canalização desta magia sofreu no combate atual ao segundo, que é afastado caso tal dano exceda sua vida, sendo a transferência interrompida nesse caso. ' +
                   'Caso dono não seja um alvo, ao ser usada o oponente pode gastar 1 ponto de destino contestável para que ele seja o segundo.\n\n' +
                   'O custo de mana desta magia é igual ao mínimo preciso para que sua potência não seja menor que 1/5 do dano a ser transferido.'
               };
@@ -1401,9 +1398,10 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Algumas cidades humanas usam em labutas orques, trazidos por expedições a terras selvagens. Lá, é comum que punições a um orque sejam aplicadas com ele encolhido, para atenuar o impacto de sua reação.',
                 effects:
-                  'O tamanho de alvo deve ser maior que pequeno.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos a mudanças de tamanho.\n\n' +
-                  'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
+                  'Alvo deve ter tamanho, que deve ser maior que pequeno.\n\n' +
+                  'Alvo e seus vinculados embutidos com tamanho o mudam para o abaixo do atual, sofrendo os ajustes pertinentes. ' +
+                  'Ao ser usada ou desusada, suspende vinculados externos de alvo com tamanho.\n\n' +
+                  'Esta magia pode persistir por até 3 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado embutido de alvo com tamanho.'
               };
             case 'barkskin':
               return {

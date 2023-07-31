@@ -72,13 +72,10 @@ export const HumanWizard = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      channeling.paths.metoth.skill = 3;
+      channeling.paths.metoth.skill = 4;
 
       /// Enoth
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'negative', 2 ];
-
-      /// Powth
-      channeling.paths.powth.skill = 1;
 
       // Encerra operação
       break;
@@ -87,13 +84,10 @@ export const HumanWizard = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      channeling.paths.metoth.skill = 4;
+      channeling.paths.metoth.skill = 5;
 
       /// Enoth
-      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'negative', 2 ];
-
-      /// Powth
-      channeling.paths.powth.skill = 2;
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'negative', 3 ];
   }
 
   /// Definição de configurações finais de canalização

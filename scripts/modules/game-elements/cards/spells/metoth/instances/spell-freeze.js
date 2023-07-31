@@ -142,9 +142,6 @@ defineProperties: {
       // Identificadores
       var { target } = spell;
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
-
       // Indica início da ativação do efeito
       m.events.cardEffectStart.enable.emit( spell );
 
@@ -168,9 +165,6 @@ defineProperties: {
 
       // Identificadores
       var { target } = spell;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( target instanceof typeset.attachability );
 
       // Indica início da inativação do efeito
       m.events.cardEffectStart.disable.emit( spell );

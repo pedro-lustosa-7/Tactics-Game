@@ -218,17 +218,13 @@ defineProperties: {
     // Aumenta estatísticas atinentes de manobra 'disparar'
     function increaseStats() {
       // Identificadores
-      var shootAttack = item.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot ),
-          rangeExtension = shootAttack?.range.replace( /\D/g, '' );
+      var shootAttack = item.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot );
 
       // Não executa função caso manobra 'disparar' não exista
       if( !shootAttack ) return;
 
-      // Caso penetração seja menor que 10, aumenta-a em 1
-      if( shootAttack.penetration < 10 ) shootAttack.applyModifier( 'penetration', 1, 'orc-powerful-shots' );
-
-      // Caso extensão do alcance seja menor que 5, aumenta-a em 1
-      if( rangeExtension < 5 ) shootAttack.applyModifier( 'range', 1, 'orc-powerful-shots' );
+      // Quando aplicável, aumenta penetração e alcance da manobra em 1 ponto
+      for( let stat of [ 'penetration', 'range' ] ) shootAttack.applyModifier( stat, 1, 'orc-powerful-shots' );
     }
 
     // Reduz estatísticas atinentes de manobra 'disparar'

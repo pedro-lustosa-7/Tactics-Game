@@ -109,6 +109,9 @@ defineProperties: {
       // Identifica que equipamento está sendo usado
       this.isInUse = true;
 
+      // Habilita efeito do equipamento
+      this.content.effects.enable();
+
       // Usa equipamentos vinculados
       this.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).forEach( item => item.use() );
 
@@ -126,6 +129,9 @@ defineProperties: {
 
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Desabilita efeito do equipamento
+      this.content.effects.disable();
 
       // Desusa equipamentos vinculados
       this.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).forEach( item => item.disuse() );

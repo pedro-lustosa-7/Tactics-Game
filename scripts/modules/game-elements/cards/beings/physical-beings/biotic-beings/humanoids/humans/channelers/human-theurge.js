@@ -74,11 +74,14 @@ export const HumanTheurge = function ( config = {} ) {
     case 3:
       // Habilidades de canalização
 
+      /// Enoth
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 1 ];
+
       /// Voth
       [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 3 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 3 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 2 ];
 
       // Encerra operação
       break;
@@ -86,8 +89,11 @@ export const HumanTheurge = function ( config = {} ) {
     case 4:
       // Habilidades de canalização
 
+      /// Enoth
+      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 2 ];
+
       /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 4 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 3 ];
 
       /// Faoth
       [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'positive', 4 ];

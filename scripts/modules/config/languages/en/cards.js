@@ -548,11 +548,7 @@ import * as m from '../../../../modules.js';
       function getItemData() {
         // Identificadores
         var { equipage: cardEquipage, size: cardSize, grade: cardGrade } = card.content.typeset,
-            cardName = card.name,
-            sizeIndex = cardName.match( new RegExp( '(?<=^|-)' + cardSize + '-' ) )?.index;
-
-        // Quando aplicável, ajusta nome da carta para que apenas leve em consideração o que vier após seu tamanho
-        if( typeof sizeIndex == 'number' ) cardName = cardName.slice( sizeIndex + cardSize.length + 1 );
+            cardName = card.name.replace( /((ordinary)|(masterpiece))(-|$)/, '' ).replace( /((small)|(medium)|(large))(-|$)/, '' ).replace( /-$/, '' );
 
         // Define subtítulo da carta
         cardData.subtitle = m.languages.keywords.getEquipage( cardEquipage );
@@ -1354,9 +1350,10 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In the old days, it was common for gladiators to face dire bears in the arena. These were bears with magically increased size; on four legs, they had a height equivalent to that of 2 adult humans.',
                 effects:
-                  'Target\'s size must be smaller than large.\n\n' +
-                  'Target and their attachments with size change it to the one immediately larger than the current one, undergoing in the process the adjustments related to size changes.\n\n' +
-                  'This spell can persist for up to 4 turns, and its minimum mana cost increases by 1 for each attachment of target with size.'
+                  'Target must have size, which must be smaller than large.\n\n' +
+                  'Target and their embedded attachments with size change it to that above the current one, undergoing the related adjustments. ' +
+                  'Upon [use/disuse], this spell suspends external attachments of target with size.\n\n' +
+                  'This spell can persist for up to 3 turns, and its minimum mana cost increases by 1 per embedded attachment of target with size.'
               };
             case 'pain-twist':
               return {
@@ -1365,7 +1362,7 @@ import * as m from '../../../../modules.js';
                   'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
                   'Owner chooses 2 distinct targets. ' +
-                  'The first transfers the physical damage they have suffered in the current combat until the start of the channeling to the second, which is withdrawn if the damage exceeds their health. ' +
+                  'The first target transfers the physical damage they have suffered in the current combat until the start of this spell\'s channeling to the second target, which is withdrawn if the damage exceeds their health, in which case the transfer is interrupted. ' +
                   'When used, if owner is not a target, they can be the second if the opponent spend 1 contestable fate point.\n\n' +
                   'This spell\'s mana cost is equal to the minimum needed for its potency to be no less than 1/5 of the damage to be transferred.'
               };
@@ -1402,9 +1399,10 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Some human cities use in their toils orcs, brought by expeditions to wildlands. There, it is common for punishment to be meted out to an orc while they are shrunk, to soften their reaction.',
                 effects:
-                  'Target\'s size must be larger than small.\n\n' +
-                  'Target and their attachments with size change it to the one immediately smaller than the current one, undergoing in the process the adjustments related to size changes.\n\n' +
-                  'This spell can persist for up to 4 turns, and its minimum mana cost increases by 1 for each attachment of target with size.'
+                  'Target must have size, which must be larger than small.\n\n' +
+                  'Target and their embedded attachments with size change it to that below the current one, undergoing the related adjustments. ' +
+                  'Upon [use/disuse], this spell suspends external attachments of target with size.\n\n' +
+                  'This spell can persist for up to 3 turns, and its minimum mana cost increases by 1 per embedded attachment of target with size.'
               };
             case 'barkskin':
               return {

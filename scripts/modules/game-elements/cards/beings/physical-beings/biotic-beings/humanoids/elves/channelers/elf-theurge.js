@@ -64,7 +64,7 @@ export const ElfTheurge = function ( config = {} ) {
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 2 ];
 
       /// Powth
-      channeling.paths.powth.skill = 1;
+      channeling.paths.powth.skill = 2;
 
       // Encerra operação
       break;
@@ -89,7 +89,7 @@ export const ElfTheurge = function ( config = {} ) {
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 3 ];
 
       /// Powth
-      channeling.paths.powth.skill = 2;
+      channeling.paths.powth.skill = 3;
 
       // Encerra operação
       break;
@@ -117,7 +117,7 @@ export const ElfTheurge = function ( config = {} ) {
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 4 ];
 
       /// Powth
-      channeling.paths.powth.skill = 3;
+      channeling.paths.powth.skill = 4;
 
       // Encerra operação
       break;
@@ -145,7 +145,7 @@ export const ElfTheurge = function ( config = {} ) {
       [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 5 ];
 
       /// Powth
-      channeling.paths.powth.skill = 4;
+      channeling.paths.powth.skill = 5;
   }
 
   /// Definição de configurações finais de canalização

@@ -60,10 +60,7 @@ export const GnomeTheurge = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Metoth
-      channeling.paths.metoth.skill = 1;
-
-      /// Enoth
-      [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 1 ];
+      channeling.paths.metoth.skill = 2;
 
       /// Voth
       [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 3 ];

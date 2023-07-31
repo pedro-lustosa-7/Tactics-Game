@@ -69,6 +69,9 @@ defineProperties: {
       // Identifica que equipamento está sendo usado
       this.isInUse = true;
 
+      // Habilita efeito do equipamento
+      this.content.effects.enable();
+
       // Sinaliza fim da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
@@ -93,6 +96,9 @@ defineProperties: {
         // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
         if( !attacher.hands.release( this ) ) return false;
       }
+
+      // Desabilita efeito do equipamento
+      this.content.effects.disable();
 
       // Identifica que equipamento não está mais sendo usado
       this.isInUse = false;

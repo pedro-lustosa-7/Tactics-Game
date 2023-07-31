@@ -405,6 +405,14 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ter sofrido dano físico no combate atual.';
       case 'damage-receiver-must-be-different-from-damage-giver':
         return 'O alvo a receber o dano deve ser distinto do a transferir o dano.';
+      case 'target-must-have-size':
+        return 'O alvo deve ter tamanho.';
+      case 'target-size-must-be-smaller-than-large':
+        return 'O tamanho de alvo deve ser menor que grande.';
+      case 'target-size-must-be-larger-than-small':
+        return 'O tamanho de alvo deve ser maior que pequeno.';
+      case 'target-must-have-less-attachments-with-size-for-spell':
+        return 'O alvo deve ter menos vinculados embutidos com tamanho, para que o acionante possa pagar o mana mínimo requerido pela magia.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

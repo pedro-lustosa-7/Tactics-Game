@@ -60,10 +60,10 @@ export const GnomeWarlock = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 2 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 1 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
 
       // Encerra operação
       break;
@@ -72,10 +72,10 @@ export const GnomeWarlock = function ( config = {} ) {
       // Habilidades de canalização
 
       /// Voth
-      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
+      [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 4 ];
 
       /// Faoth
-      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
+      [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 2 ];
 
       // Encerra operação
       break;

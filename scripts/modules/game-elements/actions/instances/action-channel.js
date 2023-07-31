@@ -192,10 +192,10 @@ defineProperties: {
         if( !targetSpell.content.stats.current.manaCost.toChannel.min ) break setManaCost;
 
         // Caso magia tenha função própria para definir custo de mana, executa essa função e aguarda sua resolução
-        if( targetSpell.content.effects.setManaToChannel ) this.manaToAssign = yield setTimeout( () => targetSpell.content.effects.setManaToChannel( action ) )
+        if( targetSpell.content.effects.setManaToChannel ) this.manaToAssign = yield setTimeout( () => targetSpell.content.effects.setManaToChannel( action ) );
 
-        // Do contrário, executa definição padrão do mana
-        else {
+        // Para caso custo de mana ainda não tenha sido definido
+        if( !this.manaToAssign ) {
           // Identificadores
           let assignableMana = {
                 min: this.getMinAssignableMana(), max: this.getMaxAssignableMana()

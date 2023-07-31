@@ -86,14 +86,9 @@ defineProperties: {
       // Não executa função caso efeito já esteja ativo
       if( this.isEnabled ) return spell;
 
-      // Identificadores pré-validação
-      var { target: being } = spell;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( being instanceof typeset.attachability );
-
-      // Identificadores pós-validação
-      var { conditionsToPrevent } = SpellBodyCleansing,
+      // Identificadores
+      var { target: being } = spell,
+          { conditionsToPrevent } = SpellBodyCleansing,
           beingConditions = being.conditions.filter( condition => conditionsToPrevent.includes( condition.name ) );
 
       // Indica início da ativação do efeito
@@ -116,9 +111,6 @@ defineProperties: {
     effects.disable = function () {
       // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return spell;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( spell.target instanceof typeset.attachability );
 
       // Indica início da inativação do efeito
       m.events.cardEffectStart.disable.emit( spell );
