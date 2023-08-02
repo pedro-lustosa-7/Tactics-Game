@@ -377,7 +377,7 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para seção de ambientes
         frameData.environment = sourceComponent.summoner ?
-          `Summoned by ${ sourceComponent.summoner.content.designation.title } in ${ sourceComponent.summoner.slot.name }` +
+          `Summoned by ${ sourceComponent.summoner.content.designation.full } in ${ sourceComponent.summoner.slot.name }` +
           ( sourceComponent.owner ? ' (Owned)' : '' ) : '';
 
         // Texto suspenso para pontos gastos de manobras
@@ -411,9 +411,9 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para seção de alvo
         frameData.target =
           !sourceComponent.isToAttach ? 'Unattachable' : !sourceAttacher ? 'Attachable' : sourceAttacher == sourceOwner ?
-            `Owned by ${ sourceOwner.content.designation.title } in ${ sourceOwner.slot.name }` : (
-              `Owned by ${ sourceOwner.content.designation.title } in ${ sourceOwner.slot.name }\n` +
-              `Attached to ${ sourceAttacher.content.designation.title } in ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+            `Owned by ${ sourceOwner.content.designation.full } in ${ sourceOwner.slot.name }` : (
+              `Owned by ${ sourceOwner.content.designation.full } in ${ sourceOwner.slot.name }\n` +
+              `Attached to ${ sourceAttacher.content.designation.full } in ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
             );
       }
 
@@ -424,9 +424,9 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para seção de alvo
         frameData.target = (
-          ( sourceOwner ? `Owned by ${ sourceOwner.content.designation.title } in ${ sourceOwner.slot.name }` : '' ) +
+          ( sourceOwner ? `Owned by ${ sourceOwner.content.designation.full } in ${ sourceOwner.slot.name }` : '' ) +
           ( sourceAttacher && sourceAttacher instanceof m.Card ?
-              `\nAttached to ${ sourceAttacher.content.designation.title } in ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
+              `\nAttached to ${ sourceAttacher.content.designation.full } in ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
             sourceAttacher && sourceAttacher instanceof m.CardSlot ?
               `\nAttached to ${ sourceAttacher.name }` :
             sourceComponent.isToAttach ? '\nAttachable' : '\nUnattachable'

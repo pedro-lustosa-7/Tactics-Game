@@ -1047,14 +1047,15 @@ defineProperties: {
       /// Configura o objeto de evento para paradas de destino
       function configFateBreak() {
         // Identificadores
-        var { fateBreakResult, decidingPlayer, isContestable } = eventData;
+        var { name: fateBreakName, result: fateBreakResult, decidingPlayer, isContestable, requiredPoints } = GameMatch.fateBreakExecution;
 
         // Retorna objeto relativo a resultados de paradas de destino
         return {
-          name: event.name,
+          name: fateBreakName,
           type: 'fate-break',
           description: m.languages.notices.getOutcome( 'fate-break', {
-            fateBreakName: event.name, fateBreakResult: fateBreakResult, decidingPlayer: decidingPlayer, isContestable: isContestable
+            fateBreakName: fateBreakName, fateBreakResult: fateBreakResult, decidingPlayer: decidingPlayer, isContestable: isContestable,
+            requiredPoints: requiredPoints
           } )
         };
       }
@@ -1227,7 +1228,7 @@ defineProperties: {
   // Executa uma parada de destino
   GameMatch.executeFateBreak = function * ( player, config = {} ) {
     // Identificadores pré-validação
-    var { name, playerBeing = null, opponentBeing = null, isContestable = false, successAction, failureAction, playerModalArguments } = config,
+    var { name, playerBeing, opponentBeing, isContestable = false, requiredPoints = 1, successAction, failureAction, playerModalArguments } = config,
         fateBreakComponent;
 
     // Validação
@@ -1235,11 +1236,12 @@ defineProperties: {
       m.oAssert( this.current && this.fateBreakExecution );
       m.oAssert( player instanceof m.GamePlayer );
       m.oAssert( Object.keys( config ).every( key => [
-        'name', 'playerBeing', 'opponentBeing', 'isContestable', 'successAction', 'failureAction', 'playerModalArguments'
+        'name', 'playerBeing', 'opponentBeing', 'isContestable', 'requiredPoints', 'successAction', 'failureAction', 'playerModalArguments'
       ].includes( key ) ) );
       m.oAssert( name && typeof name == 'string' );
       m.oAssert( [ playerBeing, opponentBeing ].every( being => !being || being instanceof m.Being ) );
       m.oAssert( typeof isContestable == 'boolean' );
+      m.oAssert( Number.isInteger( requiredPoints ) && requiredPoints >= 1 );
       m.oAssert( [ successAction, failureAction ].some( action => typeof action == 'function' ) );
       m.oAssert( Array.isArray( playerModalArguments ) );
       m.oAssert( playerModalArguments[ 0 ] && typeof playerModalArguments[ 0 ] == 'string' );
@@ -1258,22 +1260,31 @@ defineProperties: {
           player: false, opponent: false
         };
 
-    // Registra nome da parada de destino
-    this.fateBreakExecution.name = name;
+    // Registra informações sobre parada de destino
+
+    /// De argumentos de configuração passados
+    for( let key of [ 'name', 'playerBeing', 'opponentBeing', 'isContestable', 'requiredPoints' ] ) this.fateBreakExecution[ key ] = config[ key ];
+
+    /// Demais propriedades
+    [ this.fateBreakExecution.decidingPlayer, this.fateBreakExecution.result ] = [ player, isToUseFatePoint ];
 
     // Sinaliza início da parada de destino
     m.events.breakStart.fate.emit( this.current, { player: player, opponent: opponent, isContestable: isContestable } );
 
-    // Caso parada de destino tenha sido nulificada, encerra função
-    if( !this.fateBreakExecution ) return finishExecution( true );
+    // Caso parada de destino deva ser desconsiderada, encerra função
+    if( this.fateBreakExecution.isToSkip ) return finishExecution( true );
 
-    // Caso jogador alvo e seu ente não tenham pontos de destino, encerra parada de destino
-    if( !playerFatePoints.current.get() && !playerBeing?.content.stats.fatePoints ) return finishExecution( true );
+    // Captura pontos de destino usáveis do jogador a decidir parada
+    let playerTotalFatePoints = playerFatePoints.current.get() + ( playerBeing?.content.stats.fatePoints || 0 );
+
+    // Caso jogador alvo não tenha os pontos de destino requeridos, encerra parada de destino
+    if( playerTotalFatePoints < requiredPoints ) return finishExecution( true );
 
     // Define texto padrão introdutório do componente da parada de destino
     fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
       player: player,
-      isEmbedded: Boolean( playerBeing?.content.stats.fatePoints ),
+      requiredPoints: requiredPoints,
+      embeddedPoints: playerBeing?.content.stats.fatePoints ?? 0,
       isContestable: isContestable
     } );
 
@@ -1308,17 +1319,20 @@ defineProperties: {
         isOpponent && !isToUseFatePoint.player ? 'green' : 'red'
       );
 
-    // Caso jogador tenha optado por não usar ponto de destino, encerra função
+    // Caso jogador tenha optado por não usar pontos de destino, encerra função
     if( !isToUseFatePoint.player ) return finishExecution();
 
-    // Gasta 1 ponto de destino do jogador, ou de seu ente
-    playerBeing?.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
+    // Gasta pontos de destino relativos à parada
+    for( let i = requiredPoints; i; i-- ) playerBeing?.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
 
-    // Caso ponto de destino não seja contestável, encerra função
+    // Caso parada de destino não seja contestável, encerra função
     if( !isContestable ) return finishExecution();
 
-    // Caso oponente e seu ente não tenham pontos de destino, encerra função
-    if( !opponentFatePoints.current.get() && !opponentBeing?.content.stats.fatePoints ) return finishExecution();
+    // Captura pontos de destino usáveis do oponente
+    let opponentTotalFatePoints = opponentFatePoints.current.get() + ( opponentBeing?.content.stats.fatePoints || 0 );
+
+    // Caso o oponente não tenha os pontos de destino requeridos, encerra parada de destino
+    if( opponentTotalFatePoints < requiredPoints ) return finishExecution();
 
     // Remove da tela modal atual
     fateBreakComponent.remove();
@@ -1326,8 +1340,9 @@ defineProperties: {
     // Define texto padrão do componente de contestação da parada de destino
     fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {
       player: opponent,
-      effect: m.languages.notices.getFateBreakText( ...playerModalArguments ),
-      isEmbedded: Boolean( opponentBeing?.content.stats.fatePoints )
+      requiredPoints: requiredPoints,
+      embeddedPoints: opponentBeing?.content.stats.fatePoints ?? 0,
+      effect: m.languages.notices.getFateBreakText( ...playerModalArguments )
     } );
 
     // Para caso usuário seja o a contestar parada de destino
@@ -1358,20 +1373,20 @@ defineProperties: {
         isDecidingPlayer && !isToUseFatePoint.opponent ? 'green' : 'red'
       );
 
-    // Caso oponente tenha optado por não usar ponto de destino, encerra função
+    // Caso oponente tenha optado por não usar pontos de destino, encerra função
     if( !isToUseFatePoint.opponent ) return finishExecution();
 
-    // Gasta 1 ponto de destino do oponente, ou de seu ente
-    opponentBeing?.content.stats.fatePoints ? opponentBeing.content.stats.fatePoints-- : opponentFatePoints.decrease( 1 );
+    // Gasta pontos de destino relativos à contestação
+    for( let i = requiredPoints; i; i-- ) opponentBeing?.content.stats.fatePoints ? opponentBeing.content.stats.fatePoints-- : opponentFatePoints.decrease( 1 );
 
-    // Encerra função com o contestamento do uso do ponto de destino do jogador original
+    // Encerra função com o contestamento da parada de destino
     return finishExecution();
 
     // Funções
 
-    /// Escolhe entre uso ou não de um ponto de destino
+    /// Progride parada de destino
     function progressExecution( value ) {
-      // Caso partida não seja uma simulação, propaga decisão sobre uso do ponto de destino
+      // Caso partida não seja uma simulação, propaga decisão sobre uso de pontos de destino
       if( !m.GameMatch.current.isSimulation )
         m.sockets.current.emit( 'progress-fate-break', {
           matchName: GameMatch.current.name,
@@ -1385,19 +1400,13 @@ defineProperties: {
       GameMatch.fateBreakExecution.next( value );
     }
 
-    /// Encerra execução da parada de destino atual
+    /// Encerra execução da parada de destino
     function finishExecution( isToSkipLog = false ) {
       // Identificadores
       var wasSuccess = isToUseFatePoint.player && !isToUseFatePoint.opponent;
 
       // Caso registro sobre parada de destino não deva ser omitido, executa-o
-      if( !isToSkipLog )
-        GameMatch.current.log.addEntry( {
-          eventTarget: GameMatch.fateBreakExecution,
-          fateBreakResult: isToUseFatePoint,
-          decidingPlayer: player,
-          isContestable: isContestable
-        } );
+      if( !isToSkipLog ) GameMatch.current.log.addEntry( { eventTarget: GameMatch.fateBreakExecution } );
 
       // Nulifica iterador da parada de destino
       GameMatch.fateBreakExecution = null;
@@ -1405,7 +1414,7 @@ defineProperties: {
       // Quando existente, remove da tela componente sobre a parada do destino
       fateBreakComponent?.remove();
 
-      // Quando existirem, executa função de sucesso ou fracasso da parada, segundo uso bem-sucedido ou não de seu ponto de destino
+      // Quando existirem, executa funções de sucesso ou fracasso da parada
       wasSuccess ? successAction?.() : failureAction?.();
 
       // Sinaliza fim da parada de destino

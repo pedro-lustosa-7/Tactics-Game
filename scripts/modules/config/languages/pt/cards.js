@@ -1510,14 +1510,15 @@ import * as m from '../../../../modules.js';
                   'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
                   'Esta magia disputa com "Hipergravidade".'
               };
-            case 'magical-missile':
+            case 'magic-missile':
               return {
                 title: 'Mísseis Mágicos',
                 epigraph:
                   'O powthe se concentrou, e em pouco tempo materializou com seu mana projéteis ogivais e azulados. Movidos por sua vontade, eles sobrevoaram o campo de batalha até mergulharem de encontro a seus alvos.',
                 effects:
-                  'Por ponto de mana gasto com a canalização desta magia, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo discreto, mas não necessariamente distinto.'
+                  'Dono escolhe até 4 alvos, não necessariamente distintos.\n\n' +
+                  'Ao ser usada, dispara contra cada alvo escolhido por dono 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
+                  'O custo de mana desta magia é igual à quantidade de alvos escolhidos por dono.'
               };
             case 'mage-armor':
               return {
@@ -1623,8 +1624,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Distraído com a luta, o soldado não conseguiu evitar que o fogo do projétil que o acertara se alastrasse por seu flanco. Ao tentar o apagar, o adversário aproveitou a brecha para o lancear fatalmente.',
                 effects:
-                  'Por ponto de mana gasto com a canalização desta magia, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo discreto, mas não necessariamente distinto.'
+                  'Dono escolhe até 4 alvos, não necessariamente distintos.\n\n' +
+                  'Ao ser usada, dispara contra cada alvo escolhido por dono 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
+                  'O custo de mana desta magia é igual à quantidade de alvos escolhidos por dono.'
               };
             case 'fire-ring':
               return {

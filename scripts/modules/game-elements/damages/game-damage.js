@@ -184,7 +184,7 @@ defineProperties: {
           };
 
       // Não executa função caso ente não esteja ativo
-      if( !being.activity == 'active' ) return false;
+      if( being.activity != 'active' ) return false;
 
       // Para danos de fogo que não tenham sido validados, executa função de infligimento própria
       fireDamages.filter( damage => !damage.validateInfliction( being ) ).forEach( damage => damage.burn( being ) );
@@ -201,7 +201,7 @@ defineProperties: {
       // Itera por danos a serem infligidos
       for( let damage of damagesToInflict ) {
         // Encerra iteração caso alvo não esteja mais ativo
-        if( !being.activity == 'active' ) break;
+        if( being.activity != 'active' ) break;
 
         // Sinaliza para dano início de seu infligimento
         m.events.damageChangeStart.inflict.emit( damage, dataToEmit );

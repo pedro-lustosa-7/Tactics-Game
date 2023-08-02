@@ -1511,14 +1511,15 @@ import * as m from '../../../../modules.js';
                   'On the field, all undead and beasts become levitated, as well as humanoids whose current weight count is up to: 2, for those whose size is small; 1, for those whose size is medium; 0, for those whose size is large.\n\n' +
                   'This spell clashes with "Hypergravity".'
               };
-            case 'magical-missile':
+            case 'magic-missile':
               return {
-                title: 'Magical Missile',
+                title: 'Magic Missile',
                 epigraph:
                   'The powthe concentrated, and in a short time materialized with his mana blue, ogival projectiles. Driven by his will, the projectiles flew over the battlefield until they plunged into their targets.',
                 effects:
-                  'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 mana damage points.\n\n' +
-                  'Owner then shoots each attack at a discrete – but not necessarily distinct – target.'
+                  'Owner chooses up to 4 targets, not necessarily distinct.\n\n' +
+                  'When used, shoots at each target chosen by owner 1 attack of 1 point and 3 mana damage points.\n\n' +
+                  'This spell\'s mana cost is equal to the number of targets chosen by owner.'
               };
             case 'mage-armor':
               return {
@@ -1624,8 +1625,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Distracted by the fight, the soldier could not prevent the fire from the projectile that had hit him from spreading across his flank. As he tried to put it out, his opponent fatally speared him.',
                 effects:
-                  'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 fire damage points.\n\n' +
-                  'Owner then shoots each attack at a discrete – but not necessarily distinct – target.'
+                  'Owner chooses up to 4 targets, not necessarily distinct.\n\n' +
+                  'When used, shoots at each target chosen by owner 1 attack of 1 point and 3 fire damage points.\n\n' +
+                  'This spell\'s mana cost is equal to the number of targets chosen by owner.'
               };
             case 'fire-ring':
               return {

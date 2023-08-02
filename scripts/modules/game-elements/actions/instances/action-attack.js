@@ -797,11 +797,14 @@ defineProperties: {
 
       /// Valida início de eventual parada de destino sobre impedimento de ações, quando iniciada por força de um ataque livre
       function validateFateBreakStart() {
-        // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
-        if( !m.GameMatch.fateBreakExecution?.name.startsWith( 'prevent-actions-fate-break-' ) ) return;
+        // Identificadores
+        var fateBreak = m.GameMatch.fateBreakExecution;
 
-        // Nulifica parada de destino caso ataque original tenha sido impedido por falta de pontos
-        if( preventAttackOnLackOfPoints() ) m.GameMatch.fateBreakExecution = null;
+        // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
+        if( !fateBreak?.name.startsWith( 'prevent-actions-fate-break-' ) ) return;
+
+        // Caso ataque original tenha sido impedido por falta de pontos, indica que parada de destino deve ser desconsiderada
+        if( preventAttackOnLackOfPoints() ) fateBreak.isToSkip = true;
       }
     }
 
@@ -985,8 +988,8 @@ defineProperties: {
     // Sinaliza início da parada de ataque livre
     m.events.breakStart.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, opponent: opponent, committer: committer } );
 
-    // Caso parada de ataque livre tenha sido nulificada, encerra função
-    if( !this.freeAttackExecution ) return finishAttack();
+    // Caso parada de ataque livre deva ser desconsiderada, encerra função
+    if( this.freeAttackExecution.isToSkip ) return finishAttack();
 
     // Não aciona ataque livre caso acionante não esteja ativo
     if( committer.activity != 'active' ) return finishAttack();

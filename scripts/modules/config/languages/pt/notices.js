@@ -102,6 +102,10 @@ import * as m from '../../../../modules.js';
         return 'Atribui o mana a ser absorvido.';
       case 'assign-mana-to-absorb-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
+      case 'set-number-of-attacks':
+        return `Define quantos ataques serão gerados.`;
+      case 'number-of-attacks-placeholder':
+        return `Apenas dígitos, entre 1 e ${ config.maxNumber }.`;
       case 'confirm-spell-mana-cost':
         return `Ao ser usada, esta magia gastará ${ config.manaPoints } ponto${ config.manaPoints == 1 ? '' : 's' } de mana. Desejas proceder?`;
       case 'confirm-spell-mana-cost-and-inflicted-damage':
@@ -466,6 +470,14 @@ import * as m from '../../../../modules.js';
         return 'Escolhe o alvo do qual transferir pontos de dano.';
       case 'choose-target-for-receive-damage':
         return 'Escolhe o alvo para o qual transferir pontos de dano.';
+      case 'choose-attack-target-1':
+        return 'Escolhe o alvo do primeiro ataque, com um duplo clique.';
+      case 'choose-attack-target-2':
+        return 'Escolhe o alvo do segundo ataque, com um duplo clique.';
+      case 'choose-attack-target-3':
+        return 'Escolhe o alvo do terceiro ataque, com um duplo clique.';
+      case 'choose-attack-target-4':
+        return 'Escolhe o alvo do quarto ataque, com um duplo clique.';
       case 'choose-attack-points-player':
         return 'Atribui os pontos de ataque da parada de combate.';
       case 'choose-attack-points-other':
@@ -543,7 +555,7 @@ import * as m from '../../../../modules.js';
             decision = config.isToUse ? 'usar' : 'não usar';
 
         // Retorno do texto
-        return `O ${ player } escolheu ${ decision } 1 ponto de destino.`;
+        return `O ${ player } escolheu ${ decision } pontos de destino.`;
       }
       case 'fate-break-contestation-choice': {
         // Identificadores
@@ -551,7 +563,7 @@ import * as m from '../../../../modules.js';
             decision = config.isToUse ? 'contestar' : 'não contestar';
 
         // Retorno do texto
-        return `O ${ player } escolheu ${ decision } o ponto de destino.`;
+        return `O ${ player } escolheu ${ decision } a parada de destino.`;
       }
       case 'awaiting-player-choice': {
         // Identificadores
@@ -678,7 +690,29 @@ import * as m from '../../../../modules.js';
           }
 
           // Itera por eventuais alvos adicionais da magia
-          for( let extraTarget of spell.extraTargets ) spellExtraTargetsSnippet += m.languages.snippets.getSpellTargetSnippet( extraTarget, committer ) + ', ';
+          for( let i = 0; i < spell.extraTargets.length; i++ ) {
+            // Identificadores
+            let extraTarget = spell.extraTargets[ i ],
+                extraTargetName = m.languages.snippets.getSpellTargetSnippet( extraTarget, committer );
+
+            // Filtra alvos que sejam iguais ao alvo principal
+            if( extraTarget == spellTarget ) continue;
+
+            // Filtra alvos que já tenham sido relevados
+            if( spell.extraTargets.indexOf( extraTarget ) != i ) continue;
+
+            // Para caso alvo adicional da magia seja uma carta que não o acionante
+            if( extraTarget instanceof m.Card && extraTarget != committer ) {
+              // Para entes e equipamentos embutidos, complementa nome do alvo adicional da magia com índice de sua posição no baralho ante outras cartas com a mesma designação
+              if( extraTarget instanceof m.Being || extraTarget.isEmbedded ) extraTargetName += extraTarget.content.designation.getIndex( true );
+
+              // Complementa nome do alvo adicional da magia com indicação de em que casa está
+              extraTargetName += m.languages.snippets.getCardPosition( extraTarget );
+            }
+
+            // Adiciona ao trecho de alvos adicionais informação sobre o alvo adicional da magia
+            spellExtraTargetsSnippet += extraTargetName + ', ';
+          }
 
           // Ajusta separador final do eventual trecho sobre alvos adicionais
           spellExtraTargetsSnippet = spellExtraTargetsSnippet.replace( /, $/, ' e ' );
@@ -1298,14 +1332,16 @@ import * as m from '../../../../modules.js';
       }
       case 'fate-break': {
         // Identificadores
-        let { fateBreakName, fateBreakResult, decidingPlayer, isContestable } = config,
+        let { fateBreakName, fateBreakResult, decidingPlayer, isContestable, requiredPoints } = config,
             playerName = m.languages.keywords.getParity( decidingPlayer.parity ).toLowerCase(),
+            headingSnippet = `O ${ playerName } resolveu uma parada de destino ${ isContestable ? 'contestável' : 'incontestável' }`,
             fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ).replace( /^parada de destino ?/, '' ),
-            useSnippet = fateBreakResult.player ? 'usou um ponto de destino' : 'não usou um ponto de destino',
+            useSnippet = fateBreakResult.player ? 'usou ' : 'não usou ',
+            fatePointsSnippet = `${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
             contestationSnippet = fateBreakResult.opponent ? ', e foi contestado' : '';
 
         // Retorno do texto
-        return `O ${ playerName } resolveu uma parada de destino ${ isContestable ? 'contestável' : 'incontestável' } ${ fateBreakSnippet }. Ele ${ useSnippet }${ contestationSnippet }.`;
+        return `${ headingSnippet } ${ fateBreakSnippet }. Ele ${ useSnippet }${ fatePointsSnippet }${ contestationSnippet }.`;
       }
       case 'condition-gained': {
         // Identificadores
@@ -1441,14 +1477,47 @@ import * as m from '../../../../modules.js';
   notices.getFateBreakText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      case 'fate-break-heading-player':
-        return `Desejas gastar 1 ponto de destino${ config.isEmbedded ? ' embutido' : '' } ${ config.isContestable ? 'contestável' : 'incontestável' } para que `;
-      case 'fate-break-heading-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está avaliando gastar 1 ponto de destino${ config.isEmbedded ? ' embutido' : '' } ${ config.isContestable ? 'contestável' : 'incontestável' } para que `;
-      case 'fate-break-contestation-player':
-        return `O oponente gastou 1 ponto de destino para que ${ config.effect }. Desejas o contestar${ config.isEmbedded ? ' com um ponto embutido' : '' }?`;
-      case 'fate-break-contestation-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está avaliando contestar o uso do ponto de destino${ config.isEmbedded ? ', com um ponto embutido' : '' }.`;
+      case 'fate-break-heading-player': {
+        // Identificadores
+        let { requiredPoints, embeddedPoints, isContestable } = config,
+            headingSnippet = `Desejas gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
+            contestableSnippet = ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ contestableSnippet }${ embeddedSnippet } para que `;
+      }
+      case 'fate-break-heading-other': {
+        // Identificadores
+        let { player, requiredPoints, embeddedPoints, isContestable } = config,
+            playerParity = m.languages.keywords.getParity( player.parity ).toLowerCase(),
+            headingSnippet = `O ${ playerParity } está avaliando gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
+            contestableSnippet = ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ contestableSnippet }${ embeddedSnippet } para que `;
+      }
+      case 'fate-break-contestation-player': {
+        // Identificadores
+        let { requiredPoints, embeddedPoints, effect } = config,
+            headingSnippet = `O oponente gastou ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino para que ${ effect }`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } ${ embeddedPoints == 1 ? 'ponto embutido disponível' : 'pontos embutidos disponíveis' })`;
+
+        // Retorno do texto
+        return `${ headingSnippet }. Desejas o contestar?${ embeddedSnippet }`;
+      }
+      case 'fate-break-contestation-other': {
+        // Identificadores
+        let { player, requiredPoints, embeddedPoints } = config,
+            playerParity = m.languages.keywords.getParity( player.parity ).toLowerCase(),
+            usableEmbeddedPoints = Math.min( requiredPoints, embeddedPoints ),
+            headingSnippet = `O ${ playerParity } está avaliando contestar o uso ${ requiredPoints == 1 ? 'do ponto' : 'dos pontos' } de destino`,
+            embeddedSnippet = !embeddedPoints ? '' : `, com ${ usableEmbeddedPoints } ${ usableEmbeddedPoints == 1 ? 'ponto embutido usável' : 'pontos embutidos usáveis' }`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ embeddedSnippet }.`;
+      }
       case 'fate-break-prevent-actions':
         return `${ config.committer.content.designation.full } não tenha suas ações em andamento impedidas`;
       case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':

@@ -456,7 +456,7 @@ export { SpellHypogravity } from './modules/game-elements/cards/spells/enoth/ins
 
 ////// Powth
 export { Powth } from './modules/game-elements/cards/spells/powth/powth.js';
-export { SpellMagicalMissile } from './modules/game-elements/cards/spells/powth/instances/spell-magical-missile.js';
+export { SpellMagicMissile } from './modules/game-elements/cards/spells/powth/instances/spell-magic-missile.js';
 export { SpellMageArmor } from './modules/game-elements/cards/spells/powth/instances/spell-mage-armor.js';
 export { SpellManaDisruption } from './modules/game-elements/cards/spells/powth/instances/spell-mana-disruption.js';
 export { SpellEnergyWall } from './modules/game-elements/cards/spells/powth/instances/spell-energy-wall.js';
