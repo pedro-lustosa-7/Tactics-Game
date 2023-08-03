@@ -64,23 +64,10 @@ defineProperties: {
           penetration: 2,
           range: 'R2',
           source: weapon
-        } ),
-        new m.ManeuverBash( {
-          damage: { blunt: 1 },
-          range: 'M0',
-          source: weapon
         } )
       ],
       // Defesas
-      defenses: [
-        new m.ManeuverBlock( {
-          modifier: -1,
-          source: weapon
-        } ),
-        new m.ManeuverRepel( {
-          source: weapon
-        } )
-      ]
+      defenses: []
     };
   }
 

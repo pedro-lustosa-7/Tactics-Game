@@ -63,6 +63,7 @@ defineProperties: {
         committer: this.committer.getMatchId(),
         target: this.target.getMatchId(),
         spellTarget: this.target.target?.getMatchId() ?? null,
+        spellExtraTargets: this.target.extraTargets.map( target => target.getMatchId() ),
         spellModifiers: this.spellModifiers.map( spellModifier => spellModifier.getMatchId() ),
         manaToAssign: this.manaToAssign,
         modifierManaToAssign: this.modifierManaToAssign
@@ -78,17 +79,20 @@ defineProperties: {
     /// Prepara ação propagada para ser executada
     action.prepareExecution = function ( actionObject = {} ) {
       // Identificadores pré-validação
-      var { spellTarget: spellTargetId, spellModifiers } = actionObject;
+      var { spellTarget: spellTargetId, spellExtraTargets, spellModifiers } = actionObject;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( !spellTargetId || typeof spellTargetId == 'string' );
-        m.oAssert( Array.isArray( spellModifiers ) && spellModifiers.every( spellModifierId => spellModifierId && typeof spellModifierId == 'string' ) );
+        m.oAssert( [ spellExtraTargets, spellModifiers ].every( value => Array.isArray( value ) && value.every( id => id && typeof id == 'string' ) ) );
         m.oAssert( [ 'manaToAssign', 'modifierManaToAssign' ].every( key => Number.isInteger( actionObject[ key ] ) && actionObject[ key ] >= 0 ) );
       }
 
       // Quando existente, atribui à ação o alvo de sua magia
       if( spellTargetId ) this.target.target = m.data.getFromMatchId( spellTargetId );
+
+      // Adiciona ao arranjo de alvos adicionais da magia seus eventuais alvos adicionais
+      for( let extraTargetId of spellExtraTargets ) this.target.extraTargets.push( m.data.getFromMatchId( extraTargetId ) );
 
       // Atribui à ação mana a ser gasto via ela
       for( let key of [ 'manaToAssign', 'modifierManaToAssign' ] ) this[ key ] = actionObject[ key ];
@@ -389,7 +393,7 @@ defineProperties: {
     action.revalidate = function () {
       // Identificadores
       var { committer, target: targetSpell } = this,
-          { target: spellTarget } = targetSpell,
+          spellTargets = [ targetSpell.target, ...targetSpell.extraTargets ].filter( target => target ),
           committerOwner = committer.getRelationships().owner,
           formerIsQuiet = m.app.isQuiet;
 
@@ -429,13 +433,13 @@ defineProperties: {
       // Invalida ação caso acionante não atenda mais requisitos definidos pela magia para sua canalização
       if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer, this ) ) return false;
 
-      // Para magias com alvo
-      if( spellTarget ) {
+      // Itera por eventuais alvos da magia
+      for( let target of spellTargets ) {
         // Força para ativada configuração 'isQuiet'
         m.app.isQuiet = true;
 
-        // Captura resultado da validação do alvo da magia
-        let validationResult = m.Spell.validateTarget( this );
+        // Captura resultado da validação do alvo atual
+        let validationResult = m.Spell.validateTarget( this, target );
 
         // Restaura configuração 'isQuiet' para seu valor original
         m.app.isQuiet = formerIsQuiet;
@@ -494,31 +498,31 @@ defineProperties: {
     }
 
     /// Retorna quantidade mínima de mana permitido para ser atribuído à ação
-    action.getMinAssignableMana = function ( target = this.target ) {
+    action.getMinAssignableMana = function ( spell = this.target ) {
       // Não executa função caso acionante da ação ainda não tenha sido definido
       if( !this.committer ) return 0;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( target instanceof m.Spell );
-        m.oAssert( !this.target || target == this.target || this.target.isSpellModifier );
+        m.oAssert( spell instanceof m.Spell );
+        m.oAssert( !this.target || spell == this.target || this.target.isSpellModifier );
       }
 
       // Identificadores
-      var spellTarget = target.target,
-          assignableMana = target.content.stats.current.manaCost.toChannel.min,
+      var spellTargets = [ spell.target, ...spell.extraTargets ].filter( target => target ),
+          assignableMana = spell.content.stats.current.manaCost.toChannel.min,
           formerIsQuiet = m.app.isQuiet;
 
       // Força para ativada configuração 'isQuiet'
       m.app.isQuiet = true;
 
-      // Caso alvo da magia seja um anão, incrementa quantidade mínima até que ela valide característica 'antimagicEssence'
-      if( spellTarget instanceof m.Dwarf )
+      // Caso um dos alvos da magia seja um anão, incrementa quantidade mínima até que ela valide característica 'antimagicEssence'
+      if( spellTargets.some( target => target instanceof m.Dwarf ) )
         while( !m.Dwarf.validatePotency( this, assignableMana ) ) assignableMana++;
 
       // Caso magia seja uma persistente, ajusta mana mínimo para que seja um múltiplo do custo de persistência
-      if( target.content.typeset.duration == 'persistent' )
-        while( assignableMana % target.content.stats.current.manaCost.toPersist ) assignableMana++;
+      if( spell.content.typeset.duration == 'persistent' )
+        while( assignableMana % spell.content.stats.current.manaCost.toPersist ) assignableMana++;
 
       // Restaura configuração 'isQuiet' para seu valor original
       m.app.isQuiet = formerIsQuiet;
@@ -528,28 +532,28 @@ defineProperties: {
     }
 
     /// Retorna quantidade máxima de mana permitido para ser atribuído à ação
-    action.getMaxAssignableMana = function ( target = this.target ) {
+    action.getMaxAssignableMana = function ( spell = this.target ) {
       // Não executa função caso acionante da ação ainda não tenha sido definido
       if( !this.committer ) return 0;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( target instanceof m.Spell );
-        m.oAssert( !this.target || target == this.target || this.target.isSpellModifier );
+        m.oAssert( spell instanceof m.Spell );
+        m.oAssert( !this.target || spell == this.target || this.target.isSpellModifier );
       }
 
       // Identificadores
       var { committer: channeler, spellModifiers } = this,
-          targetPath = target.content.typeset.path,
+          targetPath = spell.content.typeset.path,
           channelerMana = channeler.content.stats.combativeness.channeling.mana,
           pathMana = channelerMana.current[ targetPath ],
           metothMana = channelerMana.current.metoth,
           totalMana = channelerMana.current.total,
-          spellMaxMana = target.content.stats.current.manaCost.toChannel.max,
+          spellMaxMana = spell.content.stats.current.manaCost.toChannel.max,
           assignableMana = Math.min( pathMana, spellMaxMana );
 
       // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
-      while( pathMana < target.applyPolarityBurden( assignableMana, channeler ) ) assignableMana--;
+      while( pathMana < spell.applyPolarityBurden( assignableMana, channeler ) ) assignableMana--;
 
       // Define mana a ser gasto por modificadores da magia
       let modifierMana = this.getModifierMana( assignableMana );
@@ -559,8 +563,8 @@ defineProperties: {
         modifierMana = this.getModifierMana( --assignableMana );
 
       // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
-      if( target.content.typeset.duration == 'persistent' )
-        while( assignableMana % target.content.stats.current.manaCost.toPersist ) assignableMana--;
+      if( spell.content.typeset.duration == 'persistent' )
+        while( assignableMana % spell.content.stats.current.manaCost.toPersist ) assignableMana--;
 
       // Retorna quantidade máxima de mana atribuível
       return assignableMana;

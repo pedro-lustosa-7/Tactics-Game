@@ -58,9 +58,6 @@ defineProperties: {
       // Registra ente a transferir dano para o alvo da magia
       spell.damageGiver = m.Card.getFromMatchId( damageGiverId );
 
-      // Adiciona ao arranjo de alvos adicionais da magia ente a transferir dano para o alvo da magia
-      spell.extraTargets.push( spell.damageGiver );
-
       // Registra dano a ser infligido ao alvo da magia
       spell.damageToAssign = damageToAssign;
     }
@@ -212,15 +209,22 @@ defineProperties: {
       }
 
       // Delega execução da validação do alvo em função de se ele é o a transferir ou receber dano
-      return spell.damageGiver ? validateDamageReceiver.call( this ) : validateDamageGiver.call( this );
+      return spell.damageGiver && !spell.target || spell.target == target ? validateDamageReceiver.call( this ) : validateDamageGiver.call( this );
 
       // Funções
 
       /// Para validação do alvo a transferir dano
       function validateDamageGiver() {
-        // Invalida magia caso alvo a transferir dano não tenha (mais) nenhum dano físico infligido no combate atual
-        if( this.getInflictedPhysicalDamage( target ) <= 0 )
+        // Identificadores
+        var inflictedDamage = this.getInflictedPhysicalDamage( target );
+
+        // Invalida alvo caso ele não tenha (mais) nenhum dano físico infligido no combate atual
+        if( inflictedDamage <= 0 )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'damage-giver-must-have-suffered-physical-damage' ) );
+
+        // Invalida alvo caso dano físico no momento infligido a ele seja menor que dano a ser transferido
+        if( inflictedDamage < this.damageToAssign )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'damage-giver-has-not-enough-damage-to-assign' ) );
 
         // Indica que alvo é válido
         return true;
@@ -228,7 +232,7 @@ defineProperties: {
 
       /// Para validação do alvo a receber dano
       function validateDamageReceiver() {
-        // Invalida magia caso alvo a receber dano seja igual o a transferir dano
+        // Invalida alvo caso ele seja igual o a transferir dano
         if( spell.damageGiver == target )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'damage-receiver-must-be-different-from-damage-giver' ) );
 
@@ -252,6 +256,9 @@ defineProperties: {
 
       // Enquanto potência prevista do mana a ser atribuído for menor que 1/5 do dano infligido a alvo, incrementa em 1 o mana
       while( spell.gaugePotency( action, manaToAssign ) < fifthDamage ) manaToAssign++;
+
+      // Ajusta mana a ser atribuído para que ele não seja menor que quantidade mínima de mana a ser atribuído
+      manaToAssign = Math.max( manaToAssign, action.getMinAssignableMana() );
 
       // Informa usuário sobre mana previsto para uso e dano máximo a ser transferido, e aguarda seu consentimento
       return new m.ConfirmationModal( {
@@ -329,7 +336,7 @@ defineProperties: {
           }
 
           // Aplica dano ao ente a receber dano
-          new m.DamageRaw( { singlePoints: damageToAssign, totalPoints: damageToAssign, source: spell } ).inflictPoints( damageReceiver );
+          new m.DamageRaw( { totalPoints: damageToAssign, source: spell } ).inflictPoints( damageReceiver );
         }
       }
     }

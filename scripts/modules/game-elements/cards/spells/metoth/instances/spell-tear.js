@@ -116,6 +116,9 @@ defineProperties: {
       // Enquanto potência prevista do mana a ser atribuído for menor que a potência de alvo, incrementa em 1 o mana
       while( spell.gaugePotency( action, manaToAssign ) < targetPotency ) manaToAssign++;
 
+      // Ajusta mana a ser atribuído para que ele não seja menor que quantidade mínima de mana a ser atribuído
+      manaToAssign = Math.max( manaToAssign, action.getMinAssignableMana() );
+
       // Informa usuário sobre mana previsto para uso, e aguarda seu consentimento
       return new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( 'confirm-spell-mana-cost', { manaPoints: manaToAssign } ),

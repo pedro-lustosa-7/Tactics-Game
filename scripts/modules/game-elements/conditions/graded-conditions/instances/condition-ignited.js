@@ -175,7 +175,7 @@ defineProperties: {
           // Identificadores
           let targetBeing = this.target,
               beingAttributes = targetBeing.content.stats.attributes,
-              fireDamage = new m.DamageFire( { singlePoints: damageSum, totalPoints: damageSum } ),
+              fireDamage = new m.DamageFire( { totalPoints: damageSum } ),
               dataToEmit = {
                 mainDamage: fireDamage,
                 validDamages: [ fireDamage ],

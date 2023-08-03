@@ -39,12 +39,13 @@ defineProperties: {
     damage.attachMana = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, damageTarget: being } = eventData,
-          manaToAttach = Math.floor( this.totalPoints * .5 );
+          manaToAttach = this.attackPoints;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( eventCategory == 'damage-change' && eventType == 'inflict' );
         m.oAssert( being instanceof m.Being );
+        m.oAssert( Number.isInteger( manaToAttach ) && manaToAttach > 0 );
       }
 
       // Vincula mana oriundo do dano à casa em que alvo estiver

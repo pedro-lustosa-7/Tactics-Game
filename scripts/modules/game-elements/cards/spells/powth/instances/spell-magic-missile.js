@@ -114,6 +114,9 @@ defineProperties: {
           } ).insert();
         }
 
+        // Ajusta custos mínimo e máximo da magia para que sejam iguais à quantidade de ataques
+        manaCost.toChannel.min = manaCost.toChannel.max = targetsToChoose;
+
         // Define alvo da magia, para caso haja apenas 1
         if( targetsToChoose == 1 ) spell.target = yield action.selectTarget( 'choose-target-being' )
 
@@ -125,9 +128,6 @@ defineProperties: {
           // Define alvo principal da magia como o último ente no arranjo de alvos adicionais
           spell.target = spell.extraTargets.pop();
         }
-
-        // Ajusta custos mínimo e máximo da magia para que sejam iguais à quantidade de ataques
-        manaCost.toChannel.min = manaCost.toChannel.max = targetsToChoose;
 
         // Nulifica execução atual do efeito da magia
         effects.currentExecution = null;
@@ -231,7 +231,7 @@ defineProperties: {
         // Itera por alvos da magia
         for( let target of allTargets ) {
           // Inflige dano a alvo atual
-          new m.DamageMana( { singlePoints: manaDamage, totalPoints: manaDamage, source: spell } ).inflictPoints( target );
+          new m.DamageMana( { singlePoints: manaDamage, source: spell } ).setTotalPoints( target, 1 ).inflictPoints( target );
 
           // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
           while( m.GameMatch.getActiveBreaks().length )

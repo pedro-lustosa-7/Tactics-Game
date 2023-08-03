@@ -407,6 +407,8 @@ import * as m from '../../../../modules.js';
         return 'Target\'s stamina must be less than 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
         return 'The target must have suffered physical damage in the current combat.';
+      case 'damage-giver-has-not-enough-damage-to-assign':
+        return 'The physical damage currently suffered by the target must be [equal to/greater than] the physical damage to be transferred.';
       case 'damage-receiver-must-be-different-from-damage-giver':
         return 'The target receiving the damage must be different from the one transferring the damage.';
       case 'target-must-have-size':
@@ -1293,8 +1295,9 @@ import * as m from '../../../../modules.js';
         for( let damage of damages ) {
           // Identificadores
           let { type, totalPoints } = damage,
-              damageSnippet = type == 'raw' ?
-                `"${ damage.source.content.designation.title }"` : m.languages.keywords.getDamage( damage.name ).toLowerCase();
+              damageSnippet = type != 'raw' ? m.languages.keywords.getDamage( damage.name ).toLowerCase() :
+                              damage.maneuver ? `"${ m.languages.keywords.getManeuver( damage.maneuver.name ).toLowerCase() }"` :
+                              damage.source ? `"${ damage.source.content.designation.title }"` : 'raw damage';
 
           // Adiciona pontos de dano alvo ao texto sobre danos infligidos
           damageText += `${ totalPoints } point${ totalPoints == 1 ? '' : 's' } from ${ damageSnippet }, and `;

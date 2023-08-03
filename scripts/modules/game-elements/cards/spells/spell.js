@@ -582,9 +582,9 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
-      m.oAssert( spell instanceof Spell );
+      m.oAssert( spell instanceof this );
       m.oAssert( !spell.owner || spell.owner == committer );
-      m.oAssert( !spell.target || spell.target == target );
+      m.oAssert( !spell.target || spell.target == target || spell.extraTargets.includes( target ) );
     }
 
     // Identificadores pós-validação
@@ -637,7 +637,7 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
-      m.oAssert( spell instanceof m.Spell );
+      m.oAssert( spell instanceof this );
       m.oAssert( !action.target || spell == action.target || action.target.isSpellModifier );
       m.oAssert( channeler?.content.stats.combativeness.channeling );
     }

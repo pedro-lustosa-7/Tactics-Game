@@ -407,6 +407,8 @@ import * as m from '../../../../modules.js';
         return 'O vigor de alvo deve ser menor que 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
         return 'O alvo deve ter sofrido dano físico no combate atual.';
+      case 'damage-giver-has-not-enough-damage-to-assign':
+        return 'O dano físico atualmente sofrido pelo alvo deve ser [igual a/maior que] o dano físico a ser transferido.';
       case 'damage-receiver-must-be-different-from-damage-giver':
         return 'O alvo a receber o dano deve ser distinto do a transferir o dano.';
       case 'target-must-have-size':
@@ -1293,8 +1295,9 @@ import * as m from '../../../../modules.js';
         for( let damage of damages ) {
           // Identificadores
           let { type, totalPoints } = damage,
-              damageSnippet = type == 'raw' ?
-                `via "${ damage.source.content.designation.title }"` : `de ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() }`;
+              damageSnippet = type != 'raw' ? `de ${ m.languages.keywords.getDamage( damage.name ).toLowerCase() }` :
+                              damage.maneuver ? `via "${ m.languages.keywords.getManeuver( damage.maneuver.name ).toLowerCase() }"` :
+                              damage.source ? `via "${ damage.source.content.designation.title }"` : 'de dano bruto';
 
           // Adiciona pontos de dano alvo ao texto sobre danos infligidos
           damageText += `${ totalPoints } ponto${ totalPoints == 1 ? '' : 's' } ${ damageSnippet } e `;

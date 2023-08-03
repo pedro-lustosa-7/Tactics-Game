@@ -12,8 +12,8 @@ export const GameDamage = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'damage-' ) );
     m.oAssert( [ 'physical', 'elemental', 'astral', 'raw' ].includes( this.type ) );
-    m.oAssert( Number.isInteger( singlePoints ) && singlePoints > 0 );
-    m.oAssert( !totalPoints || Number.isInteger( totalPoints ) && totalPoints >= 0 );
+    m.oAssert( [ singlePoints, totalPoints ].every( value => !value || Number.isInteger( value ) && value >= 0 ) );
+    m.oAssert( !singlePoints && totalPoints || singlePoints && !totalPoints );
     m.oAssert( !source || source instanceof m.Card );
     m.oAssert( !maneuver || maneuver instanceof m.OffensiveManeuver );
   }
@@ -45,6 +45,9 @@ defineProperties: {
     /// Tipo de dano
     damage.type = '';
 
+    /// Pontos de ataque que resultaram no dano
+    damage.attackPoints = 0;
+
     /// Pontos de dano por ponto de ataque
     damage.singlePoints = 0;
 
@@ -74,12 +77,16 @@ defineProperties: {
         m.oAssert( Number.isInteger( attackPoints ) && attackPoints >= 0 && attackPoints <= 10 );
         m.oAssert( Number.isInteger( penetration ) && penetration >= 0 );
         m.oAssert( Number.isInteger( fateModifier ) );
+        m.oAssert( this.singlePoints );
       }
 
       // Identificadores
       var damageName = this.name.replace( /^damage-/, '' ),
           beingNaturalResistances = being.content.stats.effectivity.resistances.natural.current,
           beingGarments = Object.values( being.garments ?? {} ).filter( garment => garment.resistances );
+
+      // Define pontos de ataque do dano como iguais aos pontos de ataque passados
+      this.attackPoints = attackPoints;
 
       // Zera dano total atual
       this.totalPoints = 0;
