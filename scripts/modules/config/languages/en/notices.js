@@ -419,6 +419,10 @@ import * as m from '../../../../modules.js';
         return 'Target\'s size must be larger than small.';
       case 'target-must-have-less-attachments-with-size-for-spell':
         return 'The target must have less embedded attachments with size, so that the committer can pay the minimum mana required by the spell.';
+      case 'target-must-have-a-physical-being':
+        return 'The target must be occupied by at least 1 physical being.';
+      case 'target-must-not-be-with-air-cocoon':
+        return 'The target must not be attached to the "Air Cocoon" spell.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -472,6 +476,8 @@ import * as m from '../../../../modules.js';
         return 'Choose the target to transfer damage points from.';
       case 'choose-target-for-receive-damage':
         return 'Choose the target to transfer damage points to.';
+      case 'choose-attack-target':
+        return 'Choose the target of the attack, with a double click.';
       case 'choose-attack-target-1':
         return 'Choose the target of the first attack, with a double click.';
       case 'choose-attack-target-2':
@@ -504,11 +510,12 @@ import * as m from '../../../../modules.js';
         return 'The players are choosing whether they want to assign 1 fate point to the combat break.';
       case 'choosing-attack-target': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.playerParity ),
-            committer = config.action.committer.content.designation.full;
+        let { playerParity, sourceCard } = config,
+            player = m.languages.keywords.getParity( playerParity ),
+            cardName = sourceCard instanceof m.Being ? sourceCard.content.designation.full : `"${ sourceCard.content.designation.title }"`;
 
         // Retorna texto para a modal
-        return `${ player } is choosing a target for the attack of ${ committer }.`;
+        return `${ player } is choosing a target for the attack of ${ cardName }.`;
       }
       case 'choosing-attack-defense': {
         // Identificadores
@@ -582,7 +589,7 @@ import * as m from '../../../../modules.js';
   // Para notificações sobre registros de ações
   notices.getActionLog = function ( textName, config = {} ) {
     // Identificadores
-    var { action, isFull = false } = config;
+    var { action, isFull = false, eventType = '' } = config;
 
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
@@ -866,6 +873,9 @@ import * as m from '../../../../modules.js';
 
           // Complementa nome do acionante com indicação de em que casa está
           committerName += m.languages.snippets.getCardPosition( committer );
+
+          // Caso ação tenha sido concluída, indica essa informação
+          if( eventType == 'finish' ) tenseSnippet += ', and finished this action';
         }
 
         // Retorno do texto
@@ -934,7 +944,7 @@ import * as m from '../../../../modules.js';
         let { committer, target } = action,
             committerName = committer.content.designation.full,
             targetName = target.content.designation.full,
-            tenseSnippet = action.flowCost && !action.isCommitted ? 'will leech' : 'leeched',
+            tenseSnippet = action.flowCost && !action.isCommitted ? 'will leech' : eventType == 'finish' ? 'finished leeching' : 'leeched',
             energyPoints = Math.round( target.content.stats.attributes.current.stamina * .5 ),
             finalSnippet = '';
 
@@ -955,11 +965,15 @@ import * as m from '../../../../modules.js';
 
           /// Para o alvo
           targetName += m.languages.snippets.getCardPosition( target );
-        }
 
-        // Caso ação tenha sido acionada, adiciona quantidade de pontos de energia restaurados
-        if( action.isCommitted )
-          finalSnippet += `, restoring ${ energyPoints } energy point${ energyPoints == 1 ? '' : 's' }`;
+          // Caso ação tenha sido concluída, adiciona essa informação
+          if( eventType == 'finish' )
+            finalSnippet += ', having restored their energy to the base value'
+
+          // Caso ação tenha sido acionada, adiciona quantidade de pontos de energia restaurados
+          else if( action.isCommitted )
+            finalSnippet += `, restoring ${ energyPoints } energy point${ energyPoints == 1 ? '' : 's' }`;
+        }
 
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet } ${ targetName }${ finalSnippet }.`;
@@ -1060,7 +1074,8 @@ import * as m from '../../../../modules.js';
             committerName = committer.content.designation.full,
             spellName = spell.content.designation.full,
             spellTargetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, committer ),
-            manaToAssignSnippet = isFull && manaToAssign ?
+            tenseSnippet = eventType == 'finish' ? 'finished sustaining' : 'sustained',
+            manaToAssignSnippet = isFull && manaToAssign && ( eventType != 'finish' || spell.content.typeset.durationSubtype != 'constant' ) ?
               `, via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }` : '';
 
         // Para caso registro seja o completo
@@ -1094,7 +1109,7 @@ import * as m from '../../../../modules.js';
         }
 
         // Retorno do texto
-        return `${ committerName } sustained ${ spellName }${ spellTargetSnippet }${ manaToAssignSnippet }.`;
+        return `${ committerName } ${ tenseSnippet } ${ spellName }${ spellTargetSnippet }${ manaToAssignSnippet }.`;
       }
       case 'action-swap': {
         // Identificadores
@@ -1536,9 +1551,11 @@ import * as m from '../../../../modules.js';
         return `have the "${ config.spell.content.designation.title }" spell of ${ config.spell.owner.content.designation.full } ended`;
       case 'fate-break-spell-consume':
         return `not have ${ config.spell.owner.content.designation.full } becoming possessed`;
-      case 'fate-break-pain-twist':
+      case 'fate-break-spell-pain-twist':
         return `change from ${ config.spell.target.content.designation.full } to ${ config.spell.owner.content.designation.full } the being receiving up to ${ config.spell.damageToAssign } damage point${ config.spell.damageToAssign == 1 ? '' : 's' } via "${ config.spell.content.designation.title }"`;
-      case 'fate-break-diseased':
+      case 'fate-break-spell-fireball':
+        return `have the attack from "${ config.spell.content.designation.title }" deal 8 damage points, but only target 1 physical being`;
+      case 'fate-break-condition-diseased':
         return `have ${ config.being.content.designation.full } withdrawn by the "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition`;
     }
   }

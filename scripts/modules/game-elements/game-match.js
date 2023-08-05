@@ -1068,7 +1068,7 @@ defineProperties: {
         // Identificadores
         var description = eventType == 'prevent' ?
               m.languages.notices.getOutcome( 'action-prevented', { action: event, isFull: true } ) :
-              m.languages.notices.getActionLog( event.name, { action: event, isFull: true } );
+              m.languages.notices.getActionLog( event.name, { action: event, isFull: true, eventType: eventType } );
 
         // Indica que ação foi registrada
         event.isLogged = true;
@@ -1200,11 +1200,14 @@ defineProperties: {
     // Encerra função caso não haja uma partida em andamento
     if( !this.current ) return activeBreaks;
 
+    // Se uma parada de efeito estiver ativa, registra-a
+    if( m.Card.effectBreakExecution ) activeBreaks.push( 'card-effect' );
+
     // Se uma parada de destino estiver ativa, registra-a
     if( this.fateBreakExecution ) activeBreaks.push( 'fate' );
 
     // Se uma parada de ataque livre estiver ativa, registra-a
-    if( m.ActionAttack.freeAttackExecution ) activeBreaks.push( 'freeAttack' );
+    if( m.ActionAttack.freeAttackExecution ) activeBreaks.push( 'free-attack' );
 
     // Se uma parada de combate estiver ativa, registra-a
     if( m.app.pixi.stage.children.find( child => child.name == 'combat-break-modal' ) ) activeBreaks.push( 'combat' );
@@ -1266,7 +1269,8 @@ defineProperties: {
     for( let key of [ 'name', 'playerBeing', 'opponentBeing', 'isContestable', 'requiredPoints' ] ) this.fateBreakExecution[ key ] = config[ key ];
 
     /// Demais propriedades
-    [ this.fateBreakExecution.decidingPlayer, this.fateBreakExecution.result ] = [ player, isToUseFatePoint ];
+    [ this.fateBreakExecution.decidingPlayer, this.fateBreakExecution.result, this.fateBreakExecution.isContestable, this.fateBreakExecution.requiredPoints ] =
+    [ player, isToUseFatePoint, isContestable, requiredPoints ];
 
     // Sinaliza início da parada de destino
     m.events.breakStart.fate.emit( this.current, { player: player, opponent: opponent, isContestable: isContestable } );

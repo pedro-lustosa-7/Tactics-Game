@@ -40,7 +40,7 @@ defineProperties: {
     /// Valida alvo da manobra
     maneuver.validateTarget = function ( target ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( target instanceof m.PhysicalBeing );
+      if( m.app.isInDevelopment ) m.oAssert( target instanceof this.targetType );
 
       // Identificadores
       var targetAttributes = target.content.stats.attributes,
@@ -48,9 +48,7 @@ defineProperties: {
 
       // Invalida alvo da manobra caso sua vida atual seja maior que a máxima permitida
       if( targetAttributes.current.health > maxHealth )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText(
-          'attack-rapture-too-high-health', { maxHealth: maxHealth }
-        ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'attack-rapture-too-high-health', { maxHealth: maxHealth } ) );
 
       // Indica que alvo da manobra é válido
       return true;

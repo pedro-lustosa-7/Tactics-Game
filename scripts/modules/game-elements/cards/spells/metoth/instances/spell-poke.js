@@ -116,13 +116,13 @@ defineProperties: {
 
         // Lança parada de destino sobre negação do efeito da magia
         m.GameMatch.programFateBreak( owner.getRelationships().opponent, {
-          name: `spell-poke-fate-break-${ owner.getMatchId() }`,
+          name: `${ spell.name }-fate-break-${ spell.getMatchId() }`,
           playerBeing: target,
           opponentBeing: owner,
           isContestable: false,
           successAction: () => effects.currentExecution.next( true ),
           failureAction: () => effects.currentExecution.next( false ),
-          playerModalArguments: [ 'fate-break-spell-poke', { spell: spell } ]
+          playerModalArguments: [ `fate-break-${ spell.name }`, { spell: spell } ]
         } );
 
         // Aguarda resolução da parada de destino

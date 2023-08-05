@@ -130,7 +130,7 @@ defineProperties: {
 
     // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
     while( m.GameMatch.getActiveBreaks().length )
-      yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution.next() ), { once: true } );
+      yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => orc.ragingSurgeExecution?.next() ), { once: true } );
 
     // Não executa função caso período não seja o do combate
     if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return;

@@ -1527,7 +1527,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'I was enveloped in a blue, shimmering aura. It would not protect me from a sword strike, but I knew that it would dissipate well any shot of mana that hit it.',
                 effects:
-                  'Grants target 4 points of natural mana resistance.'
+                  'Target gains 4 points of natural mana resistance.'
               };
             case 'mana-disruption':
               return {
@@ -1644,8 +1644,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The air ignited into a magical fire, which grew by burning oxygen, and in the form of a spinning ball. Hard to control, this ball exploded before hitting its target, but set everyone nearby on fire.',
                 effects:
-                  '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to this shot.\n\n' +
-                  'You can spend 1 contestable fate point to have this spell change its target to a physical being and its damage points to 8.'
+                  'Target must be occupied by at least 1 physical being.\n\n' +
+                  '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to the shot.\n\n' +
+                  'When used, you can spend 1 contestable fate point to have this spell\'s attack change its damage points to 8, but only affect 1 physical being in target, chosen by you.'
               };
             case 'fiery-rain':
               return {

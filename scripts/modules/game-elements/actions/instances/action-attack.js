@@ -203,7 +203,7 @@ defineProperties: {
             name: this.name + '-notice-static-bar',
             text: m.languages.notices.getChoiceText( 'choosing-attack-target', {
               playerParity: attackingPlayer.parity,
-              action: this
+              sourceCard: this.committer
             } )
           } ).insert();
 
@@ -893,6 +893,12 @@ defineProperties: {
         else if( committer.slot.getController() != committerOwner )
           enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => attack.range.startsWith( 'M' ) );
 
+        // Caso o acionante esteja vinculado a uma magia 'Casulo Eólico', filtra manobras 'Disparar' e 'Arremessar'
+        if( committer.getAllCardAttachments( 'external' ).some( card => card instanceof m.SpellAirCocoon && card.content.effects.isEnabled ) )
+          enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack =>
+            [ m.ManeuverShoot, m.ManeuverThrow ].every( constructor => !( attack instanceof constructor ) )
+          );
+
         // Registra origem da fonte de manobras alvo
         enabledAttacks[ rank ].source = committerManeuvers[ rank ].source;
       }
@@ -980,7 +986,8 @@ defineProperties: {
     // Identificadores pós-validação
     var { controller: attackingPlayer, opponent } = committer.getRelationships(),
         isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
-        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent;
+        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent,
+        formerIsQuiet = m.app.isQuiet;
 
     // Registra nome do ataque livre
     this.freeAttackExecution.name = name;
@@ -991,6 +998,9 @@ defineProperties: {
     // Caso parada de ataque livre deva ser desconsiderada, encerra função
     if( this.freeAttackExecution.isToSkip ) return finishAttack();
 
+    // Não aciona ataque livre caso período não seja o do combate
+    if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return finishAttack();
+
     // Não aciona ataque livre caso acionante não esteja ativo
     if( committer.activity != 'active' ) return finishAttack();
 
@@ -999,6 +1009,9 @@ defineProperties: {
 
     // Não aciona ataque livre caso acionante já esteja cometendo alguma ação
     if( m.GameAction.currents.some( action => action.committer == committer ) ) return finishAttack();
+
+    // Não aciona ataque livre caso acionante e defensor sejam a mesma carta
+    if( committer == defender ) return finishAttack();
 
     // Identificadores para validação de manobras
     let committerManeuvers = committer.content.stats.effectivity.maneuvers,
@@ -1009,6 +1022,26 @@ defineProperties: {
 
     // Não aciona ataque livre caso acionante não tenha ataques válidos
     if( !validAttacks.length ) return finishAttack();
+
+    // Para caso um defensor já tenha sido definido
+    if( defender ) {
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
+
+      // Submete ataques a suas respectivas validações padrão ante o defensor
+      validAttacks = validAttacks.filter( attackObject =>
+        defender instanceof attackObject.maneuver.targetType && ( !attackObject.maneuver.validateTarget || attackObject.maneuver.validateTarget( defender ) )
+      );
+
+      // Submete ataques à validação de alcance
+      validAttacks = validAttacks.filter( attackObject => m.GameAction.validateRange( committer.slot, defender.slot, attackObject.maneuver.range ) );
+
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
+      // Não aciona ataque livre caso acionante não tenha mais ataques válidos
+      if( !validAttacks.length ) return finishAttack();
+    }
 
     // Gera ataque livre, e captura ataques lhe habilitados
     let committerAttack = new ActionAttack( {

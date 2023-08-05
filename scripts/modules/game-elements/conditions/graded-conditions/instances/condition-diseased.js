@@ -178,13 +178,13 @@ defineProperties: {
 
         // Lança parada de destino sobre afastamento do ente
         m.GameMatch.programFateBreak( being.getRelationships().opponent, {
-          name: `condition-diseased-fate-break-${ being.getMatchId() }`,
+          name: `${ condition.name }-fate-break-${ being.getMatchId() }`,
           playerBeing: null,
           opponentBeing: being,
           isContestable: Boolean( remainingStamina ),
           successAction: () => condition.currentExecution.next( true ),
           failureAction: () => condition.currentExecution.next( false ),
-          playerModalArguments: [ 'fate-break-diseased', { being: being } ]
+          playerModalArguments: [ `fate-break-${ condition.name }`, { being: being } ]
         } );
 
         // Aguarda resolução da parada de destino

@@ -145,7 +145,7 @@ defineProperties: {
     if( !this.conditionsToPrevent.includes( conditionName ) ) return true;
 
     // Valida aplicação da condição caso não exista uma magia 'Purificação Corporal' ativa em alvo
-    if( !target.getAllCardAttachments( 'external' ).filter( attachment => attachment instanceof this ).find( spell => spell.content.effects.isEnabled ) )
+    if( !target.getAllCardAttachments( 'external' ).some( attachment => attachment instanceof this && attachment.content.effects.isEnabled ) )
       return true;
 
     // Notifica que aplicação da condição a alvo foi impedida

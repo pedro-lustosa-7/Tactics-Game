@@ -657,14 +657,14 @@ defineProperties: {
         // Para caso ente seja o atacante
         if( being == attacker ) {
           // Captura penalidade de alcance efetivo
-          modifiers.effectiveRange = Number( ( function () {
-            // Caso defensor seja um ente astral acionando uma ação que mire o atacante, retorna sempre 'R0'
+          modifiers.effectiveRange = ( function () {
+            // Caso defensor seja um ente astral acionando uma ação que mire o atacante, retorna sempre 0
             if( defender instanceof m.AstralBeing && m.GameAction.currents.some( action => action.committer == defender && action.target == attacker ) )
-              return 'R0';
+              return 0;
 
-            // Do contrário, retorna alcance esperado
-            return m.GameAction.validateRange( attacker.slot, defender.slot, maneuver.range );
-          } )().replace( /\D/, '' ) ) * -1;
+            // Do contrário, retorna distância esperada
+            return m.FieldSlot.getDistanceFrom( attacker.slot, defender.slot ) * -1;
+          } )();
         }
       }
 

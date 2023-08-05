@@ -159,6 +159,8 @@ import * as m from '../../../../modules.js';
           return 'Parada de destino relativa à magia "Consumir".';
         case 'spell-pain-twist':
           return 'Parada de destino relativa à magia "Dor Encaminhada".';
+        case 'spell-fireball':
+          return 'Parada de destino relativa à magia "Bola de Fogo".';
         case 'condition-diseased':
           return `Parada de destino relativa à condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }".`;
         default:

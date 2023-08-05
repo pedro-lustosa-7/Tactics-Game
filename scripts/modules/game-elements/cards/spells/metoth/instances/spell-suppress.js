@@ -152,13 +152,13 @@ defineProperties: {
         if( ![ 'ended', 'unlinked' ].includes( targetSpell.activity ) ) {
           // Lança parada de destino sobre findamento do alvo
           m.GameMatch.programFateBreak( owner.getRelationships().controller, {
-            name: `spell-suppress-fate-break-${ owner.getMatchId() }`,
+            name: `${ spell.name }-fate-break-${ spell.getMatchId() }`,
             playerBeing: owner,
             opponentBeing: targetChanneler,
             isContestable: false,
             successAction: () => effects.currentExecution.next( true ),
             failureAction: () => effects.currentExecution.next( false ),
-            playerModalArguments: [ 'fate-break-spell-suppress', { spell: targetSpell } ]
+            playerModalArguments: [ `fate-break-${ spell.name }`, { spell: targetSpell } ]
           } );
 
           // Aguarda resolução da parada de destino

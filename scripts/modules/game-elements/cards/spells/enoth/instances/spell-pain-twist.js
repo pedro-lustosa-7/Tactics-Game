@@ -298,13 +298,13 @@ defineProperties: {
 
           // Lança parada de destino sobre troca do ente a receber dano
           m.GameMatch.programFateBreak( ownerOpponent, {
-            name: `spell-pain-twist-fate-break-${ owner.getMatchId() }`,
+            name: `${ spell.name }-fate-break-${ spell.getMatchId() }`,
             playerBeing: receiverController == ownerOpponent ? damageReceiver : null,
             opponentBeing: owner,
             isContestable: true,
             successAction: () => effects.currentExecution.next( true ),
             failureAction: () => effects.currentExecution.next( false ),
-            playerModalArguments: [ 'fate-break-pain-twist', { spell: spell } ]
+            playerModalArguments: [ `fate-break-${ spell.name }`, { spell: spell } ]
           } );
 
           // Aguarda resolução da parada de destino

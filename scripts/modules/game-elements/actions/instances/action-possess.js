@@ -58,13 +58,13 @@ defineProperties: {
 
       // Inicia parada de destino sobre interrompimento da ação
       yield m.GameMatch.programFateBreak( committer.getRelationships().opponent, {
-        name: `action-possess-fate-break-${ committer.getMatchId() }`,
+        name: `${ this.name }-fate-break-${ committer.getMatchId() }`,
         playerBeing: this.target,
         opponentBeing: committer,
         isContestable: committer instanceof m.Demon,
         successAction: () => action.complete( 'prevent' ),
         failureAction: () => action.currentExecution.next(),
-        playerModalArguments: [ 'fate-break-action-possess', { action: this } ]
+        playerModalArguments: [ `fate-break-${ this.name }`, { action: this } ]
       } );
 
       // Impede ações em andamento do alvo

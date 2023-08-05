@@ -35,6 +35,19 @@ defineProperties: {
 
     /// Defesas válidas
     maneuver.defenses = [ m.ManeuverCover, m.ManeuverDodge ];
+
+    /// Valida alvo da manobra
+    maneuver.validateTarget = function ( target ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( target instanceof this.targetType );
+
+      // Invalida alvo caso ele esteja vinculado a uma magia 'Casulo Eólico'
+      if( target.getAllCardAttachments( 'external' ).some( card => card instanceof m.SpellAirCocoon && card.content.effects.isEnabled ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-with-air-cocoon' ) );
+
+      // Indica que alvo da manobra é válido
+      return true;
+    }
   }
 }
 

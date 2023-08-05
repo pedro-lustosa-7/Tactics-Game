@@ -55,6 +55,9 @@ defineProperties: {
     // Evento para avançar o fluxo de uma partida, após sincronização de todos seus participantes
     this.current.addEventListener( 'progress-flow', sockets.progressFlow );
 
+    // Evento para a progressão de uma parada de efeito
+    this.current.addEventListener( 'progress-effect-break', sockets.progressEffectBreak );
+
     // Evento para a progressão de uma parada de ataque livre
     this.current.addEventListener( 'progress-free-attack-break', sockets.progressFreeAttackBreak );
 
@@ -477,6 +480,28 @@ defineProperties: {
 
     // Avança fluxo da partida
     m.GameMatch.current.flow.advance();
+  }
+
+  // Progride uma parada de efeito
+  sockets.progressEffectBreak = function ( config = {} ) {
+    // Não executa função caso não exista mais uma partida ativa
+    if( !m.GameMatch.current ) return;
+
+    // Identificadores
+    var { data: configData = {} } = config,
+        { effectBreakName, value } = configData;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( effectBreakName && typeof effectBreakName == 'string' );
+
+    // Caso não haja uma parada de efeito com o mesmo nome da passada, re-executa função quando uma nova parada de efeito for gerada
+    if( m.Card.effectBreakExecution?.name != effectBreakName )
+      return m.events.breakStart.effect.add( m.GameMatch.current, () =>
+        setTimeout( sockets.progressEffectBreak.bind( sockets, config ) ),
+      { once: true } );
+
+    // Progride parada de efeito
+    m.Card.effectBreakExecution.next( value );
   }
 
   // Progride uma parada de ataque livre

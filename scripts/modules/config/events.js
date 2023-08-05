@@ -582,6 +582,18 @@ defineProperties: {
         return events.emitEvents( target, eventData, 'break-start-fate', 'break-start-any' );
       }
     };
+
+    // Paradas de efeito
+    breakStart.effect = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'break-start-effect', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'break-start-effect', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'break-start-effect', 'break-start-any' );
+      }
+    };
   };
 
   // Atribuição de propriedades de 'breakEnd'
@@ -630,6 +642,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'break-end-fate', 'break-end-any' );
+      }
+    };
+
+    // Paradas de efeito
+    breakEnd.effect = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'break-end-effect', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'break-end-effect', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'break-end-effect', 'break-end-any' );
       }
     };
   };

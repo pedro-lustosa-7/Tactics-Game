@@ -70,7 +70,7 @@ defineProperties: {
     damage.maneuver = null;
 
     /// Determina pontos de dano a serem infligidos a um ente
-    damage.setTotalPoints = function ( being, attackPoints, penetration = 0, fateModifier = 0 ) {
+    damage.setTotalPoints = function ( being, attackPoints = this.attackPoints, penetration = 0, fateModifier = 0 ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( being instanceof m.Being );

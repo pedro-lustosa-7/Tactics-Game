@@ -1526,7 +1526,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fui envolvido por uma aura azul e cintilante. Ela não me protegeria da arremetida de uma espada, mas sabia que dissiparia bem qualquer disparo mânico que a atingisse.',
                 effects:
-                  'Concede a alvo 4 pontos de resistência natural contra mana.'
+                  'Alvo ganha 4 pontos de resistência natural contra mana.'
               };
             case 'mana-disruption':
               return {
@@ -1643,8 +1643,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O ar se ignizou em um fogo mágico, que crescia combustando oxigênio, e sob a forma de uma bola giratória. Difícil de conter, essa bola explodiu antes de atingir o alvo, mas incendiou todos por perto.',
                 effects:
-                  '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, a esse disparo é adicionada a extensão do alcance efetivo desta magia.\n\n' +
-                  'Podes gastar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.'
+                  'Alvo deve estar sendo ocupado por ao menos 1 ente físico.\n\n' +
+                  '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionada a extensão do alcance efetivo desta magia.\n\n' +
+                  'Ao ser usada, podes gastar 1 ponto de destino contestável para que o ataque desta magia altere seus pontos de dano para 8, mas afete apenas 1 ente físico em alvo, a tua escolha.'
               };
             case 'fiery-rain':
               return {

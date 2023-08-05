@@ -156,13 +156,13 @@ defineProperties: {
 
           // Lança parada de destino sobre possessão de dono
           m.GameMatch.programFateBreak( ownerController, {
-            name: `spell-consume-fate-break-${ owner.getMatchId() }`,
+            name: `${ spell.name }-fate-break-${ spell.getMatchId() }`,
             playerBeing: owner,
             opponentBeing: target,
             isContestable: true,
             successAction: () => effects.currentExecution.next( true ),
             failureAction: () => effects.currentExecution.next( false ),
-            playerModalArguments: [ 'fate-break-spell-consume', { spell: spell } ]
+            playerModalArguments: [ `fate-break-${ spell.name }`, { spell: spell } ]
           } );
 
           // Aguarda resolução da parada de destino

@@ -222,7 +222,7 @@ defineProperties: {
       function * executeEffect() {
         // Identificadores
         var allTargets = [ ...spell.extraTargets, spell.target ],
-            fireDamage = 3,
+            fireDamage = new m.DamageFire( { singlePoints: 3, source: spell } ),
             targetsToCheckActionPrevention = [];
 
         // Adiciona evento para impedir exibição discreta de paradas de destino sobre impedimento de ações devido ao dano sofrido
@@ -231,7 +231,7 @@ defineProperties: {
         // Itera por alvos da magia
         for( let target of allTargets ) {
           // Inflige dano a alvo atual
-          new m.DamageFire( { singlePoints: fireDamage, source: spell } ).setTotalPoints( target, 1 ).inflictPoints( target );
+          fireDamage.setTotalPoints( target, 1 ).inflictPoints( target );
 
           // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
           while( m.GameMatch.getActiveBreaks().length )

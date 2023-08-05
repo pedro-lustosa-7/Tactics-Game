@@ -114,6 +114,30 @@ defineProperties: {
     // Retorna casa com o nome do identificador passado
     return fieldSlots.find( slot => slot.name == matchId ) ?? false;
   }
+
+  // Retorna distância entre duas casas do campo
+  FieldSlot.getDistanceFrom = function ( firstSlot, secondSlot ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ firstSlot, secondSlot ].every( slot => slot instanceof this ) );
+
+    // Identificadores
+    var fieldSlots = firstSlot.environment.getSlots(),
+        fieldRows = fieldSlots.oChunk( value => value.name.endsWith( '1' ) ),
+        firstRowIndex = fieldRows.findIndex( row => row.includes( firstSlot ) ),
+        secondRowIndex = fieldRows.findIndex( row => row.includes( secondSlot ) ),
+        firstColumnIndex = fieldRows[ firstRowIndex ].findIndex( slot => slot == firstSlot ),
+        secondColumnIndex = fieldRows[ secondRowIndex ].findIndex( slot => slot == secondSlot ),
+        distance = 0;
+
+    // Acrescenta à distância a quantidade de casas que separam verticalmente as casas passadas
+    distance += Math.abs( firstRowIndex - secondRowIndex );
+
+    // Acrescenta à distância a quantidade de casas que separam horizontalmente as casas passadas
+    distance += Math.abs( firstColumnIndex - secondColumnIndex );
+
+    // Retorna distância
+    return distance;
+  }
 }
 
 /// Propriedades do protótipo
