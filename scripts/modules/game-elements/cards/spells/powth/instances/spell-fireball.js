@@ -78,11 +78,11 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Indica se alvo do ataque da magia pode ser alterado para um ente
-    effects.isChangeableTarget = false;
-
     /// Execução atual do efeito da magia
     effects.currentExecution = null;
+
+    /// Indica se alvo do ataque da magia pode ser alterado para um ente
+    effects.isChangeableTarget = false;
 
     /// Valida o alvo da magia
     effects.validateTarget = function ( target, action ) {

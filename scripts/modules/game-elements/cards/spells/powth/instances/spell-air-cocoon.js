@@ -81,6 +81,27 @@ defineProperties: {
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
 
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Identificadores pós-validação
+      var targetAction = m.GameAction.currents.find( action =>
+            action.committer == spell.target && action instanceof m.ActionAttack &&
+            [ m.ManeuverShoot, m.ManeuverThrow ].some( constructor => action.attack.maneuver instanceof constructor )
+          );
+
+      // Quando existente, impede ação 'Disparar' ou 'Arremessar' de alvo
+      targetAction?.complete( 'prevent' );
+    }
+
     // Atribuição de propriedades de 'coins'
     let coins = spell.coins;
 

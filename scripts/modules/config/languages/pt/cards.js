@@ -1599,6 +1599,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fortes correntes de ar o cercaram, e o envolveram em uma esfera quase palpável. Essa esfera acompanhava seus passos – como se orbitasse seu corpo –, e defletia com facilidade flechas que chegavam.',
                 effects:
+                  'Impede ações em andamento de alvo que sejam "disparar" e "arremessar".\n\n' +
                   'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
               };
             case 'miasma':
@@ -1607,7 +1608,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas percebe que há algo de errado com o ar que respira quando é tarde demais.',
                 effects:
-                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos durante os que estiverem em alvo.'
+                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos consecutivos durante os que estiverem em alvo.\n\n' +
+                  'A contagem de segmentos durante os que um ente esteve em alvo é zerada ao fim de cada combate, ou com a inativação do efeito desta magia.'
               };
             case 'auspicious-winds':
               return {

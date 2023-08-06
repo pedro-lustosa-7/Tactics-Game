@@ -178,16 +178,12 @@ defineProperties: {
 
     /// Aplica efeito da magia a ser resolvido no pré-combate
     effects.applyPreCombatEffect = function () {
-      // Não executa função caso efeito já esteja inativo
+      // Não executa função caso efeito esteja inativo
       if( !this.isEnabled ) return;
 
       // Identificadores
       var fieldGrid = spell.targetGrid,
-          bioticBeings = fieldGrid.cards.filter( card => card instanceof m.BioticBeing ),
-          formerIsQuiet = m.app.isQuiet;
-
-      // Força para ativada configuração 'isQuiet'
-      m.app.isQuiet = true;
+          bioticBeings = fieldGrid.cards.filter( card => card instanceof m.BioticBeing );
 
       // Itera por entes bióticos na grade alvo
       for( let being of bioticBeings ) {
@@ -198,9 +194,6 @@ defineProperties: {
         // Aplica condição de enfermo ao ente alvo
         diseasedCondition.apply( being, null, diseasedMarkers );
       }
-
-      // Restaura configuração 'isQuiet' para seu valor original
-      m.app.isQuiet = formerIsQuiet;
     }
 
     /// Incrementa contador de turnos da batalha decorridos

@@ -428,8 +428,9 @@ defineProperties: {
         /// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
         cardBody.front.addListener( 'mouseover', toggleFlavorComponent );
 
-        /// Para aplicar filtro de tons de cinza à carta na moldura quando seu efeito tiver sido inativado
-        m.events.cardEffectEnd.disable.add( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
+        /// Para aplicar filtro de tons de cinza à carta na moldura quando seu efeito tiver sido inativado, ou quando ela tiver entrada em uso
+        for( let eventPath of [ m.events.cardEffectEnd.disable, m.events.cardUseStart.useIn ] )
+          eventPath.add( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
 
         /// Para remover filtro de tons de cinza da carta na moldura quando seu efeito tiver sido ativado, ou quando ela tiver entrada em desuso
         for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] )
@@ -3500,7 +3501,8 @@ defineProperties: {
               [ sourceCard, cardBody ] = [ displayCard.source, displayCard.body ];
 
           // Remove evento de aplicação de filtro de tons de cinza
-          m.events.cardEffectEnd.disable.remove( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
+          for( let eventPath of [ m.events.cardEffectEnd.disable, m.events.cardUseStart.useIn ] )
+            eventPath.remove( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
 
           // Remove eventos de remoção de filtro de tons de cinza
           for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] )

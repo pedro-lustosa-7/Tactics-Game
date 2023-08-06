@@ -140,6 +140,9 @@ defineProperties: {
       // Indica que ente está em uso
       this.isInUse = true;
 
+      // Habilita efeito do ente
+      this.content.effects.enable();
+
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
 
@@ -169,6 +172,9 @@ defineProperties: {
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+
+      // Desabilita efeito do ente
+      this.content.effects.disable();
 
       // Quando fora da banca, coloca ente na banca
       if( !( this.slot?.environment instanceof m.Table ) ) this.deck.owner.pool.put( this );

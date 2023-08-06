@@ -65,11 +65,13 @@ export const Card = function ( config = {} ) {
   /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
 
-  // Para aplicar filtro de tons de cinza à carta quando seu efeito tiver sido inativado
-  m.events.cardEffectEnd.disable.add( this, this.body.applyGrayScale, { context: this.body } );
+  // Para aplicar filtro de tons de cinza à carta quando seu efeito tiver sido inativado, ou quando ela tiver entrada em uso
+  for( let eventPath of [ m.events.cardEffectEnd.disable, m.events.cardUseStart.useIn ] )
+    eventPath.add( this, this.body.applyGrayScale, { context: this.body } );
 
   // Para remover filtro de tons de cinza da carta quando seu efeito tiver sido ativado, ou quando ela tiver entrada em desuso
-  for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] ) eventPath.add( this, this.body.dropGrayScale, { context: this.body } );
+  for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] )
+    eventPath.add( this, this.body.dropGrayScale, { context: this.body } );
 
   /// Para atualizar atividade de vinculados de carta segundo mudanças na atividade dessa carta
   m.events.cardActivityEnd.any.add( this, this.updateCardAttachments );
@@ -195,6 +197,9 @@ defineProperties: {
 
       // Sinaliza início da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
+
+      // Desabilita efeito da carta
+      this.content.effects.disable();
 
       // Se carta estiver em um ambiente, retira-a de lá
       if( this.slot ) this.slot.environment instanceof m.Field ? this.slot.environment.remove( this ) : this.deck.owner.pool.remove( this, true );
@@ -495,11 +500,14 @@ defineProperties: {
     }
 
     /// Aplica à frente da carta filtro de tons de cinza
-    body.applyGrayScale = function () {
+    body.applyGrayScale = function ( eventData = {} ) {
+      // Para eventos de uso, não executa função caso alvo do evento e alvo do uso sejam distintos
+      if( eventData.useTarget && eventData.useTarget != eventData.eventTarget ) return;
+
       // Não executa função caso já exista um filtro de tons de cinza
       if( this.front.background.filters.some( filter => filter.name == 'gray-scale-filter' ) ) return this;
 
-      // Identificadores
+      // Identificadores pós-validação
       var frontBackground = this.front.background,
           colorFilter = new PIXI.filters.ColorMatrixFilter();
 
@@ -519,7 +527,10 @@ defineProperties: {
     }
 
     /// Remove da frente da carta filtro de tons de cinza
-    body.dropGrayScale = function () {
+    body.dropGrayScale = function ( eventData = {} ) {
+      // Para eventos de uso, não executa função caso alvo do evento e alvo do uso sejam distintos
+      if( eventData.useTarget && eventData.useTarget != eventData.eventTarget ) return;
+      
       // Identificadores
       var frontBackground = this.front.background,
           filterIndex = frontBackground.filters.findIndex( filter => filter.name == 'gray-scale-filter' );

@@ -68,7 +68,22 @@ defineProperties: {
       if( target.activity != 'active' ) return false;
 
       // Valida aplicação da condição ante magias 'Santuário' e 'Purificação Corporal'
-      if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, condition.name ) ) ) return false;
+      spellValidation: {
+        // Identificadores
+        let formerIsQuiet = m.app.isQuiet;
+
+        // Força para ativada configuração 'isQuiet'
+        m.app.isQuiet = true;
+
+        // Captura resultado da validação
+        let validationResult = [ m.SpellSanctuary, m.SpellBodyCleansing ].every( constructor => constructor.validateConditionApply( target, this.name ) );
+
+        // Restaura configuração 'isQuiet' para seu valor original
+        m.app.isQuiet = formerIsQuiet;
+
+        // Encerra função caso condição alvo não possa ser aplicada ao ente
+        if( !validationResult ) return false;
+      }
 
       // Caso ente alvo já tenha condição, apenas atualiza seus dados
       if( currentCondition ) return updateData.call( currentCondition );

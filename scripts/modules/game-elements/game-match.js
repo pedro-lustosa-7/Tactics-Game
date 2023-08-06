@@ -1219,7 +1219,7 @@ defineProperties: {
   // Programa iniciação de uma parada de destino
   GameMatch.programFateBreak = function ( player, config = {} ) {
     // Caso uma parada de destino já esteja em andamento, torna a executar esta função após seu término
-    if( this.fateBreakExecution ) m.events.breakEnd.fate.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
+    if( this.fateBreakExecution ) return m.events.breakEnd.fate.add( this.current, this.programFateBreak.bind( this, player, config ), { once: true } );
 
     // Inicia parada de destino
     this.fateBreakExecution = this.executeFateBreak( player, config );

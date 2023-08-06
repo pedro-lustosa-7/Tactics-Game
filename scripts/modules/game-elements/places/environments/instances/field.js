@@ -126,8 +126,7 @@ defineProperties: {
       // Identificadores
       var { owner } = card.getRelationships(),
           fieldSlots = this.grids[ owner.parity ].slots.concat( this.divider.slots ),
-          slot = fieldSlots.find( slot => slot.name.endsWith( slotName ) ),
-          formerSlot = card.slot;
+          slot = fieldSlots.find( slot => slot.name.endsWith( slotName ) );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -188,32 +187,31 @@ defineProperties: {
       slot.addChild( card );
 
       // Sinaliza fim da entrada de ocupante
-      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeEnd.enter.emit( eventTarget, { formerSlot: formerSlot } );
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeEnd.enter.emit( eventTarget, { slot: slot, card: card } );
 
       // Retorna carta
       return card;
     }
 
-    /// Remove carta no ambiente
+    /// Remove carta do campo
     field.remove = function ( card ) {
       // Identificadores
-      var { owner } = card.getRelationships(),
-          fieldSlots = this.grids[ owner.parity ].slots.concat( this.divider.slots ),
-          slot = fieldSlots.find( slot => card.slot == slot );
+      var { slot } = card,
+          { owner } = card.getRelationships();
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Being );
 
       // Não executa função caso carta não esteja no campo
-      if( !slot ) return false;
+      if( !( slot instanceof m.FieldSlot ) ) return false;
 
       // Sinaliza início da saída de ocupante
-      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeStart.leave.emit( eventTarget );
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeStart.leave.emit( eventTarget, { slot: slot, card: card } );
 
       // Retira carta da casa
       slot.removeChild( card );
 
-      // Para casas da grade
+      // Para casas de uma grade
       if( slot instanceof m.FieldGridSlot ) {
         // Altera estilo de casa para indicar que está vazia
         slot.toStyle( 'empty' );
@@ -241,7 +239,7 @@ defineProperties: {
       card.slot = null;
 
       // Sinaliza fim da saída de ocupante
-      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeEnd.leave.emit( eventTarget, { formerSlot: slot, formerCard: card } );
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeEnd.leave.emit( eventTarget, { slot: slot, card: card } );
 
       // Retorna carta retirada
       return card;

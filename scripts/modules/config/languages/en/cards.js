@@ -1600,6 +1600,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Strong currents of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected incoming arrows.',
                 effects:
+                  'Prevents target\'s actions in progress that are "shoot" and "throw".\n\n' +
                   'During this spell\'s use, target cannot [attack with/be targeted by] "shoot" and "throw".'
               };
             case 'miasma':
@@ -1608,7 +1609,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Some describe it as exuding a faint putrid smell, but most only realize that there is something wrong with the air they breathe when it is too late.',
                 effects:
-                  'In combats, biotic beings gain 1 diseased marker at the end of every 5 segments during which they are in target.'
+                  'In combats, biotic beings gain 1 diseased marker at the end of every 5 consecutive segments during which they are in target.\n\n' +
+                  'The count of segments during which a being was in target is reset to zero at the end of each combat, or with the inactivation of this spell\'s effect.'
               };
             case 'auspicious-winds':
               return {
