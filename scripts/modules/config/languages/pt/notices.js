@@ -26,7 +26,7 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `Seleciona uma defesa para "${ attackName }" (${ attackPoints }P), por ${ attackerName + ( sourceName ? ' via ' + sourceName : '' ) }.`;
       };
-      case 'confirm-free-attack-by-melee-range': {
+      case 'confirm-free-attack-by-defender': {
         // Identificadores
         let attackerName = config.attacker.content.designation.full,
             defenderName = config.defender.content.designation.full,
@@ -1558,6 +1558,8 @@ import * as m from '../../../../modules.js';
         return `o ente a receber até ${ config.spell.damageToAssign } ponto${ config.spell.damageToAssign == 1 ? '' : 's' } de dano via "${ config.spell.content.designation.title }" seja ${ config.spell.owner.content.designation.full }, em vez de ${ config.spell.target.content.designation.full }`;
       case 'fate-break-spell-fireball':
         return `o ataque de "${ config.spell.content.designation.title }" tenha 8 pontos de dano, mas mire apenas 1 ente físico`;
+      case 'fate-break-spell-fissure':
+        return `${ config.spell.target.content.designation.full } seja afastado via "${ config.spell.content.designation.title }"`;
       case 'fate-break-condition-diseased':
         return `${ config.being.content.designation.full } seja afastado pela condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }"`;
     }

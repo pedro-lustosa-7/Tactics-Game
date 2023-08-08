@@ -41,7 +41,7 @@ defineProperties: {
     /// Gera as ações da etapa, por turno do preparo
     step.setActions = function ( targetBeings ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !targetBeings || targetBeings.every( being => being instanceof m.Being ) );
+      if( m.app.isInDevelopment ) m.oAssert( !targetBeings || Array.isArray( targetBeings ) && targetBeings.every( being => being instanceof m.Being ) );
 
       // Define entes a terem suas ações configuradas, caso entes específicos não tenham sido passados
       targetBeings ||= m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
@@ -96,12 +96,15 @@ defineProperties: {
           m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
         }
       }
+
+      // Retorna etapa
+      return this;
     }
 
     /// Remove as ações da etapa, por turno do preparo
     step.unsetActions = function ( targetBeings ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !targetBeings || targetBeings.every( being => being instanceof m.Being ) );
+      if( m.app.isInDevelopment ) m.oAssert( !targetBeings || Array.isArray( targetBeings ) && targetBeings.every( being => being instanceof m.Being ) );
 
       // Define entes a terem suas ações desconfiguradas, caso entes específicos não tenham sido passados
       targetBeings ||= m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
@@ -119,6 +122,9 @@ defineProperties: {
         for( let action of [ m.ActionHandle ] )
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
       }
+
+      // Retorna etapa
+      return this;
     }
 
     /// Verifica condições para o fim da etapa

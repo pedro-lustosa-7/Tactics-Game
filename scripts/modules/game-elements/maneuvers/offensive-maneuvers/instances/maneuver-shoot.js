@@ -39,7 +39,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( target instanceof this.targetType );
 
       // Invalida alvo caso ele esteja vinculado a uma magia 'Casulo Eólico'
-      if( target.getAllCardAttachments( 'external' ).some( card => card instanceof m.SpellAirCocoon && card.content.effects.isEnabled ) )
+      if( target.getAllCardAttachments().some( attachment => attachment instanceof m.SpellAirCocoon && attachment.content.effects.isEnabled ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-with-air-cocoon' ) );
 
       // Indica que alvo da manobra é válido

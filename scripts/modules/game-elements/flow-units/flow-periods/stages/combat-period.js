@@ -164,8 +164,8 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( being instanceof m.Being );
-        m.oAssert( eventCategory == 'being-readiness' );
-        m.oAssert( eventType == being.readiness.status );
+        m.oAssert( !eventCategory || eventCategory == 'being-readiness' );
+        m.oAssert( !eventType || eventType == being.readiness.status );
       }
 
       // Limpa ações atuais de ente
@@ -204,7 +204,7 @@ defineProperties: {
       }
 
       // Identifica estado de preparo atual do ente alvo, e quando aplicável executa função lhe atinente
-      switch( eventType ) {
+      switch( being.readiness.status ) {
         case 'prepared':
           return controlPreparedActions();
         case 'occupied':

@@ -55,7 +55,7 @@ defineProperties: {
     let currentFlowCost = currentStats.flowCost;
 
     /// Custo de fluxo para canalização
-    currentFlowCost.toChannel = 2;
+    currentFlowCost.toChannel = 3;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
@@ -65,6 +65,70 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Execução atual do efeito da magia
+    effects.currentExecution = null;
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+        m.oAssert( !this.currentExecution );
+      }
+
+      // Captura e inicia execução da magia
+      ( this.currentExecution = executeEffect() ).next();
+
+      // Função para início da execução da magia
+      function * executeEffect() {
+        // Identificadores
+        var { target: being } = spell,
+            beingAttributes = being.content.stats.attributes;
+
+        // Caso agilidade do alvo seja menor que 2, afasta-o e encerra execução do efeito
+        if( beingAttributes.current.agility < 2 ) return being.inactivate( 'withdrawn' );
+
+        // Caso alvo esteja vinculado a 'Aperto da Terra', afasta-o e encerra execução do efeito
+        if( being.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
+          return being.inactivate( 'withdrawn' );
+
+        // Gasta 2 pontos da agilidade do alvo
+        beingAttributes.reduce( 2, 'agility' );
+
+        // Caso alvo não esteja esgotado, encerra execução do efeito
+        if( being.readiness.status != 'exhausted' ) return;
+
+        // Lança parada de destino sobre afastamento do alvo
+        m.GameMatch.programFateBreak( spell.getRelationships().controller, {
+          name: `${ spell.name }-fate-break-${ spell.getMatchId() }`,
+          playerBeing: spell.owner,
+          opponentBeing: being,
+          isContestable: true,
+          successAction: () => effects.currentExecution.next( true ),
+          failureAction: () => effects.currentExecution.next( false ),
+          playerModalArguments: [ `fate-break-${ spell.name }`, { spell: spell } ]
+        } );
+
+        // Aguarda resolução da parada de destino
+        let wasUsedFatePoint = yield;
+
+        // Caso parada de destino tenha sido bem-sucedida, afasta alvo
+        if( wasUsedFatePoint ) being.inactivate( 'withdrawn' );
+      }
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

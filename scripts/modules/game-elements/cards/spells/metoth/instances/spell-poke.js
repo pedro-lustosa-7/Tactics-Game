@@ -128,7 +128,7 @@ defineProperties: {
         // Aguarda resolução da parada de destino
         let wasUsedFatePoint = yield;
 
-        // Caso oponente tenha optado por não usar ponto de destino, impede ação do alvo da magia
+        // Caso parada de destino tenha sido mal-sucedida, impede ação do alvo da magia
         if( !wasUsedFatePoint ) targetAction.complete( 'prevent' );
       }
     }

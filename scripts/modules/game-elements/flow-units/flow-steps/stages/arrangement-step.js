@@ -41,7 +41,7 @@ defineProperties: {
     /// Gera as ações da etapa, por turno do preparo
     step.setActions = function ( targetCards ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !targetCards || targetCards.every( card => card instanceof m.Card ) );
+      if( m.app.isInDevelopment ) m.oAssert( !targetCards || Array.isArray( targetCards ) && targetCards.every( card => card instanceof m.Card ) );
 
       // Define cartas a terem suas ações configuradas, caso cartas específicas não tenham sido passadas
       targetCards ||= m.GameMatch.current.decks.getAllCards( { skipTokens: true } );
@@ -60,12 +60,15 @@ defineProperties: {
          m.events.deckChangeEnd.any.add( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
         }
       }
+
+      // Retorna etapa
+      return this;
     }
 
     /// Remove as ações da etapa, por turno do preparo
     step.unsetActions = function ( targetCards ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( !targetCards || targetCards.every( card => card instanceof m.Card ) );
+      if( m.app.isInDevelopment ) m.oAssert( !targetCards || Array.isArray( targetCards ) && targetCards.every( card => card instanceof m.Card ) );
 
       // Define cartas a terem suas ações desconfiguradas, caso cartas específicas não tenham sido passadas
       targetCards ||= m.GameMatch.current.decks.getAllCards( { skipTokens: true } );
@@ -78,6 +81,9 @@ defineProperties: {
         // Quando existente, remove evento para o controle da disponibilidade de ação 'Trocar'
         m.events.deckChangeEnd.any.remove( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
       }
+
+      // Retorna etapa
+      return this;
     }
 
     /// Verifica condições para o fim da etapa

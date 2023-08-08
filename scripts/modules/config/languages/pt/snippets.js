@@ -130,8 +130,10 @@ import * as m from '../../../../modules.js';
       switch( freeAttackName.slice( 0, freeAttackName.search( /-free-attack-/ ) ) ) {
         case 'melee-range':
           return 'Ataque livre provocado pelo alcance próximo.';
+        case 'rapture':
+          return `Ataque livre provocado pela manobra "${ m.languages.keywords.getManeuver( 'rapture' ).toLowerCase() }".`;
         case 'engage-action':
-          return 'Ataque livre provocado pela ação "engajar".';
+          return `Ataque livre provocado pela ação "${ m.languages.keywords.getAction( 'engage' ).toLowerCase() }".`;
         case 'raging-surge':
           return `Ataque livre provocado pela característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
         default:
@@ -161,6 +163,8 @@ import * as m from '../../../../modules.js';
           return 'Parada de destino relativa à magia "Dor Encaminhada".';
         case 'spell-fireball':
           return 'Parada de destino relativa à magia "Bola de Fogo".';
+        case 'spell-fissure':
+          return 'Parada de destino relativa à magia "Fissura".';
         case 'condition-diseased':
           return `Parada de destino relativa à condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }".`;
         default:

@@ -228,15 +228,12 @@ defineProperties: {
         // Adiciona evento para impedir exibição discreta de paradas de destino sobre impedimento de ações devido ao dano sofrido
         m.events.breakStart.fate.add( m.GameMatch.current, validateFateBreakStart );
 
-        // Itera por alvos da magia
-        for( let target of allTargets ) {
-          // Inflige dano a alvo atual
-          fireDamage.setTotalPoints( target, 1 ).inflictPoints( target );
+        // Inflige dano de fogo a alvos da magia
+        for( let target of allTargets ) fireDamage.setTotalPoints( target, 1 ).inflictPoints( target );
 
-          // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
-          while( m.GameMatch.getActiveBreaks().length )
-            yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
-        }
+        // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
 
         // Remove evento para impedir exibição discreta de paradas de destino sobre impedimento de ações devido ao dano sofrido
         m.events.breakStart.fate.remove( m.GameMatch.current, validateFateBreakStart );

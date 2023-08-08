@@ -242,34 +242,41 @@ defineProperties: {
         if( ActionAttack.freeAttackExecution ) break checkFreeAttack;
 
         // Define função para capturar ataques válidos
-        let getValidAttacks = ( function () {
+        let freeAttack = ( function () {
           // Identificadores
-          var validation;
+          var freeAttack = {};
 
           // Para caso escopo atual seja o próximo
           if( attackScope == 'M' ) {
+            // Define nome do ataque livre
+            freeAttack.name = `melee-range-free-attack-${ defender.getMatchId() }`;
+
             // Atribui validação de manobras para o ataque livre
-            validation = ( attackExtension, attack ) => attack.range.replace( /\d/g, '' ) == 'M' && attack.range.replace( /\D/g, '' ) > attackExtension;
+            freeAttack.getValidAttacks =
+              ( attackExtension, attack ) => attack.range.replace( /\d/g, '' ) == 'M' && attack.range.replace( /\D/g, '' ) > attackExtension;
 
             // Inseri na validação argumentos não passados pela função em que será passada
-            validation = validation.bind( null, attackExtension );
+            freeAttack.getValidAttacks = freeAttack.getValidAttacks.bind( null, attackExtension );
           }
 
           // Para caso defensor seja mirado por 'Arrebatar'
           else if( attack.maneuver instanceof m.ManeuverRapture ) {
+            // Define nome do ataque livre
+            freeAttack.name = `rapture-free-attack-${ defender.getMatchId() }`;
+
             // Atribui validação de manobras para o ataque livre
-            validation = ( attack ) => attack instanceof m.ManeuverManaBolt;
+            freeAttack.getValidAttacks = ( attack ) => attack instanceof m.ManeuverManaBolt;
           }
 
-          // Retorna função de validação
-          return validation;
+          // Retorna objeto de ataque livre
+          return freeAttack;
         } )();
 
         // Encerra bloco caso não haja possibilidade de defensor desferir ataques livres
-        if( !getValidAttacks ) break checkFreeAttack;
+        if( !freeAttack.getValidAttacks ) break checkFreeAttack;
 
         // Define argumentos da modal de confirmação do ataque livre
-        let confirmModalArguments = [ 'confirm-free-attack-by-melee-range', {
+        let confirmModalArguments = [ 'confirm-free-attack-by-defender', {
               attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
             } ];
 
@@ -278,9 +285,9 @@ defineProperties: {
 
         // Programa execução do ataque livre, e aguarda seu término
         yield ActionAttack.programFreeAttack( defender, {
-          name: `melee-range-free-attack-${ defender.getMatchId() }`,
+          name: freeAttack.name,
           defender: committer,
-          getValidAttacks: getValidAttacks,
+          getValidAttacks: freeAttack.getValidAttacks,
           finishAction: () => action.currentExecution?.next(),
           confirmModalArguments: confirmModalArguments
         } );
@@ -332,6 +339,9 @@ defineProperties: {
 
         // Caso defensor não tenha nenhum ponto de agilidade restante, encerra bloco
         if( !defender.content.stats.attributes.current.agility ) break setValidDefenses;
+
+        // Caso defensor esteja vinculado à magia 'Aperto da Terra', encerra bloco
+        if( defender.getAllCardAttachments().some( card => card instanceof m.SpellEarthGrip && card.content.effects.isEnabled ) ) break setValidDefenses;
 
         // Adiciona 'Esquivar' ao arranjo de defesas válidas
         validDefenses.push( {
@@ -894,10 +904,17 @@ defineProperties: {
           enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => attack.range.startsWith( 'M' ) );
 
         // Caso o acionante esteja vinculado a uma magia 'Casulo Eólico', filtra manobras 'Disparar' e 'Arremessar'
-        if( committer.getAllCardAttachments( 'external' ).some( card => card instanceof m.SpellAirCocoon && card.content.effects.isEnabled ) )
+        if( committer.getAllCardAttachments().some( attachment => attachment instanceof m.SpellAirCocoon && attachment.content.effects.isEnabled ) )
           enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack =>
             [ m.ManeuverShoot, m.ManeuverThrow ].every( constructor => !( attack instanceof constructor ) )
           );
+
+        // Para caso o acionante esteja vinculado a uma magia 'Aperto da Terra'
+        if( committer.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) ) {
+          // Caso não haja em execução um ataque livre próximo provocado pelo alcance de uma arma, filtra manobras próximas
+          if( !m.ActionAttack.freeAttackExecution?.name.startsWith( 'melee-range-free-attack-' ) )
+            enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => !attack.range.startsWith( 'M' ) );
+        }
 
         // Registra origem da fonte de manobras alvo
         enabledAttacks[ rank ].source = committerManeuvers[ rank ].source;

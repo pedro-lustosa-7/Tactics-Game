@@ -74,7 +74,9 @@ export const CombatBreakElement = function ( config = {} ) {
     // Corpo
     body: {
       // Identificadores
-      let titleStyle = {
+      let isAttackerWithEarthGrip = attacker.getAllCardAttachments().some( card => card instanceof m.SpellEarthGrip && card.content.effects.isEnabled ),
+          isDefenderWithEarthGrip = defender.getAllCardAttachments().some( card => card instanceof m.SpellEarthGrip && card.content.effects.isEnabled ),
+          titleStyle = {
             fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -18
           },
           bodyStyle = {
@@ -107,7 +109,8 @@ export const CombatBreakElement = function ( config = {} ) {
               dieName: m.assets.images.icons.dices[ attacker.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
-              availablePoints: attack.maneuver.range.startsWith( 'M' ) ? Math.min( attackerAttributes.agility, 5 ) : 0,
+              availablePoints: attack.maneuver.range.startsWith( 'M' ) && !isAttackerWithEarthGrip ?
+                Math.min( attackerAttributes.agility, 5 ) : 0,
               assignedPoints: this.getCombatModifiers( attacker ).final
             },
             defenseModifiers: {
@@ -117,7 +120,8 @@ export const CombatBreakElement = function ( config = {} ) {
               dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
               dieIconName: m.assets.images.icons.maneuvers.dodge,
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
-              availablePoints: !attack.maneuver.range.startsWith( 'M' ) || !defense || isDodgeDefense ? 0 : Math.min( defenderAttributes.agility, 5 ),
+              availablePoints: !attack.maneuver.range.startsWith( 'M' ) || !defense || isDodgeDefense || isDefenderWithEarthGrip ?
+                0 : Math.min( defenderAttributes.agility, 5 ),
               assignedPoints: this.getCombatModifiers( defender ).final
             }
           };

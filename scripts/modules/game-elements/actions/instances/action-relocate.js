@@ -184,16 +184,24 @@ defineProperties: {
       m.oAssert( !eventCategory || eventCategory == 'card-activity' );
     }
 
-    // Para caso carta esteja ativa
-    if( card.activity == 'active' ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
+      if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
+        break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionRelocate( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 }
 

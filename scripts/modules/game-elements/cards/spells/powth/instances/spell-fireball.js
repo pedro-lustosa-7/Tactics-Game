@@ -200,15 +200,8 @@ defineProperties: {
           m.Card.endEffectBreak();
         }
 
-        // Itera por entes alvos do ataque
-        for( let attackTarget of attackTargets ) {
-          // Inflige dano a alvo atual
-          fireDamage.setTotalPoints( attackTarget, attackPoints ).inflictPoints( attackTarget );
-
-          // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
-          while( m.GameMatch.getActiveBreaks().length )
-            yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
-        }
+        // Inflige dano de fogo a alvos do ataque da magia
+        for( let attackTarget of attackTargets ) fireDamage.setTotalPoints( attackTarget, attackPoints ).inflictPoints( attackTarget );
 
         // Funções
 

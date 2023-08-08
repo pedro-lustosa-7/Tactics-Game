@@ -115,10 +115,7 @@ defineProperties: {
   ActionDisengage.controlAvailability = function ( eventData = {} ) {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-disengage' ),
-        cardOwner = card.getRelationships().owner,
-        ownerParity = cardOwner.parity,
-        isInEngagementZone = card.slot instanceof m.EngagementZone;
+        actionIndex = card.actions.findIndex( action => action.name == 'action-disengage' );
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -126,16 +123,36 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa, em uma zona de engajamento controlada por seu jogador e com a casa adjacente da grade do campo de seu jogador vazia
-    if( card.activity == 'active' && isInEngagementZone && card.slot.getController() == cardOwner && !card.slot.getAdjacentGridSlots( ownerParity ).card ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso carta não esteja em uma zona de engajamento, invalida habilitação da ação
+      if( !( card.slot instanceof m.EngagementZone ) ) break controlValidation;
+
+      // Captura dono da carta
+      let cardOwner = card.getRelationships().owner;
+
+      // Caso casa em que carta esteja não seja controlada por seu jogador, invalida habilitação da ação
+      if( card.slot.getController() != cardOwner ) break controlValidation;
+
+      // Caso casa adjacente à zona de engajamento da carta já esteja ocupada, invalida habilitação da ação
+      if( card.slot.getAdjacentGridSlots( cardOwner.parity ).card ) break controlValidation;
+
+      // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
+      if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
+        break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionDisengage( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 
   // Realiza verificações de disponibilidade de ação para suas cartas alvo

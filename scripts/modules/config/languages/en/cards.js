@@ -1609,8 +1609,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Some describe it as exuding a faint putrid smell, but most only realize that there is something wrong with the air they breathe when it is too late.',
                 effects:
-                  'In combats, biotic beings gain 1 diseased marker at the end of every 5 consecutive segments during which they are in target.\n\n' +
-                  'The count of segments during which a being was in target is reset to zero at the end of each combat, or with the inactivation of this spell\'s effect.'
+                  'In combats, biotic beings gain 1 diseased marker at the end of every 5 consecutive segments during which they are in target.'
               };
             case 'auspicious-winds':
               return {
@@ -1666,8 +1665,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The ogre thought he had her cornered, but as he advanced toward the powthe, his feet sank into the earth. As he tried to free them, the channeler, smiling, wished him good luck before walking away.',
                 effects:
-                  'This spell has no effect if target is levitated.\n\n' +
-                  'Target cannot: spend their agility; become levitated; commit "engage", "intercept", "disengage", "relocate", "retreat", and – for dedicated melee attacks – "attack".'
+                  'Target must not be levitated.\n\n' +
+                  'Prevents target\'s actions in progress that are "engage", "intercept", "disengage", "relocate", and "retreat". In addition, prevents target from committing these actions, as well as: becoming levitated; defending with "dodge"; spending their agility; making melee attacks, as long as they are not triggered by a weapon\'s range.'
               };
             case 'earth-den':
               return {
@@ -1684,9 +1683,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Where until recently the ground had been smooth and stiff, a crack of great proportions swallowed him up, and buried his body in the depths of the earth.',
                 effects:
-                  'This spell has no effect if target is levitated.\n\n' +
-                  'If able, target spends 2 agility points; otherwise, they are withdrawn.\n\n' +
-                  'You can spend 1 contestable fate point to, instead, have target withdrawn if they are exhausted.'
+                  'Target must not be levitated.\n\n' +
+                  'If target can, they spend 2 agility points; otherwise, they are withdrawn.\n\n' +
+                  'When used, if target can spend 2 agility points but is exhausted, you can spend 1 contestable fate point to still have them withdrawn.'
               };
             case 'earthquake':
               return {

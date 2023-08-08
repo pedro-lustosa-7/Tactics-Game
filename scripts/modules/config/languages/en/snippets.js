@@ -130,8 +130,10 @@ import * as m from '../../../../modules.js';
       switch( freeAttackName.slice( 0, freeAttackName.search( /-free-attack-/ ) ) ) {
         case 'melee-range':
           return 'Free attack triggered by melee range.';
+        case 'rapture':
+          return `Free attack triggered by the "${ m.languages.keywords.getManeuver( 'rapture' ).toLowerCase() }" maneuver.`;
         case 'engage-action':
-          return 'Free attack triggered by the "engage" action.';
+          return `Free attack triggered by the "${ m.languages.keywords.getAction( 'engage' ).toLowerCase() }" action.`;
         case 'raging-surge':
           return `Free attack triggered by the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
         default:
@@ -161,6 +163,8 @@ import * as m from '../../../../modules.js';
           return 'Fate break regarding the "Pain Twist" spell.';
         case 'spell-fireball':
           return 'Fate break regarding the "Fireball" spell.';
+        case 'spell-fissure':
+          return 'Fate break regarding the "Fissure" spell.';
         case 'condition-diseased':
           return `Fate break regarding the "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition.`;
         default:

@@ -118,27 +118,37 @@ defineProperties: {
   ActionRetreat.controlAvailability = function ( eventData = {} ) {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-retreat' ),
-        isCombatPeriod = m.GameMatch.current?.flow.period instanceof m.CombatPeriod;
+        actionIndex = card.actions.findIndex( action => action.name == 'action-retreat' );
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( !card.isToken );
-      m.oAssert( !isCombatPeriod || card instanceof m.Goblin );
+      m.oAssert( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) || card instanceof m.Goblin );
       m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa e, no caso de períodos do combate, esteja em uma casa controlada por seu jogador
-    if( card.activity == 'active' && ( !isCombatPeriod || card.slot.getController() == card.deck.owner ) ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso controlador da casa em que carta está seja diferente de seu dono, invalida habilitação da ação
+      if( card.slot.getController() != card.getRelationships().owner ) break controlValidation;
+
+      // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
+      if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
+        break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 
   // Realiza verificações de disponibilidade de ação para suas cartas alvo

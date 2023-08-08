@@ -199,13 +199,7 @@ defineProperties: {
   ActionEngage.controlAvailability = function ( eventData = {} ) {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-engage' ),
-        cardOwner = card.getRelationships().owner,
-        isInEngagementZone = card.slot instanceof m.EngagementZone,
-        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B',
-        validSlots = card.slot?.getAdjacentSlots?.().filter(
-          slot => slot instanceof m.EngagementZone && slot.cards[ cardOwner.parity ].length < m.EngagementZone.maxCards
-        );
+        actionIndex = card.actions.findIndex( action => action.name == 'action-engage' );
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -213,16 +207,40 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa e na vanguarda ou em uma zona de engajamento controlada por seu jogador
-    if( card.activity == 'active' && ( isInEngagementZone && card.slot.getController() == cardOwner || isInVanguard ) && validSlots?.length ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Identificadores para continuidade das validações
+      let cardOwner = card.getRelationships().owner,
+          isInEngagementZone = card.slot instanceof m.EngagementZone,
+          isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B';
+
+      // Caso carta não esteja na vanguarda e tampouco em uma zona de engajamento controlado por seu jogador, invalida habilitação da ação
+      if( !isInVanguard && ( !isInEngagementZone || card.slot.getController() != cardOwner ) ) break controlValidation;
+
+      // Captura alvos válidos para o acionamento da ação
+      let validSlots = card.slot.getAdjacentSlots?.().filter( slot =>
+            slot instanceof m.EngagementZone && slot.cards[ cardOwner.parity ].length < m.EngagementZone.maxCards
+          );
+
+      // Caso não haja alvos válidos para ação engajar, invalida habilitação da ação
+      if( !validSlots?.length ) break controlValidation;
+
+      // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
+      if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
+        break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionEngage( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 
   // Realiza verificações de disponibilidade de ação para suas cartas alvo

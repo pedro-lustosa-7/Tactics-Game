@@ -128,9 +128,7 @@ defineProperties: {
   ActionIntercept.controlAvailability = function ( eventData = {} ) {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-intercept' ),
-        cardOwner = card.getRelationships().owner,
-        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B';
+        actionIndex = card.actions.findIndex( action => action.name == 'action-intercept' );
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -144,11 +142,15 @@ defineProperties: {
       // Caso carta não esteja ativa, invalida habilitação da ação
       if( card.activity != 'active' ) break controlValidation;
 
+      // Identifica se carta está na vanguarda
+      let isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/, '' )[ 0 ] == 'B';
+
       // Caso carta não esteja na vanguarda, invalida habilitação da ação
       if( !isInVanguard ) break controlValidation;
 
       // Identificadores relativos a ações 'engajar' em andamento
-      let engageActions = m.GameAction.currents.filter( action => action instanceof m.ActionEngage ),
+      let cardOwner = card.getRelationships().owner,
+          engageActions = m.GameAction.currents.filter( action => action instanceof m.ActionEngage ),
           enemyEngagers = engageActions.map( action => action.committer ).filter( being => being.getRelationships().owner != cardOwner ),
           emptySlots = engageActions.filter( action => enemyEngagers.includes( action.committer ) && !action.target.length ).map( action => action.target );
 
@@ -164,6 +166,10 @@ defineProperties: {
 
       // Caso não haja casas válidas para ação 'interceptar', invalida habilitação da ação
       if( !adjacentTargetSlots.length ) break controlValidation;
+
+      // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
+      if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
+        break controlValidation;
 
       // Gera e captura ação 'interceptar' de carta, ou apenas a captura caso já exista
       let interceptAction = actionIndex == -1 ? new ActionIntercept( { committer: card } ) : card.actions[ actionIndex ];

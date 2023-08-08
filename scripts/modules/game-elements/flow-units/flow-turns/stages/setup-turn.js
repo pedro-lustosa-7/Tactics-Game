@@ -95,35 +95,41 @@ defineProperties: {
     /// Gera as ações do turno, segundo sua etapa
     turn.setActions = function ( eventData = {} ) {
       // Identificadores
-      var targetStage = this.getParent( 'step' ),
+      var currentStep = this.getParent( 'step' ),
           { eventCategory, eventType, targetCards } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( targetStage instanceof m.FlowStep );
+        m.oAssert( currentStep instanceof m.FlowStep );
         m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' );
         m.oAssert( !targetCards || Array.isArray( targetCards ) );
       }
 
-      // Delega configuração das ações para seu estágio atual
-      return targetStage.setActions( targetCards );
+      // Delega configuração das ações para a etapa atual
+      currentStep.setActions( targetCards );
+
+      // Retorna turno
+      return this;
     }
 
     /// Remove as ações do turno, segundo sua etapa
     turn.unsetActions = function ( eventData = {} ) {
       // Identificadores
-      var targetStage = this.getParent( 'step' ),
+      var currentStep = this.getParent( 'step' ),
           { eventCategory, eventType, targetCards } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( targetStage instanceof m.FlowStep );
+        m.oAssert( currentStep instanceof m.FlowStep );
         m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'finish' );
         m.oAssert( !targetCards || Array.isArray( targetCards ) );
       }
 
-      // Delega configuração das ações para seu estágio atual
-      return targetStage.unsetActions( targetCards );
+      // Delega configuração das ações para a etapa atual
+      currentStep.unsetActions( targetCards );
+
+      // Retorna turno
+      return this;
     }
 
     /// Retorna paridades do turno

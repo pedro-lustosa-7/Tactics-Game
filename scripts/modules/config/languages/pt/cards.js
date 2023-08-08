@@ -1608,8 +1608,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas percebe que há algo de errado com o ar que respira quando é tarde demais.',
                 effects:
-                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos consecutivos durante os que estiverem em alvo.\n\n' +
-                  'A contagem de segmentos durante os que um ente esteve em alvo é zerada ao fim de cada combate, ou com a inativação do efeito desta magia.'
+                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos consecutivos durante os que estiverem em alvo.'
               };
             case 'auspicious-winds':
               return {
@@ -1665,8 +1664,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O ogro pensou que a encurralara, mas, ao avançar contra a powthe, seus pés afundaram na terra. Enquanto ele tentava os libertar, a canalizadora, sorrindo, desejou-lhe boa sorte antes de ir embora.',
                 effects:
-                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
-                  'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos dedicados – "atacar".'
+                  'Alvo não deve estar levitado.\n\n' +
+                  'Impede ações em andamento de alvo que sejam "engajar", "interceptar", "desengajar", "posicionar" e "recuar". Em adição, impede que alvo acione essas ações, assim como: torne-se levitado; defenda-se com "esquivar"; gaste sua agilidade; desfira ataques próximos, desde que não sejam provocados pelo alcance de uma arma.'
               };
             case 'earth-den':
               return {
@@ -1683,9 +1682,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Onde até pouco o solo era liso e hirto, uma rachadura de grandes proporções o engoliu, e o sepultou nas profundezas da terra.',
                 effects:
-                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
+                  'Alvo não deve estar levitado.\n\n' +
                   'Se puder, alvo gasta 2 pontos de agilidade; do contrário, é afastado.\n\n' +
-                  'Podes gastar 1 ponto de destino contestável para que, em vez disso, alvo seja afastado caso esteja esgotado.'
+                  'Ao ser usada, caso alvo possa gastar 2 pontos de agilidade mas esteja esgotado, podes gastar 1 ponto de destino contestável para que ele ainda assim seja afastado.'
               };
             case 'earthquake':
               return {

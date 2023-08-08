@@ -246,6 +246,9 @@ defineProperties: {
           m.events.cardContentEnd.item.add( being, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
         }
       }
+
+      // Retorna período
+      return this;
     }
 
     /// Remove as ações do período
@@ -287,6 +290,9 @@ defineProperties: {
         for( let action of [ m.ActionSummon ] )
           m.events.conditionChangeEnd.markers.remove( being, action.controlAvailability, { context: action } );
       }
+
+      // Retorna período
+      return this;
     }
 
     /// Retorna paridades do período
