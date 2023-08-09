@@ -161,6 +161,8 @@ import * as m from '../../../../modules.js';
           return 'Fate break regarding the "Consume" spell.';
         case 'spell-pain-twist':
           return 'Fate break regarding the "Pain Twist" spell.';
+        case 'spell-thunder-strike':
+          return 'Fate break regarding the "Thunder Strike" spell.';
         case 'spell-fireball':
           return 'Fate break regarding the "Fireball" spell.';
         case 'spell-fissure':

@@ -161,6 +161,8 @@ import * as m from '../../../../modules.js';
           return 'Parada de destino relativa à magia "Consumir".';
         case 'spell-pain-twist':
           return 'Parada de destino relativa à magia "Dor Encaminhada".';
+        case 'spell-thunder-strike':
+          return 'Parada de destino relativa à magia "Relâmpago".';
         case 'spell-fireball':
           return 'Parada de destino relativa à magia "Bola de Fogo".';
         case 'spell-fissure':

@@ -1556,7 +1556,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target\'s card slot must have at least 1 other occupant, and both must have conductivity.\n\n' +
                   'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining adds 1 point to this attack\'s damage.\n\n' +
-                  'When disused, if this spell was not prevented its attack is directed to target and all in their card slot with the highest conductivity.'
+                  'When disused, if this spell was not prevented its attack is directed to target and all in their card slot with the highest conductivity, disregarding target for determining this conductivity.'
               };
             case 'charged-aura':
               return {
@@ -1573,8 +1573,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The captain was motivating us from the podium, under a cloudless sky. Then a sudden flash blinded us, and a thunderous noise deafened us; as we recovered, we saw his charred body, lying on the ground.',
                 effects:
-                  '1 attack of 5 points and 8 shock damage points is shot at the occupant of target with the highest conductivity, or, among these, at the first one who occupied target.\n\n' +
-                  'If the conductivity of this attack\'s target is: 0, the attack is negated; 1, their player can spend 1 incontestable fate point to negate the attack.'
+                  'Target must be occupied by at least 1 being with conductivity.\n\n' +
+                  '1 attack of 5 points and 8 shock damage points is shot at the occupant of target with the highest conductivity, or, among these, at the first one who occupied target. ' +
+                  'If the conductivity of this attack\'s target is 1, their player can spend 1 incontestable fate point to negate the attack.'
               };
             case 'thunderstorm':
               return {
@@ -1647,7 +1648,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be occupied by at least 1 physical being.\n\n' +
                   '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to the shot.\n\n' +
-                  'When used, you can spend 1 contestable fate point to have this spell\'s attack change its damage points to 8, but only affect 1 physical being in target, chosen by you.'
+                  'When used, you can spend 1 contestable fate point to have this spell\'s attack change its damage points to 8, and its target to 1 physical being, which you choose at the channeling\'s start.'
               };
             case 'fiery-rain':
               return {

@@ -50,6 +50,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == this );
         m.oAssert( actionObject.constructor == Object );
         m.oAssert( damageGiverId && typeof damageGiverId == 'string' );
         m.oAssert( Number.isInteger( damageToAssign ) && damageToAssign > 0 );

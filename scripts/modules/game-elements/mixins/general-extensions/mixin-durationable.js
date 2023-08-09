@@ -62,6 +62,9 @@ export const mixinDurationable = function () {
         // Gera ação 'sustentar'
         let actionSustain = new m.ActionSustain( { committer: this.owner, target: this, isPropagated: true } );
 
+        /// Quando existentes, adiciona à ação configurações oriundas da magia
+        this.configSustainAction?.( actionSustain );
+
         // Executa ação 'sustentar'
         ( actionSustain.currentExecution = actionSustain.execute() ).next();
 

@@ -52,16 +52,16 @@ defineProperties: {
     let currentFlowCost = currentStats.flowCost;
 
     /// Custo de fluxo para canalização
-    currentFlowCost.toChannel = 4;
+    currentFlowCost.toChannel = 5;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 5;
+    currentManaCostToChannel.min = 4;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 10;
+    currentManaCostToChannel.max = 8;
   }
 
   // Ordem inicial das variações desta carta na grade

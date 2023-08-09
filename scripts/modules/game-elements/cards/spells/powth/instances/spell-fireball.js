@@ -30,10 +30,23 @@ defineProperties: {
     /// Indica se magia é disparada
     spell.isShot = true;
 
+    /// Adiciona preparativos para a execução de uma ação propagada
+    spell.prepareActionExecution = function ( action, actionObject = {} ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == this );
+        m.oAssert( actionObject.constructor == Object );
+      }
+
+      // Caso alvo da magia seja um ente físico, ajusta seu tipo de alvo
+      if( this.target instanceof m.PhysicalBeing ) this.content.typeset.attachability = m.PhysicalBeing;
+    }
+
     /// Limpa dados próprios da magia
     spell.clearCustomData = function () {
-      // Redefine indicador de se alvo do ataque da magia pode ser alterado para um ente
-      this.content.effects.isChangeableTarget = false;
+      // Redefine tipo de alvo da magia para casas
+      this.content.typeset.attachability = m.CardSlot;
     }
 
     // Atribuição de propriedades de 'content'
@@ -81,8 +94,43 @@ defineProperties: {
     /// Execução atual do efeito da magia
     effects.currentExecution = null;
 
-    /// Indica se alvo do ataque da magia pode ser alterado para um ente
-    effects.isChangeableTarget = false;
+    /// Define o alvo da magia
+    effects.setChannelingTarget = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+        m.oAssert( !this.currentExecution );
+      }
+
+      // Captura e inicia execução da seleção do alvo da magia
+      ( this.currentExecution = executeTargetSelection() ).next();
+
+      // Função para início da execução da seleção do alvo da magia
+      function * executeTargetSelection() {
+        // Inseri modal perguntando se jogador deseja alterar alvo da magia para um ente físico
+        new m.ConfirmationModal( {
+          text: m.languages.notices.getModalText( 'change-target-of-fireball-spell' ),
+          acceptAction: () => effects.currentExecution.next( true ),
+          declineAction: () => effects.currentExecution.next( false )
+        } ).insert();
+
+        // Captura decisão do jogador
+        let isToChangeTarget = yield;
+
+        // Caso alvo deva ser alterado, realiza essa alteração
+        if( isToChangeTarget ) spell.content.typeset.attachability = m.PhysicalBeing;
+
+        // Define alvo da magia
+        spell.target = yield action.selectTarget( isToChangeTarget ? 'choose-target-being' : 'choose-target-card-slot' );
+
+        // Nulifica execução atual do efeito da magia
+        effects.currentExecution = null;
+
+        // Continua execução da ação
+        yield setTimeout( () => action.currentExecution.next() );
+      }
+    }
 
     /// Valida o alvo da magia
     effects.validateTarget = function ( target, action ) {
@@ -93,25 +141,32 @@ defineProperties: {
         m.oAssert( action.target == spell );
       }
 
-      // Identificadores
-      var beingInTarget = target instanceof m.EngagementZone ? target.cards.find( card => card instanceof m.PhysicalBeing ) : target.card,
-          formerIsQuiet = m.app.isQuiet;
+      // Delega execução da validação do alvo em função de se ele é uma casa ou um ente físico
+      return target instanceof m.CardSlot ? validateCardSlot() : validatePhysicalBeing();
 
-      // Invalida magia caso alvo não esteja sendo ocupado por um ente físico
-      if( !( beingInTarget instanceof m.PhysicalBeing ) )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-a-physical-being' ) );
+      // Funções
 
-      // Força para ativada configuração 'isQuiet'
-      m.app.isQuiet = true;
+      /// Para validação de casas
+      function validateCardSlot() {
+        // Identificadores
+        var beingsInTarget = target instanceof m.EngagementZone ? target.cards : [ target.card ].filter( card => card );
 
-      // Captura indicação de se alvo do ataque da magia pode ser alterado para um ente, segundo validação da magia 'Atrair'
-      this.isChangeableTarget = Boolean( m.SpellAttract.validateMagicalShot( beingInTarget, action ) );
+        // Invalida alvo caso ele não esteja sendo ocupado por um ente físico
+        if( !beingsInTarget.some( being => being instanceof m.PhysicalBeing ) )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-a-physical-being' ) );
 
-      // Restaura configuração 'isQuiet' para seu valor original
-      m.app.isQuiet = formerIsQuiet;
+        // Indica que alvo é válido
+        return true;
+      }
 
-      // Indica que alvo é válido
-      return true;
+      /// Para validação de entes físicos
+      function validatePhysicalBeing() {
+        // Invalida alvo caso ele não possa ser mirado devido à validação de 'Atrair'
+        if( !m.SpellAttract.validateMagicalShot( target, action, true ) ) return false;
+
+        // Indica que alvo é válido
+        return true;
+      }
     }
 
     /// Provoca efeito relativo ao uso da magia
@@ -131,27 +186,22 @@ defineProperties: {
       // Função para início da execução da magia
       function * executeEffect() {
         // Identificadores
-        var cardSlot = spell.target,
-            attackTargets = cardSlot.cards?.filter( card => card instanceof m.PhysicalBeing ) ?? [ cardSlot.card ],
-            fireDamage = new m.DamageFire( { singlePoints: 5, source: spell } ),
-            attackPoints = 2 + m.FieldSlot.getDistanceFrom( spell.owner.slot, cardSlot );
+        var cardSlot = spell.target instanceof m.CardSlot ? spell.target : spell.target.slot,
+            fireDamage = new m.DamageFire( { singlePoints: 5, source: spell } );
 
-        // Executa lógica relativa à troca do alvo do ataque
-        changeAttackTarget: {
-          // Não executa bloco caso magia não possa alterar o alvo
-          if( !effects.isChangeableTarget ) break changeAttackTarget;
+        // Define pontos de ataque do dano de fogo como iguais a 2 mais a distância entre a casa do acionante e o alvo da magia
+        fireDamage.attackPoints = 2 + m.FieldSlot.getDistanceFrom( spell.owner.slot, cardSlot );
 
-          // Identificadores
-          let decidingPlayer = spell.getRelationships().controller,
-              isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == decidingPlayer,
-              opponentBeings = attackTargets.filter( target => target.getRelationships().controller != decidingPlayer ),
-              eventTargets = attackTargets.slice();
+        // Desfere ataque contra um único ente físico
+        attackPhysicalBeing: {
+          // Não executa bloco caso alvo não seja um ente físico
+          if( !( spell.target instanceof m.PhysicalBeing ) ) break attackPhysicalBeing;
 
-          // Inicia parada de destino sobre mudança do alvo
-          m.GameMatch.programFateBreak( decidingPlayer, {
+          // Inicia parada de destino para consolidação do ataque contra o ente físico escolhido
+          m.GameMatch.programFateBreak( spell.getRelationships().controller, {
             name: `${ spell.name }-fate-break-${ spell.getMatchId() }`,
             playerBeing: spell.owner,
-            opponentBeing: attackTargets.length == 1 ? attackTargets[ 0 ] : opponentBeings.length == 1 ? opponentBeings[ 0 ] : null,
+            opponentBeing: spell.target,
             isContestable: true,
             successAction: () => effects.currentExecution.next( true ),
             failureAction: () => effects.currentExecution.next( false ),
@@ -162,69 +212,22 @@ defineProperties: {
           let wasUsedFatePoint = yield;
 
           // Encerra bloco caso parada de destino não tenha sido bem-sucedida
-          if( !wasUsedFatePoint ) break changeAttackTarget;
+          if( !wasUsedFatePoint ) break attackPhysicalBeing;
 
           // Altera pontos de dano do ataque para 8
           fireDamage.singlePoints = 8;
 
-          // Caso haja apenas 1 ente físico em alvo, encerra bloco
-          if( attackTargets.length == 1 ) break changeAttackTarget;
-
-          // Inicia uma parada de efeito
-          m.Card.startEffectBreak( spell );
-
-          // Caso usuário seja o jogador a escolher o alvo do ataque, atribui aos ocupantes em alvo evento para essa escolha
-          if( isDecidingPlayer )
-            for( let eventTarget of eventTargets ) eventTarget.addListener( 'dblclick', chooseAttackTarget );
-
-          // Gera e inseri barra sobre escolha do alvo do ataque da magia
-          let bar = new m.StaticBar( {
-            name: `${ spell.name }-attack-target-static-bar`,
-            text: m.languages.notices.getChoiceText( isDecidingPlayer ? 'choose-attack-target' : 'choosing-attack-target', {
-              playerParity: decidingPlayer.parity,
-              sourceCard: spell
-            } )
-          } ).insert();
-
-          // Aguarda escolha do alvo
-          attackTargets = [ attackTargets[ yield ] ];
-
-          // Remove barra sobre escolha do alvo do ataque da magia
-          bar.remove();
-
-          // Caso usuário seja o jogador a escolher o alvo do ataque, remove dos ocupantes em alvo evento para essa escolha
-          if( isDecidingPlayer )
-            for( let eventTarget of eventTargets ) eventTarget.removeListener( 'dblclick', chooseAttackTarget );
-
-          // Finaliza parada de efeito
-          m.Card.endEffectBreak();
+          // Desfere ataque contra ente físico escolhido, e encerra execução do efeito
+          return fireDamage.setTotalPoints( spell.target ).inflictPoints( spell.target );
         }
 
-        // Inflige dano de fogo a alvos do ataque da magia
-        for( let attackTarget of attackTargets ) fireDamage.setTotalPoints( attackTarget, attackPoints ).inflictPoints( attackTarget );
-
-        // Funções
-
-        /// Escolhe alvo do ataque da magia
-        function chooseAttackTarget( event ) {
+        // Desfere ataque contra os entes na casa (do) alvo
+        attackBeings: {
           // Identificadores
-          var targetIndex = attackTargets.indexOf( event.currentTarget );
+          let attackTargets = cardSlot.cards?.filter( card => card instanceof m.PhysicalBeing ) ?? [ cardSlot.card ];
 
-          // Caso partida não seja uma simulação, propaga escolha do alvo
-          if( !m.GameMatch.current.isSimulation )
-            m.sockets.current.emit( 'progress-effect-break', {
-              matchName: m.GameMatch.current.name,
-              data: {
-                effectBreakName: m.Card.effectBreakExecution.name,
-                value: targetIndex
-              }
-            } );
-
-          // Emite som de alvo escolhido
-          m.assets.audios.soundEffects[ 'click-next' ].play();
-
-          // Avança execução do efeito, retornando índice do alvo escolhido no arranjo de alvos
-          return effects.currentExecution.next( targetIndex );
+          // Inflige dano de fogo aos ocupantes da casa alvo
+          for( let attackTarget of attackTargets ) fireDamage.setTotalPoints( attackTarget ).inflictPoints( attackTarget );
         }
       }
     }

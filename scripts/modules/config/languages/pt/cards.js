@@ -1555,7 +1555,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
                   'Ao ser usada, gera 1 ataque de 6 pontos e 1 ponto de dano de choque. Cada sustentação adiciona 1 ponto a esse dano.\n\n' +
-                  'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade.'
+                  'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade, desconsiderando alvo para determinação dessa condutividade.'
               };
             case 'charged-aura':
               return {
@@ -1572,8 +1572,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O capitão nos motivava do palanque, sob um céu sem nuvens. Eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, vimos seu corpo torrado, caído sobre a terra.',
                 effects:
-                  '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo com a maior condutividade, ou, dentre estes, contra o primeiro que ocupou alvo.\n\n' +
-                  'Caso a condutividade do alvo desse ataque seja: 0, ele é negado; 1, seu jogador pode gastar 1 ponto de destino incontestável para o negar.'
+                  'Alvo deve estar sendo ocupado por ao menos 1 ente com condutividade.\n\n' +
+                  '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo com a maior condutividade, ou, dentre estes, contra o primeiro que ocupou alvo. ' +
+                  'Caso a condutividade do alvo desse ataque seja 1, seu jogador pode gastar 1 ponto de destino incontestável para o negar.'
               };
             case 'thunderstorm':
               return {
@@ -1646,7 +1647,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve estar sendo ocupado por ao menos 1 ente físico.\n\n' +
                   '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionada a extensão do alcance efetivo desta magia.\n\n' +
-                  'Ao ser usada, podes gastar 1 ponto de destino contestável para que o ataque desta magia altere seus pontos de dano para 8, mas afete apenas 1 ente físico em alvo, a tua escolha.'
+                  'Ao ser usada, podes gastar 1 ponto de destino contestável para alterar os pontos de dano do ataque desta magia para 8, e seu alvo para 1 ente físico, que escolhes ao início da canalização.'
               };
             case 'fiery-rain':
               return {

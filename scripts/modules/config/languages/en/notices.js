@@ -110,6 +110,8 @@ import * as m from '../../../../modules.js';
         return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' }. Do you wish to proceed?`;
       case 'confirm-spell-mana-cost-and-inflicted-damage':
         return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' } and will transfer up to ${ config.damagePoints } damage point${ config.damagePoints == 1 ? '' : 's' }. Do you wish to proceed?`;
+      case 'change-target-of-fireball-spell':
+        return 'Do you want this spell\'s attack to target only 1 physical being?';
       case 'notify-round-winner-self':
         return 'Congratulations. This round has ended, and you are the winner.';
       case 'notify-round-winner-opponent':
@@ -419,6 +421,12 @@ import * as m from '../../../../modules.js';
         return 'Target\'s size must be larger than small.';
       case 'target-must-have-less-attachments-with-size-for-spell':
         return 'The target must have less embedded attachments with size, so that the committer can pay the minimum mana required by the spell.';
+      case 'target-must-have-conductivity':
+        return 'The target must have conductivity.';
+      case 'target-must-be-with-being-with-conductivity':
+        return 'The target must be in a card slot with at least 1 other being that has conductivity.';
+      case 'target-must-have-a-being-with-conductivity':
+        return 'The target must be occupied by at least 1 being with conductivity.';
       case 'target-must-have-a-physical-being':
         return 'The target must be occupied by at least 1 physical being.';
       case 'target-must-not-be-with-air-cocoon':
@@ -1485,6 +1493,15 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `The "Sanctuary" spell ${ snippetTense } ${ targetName } from receiving the "${ conditionName }" condition.`;
       }
+      case 'voltaic-outburst-attack-prevented': {
+        // Identificadores
+        let { action: { committer, target: spell } } = config,
+            committerName = committer.content.designation.full,
+            spellName = spell.content.designation.title;
+
+        // Retorno do texto
+        return `The attack of ${ committerName } via "${ spellName }" was not made, because it was no longer valid.`;
+      }
       default:
         return m.languages.defaultFallback;
     }
@@ -1553,8 +1570,10 @@ import * as m from '../../../../modules.js';
         return `not have ${ config.spell.owner.content.designation.full } becoming possessed`;
       case 'fate-break-spell-pain-twist':
         return `change from ${ config.spell.target.content.designation.full } to ${ config.spell.owner.content.designation.full } the being receiving up to ${ config.spell.damageToAssign } damage point${ config.spell.damageToAssign == 1 ? '' : 's' } via "${ config.spell.content.designation.title }"`;
+      case 'fate-break-spell-thunder-strike':
+        return `have the attack from "${ config.spell.content.designation.title }" against ${ config.attackTarget.content.designation.full } negated`;
       case 'fate-break-spell-fireball':
-        return `have the attack from "${ config.spell.content.designation.title }" deal 8 damage points, but only target 1 physical being`;
+        return `have the attack from "${ config.spell.content.designation.title }" deal 8 damage points, and target only ${ config.spell.target.content.designation.full } instead of all physical beings in ${ config.spell.target.slot.name }`;
       case 'fate-break-spell-fissure':
         return `have ${ config.spell.target.content.designation.full } withdrawn via "${ config.spell.content.designation.title }"`;
       case 'fate-break-condition-diseased':

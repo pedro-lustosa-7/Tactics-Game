@@ -110,6 +110,8 @@ import * as m from '../../../../modules.js';
         return `Ao ser usada, esta magia gastará ${ config.manaPoints } ponto${ config.manaPoints == 1 ? '' : 's' } de mana. Desejas proceder?`;
       case 'confirm-spell-mana-cost-and-inflicted-damage':
         return `Ao ser usada, esta magia gastará ${ config.manaPoints } ponto${ config.manaPoints == 1 ? '' : 's' } de mana e transferirá até ${ config.damagePoints } ponto${ config.damagePoints == 1 ? '' : 's' } de dano. Desejas proceder?`;
+      case 'change-target-of-fireball-spell':
+        return 'Desejas que o ataque desta magia mire apenas 1 ente físico?';
       case 'notify-round-winner-self':
         return 'Parabéns. Esta rodada foi concluída, e tu és o vencedor.';
       case 'notify-round-winner-opponent':
@@ -419,6 +421,12 @@ import * as m from '../../../../modules.js';
         return 'O tamanho de alvo deve ser maior que pequeno.';
       case 'target-must-have-less-attachments-with-size-for-spell':
         return 'O alvo deve ter menos vinculados embutidos com tamanho, para que o acionante possa pagar o mana mínimo requerido pela magia.';
+      case 'target-must-have-conductivity':
+        return 'O alvo deve ter condutividade.';
+      case 'target-must-be-with-being-with-conductivity':
+        return 'O alvo deve estar em uma casa com ao menos mais 1 ente que tenha condutividade.';
+      case 'target-must-have-a-being-with-conductivity':
+        return 'O alvo deve estar sendo ocupado por ao menos 1 ente com condutividade.';
       case 'target-must-have-a-physical-being':
         return 'O alvo deve estar sendo ocupado por ao menos 1 ente físico.';
       case 'target-must-not-be-with-air-cocoon':
@@ -1486,6 +1494,15 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `A magia "Santuário" ${ snippetTense } a aplicação da condição "${ conditionName }" em ${ targetName }.`;
       }
+      case 'voltaic-outburst-attack-prevented': {
+        // Identificadores
+        let { action: { committer, target: spell } } = config,
+            committerName = committer.content.designation.full,
+            spellName = spell.content.designation.title;
+
+        // Retorno do texto
+        return `O ataque de ${ committerName } via "${ spellName }" não foi desferido, por não ser mais válido.`;
+      }
       default:
         return m.languages.defaultFallback;
     }
@@ -1556,8 +1573,10 @@ import * as m from '../../../../modules.js';
         return `${ config.spell.owner.content.designation.full } não se torne possuído`;
       case 'fate-break-spell-pain-twist':
         return `o ente a receber até ${ config.spell.damageToAssign } ponto${ config.spell.damageToAssign == 1 ? '' : 's' } de dano via "${ config.spell.content.designation.title }" seja ${ config.spell.owner.content.designation.full }, em vez de ${ config.spell.target.content.designation.full }`;
+      case 'fate-break-spell-thunder-strike':
+        return `o ataque de "${ config.spell.content.designation.title }" contra ${ config.attackTarget.content.designation.full } seja negado`;
       case 'fate-break-spell-fireball':
-        return `o ataque de "${ config.spell.content.designation.title }" tenha 8 pontos de dano, mas mire apenas 1 ente físico`;
+        return `o ataque de "${ config.spell.content.designation.title }" tenha 8 pontos de dano, e mire apenas ${ config.spell.target.content.designation.full }, em vez de todos os entes físicos em ${ config.spell.target.slot.name }`;
       case 'fate-break-spell-fissure':
         return `${ config.spell.target.content.designation.full } seja afastado via "${ config.spell.content.designation.title }"`;
       case 'fate-break-condition-diseased':

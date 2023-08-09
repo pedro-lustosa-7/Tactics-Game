@@ -50,6 +50,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == this );
         m.oAssert( actionObject.constructor == Object && actionObject.targetPath );
       }
 
