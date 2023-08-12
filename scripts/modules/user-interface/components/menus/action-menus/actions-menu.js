@@ -87,6 +87,12 @@ export const ActionsMenu = function ( config = {} ) {
       /// Para outras ações, atribui função a ser executada
       else
         actionObject.action = () => ( action.currentExecution = action.execute() ).next();
+
+      // Acrescenta adereço da opção
+      actionObject.adornment = new PIXI.Graphics();
+
+      // Registra forma do adereço
+      actionObject.adornment.shapeName = this.getAdornmentShape( action );
     }
   }
 
@@ -188,6 +194,93 @@ defineProperties: {
       m.GameScreen.current.removeChild( this ).destroy( { children: true } );
     }
 
+    // Renderiza adereço relativo à opção passada
+    menu.drawAdornment = function ( option ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.values( this.options ).some( menuOption => menuOption == option ) );
+        m.oAssert( option.adornment instanceof PIXI.DisplayObject );
+        m.oAssert( /^((circle-)|(square-))((empty)|(half)|(full))$/.test( option.adornment.shapeName ) );
+      }
+
+      // Identificadores
+      var { adornment, adornment: { shapeName } } = option,
+          color = m.data.colors[ option.isHighlighted ? 'white' : 'black' ],
+          size = Math.abs( this.styleData.optionsText.fontSize * .6 );
+
+      // Limpa renderização atual
+      adornment.clear();
+
+      // Renderiza adereço
+
+      /// Caso adereço deva ser renderizado sem preenchimento, adiciona suas bordas; do contrário, adiciona seu preenchimento
+      shapeName.endsWith( 'empty' ) ? adornment.lineStyle( 1, color, 1, 0 ) : adornment.beginFill( color );
+
+      /// Corporifica forma segundo aparência indicada
+      switch( shapeName ) {
+        case 'circle-empty':
+        case 'circle-full': {
+          // Renderiza círculo
+          adornment.drawCircle( 0, 0, size * .5 );
+
+          // Ajusta pivô do círculo
+          adornment.pivot.set( size * .5 * -1 );
+
+          // Encerra operação
+          break;
+        }
+        case 'square-empty':
+        case 'square-full': {
+          // Renderiza quadrado
+          adornment.drawRect( 0, 0, size, size );
+
+          // Encerra operação
+          break;
+        }
+        case 'circle-half': {
+          // Renderiza arco
+          adornment.arc(0, 0, size * .5, 0, Math.PI);
+
+          // Ajusta pivô do arco
+          adornment.pivot.set( size * .5 * -1, 0 );
+
+          // Encerra operação
+          break;
+        }
+        case 'square-half': {
+          // Renderiza retângulo
+          adornment.drawRect( 0, 0, size * .5, size );
+
+          // Encerra operação
+          break;
+        }
+      }
+
+      /// Caso adereço deva ser renderizado sem preenchimento, finaliza-o
+      if( !shapeName.endsWith( 'empty' ) ) adornment.endFill();
+
+      // Retorna adereço
+      return adornment;
+    }
+
+    // Retorna nome da forma através da que montar o adereço
+    menu.getAdornmentShape = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.GameAction );
+
+      // Identificadores
+      var shapeName = '';
+
+      // Inicia nome da forma segundo iteratividade da ação
+      shapeName += action.iterativity == 'iterative' ? 'circle-' : 'square-';
+
+      // Finaliza nome da forma segundo acionamento da ação
+      shapeName += action.commitment.type == 'free' ? 'empty' : action.commitment.subtype == 'partial' ? 'half' : 'full';
+
+      // Retorna nome da forma
+      return shapeName;
+    }
+
     // Atribuição de propriedades de 'styleData'
     let styleData = menu.styleData;
 
@@ -199,6 +292,9 @@ defineProperties: {
 
     /// Preenchimento vertical de opções
     styleData.optionPaddingY = 8;
+
+    /// Margem para adereço da opção do menu, quando existente
+    styleData.optionAdornmentMarginX = 4;
 
     /// Margem para seta indicadora de submenu, para quando largura do menu for dinâmica e houver submenus
     styleData.optionArrowMarginX = 2;

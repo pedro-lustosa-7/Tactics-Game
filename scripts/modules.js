@@ -663,6 +663,8 @@ export { GradedCondition } from './modules/game-elements/conditions/graded-condi
 export { ConditionIgnited } from './modules/game-elements/conditions/graded-conditions/instances/condition-ignited.js';
 export { ConditionStrengthened } from './modules/game-elements/conditions/graded-conditions/instances/condition-strengthened.js';
 export { ConditionWeakened } from './modules/game-elements/conditions/graded-conditions/instances/condition-weakened.js';
+export { ConditionEnlivened } from './modules/game-elements/conditions/graded-conditions/instances/condition-enlivened.js';
+export { ConditionUnlivened } from './modules/game-elements/conditions/graded-conditions/instances/condition-unlivened.js';
 export { ConditionEmboldened } from './modules/game-elements/conditions/graded-conditions/instances/condition-emboldened.js';
 export { ConditionEnraged } from './modules/game-elements/conditions/graded-conditions/instances/condition-enraged.js';
 export { ConditionDiseased } from './modules/game-elements/conditions/graded-conditions/instances/condition-diseased.js';

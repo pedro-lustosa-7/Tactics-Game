@@ -86,6 +86,72 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
+        m.oAssert( action.target == spell );
+      }
+
+      // Identificadores
+      var enragedCondition = target.conditions.find( condition => condition instanceof m.ConditionEnraged );
+
+      // Invalida alvo caso ele esteja com quantidade máxima de marcadores de enfurecido
+      if( enragedCondition && enragedCondition.markers >= enragedCondition.maxMarkers )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-enraged-markers' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Delega operação para função em comum com 'sustainEffect'
+      return this.apply();
+    }
+
+    /// Provoca efeito relativo à sustentação da magia
+    effects.sustainEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'sustain' && eventTarget == spell );
+
+      // Delega operação para função em comum com 'useEffect'
+      return this.apply();
+    }
+
+    /// Aplica efeito da magia
+    effects.apply = function () {
+      // Identificadores
+      var { target } = spell,
+          enragedCondition = target.conditions.find( condition => condition instanceof m.ConditionEnraged ) ?? new m.ConditionEnraged();
+
+      // Aplica a alvo condição 'enfurecido', ou incrementa em 1 seu marcador
+      enragedCondition.apply( target );
+
+      // Caso marcadores de enfurecido tenham atingido seu limite, indica que magia não deve (mais) ser sustentada
+      if( enragedCondition.markers >= enragedCondition.maxMarkers ) spell.isToStopSustain = true;
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

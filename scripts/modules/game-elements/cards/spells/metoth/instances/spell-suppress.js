@@ -78,15 +78,15 @@ defineProperties: {
       // Identificadores
       var channelAction = m.GameAction.currents.find( gameAction => gameAction.committer == target && gameAction instanceof m.ActionChannel );
 
-      // Invalida magia caso alvo não esteja canalizando uma magia
+      // Invalida alvo caso ele não esteja canalizando uma magia
       if( !channelAction )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-channeling-spell' ) );
 
-      // Invalida magia caso magia sendo canalizada por alvo não tenha mana atribuído
+      // Invalida alvo caso magia sendo canalizada por ele não tenha mana atribuído
       if( !channelAction.manaToAssign )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-channeling-spell-with-assigned-mana' ) );
 
-      // Invalida magia caso potência prevista da magia alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
+      // Invalida alvo caso potência prevista de sua magia seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
       if( channelAction.target.gaugePotency( channelAction ) > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-target-spell' ) );
 

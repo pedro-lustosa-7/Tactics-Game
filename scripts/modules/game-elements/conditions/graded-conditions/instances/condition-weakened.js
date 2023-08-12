@@ -185,7 +185,7 @@ defineProperties: {
     /// Retorna modificador de dano da condição
     condition.getDamageModifier = function ( markers = this.markers ) {
       // Retorna modificador segundo quantidade atual de marcadores da condição
-      for( let i = 4, modifier = -2; modifier; i -= 2, modifier++ )
+      for( let i = 3, modifier = -2; modifier; i -= 2, modifier++ )
         if( i <= markers ) return modifier;
 
       // Retorna ausência de modificador

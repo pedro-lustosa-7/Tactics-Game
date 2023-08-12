@@ -87,7 +87,7 @@ defineProperties: {
       // Identificadores
       var targetAttributes = target.content.stats.attributes;
 
-      // Invalida magia caso vigor de alvo não seja menor que 5
+      // Invalida alvo caso seu vigor não seja menor que 5
       if( targetAttributes.current.stamina >= 5 )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-less-than-5-stamina' ) );
 

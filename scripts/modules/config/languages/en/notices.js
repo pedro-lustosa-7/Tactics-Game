@@ -403,8 +403,16 @@ import * as m from '../../../../modules.js';
         return 'The target\'s range must be between R1 and R4.';
       case 'target-must-not-have-max-strengthened-markers':
         return 'The target must not have the maximum number of strengthened markers.';
+      case 'target-must-not-have-max-enlivened-markers':
+        return 'The target must not have the maximum number of enlivened markers.';
       case 'target-must-not-have-max-weakened-markers':
         return 'The target must not have the maximum number of weakened markers.';
+      case 'target-must-not-have-max-unlivened-markers':
+        return 'The target must not have the maximum number of unlivened markers.';
+      case 'target-must-not-have-max-bravery-markers':
+        return 'The target must not have the maximum number of bravery markers.';
+      case 'target-must-not-have-max-enraged-markers':
+        return 'The target must not have the maximum number of enraged markers.';
       case 'target-must-have-less-than-5-stamina':
         return 'Target\'s stamina must be less than 5.';
       case 'damage-giver-must-have-suffered-physical-damage':

@@ -112,11 +112,11 @@ defineProperties: {
       // Caso alvo seja outra magia modificadora, valida-o em função da validade de sua canalização por acionante
       if( target.isSpellModifier ) return action.validateSpell( target );
 
-      // Invalida magia caso alvo não tenha custo de mana para canalização
+      // Invalida alvo caso ele não tenha custo de mana para canalização
       if( !targetStats.manaCost.toChannel.min )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-channeling-mana-cost' ) );
 
-      // Invalida magia caso alcance de alvo não esteja dentro das delimitações permitidas
+      // Invalida alvo caso seu alcance não esteja dentro das delimitações permitidas
       if( !/^R[1-4]$/.test( targetStats.range ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-r1-to-r4-range' ) );
 

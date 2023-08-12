@@ -232,7 +232,7 @@ defineProperties: {
       }
 
       // Retorna se estágio alvo está após o passado ou não
-      return firstIndex > secondIndex ? true : false;
+      return firstIndex > secondIndex;
     }
 
     // Atribuição de propriedades de 'children'

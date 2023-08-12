@@ -96,11 +96,11 @@ defineProperties: {
       // Identificadores
       var channeler = action.committer;
 
-      // Invalida magia caso alvo não seja uma tulpa ou um espírito
+      // Invalida alvo caso ele não seja uma tulpa ou um espírito
       if( ![ m.Tulpa, m.Spirit ].some( constructor => target instanceof constructor ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-tulpa-or-spirit' ) );
 
-      // Invalida magia caso energia de alvo seja maior que o mana base de Metoth de acionante
+      // Invalida alvo caso sua energia seja maior que o mana base de Metoth de acionante
       if( target.content.stats.attributes.current.energy > channeler.content.stats.combativeness.channeling.mana.base.metoth )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-energy-must-not-be-greater-than-committer-metoth-mana' ) );
 

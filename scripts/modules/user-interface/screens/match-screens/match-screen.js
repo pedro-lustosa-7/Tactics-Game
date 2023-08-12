@@ -372,8 +372,9 @@ defineProperties: {
         // Identificadores
         let { movesData } = this.sections[ parity ].sections,
             currentMoves = matchFlow.moves[ parity ].filter( move => !move.source.isUncontrollable ),
-            finishedMoves = currentMoves.filter( move => move.development >= 1 ),
-            unfinishedMoves = currentMoves.filter( move => move.development < 1 );
+            undevelopedMoves = currentMoves.filter( move => !move.development ),
+            developedMoves = currentMoves.filter( move => move.development > 0 && move.development < 1 ),
+            finishedMoves = currentMoves.filter( move => move.development >= 1 );
 
         // Atualiza texto sobre jogadas do jogador alvo
         movesData.bitmap.text = `${ finishedMoves.length }/${ currentMoves.length }`;
@@ -383,11 +384,14 @@ defineProperties: {
           // Identificadores
           var hoverText = '';
 
-          // Para caso haja jogadas concluídas
-          if( finishedMoves.length ) hoverText += matchScreenTexts.getFinishedMoves( finishedMoves ) + '\n';
+          // Para caso haja jogadas não desenvolvidas
+          if( undevelopedMoves.length ) hoverText += matchScreenTexts.getUndevelopedMoves( undevelopedMoves ) + '\n';
 
-          // Para caso haja jogadas não concluídas
-          if( unfinishedMoves.length ) hoverText += matchScreenTexts.getUnfinishedMoves( unfinishedMoves );
+          // Para caso haja jogadas desenvolvidas, mas não concluídas
+          if( developedMoves.length ) hoverText += matchScreenTexts.getDevelopedMoves( developedMoves ) + '\n';
+
+          // Para caso haja jogadas concluídas
+          if( finishedMoves.length ) hoverText += matchScreenTexts.getFinishedMoves( finishedMoves );
 
           // Retorna texto suspenso
           return hoverText;

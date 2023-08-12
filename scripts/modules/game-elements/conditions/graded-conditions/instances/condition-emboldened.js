@@ -10,6 +10,11 @@ export const ConditionEmboldened = function ( config = {} ) {
 
   // Superconstrutor
   m.GradedCondition.call( this, config );
+
+  // Eventos
+
+  /// Para ajustar subtipo de acionamento das ações 'atacar' do alvo
+  m.events.conditionChangeEnd.markers.add( this, this.updateAttackCommitment );
 }
 
 /// Propriedades do construtor
@@ -44,6 +49,28 @@ defineProperties: {
 
       // Retorna ausência de modificador
       return 0;
+    }
+
+    /// Ajusta subtipo de acionamento das ações 'atacar' do alvo
+    condition.updateAttackCommitment = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { target: being } = this,
+          { eventCategory, eventType, markers } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && [ 'increase', 'decrease' ].includes( eventType ) && markers > 0 );
+
+      // Identificadores pós-validação
+      var attackAction = being.actions.find( action => action instanceof m.ActionAttack );
+
+      // Não executa função caso alvo não tenha uma ação 'atacar' habilitada
+      if( !attackAction ) return;
+
+      // Não executa função caso acionamento da ação 'atacar' de alvo não seja dedicado
+      if( attackAction.commitment.type != 'dedicated' ) return;
+
+      // Ajusta subtipo e grau de acionamento da ação 'atacar' em função da quantidade de marcadores de encorajado
+      [ attackAction.commitment.subtype, attackAction.commitment.degree ] = this.markers >= 3 ? [ 'partial', .5 ] : [ 'full', 1 ];
     }
   }
 }

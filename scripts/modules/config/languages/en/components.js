@@ -48,13 +48,17 @@ import * as m from '../../../../modules.js';
           return m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getFlow( 'move', { plural: true } ).toLowerCase() +
                  ' from controllable sources';
         },
+        // Texto sobre quantidade de jogadas não desenvolvidas
+        getUndevelopedMoves: function ( moves ) {
+          return 'Undeveloped moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+        },
+        // Texto sobre quantidade de jogadas desenvolvidas
+        getDevelopedMoves: function ( moves ) {
+          return 'Developed moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+        },
         // Texto sobre quantidade de jogadas concluídas
         getFinishedMoves: function ( moves ) {
           return 'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
-        },
-        // Texto sobre quantidade de jogadas não concluídas
-        getUnfinishedMoves: function ( moves ) {
-          return 'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
         },
         // Texto para ícones de quantidade de cartas por estado de atividade e uso
         getCardsByActivityDescription: function ( activity, usage, parity ) {

@@ -102,7 +102,7 @@ defineProperties: {
       // Identificadores
       var strengthenedCondition = target.conditions.find( condition => condition instanceof m.ConditionStrengthened );
 
-      // Invalida magia caso alvo esteja com quantidade máxima de marcadores de fortalecido
+      // Invalida alvo caso ele esteja com quantidade máxima de marcadores de fortalecido
       if( strengthenedCondition && strengthenedCondition.markers >= strengthenedCondition.maxMarkers )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-strengthened-markers' ) );
 

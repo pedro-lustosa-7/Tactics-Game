@@ -114,7 +114,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
 
       // Remoção das jogadas
-      while( matchFlow.moves.length ) matchFlow.moves[0].remove();
+      while( matchFlow.moves.length ) matchFlow.moves[ 0 ].remove();
 
       // Retorna período
       return this;

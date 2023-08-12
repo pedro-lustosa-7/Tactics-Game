@@ -22,8 +22,11 @@ export const ActionAttack = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Caso ataque deva ser livre, ajusta seu acionamento
-  if( isFree ) [ this.commitment.type, this.commitment.subtype ] = [ 'free', '' ];
+  /// Caso ataque deva ser livre, ajusta seu acionamento para livre
+  if( isFree ) [ this.commitment.type, this.commitment.subtype ] = [ 'free', '' ]
+
+  /// Do contrário, caso o acionante esteja com ao menos 3 marcadores de encorajado, ajusta seu subtipo de acionamento para parcial
+  else if( committer.conditions.find( condition => condition instanceof m.ConditionEmboldened )?.markers >= 3 ) this.commitment.subtype = 'partial';
 
   // Superconstrutor
   m.GameAction.call( this, config );
@@ -902,6 +905,9 @@ defineProperties: {
         // Caso o acionante esteja em uma casa não controlada por seu jogador, filtra manobras não próximas
         else if( committer.slot.getController() != committerOwner )
           enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => attack.range.startsWith( 'M' ) );
+
+        // Filtra manobras que estejam sem nenhum dano
+        enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => Object.values( attack.damage ).some( value => value ) );
 
         // Caso o acionante esteja vinculado a uma magia 'Casulo Eólico', filtra manobras 'Disparar' e 'Arremessar'
         if( committer.getAllCardAttachments().some( attachment => attachment instanceof m.SpellAirCocoon && attachment.content.effects.isEnabled ) )

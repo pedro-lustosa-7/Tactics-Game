@@ -233,7 +233,7 @@ defineProperties: {
 
       /// Para validação do alvo a receber dano
       function validateDamageReceiver() {
-        // Invalida alvo caso ele seja igual o a transferir dano
+        // Invalida alvo caso ele seja igual ao a transferir dano
         if( spell.damageGiver == target )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'damage-receiver-must-be-different-from-damage-giver' ) );
 

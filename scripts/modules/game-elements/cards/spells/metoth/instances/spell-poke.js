@@ -84,7 +84,7 @@ defineProperties: {
       // Identificadores
       var targetActions = m.GameAction.currents.filter( gameAction => gameAction.committer == target );
 
-      // Invalida magia caso alvo não esteja acionando uma ação "canalizar" ou "sustentar"
+      // Invalida alvo caso ele não esteja acionando uma ação "canalizar" ou "sustentar"
       if( !targetActions.some( gameAction => [ m.ActionChannel, m.ActionSustain ].some( constructor => gameAction instanceof constructor ) ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-commiting-channel-or-sustain' ) );
 

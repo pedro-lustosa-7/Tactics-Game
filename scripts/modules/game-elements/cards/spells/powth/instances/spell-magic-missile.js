@@ -197,7 +197,7 @@ defineProperties: {
         m.oAssert( action.target == spell );
       }
 
-      // Invalida magia caso alvo não possa ser mirado devido à validação de 'Atrair'
+      // Invalida alvo caso ele não possa ser mirado devido à validação de 'Atrair'
       if( !m.SpellAttract.validateMagicalShot( target, action, true ) ) return false;
 
       // Indica que alvo é válido

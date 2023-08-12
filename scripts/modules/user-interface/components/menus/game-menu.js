@@ -11,11 +11,11 @@ export const GameMenu = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( name || this.name );
-    m.oAssert( Object.values( options ).length );
     m.oAssert( Object.values( options ).every( option => typeof option.text == 'string' ) );
     m.oAssert( Object.values( options ).every( option =>
       typeof option.action == 'function' || !option.action && option.subMenu instanceof GameMenu
     ) );
+    m.oAssert( Object.values( options ).every( option => !option.adornment || option.adornment instanceof PIXI.DisplayObject ) );
   }
 
   // Superconstrutor
@@ -40,8 +40,26 @@ export const GameMenu = function ( config = {} ) {
       // Atribuição da opção alvo
       let currentOption = this.options[ option ] = this.addChild( new PIXI.Graphics() );
 
+      // Identifica se opção está destacada
+      currentOption.isHighlighted = false;
+
       // Atribuição do texto da opção
       currentOption.bitmap = currentOption.addChild( new PIXI.BitmapText( options[ option ].text, this.styleData.optionsText ) );
+
+      // Para caso opção alvo tenha um adereço
+      if( options[ option ].adornment ) {
+        // Captura do adereço
+        let optionAdornment = currentOption.adornment = options[ option ].adornment;
+
+        // Renderização inicial do adereço
+        this.drawAdornment( currentOption );
+
+        // Ajuste da posição horizontal do adereço, para que aumente tamanho inato de sua opção
+        optionAdornment.x = currentOption.width;
+
+        // Inserção do adereço na opção alvo
+        currentOption.addChild( optionAdornment );
+      }
 
       // Para caso opção alvo tenha um submenu
       if( options[ option ].subMenu ) {
@@ -73,9 +91,6 @@ export const GameMenu = function ( config = {} ) {
         /// Inserção da seta na opção alvo
         currentOption.addChild( optionArrow );
       }
-
-      // Identifica se opção está destacada
-      currentOption.isHighlighted = false;
     }
   }
 
@@ -84,8 +99,9 @@ export const GameMenu = function ( config = {} ) {
     // Identificadores
     let options = Object.values( this.options ),
         arrowMarginX = options.some( option => option.arrow ) ? this.styleData.optionArrowMarginX : 0,
-        menuContentWidth = this.styleData.menuContentWidth ||= arrowMarginX + options.reduce(
-          ( accumulator, current ) => accumulator.width < current.width ? current : accumulator
+        adornmentMarginX = options.some( option => option.adornment ) ? this.styleData.optionAdornmentMarginX : 0,
+        menuContentWidth = this.styleData.menuContentWidth ||= arrowMarginX + adornmentMarginX + options.reduce(
+          ( accumulator, current ) => accumulator.width < current.width ? current : accumulator, { width: 0 }
         ).width;
 
     // Itera por opções do menu
@@ -201,9 +217,9 @@ defineProperties: {
     /// Renderiza uma opção do menu
     menu.drawOption = function ( targetOption, toHighlight = false, contentWidth = this.styleData.menuContentWidth ) {
       // Identificadores
-      var { optionPaddingX, optionPaddingY, optionDefaultBackgroundColor, optionHighlightedBackgroundColor, isToCenterTexts } = this.styleData,
-          backgroundColor = toHighlight ? optionHighlightedBackgroundColor : optionDefaultBackgroundColor,
-          [ optionText, optionArrow ] = [ targetOption.bitmap, targetOption.arrow ],
+      var [ optionText, optionAdornment, optionArrow ] = [ targetOption.bitmap, targetOption.adornment, targetOption.arrow ],
+          { optionPaddingX, optionPaddingY } = this.styleData,
+          backgroundColor = this.styleData[ toHighlight ? 'optionHighlightedBackgroundColor' : 'optionDefaultBackgroundColor' ],
           tintColor = m.data.colors.contrastWith( backgroundColor );
 
       // Validação
@@ -229,25 +245,51 @@ defineProperties: {
       // Identifica se opção está destacada
       targetOption.isHighlighted = toHighlight;
 
-      // Ajusta cor de seu texto
-      optionText.tint = tintColor;
+      // Configura texto
+      configText: {
+        // Identificadores
+        let { isToCenterTexts } = this.styleData,
+            adornmentSpace = optionAdornment ? optionAdornment.width + this.styleData.optionAdornmentMarginX : 0;
 
-      // Posiciona seu texto
-      optionText.position.set(
-        isToCenterTexts ? targetOption.width * .5 - optionText.width * .5 : optionPaddingX * .5,
-        targetOption.height * .5 - optionText.height * .5
-      );
+        // Posiciona texto horizontalmente
+        optionText.x = isToCenterTexts ? targetOption.width * .5 - optionText.width * .5 :
+                                         optionPaddingX * .5 + adornmentSpace;
 
-      // Para caso opção contenha uma seta
-      if( optionArrow ) {
+        // Posiciona texto verticalmente
+        optionText.y = targetOption.height * .5 - optionText.height * .5;
+
+        // Ajusta cor do texto
+        optionText.tint = tintColor;
+      }
+
+      // Configura adereço
+      configAdornment: {
+        // Apenas executa bloco caso exista um adereço
+        if( !optionAdornment ) break configAdornment;
+
+        // Atualiza renderização do adereço
+        this.drawAdornment( targetOption );
+
+        // Posiciona adereço horizontalmente
+        optionAdornment.x = optionText.x - optionAdornment.width - this.styleData.optionAdornmentMarginX;
+
+        // Posiciona adereço verticalmente
+        optionAdornment.y = targetOption.height * .5 - optionAdornment.height * .5;
+      }
+
+      // Configura seta
+      configArrow: {
+        // Apenas executa bloco caso exista uma seta
+        if( !optionArrow ) break configArrow;
+
         // Define ativação do filtro de cor da seta segundo cor de contraste com plano de fundo
-        optionArrow.filters[0].enabled = tintColor == m.data.colors.black;
+        optionArrow.filters[ 0 ].enabled = tintColor == m.data.colors.black;
 
-        // Posiciona seta
-        optionArrow.position.set(
-          optionText.x + optionText.width + optionArrow.width + this.styleData.optionArrowMarginX,
-          targetOption.height * .5 + optionArrow.height * .5
-        );
+        // Posiciona seta horizontalmente
+        optionArrow.x = optionText.x + optionText.width + optionArrow.width + this.styleData.optionArrowMarginX;
+
+        // Posiciona seta verticalmente
+        optionArrow.y = targetOption.height * .5 + optionArrow.height * .5;
       }
 
       // Retorna opção
@@ -316,6 +358,9 @@ defineProperties: {
 
     /// Preenchimento vertical de opções
     styleData.optionPaddingY = 8;
+
+    /// Margem para adereço da opção do menu, quando existente
+    styleData.optionAdornmentMarginX = 4;
 
     /// Margem para seta indicadora de submenu, para quando largura do menu for dinâmica e houver submenus
     styleData.optionArrowMarginX = 2;

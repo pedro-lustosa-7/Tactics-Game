@@ -35,7 +35,7 @@ export const Being = function ( config = {} ) {
   }
 
   /// Itera por atributos manipuláveis via modificadores
-  for( let attribute of [ 'stamina', 'will' ] ) {
+  for( let attribute of [ 'initiative', 'stamina', 'will' ] ) {
     // Filtra atributos que não existam no ente alvo
     if( !( attribute in attributes.current ) ) continue;
 
@@ -77,6 +77,9 @@ export const Being = function ( config = {} ) {
 
   /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
   m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
+
+  /// Para reposicionar jogada de ente cuja iniciativa for alterada
+  m.events.cardContentEnd.initiative.add( this, this.relocateMove );
 
   /// Para limpar dados relacionados à agência do ente
   for( let eventType of [ 'inactive', 'unlinked' ] ) m.events.cardActivityEnd[ eventType ].add( this, this.clearAgencyData );
@@ -195,42 +198,6 @@ defineProperties: {
       return this;
     }
 
-    /// Reprepara ente
-    being.reprepare = function () {
-      // Apenas executa função caso ente esteja ativo, ou caso ele seja um goblin suspenso
-      if( this.activity != 'active' && ( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) ) return false;
-
-      // Apenas executa função caso se esteja no período do combate
-      if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return false;
-
-      // Apenas executa função caso ente já tenha uma ou mais jogadas geradas
-      if( m.GameMatch.current.flow.moves.every( move => move.source != this ) ) return false;
-
-      // Apenas executa função caso ente esteja sem jogadas a serem desenvolvidas
-      if( m.GameMatch.current.flow.moves.some( move => move.source == this && move.development < 1 ) ) return false;
-
-      // Identificadores
-      var beingOwner = this.getRelationships().owner,
-          matchFlow = m.GameMatch.current.flow,
-          segmentParities = matchFlow.segment.children,
-          moveParity = segmentParities.find( parityStage => parityStage.parity == beingOwner.parity );
-
-      // Adiciona nova jogada para o ente
-      let move = new m.FlowMove( { parent: moveParity, source: this } ).add();
-
-      // Para caso paridade em que jogada foi inserida já tenha se passado
-      if( !moveParity.checkIfIsAfter( matchFlow.parity, matchFlow.segment ) ) {
-        // Abre jogada
-        move.isOpen = true;
-
-        // Atualiza disponibilidade do ente
-        this.readiness.update();
-      }
-
-      // Retorna ente
-      return this;
-    }
-
     /// Retorna cópia da carta de ente
     being.copy = function () {
       // Para comandantes
@@ -269,6 +236,100 @@ defineProperties: {
 
       // Retorna objeto literal do ente
       return dataObject;
+    }
+
+    /// Reprepara ente
+    being.reprepare = function () {
+      // Apenas executa função caso ente esteja ativo, ou caso ele seja um goblin suspenso
+      if( this.activity != 'active' && ( !( this instanceof m.Goblin ) || this.activity != 'suspended' ) ) return false;
+
+      // Apenas executa função caso se esteja no período do combate
+      if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return false;
+
+      // Apenas executa função caso ente já tenha uma ou mais jogadas geradas
+      if( m.GameMatch.current.flow.moves.every( move => move.source != this ) ) return false;
+
+      // Apenas executa função caso ente esteja sem jogadas a serem desenvolvidas
+      if( m.GameMatch.current.flow.moves.some( move => move.source == this && move.development < 1 ) ) return false;
+
+      // Identificadores
+      var beingOwner = this.getRelationships().owner,
+          matchFlow = m.GameMatch.current.flow,
+          segmentParities = matchFlow.segment.children,
+          moveParity = segmentParities.find( parityStage => parityStage.parity == beingOwner.parity );
+
+      // Adiciona nova jogada para o ente
+      let move = new m.FlowMove( { parent: moveParity, source: this } ).add();
+
+      // Para caso paridade em que jogada foi inserida já tenha se passado
+      if( !moveParity.checkIfIsAfter( matchFlow.parity, matchFlow.segment ) ) {
+        // Abre jogada
+        move.isOpen = true;
+
+        // Atualiza disponibilidade do ente
+        this.readiness.update();
+      }
+
+      // Retorna ente
+      return this;
+    }
+
+    /// Altera posição de jogada de ente
+    being.relocateMove = function ( eventData = {} ) {
+      // Não executa função caso período atual não seja o do combate
+      if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return;
+
+      // Identificadores pré-validação
+      var { eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-content' && eventType == 'initiative' );
+
+      // Identificadores pós-validação
+      var matchFlow = m.GameMatch.current.flow,
+          beingFirstMove = matchFlow.moves.find( move => move.source == this );
+
+      // Não executa função caso nenhuma jogada tenha sido encontrada para o ente alvo
+      if( !beingFirstMove ) return;
+
+      // Não executa função caso primeira jogada do ente já tenha sido desenvolvida
+      if( beingFirstMove.development ) return;
+
+      // Para caso jogada esteja em uma paridade
+      if( beingFirstMove.parent ) {
+        // Retira jogada de sua paridade
+        beingFirstMove.parent.children.splice( beingFirstMove.parent.children.indexOf( beingFirstMove ), 1 );
+
+        // Desvincula jogada de sua paridade original
+        beingFirstMove.parent = null;
+      }
+
+      // Recoloca jogada em uma nova paridade
+      setAtNewParity: {
+        // Identificadores
+        let beingInitiative = this.content.stats.attributes.current.initiative,
+            blockName = this.readiness.isForwarded || this.content.stats.command ? 'block-3' : 'block-2',
+            parityName = this.getRelationships().owner.parity + '-parity',
+            targetParity = matchFlow.period.getChild( blockName ).getChild( `segment-${ beingInitiative }` )?.getChild( parityName );
+
+        // Para caso nova paridade exista
+        if( targetParity ) {
+          // Adiciona jogada à nova paridade
+          targetParity.children.push( beingFirstMove );
+
+          // Atualiza estágio ascendente da jogada
+          beingFirstMove.parent = targetParity;
+        }
+
+        // Atualiza abertura da jogada em função de se nova paridade já se passou
+        beingFirstMove.isOpen = Boolean( targetParity ) && !targetParity.checkIfIsAfter( matchFlow.parity, matchFlow.period );
+      }
+
+      // Atualiza disponibilidade do ente
+      this.readiness.update();
+
+      // Retorna ente
+      return this;
     }
 
     /// Remove ente caso algum de seus atributos-chave chege a 0

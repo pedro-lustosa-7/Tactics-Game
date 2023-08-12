@@ -13,7 +13,7 @@ export const GameDamage = function ( config = {} ) {
     m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'damage-' ) );
     m.oAssert( [ 'physical', 'elemental', 'astral', 'raw' ].includes( this.type ) );
     m.oAssert( [ singlePoints, totalPoints ].every( value => !value || Number.isInteger( value ) && value >= 0 ) );
-    m.oAssert( !singlePoints && totalPoints || singlePoints && !totalPoints );
+    m.oAssert( !singlePoints && totalPoints >= 0 || singlePoints >= 0 && !totalPoints );
     m.oAssert( !source || source instanceof m.Card );
     m.oAssert( !maneuver || maneuver instanceof m.OffensiveManeuver );
   }
@@ -77,7 +77,6 @@ defineProperties: {
         m.oAssert( Number.isInteger( attackPoints ) && attackPoints >= 0 && attackPoints <= 10 );
         m.oAssert( Number.isInteger( penetration ) && penetration >= 0 );
         m.oAssert( Number.isInteger( fateModifier ) );
-        m.oAssert( this.singlePoints );
       }
 
       // Identificadores

@@ -84,15 +84,15 @@ defineProperties: {
       // Identificadores
       var targetDuration = target.content.typeset.duration;
 
-      // Invalida magia caso alvo não seja uma magia persistente ou permanente
+      // Invalida alvo caso ele não seja uma magia persistente ou permanente
       if( ![ 'persistent', 'permanent' ].includes( targetDuration ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-persistent-or-permanent-spell' ) );
 
-      // Invalida magia caso alvo não esteja em uso
+      // Invalida alvo caso ele não esteja em uso
       if( !target.isInUse )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-use' ) );
 
-      // Invalida magia caso potência de alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
+      // Invalida alvo caso sua potência seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
       if( target.content.stats.current.potency > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-target' ) );
 

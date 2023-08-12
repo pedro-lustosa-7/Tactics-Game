@@ -265,10 +265,7 @@ defineProperties: {
 
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-summon' ),
-        isVothe = Boolean( card.content.stats.combativeness.channeling?.paths.voth.skill ),
-        isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls ),
-        enragedMarkers = card.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers ?? 0;
+        actionIndex = card.actions.findIndex( action => action.name == 'action-summon' );
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -277,16 +274,33 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'card-use', 'condition-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa, seja um vothe ou esteja com a carta 'Bigorna da Animação' em uso, e tenha menos que 3 marcadores de enfurecido
-    if( card.activity == 'active' && ( isVothe || isUsingAnvil ) && enragedMarkers < 3 ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Identificadores para prosseguir validação
+      let isVothe = Boolean( card.content.stats.combativeness.channeling?.paths.voth.skill ),
+          isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
+
+      // Caso carta não seja um vothe e não esteja com 'Bigorna da Animação' em uso, invalida habilitação da ação
+      if( !isVothe && !isUsingAnvil ) break controlValidation;
+
+      // Captura marcadores de enfurecido da carta
+      let enragedMarkers = card.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers ?? 0;
+
+      // Caso carta esteja com 3 ou mais marcadores de enfurecido, invalida habilitação da ação
+      if( enragedMarkers >= 3 ) break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionSummon( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 }
 

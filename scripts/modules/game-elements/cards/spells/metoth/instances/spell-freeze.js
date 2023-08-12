@@ -84,19 +84,19 @@ defineProperties: {
       // Identificadores
       var targetDuration = target.content.typeset.duration;
 
-      // Invalida magia caso alvo não seja uma magia persistente ou permanente
+      // Invalida alvo caso ele não seja uma magia persistente ou permanente
       if( ![ 'persistent', 'permanent' ].includes( targetDuration ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-persistent-or-permanent-spell' ) );
 
-      // Invalida magia caso alvo não esteja em uso
+      // Invalida alvo caso ele não esteja em uso
       if( !target.isInUse )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-in-use' ) );
 
-      // Invalida magia caso o efeito de alvo não esteja ativo
+      // Invalida alvo caso seu efeito não esteja ativo
       if( !target.content.effects.isEnabled )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-effect-must-be-enabled' ) );
 
-      // Invalida magia caso metade da potência de alvo seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
+      // Invalida alvo caso metade de sua potência seja maior que potência prevista para esta magia, ou a que ela poderia alcançar
       if( Math.round( target.content.stats.current.potency * .5 ) > spell.gaugePotency( action ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-must-be-able-to-have-no-less-potency-than-half-target' ) );
 

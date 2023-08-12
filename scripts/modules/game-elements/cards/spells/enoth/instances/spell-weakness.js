@@ -103,14 +103,14 @@ defineProperties: {
       var weakenedCondition = target.conditions.find( condition => condition instanceof m.ConditionWeakened ),
           strengthenedCondition = target.conditions.find( condition => condition instanceof m.ConditionStrengthened );
 
-      // Invalida magia caso alvo esteja com quantidade máxima de marcadores de enfraquecido
+      // Invalida alvo caso ele esteja com quantidade máxima de marcadores de enfraquecido
       if( weakenedCondition && weakenedCondition.markers >= weakenedCondition.maxMarkers )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-weakened-markers' ) );
 
-      // Valida magia caso alvo esteja com a condição fortalecido
+      // Valida alvo caso ele esteja com a condição 'fortalecido'
       if( strengthenedCondition ) return true;
 
-      // Invalida magia caso alvo esteja vinculado à magia 'Purificação Corporal', ou caso magia 'Santuário' esteja ativa em sua grade
+      // Invalida alvo caso ele esteja vinculado à magia 'Purificação Corporal', ou caso magia 'Santuário' esteja ativa em sua grade
       if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, 'condition-weakened', true ) ) )
         return false;
 

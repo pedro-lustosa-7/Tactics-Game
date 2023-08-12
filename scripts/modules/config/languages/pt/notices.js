@@ -403,8 +403,16 @@ import * as m from '../../../../modules.js';
         return 'O alcance de alvo deve ser entre R1 e R4.';
       case 'target-must-not-have-max-strengthened-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de fortalecido.';
+      case 'target-must-not-have-max-enlivened-markers':
+        return 'O alvo não deve ter a quantidade máxima de marcadores de alentado.';
       case 'target-must-not-have-max-weakened-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de enfraquecido.';
+      case 'target-must-not-have-max-unlivened-markers':
+        return 'O alvo não deve ter a quantidade máxima de marcadores de desalentado.';
+      case 'target-must-not-have-max-bravery-markers':
+        return 'O alvo não deve ter a quantidade máxima de marcadores de encorajado.';
+      case 'target-must-not-have-max-enraged-markers':
+        return 'O alvo não deve ter a quantidade máxima de marcadores de enfurecido.';
       case 'target-must-have-less-than-5-stamina':
         return 'O vigor de alvo deve ser menor que 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
