@@ -241,6 +241,12 @@ import * as m from '../../../../modules.js';
         return 'The target must be in use.';
       case 'target-must-be-in-disuse':
         return 'The target must not be in use.';
+      case 'target-must-be-exhausted':
+        return 'The target must be exhausted.';
+      case 'target-must-have-moves':
+        return 'The target must have moves.';
+      case 'target-must-have-finished-all-moves':
+        return 'The target must have finished all their moves.';
       case 'target-effect-must-be-enabled':
         return 'Target\'s effect must be enabled.';
       case 'target-usage-must-be-dynamic':

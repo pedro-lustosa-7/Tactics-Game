@@ -110,6 +110,18 @@ defineProperties: {
       // Inseri jogada em arranjos pertinentes
       for( let movesArray of [ matchFlow.moves, matchFlow.moves[ parityStage.parity ], parityStage.children ] ) movesArray.push( move );
 
+      // Para caso se esteja em um turno do preparo, ou no período da remobilização
+      if( [ m.SetupTurn, m.RedeploymentPeriod ].some( constructor => flowRostrum instanceof constructor ) ) {
+        // Identificadores
+        let moveNumber = matchFlow.moves[ parityStage.parity ].length;
+
+        // Adiciona número da jogada a seu nome
+        move.name += '-' + moveNumber;
+
+        // Adiciona número da jogada a seu nome de exibição
+        move.displayName += ' ' + moveNumber;
+      }
+
       // Sinaliza fim da adição da jogada
       for( let eventTarget of eventTargets ) m.events.moveChangeEnd.add.emit( eventTarget, { move: this } );
 
@@ -176,36 +188,6 @@ defineProperties: {
 
       // Retorna jogada
       return this;
-    }
-  }
-
-  // Ajusta nomes de jogadas vinculadas a jogadores
-  FlowMove.adjustPlayerMoveNames = function ( eventData = {} ) {
-    // Identificadores
-    var matchMoves = m.GameMatch.current.flow.moves,
-        { eventCategory, eventType, eventTarget } = eventData;
-
-    // Validação
-    if( m.app.isInDevelopment )
-      m.oAssert(
-        eventCategory == 'flow-change' && eventType == 'begin' && [m.SetupTurn, m.RedeploymentPeriod].some( constructor => eventTarget instanceof constructor )
-      );
-
-    // Itera por paridades
-    for( let parity of [ 'odd', 'even' ] ) {
-      // Itera por jogadas da paridade alvo
-      for( let i = 0; i < matchMoves[ parity ].length; i++ ) {
-        // Identificadores
-        let move = matchMoves[ parity ][ i ];
-
-        // Adiciona contagem da jogada a seus nomes
-
-        /// Nome
-        move.name += '-' + ( i + 1 );
-
-        /// Nome de exibição
-        move.displayName += ' ' + ( i + 1 );
-      }
     }
   }
 }

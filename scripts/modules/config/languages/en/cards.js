@@ -1743,7 +1743,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When someone is devoted to an activity, they find in itself all the motivation necessary to keep doing it.',
                 effects:
-                  'Target must be exhausted.\n\n' +
+                  'Target must be exhausted and have 1 or more moves, all of which must have been finished.\n\n' +
                   'When target\'s will equals at least 10 minus the quantity of this spell\'s sustainings in its current use, they become reprepared, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               };

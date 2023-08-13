@@ -241,6 +241,12 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar em uso.';
       case 'target-must-be-in-disuse':
         return 'O alvo não deve estar em uso.';
+      case 'target-must-be-exhausted':
+        return 'O alvo deve estar esgotado.';
+      case 'target-must-have-moves':
+        return 'O alvo deve ter jogadas.';
+      case 'target-must-have-finished-all-moves':
+        return 'O alvo deve ter concluído todas as suas jogadas.';
       case 'target-effect-must-be-enabled':
         return 'O efeito do alvo deve estar habilitado.';
       case 'target-usage-must-be-dynamic':

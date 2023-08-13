@@ -26,9 +26,6 @@ export const SetupTurn = function ( config = {} ) {
 
   /// Para remoção de ações
   m.events.flowChangeEnd.finish.add( this, this.unsetActions );
-
-  /// Para ajuste aos nomes de jogadas vinculadas a jogadores
-  m.events.flowChangeEnd.begin.add( this, m.FlowMove.adjustPlayerMoveNames, { context: m.FlowMove } );
 }
 
 /// Propriedades do construtor

@@ -24,9 +24,6 @@ export const RedeploymentPeriod = function ( config = {} ) {
 
   /// Para conformidade com característica 'adaptiveTactics', de humanos
   m.events.flowChangeEnd.transit.add( this, m.Human.setupAdaptiveTactics, { context: m.Human } );
-
-  /// Para ajuste aos nomes de jogadas vinculadas a jogadores
-  m.events.flowChangeEnd.begin.add( this, m.FlowMove.adjustPlayerMoveNames, { context: m.FlowMove } );
 }
 
 /// Propriedades do construtor

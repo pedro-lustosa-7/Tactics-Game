@@ -1742,7 +1742,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Alguém devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
                 effects:
-                  'Alvo deve estar esgotado.\n\n' +
+                  'Alvo deve estar esgotado e ter 1 ou mais jogadas, tendo sido todas concluídas.\n\n' +
                   'Quando a vontade de alvo for igual a no mínimo 10 menos a quantidade de sustentações desta magia em seu uso atual, ele se torna repreparado, e esta magia é desusada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               };

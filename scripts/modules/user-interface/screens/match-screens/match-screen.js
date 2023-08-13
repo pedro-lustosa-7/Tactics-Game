@@ -313,90 +313,51 @@ defineProperties: {
       return this.changeDisplayedStage( currentStage );
     }
 
-    /// Controla determinação de dados da seção de jogadas segundo atividade de entes
-    infoBar.controlMovesData = function ( eventData = {} ) {
-      // Identificadores
-      var { eventCategory, eventType, eventTarget } = eventData,
-          targetCards = matchScreen.match.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
-          targetMethod = eventType == 'begin' ? 'add' : 'remove';
-
-      // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.CombatPeriod );
-
-      // Configura eventos de atividade para cartas alvo
-      for( let card of targetCards ) m.events.cardActivityEnd.any[ targetMethod ]( card, this.updateMovesData, { context: this } );
-    }
-
     /// Atualiza seção de jogadas
     infoBar.updateMovesData = function ( eventData = {} ) {
-       // Para execuções via mudanças de jogadas
-      if( eventData.eventCategory == 'move-change' ) {
-        // Apenas executa função para entes controláveis
-        if( eventData.move.source.isUncontrollable ) return false;
-      }
-
-      // Para execuções via eventos de mudança de atividade
-      else if( eventData.eventCategory == 'card-activity' ) {
-        // Apenas executa função para entes controláveis
-        if( eventData.eventTarget.isUncontrollable ) return false;
-      }
-
-      // Identificadores
-      var matchFlow = matchScreen.match.flow,
-          { eventCategory, eventType, eventTarget, move } = eventData,
-          targetParities = [],
-          matchScreenTexts = m.languages.components.matchScreen();
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget: flowRostrum, move } = eventData,
+          matchFlow = matchScreen.match.flow;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ 'flow-change', 'move-change', 'card-activity' ].includes( eventCategory ) );
-        m.oAssert(
-          eventCategory != 'flow-change' || eventType == 'begin' && [ m.SetupTurn, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor )
-        );
-        m.oAssert( eventCategory != 'move-change' || eventType == 'develop' && eventTarget.setMoves && move instanceof m.FlowMove );
-        m.oAssert( eventCategory != 'card-activity' || eventTarget instanceof m.Being );
+        m.oAssert( eventCategory == 'move-change' && [ 'add', 'develop', 'remove' ].includes( eventType ) );
+        m.oAssert( typeof flowRostrum.setMoves == 'function' );
+        m.oAssert( move instanceof m.FlowMove );
       }
 
-      // Caso função tenha sido acionada via o desenvolvimento de uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
-      if( eventCategory == 'move-change' ) targetParities.push( move.source.parity ?? move.source.getRelationships().owner.parity )
+      // Apenas executa função para jogadas de fontes controláveis
+      if( eventData.move.source.isUncontrollable ) return;
 
-      // Caso função tenha sido acionada via uma mudança de atividade, adiciona ao arranjo de paridades a do jogador do ente alvo
-      else if( eventCategory == 'card-activity' ) targetParities.push( eventTarget.getRelationships().owner.parity )
+      // Identificadores pós-validação
+      var parity = move.source.parity ?? move.source.getRelationships().owner.parity,
+          { movesData } = this.sections[ parity ].sections,
+          currentMoves = matchFlow.moves[ parity ].filter( move => !move.source.isUncontrollable ),
+          undevelopedMoves = currentMoves.filter( move => !move.development ),
+          developedMoves = currentMoves.filter( move => move.development > 0 && move.development < 1 ),
+          finishedMoves = currentMoves.filter( move => move.development >= 1 ),
+          matchScreenTexts = m.languages.components.matchScreen();
 
-      // Do contrário, adiciona ambas as paridades ao arranjo de paridades
-      else targetParities.push( 'odd', 'even' );
+      // Atualiza texto sobre jogadas do jogador alvo
+      movesData.bitmap.text = `${ finishedMoves.length }/${ currentMoves.length }`;
 
-      // Itera por paridades alvo
-      for( let parity of targetParities ) {
+      // Atualiza texto suspenso sobre jogadas do jogador alvo
+      movesData.bitmap.hoverText = ( function () {
         // Identificadores
-        let { movesData } = this.sections[ parity ].sections,
-            currentMoves = matchFlow.moves[ parity ].filter( move => !move.source.isUncontrollable ),
-            undevelopedMoves = currentMoves.filter( move => !move.development ),
-            developedMoves = currentMoves.filter( move => move.development > 0 && move.development < 1 ),
-            finishedMoves = currentMoves.filter( move => move.development >= 1 );
+        var hoverText = '';
 
-        // Atualiza texto sobre jogadas do jogador alvo
-        movesData.bitmap.text = `${ finishedMoves.length }/${ currentMoves.length }`;
+        // Para caso haja jogadas não desenvolvidas
+        if( undevelopedMoves.length ) hoverText += matchScreenTexts.getUndevelopedMoves( undevelopedMoves ) + '\n';
 
-        // Atualiza texto suspenso sobre jogadas do jogador alvo
-        movesData.bitmap.hoverText = ( function () {
-          // Identificadores
-          var hoverText = '';
+        // Para caso haja jogadas desenvolvidas, mas não concluídas
+        if( developedMoves.length ) hoverText += matchScreenTexts.getDevelopedMoves( developedMoves ) + '\n';
 
-          // Para caso haja jogadas não desenvolvidas
-          if( undevelopedMoves.length ) hoverText += matchScreenTexts.getUndevelopedMoves( undevelopedMoves ) + '\n';
+        // Para caso haja jogadas concluídas
+        if( finishedMoves.length ) hoverText += matchScreenTexts.getFinishedMoves( finishedMoves );
 
-          // Para caso haja jogadas desenvolvidas, mas não concluídas
-          if( developedMoves.length ) hoverText += matchScreenTexts.getDevelopedMoves( developedMoves ) + '\n';
-
-          // Para caso haja jogadas concluídas
-          if( finishedMoves.length ) hoverText += matchScreenTexts.getFinishedMoves( finishedMoves );
-
-          // Retorna texto suspenso
-          return hoverText;
-        } )().trimEnd();
-      }
+        // Retorna texto suspenso
+        return hoverText;
+      } )().trimEnd();
     }
 
     /// Atualiza seção de dados dos baralhos do jogo
@@ -855,25 +816,14 @@ Object.defineProperties( MatchScreen, {
                 component.addListener( 'mouseover', m.app.showHoverText );
               }
 
-              // Evento para, na barra de informações, atualizar jogadas do jogador alvo
-
-              /// Itera por estágios da partida
+              // Itera por estágios da partida
               for( let stage of matchStages ) {
-                // Filtra estágios que não sejam períodos e turnos do preparo
-                if( ![ m.SetupTurn, m.FlowPeriod ].some( constructor => stage instanceof constructor ) ) continue;
-
-                // Evento para atualizar jogadas ao início do turno ou período alvo
-                m.events.flowChangeEnd.begin.add( stage, infoBar.updateMovesData, { context: infoBar } );
-
                 // Filtra estágios que não gerem jogadas
                 if( !stage.setMoves ) continue;
 
-                // Evento para atualizar jogadas ao fim do desenvolvimento de uma
-                m.events.moveChangeEnd.develop.add( stage, infoBar.updateMovesData, { context: infoBar } );
+                // Adiciona evento para, na barra de informações, atualizar jogadas do jogador alvo
+                m.events.moveChangeEnd.any.add( stage, infoBar.updateMovesData, { context: infoBar } );
               }
-
-              /// Via mudanças de atividade
-              m.events.flowChangeEnd.transit.add( matchFlow.round.getChild( 'combat-period' ), infoBar.controlMovesData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de dados do baralho
