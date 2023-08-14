@@ -141,16 +141,15 @@ defineProperties: {
 
   // Configura períodos da remobilização para que suportem o efeito da característica 'adaptiveTactics'
   Human.setupAdaptiveTactics = function ( eventData = {} ) {
-    // Identificadores
-    var { eventCategory, eventType, eventTarget: redeploymentPeriod } = eventData,
-        parities = redeploymentPeriod.children;
+    // Identificadores pré-validação
+    var { eventCategory, eventType, eventTarget: redeploymentPeriod } = eventData;
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( eventCategory == 'flow-change' );
-      [ 'begin', 'finish' ].includes( eventType );
-      m.oAssert( redeploymentPeriod instanceof m.RedeploymentPeriod );
-    }
+    if( m.app.isInDevelopment )
+      m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && redeploymentPeriod instanceof m.RedeploymentPeriod );
+
+    // Identificadores pós-validação
+    var parities = redeploymentPeriod.children;
 
     // Ao início e fim do período da remobilização alvo, zera contagem de jogadas de humanos acionadas em suas paridades
     parities.forEach( parity => parity.humanMovesCount = 0 );

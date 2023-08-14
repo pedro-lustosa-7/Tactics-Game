@@ -1744,7 +1744,7 @@ import * as m from '../../../../modules.js';
                   'When someone is devoted to an activity, they find in itself all the motivation necessary to keep doing it.',
                 effects:
                   'Target must be exhausted and have 1 or more moves, all of which must have been finished.\n\n' +
-                  'When target\'s will equals at least 10 minus the quantity of this spell\'s sustainings in its current use, they become reprepared, and this spell is disused.\n\n' +
+                  'When target\'s will equals at least 10 minus the number of this spell\'s sustainings in its current use, this spell is disused, and they become reprepared.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               };
             case 'unliveliness':
@@ -1783,8 +1783,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The majority, poorly capable of thinking for themselves, lead a life subservient to the ideas and desires of others. Let us thus put these people to good use by directing them to the right cause.',
                 effects:
-                  'Aborts target\'s actions, and occupies them during this spell\'s use.\n\n' +
-                  'When target\'s will equals at most 1 plus the quantity of this spell\'s sustainings in its current use, they become possessed, and this spell is disused.\n\n' +
+                  'Target must not be exhausted, and must have 1 or more moves.\n\n' +
+                  'Prevents target\'s actions, and occupies them. When target\'s will equals at most 1 plus the number of this spell\'s sustainings in its current use, this spell is disused, and they become possessed until the end of your third parity after this spell\'s disuse.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               };
             case 'astral-projection':

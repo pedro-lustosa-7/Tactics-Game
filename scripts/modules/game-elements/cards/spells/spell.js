@@ -461,6 +461,12 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( !this.isInUse );
 
+      // Quando aplicável, nulifica execução atual do efeito da magia
+      this.content.effects.currentExecution &&= null;
+
+      // Quando aplicável, limpa dados próprios da magia
+      this.clearCustomData?.();
+
       // Nulifica alvo da magia
       this.target = null;
 
@@ -490,12 +496,6 @@ defineProperties: {
         // Redefine custo de persistência
         this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
       }
-
-      // Quando aplicável, nulifica execução atual do efeito da magia
-      this.content.effects.currentExecution &&= null;
-
-      // Quando aplicável, limpa dados próprios da magia
-      this.clearCustomData?.();
     }
 
     // Atribuição de propriedades de 'maxAttachments'

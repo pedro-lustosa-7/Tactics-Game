@@ -243,6 +243,8 @@ import * as m from '../../../../modules.js';
         return 'The target must not be in use.';
       case 'target-must-be-exhausted':
         return 'The target must be exhausted.';
+      case 'target-must-not-be-exhausted':
+        return 'The target must not be exhausted.';
       case 'target-must-have-moves':
         return 'The target must have moves.';
       case 'target-must-have-finished-all-moves':

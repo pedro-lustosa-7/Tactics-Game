@@ -1742,8 +1742,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Alguém devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
                 effects:
-                  'Alvo deve estar esgotado e ter 1 ou mais jogadas, tendo sido todas concluídas.\n\n' +
-                  'Quando a vontade de alvo for igual a no mínimo 10 menos a quantidade de sustentações desta magia em seu uso atual, ele se torna repreparado, e esta magia é desusada.\n\n' +
+                  'Alvo deve estar esgotado e ter 1 ou mais jogadas, todas as quais devem ter sido concluídas.\n\n' +
+                  'Quando a vontade de alvo for igual a no mínimo 10 menos a quantidade de sustentações desta magia em seu uso atual, esta magia é desusada e ele se torna repreparado.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'unliveliness':
@@ -1782,8 +1782,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A maioria, pouco capaz de pensar por si mesma, leva uma vida subserviente a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
                 effects:
-                  'Aborta ações de alvo, e o ocupa durante o uso desta magia.\n\n' +
-                  'Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, ele se torna possuído, e esta magia é desusada.\n\n' +
+                  'Alvo não deve estar esgotado, e deve ter 1 ou mais jogadas.\n\n' +
+                  'Impede ações de alvo, e o ocupa. Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, esta magia é desusada e ele se torna possuído até o fim da terceira paridade tua após esse desuso.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'astral-projection':

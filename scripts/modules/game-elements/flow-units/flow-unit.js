@@ -96,7 +96,7 @@ defineProperties: {
       matchFlow[ this.flowType ] = this;
 
       // Se com estágios descendentes, ativa o primeiro
-      if( this.children.length ) this.children.active = this.children[0].begin();
+      if( this.children.length ) this.children.active = this.children[ 0 ].begin();
 
       // Para estágios outros que jogadas, sinaliza fim da mudança de fluxo
       if( !( this instanceof m.FlowMove ) ) m.events.flowChangeEnd.begin.emit( this );

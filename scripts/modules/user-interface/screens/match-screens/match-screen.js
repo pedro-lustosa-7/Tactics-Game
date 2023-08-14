@@ -735,8 +735,11 @@ Object.defineProperties( MatchScreen, {
             m.assets.audios.soundEffects[ this.children.find(child => child.name == 'flow-toggleable-menu')?.visible ? 'click-next' : 'click-previous' ].play(),
           this );
 
-          /// Para atualizar indicador do estágio atual
-          for( let stage of matchStages ) m.events.flowChangeEnd.begin.add( stage, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
+          /// Itera por estágios da partida
+          for( let stage of matchStages ) {
+            // Adiciona ao fim do início de paridades evento para atualizar indicador do estágio atual
+            if( stage instanceof m.FlowParity ) m.events.flowChangeEnd.begin.add( stage, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
+          }
         }
 
         /// De paridades
@@ -816,14 +819,9 @@ Object.defineProperties( MatchScreen, {
                 component.addListener( 'mouseover', m.app.showHoverText );
               }
 
-              // Itera por estágios da partida
-              for( let stage of matchStages ) {
-                // Filtra estágios que não gerem jogadas
-                if( !stage.setMoves ) continue;
-
-                // Adiciona evento para, na barra de informações, atualizar jogadas do jogador alvo
-                m.events.moveChangeEnd.any.add( stage, infoBar.updateMovesData, { context: infoBar } );
-              }
+              // Adiciona a palcos de fluxo evento para, na barra de informações, atualizar jogadas do jogador alvo
+              for( let stage of matchStages )
+                if( stage.setMoves ) m.events.moveChangeEnd.any.add( stage, infoBar.updateMovesData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de dados do baralho
