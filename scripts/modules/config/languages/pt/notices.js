@@ -354,7 +354,7 @@ import * as m from '../../../../modules.js';
       case 'demons-above-summoner-limit':
         return 'O convocante não deve exceder o limite de demônios seus atualmente ativos.';
       case 'angels-above-summoner-limit':
-        return 'O convocante não deve exceder o limite de anjos seus atualmente ativos.';
+        return 'O convocante já tem um anjo ativo.';
       case 'salamanders-above-summoner-limit':
         return 'O convocante não deve exceder o limite de salamandras suas atualmente ativas.';
       case 'leech-must-target-unleeched-target':
@@ -367,6 +367,10 @@ import * as m from '../../../../modules.js';
         return `Esse ataque apenas pode mirar ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `O alvo deve ser abarcado pelo alcance do ataque.`;
+      case 'being-cannot-be-direct-target-of-attacks':
+        return `Esse ente não pode ser um alvo direto de ataques.`;
+      case 'being-cannot-be-direct-target-of-spells':
+        return `Esse ente não pode ser um alvo direto de magias.`;
       case 'attack-rapture-too-high-health':
         return `Esse ente precisa estar com no máximo ${ config.maxHealth } ponto${ config.maxHealth == 1 ? '' : 's' } de vida para ser mirável por essa manobra.`;
       case 'attack-prevented-by-lack-of-points':
@@ -447,6 +451,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar sendo ocupado por ao menos 1 ente físico.';
       case 'target-must-not-be-with-air-cocoon':
         return 'O alvo não deve estar vinculado à magia "Casulo Eólico".';
+      case 'player-cannot-use-celestial-appeal':
+        return 'Esta magia não pode ser usada por ti, por já teres usado uma magia negativa.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

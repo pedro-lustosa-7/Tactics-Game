@@ -16,8 +16,8 @@ export const FlowRound = function ( config = {} ) {
 
   // Eventos
 
-  /// Para limpeza dos pontos de destino
-  m.events.flowChangeEnd.finish.add( this, eventData => m.GameMatch.current.players.clearFatePoints( eventData ) );
+  /// Para limpeza de dados diversos definidos ao longo da rodada
+  m.events.flowChangeEnd.finish.add( this, this.clearMiscData );
 
   /// Para determinar vencedor da rodada
   m.events.flowChangeEnd.finish.add( this, this.setWinner );
@@ -70,14 +70,19 @@ defineProperties: {
       // Não executa função caso partida não tenha sido encerrada com um desfecho previsto
       if( !m.GameMatch.current.stats.isFinished ) return;
 
-      // Identificadores
+      // Identificadores pré-validação
       var { eventCategory, eventType } = eventData,
-          match = m.GameMatch.current,
-          matchPlayers = match.players.get( 'all' ),
-          winResult = 0;
+          match = m.GameMatch.current;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( match instanceof m.GameMatch );
+      }
+
+      // Identificadores pós-validação
+      var matchPlayers = match.players.get( 'all' ),
+          winResult = 0;
 
       // Itera por jogadores
       for( let player of matchPlayers ) {
@@ -163,6 +168,32 @@ defineProperties: {
           action: () => m.GameScreen.change( new m.OpeningScreen() )
         } ).insert();
       }
+    }
+
+    /// Limpa dados diversos eventualmente definidos ao longo de uma rodada
+    round.clearMiscData = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType } = eventData,
+          match = m.GameMatch.current;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( match instanceof m.GameMatch );
+      }
+
+      // Zera pontos de destino dos jogadores
+      match.players.clearFatePoints( eventData );
+
+      // Para nulificação de paradas e da execução da progressão de ações
+      m.GameMatch.fateBreakExecution = m.ActionAttack.freeAttackExecution = m.Card.effectBreakExecution = m.GameAction.progressExecution = null;
+
+      // Limpa arranjos com ações a serem executadas ou progredidas
+      for( let key of [ 'executionQueue', 'progressQueue' ] )
+        while( m.GameAction[ key ].length ) m.GameAction[ key ].shift();
+
+      // Limpa arranjo de jogadores que não podem usar 'Apelo Celestial'
+      while( m.SpellCelestialAppeal.invalidPlayers.length ) m.SpellCelestialAppeal.invalidPlayers.shift();
     }
   }
 }

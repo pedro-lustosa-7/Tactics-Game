@@ -847,6 +847,10 @@ defineProperties: {
       // Validação da manobra, se aplicável
       if( maneuver.validateTarget && !maneuver.validateTarget( target ) ) return false;
 
+      // Validação do tipo de ente
+      if( [ m.Swarm, m.Angel ].some( constructor => target instanceof constructor ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'being-cannot-be-direct-target-of-attacks' ) );
+
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
     }
@@ -1035,6 +1039,9 @@ defineProperties: {
 
     // Não aciona ataque livre caso acionante e defensor sejam a mesma carta
     if( committer == defender ) return finishAttack();
+
+    // Não aciona ataque livre caso defensor seja um enxame ou um anjo
+    if( [ m.Swarm, m.Angel ].some( constructor => defender instanceof constructor ) ) return finishAttack();
 
     // Identificadores para validação de manobras
     let committerManeuvers = committer.content.stats.effectivity.maneuvers,

@@ -354,7 +354,7 @@ import * as m from '../../../../modules.js';
       case 'demons-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active demons.';
       case 'angels-above-summoner-limit':
-        return 'The summoner must not exceed the limit of their currently active angels.';
+        return 'The summoner already has an active angel.';
       case 'salamanders-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active salamanders.';
       case 'leech-must-target-unleeched-target':
@@ -367,6 +367,10 @@ import * as m from '../../../../modules.js';
         return `This attack can only target ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `The target must be within the attack's range.`;
+      case 'being-cannot-be-direct-target-of-attacks':
+        return `This being cannot be a direct target of attacks.`;
+      case 'being-cannot-be-direct-target-of-spells':
+        return `This being cannot be a direct target of spells.`;
       case 'attack-rapture-too-high-health':
         return `This being needs to have at most ${ config.maxHealth } health point${ config.maxHealth == 1 ? '' : 's' } to be targetable by this maneuver.`;
       case 'attack-prevented-by-lack-of-points':
@@ -447,6 +451,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be occupied by at least 1 physical being.';
       case 'target-must-not-be-with-air-cocoon':
         return 'The target must not be attached to the "Air Cocoon" spell.';
+      case 'player-cannot-use-celestial-appeal':
+        return 'This spell cannot be used by you, as you have already used a negative spell.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

@@ -56,17 +56,21 @@ export const Spell = function ( config = {} ) {
 
   // Eventos
 
-  /// Para atualizar atividade de vinculados da magia segundo seu desuso
-  m.events.cardUseEnd.useOut.add( this, this.updateCardAttachments );
-
   /// Caso magia tenha um efeito a ser provocado com seu uso, adiciona evento para o provocar
   if( effects.useEffect ) m.events.cardUseEnd.useIn.add( this, effects.useEffect, { context: effects } );
 
   /// Caso magia tenha operações pós-uso a serem feitas, adiciona evento para as realizar
   if( this.finishUse ) m.events.cardUseEnd.useIn.add( this, this.finishUse );
 
+  /// Para cartas cuja polaridade seja negativa, adiciona evento para ao fim de seu uso findar 'Apelo Celestial' e eventuais anjos ativos de seu jogador
+  if( typeset.polarity == 'negative' )
+    m.events.cardUseEnd.useIn.add( this, m.SpellCelestialAppeal.endCardsByNegativeSpell, { context: m.SpellCelestialAppeal } );
+
   /// Caso magia tenha um efeito a ser provocado com sua sustentação, adiciona evento para o provocar
   if( effects.sustainEffect ) m.events.cardUseEnd.sustain.add( this, effects.sustainEffect, { context: effects } );
+
+  /// Para atualizar atividade de vinculados da magia segundo seu desuso
+  m.events.cardUseEnd.useOut.add( this, this.updateCardAttachments );
 
   /// Para controlar atividade de magias que entrarem em desuso
   m.events.cardUseEnd.useOut.add( this, this.adjustDisuseActivity );
@@ -86,6 +90,9 @@ defineProperties: {
 
     /// Indica alvo direto da magia
     spell.target = null;
+
+    /// Indica jogador que provocou magia
+    spell.triggeringPlayer = null;
 
     /// Indica magia que se opõe a atual
     spell.oppositeSpell = null;
@@ -206,6 +213,9 @@ defineProperties: {
 
       // Identifica que magia está sendo usada
       this.isInUse = true;
+
+      // Captura jogador que provocou magia
+      this.triggeringPlayer = this.getRelationships().controller;
 
       // Para caso haja mana atribuído para a magia
       if( action.manaToAssign ) {
@@ -467,8 +477,8 @@ defineProperties: {
       // Quando aplicável, limpa dados próprios da magia
       this.clearCustomData?.();
 
-      // Nulifica alvo da magia
-      this.target = null;
+      // Nulifica alvo da magia, e jogador que a provocou
+      for( let key of [ 'target', 'triggeringPlayer' ] ) this[ key ] = null;
 
       // Limpa arranjo de alvos adicionais da magia
       while( this.extraTargets.length ) this.extraTargets.shift();
@@ -591,30 +601,34 @@ defineProperties: {
     var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
         spellRange = spell.content.stats.current.range;
 
-    // Invalida magia caso seu alvo não seja de um tipo válido
+    // Invalida alvo caso ele não seja de um tipo válido para qualquer magia
+    if( [ m.Swarm, m.Angel ].some( constructor => target instanceof constructor ) )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'being-cannot-be-direct-target-of-spells' ) );
+
+    // Invalida alvo caso ele não seja de um tipo válido para a magia alvo
     if( !( target instanceof spellAttachability ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText(
          'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( spellAttachability.name, { plural: true } ).toLowerCase() }
       ) );
 
-    // Validação do alcance
+    // Invalida alvo caso ele não seja abarcado pelo alcance da magia
     if( !m.GameAction.validateRange( committer.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-invalid-range' ) );
 
     // Para magias vinculáveis
     if( spell.isToAttach && !Object.values( target.attachments ?? {} ).flat().some( attachment => attachment == spell ) ) {
-      // Invalida magia caso seu alvo não possa ser vinculado a magias
+      // Invalida alvo caso ele não possa ser vinculado a magias
       if( !target.maxAttachments?.spell )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-target-must-be-an-attacher' ) );
 
-      // Encerra função caso alvo tenha atingido seu limite de magias vinculadas
+      // Invalida alvo caso ele tenha atingido seu limite de magias vinculadas
       if( Object.values( target.attachments ).flat().filter( attachment => attachment instanceof Spell ).length >= target.maxAttachments.spell )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-over-max-attachments' ) );
     }
 
     // Para caso etapa atual seja a da alocação
     if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
-      // Validação do jogador
+      // Invalida alvo caso ele não pertença ao jogador da magia
       if( committer.deck.owner != ( target.summoner?.deck.owner ?? target.deck?.owner ?? target.owner ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-component' ) );
     }
@@ -625,7 +639,7 @@ defineProperties: {
     // Validação do alvo da magia segundo seu efeito, se aplicável
     if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target, action ) ) return false;
 
-    // Indica que alvo da magia foi validado com sucesso
+    // Indica que alvo da magia é válido
     return true;
   }
 
@@ -672,7 +686,7 @@ defineProperties: {
     if( totalMana < adjustedManaToAssign + modifierManaToAssign )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana' ) );
 
-    // Indica que custo de mana foi validado com sucesso
+    // Indica que custo de mana é válido
     return true;
   }
 }

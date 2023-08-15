@@ -535,7 +535,7 @@ import * as m from '../../../../modules.js';
                   'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.',
                 effects:
                   'Não pode ser o alvo direto de ataques e magias.\n\n' +
-                  'É removido tão logo uses uma magia negativa.'
+                  'É findado tão logo uses uma magia negativa.'
               };
           }
         } )() );
@@ -1838,15 +1838,15 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.',
                 effects:
-                  'Dono deve ter polaridade positiva em Voth.\n\n' +
+                  'Dono deve ter polaridade positiva em Voth, e tu não deves ter usado uma magia negativa.\n\n' +
                   'Em remobilizações, teus canalizadores com ao menos 3 níveis positivos em Voth e sem nenhum anjo ativo ganham a opção "anjo" na ação "convocar".\n\n' +
-                  'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.'
+                  'Esta magia é desusada após usares uma magia negativa.'
               };
             case 'abyssal-evocation':
               return {
                 title: 'Evocação Abissal',
                 epigraph:
-                  'Após conjurados via rituais sombrios, demônios costumam servir a seu conjurador de bom grado, pois sabem que essa subordinação se mantém no pós-vida, mas com eles tendo então poder para a inverter.',
+                  'Após conjurados via rituais sombrios, demônios costumam servir a seu conjurador de bom grado, pois sabem que essa subordinação se manterá no pós-vida, mas com eles tendo então poder para a inverter.',
                 effects:
                   'Dono deve ter polaridade negativa em Voth.\n\n' +
                   'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'

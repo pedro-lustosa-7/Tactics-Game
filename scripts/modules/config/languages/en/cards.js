@@ -535,7 +535,7 @@ import * as m from '../../../../modules.js';
                   'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, they are inscrutable.',
                 effects:
                   'Cannot be the direct target of attacks and spells.\n\n' +
-                  'Is removed once you use a negative spell.'
+                  'Is ended as soon as you use a negative spell.'
               };
           }
         } )() );
@@ -1839,15 +1839,15 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Many pray for celestial help, but the answer comes only to those whose cause is pure, and whose magical power is remarkable.',
                 effects:
-                  'Owner must have positive polarity in Voth.\n\n' +
+                  'Owner must have positive polarity in Voth, and you must not have used a negative spell.\n\n' +
                   'In redeployments, your channelers with at least 3 positive levels in Voth and no active angel gain the "angel" option in the "summon" action.\n\n' +
-                  'This spell, whether in use or not, is ended once you use a negative spell.'
+                  'This spell is disused after you use a negative spell.'
               };
             case 'abyssal-evocation':
               return {
                 title: 'Abyssal Evocation',
                 epigraph:
-                  'After being summoned via dark rituals, demons tend to serve their summoner willingly, for they know that this subordination continues in the afterlife, but with them having the power to reverse it.',
+                  'After being summoned via dark rituals, demons tend to serve their summoner willingly, for they know that this subordination will continue in the afterlife, but with them having power to reverse it.',
                 effects:
                   'Owner must have negative polarity in Voth.\n\n' +
                   'In redeployments, your channelers with at least 2 negative levels in Voth gain the "demon" option in the "summon" action. This option is disabled for one while they have 1 active demon per 2 levels in Voth.'

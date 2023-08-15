@@ -69,12 +69,9 @@ defineProperties: {
     /// Determina alvos habilitados para a convocação
     action.getEnabledSummons = function () {
       // Identificadores
-      var enabledSummons = {},
-          { committer } = this,
-          committerPaths = committer.content.stats.combativeness?.channeling?.paths,
-          [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
-          fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
-          isUsingAnvil = committer.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls ),
+      var { committer } = this,
+          committerOwner = committer.getRelationships().owner,
+          enabledSummons = {},
           formerIsQuiet = m.app.isQuiet;
 
       // Força para ativada configuração 'isQuiet'
@@ -82,15 +79,22 @@ defineProperties: {
 
       // Validação de convocações
       validateSummons: {
+        // Captura informações relativas à validação de 'Bigorna da Animação'
+        let fieldGrid = m.GameMatch.current.environments.field.grids[ committerOwner.parity ],
+            isUsingAnvil = committer.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
+
         // Habilita golens caso relíquia 'Bigorna da Animação' esteja em uso e haja ao menos 1 tropa na grade de acionante
         if( isUsingAnvil && fieldGrid.cards.some( card => card instanceof m.Humanoid && card != committer ) )
           enabledSummons.golem = m.Golem;
 
-        // Encerra validação caso acionante não seja um vothe
-        if( !committerPaths?.voth.skill ) break validateSummons;
-
         // Encerra validação caso todas as cartas da grade alvo do campo estejam ocupadas
         if( fieldGrid.slots.every( slot => slot.card ) ) break validateSummons;
+
+        // Captura sendas de acionante
+        let committerPaths = committer.content.stats.combativeness?.channeling?.paths;
+
+        // Encerra validação caso acionante não seja um vothe
+        if( !committerPaths?.voth.skill ) break validateSummons;
 
         // Habilita espíritos caso acionante tenha menos de 3
         if( !committer.summons.spirit || committer.summons.spirit.length < 3 )
@@ -100,20 +104,25 @@ defineProperties: {
         if( ( !committer.summons.tulpa || committer.summons.tulpa.length < 3 ) && committer.content.stats.combativeness.channeling.mana.current.metoth >= 2 )
           enabledSummons.tulpa = m.Tulpa;
 
-        // Habilita anjos caso magia 'Apelo Celestial' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
+        // Captura magias cujos efeitos estejam ativos e que tenham sido usadas pelo jogador do acionante
+        let playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells ).filter(
+              spell => spell.isInUse && spell.content.effects.isEnabled && spell.triggeringPlayer == committerOwner
+            );
+
+        // Habilita anjos caso magia 'Apelo Celestial' esteja presente e acionante atenda seus requisitos
+        if( playerSpells.some( card => card instanceof m.SpellCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
           enabledSummons.angel = m.Angel;
 
-        // Habilita demônios caso magia 'Evocação Abissal' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
+        // Habilita demônios caso magia 'Evocação Abissal' esteja presente e acionante atenda seus requisitos
+        if( playerSpells.some( card => card instanceof m.SpellAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
           enabledSummons.demon = m.Demon;
 
-        // Habilita salamandras douradas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
+        // Habilita salamandras douradas caso magia 'Animação Pirótica' esteja presente e acionante atenda seus requisitos
+        if( playerSpells.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
           enabledSummons.goldenSalamander = m.GoldenSalamander;
 
-        // Habilita salamandras aniladas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
+        // Habilita salamandras aniladas caso magia 'Animação Pirótica' esteja presente e acionante atenda seus requisitos
+        if( playerSpells.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
           enabledSummons.indigoSalamander = m.IndigoSalamander;
       }
 

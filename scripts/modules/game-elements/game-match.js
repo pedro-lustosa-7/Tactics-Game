@@ -197,12 +197,8 @@ defineProperties: {
       // Remove eventos 'keydown'
       for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
 
-      // Nulifica propriedades pertinentes
-      GameMatch.current = GameMatch.fateBreakExecution = m.GamePlayer.current = m.GameAction.progressExecution = m.ActionAttack.freeAttackExecution = null;
-
-      // Limpa arranjos com ações a serem executadas ou progredidas
-      for( let key of [ 'executionQueue', 'progressQueue' ] )
-        while( m.GameAction[ key ].length ) m.GameAction[ key ].shift();
+      // Nulifica partida, e seu jogador atual
+      GameMatch.current = m.GamePlayer.current = null;
 
       // Retorna partida
       return this;
@@ -370,19 +366,17 @@ defineProperties: {
     /// Limpa pontos de destino
     players.clearFatePoints = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType, eventTarget } = eventData;
+      var { eventCategory, eventType, eventTarget: stage } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert(
-          eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowRound, m.BattleTurn ].some( constructor => eventTarget instanceof constructor )
-        );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( [ m.FlowRound, m.BattleTurn ].some( constructor => stage instanceof constructor ) );
+      }
 
       // Zera pontos de destino de jogadores
       for( let parity of [ 'odd', 'even' ] )
-        this[ parity ].fatePoints.decrease(
-          eventTarget instanceof m.FlowRound ? this[ parity ].fatePoints.max : this[ parity ].fatePoints.current.intransitive
-        );
+        this[ parity ].fatePoints.decrease( stage instanceof m.FlowRound ? this[ parity ].fatePoints.max : this[ parity ].fatePoints.current.intransitive );
     }
 
     // Atribuição de propriedades de 'decks'

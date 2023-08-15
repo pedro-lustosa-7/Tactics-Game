@@ -141,6 +141,9 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
 
+      // Caso efeito da magia esteja inativo, indica que ela não deve ser sustentada
+      if( !this.isEnabled ) return spell.isToStopSustain = true;
+
       // Gera e registra dano de choque da magia
       this.shockDamage = new m.DamageShock( { singlePoints: 1, source: spell } );
 
@@ -182,6 +185,9 @@ defineProperties: {
 
     /// Conclui efeito relativo à magia
     effects.finish = function ( eventData = {} ) {
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
+
       // Identificadores pré-validação
       var { eventCategory, eventType, eventTarget: action, actionTarget } = eventData;
 

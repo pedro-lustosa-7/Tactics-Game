@@ -97,31 +97,30 @@ defineProperties: {
 
     /// Valida convocante
     effects.validateSummoner = function ( summoner ) {
-      // Identificadores
-      var summonerPaths = summoner?.content?.stats?.combativeness?.channeling?.paths;
-
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( spell.isInUse );
         m.oAssert( summoner instanceof m.Being );
-        m.oAssert( summonerPaths );
         m.oAssert( summoner.deck == spell.deck );
         m.oAssert( summoner.activity == 'active' );
+        m.oAssert( summoner.content.stats.combativeness.channeling );
       }
 
-      // Invalida convocante caso não se esteja no período da remobilização
-      if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'flow-must-be-redeployment' ) );
+      // Identificadores
+      var summonerPaths = summoner.content.stats.combativeness.channeling.paths;
 
-      // Invalida convocante caso tenha um nível em Voth menor que 2
-      if( summonerPaths.voth.skill < 2 )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'voth-greater-min-level-summoner', { level: 2 } ) );
+      // Invalida convocante caso não se esteja no período da remobilização
+      if( !( m.GameMatch.current.flow.period instanceof m.RedeploymentPeriod ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'flow-must-be-redeployment' ) );
 
       // Invalida convocante caso não tenha polaridade negativa em Voth
       if( summonerPaths.voth.polarity != 'negative' )
         return m.noticeBar.show( m.languages.notices.getInvalidationText(
           'spell-wrong-voth-polarity-summoner', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
         ) );
+
+      // Invalida convocante caso tenha um nível em Voth menor que 2
+      if( summonerPaths.voth.skill < 2 )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'voth-greater-min-level-summoner', { level: 2 } ) );
 
       // Invalida convocante caso já tenha 1 demônio ativo por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.demon?.length ?? 0 ) * 2 )
@@ -130,6 +129,12 @@ defineProperties: {
       // Indica que convocante é válido
       return true;
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade
