@@ -125,7 +125,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ],
           formerIsQuiet = m.app.isQuiet;
@@ -158,8 +158,8 @@ defineProperties: {
         // Adiciona o acionante ao arranjo de vinculantes válidos
         this.validAttachers.push( this.committer );
 
-        // Prossegue com execução da ação
-        return this.currentExecution.next( target );
+        // Indica que alvo é válido
+        return true;
       }
 
       // Força para ativada configuração 'isQuiet'
@@ -177,8 +177,8 @@ defineProperties: {
       if( !this.validAttachers.length )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-attachers' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

@@ -72,8 +72,7 @@ defineProperties: {
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer, target } = this,
-          committerOwner = committer.getRelationships().owner;
+      var { committer, target } = this;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -82,11 +81,11 @@ defineProperties: {
         m.oAssert( committer.slot instanceof m.EngagementZone );
       }
 
-      // Invalida ação caso zona de engajamento de acionante não seja mais controlada por seu jogador
-      if( committer.slot.getController() != committerOwner ) return false;
-
       // Invalida ação caso seu alvo já esteja ocupado
       if( target.card ) return false;
+
+      // Invalida ação caso zona de engajamento de acionante não seja mais controlada por seu jogador
+      if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
       // Indica que ação foi revalidada com sucesso
       return true;

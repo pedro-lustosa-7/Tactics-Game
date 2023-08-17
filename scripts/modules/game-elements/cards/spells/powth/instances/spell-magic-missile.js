@@ -132,7 +132,7 @@ defineProperties: {
         // Nulifica execução atual do efeito da magia
         effects.currentExecution = null;
 
-        // Continua execução da ação
+        // Prossegue com execução da ação
         yield setTimeout( () => action.currentExecution.next() );
 
         // Funções

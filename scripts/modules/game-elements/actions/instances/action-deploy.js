@@ -66,7 +66,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var committerOwner = this.committer.getRelationships().owner;
 
@@ -104,8 +104,8 @@ defineProperties: {
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
       }
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

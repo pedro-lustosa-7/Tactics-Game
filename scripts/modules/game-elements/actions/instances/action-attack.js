@@ -822,7 +822,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var { committer, attack: { maneuver, maneuver: { targetType } } } = this;
 
@@ -851,15 +851,19 @@ defineProperties: {
       if( [ m.Swarm, m.Angel ].some( constructor => target instanceof constructor ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'being-cannot-be-direct-target-of-attacks' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Validação do amparo
+      if( committer instanceof m.AstralBeing && target.conditions.some( condition => condition instanceof m.ConditionGuarded ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
+
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
       var { committer, attack: { maneuver } } = this,
-          committerOwner = committer.getRelationships().owner;
+          formerIsQuiet = m.app.isQuiet;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -868,10 +872,19 @@ defineProperties: {
       }
 
       // Se escopo do ataque não for próximo, invalida ação caso acionante não esteja em uma casa controlada por seu jogador
-      if( !maneuver.range.startsWith( 'M' ) && committer.slot.getController() != committerOwner ) return false;
+      if( !maneuver.range.startsWith( 'M' ) && committer.slot.getController() != committer.getRelationships().owner ) return false;
 
-      // Indica que ação foi revalidada com sucesso
-      return true;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
+
+      // Captura resultado da validação do alvo da ação
+      let validationResult = this.validateTarget();
+
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
+      // Retorna resultado da validação
+      return Boolean( validationResult );
     }
 
     /// Limpa dados relativos à ação
@@ -1042,6 +1055,9 @@ defineProperties: {
 
     // Não aciona ataque livre caso defensor seja um enxame ou um anjo
     if( [ m.Swarm, m.Angel ].some( constructor => defender instanceof constructor ) ) return finishAttack();
+
+    // Não aciona ataque livre caso acionante seja um ente astral e defensor esteja amparado
+    if( committer instanceof m.AstralBeing && defender?.conditions.some( condition => condition instanceof m.ConditionGuarded ) ) return finishAttack();
 
     // Identificadores para validação de manobras
     let committerManeuvers = committer.content.stats.effectivity.maneuvers,

@@ -462,7 +462,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Um enxame de abelhas não pode ser disperso através de armas convencionais, e ataca seu alvo incessantemente.',
                 effects:
-                  'Sempre está levitada, e não pode ser o alvo direto de ataques e magias.\n\n' +
+                  'Sempre está levitada, e não pode ser um alvo direto.\n\n' +
                   'Seu ataque: dura 5 segmentos, em que são infligidos 2 pontos por segmento; enquanto em andamento, ocupa seu alvo; assim que infligir a seu alvo 5 pontos de dano, atordoa-o até sua conclusão; ao ser concluído, remove esta criatura.'
               };
             case 'golem':
@@ -534,7 +534,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.',
                 effects:
-                  'Não pode ser o alvo direto de ataques e magias.\n\n' +
+                  'Não pode ser um alvo direto.\n\n' +
                   'É findado tão logo uses uma magia negativa.'
               };
           }

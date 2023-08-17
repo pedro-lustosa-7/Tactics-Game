@@ -139,7 +139,7 @@ defineProperties: {
     }
 
     /// Valida equipamento da ação
-    action.validateItem = function ( target ) {
+    action.validateItem = function ( target = this.target ) {
       // Identificadores
       var [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ];
 
@@ -167,8 +167,8 @@ defineProperties: {
       if( !this.committer.getAllCardAttachments( 'external' ).includes( target ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-owned-by-committer' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Valida dono da ação, e seus vinculantes, se aplicável
@@ -209,8 +209,8 @@ defineProperties: {
         // Adiciona o novo dono ao arranjo de vinculantes válidos
         this.validAttachers.push( target );
 
-        // Prossegue com execução da ação
-        return this.currentExecution.next( target );
+        // Indica que alvo é válido
+        return true;
       }
 
       // Força para ativada configuração 'isQuiet'
@@ -228,8 +228,8 @@ defineProperties: {
       if( !this.validAttachers.length )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-attachers' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

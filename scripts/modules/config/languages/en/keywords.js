@@ -817,6 +817,8 @@ import * as m from '../../../../modules.js';
           return 'Stunned';
         case 'levitated':
           return 'Levitated';
+        case 'guarded':
+          return 'Guarded';
         case 'possessed':
           return 'Possessed';
         case 'projected':

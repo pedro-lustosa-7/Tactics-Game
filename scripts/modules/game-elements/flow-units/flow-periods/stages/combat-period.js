@@ -178,7 +178,7 @@ defineProperties: {
         /// De mudança de atividade
         for( let action of [
           m.ActionAttack, m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionHandle, m.ActionChannel, m.ActionExpel, m.ActionLeech, m.ActionPossess,
-          m.ActionDeploy, m.ActionRetreat
+          m.ActionBanish, m.ActionGuard, m.ActionDeploy, m.ActionRetreat
         ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
@@ -368,6 +368,34 @@ defineProperties: {
 
           /// De mudança de atividade
           m.events.cardActivityEnd.any.add( being, m.ActionPossess.controlAvailability, { context: m.ActionPossess } );
+        }
+
+        // Controle de 'banir'
+        banishControl: {
+          // Caso ente alvo não seja um anjo, encerra bloco
+          if( !( being instanceof m.Angel ) ) break banishControl;
+
+          // Executa controle de 'Banir'
+          m.ActionBanish.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Banir'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionBanish.controlAvailability, { context: m.ActionBanish } );
+        }
+
+        // Controle de 'amparar'
+        guardControl: {
+          // Caso ente alvo não seja um anjo, encerra bloco
+          if( !( being instanceof m.Angel ) ) break guardControl;
+
+          // Executa controle de 'Amparar'
+          m.ActionGuard.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Amparar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionGuard.controlAvailability, { context: m.ActionGuard } );
         }
 
         // Controle de 'mobilizar'

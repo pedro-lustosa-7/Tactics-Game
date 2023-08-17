@@ -313,15 +313,12 @@ defineProperties: {
 
     /// Valida alvos da ação
     action.validateTarget = function ( target ) {
-      // Delega validação em função do alvo a ser definido, e captura resultado da validação
-      var validationResult = !this.target ? this.validateSpell( target ) : this.validateSpellTarget( target );
-
-      // Se alvo foi validado com sucesso, prossegue com execução da ação
-      return validationResult ? this.currentExecution.next( target ) : false;
+      // Delega validação em função do alvo a ser definido
+      return !this.target ? this.validateSpell( target ) : m.Spell.validateTarget( this, target );
     }
 
     /// Valida magia da ação
-    action.validateSpell = function ( target ) {
+    action.validateSpell = function ( target = this.target ) {
       // Identificadores
       var [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ],
           channelerPaths = this.committer.content.stats.combativeness.channeling.paths;
@@ -357,11 +354,8 @@ defineProperties: {
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'allocation-step-spell-targets' ) );
       }
 
-      // Para magias com custo de mana para canalização
-      if( target.content.stats.current.manaCost.toChannel.min ) {
-        // Validação do custo de mana para canalização
-        if( !m.Spell.validateManaCost( this, target ) ) return false;
-      }
+      // Para magias com custo de mana para canalização, validação do custo de mana
+      if( target.content.stats.current.manaCost.toChannel.min && !m.Spell.validateManaCost( this, target ) ) return false;
 
       // Para magias com custo de fluxo para canalização
       if( target.content.stats.current.flowCost.toChannel ) {
@@ -372,8 +366,8 @@ defineProperties: {
         if( spellFlowCost.toChannel > spellFlowCost.maxChanneling )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-over-max-channeling-flow-cost' ) );
 
-        // Validação padrão do custo de fluxo de ações
-        if( !m.GameAction.validateFlowCost( this.committer, spellFlowCost.toChannel ) ) return false;
+        // Para ações ainda não acionadas, validação padrão do custo de fluxo de ações
+        if( !this.isCommitted && !m.GameAction.validateFlowCost( this.committer, spellFlowCost.toChannel ) ) return false;
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável
@@ -383,18 +377,11 @@ defineProperties: {
       return true;
     }
 
-    /// Valida alvo da magia
-    action.validateSpellTarget = function ( target ) {
-      // Indica se alvo é válido ou não tendo como referência resultado da função de validação do alvo
-      return m.Spell.validateTarget( this, target ) ? true : false;
-    }
-
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
       var { committer, target: targetSpell } = this,
           spellTargets = [ targetSpell.target, ...targetSpell.extraTargets ].filter( target => target ),
-          committerOwner = committer.getRelationships().owner,
           formerIsQuiet = m.app.isQuiet;
 
       // Validação
@@ -406,32 +393,20 @@ defineProperties: {
       // Invalida ação caso magia alvo não esteja ativa
       if( targetSpell.activity != 'active' ) return false;
 
-      // Invalida ação caso magia alvo já esteja em uso
-      if( targetSpell.isInUse ) return false;
-
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
-      if( committer.slot.getController() != committerOwner ) return false;
+      if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
-      // Para magias com mana a ser gasto
-      if( this.manaToAssign ) {
-        // Força para ativada configuração 'isQuiet'
-        m.app.isQuiet = true;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
-        // Captura resultado da validação do custo de mana
-        let validationResult = m.Spell.validateManaCost( this );
+      // Captura resultado da validação da magia
+      let validationResult = this.validateSpell();
 
-        // Restaura configuração 'isQuiet' para seu valor original
-        m.app.isQuiet = formerIsQuiet;
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
 
-        // Invalida ação caso acionante não possa pagar custo de mana atribuído para a canalização da magia
-        if( !validationResult ) return false;
-      }
-
-      // Invalida ação caso custo de fluxo gasto esteja acima do máximo para canalização
-      if( committer.actions.spentFlowCost > targetSpell.content.stats.current.flowCost.maxChanneling ) return false;
-
-      // Invalida ação caso acionante não atenda mais requisitos definidos pela magia para sua canalização
-      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer, this ) ) return false;
+      // Invalida ação caso magia tenha sido invalidada
+      if( !validationResult ) return false;
 
       // Itera por eventuais alvos da magia
       for( let target of spellTargets ) {

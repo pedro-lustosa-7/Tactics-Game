@@ -72,7 +72,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var committerOwner = this.committer.getRelationships().owner;
 
@@ -92,8 +92,8 @@ defineProperties: {
       if( !this.validSlots.includes( target ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'invalid-target' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

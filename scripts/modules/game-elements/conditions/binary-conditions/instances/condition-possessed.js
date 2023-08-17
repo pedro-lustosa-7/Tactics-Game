@@ -47,6 +47,24 @@ defineProperties: {
     /// Jogador que controla alvo da condição
     condition.controller = null;
 
+    /// Inicia efeitos da condição
+    condition.begin = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, conditionTarget: target } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'condition-change' && eventType == 'apply' && target instanceof this.targetType );
+        m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
+      }
+
+      // Atualiza eventual texto suspenso do alvo da condição
+      m.Being.updateReadinessText( { currentTarget: target } );
+
+      // Retorna condição
+      return this;
+    }
+
     /// Encerra efeitos da condição
     condition.finish = function ( eventData = {} ) {
       // Identificadores
@@ -57,6 +75,9 @@ defineProperties: {
 
       // Impede ações em andamento do alvo da condição
       m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
+
+      // Atualiza eventual texto suspenso do alvo da condição
+      m.Being.updateReadinessText( { currentTarget: target } );
 
       // Retorna condição
       return this;

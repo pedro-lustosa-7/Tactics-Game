@@ -80,7 +80,6 @@ defineProperties: {
       // Identificadores
       var { committer, target: targetSpell } = this,
           { target: spellTarget } = targetSpell,
-          committerOwner = committer.getRelationships().owner,
           formerIsQuiet = m.app.isQuiet;
 
       // Validação
@@ -99,7 +98,7 @@ defineProperties: {
       if( !targetSpell.content.effects.isEnabled ) return false;
 
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
-      if( committer.slot.getController() != committerOwner ) return false;
+      if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
       // Para magias com mana a ser gasto
       if( this.manaToAssign ) {

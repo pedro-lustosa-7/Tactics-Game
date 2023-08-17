@@ -164,7 +164,7 @@ defineProperties: {
       // Define o custo máximo de canalização da magia como igual a três vezes o custo mínimo, ou seu maior múltiplo que seja menor que o custo máximo de uso
       for( let i = minMana; i <= minMana * 3 && i <= manaCost.maxUsage; i += minMana ) manaCost.toChannel.max = i;
 
-      // Continua execução da ação
+      // Prossegue com execução da ação
       return action.currentExecution.next();
     }
 

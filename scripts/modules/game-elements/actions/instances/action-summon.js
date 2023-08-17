@@ -169,15 +169,24 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Se ainda inexistente, define alvo da ação
-      this.target ??= yield this.selectTarget( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
+      // Define alvo da ação
+      setTarget: {
+        // Não executa bloco caso ação já tenha um alvo
+        if( this.target ) break setTarget;
+
+        // Interrompe execução da função para seleção de seu alvo
+        this.target = yield this.selectTarget( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-card-slot-for-token' );
+
+        // Caso alvo escolhido seja uma carta, reajusta-o para a sua casa
+        if( this.target instanceof m.Card ) this.target = this.target.slot;
+      }
 
       // Aciona ação
       return this.commit();
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var { token } = this,
           [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ];
@@ -211,9 +220,6 @@ defineProperties: {
         // Validação de comandante
         if( target.content.stats?.command )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
-
-        // Reajusta alvo para a sua casa
-        target = target.slot;
       }
       // Validação para outras fichas a serem convocadas
       else {
@@ -234,8 +240,8 @@ defineProperties: {
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-field-grid' ) );
       }
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

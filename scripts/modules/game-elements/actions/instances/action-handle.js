@@ -47,20 +47,49 @@ defineProperties: {
     /// Estágios em que ação pode ser acionada
     action.targetStages = [ m.AllocationStep, m.CombatPeriod, m.RedeploymentPeriod ];
 
+    /// Arranjo de equipamentos válidos
+    action.validItems = [];
+
     /// Executa operação da ação
     action.execute = function * () {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Se ainda inexistente, define alvo da ação
-      this.target ??= yield this.selectTarget( 'choose-target-item-or-committer' );
+      // Define alvo da ação
+      setTarget: {
+        // Não executa bloco caso ação já tenha um alvo
+        if( this.target ) break setTarget;
+
+        // Define arranjo de alvos válidos para a ação
+        yield this.selectTarget( 'choose-target-item-or-committer' );
+
+        // Para caso apenas um alvo tenha sido encontrado
+        if( this.validItems.length == 1 ) {
+          // Define equipamento encontrado como o alvo da ação
+          this.target = this.validItems[ 0 ];
+
+          // Encerra bloco
+          break setTarget;
+        }
+
+        // Inseri modal de seleção do equipamento alvo da ação, e aguarda sua seleção
+        this.target = yield new m.SelectModal( {
+          text: m.languages.notices.getModalText( 'select-embedded-item' ),
+          inputsArray: this.validItems.map( function ( item ) {
+            return {
+              text: item.content.designation.title,
+              action: () => action.currentExecution.next( item )
+            };
+          } )
+        } ).insert();
+      }
 
       // Aciona ação
       return this.commit();
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var [ committerOwner, targetOwner ] = [ this.committer.getRelationships().owner, target.getRelationships?.().owner ];
 
@@ -94,33 +123,24 @@ defineProperties: {
         if( !target.isInUse && !target.attacher.isInUse )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-attacher-must-be-in-use' ) );
 
-        // Prossegue com execução da ação
-        return this.currentExecution.next( target );
+        // Adiciona o equipamento ao arranjo de equipamentos válidos
+        this.validItems.push( target );
+
+        // Indica que alvo é válido
+        return true;
       }
 
       // Captura equipamentos embutidos dinâmicos do acionante
-      let validItems =
-        this.committer.getAllCardAttachments( 'embedded' ).filter( attachment =>
-          attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
-        );
+      this.validItems = this.committer.getAllCardAttachments( 'embedded' ).filter( attachment =>
+        attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
+      );
 
       // Validação de equipamentos válidos para a ação
-      if( !validItems.length )
+      if( !this.validItems.length )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-valid-embedded-item' ) );
 
-      // Caso haja apenas 1 equipamento válido, escolhe-o para prosseguir execução da ação
-      if( validItems.length == 1 ) return this.currentExecution.next( validItems[ 0 ] );
-
-      // Inseri modal de seleção do equipamento para a ação
-      return new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-embedded-item' ),
-        inputsArray: validItems.map( function ( item ) {
-          return {
-            text: item.content.designation.title,
-            action: () => action.currentExecution.next( item )
-          };
-        } )
-      } ).insert();
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão
@@ -130,6 +150,12 @@ defineProperties: {
 
       // Alterna uso do alvo
       target.isInUse ? target.disuse() : target.use();
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Limpa arranjo de equipamentos válidos
+      while( this.validItems.length ) this.validItems.shift();
     }
 
     // Atribuição de propriedades de 'commitment'

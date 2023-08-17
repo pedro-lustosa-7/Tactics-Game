@@ -255,16 +255,24 @@ import * as m from '../../../../modules.js';
         return 'O uso do alvo deve ser dinâmico.';
       case 'target-must-not-be-commander':
         return 'O alvo não deve ser um comandante.';
+      case 'target-must-be-being':
+        return 'O alvo deve ser um ente.';
       case 'target-must-be-biotic-being':
         return 'O alvo deve ser um ente biótico.';
       case 'target-must-be-humanoid':
         return 'O alvo deve ser um humanoide.';
+      case 'target-must-be-demon-or-spell':
+        return 'O alvo deve ser um demônio ou uma magia.';
       case 'target-must-have-less-will-than-committer':
         return 'A vontade do acionante deve ser maior que a do alvo.';
       case 'target-must-have-less-stamina-than-committer-energy':
         return 'A energia do acionante deve ser maior que o dobro do vigor do alvo.';
       case 'target-must-have-less-experience-than-committer-power':
         return 'O poder do acionante deve ser maior que o nível de experiência do alvo.';
+      case 'being-is-already-guarded':
+        return 'Esse ente já está sendo amparado.';
+      case 'target-must-not-be-guarded':
+        return 'O alvo não deve estar sendo amparado.';
       case 'target-must-be-owned-by-committer':
         return 'O alvo deve ser um pertence do acionante.';
       case 'target-attacher-must-be-in-use':
@@ -299,6 +307,8 @@ import * as m from '../../../../modules.js';
         return 'O vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
       case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
+      case 'if-spell-target-must-be-negative':
+        return 'Sendo uma magia, o alvo deve ter polaridade negativa.';
       case 'spell-invalid-target-type':
         return `Essa magia apenas pode mirar ${ config.targetType }.`;
       case 'target-must-be-spell-suspended-or-owned':
@@ -367,6 +377,8 @@ import * as m from '../../../../modules.js';
         return `Esse ataque apenas pode mirar ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `O alvo deve ser abarcado pelo alcance do ataque.`;
+      case 'being-cannot-be-direct-target-of-actions':
+        return `Esse ente não pode ser um alvo direto de ações.`;
       case 'being-cannot-be-direct-target-of-attacks':
         return `Esse ente não pode ser um alvo direto de ataques.`;
       case 'being-cannot-be-direct-target-of-spells':
@@ -696,6 +708,34 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ committerName } atacará ${ targetName }${ freeAttackSnippet }.`;
       }
+      case 'action-banish': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target instanceof m.Being ? target.content.designation.full : target.content.designation.title;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } baniu ${ targetName }.`;
+      }
       case 'action-channel': {
         // Identificadores
         let matchFlow = m.GameMatch.current.flow,
@@ -910,6 +950,34 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet }.`;
+      }
+      case 'action-guard': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } está amparando ${ targetName }.`;
       }
       case 'action-handle': {
         // Identificadores

@@ -53,7 +53,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
           [ committerOwner, targetOwner ] = [ committerDeck.owner, targetDeck?.owner ],
@@ -112,8 +112,8 @@ defineProperties: {
       // Restaura atividade do acionante para a original
       this.committer.activity = formerActivity;
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

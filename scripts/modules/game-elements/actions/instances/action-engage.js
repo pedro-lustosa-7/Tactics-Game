@@ -133,7 +133,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var committerOwner = this.committer.getRelationships().owner;
 
@@ -153,15 +153,15 @@ defineProperties: {
       if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer, target } = this,
-          committerOwner = committer.getRelationships().owner;
+      var { committer } = this,
+          formerIsQuiet = m.app.isQuiet;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -170,13 +170,19 @@ defineProperties: {
       }
 
       // Invalida ação caso casa de acionante não seja mais controlada por seu jogador
-      if( committer.slot.getController() != committerOwner ) return false;
+      if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
-      // Invalida ação caso seu alvo tenha atingido o limite de cartas para jogador do acionante
-      if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards ) return false;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
-      // Indica que ação foi revalidada com sucesso
-      return true;
+      // Captura resultado da validação do alvo da ação
+      let validationResult = this.validateTarget();
+
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
+      // Retorna resultado da validação
+      return Boolean( validationResult );
     }
 
     /// Limpa dados relativos à ação

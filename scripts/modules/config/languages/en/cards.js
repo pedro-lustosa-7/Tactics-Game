@@ -462,7 +462,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A swarm of bees cannot be dispersed by conventional weapons, and attacks its target relentlessly.',
                 effects:
-                  'Is always levitated, and cannot be the direct target of attacks and spells.\n\n' +
+                  'Is always levitated, and cannot be a direct target.\n\n' +
                   'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts on its target 5 damage points, stuns them until it finishes; when finished, removes this creature.'
               };
             case 'golem':
@@ -534,7 +534,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, they are inscrutable.',
                 effects:
-                  'Cannot be the direct target of attacks and spells.\n\n' +
+                  'Cannot be a direct target.\n\n' +
                   'Is ended as soon as you use a negative spell.'
               };
           }

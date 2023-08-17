@@ -52,6 +52,9 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
+      // Validação padrão do custo de fluxo de ações
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
+
       // Se ainda inexistente, define alvo da ação
       this.target ??= yield this.selectTarget( 'choose-target-being' );
 
@@ -72,7 +75,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var { committer } = this;
 
@@ -89,23 +92,26 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-active' ) );
 
       // Validação da disponibilidade
-      if( m.GameAction.currents.some( action => action instanceof ActionLeech && action.target == target ) )
+      if( !this.isCommitted && m.GameAction.currents.some( action => action instanceof ActionLeech && action.target == target ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'leech-must-target-unleeched-target' ) );
 
       // Validação da vontade
       if( target.content.stats.attributes.current.will >= committer.content.stats.attributes.current.will )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-less-will-than-committer' ) );
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Validação do amparo
+      if( target.conditions.some( condition => condition instanceof m.ConditionGuarded ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
+
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer, target } = this,
-          committerAttributes = committer.content.stats.attributes,
-          targetAttributes = target.content.stats.attributes;
+      var { committer } = this,
+          formerIsQuiet = m.app.isQuiet;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -113,17 +119,17 @@ defineProperties: {
         m.oAssert( committer.readiness.status == 'occupied' );
       }
 
-      // Invalida ação caso alvo não seja mais um humanoide
-      if( !( target instanceof m.Humanoid ) ) return false;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
-      // Invalida ação caso alvo não esteja mais ativo
-      if( target.activity != 'active' ) return false;
+      // Captura resultado da validação do alvo da ação
+      let validationResult = this.validateTarget();
 
-      // Invalida ação caso vontade de alvo não seja menor que a de acionante
-      if( targetAttributes.current.will >= committerAttributes.current.will ) return false;
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
 
-      // Indica que ação foi revalidada com sucesso
-      return true;
+      // Retorna resultado da validação
+      return Boolean( validationResult );
     }
 
     // Atribuição de propriedades de 'commitment'

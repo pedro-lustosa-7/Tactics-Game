@@ -375,7 +375,7 @@ defineProperties: {
       setFateBreak: {
         // Identificadores
         let { controller: beingPlayer, opponent: beingOpponent } = this.getRelationships(),
-            damager = mainDamage.source instanceof m.Being ? mainDamage.source : mainDamage.source?.owner ?? null,
+            damager = mainDamage.source instanceof Being ? mainDamage.source : mainDamage.source?.owner ?? null,
             player = damager?.getRelationships().controller == beingPlayer ? beingOpponent : beingPlayer;
 
         // Programa parada de destino para decidir se ações do ente serão impedidas
@@ -953,7 +953,7 @@ defineProperties: {
       m.oAssert( [ 'flow-change', 'being-readiness' ].includes( eventCategory ) );
       m.oAssert( eventCategory != 'flow-change' || [ 'begin', 'finish' ].includes( eventType ) );
       m.oAssert( eventCategory != 'flow-change' || [ m.FlowStep, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor ) );
-      m.oAssert( eventCategory != 'being-readiness' || eventTarget instanceof m.Being );
+      m.oAssert( eventCategory != 'being-readiness' || eventTarget instanceof Being );
     }
 
     // Delega execução da operação em função do tipo do evento
@@ -1028,7 +1028,7 @@ defineProperties: {
     var { currentTarget: being } = eventData;
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
 
     // Não executa função caso cursor não esteja sobre ente alvo
     if( !being.oCheckCursorOver() ) return;
@@ -1061,7 +1061,7 @@ defineProperties: {
     var { currentTarget: being } = eventData;
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
 
     // Não executa função caso cursor não esteja sobre ente alvo
     if( !being.oCheckCursorOver() ) return;
@@ -1078,6 +1078,15 @@ defineProperties: {
     // Caso ente esteja ocupado, ajusta seu texto suspenso em função da eventual ação que esteja acionando
     if( being.readiness.status == 'occupied' )
       being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
+
+    // Para caso ente esteja com a condição 'possuído'
+    if( being.conditions.some( condition => condition instanceof m.ConditionPossessed ) ) {
+      // Identificadores
+      let { owner: beingOwner, controller: beingController } = being.getRelationships();
+
+      // Caso dono e controlador de ente sejam distintos, adiciona informação sobre seu controlador
+      if( beingOwner != beingController ) being.hoverText += '\n' + m.languages.snippets.getController( being );
+    }
 
     // Atualiza nome do texto suspenso sobre ente
     being.hoverTextName = 'being-readiness-hover-text';
@@ -1099,7 +1108,7 @@ defineProperties: {
         relatedCards = being.getAllCardAttachments().concat( being.content.stats.combativeness?.channeling?.getOwnedSpells() ?? [] );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
 
     // Itera por cartas relacionadas ao ente alvo
     for( let card of relatedCards ) {

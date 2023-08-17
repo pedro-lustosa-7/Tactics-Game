@@ -593,12 +593,14 @@ export { GameAction } from './modules/game-elements/actions/game-action.js';
 export { ActionAbort } from './modules/game-elements/actions/instances/action-abort.js';
 export { ActionAbsorb } from './modules/game-elements/actions/instances/action-absorb.js';
 export { ActionAttack } from './modules/game-elements/actions/instances/action-attack.js';
+export { ActionBanish } from './modules/game-elements/actions/instances/action-banish.js';
 export { ActionChannel } from './modules/game-elements/actions/instances/action-channel.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
 export { ActionDisengage } from './modules/game-elements/actions/instances/action-disengage.js';
 export { ActionEngage } from './modules/game-elements/actions/instances/action-engage.js';
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
 export { ActionExpel } from './modules/game-elements/actions/instances/action-expel.js';
+export { ActionGuard } from './modules/game-elements/actions/instances/action-guard.js';
 export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';
 export { ActionIntercept } from './modules/game-elements/actions/instances/action-intercept.js';
 export { ActionLeech } from './modules/game-elements/actions/instances/action-leech.js';
@@ -657,6 +659,7 @@ export { BinaryCondition } from './modules/game-elements/conditions/binary-condi
 export { ConditionIncapacitated } from './modules/game-elements/conditions/binary-conditions/instances/condition-incapacitated.js';
 export { ConditionStunned } from './modules/game-elements/conditions/binary-conditions/instances/condition-stunned.js';
 export { ConditionPossessed } from './modules/game-elements/conditions/binary-conditions/instances/condition-possessed.js';
+export { ConditionGuarded } from './modules/game-elements/conditions/binary-conditions/instances/condition-guarded.js';
 
 ///// Condições Graduais
 export { GradedCondition } from './modules/game-elements/conditions/graded-conditions/graded-condition.js';

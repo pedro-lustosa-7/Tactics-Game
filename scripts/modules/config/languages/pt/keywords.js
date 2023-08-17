@@ -835,6 +835,8 @@ import * as m from '../../../../modules.js';
           return 'Atordoado';
         case 'levitated':
           return 'Levitado';
+        case 'guarded':
+          return 'Amparado';
         case 'possessed':
           return 'Possuído';
         case 'projected':

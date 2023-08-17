@@ -599,7 +599,8 @@ defineProperties: {
 
     // Identificadores pós-validação
     var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
-        spellRange = spell.content.stats.current.range;
+        committerController = committer.getRelationships().controller,
+        isCardSlot = target instanceof m.CardSlot;
 
     // Invalida alvo caso ele não seja de um tipo válido para qualquer magia
     if( [ m.Swarm, m.Angel ].some( constructor => target instanceof constructor ) )
@@ -612,7 +613,7 @@ defineProperties: {
       ) );
 
     // Invalida alvo caso ele não seja abarcado pelo alcance da magia
-    if( !m.GameAction.validateRange( committer.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
+    if( !m.GameAction.validateRange( committer.slot, isCardSlot ? target : target.slot, spell.content.stats.current.range ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-invalid-range' ) );
 
     // Para magias vinculáveis
@@ -629,8 +630,19 @@ defineProperties: {
     // Para caso etapa atual seja a da alocação
     if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
       // Invalida alvo caso ele não pertença ao jogador da magia
-      if( committer.deck.owner != ( target.summoner?.deck.owner ?? target.deck?.owner ?? target.owner ) )
+      if( committerController != isCardSlot ? target.owner : target.getRelationships().controller )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-player-component' ) );
+    }
+
+    // Para caso alvo esteja sendo amparado
+    if( target.conditions?.some( condition => condition instanceof m.ConditionGuarded ) ) {
+      // Caso magia seja uma negativa, invalida alvo
+      if( spell.content.typeset.polarity == 'negative' )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
+
+      // Caso acionante seja um ente astral adversário de alvo, invalida alvo
+      if( committer instanceof m.AstralBeing && committerController != target.getRelationships().owner )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
     }
 
     // Caso ação seja canalizar e alvo seja um anão, valida este ante a característica 'antimagicEssence'

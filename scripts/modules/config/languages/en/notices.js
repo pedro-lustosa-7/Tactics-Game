@@ -222,7 +222,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-occupied-engagement-zone':
         return 'The target must be an occupied engagement zone.';
       case 'engagement-zone-target-must-be-occupied':
-        return 'If an engagement zone, the target must have 1 or more occupants.';
+        return 'As an engagement zone, the target must have 1 or more occupants.';
       case 'target-must-not-have-max-player-occupants':
         return 'The target must not have reached the limit of your occupants.';
       case 'target-must-be-card':
@@ -255,16 +255,24 @@ import * as m from '../../../../modules.js';
         return 'The target\'s usage must be dynamic.';
       case 'target-must-not-be-commander':
         return 'The target must not be a commander.';
+      case 'target-must-be-being':
+        return 'The target must be a being.';
       case 'target-must-be-biotic-being':
         return 'The target must be a biotic being.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
+      case 'target-must-be-demon-or-spell':
+        return 'The target must be a demon or a spell.';
       case 'target-must-have-less-will-than-committer':
         return 'Committer\'s will must be greater than that of the target.';
       case 'target-must-have-less-stamina-than-committer-energy':
         return 'Committer\'s energy must be greater than twice target\'s stamina.';
       case 'target-must-have-less-experience-than-committer-power':
         return 'Committer\'s power must be greater than target\'s experience level.';
+      case 'being-is-already-guarded':
+        return 'This being is already being guarded.';
+      case 'target-must-not-be-guarded':
+        return 'The target must not be being guarded.';
       case 'target-must-be-owned-by-committer':
         return 'The target must be owned by the committer.';
       case 'target-attacher-must-be-in-use':
@@ -299,6 +307,8 @@ import * as m from '../../../../modules.js';
         return 'The attacher must have at least one attack with slash or pierce damage.';
       case 'target-must-be-spell':
         return 'The target must be a spell.';
+      case 'if-spell-target-must-be-negative':
+        return 'As a spell, the target must have negative polarity.';
       case 'spell-invalid-target-type':
         return `This spell can only target ${ config.targetType }.`;
       case 'target-must-be-spell-suspended-or-owned':
@@ -367,6 +377,8 @@ import * as m from '../../../../modules.js';
         return `This attack can only target ${ config.targetType }.`;
       case 'attack-invalid-range':
         return `The target must be within the attack's range.`;
+      case 'being-cannot-be-direct-target-of-actions':
+        return `This being cannot be a direct target of actions.`;
       case 'being-cannot-be-direct-target-of-attacks':
         return `This being cannot be a direct target of attacks.`;
       case 'being-cannot-be-direct-target-of-spells':
@@ -696,6 +708,34 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ committerName } will attack ${ targetName }${ freeAttackSnippet }.`;
       }
+      case 'action-banish': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target instanceof m.Being ? target.content.designation.full : target.content.designation.title;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } banished ${ targetName }.`;
+      }
       case 'action-channel': {
         // Identificadores
         let matchFlow = m.GameMatch.current.flow,
@@ -910,6 +950,34 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet }.`;
+      }
+      case 'action-guard': {
+        // Identificadores
+        let { committer, target } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } is guarding ${ targetName }.`;
       }
       case 'action-handle': {
         // Identificadores

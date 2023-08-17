@@ -50,6 +50,9 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
+      // Validação padrão do custo de fluxo de ações
+      if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
+
       // Se ainda inexistente, define alvo da ação
       let target = this.target ??= yield this.selectTarget( 'choose-target-being' );
 
@@ -81,7 +84,7 @@ defineProperties: {
     }
 
     /// Valida alvo da ação
-    action.validateTarget = function ( target ) {
+    action.validateTarget = function ( target = this.target ) {
       // Identificadores
       var { committer } = this,
           committerAttributes = committer.content.stats.attributes,
@@ -95,6 +98,10 @@ defineProperties: {
       if( !( target instanceof m.BioticBeing ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-biotic-being' ) );
 
+      // Validação do tipo de ente
+      if( target instanceof m.Swarm )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'being-cannot-be-direct-target-of-actions' ) );
+
       // Validação de comandante
       if( target.content.stats.command )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
@@ -104,7 +111,7 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-active' ) );
 
       // Validação da disponibilidade
-      if( m.GameAction.currents.some( action => action instanceof ActionPossess && action.target == target ) )
+      if( !this.isCommitted && m.GameAction.currents.some( action => action instanceof ActionPossess && action.target == target ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'possess-must-target-unpossessed-target' ) );
 
       // Validação da existência da condição
@@ -127,16 +134,18 @@ defineProperties: {
       if( [ m.SpellSanctuary, m.SpellBodyCleansing ].some( constructor => !constructor.validateConditionApply( target, 'condition-possessed', true ) ) )
         return false;
 
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Validação do amparo
+      if( target.conditions.some( condition => condition instanceof m.ConditionGuarded ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
+
+      // Indica que alvo é válido
+      return true;
     }
 
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer, target } = this,
-          committerAttributes = committer.content.stats.attributes,
-          targetAttributes = target.content.stats.attributes,
+      var { committer } = this,
           formerIsQuiet = m.app.isQuiet;
 
       // Validação
@@ -145,43 +154,17 @@ defineProperties: {
         m.oAssert( committer.readiness.status == 'occupied' );
       }
 
-      // Invalida ação caso alvo não seja mais um ente biótico
-      if( !( target instanceof m.BioticBeing ) ) return false;
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
-      // Invalida ação caso alvo não esteja mais ativo
-      if( target.activity != 'active' ) return false;
+      // Captura resultado da validação do alvo da ação
+      let validationResult = this.validateTarget();
 
-      // Invalida ação caso alvo esteja no momento possuído
-      if( target.conditions.some( condition => condition instanceof m.ConditionPossessed ) ) return false;
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
 
-      // Invalida ação caso vontade de alvo não seja menor que a de acionante
-      if( targetAttributes.current.will >= committerAttributes.current.will ) return false;
-
-      // Invalida ação caso dobro do vigor de alvo não seja menor que a energia de acionante
-      if( targetAttributes.current.stamina * 2 >= committerAttributes.current.energy ) return false;
-
-      // Invalida ação caso nível de experiência de alvo não seja menor que poder de acionante
-      if( ( target.content.typeset.experience?.level ?? 0 ) >= committerAttributes.current.power ) return false;
-
-      // Invalida ação caso condição 'possuído' não possa mais ser aplicada devido às magias 'Santuário' ou 'Purificação Corporal'
-      spellValidation: {
-        // Força para ativada configuração 'isQuiet'
-        m.app.isQuiet = true;
-
-        // Captura resultado da validação
-        let validationResult = [ m.SpellSanctuary, m.SpellBodyCleansing ].every(
-              constructor => constructor.validateConditionApply( target, 'condition-possessed' )
-            );
-
-        // Restaura configuração 'isQuiet' para seu valor original
-        m.app.isQuiet = formerIsQuiet;
-
-        // Invalida ação caso resultado da validação seja negativo
-        if( !validationResult ) return false;
-      }
-
-      // Indica que ação foi revalidada com sucesso
-      return true;
+      // Retorna resultado da validação
+      return Boolean( validationResult );
     }
 
     /// Operação a ser executada quando ação terminar sua conclusão

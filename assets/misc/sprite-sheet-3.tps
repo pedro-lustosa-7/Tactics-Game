@@ -210,6 +210,8 @@
             <key type="filename">../images/source/cards/goblins/goblin-veteran-axeman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-veteran-crossbowman.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-veteran-maceman.png</key>
+            <key type="filename">../images/source/cards/humans/human-adept-theurge.png</key>
+            <key type="filename">../images/source/cards/humans/human-disciple-theurge.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-bowman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-crossbowman.png</key>
@@ -217,6 +219,8 @@
             <key type="filename">../images/source/cards/humans/human-elite-slingman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-spearman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-swordsman.png</key>
+            <key type="filename">../images/source/cards/humans/human-master-theurge.png</key>
+            <key type="filename">../images/source/cards/humans/human-novice-theurge.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-bowman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-crossbowman.png</key>
@@ -414,6 +418,10 @@
                     <filename>../images/source/cards/humans/human-regular-crossbowman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-crossbowman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-crossbowman.png</filename>
+                    <filename>../images/source/cards/humans/human-adept-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-disciple-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-master-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-novice-theurge.png</filename>
                 </array>
             </struct>
         </map>

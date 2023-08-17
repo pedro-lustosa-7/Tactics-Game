@@ -231,6 +231,27 @@ import * as m from '../../../../modules.js';
       return positionText;
     }
 
+    // Retorna controlador do ente passado
+    snippets.getController = function ( being ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( being instanceof m.Being );
+        m.oAssert( m.GameMatch.current );
+      }
+
+      // Identificadores
+      var playerUser = m.GamePlayer.current?.user,
+          beingController = being.getRelationships().controller,
+          text = 'Controlled by ';
+
+      // Acrescenta ao texto informação sobre controlador do ente
+      text += m.GameMatch.current.isSimulation || playerUser != beingController.user ?
+        `the ${ m.languages.keywords.getParity( beingController.parity ).toLowerCase() }.` : 'you.';
+
+      // Retorna texto
+      return text;
+    }
+
     // Ordem
     snippets.order = 'Order';
 

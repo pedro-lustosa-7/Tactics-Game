@@ -617,14 +617,21 @@ defineProperties: {
     // Se tecla 'Ctrl' estiver pressionada, filtra cartas
     if( m.app.keysPressed.ctrl && currentTarget instanceof m.Card ) return;
 
-    // Valida alvo da ação em andamento mais anterior, e captura resultado
-    let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );
+    // Identificadores para captura do resultado da validação alvo da ação em andamento mais anterior
+    let action = GameAction.currents[ 0 ],
+        validationResult = action.validateTarget( currentTarget );
 
     // Emite som de desfecho da validação
     m.assets.audios.soundEffects[ validationResult ? 'click-next' : 'click-deny' ].play();
 
-    // Caso validação tenha sido bem-sucedida, remove barra de seleção do alvo da ação
-    if( validationResult ) actionBar.remove();
+    // Para caso validação tenha sido bem-sucedida
+    if( validationResult ) {
+      // Remove barra de seleção do alvo da ação
+      actionBar.remove();
+
+      // Prossegue com execução da ação
+      return action.currentExecution.next( currentTarget );
+    }
   }
 
   // Impede todas as ações passadas
@@ -718,8 +725,8 @@ defineProperties: {
     if( matchFlow.step instanceof m.AllocationStep && committer.actions.spentFlowCost + flowCost > 5 )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'allocation-step-invalid-flow-cost' ) );
 
-    // Validação do custo de fluxo para a etapa da batalha
-    if( matchFlow.block?.name == 'block-1' && Number( matchFlow.segment.name.slice( matchFlow.segment.name.search( /\d/ ) ) ) - flowCost <= 0 )
+    // Validação do custo de fluxo para o período do combate
+    if( matchFlow.period instanceof m.CombatPeriod && !matchFlow.period.getStageFrom( matchFlow.segment, flowCost ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'combat-period-invalid-flow-cost' ) );
 
     // Indica que custo de fluxo é válido

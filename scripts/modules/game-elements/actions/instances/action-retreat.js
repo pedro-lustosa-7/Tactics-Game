@@ -79,8 +79,7 @@ defineProperties: {
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer } = this,
-          committerOwner = committer.deck.owner;
+      var { committer } = this;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -89,7 +88,7 @@ defineProperties: {
       }
 
       // Invalida ação caso casa de acionante não seja mais controlada por seu jogador
-      if( committer.slot.getController() != committerOwner ) return false;
+      if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
       // Indica que ação foi revalidada com sucesso
       return true;

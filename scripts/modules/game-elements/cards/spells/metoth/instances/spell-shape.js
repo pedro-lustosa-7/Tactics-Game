@@ -170,7 +170,7 @@ defineProperties: {
         // Registra senda a sofrer efeito da magia
         spell.targetPath = allowedPaths[ 0 ];
 
-        // Continua execução da ação
+        // Prossegue com execução da ação
         return action.currentExecution.next();
       }
 
