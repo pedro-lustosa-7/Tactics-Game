@@ -119,7 +119,7 @@ defineProperties: {
     field.grids = {};
 
     /// Divisória
-    field.divider = undefined;
+    field.divider = null;
 
     /// Coloca carta no ambiente
     field.put = function ( card, slotName ) {

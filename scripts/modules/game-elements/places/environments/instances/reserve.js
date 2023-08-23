@@ -69,13 +69,13 @@ defineProperties: {
     reserve.name = 'reserve';
 
     /// Dono
-    reserve.owner = undefined;
+    reserve.owner = null;
 
     /// Paridade
     reserve.parity = '';
 
     /// Grade
-    reserve.grid = undefined;
+    reserve.grid = null;
   }
 }
 

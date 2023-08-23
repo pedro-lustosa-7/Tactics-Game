@@ -902,9 +902,12 @@ import * as m from '../../../../modules.js';
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'primitiveType':
+        case 'primitiveTypes':
           return config.plural ? 'Primitive Types' : 'Primitive Type';
         case 'trait':
+        case 'traits':
           return config.plural ? 'Traits' : 'Trait';
+        case 'attachment':
         case 'attachments':
           return config.plural ? 'Attachments' : 'Attachment';
         case 'weightCount':

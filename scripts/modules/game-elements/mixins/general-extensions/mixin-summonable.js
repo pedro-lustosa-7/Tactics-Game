@@ -15,7 +15,8 @@ export const mixinSummonable = function () {
     // Convoca criatura
     summon: function ( creature, slotName ) {
       // Identificadores
-      var [ summons, creatureRace ] = [ this.summons, creature.content.typeset.race ];
+      var { summons } = this,
+          creatureRace = creature?.content.typeset.race;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -59,8 +60,9 @@ export const mixinSummonable = function () {
     // Desconvoca criatura convocada
     unsummon: function ( eventData = {} ) {
       // Identificadores
-      var creature = eventData.eventTarget,
-          [ summons, creatureRace ] = [ this.summons, creature.content.typeset.race ];
+      var { summons } = this,
+          creature = eventData.eventTarget,
+          creatureRace = creature?.content.typeset.race;
 
       // Validação
       if( m.app.isInDevelopment ) {

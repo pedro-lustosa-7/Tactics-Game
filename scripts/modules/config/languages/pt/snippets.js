@@ -72,19 +72,37 @@ import * as m from '../../../../modules.js';
           return 'Recuando' + finishmentText;
         case 'action-channel': {
           // Identificadores
-          let [ spell, spellTarget ] = [ action.target, action.target.target ];
+          let [ spell, spellTarget ] = [ action.target, action.target.target ],
+              targetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, action.committer ).trim();
 
-          return `Canalizando ${ spell.content.designation.title } (Em ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
-            `; o alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
-          ) : '' ) + ')' + finishmentText;
+          // Para caso exista um trecho sobre o alvo
+          if( targetSnippet ) {
+            // Adiciona espaço ao trecho do alvo
+            targetSnippet = ' ' + targetSnippet;
+
+            // Caso alvo não seja o acionante e esteja em uma casa, adiciona essa informação
+            if( spellTarget != action.committer && spellTarget.slot ) targetSnippet += ` ${ m.languages.snippets.getCardPosition( spellTarget ) }`;
+          }
+
+          // Retorna texto
+          return `Canalizando ${ spell.content.designation.title }` + targetSnippet + finishmentText;
         }
         case 'action-sustain': {
           // Identificadores
-          let [ spell, spellTarget ] = [ action.target, action.target.target ];
+          let [ spell, spellTarget ] = [ action.target, action.target.target ],
+              targetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, action.committer ).trim();
 
-          return `Sustentando ${ spell.content.designation.title } (Em ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
-            `; o alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
-          ) : '' ) + ')' + finishmentText;
+          // Para caso exista um trecho sobre o alvo
+          if( targetSnippet ) {
+            // Adiciona espaço ao trecho do alvo
+            targetSnippet = ' ' + targetSnippet;
+
+            // Caso alvo não seja o acionante e esteja em uma casa, adiciona essa informação
+            if( spellTarget != action.committer && spellTarget.slot ) targetSnippet += ` ${ m.languages.snippets.getCardPosition( spellTarget ) }`;
+          }
+
+          // Retorna texto
+          return `Sustentando ${ spell.content.designation.title }` + targetSnippet + finishmentText;
         }
         case 'action-expel':
           return `Expelindo ${ snippets.getCardPosition( action.committer ) }` + finishmentText;
@@ -184,10 +202,22 @@ import * as m from '../../../../modules.js';
     }
 
     // Nome de uma jogada
-    snippets.getMoveName = ( moveId, source, cardId ) =>
-      m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
-      ( source.isToken || source.content.stats.command ? '' : source.content.designation.subtitle + ' ' ) + source.content.designation.title +
-      ( cardId == 1 ? '' : ' ' + cardId );
+    snippets.getMoveName = function ( moveId, source, cardId ) {
+      // Identificadores
+      var text = m.languages.keywords.getFlow( 'move' );
+
+      // Acrescenta ao nome da jogada seu número em relação a outras jogadas da mesma fonte
+      if( moveId != 1 ) text += ' ' + moveId;
+
+      // Adiciona ente a que jogada se vincula
+      text += ` de ${ source.content.designation.full }`;
+
+      // Adiciona ao nome da jogada número do ente em relação a outros entes do mesmo jogador
+      if( cardId != 1 ) text += ' ' + cardId;
+
+      // Retorna texto
+      return text;
+    }
 
     // Tipo de Dano
     snippets.getDamageType = ( damageType ) => `Dano de ${ m.languages.keywords.getDamage( damageType ) }`;
@@ -195,11 +225,14 @@ import * as m from '../../../../modules.js';
     // Tipo de Resistência
     snippets.getResistanceType = ( resistanceType ) => `Resistência contra ${ m.languages.keywords.getDamage( resistanceType ) }`;
 
-    // Algo de
-    snippets.getSomethingFrom = ( source, thing = '' ) => thing ? `${ thing } de ${ source }` : `De ${ source }`;
-
     // Algo em
     snippets.getSomethingIn = ( location, thing = '' ) => thing ? `${ thing } em ${ location }` : `Em ${ location }`;
+
+    // Algo de
+    snippets.getSomethingOf = ( source, thing = '' ) => thing ? `${ thing } de ${ source }` : `De ${ source }`;
+
+    // Algo de
+    snippets.getSomethingFrom = ( source, thing = '' ) => thing ? `${ thing } de ${ source }` : `De ${ source }`;
 
     // Casa em que carta está
     snippets.getCardPosition = function ( card, slot, isShort = false ) {

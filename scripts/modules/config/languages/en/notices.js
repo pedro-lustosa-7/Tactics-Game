@@ -321,13 +321,15 @@ import * as m from '../../../../modules.js';
         return 'The target must be from a path in which the committer has at least 1 level.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
-        let noticeText = 'The committer must have enough mana to pay at least the minimum cost of ';
+        let { isEnergy, isWithModifier, polarityBurden } = config,
+            resource = isEnergy ? 'energy' : 'mana',
+            noticeText = `The committer must have enough ${ resource } to pay at least the minimum cost of `;
 
         // Adiciona identificação da magia alvo
-        noticeText += config.isWithModifier ? 'the last spell in the chain' : 'the target';
+        noticeText += isWithModifier ? 'the last spell in the chain' : 'the target';
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
-        if( config.polarityBurden ) noticeText += ', including the polarity burden';
+        if( polarityBurden ) noticeText += ', including the polarity burden';
 
         // Ajusta final do texto
         noticeText += '.';
@@ -335,12 +337,31 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
-      case 'target-modifier-mana-cost-must-be-paid':
-        return 'The committer must have enough Metoth mana to pay at least the minimum cost required by modifier spells.';
-      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana':
-        return 'The committer must have enough Metoth mana to pay the spell chain\'s final spell cost plus the cost required by modifier spells.';
-      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana':
-        return 'The committer must have enough total mana to pay the spell chain\'s final spell cost plus the cost required by modifier spells.';
+      case 'target-modifier-mana-cost-must-be-paid': {
+        // Identificadores
+        let { isEnergy } = config;
+
+        // Retorna texto
+        return isEnergy ?
+          'The minimum energy cost required by modifier spells must not be greater than the committer\'s base Metoth mana.' :
+          'The committer must have enough Metoth mana to pay at least the minimum cost required by modifier spells.';
+      }
+      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana': {
+        // Identificadores
+        let { isEnergy } = config;
+
+        // Retorna texto
+        return isEnergy ?
+          'The sum of the energy cost required by the spells in the chain must not be greater than the committer\'s Metoth base mana.' :
+          'The committer must have enough Metoth mana to pay the spell chain\'s final spell cost plus the cost required by modifier spells.';
+      }
+      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana': {
+        // Identificadores
+        let { isEnergy } = config;
+
+        // Retorna texto
+        return `The committer must have enough ${ isEnergy ? 'energy' : 'total mana' } to pay the spell chain\'s final spell cost plus the cost required by modifier spells.`;
+      }
       case 'target-invalid-by-antimagic-essence':
         return `When the spell's target is a dwarf, the spell's predicted potency must be able to be at least ${ config.minPotency }.`;
       case 'spell-over-max-channeling-flow-cost':
@@ -465,6 +486,10 @@ import * as m from '../../../../modules.js';
         return 'The target must not be attached to the "Air Cocoon" spell.';
       case 'player-cannot-use-celestial-appeal':
         return 'This spell cannot be used by you, as you have already used a negative spell.';
+      case 'owner-must-not-be-astral-being':
+        return 'The owner must not be an astral being.';
+      case 'owner-must-not-be-in-engagement-zone':
+        return 'The owner must not be in an engagement zone.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

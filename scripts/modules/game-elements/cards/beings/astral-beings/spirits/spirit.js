@@ -6,23 +6,73 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Spirit = function ( config = {} ) {
   // Iniciação de propriedades
-  Spirit.init( this, config.summoner );
+  Spirit.init( this );
 
   // Identificadores
-  var { attributes } = this.content.stats;
+  var { summoner, source } = config,
+      being = summoner || source;
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( summoner && !source || !summoner && source );
+
+  // Configurações pré-superconstrutor
+  preConfig: {
+    // Identificadores
+    let spiritAttributes = this.content.stats.attributes.current,
+        fightingWeapons = this.content.stats.combativeness.fighting.weapons,
+        spiritAttacks = this.content.stats.effectivity.maneuvers.natural.current.attacks;
+
+    // Configura certas propriedades em função de se espírito foi convocado ou não
+    summoner ? Spirit.configFromSummoner( this, being ) : Spirit.preConfigFromSource( this, being );
+
+    // Atribuição de habilidades de luta
+
+    /// Arrebatar
+    fightingWeapons.rapture = {
+      name: 'rapture',
+      raceSkill: 10,
+      skill: Math.floor( spiritAttributes.energy / 2 ),
+      type: 'global'
+    };
+
+    /// Reprimir
+    fightingWeapons.repress = {
+      name: 'repress',
+      raceSkill: 5,
+      skill: Math.ceil( spiritAttributes.energy / 4 ),
+      type: 'global'
+    };
+
+    // Atribuição de ataques
+    spiritAttacks.push(
+      new m.ManeuverRapture( {
+        damage: { ether: spiritAttributes.power },
+        source: this
+      } ),
+      new m.ManeuverRepress( {
+        damage: { ether: spiritAttributes.power },
+        source: this
+      } )
+    );
+  }
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
   // Configurações pós-superconstrutor
+  postConfig: {
+    // Identificadores
+    let { attributes } = this.content.stats;
 
-  /// Definição dos valores originais dos atributos
+    // Definição da energia original
+    attributes.base.energy = 20;
 
-  //// Energia
-  attributes.base.energy = 20;
+    // Definição dos demais valores originais de atributos
+    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
-  //// Outros atributos
-  for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
+    // Caso uma partida esteja em andamento e espírito seja baseado em um ente modelo, executa suas configurações finais
+    if( m.GameMatch.current && source ) Spirit.postConfigFromSource( this, source );
+  }
 
   // Eventos
 
@@ -36,9 +86,9 @@ export const Spirit = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Spirit.init = function ( astralBeing, summoner ) {
+  Spirit.init = function ( astralBeing ) {
     // Chama 'init' ascendente
-    m.AstralBeing.init( astralBeing, summoner );
+    m.AstralBeing.init( astralBeing );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Spirit );
@@ -47,6 +97,9 @@ defineProperties: {
 
     /// Nome
     astralBeing.name = 'spirit';
+
+    /// Indica ente modelo do espírito
+    astralBeing.sourceBeing = null;
 
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;
@@ -59,55 +112,131 @@ defineProperties: {
 
     /// Raça
     typeset.race = 'spirit';
+  }
 
-    // Atribuição de propriedades de 'content.stats.attributes.current'
-    let currentAttributes = content.stats.attributes.current;
+  // Executa configurações do espírito enquanto tendo sido convocado
+  Spirit.configFromSummoner = function ( spirit, summoner ) {
+    // Identificadores pré-validação
+    var channeling = summoner?.content.stats.combativeness.channeling;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( spirit instanceof this );
+      m.oAssert( channeling?.paths.voth.skill );
+    }
+
+    // Identificadores pós-validação
+    var spiritAttributes = spirit.content.stats.attributes.current;
+
+    // Configurações de atributos
 
     /// Energia
-    currentAttributes.energy = 10;
+    spiritAttributes.energy = 10;
 
     /// Iniciativa
-    currentAttributes.initiative = 4;
+    spiritAttributes.initiative = 4;
 
     /// Poder
-    currentAttributes.power = summoner.content.stats.combativeness.channeling.paths.voth.skill;
+    spiritAttributes.power = summoner.content.stats.combativeness.channeling.paths.voth.skill;
 
     /// Vontade
-    currentAttributes.will = summoner.content.stats.attributes.base.will;
+    spiritAttributes.will = summoner.content.stats.attributes.base.will;
+  }
 
-    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
-    let fightingWeapons = content.stats.combativeness.fighting.weapons;
+  // Executa configurações iniciais do espírito enquanto tendo sido baseado em um ente modelo
+  Spirit.preConfigFromSource = function ( spirit, source ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( spirit instanceof this );
+      m.oAssert( source instanceof m.Humanoid );
+      m.oAssert( !source.astralForm );
+    }
 
-    /// Arrebatar
-    fightingWeapons.rapture = {
-      name: 'rapture',
-      raceSkill: 10,
-      skill: Math.floor( currentAttributes.energy / 2 ),
-      type: 'global'
-    };
+    // Atribuição de propriedades diversas
+    adjustProperties: {
+      // Registra no espírito humanoide que representa
+      spirit.sourceBeing = source;
 
-    /// Reprimir
-    fightingWeapons.repress = {
-      name: 'repress',
-      raceSkill: 5,
-      skill: Math.ceil( currentAttributes.energy / 4 ),
-      type: 'global'
-    };
+      // Registra no humanoide espírito que o representa
+      source.astralForm = spirit;
 
-    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-    let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
+      // Atribuição da ordem da carta em grades
+      spirit.gridOrder = source.gridOrder;
+    }
 
-    /// Ataques
-    currentNaturalManeuvers.attacks.push(
-      new m.ManeuverRapture( {
-        damage: { ether: currentAttributes.power },
-        source: astralBeing
-      } ),
-      new m.ManeuverRepress( {
-        damage: { ether: currentAttributes.power },
-        source: astralBeing
-      } )
-    );
+    // Configurações de atributos
+    setAttributes: {
+      // Identificadores
+      let spiritAttributes = spirit.content.stats.attributes.current;
+
+      // Energia
+      spiritAttributes.energy = source.content.stats.attributes.current.stamina * 2;
+
+      // Poder
+      spiritAttributes.power = 1 + source.content.typeset.experience.level;
+
+      // Iniciativa e vontade
+      for( let key of [ 'initiative', 'will' ] ) spiritAttributes[ key ] = source.content.stats.attributes.current[ key ];
+    }
+
+    // Remoção de fichas
+    disposeTokes: {
+      // Identificadores
+      let sourceSummons = source.summons?.slice() ?? [];
+
+      // Remove convocados do humanoide modelo que sejam pertences
+      for( let summon of sourceSummons )
+        if( summon.owner ) summon.unlink();
+    }
+
+    // Atribuição de estatísticas de canalização
+    setChannelingStats: {
+      // Identificadores
+      let sourceChanneling = source.content.stats.combativeness.channeling;
+
+      // Não executa bloco caso ente modelo não seja um canalizador
+      if( !sourceChanneling ) break setChannelingStats;
+
+      // Defini estatísticas de canalização do espírito como iguais a de seu ente modelo
+      spirit.content.stats.combativeness.channeling = sourceChanneling;
+
+      // Ajusta dono das magias do ente modelo
+      sourceChanneling.getOwnedSpells().forEach( spell => spell.owner = spirit );
+    }
+  }
+
+  // Executa configurações finais do espírito enquanto tendo sido baseado em um ente modelo
+  Spirit.postConfigFromSource = function ( spirit, source ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( spirit instanceof this );
+      m.oAssert( spirit.sourceBeing == source );
+      m.oAssert( source.astralForm == spirit );
+      m.oAssert( m.GameMatch.current );
+    }
+
+    // Integração do espírito no baralho do ente modelo
+    addToDeck: {
+      // Identificadores
+      let ownerDeck = source.getRelationships().owner.gameDeck;
+
+      // Adiciona espírito ao baralho do alvo da condição
+      ownerDeck.add( [ spirit ], true );
+
+      // Adiciona ao espírito eventos de configuração padrão da partida
+      m.GameMatch.current.decks.config( [ spirit ] );
+
+      // Caso ele exista lá, remove ente modelo do arranjo de cartas de sua atividade em seu baralho
+      if( ownerDeck.cards[ source.activity ]?.includes( source ) )
+        ownerDeck.cards[ source.activity ].splice( ownerDeck.cards[ source.activity ].indexOf( source ), 1 );
+
+      // Caso ele exista lá, remove ente modelo do arranjo de cartas em uso de seu baralho
+      if( ownerDeck.cards.inUse.includes( source ) )
+        ownerDeck.cards.inUse.splice( ownerDeck.cards.inUse.indexOf( source ), 1 );
+    }
+
+    // Integração do espírito no fluxo da partida atual
+    m.GameMatch.current.configBeing( { summon: spirit } );
   }
 
   // Ordem inicial das variações desta carta na grade

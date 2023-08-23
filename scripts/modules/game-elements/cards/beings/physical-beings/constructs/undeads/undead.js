@@ -9,7 +9,7 @@ export const Undead = function ( config = {} ) {
   Undead.init( this, config.summoner );
 
   // Identificadores
-  var { summoner, being } = config,
+  var { summoner, source: being } = config,
       { content: { typeset, stats, stats: { attributes, effectivity: { maneuvers } } } } = this;
 
   // Validação

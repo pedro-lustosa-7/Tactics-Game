@@ -19,9 +19,9 @@ import * as m from '../../../../modules.js';
       var cardData = {},
           getCardData = card.content.stats?.command ? getCommanderData :
                         card instanceof m.Humanoid ? getHumanoidData :
+                        card instanceof m.Being ? getNonHumanoidData :
                         card instanceof m.Item ? getItemData :
-                        card instanceof m.Spell ? getSpellData :
-                        card.isToken ? getTokenData : null;
+                        card instanceof m.Spell ? getSpellData : null;
 
       // Popula dados da carta
       getCardData();
@@ -428,8 +428,8 @@ import * as m from '../../../../modules.js';
         } )() );
       }
 
-      // Retorna dados de fichas
-      function getTokenData() {
+      // Retorna dados de entes que não sejam humanoides
+      function getNonHumanoidData() {
         // Identificadores
         var cardRace = card.content.typeset.race,
             cardName = card.name;
@@ -1166,7 +1166,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O mana empregado por outras sendas não é mais que uma derivação do de Metoth, que está em seu estado bruto.',
                 effects:
-                  'Alvo deve ser dono, que escolhe 1 senda sua afora Metoth.\n\n' +
+                  'Alvo é sempre dono, que escolhe 1 senda sua afora Metoth.\n\n' +
                   'Ao ser [usada/sustentada], restaura 1 ponto de mana da senda escolhida por dono.\n\n' +
                   'O mana gasto por esta magia apenas é subtraído do mana de Metoth. Em adição, esta magia é desusada tão logo o mana atual da senda escolhida por dono seja igual a seu mana base.'
               };
@@ -1704,7 +1704,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
                   'Durante o uso desta magia, toda ação dedicada escolhida para alvo acionar é declarada a ti, e leva 2 segmentos para se iniciar.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'liveliness':
               return {
@@ -1714,7 +1714,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'bravery':
               return {
@@ -1724,17 +1724,17 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'awe':
               return {
                 title: 'Admiração',
                 epigraph:
-                  'Vothes podem conceder até à mais torpe das criaturas uma forte aura de sublimidade, de modo que os ao seu redor sintam um impulso de reverenciar sua presença.',
+                  'Vothes podem conceder até à mais torpe das criaturas uma forte aura de sublimidade, de modo que os ao seu redor sejam fascinados por sua presença.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
                   'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
-                  'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
+                  'Esta magia disputa com "Temor". Em adição, para espíritos, canalizá-la é uma ação parcial, com alcance G1.'
               };
             case 'inspiration':
               return {
@@ -1744,7 +1744,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve estar esgotado e ter 1 ou mais jogadas, todas as quais devem ter sido concluídas.\n\n' +
                   'Quando a vontade de alvo for igual a no mínimo 10 menos a quantidade de sustentações desta magia em seu uso atual, esta magia é desusada e ele se torna repreparado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'unliveliness':
               return {
@@ -1754,7 +1754,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'rage':
               return {
@@ -1764,7 +1764,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'fear':
               return {
@@ -1774,7 +1774,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
                   'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
-                  'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
+                  'Esta magia disputa com "Admiração". Em adição, para espíritos, canalizá-la é uma ação parcial, com alcance G1.'
               };
             case 'submission':
               return {
@@ -1784,7 +1784,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve estar esgotado, e deve ter 1 ou mais jogadas.\n\n' +
                   'Impede ações de alvo, e o ocupa. Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, esta magia é desusada e ele se torna possuído até o fim da terceira paridade tua após esse desuso.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Para espíritos, canalizar esta magia é uma ação parcial, com alcance G1.'
               };
             case 'astral-projection':
               return {
@@ -1792,8 +1792,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O plano material é apenas um dos muitos no universo. Os outros, coletivamente chamados de astral, contém realidades pouco compreendidas, mas acessíveis por consciências fora de um corpo físico.',
                 effects:
-                  'Alvo deve ser dono.\n\n' +
-                  'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.'
+                  'Alvo é sempre dono, que não deve: ser um espírito; estar em uma zona de engajamento.\n\n' +
+                  'Ao ser sustentada, esta magia é desusada, e dono se torna projetado.'
               };
             case 'akashic-borrowing':
               return {
@@ -1801,7 +1801,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.',
                 effects:
-                  'Dono deve estar projetado.\n\n' +
+                  'Dono deve ser um espírito.\n\n' +
                   'Dono inicia a canalização de qualquer magia do jogo – a tua escolha – a que atenda os requisitos para tal.'
               };
             case 'cosmoenergy':
@@ -1810,7 +1810,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.',
                 effects:
-                  'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
+                  'Alvo é sempre dono, que deve: ser um espírito; ter polaridade positiva em Voth.\n\n' +
                   'Ao ser [usada/sustentada], alvo restaura 2 pontos de energia.\n\n' +
                   'Esta magia é uma ação parcial, e é desusada após restaurar ao todo uma quantidade de energia igual à metade do mana base de dono em Voth.'
               };
@@ -2157,7 +2157,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Coletividade Mágica',
             description:
-              'Magias ativadas por gnomos são suspensas após: seu desuso; sua canalização ser interrompida.'
+              'Magias ativadas por [gnomos/espíritos de gnomos] são suspensas após: seu desuso; sua canalização ser interrompida.'
           };
         case 'inbred-voth':
           return {

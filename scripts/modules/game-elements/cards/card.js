@@ -6,26 +6,24 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config = {} ) {
   // Identificadores
-  var deck = config.deck,
-      { content, content: { designation, typeset, stats } } = this;
+  var { content, content: { designation, typeset, stats } } = this;
 
   // Atribuição dos dados de localização
   Card.setLocationData( this );
 
   // Até que quantidade de moedas de uma carta seja definida, torna-a 100
-  if( !stats.command && !this.isToken ) this.coins.current ||= 100;
+  if( !stats.command && !this.isToken && !this.sourceBeing ) this.coins.current ||= 100;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( [ this.name, designation.full, designation.title, designation.subtitle, content.image, content.epigraph ].every(
       value => value && typeof value == 'string'
     ) );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.summoner );
-    m.oAssert( ( stats.command || this.isToken ) && !this.coins.current || this.coins.current >= 5 && this.coins.current <= 200 );
+    m.oAssert( ( stats.command || this.isToken || this.sourceBeing ) && !this.coins.current || this.coins.current >= 5 && this.coins.current <= 200 );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
-    m.oAssert( this.isToken && !typeset.availability || !this.isToken && typeset.availability >= 1 && typeset.availability <= 4 );
+    m.oAssert( ( this.isToken || this.sourceBeing ) && !typeset.availability || typeset.availability >= 1 && typeset.availability <= 4 );
   }
 
   // Superconstrutor
@@ -38,9 +36,6 @@ export const Card = function ( config = {} ) {
 
   /// Define corpo
   this.body.build();
-
-  /// Se existente, adiciona carta ao baralho passado, e lança um erro caso ela não o tenha validado
-  if( deck && !deck.add( [ this ] ).isValid ) throw new Error( `The "${ this.name }" card didn't validate in "${ deck.name }".` );
 
   /// Torna carta interativa
   this.buttonMode = this.interactive = true;
@@ -65,11 +60,11 @@ export const Card = function ( config = {} ) {
   /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
 
-  // Para aplicar filtro de tons de cinza à carta quando seu efeito tiver sido inativado, ou quando ela tiver entrada em uso
+  /// Para aplicar filtro de tons de cinza à carta quando seu efeito tiver sido inativado, ou quando ela tiver entrada em uso
   for( let eventPath of [ m.events.cardEffectEnd.disable, m.events.cardUseStart.useIn ] )
     eventPath.add( this, this.body.applyGrayScale, { context: this.body } );
 
-  // Para remover filtro de tons de cinza da carta quando seu efeito tiver sido ativado, ou quando ela tiver entrada em desuso
+  /// Para remover filtro de tons de cinza da carta quando seu efeito tiver sido ativado, ou quando ela tiver entrada em desuso
   for( let eventPath of [ m.events.cardEffectEnd.enable, m.events.cardUseEnd.useOut ] )
     eventPath.add( this, this.body.dropGrayScale, { context: this.body } );
 
@@ -185,7 +180,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( this.isToken || formerActivity != 'active' );
+        m.oAssert( this.isToken || this.sourceBeing || formerActivity != 'active' );
         m.oAssert( !this.attachments.external.some( attachment => attachment instanceof m.Item ) );
       }
 
@@ -203,6 +198,9 @@ defineProperties: {
 
       // Se carta estiver em um ambiente, retira-a de lá
       if( this.slot ) this.slot.environment instanceof m.Field ? this.slot.environment.remove( this ) : this.deck.owner.pool.remove( this, true );
+
+      // Quando aplicável, nulifica ente modelo da carta
+      this.sourceBeing &&= null;
 
       // Alheia carta
       this.activity = 'unlinked';
@@ -530,7 +528,7 @@ defineProperties: {
     body.dropGrayScale = function ( eventData = {} ) {
       // Para eventos de uso, não executa função caso alvo do evento e alvo do uso sejam distintos
       if( eventData.useTarget && eventData.useTarget != eventData.eventTarget ) return;
-      
+
       // Identificadores
       var frontBackground = this.front.background,
           filterIndex = frontBackground.filters.findIndex( filter => filter.name == 'gray-scale-filter' );
@@ -707,6 +705,15 @@ defineProperties: {
 
     // Para comandantes, caso existam restrições especiais, atribui sua descrição
     if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
+
+    // Para caso carta seja um ente de baralho baseado em outro
+    if( card instanceof m.Being && card.sourceBeing && !card.isToken ) {
+      // Ajusta designação completa para que contemple nome do ente a que carta se baseia
+      card.content.designation.full = m.languages.snippets.getSomethingOf( card.sourceBeing.content.designation.title, card.content.designation.title );
+
+      // Ajusta título da carta para que seja igual ao do ente em que ela se baseia
+      card.content.designation.title = card.sourceBeing.content.designation.title;
+    }
   }
 
   // Reproduz uma carta, através de seus dados de registro

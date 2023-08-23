@@ -98,7 +98,9 @@ import * as m from '../../../../modules.js';
         },
         // Texto sobre quantidade de cartas por estado de preparo
         getCardsByReadinessValue: function ( cards ) {
-          return cards.reduce( ( accumulator, current ) => accumulator += `${ current.content.designation.full } (Em ${ current.slot?.name })\n`, '' );
+          return cards.reduce(
+            ( accumulator, current ) => accumulator += `${ current.content.designation.full }${ current.slot ? ` (Em ${ current.slot.name })` : '' }\n`, ''
+          );
         },
         // Texto para ícone de pontos de destino de dado jogador
         getFatePointsDescription: function ( parity ) {
@@ -348,8 +350,11 @@ import * as m from '../../../../modules.js';
         // Adiciona descritor de obra-prima, se aplicável
         if( attachment.content.typeset.grade == 'masterpiece' ) attachmentText += ` ${ m.languages.keywords.getItemGrade( 'masterpiece' ) }`;
 
+        // Caso vinculado não esteja em uma casa e não seja um equipamento embutido, encerra função
+        if( !attachment.slot && !attachment.isEmbedded ) return attachmentText;
+
         // Inclui adendo sobre origem de alvo
-        attachmentText += attachment.isEmbedded ? ' (Embutido' : ` (Em ${ attachment.slot.name }`;
+        attachmentText += attachment.slot ? ` (Em ${ attachment.slot.name }` : ' (Embutido';
 
         // Inclui cartas vinculadas a alvo, se existentes
         if( directCardAttachments.length ) {
@@ -359,7 +364,7 @@ import * as m from '../../../../modules.js';
           // Acrescenta nome de vinculados
           attachmentText += directCardAttachments.map( subAttachment =>
             subAttachment.content.designation.title.toLowerCase() +
-            ( subAttachment.isEmbedded ? ' embutido' : ` em ${ subAttachment.slot.name }` )
+            ( subAttachment.slot ? ` em ${ subAttachment.slot.name }` : subAttachment.isEmbedded ? ' embutido' : '' )
           ).join( ', ' );
         }
 
@@ -389,6 +394,15 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para pontos gastos de manobras
         frameData.spentPoints = 'Pontos gastos';
 
+        // Texto suspenso para seção conjunta de canalização e vinculados
+        frameData.channelingAndAttachments =
+          `${ m.languages.keywords.getStat( 'channeling' ) } e ${ m.languages.keywords.getMisc( 'attachment', { plural: true } ) }`;
+
+        // Texto suspenso para valores do mana de sendas
+        frameData.manaQuantity = {
+          path: 'Mana da Senda', total: 'Mana Total'
+        };
+
         // Encerra execução da função caso ente não seja um humanoide
         if( !( sourceComponent instanceof m.Humanoid ) ) return;
 
@@ -402,42 +416,65 @@ import * as m from '../../../../modules.js';
           off: 'Mão inábil com ',
           all: 'Ambas as mãos com '
         };
-
-        // Texto suspenso para valores do mana de sendas
-        frameData.manaQuantity = {
-          path: 'Mana da Senda', total: 'Mana Total'
-        };
       }
 
       // Retorna dados de equipamentos
       function getItemData() {
-        // Identificadores
-        var [ sourceAttacher, sourceOwner ] = [ sourceComponent.attacher, sourceComponent.owner ];
+        // Define texto suspenso para seção de alvo
+        frameData.target = ( function () {
+          // Para caso componente não seja vinculável
+          if( !sourceComponent.isToAttach ) return 'Invinculável';
 
-        // Texto suspenso para seção de alvo
-        frameData.target =
-          !sourceComponent.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
-            `Pertencido a ${ sourceOwner.content.designation.full } em ${ sourceOwner.slot.name }` : (
-              `Pertencido a ${ sourceOwner.content.designation.full } em ${ sourceOwner.slot.name }\n` +
-              `Vinculado a ${ sourceAttacher.content.designation.full } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
-            );
+          // Para caso componente não tenha um vinculante
+          if( !sourceComponent.attacher ) return 'Vinculável';
+
+          // Captura dados sobre dono e vinculante do equipamento
+          let text = '',
+              [ sourceOwner, sourceAttacher ] = [ sourceComponent.owner, sourceComponent.attacher ],
+              ownerSlotSnippet = sourceOwner.slot ? ` em ${ sourceOwner.slot.name }` : '',
+              attacherSlotSnippet = sourceAttacher.slot ? ` em ${ sourceAttacher.slot.name }` : ownerSlotSnippet;
+
+          // Acrescenta informação sobre dono do equipamento
+          text += `Pertencido a ${ sourceOwner.content.designation.full }${ ownerSlotSnippet }`;
+
+          // Caso o vinculante seja diferente do dono, acrescenta informação sobre o vinculante
+          if( sourceAttacher != sourceOwner ) text += `\nVinculado a ${ sourceAttacher.content.designation.title }${ attacherSlotSnippet }`;
+
+          // Retorna texto
+          return text;
+        } )();
       }
 
       // Retorna dados de magias
       function getSpellData() {
-        // Identificadores
-        var [ sourceAttacher, sourceOwner ] = [ sourceComponent.attacher, sourceComponent.owner ];
+        // Define texto suspenso para seção de alvo
+        frameData.target = ( function () {
+          // Identificadores
+          var text = '',
+              sourceOwner = sourceComponent.owner,
+              ownerSlotSnippet = sourceOwner?.slot ? ` em ${ sourceOwner.slot.name }` : '';
 
-        // Texto suspenso para seção de alvo
-        frameData.target = (
-          ( sourceOwner ? `Pertencido a ${ sourceOwner.content.designation.full } em ${ sourceOwner.slot.name }` : '' ) +
-          ( sourceAttacher && sourceAttacher instanceof m.Card ?
-              `\nVinculado a ${ sourceAttacher.content.designation.full } em ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
-            sourceAttacher && sourceAttacher instanceof m.CardSlot ?
-              `\nVinculado a ${ sourceAttacher.name }` :
-            sourceComponent.isToAttach ? '\nVinculável' : '\nInvinculável'
-          )
-        ).trimStart();
+          // Caso magia tenha um dono, acrescenta essa informação
+          if( sourceOwner ) text += `Pertencido a ${ sourceOwner.content.designation.full }${ ownerSlotSnippet }\n`;
+
+          // Caso componente não seja vinculável, adiciona essa informação e retorna texto
+          if( !sourceComponent.isToAttach ) return text += 'Invinculável';
+
+          // Caso componente não tenha um vinculante, adiciona essa informação e retorna texto
+          if( !sourceComponent.attacher ) return text += 'Vinculável';
+
+          // Caso vinculante do componente seja uma casa, adiciona essa informação e retorna texto
+          if( sourceComponent.attacher instanceof m.CardSlot ) return text += `Vinculado a ${ sourceComponent.attacher.name }`;
+
+          // Captura dados do vinculante
+          let sourceAttacher = sourceComponent.attacher,
+              attacherName = sourceAttacher.content.designation[ sourceAttacher instanceof m.Being ? 'full' : 'title' ],
+              cardSlot = sourceAttacher.slot ?? sourceAttacher.owner?.slot ?? null,
+              attacherSlotSnippet = cardSlot ? ` em ${ cardSlot.name }` : '';
+
+          // Inclui informação sobre vinculante, e retorna texto
+          return text += `Vinculado a ${ attacherName }${ attacherSlotSnippet }`;
+        } )();
 
         // Texto suspenso para seção de polaridade
         frameData.oppositeSpell = sourceComponent.oppositeSpell ? `Magia oposta: ${ new sourceComponent.oppositeSpell().content.designation.title }` : '';

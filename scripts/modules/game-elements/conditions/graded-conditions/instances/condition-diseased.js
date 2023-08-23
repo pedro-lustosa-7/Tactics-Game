@@ -160,6 +160,9 @@ defineProperties: {
       // Não executa função caso condição não tenha mais um alvo
       if( !this.target ) return;
 
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !this.currentExecution );
+
       // Captura e inicia execução do efeito
       ( this.currentExecution = executeEffect() ).next();
 

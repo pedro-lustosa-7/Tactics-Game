@@ -658,8 +658,9 @@ export { GameCondition } from './modules/game-elements/conditions/game-condition
 export { BinaryCondition } from './modules/game-elements/conditions/binary-conditions/binary-condition.js';
 export { ConditionIncapacitated } from './modules/game-elements/conditions/binary-conditions/instances/condition-incapacitated.js';
 export { ConditionStunned } from './modules/game-elements/conditions/binary-conditions/instances/condition-stunned.js';
-export { ConditionPossessed } from './modules/game-elements/conditions/binary-conditions/instances/condition-possessed.js';
 export { ConditionGuarded } from './modules/game-elements/conditions/binary-conditions/instances/condition-guarded.js';
+export { ConditionPossessed } from './modules/game-elements/conditions/binary-conditions/instances/condition-possessed.js';
+export { ConditionProjected } from './modules/game-elements/conditions/binary-conditions/instances/condition-projected.js';
 
 ///// Condições Graduais
 export { GradedCondition } from './modules/game-elements/conditions/graded-conditions/graded-condition.js';

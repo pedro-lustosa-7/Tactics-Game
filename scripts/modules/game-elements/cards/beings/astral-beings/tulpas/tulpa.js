@@ -6,49 +6,59 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Tulpa = function ( config = {} ) {
   // Iniciação de propriedades
-  Tulpa.init( this, config.summoner );
+  Tulpa.init( this );
 
   // Identificadores
   var { summoner } = config,
-      { attributes } = this.content.stats,
-      postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
+      channeling = summoner?.content.stats.combativeness.channeling,
+      matchFlow = m.GameMatch.current.flow;
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( [ 'metoth', 'voth' ].every( path => channeling?.paths[ path ].skill ) );
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
   // Configurações pós-superconstrutor
+  postConfig: {
+    // Identificadores
+    let { attributes } = this.content.stats;
 
-  /// Definição dos valores originais dos atributos
+    // Definição dos valores originais dos atributos
 
-  //// Energia
-  attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
+    /// Energia
+    attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
 
-  //// Outros atributos
-  for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
+    /// Outros atributos
+    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
+  }
 
   // Eventos
 
   /// Para restaurar energia em pós-combates
-  m.events.flowChangeEnd.finish.add( postCombat.getChild( 'being-block' ), () => attributes.restore( 2, 'energy' ) );
+  m.events.flowChangeEnd.finish.add( matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'being-block' ), this.restoreEnergy, { context: this } );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Tulpa.init = function ( astralBeing, summoner ) {
+  Tulpa.init = function ( astralBeing ) {
     // Chama 'init' ascendente
-    m.AstralBeing.init( astralBeing, summoner );
+    m.AstralBeing.init( astralBeing );
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( astralBeing instanceof Tulpa );
-      m.oAssert( summoner.content.stats.combativeness.channeling.paths.metoth.skill );
-    }
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Tulpa );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
     astralBeing.name = 'tulpa';
+
+    /// Restaura energia da tulpa
+    astralBeing.restoreEnergy = function () {
+      // Restaura 2 pontos de energia por vez
+      return this.content.stats.attributes.restore( 2, 'energy' );
+    }
 
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;

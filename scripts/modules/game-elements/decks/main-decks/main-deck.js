@@ -138,43 +138,49 @@ defineProperties: {
       return dataObject;
     }
 
-    /// Atualiza colocação de carta alvo em listas de atividade do baralho
-    deck.updateActivityLists = function ( eventData ) {
-      // Identificadores
-      var { eventTarget, formerActivity } = eventData;
+    /// Atualiza colocação de carta alvo em arranjos de atividade do baralho
+    deck.updateActivityLists = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventTarget: card, formerActivity } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventTarget instanceof m.Card );
-        m.oAssert( formerActivity == 'unlinked' || this.cards[ formerActivity ].includes( eventTarget ) );
+        m.oAssert( eventCategory == 'card-activity' );
+        m.oAssert( card instanceof m.Card );
       }
 
-      // Remove carta da lista de cartas sob sua atividade atual
-      this.cards[ formerActivity ]?.splice( this.cards[ formerActivity ].indexOf( eventTarget ), 1 );
+      // Identificadores pós-validação
+      var activityIndex = this.cards[ formerActivity ]?.indexOf( card ) ?? -1;
 
-      // Adiciona carta à lista de cartas de sua nova atividade
-      this.cards[ eventTarget.activity ]?.push( eventTarget );
+      // Caso carta exista no arranjo de sua atividade antiga, retira-a de lá
+      if( activityIndex != -1 ) this.cards[ formerActivity ].splice( activityIndex, 1 );
+
+      // Quando existente, adiciona carta ao arranjo de cartas de sua nova atividade
+      this.cards[ card.activity ]?.push( card );
     }
 
-    /// Atualiza colocação de carta alvo em lista de uso do baralho
-    deck.updateUseList = function ( eventData ) {
+    /// Atualiza colocação de carta alvo em arranjo de cartas em uso do baralho
+    deck.updateUseList = function ( eventData = {} ) {
+      // Apenas executa função caso alvo do uso seja igual ao alvo do evento
+      if( eventData.eventTarget != eventData.useTarget ) return;
+
       // Identificadores
-      var { eventTarget, useTarget } = eventData;
+      var { eventCategory, eventTarget: card, useTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( useTarget instanceof m.Card );
-
-      // Apenas executa função caso alvo do uso seja igual ao alvo do evento
-      if( eventTarget != useTarget ) return;
-
-      // Para caso carta atualmente esteja em uso
-      if( useTarget.isInUse ) {
-        // Adiciona carta à lista de cartas em uso, caso ela ainda não esteja lá
-        if( !this.cards.inUse.includes( useTarget ) ) this.cards.inUse.push( useTarget );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'card-use' );
+        m.oAssert( card instanceof m.Card );
       }
 
-      // Do contrário, remove carta da lista de cartas em uso, caso ela esteja lá
-      else if( this.cards.inUse.includes( useTarget ) ) this.cards.inUse.splice( this.cards.inUse.indexOf( useTarget ), 1 );
+      // Para caso carta atualmente esteja em uso
+      if( card.isInUse ) {
+        // Adiciona carta ao arranjo de cartas em uso, caso ela ainda não esteja lá
+        if( !this.cards.inUse.includes( card ) ) this.cards.inUse.push( card );
+      }
+
+      // Do contrário, remove carta do arranjo de cartas em uso, caso ela esteja lá
+      else if( this.cards.inUse.includes( card ) ) this.cards.inUse.splice( this.cards.inUse.indexOf( card ), 1 );
     }
 
     // Atribuição de propriedades de 'cards'

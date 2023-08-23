@@ -69,13 +69,13 @@ defineProperties: {
     table.name = 'table';
 
     /// Dono
-    table.owner = undefined;
+    table.owner = null;
 
     /// Paridade
     table.parity = '';
 
     /// Grade
-    table.grid = undefined;
+    table.grid = null;
   }
 }
 

@@ -49,7 +49,7 @@ defineProperties: {
 
     /// Inicia efeitos da condição
     condition.begin = function ( eventData = {} ) {
-      // Identificadores
+      // Identificadores pré-validação
       var { eventCategory, eventType, conditionTarget: target } = eventData;
 
       // Validação
@@ -58,8 +58,14 @@ defineProperties: {
         m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
       }
 
-      // Atualiza eventual texto suspenso do alvo da condição
-      m.Being.updateReadinessText( { currentTarget: target } );
+      // Identificadores pós-validação
+      var { controller: beingController, owner: beingOwner } = target.getRelationships();
+
+      // Impede ações em andamento do alvo da condição
+      m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
+
+      // Caso controlador do alvo seja diferente de seu dono, atualiza eventual texto suspenso do alvo da condição
+      if( beingController != beingOwner ) m.Being.updateReadinessText( { currentTarget: target } );
 
       // Retorna condição
       return this;
@@ -67,17 +73,20 @@ defineProperties: {
 
     /// Encerra efeitos da condição
     condition.finish = function ( eventData = {} ) {
-      // Identificadores
+      // Identificadores pré-validação
       var { eventCategory, eventType, conditionTarget: target } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && eventType == 'drop' && target instanceof this.targetType );
 
+      // Identificadores pós-validação
+      var { controller: beingController, owner: beingOwner } = target.getRelationships();
+
       // Impede ações em andamento do alvo da condição
       m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
 
-      // Atualiza eventual texto suspenso do alvo da condição
-      m.Being.updateReadinessText( { currentTarget: target } );
+      // Caso controlador do alvo seja diferente de seu dono, atualiza eventual texto suspenso do alvo da condição
+      if( beingController != beingOwner ) m.Being.updateReadinessText( { currentTarget: target } );
 
       // Retorna condição
       return this;

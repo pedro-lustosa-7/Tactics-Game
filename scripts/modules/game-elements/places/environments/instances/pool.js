@@ -77,16 +77,16 @@ defineProperties: {
     pool.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-pool' ] );
 
     /// Dono
-    pool.owner = undefined;
+    pool.owner = null;
 
     /// Paridade
     pool.parity = '';
 
     /// Banca
-    pool.table = undefined;
+    pool.table = null;
 
     /// Reserva
-    pool.reserve = undefined;
+    pool.reserve = null;
 
     /// Coloca carta em seu ambiente
     pool.put = function ( card ) {

@@ -36,6 +36,10 @@ export const mixinChanneling = function () {
       current: {},
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
       restore: function ( number, path ) {
+        // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma restauração de energia
+        if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
+          return ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.restore( number, 'energy' );
+
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( Number.isInteger( number ) && number >= 0 );
@@ -67,6 +71,10 @@ export const mixinChanneling = function () {
       },
       // Diminui valor atual de mana de uma senda segundo íntegro passado, até o valor mínimo de 0
       reduce: function ( number, path ) {
+        // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma redução de energia
+        if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
+          return ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reduce( number, 'energy' );
+
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( Number.isInteger( number ) && number >= 0 );
@@ -101,6 +109,10 @@ export const mixinChanneling = function () {
       },
       // Redefine valor atual de mana das sendas alvos para seu valor original
       reset: function ( ...paths ) {
+        // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma redefinição de sua energia
+        if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
+          return ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reset( 'energy' );
+
         // Por padrão, define sendas como todas as atuais
         if( !paths.length ) paths = Object.keys( this.current ).filter( path => path != 'total' );
 

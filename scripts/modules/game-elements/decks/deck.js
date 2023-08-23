@@ -91,7 +91,7 @@ defineProperties: {
         m.oAssert( cards.every( card => !card.isToken ) );
         m.oAssert( cards.every( card => !card.isEmbedded ) );
         m.oAssert( cards.every( card => !card.attachments.external.length ) );
-        m.oAssert( cards.every( card => !card.content.stats.command || ( this == mainDeck && !this.cards.commander ) ) );
+        m.oAssert( cards.every( card => !card.content.stats.command || this == mainDeck && !this.cards.commander ) );
       }
 
       // Não executa função caso não haja cartas a serem adicionadas
@@ -297,14 +297,14 @@ defineProperties: {
               // Para criaturas
               case '2':
                 cardValue +=
-                  card instanceof m.Human    ? '1' :
-                  card instanceof m.Orc      ? '2' :
-                  card instanceof m.Elf      ? '3' :
-                  card instanceof m.Dwarf    ? '4' :
-                  card instanceof m.Halfling ? '5' :
-                  card instanceof m.Gnome    ? '6' :
-                  card instanceof m.Goblin   ? '7' :
-                  card instanceof m.Ogre     ? '8' : '0';
+                  ( card.sourceBeing ?? card ) instanceof m.Human    ? '1' :
+                  ( card.sourceBeing ?? card ) instanceof m.Orc      ? '2' :
+                  ( card.sourceBeing ?? card ) instanceof m.Elf      ? '3' :
+                  ( card.sourceBeing ?? card ) instanceof m.Dwarf    ? '4' :
+                  ( card.sourceBeing ?? card ) instanceof m.Halfling ? '5' :
+                  ( card.sourceBeing ?? card ) instanceof m.Gnome    ? '6' :
+                  ( card.sourceBeing ?? card ) instanceof m.Goblin   ? '7' :
+                  ( card.sourceBeing ?? card ) instanceof m.Ogre     ? '8' : '0';
                 break;
               // Para equipamentos
               case '3':
@@ -341,19 +341,17 @@ defineProperties: {
 
       // Define arranjos de cartas do baralho segundo seu tipo primitivo
       segmentCards: {
-        // Definição dos entes
-        cards.beings = cards.filter( card => card instanceof m.Being );
-
         // Definição do comandante
-        cards.commander = cards.beings.find( card => card.content.stats?.command );
+        cards.commander = cards.find( card => !card.astralForm && ( card.sourceBeing ?? card ).content.stats.command );
+
+        // Definição dos entes
+        cards.beings = cards.filter( card => card instanceof m.Being && !card.astralForm );
 
         // Definição das criaturas
-        cards.creatures = cards.commander ?
-          cards.beings.slice( 0, cards.beings.indexOf( cards.commander ) ).concat( cards.beings.slice( cards.beings.indexOf( cards.commander ) + 1 ) ) :
-          cards.beings;
+        cards.creatures = cards.beings.filter( card => !card.content.stats.command && !card.sourceBeing?.content.stats.command );
 
         // Definição dos ativos
-        cards.assets = cards.filter( card => !cards.beings.includes( card ) );
+        cards.assets = cards.filter( card => [ m.Item, m.Spell ].some( constructor => card instanceof constructor ) );
 
         // Definição dos equipamentos
         cards.items = cards.assets.filter( card => card instanceof m.Item );
@@ -594,7 +592,7 @@ defineProperties: {
         // Valida escopos
         function validateScopes( keys, superScope ) {
           // Identificadores
-          var linkedKeys = keys.reduce( ( accumulator, current ) => accumulator += current[0].toUpperCase() + current.slice( 1 ) ),
+          var linkedKeys = keys.reduce( ( accumulator, current ) => accumulator += current[ 0 ].toUpperCase() + current.slice( 1 ) ),
               targetScope = commandScopes[ superScope ][ linkedKeys ],
               scopeCards = cards[ superScope + 's' ],
               sideDeckScopeCards = sideDeck?.cards[ superScope + 's' ],
@@ -661,9 +659,9 @@ defineProperties: {
     /// Ajusta moedas gastas do baralho e valor atual de moedas de suas cartas
     deck.adjustCoins = function ( eventData = {} ) {
       // Identificadores
-      var deckHasDwarf = this.cards.beings.some( card => card instanceof m.Dwarf ),
-          deckHasElfChanneler = this.cards.beings.some( card => card instanceof m.Elf && card.content.stats.combativeness.channeling ),
-          { eventType, cards } = eventData;
+      var { eventType, cards } = eventData,
+          deckHasDwarf = this.cards.beings.some( card => card instanceof m.Dwarf ),
+          deckHasElfChanneler = this.cards.beings.some( card => card instanceof m.Elf && card.content.stats.combativeness.channeling );
 
       // Validação
       if( m.app.isInDevelopment ) {

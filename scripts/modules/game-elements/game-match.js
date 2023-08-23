@@ -249,48 +249,63 @@ defineProperties: {
       }
     }
 
-    // Configura uma ficha convocada na partida
-    match.configToken = function ( eventData = {} ) {
+    // Configura um ente gerado no decorrer de uma partida
+    match.configBeing = function ( eventData = {} ) {
       // Identificadores
       var { flow: matchFlow } = this,
-          { summon: token, eventCategory, eventType } = eventData;
+          { eventCategory, eventType, summon: being } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( token.isToken );
-        m.oAssert( eventCategory == 'summon-change' && eventType == 'summon-in' );
+        m.oAssert( being instanceof m.Being );
+        m.oAssert( !eventCategory || eventCategory == 'summon-change' );
+        m.oAssert( !eventType || eventType == 'summon-in' );
       }
 
-      // Gera símbolo da ficha
-      token.body.buildSymbol();
+      // Gera símbolo do ente
+      being.body.buildSymbol();
+
+      // Para caso ente seja uma ficha controlável
+      if( being.isToken && !being.isUncontrollable ) {
+        // Identificadores
+        let { infoBar } = m.GameScreen.current;
+
+        // Caso ainda não exista, adiciona evento para, na barra de informações, atualizar seção de dados da disponibilidade da carta segunda mudança da atividade
+        if( !being.listeners( 'card-activity-end-any' ).some( listener => listener == infoBar.updateReadinessData ) )
+          m.events.cardActivityEnd.any.add( being, infoBar.updateReadinessData, { context: infoBar } );
+
+        // Caso ainda não exista, adiciona evento para, na barra de informações, atualizar seção de dados da disponibilidade da carta segunda mudança da disponibilidade
+        if( !being.listeners( 'being-readiness-end-any' ).some( listener => listener == infoBar.updateReadinessData ) )
+          m.events.beingReadinessEnd.any.add( being, infoBar.updateReadinessData, { context: infoBar } );
+      }
 
       // Caso período atual não seja o do combate ou o da remobilização, encerra função
       if( ![ m.CombatPeriod, m.RedeploymentPeriod ].some( constructor => matchFlow.period instanceof constructor ) ) return;
 
-      // Define ações da ficha
-      matchFlow.period.setActions( { targetCards: [ token ] } );
+      // Define ações do ente
+      matchFlow.period.setActions( { targetCards: [ being ] } );
 
       // Caso período atual não seja o do combate, encerra função
       if( !( matchFlow.period instanceof m.CombatPeriod ) ) return;
 
-      // Para configurar jogada da ficha
+      // Para configurar jogada do ente
       setupMove: {
         // Identificadores
-        let ownerParity = token.summoner.deck.owner.parity,
-            tokenSegmentNumber = token.content.stats.attributes.current.initiative,
-            moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ tokenSegmentNumber }` ),
+        let ownerParity = being.getRelationships().owner.parity,
+            beingSegmentNumber = being.content.stats.attributes.current.initiative,
+            moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ beingSegmentNumber }` ),
             moveParity = moveSegment.getChild( `${ ownerParity }-parity` );
 
-        // Gera jogada para a ficha, e a adiciona ao palco do fluxo atual
-        let move = new m.FlowMove( { parent: moveParity, source: token } ).add();
+        // Gera jogada para o ente, e o adiciona ao palco do fluxo atual
+        let move = new m.FlowMove( { parent: moveParity, source: being } ).add();
 
-        // Para caso segmento de preparo da ficha já tenha se passado, ou seja o atual e paridade da ficha já tenha se passado
+        // Para caso segmento de preparo do ente já tenha se passado, ou seja o atual e paridade do ente já tenha se passado
         if( !moveParity.checkIfIsAfter( matchFlow.parity, matchFlow.period ) ) {
           // Abre jogada
           move.isOpen = true;
 
-          // Atualiza disponibilidade da ficha
-          token.readiness.update();
+          // Programa atualização da disponibilidade do ente
+          setTimeout( being.readiness.update.bind( being.readiness ) );
         }
       }
     }
@@ -308,10 +323,10 @@ defineProperties: {
     let players = match.players;
 
     /// Ímpar
-    players.odd = undefined;
+    players.odd = null;
 
     /// Par
-    players.even = undefined;
+    players.even = null;
 
     /// Retorna um ou mais jogadores, conforme argumento passado
     players.get = function ( playerType ) {
@@ -383,115 +398,10 @@ defineProperties: {
     let decks = match.decks;
 
     /// Ímpar
-    decks.odd = undefined;
+    decks.odd = null;
 
     /// Par
-    decks.even = undefined;
-
-    /// Configura cartas de baralhos
-    decks.config = function ( parities = [ 'odd', 'even' ] ) {
-      // Itera por paridades
-      for( let parity of parities ) {
-        // Captura baralhos do jogador alvo
-        let playerGameDeck = this[ parity ],
-            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
-
-        // Itera por baralhos do jogador alvo
-        for( let deck of playerDecks ) {
-          // Itera por cartas do baralho alvo
-          for( let card of deck.cards ) {
-            // Adiciona evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
-            m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
-
-            // Adiciona evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
-            m.events.cardUseEnd.useInOut.add( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
-
-            // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
-            m.events.cardActivityEnd.any.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
-
-            // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
-            m.events.cardUseEnd.useInOut.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
-
-            // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
-            m.events.cardActivityEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
-
-            // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
-            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.useInOut.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
-
-            // Adiciona evento para configurar fichas convocadas
-            m.events.summonChangeEnd.summonIn.add( card, match.configToken, { context: match } );
-          }
-        }
-      }
-    }
-
-    /// Dispõe baralhos em seus róis
-    decks.arrange = function ( parities = [ 'odd', 'even' ] ) {
-      // Itera por paridades
-      for( let parity of parities ) {
-        // Captura baralhos do jogador alvo
-        let playerGameDeck = this[ parity ],
-            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
-
-        // Itera por baralhos do jogador alvo
-        for( let deck of playerDecks ) {
-          // Itera por cartas do baralho alvo
-          for( let card of deck.cards ) {
-            // Coloca carta em seu respectivo ambiente
-            match.environments.pools[ parity ].put( card );
-
-            // Suspende cartas no baralho principal
-            if( deck instanceof m.MainDeck ) card.inactivate( 'suspended' );
-          }
-        }
-      }
-    }
-
-    /// Desconfigura cartas de baralhos
-    decks.unconfig = function ( parities = [ 'odd', 'even' ] ) {
-      // Itera por paridades
-      for( let parity of parities ) {
-        // Captura baralhos do jogador alvo
-        let playerGameDeck = this[ parity ],
-            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
-
-        // Itera por baralhos do jogador alvo
-        for( let deck of playerDecks ) {
-          // Itera por cartas do baralho alvo
-          for( let card of deck.cards ) {
-            // Remove evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
-            m.events.cardActivityEnd.any.remove( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
-
-            // Remove evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
-            m.events.cardUseEnd.useInOut.remove( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
-
-            // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
-            m.events.cardActivityEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
-
-            // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
-            m.events.cardUseEnd.useInOut.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
-
-            // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
-            m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
-
-            // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
-            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.useInOut.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
-
-            // Remove evento para configurar fichas convocadas
-            m.events.summonChangeEnd.summonIn.remove( card, match.configToken, { context: match } );
-          }
-        }
-      }
-    }
-
-    /// Remove dos ambientes da partida todas as cartas de baralhos
-    decks.clear = function ( parities = [ 'odd', 'even' ] ) {
-      // Remoção das cartas do campo
-      match.environments.field.clear( ...parities );
-
-      // Remoção das cartas dos róis
-      for( let parity of parities ) match.environments.pools[ parity ].clear();
-    }
+    decks.even = null;
 
     /// Retorna todas as cartas em baralhos, e suas fichas
     decks.getAllCards = function ( config = {} ) {
@@ -517,11 +427,138 @@ defineProperties: {
       return cardsArray;
     }
 
+    /// Configura cartas de baralhos
+    decks.config = function ( cards = this.getAllCards( { skipTokens: true } ) ) {
+      // Identificadores
+      var { infoBar } = m.GameScreen.current;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current instanceof m.MatchScreen );
+
+      // Itera por cartas alvo
+      for( let card of cards ) {
+        // Identificadores
+        let mainDeck = card.getRelationships().owner.gameDeck;
+
+        // Adiciona evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
+        m.events.cardActivityEnd.any.add( card, mainDeck.updateActivityLists, { context: mainDeck } );
+
+        // Adiciona evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
+        m.events.cardUseEnd.useInOut.add( card, mainDeck.updateUseList, { context: mainDeck } );
+
+        // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
+        m.events.cardActivityEnd.any.add( card, infoBar.updateDeckData, { context: infoBar } );
+
+        // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
+        m.events.cardUseEnd.useInOut.add( card, infoBar.updateDeckData, { context: infoBar } );
+
+        // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
+        m.events.cardActivityEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+
+        // Para caso carta seja um ente
+        if( card instanceof m.Being ) {
+          // Adiciona evento para, na barra de informações, atualizar seção de dados da disponibilidade da carta segunda mudança da atividade
+          m.events.cardActivityEnd.any.add( card, infoBar.updateReadinessData, { context: infoBar } );
+
+          // Adiciona evento para, na barra de informações, atualizar seção de dados da disponibilidade da carta segunda mudança da disponibilidade
+          m.events.beingReadinessEnd.any.add( card, infoBar.updateReadinessData, { context: infoBar } );
+        }
+
+        // Do contrário
+        else {
+          // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
+          m.events.cardUseEnd.useInOut.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+        }
+
+        // Adiciona evento para configurar fichas convocadas
+        m.events.summonChangeEnd.summonIn.add( card, match.configBeing, { context: match } );
+      }
+    }
+
+    /// Desconfigura cartas de baralhos
+    decks.unconfig = function ( cards = this.getAllCards( { skipTokens: true } ) ) {
+      // Identificadores
+      var { infoBar } = m.GameScreen.current;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current instanceof m.MatchScreen );
+
+      // Itera por cartas alvo
+      for( let card of cards ) {
+        // Identificadores
+        let mainDeck = card.getRelationships().owner.gameDeck;
+
+        // Remove evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
+        m.events.cardActivityEnd.any.remove( card, mainDeck.updateActivityLists, { context: mainDeck } );
+
+        // Remove evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
+        m.events.cardUseEnd.useInOut.remove( card, mainDeck.updateUseList, { context: mainDeck } );
+
+        // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
+        m.events.cardActivityEnd.any.remove( card, infoBar.updateDeckData, { context: infoBar } );
+
+        // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
+        m.events.cardUseEnd.useInOut.remove( card, infoBar.updateDeckData, { context: infoBar } );
+
+        // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
+        m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+
+        // Para caso carta seja um ente
+        if( card instanceof m.Being ) {
+          // Remove evento para, na barra de informações, atualizar seção de dados da disponibilidade da carta segunda mudança da atividade
+          m.events.cardActivityEnd.any.remove( card, infoBar.updateReadinessData, { context: infoBar } );
+
+          // Remove evento para, na barra de informações, atualizar seção de dados da disponibilidade da carta segunda mudança da disponibilidade
+          m.events.beingReadinessEnd.any.remove( card, infoBar.updateReadinessData, { context: infoBar } );
+        }
+
+        // Do contrário
+        else {
+          // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
+          m.events.cardUseEnd.useInOut.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+        }
+
+        // Remove evento para configurar fichas convocadas
+        m.events.summonChangeEnd.summonIn.remove( card, match.configBeing, { context: match } );
+      }
+    }
+
+    /// Dispõe baralhos em seus róis
+    decks.arrange = function ( parities = [ 'odd', 'even' ] ) {
+      // Itera por paridades
+      for( let parity of parities ) {
+        // Captura baralhos do jogador alvo
+        let playerGameDeck = this[ parity ],
+            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
+
+        // Itera por baralhos do jogador alvo
+        for( let deck of playerDecks ) {
+          // Itera por cartas do baralho alvo
+          for( let card of deck.cards ) {
+            // Coloca carta em seu respectivo ambiente
+            match.environments.pools[ parity ].put( card );
+
+            // Suspende cartas no baralho principal
+            if( deck instanceof m.MainDeck ) card.inactivate( 'suspended' );
+          }
+        }
+      }
+    }
+
+    /// Remove dos ambientes da partida todas as cartas de baralhos
+    decks.clear = function ( parities = [ 'odd', 'even' ] ) {
+      // Remoção das cartas do campo
+      match.environments.field.clear( ...parities );
+
+      // Remoção das cartas dos róis
+      for( let parity of parities ) match.environments.pools[ parity ].clear();
+    }
+
     // Atribuição de propriedades de 'environments'
     let environments = match.environments;
 
     /// Campo
-    environments.field = undefined;
+    environments.field = null;
 
     /// Róis
     environments.pools = {};
@@ -613,10 +650,10 @@ defineProperties: {
     let pools = environments.pools;
 
     /// Ímpar
-    pools.odd = undefined;
+    pools.odd = null;
 
     /// Par
-    pools.even = undefined;
+    pools.even = null;
 
     // Atribuição de propriedades de 'flow'
     let flow = match.flow;

@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Coletividade Mágica – Implementado via parte do código de 'clearData', em 'action-channel', e 'adjustDisuseActivity', em 'spell'
+      // Coletividade Mágica – Implementado via método local 'checkSharedMagic'
       sharedMagic: {
         name: 'shared-magic'
       },
@@ -126,16 +126,40 @@ defineProperties: {
     } ) );
   }
 
+  // Verificação do dono da magia para aplicação do efeito da característica 'sharedMagic'
+  Gnome.checkSharedMagic = function ( spell ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( spell instanceof m.Spell );
+      m.oAssert( spell.owner );
+      m.oAssert( spell.activity == 'active' );
+    }
+
+    // Identificadores
+    var { owner } = spell;
+
+    // Caso dono da magia não seja um gnomo e não tenha um ente modelo que o seja, indica que efeito da característica não foi aplicado
+    if( [ owner, owner.sourceBeing ].every( being => !( being instanceof this ) ) ) return false;
+
+    // Suspende magia passada
+    spell.inactivate( 'suspended' );
+
+    // Indica que efeito da característica foi aplicado
+    return true;
+  }
+
   // Ativação do efeito da característica 'inbredVoth'
   Gnome.triggerInbredVoth = function ( eventData = {} ) {
-    // Identificadores
-    var targetGnomes = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } ).filter( card =>
-          card instanceof Gnome && [ 'active', 'suspended' ].includes( card.activity )
-        ),
-        { eventCategory, eventType, eventTarget } = eventData;
+    // Identificadores pré-validação
+    var { eventCategory, eventType, eventTarget } = eventData;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget.name.startsWith( 'pre-combat' ) );
+
+    // Identificadores pós-validação
+    var targetGnomes = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } ).filter( card =>
+          card instanceof this && [ 'active', 'suspended' ].includes( card.activity )
+        );
 
     // Restaura mana de gnomos alvo
     for( let gnome of targetGnomes ) gnome.content.stats.combativeness.channeling.mana.restore( 2, 'voth' );

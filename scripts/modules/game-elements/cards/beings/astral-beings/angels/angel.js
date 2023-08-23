@@ -6,41 +6,44 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Angel = function ( config = {} ) {
   // Iniciação de propriedades
-  Angel.init( this, config.summoner );
+  Angel.init( this );
 
   // Identificadores
-  var { attributes } = this.content.stats;
+  var { summoner } = config,
+      channeling = summoner?.content.stats.combativeness.channeling;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( channeling?.paths.voth.skill >= 3 );
+    m.oAssert( channeling.paths.voth.polarity == 'positive' );
+  }
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
   // Configurações pós-superconstrutor
 
+  /// Nulifica dono da carta
+  this.owner = null;
+
   /// Definição dos valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
+  Object.oAssignByCopy( this.content.stats.attributes.base, this.content.stats.attributes.current );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Angel.init = function ( astralBeing, summoner ) {
+  Angel.init = function ( astralBeing ) {
     // Chama 'init' ascendente
-    m.AstralBeing.init( astralBeing, summoner );
+    m.AstralBeing.init( astralBeing );
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( astralBeing instanceof Angel );
-      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.polarity == 'positive' );
-      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill >= 3 );
-    }
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Angel );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
     astralBeing.name = 'angel';
-
-    /// Nulifica dono da carta
-    astralBeing.owner = null;
 
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = astralBeing.maxAttachments;

@@ -59,6 +59,71 @@ defineProperties: {
 
     /// Custo de fluxo para sustentação
     currentFlowCost.toSustain = 10;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
+      }
+
+      // Invalida dono caso ele seja um ente astral
+      if( owner instanceof m.AstralBeing )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-astral-being' ) );
+
+      // Invalida dono caso ele esteja em uma zona de engajamento
+      if( owner.slot instanceof m.EngagementZone )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-in-engagement-zone' ) );
+
+      // Indica que dono é válido
+      return true;
+    }
+
+    /// Define o alvo da magia
+    effects.setChannelingTarget = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
+
+      // Define o alvo da magia como seu dono
+      spell.target = action.committer;
+
+      // Prossegue com execução da ação
+      return action.currentExecution.next();
+    }
+
+    /// Provoca efeito relativo à sustentação da magia
+    effects.sustainEffect = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'sustain' && eventTarget == spell );
+
+      // Identificadores
+      var { target } = spell,
+          projectedCondition = new m.ConditionProjected();
+
+      // Indica que magia não deve mais ser sustentada
+      spell.isToStopSustain = true;
+
+      // Torna o alvo da magia projetado
+      projectedCondition.apply( target );
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

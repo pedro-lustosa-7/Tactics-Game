@@ -321,13 +321,15 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser de uma senda na que o acionante tenha ao menos 1 nível.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
-        let noticeText = 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo ';
+        let { isEnergy, isWithModifier, polarityBurden } = config,
+            resource = isEnergy ? 'energia' : 'mana',
+            noticeText = `O acionante deve ter ${ resource } suficiente para pagar ao menos o custo mínimo `;
 
         // Adiciona identificação da magia alvo
-        noticeText += config.isWithModifier ? 'da magia final da cadeia' : 'do alvo';
+        noticeText += isWithModifier ? 'da magia final da cadeia' : 'do alvo';
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
-        if( config.polarityBurden ) noticeText += ', incluindo o ônus de polaridade';
+        if( polarityBurden ) noticeText += ', incluindo o ônus de polaridade';
 
         // Ajusta final do texto
         noticeText += '.';
@@ -335,12 +337,31 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
-      case 'target-modifier-mana-cost-must-be-paid':
-        return 'O acionante deve ter mana de Metoth suficiente para pagar ao menos o custo mínimo requerido pelas magias modificadoras.';
-      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana':
-        return 'O acionante deve ter mana de Metoth suficiente para pagar o custo da magia final da cadeia somado ao custo das magias modificadoras.';
-      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana':
-        return 'O acionante deve ter mana total suficiente para pagar o custo da magia final da cadeia somado ao custo das magias modificadoras.';
+      case 'target-modifier-mana-cost-must-be-paid': {
+        // Identificadores
+        let { isEnergy } = config;
+
+        // Retorna texto
+        return isEnergy ?
+          'O custo mínimo de energia requerido pelas magias modificadoras não deve ser maior que o mana base de Metoth do acionante.' :
+          'O acionante deve ter mana de Metoth suficiente para pagar ao menos o custo mínimo requerido pelas magias modificadoras.';
+      }
+      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana': {
+        // Identificadores
+        let { isEnergy } = config;
+
+        // Retorna texto
+        return isEnergy ?
+          'A soma do custo de energia requerido pelas magias da cadeia não deve ser maior que o mana base de Metoth do acionante.' :
+          'O acionante deve ter mana de Metoth suficiente para pagar o custo da magia final da cadeia somado ao custo das magias modificadoras.';
+      }
+      case 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana': {
+        // Identificadores
+        let { isEnergy } = config;
+
+        // Retorna texto
+        return `O acionante deve ter ${ isEnergy ? 'energia' : 'mana total' } suficiente para pagar o custo da magia final da cadeia somado ao custo das magias modificadoras.`;
+      }
       case 'target-invalid-by-antimagic-essence':
         return `Sendo o alvo da magia um anão, a potência prevista da magia deve poder ser ao menos ${ config.minPotency }.`;
       case 'spell-over-max-channeling-flow-cost':
@@ -465,6 +486,10 @@ import * as m from '../../../../modules.js';
         return 'O alvo não deve estar vinculado à magia "Casulo Eólico".';
       case 'player-cannot-use-celestial-appeal':
         return 'Esta magia não pode ser usada por ti, por já teres usado uma magia negativa.';
+      case 'owner-must-not-be-astral-being':
+        return 'O dono não deve ser um ente astral.';
+      case 'owner-must-not-be-in-engagement-zone':
+        return 'O dono não deve estar em uma zona de engajamento.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

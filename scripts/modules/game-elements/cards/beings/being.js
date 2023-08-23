@@ -206,14 +206,8 @@ defineProperties: {
       // Para humanoides
       if( this instanceof m.Humanoid ) return new this.constructor( { level: this.content.typeset.experience.level } );
 
-      // Para mortos-vivos
-      if( this instanceof m.Undead ) return new this.constructor( { summoner: this.summoner, being: this.sourceBeing } );
-
-      // Para outros entes convocáveis
-      if( this.isToken ) return new this.constructor( { summoner: this.summoner } );
-
       // Lança erro, para casos não previstos
-      throw new Error( 'Unpredicted being to copy.' );
+      throw new Error( 'This function does not support copying non-humanoid creatures.' );
     }
 
     /// Converte ente em um objeto literal

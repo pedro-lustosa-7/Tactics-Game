@@ -76,6 +76,10 @@ defineProperties: {
       // Identificadores
       var ownerMana = owner.content.stats.combativeness.channeling.mana;
 
+      // Invalida dono caso ele seja um ente astral
+      if( owner instanceof m.AstralBeing )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-astral-being' ) );
+
       // Invalida dono caso seu mana atual de Metoth seja igual ou maior que seu mana base
       if( ownerMana.current.metoth >= ownerMana.base.metoth )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-current-metoth-mana-must-be-less-than-base' ) );

@@ -19,9 +19,9 @@ import * as m from '../../../../modules.js';
       var cardData = {},
           getCardData = card.content.stats?.command ? getCommanderData :
                         card instanceof m.Humanoid ? getHumanoidData :
+                        card instanceof m.Being ? getNonHumanoidData :
                         card instanceof m.Item ? getItemData :
-                        card instanceof m.Spell ? getSpellData :
-                        card.isToken ? getTokenData : null;
+                        card instanceof m.Spell ? getSpellData : null;
 
       // Popula dados da carta
       getCardData();
@@ -428,8 +428,8 @@ import * as m from '../../../../modules.js';
         } )() );
       }
 
-      // Retorna dados de fichas
-      function getTokenData() {
+      // Retorna dados de entes que não sejam humanoides
+      function getNonHumanoidData() {
         // Identificadores
         var cardRace = card.content.typeset.race,
             cardName = card.name;
@@ -1167,7 +1167,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The mana employed by other paths is nothing more than a derivation of that from Metoth, which is in its raw state.',
                 effects:
-                  'Target must be owner, who chooses 1 non-Metoth path of theirs.\n\n' +
+                  'Target is always owner, who chooses 1 path of theirs other than Metoth.\n\n' +
                   'When [used/sustained], restores 1 mana point of the path chosen by owner.\n\n' +
                   'The mana spent by this spell only decreases the mana from Metoth. In addition, this spell is disused once the current mana of the path chosen by owner equals its base mana.'
               };
@@ -1705,7 +1705,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'This spell has no effect while target\'s will is greater than owner\'s.\n\n' +
                   'During this spell\'s use, every dedicated action chosen for target to commit is declared to you, and takes 2 segments to start.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'liveliness':
               return {
@@ -1715,7 +1715,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not have the maximum number of enlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 unlivened marker; otherwise, gains 1 enlivened marker.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'bravery':
               return {
@@ -1725,17 +1725,17 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not have the maximum number of emboldened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 emboldened marker.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'awe':
               return {
                 title: 'Awe',
                 epigraph:
-                  'Vothes can grant even the vilest of creatures a strong aura of sublimity, in such a way that those around them feel an impulse to revere their presence.',
+                  'Vothes can grant even the vilest of creatures a strong aura of sublimity, such that those around them are fascinated by their presence.',
                 effects:
                   'Target must not have the maximum number of awed markers.\n\n' +
                   'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
-                  'This spells clashes with "Fear". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
+                  'This spell clashes with "Fear". In addition, for spirits, channeling it is a partial action, with G1 range.'
               };
             case 'inspiration':
               return {
@@ -1745,7 +1745,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be exhausted and have 1 or more moves, all of which must have been finished.\n\n' +
                   'When target\'s will equals at least 10 minus the number of this spell\'s sustainings in its current use, this spell is disused, and they become reprepared.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'unliveliness':
               return {
@@ -1755,7 +1755,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not have the maximum number of unlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'rage':
               return {
@@ -1765,7 +1765,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not have the maximum number of enraged markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target gains 1 enraged marker.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'fear':
               return {
@@ -1775,7 +1775,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not have the maximum number of feared markers.\n\n' +
                   'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
-                  'This spells clashes with "Awe". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
+                  'This spell clashes with "Awe". In addition, for spirits, channeling it is a partial action, with G1 range.'
               };
             case 'submission':
               return {
@@ -1785,7 +1785,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must not be exhausted, and must have 1 or more moves.\n\n' +
                   'Prevents target\'s actions, and occupies them. When target\'s will equals at most 1 plus the number of this spell\'s sustainings in its current use, this spell is disused, and they become possessed until the end of your third parity after this spell\'s disuse.\n\n' +
-                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
+                  'For spirits, channeling this spell is a partial action, with G1 range.'
               };
             case 'astral-projection':
               return {
@@ -1793,8 +1793,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The material plane is only one of many in the universe. The others, collectively known as the astral, contain realities little understood, but accessible by consciousnesses outside a physical body.',
                 effects:
-                  'Target must be owner.\n\n' +
-                  'When sustained, this spell is disused, and owner becomes reprepared and projected.'
+                  'Target is always owner, who must not: be a spirit; be in an engagement zone.\n\n' +
+                  'When sustained, this spell is disused, and owner becomes projected.'
               };
             case 'akashic-borrowing':
               return {
@@ -1802,7 +1802,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'It is said that, deep in the astral, a library stores the history of every particle in the universe. With each visit, one can see a bit of the past and future, and borrow some of the experiences.',
                 effects:
-                  'Owner must be projected.\n\n' +
+                  'Owner must be a spirit.\n\n' +
                   'Owner starts the channeling of any spell in the game – chosen by you – that they meet the requirements for.'
               };
             case 'cosmoenergy':
@@ -1811,7 +1811,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Those who align themselves with the vibrations of the universe are always satiated by its energy.',
                 effects:
-                  'Target must: be owner; be projected; have positive polarity in Voth.\n\n' +
+                  'Target is always owner, who must: be a spirit; have positive polarity in Voth.\n\n' +
                   'When [used/sustained], target restores 2 energy points.\n\n' +
                   'This spell is a partial action, and is disused after restoring in total a quantity of energy equal to half owner\'s base mana in Voth.'
               };
@@ -2158,7 +2158,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Shared Magic',
             description:
-              'Spells activated by gnomes are suspended once: they are disused; their channeling is interrupted.'
+              'Spells activated by [gnomes/gnome spirits] are suspended once: they are disused; their channeling is interrupted.'
           };
         case 'inbred-voth':
           return {

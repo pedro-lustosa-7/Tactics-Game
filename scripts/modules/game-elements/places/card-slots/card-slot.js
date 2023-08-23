@@ -17,7 +17,7 @@ export const CardSlot = function ( config = {} ) {
   // Configurações pós-superconstrutor
 
   /// Atribuição do nome, ambiente e dono
-  for( let property of [ 'name', 'environment', 'owner' ] ) this[ property ] = config[ property ] || null;
+  for( let property of [ 'name', 'environment', 'owner' ] ) this[ property ] = config[ property ] || this[ property ];
 }
 
 /// Propriedades do construtor
@@ -36,10 +36,10 @@ defineProperties: {
     slot.name = '';
 
     /// Ambiente
-    slot.environment = undefined;
+    slot.environment = null;
 
     /// Dono
-    slot.owner = undefined;
+    slot.owner = null;
 
     /// Muda aparência da casa para que marque a atividade de sua carta
     slot.toStyle = function ( style ) {

@@ -132,6 +132,10 @@ defineProperties: {
       var { channeling } = owner.content.stats.combativeness,
           allowedPaths = Object.keys( channeling.paths ).filter( path => path != 'metoth' && channeling.paths[ path ].skill );
 
+      // Invalida dono caso ele seja um ente astral
+      if( owner instanceof m.AstralBeing )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-astral-being' ) );
+
       // Invalida dono caso ele não tenha níveis em nenhuma senda que não Metoth
       if( !allowedPaths.length )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-have-paths-other-than-metoth' ) );

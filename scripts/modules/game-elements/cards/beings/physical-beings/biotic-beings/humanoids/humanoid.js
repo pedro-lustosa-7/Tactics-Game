@@ -161,6 +161,9 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Ente astral representando o humanoide
+    humanoid.astralForm = null;
+
     /// Mãos
     humanoid.hands = {};
 

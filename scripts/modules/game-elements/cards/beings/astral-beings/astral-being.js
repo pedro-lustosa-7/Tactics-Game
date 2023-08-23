@@ -6,10 +6,21 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const AstralBeing = function ( config = {} ) {
   // Identificadores
-  var { content: { typeset } } = this;
+  var { summoner } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( AstralBeing.raceNames.includes( this.content.typeset.race ) );
+    m.oAssert( !summoner || summoner instanceof m.Humanoid && summoner.summons );
+  }
+
+  // Configurações pré-superconstrutor
+
+  /// Indica se carta é uma ficha
+  this.isToken = Boolean( summoner );
+
+  /// Para fichas, indica dono e convocante da carta
+  if( summoner ) this.summoner = this.owner = summoner;
 
   // Superconstrutor
   m.Being.call( this, config );
@@ -27,29 +38,12 @@ defineProperties: {
   AstralBeing.raceNames = [ 'tulpa', 'spirit', 'demon', 'angel' ];
 
   // Iniciação de propriedades
-  AstralBeing.init = function ( astralBeing, summoner ) {
+  AstralBeing.init = function ( astralBeing ) {
     // Chama 'init' ascendente
     m.Being.init( astralBeing );
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( astralBeing instanceof AstralBeing );
-      m.oAssert( summoner instanceof m.Humanoid );
-      m.oAssert( summoner.deck instanceof m.MainDeck );
-      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
-      m.oAssert( summoner.summons );
-    }
-
-    // Atribuição de propriedades iniciais
-
-    /// Indica se carta é uma ficha
-    astralBeing.isToken = true;
-
-    /// Indica dono da carta
-    astralBeing.owner = summoner;
-
-    /// Indica convocante da carta
-    astralBeing.summoner = summoner;
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof AstralBeing );
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = astralBeing.content.typeset;

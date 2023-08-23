@@ -468,8 +468,11 @@ defineProperties: {
       // Limpa dados da magia alvo da ação
       spell.clearData();
 
-      // Caso dono da magia alvo da ação seja um gnomo, suspende magia, segundo característica 'sharedMagic'
-      if( spell.owner instanceof m.Gnome ) spell.inactivate( 'suspended' );
+      // Encerra função caso dono da magia não tenha sido definido
+      if( !spell.owner ) return;
+
+      // Quando aplicável, provoca efeito da característica 'sharedMagic'
+      m.Gnome.checkSharedMagic( spell );
     }
 
     /// Retorna quantidade mínima de mana permitido para ser atribuído à ação

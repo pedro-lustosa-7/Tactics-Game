@@ -6,23 +6,35 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Demon = function ( config = {} ) {
   // Iniciação de propriedades
-  Demon.init( this, config.summoner );
+  Demon.init( this );
 
   // Identificadores
-  var { attributes } = this.content.stats;
+  var { summoner } = config,
+      channeling = summoner?.content.stats.combativeness.channeling;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( channeling?.paths.voth.skill >= 2 );
+    m.oAssert( channeling.paths.voth.polarity == 'negative' );
+  }
 
   // Superconstrutor
   m.AstralBeing.call( this, config );
 
   // Configurações pós-superconstrutor
+  postConfig: {
+    // Identificadores
+    let { attributes } = this.content.stats;
 
-  /// Definição dos valores originais dos atributos
+    // Definição da vontade
+    attributes.base.will = attributes.current.will = summoner.content.stats.attributes.base.will;
 
-  //// Energia
-  attributes.base.energy = 20;
+    // Definição da energia original
+    attributes.base.energy = 20;
 
-  //// Outros atributos
-  for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
+    // Definição dos demais valores originais de atributos
+    for( let attribute of [ 'initiative', 'power' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
+  }
 
   // Eventos
 
@@ -36,16 +48,12 @@ export const Demon = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Demon.init = function ( astralBeing, summoner ) {
+  Demon.init = function ( astralBeing ) {
     // Chama 'init' ascendente
-    m.AstralBeing.init( astralBeing, summoner );
+    m.AstralBeing.init( astralBeing );
 
     // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( astralBeing instanceof Demon );
-      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.polarity == 'negative' );
-      m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill >= 2 );
-    }
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Demon );
 
     // Atribuição de propriedades iniciais
 
@@ -75,9 +83,6 @@ defineProperties: {
 
     /// Poder
     currentAttributes.power = 5;
-
-    /// Vontade
-    currentAttributes.will = summoner.content.stats.attributes.base.will;
 
     // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
     let fightingWeapons = content.stats.combativeness.fighting.weapons;

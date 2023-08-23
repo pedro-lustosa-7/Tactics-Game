@@ -304,10 +304,10 @@ defineProperties: {
             if( !isUpdate || componentsToUpdate.includes( 'cardStats' ) ) buildHumanoidStats();
           }
 
-          // Para fichas de criaturas
-          else if( sourceCard.isToken ) {
+          // Para demais entes
+          else {
             // Dados gerais da carta
-            if( !isUpdate || componentsToUpdate.includes( 'cardData' ) ) buildTokenData();
+            if( !isUpdate || componentsToUpdate.includes( 'cardData' ) ) buildNonHumanoidData();
           }
         }
 
@@ -729,8 +729,8 @@ defineProperties: {
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
-      /// Monta seções de dados para fichas de criaturas
-      function buildTokenData() {
+      /// Monta seções de dados para entes que não sejam humanoides
+      function buildNonHumanoidData() {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             [ cardAttributes, cardEffectivity ] = [ cardStats.attributes, cardStats.effectivity ],
@@ -741,7 +741,7 @@ defineProperties: {
         for( let i = 1; i <= 2; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
         // Primeira fileira
-        cardDataRows[0].addChild(
+        cardDataRows[ 0 ].addChild(
           // Raça
           cardDataSections.race = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'race' ) + ':',
@@ -765,7 +765,7 @@ defineProperties: {
         // Segunda fileira
 
         /// Montagem da seção de atributos
-        cardDataRows[1].addChild(
+        cardDataRows[ 1 ].addChild(
           cardDataSections.attributes = content.buildMultiComponentSection( {
             caption: m.languages.keywords.getStat( 'attributes', { plural: true } ) + ':',
             fontSize: componentsFontSize,
@@ -818,9 +818,108 @@ defineProperties: {
         /// Adição da seção em seu componente
         if( cardDataSections.resistances.children.length ) displayCard.info.cardData.addChild( cardDataSections.resistances );
 
-        // Vinculados
-        if( Object.values( sourceCard.maxAttachments ).some( number => number ) )
-          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+        // Para caso ente possa canalizar
+        if( cardStats.combativeness.channeling ) {
+          // Identificadores
+          let lastSection;
+
+          // Monta componentes de canalização
+          setChanneling: {
+            // Identificadores
+            let cardChanneling = cardStats.combativeness.channeling;
+
+            // Montagem da seção renderizável
+            lastSection = content.buildMultiComponentSection( {
+              caption: frameTexts.channelingAndAttachments + ':',
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
+              components: cardChanneling.paths,
+              componentsFilter: ( name ) => cardChanneling.paths[ name ].skill,
+              iconsKey: 'paths',
+              textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString()
+            } );
+
+            // Configurações pós-montagem
+            for( let i = 0; i < lastSection.names.length; i++ ) {
+              let name = lastSection.names[ i ],
+                  icon = lastSection.icons[ i ],
+                  text = lastSection.texts[ i ],
+                  pathPolarity = cardChanneling.paths[ name ].polarity;
+
+              // Textos suspensos
+
+              /// Do ícone alvo
+              icon.hoverText = m.languages.keywords.getPath( name );
+
+              /// Do texto alvo
+              text.hoverText =
+                //// Mana da senda atual
+                `${ frameTexts.manaQuantity.path }: ${ cardChanneling.mana.current[ name ] }` +
+
+                //// Mana da senda base
+                ( cardChanneling.mana.current[ name ] == cardChanneling.mana.base[ name ] ?
+                  '' : ` (${ m.languages.snippets.base }: ${ cardChanneling.mana.base[ name ] })`
+                ) +
+
+                //// Mana total atual
+                `\n${ frameTexts.manaQuantity.total }: ${ cardChanneling.mana.current.total }` +
+
+                //// Mana total base
+                ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
+                  '' : ` (${ m.languages.snippets.base }: ${ cardChanneling.mana.base.total })`
+                );
+
+              // Adendo para sendas polares
+              if( [ 'positive', 'negative' ].includes( pathPolarity ) ) {
+                // Ajusta cor do texto segundo polaridade da senda
+                text.tint = pathPolarity == 'positive' ? m.data.colors.green : m.data.colors.red;
+
+                // Acrescenta polaridade em texto suspenso do ícone
+                icon.hoverText += ` (${ m.languages.keywords.getPolarity( pathPolarity ) })`;
+              }
+            }
+          }
+
+          // Adiciona a componentes de canalização um componente com magias vinculadas
+          setAttachments: {
+            // Identificadores
+            let directSpellAttachments = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Spell ),
+                spellAttachments = { spell: directSpellAttachments.length };
+
+            // Montagem da seção renderizável
+            content.buildMultiComponentSection( {
+              insertInto: { section: lastSection, position: lastSection.containers.length },
+              fontSize: componentsFontSize,
+              isToHaveCaptionAlone: isToHaveCaptionAlone,
+              components: spellAttachments,
+              iconsKey: 'primitiveTypes',
+              textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+            } );
+
+            // Captura do índice das magias
+            let spellIndex = lastSection.names.indexOf( 'spell' );
+
+            // Textos suspensos
+
+            /// Do ícone
+            lastSection.icons[ spellIndex ].hoverText = m.languages.keywords.getPrimitiveType( 'spell', { plural: true } );
+
+            /// Do texto
+            lastSection.texts[ spellIndex ].hoverText = directSpellAttachments.reduce(
+              ( accumulator, current ) => accumulator += frameTexts.getCardAttachment( current ), ''
+            ).trimEnd();
+          }
+
+          // Inseri e registra última seção do componente
+          cardDataRows.push( cardDataSections.channelingAndAttachments = displayCard.info.cardData.addChild( lastSection ) );
+        }
+
+        // Do contrário
+        else {
+          // Vinculados
+          if( Object.values( sourceCard.maxAttachments ).some( number => number ) )
+            cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+        }
       }
 
       /// Monta seções de dados para equipamentos
@@ -1562,7 +1661,8 @@ defineProperties: {
       function buildCommandSections( commander ) {
         // Identificadores
         var scopes = commander.content.stats.command.scopes,
-            [ creatures, items ] = [ commander.deck?.cards.creatures ?? [], commander.deck?.cards.items ?? [] ],
+            creatures = commander.deck?.cards.creatures.map( creature => creature.sourceBeing ?? creature ) ?? [],
+            items = commander.deck?.cards.items ?? [],
             commandSections = displayCard.info.cardCommand.sections;
 
         // Seção dos tipos primitivos
