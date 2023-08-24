@@ -33,20 +33,75 @@ defineProperties: {
     /// Indica se magia deve ser vinculada ao alvo
     spell.isToAttach = true;
 
+    /// Configura ação 'canalizar' relativa à magia
+    spell.configChannelAction = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == this );
+        m.oAssert( !this.owner || this.owner == action.committer );
+      }
+
+      // Não executa função caso acionante não seja um ente astral
+      if( !( action.committer instanceof m.AstralBeing ) ) return;
+
+      // Caso ação seja dedicada, modifica seu acionamento para parcial
+      if( action.commitment.type == 'dedicated' ) [ action.commitment.subtype, action.commitment.degree ] = [ 'partial', .5 ];
+
+      // Sinaliza início da mudança de alcance
+      m.events.cardContentStart.range.emit( this, { changeNumber: 4 } );
+
+      // Altera alcance da magia para G1
+      this.content.stats.current.range = 'G1';
+
+      // Sinaliza fim da mudança de alcance
+      m.events.cardContentEnd.range.emit( this, { changeNumber: 4 } );
+    }
+
+    /// Desconfigura ação 'canalizar' relativa à magia
+    spell.unconfigChannelAction = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionChannel );
+
+      // Não executa função caso acionamento da ação não seja dedicado
+      if( action.commitment.type != 'dedicated' ) return;
+
+      // Restaura acionamento da ação para pleno
+      [ action.commitment.subtype, action.commitment.degree ] = [ 'full', 1 ];
+    }
+
     /// Limpa dados próprios da magia
     spell.clearCustomData = function () {
-      // Identificadores
-      var { target } = spell,
-          occupiedIndex = target.readiness.relatedEffects.occupied.indexOf( this );
+      // Redefine alcance da magia
+      resetRange: {
+        // Não executa bloco caso alcance da magia já seja igual a seu valor original
+        if( this.content.stats.current.range == this.content.stats.base.range ) break resetRange;
 
-      // Caso magia não esteja no arranjo de efeitos que tornam seu alvo ocupado, encerra função
-      if( occupiedIndex == -1 ) return;
+        // Sinaliza início da mudança de alcance
+        m.events.cardContentStart.range.emit( this, { changeNumber: -4 } );
 
-      // Remove magia do arranjo de efeitos que tornam o alvo ocupado
-      target.readiness.relatedEffects.occupied.splice( occupiedIndex, 1 );
+        // Altera alcance da magia para seu valor original
+        this.content.stats.current.range = this.content.stats.base.range;
 
-      // Atualiza disponibilidade do alvo
-      target.readiness.update();
+        // Sinaliza fim da mudança de alcance
+        m.events.cardContentEnd.range.emit( this, { changeNumber: -4 } );
+      }
+
+      // Remove do alvo da magia efeito que o torna ocupado
+      removeOccupiedStatus: {
+        // Identificadores
+        let { target } = spell,
+            occupiedIndex = target.readiness.relatedEffects.occupied.indexOf( this );
+
+        // Caso magia não esteja no arranjo de efeitos que tornam seu alvo ocupado, não executa bloco
+        if( occupiedIndex == -1 ) break removeOccupiedStatus;
+
+        // Remove magia do arranjo de efeitos que tornam o alvo ocupado
+        target.readiness.relatedEffects.occupied.splice( occupiedIndex, 1 );
+
+        // Atualiza disponibilidade do alvo
+        target.readiness.update();
+      }
     }
 
     // Atribuição de propriedades de 'content'
@@ -105,6 +160,27 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
+
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
+      }
+
+      // Identificadores
+      var { spellModifiers } = action;
+
+      // Invalida dono caso ele seja um ente astral e magia seria modificada por 'estender'
+      if( owner instanceof m.AstralBeing && spellModifiers?.some( spellModifier => spellModifier instanceof m.SpellExtend ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spirit-spell-cannot-have-extend' ) );
+
+      // Indica que dono é válido
+      return true;
+    }
 
     /// Valida o alvo da magia
     effects.validateTarget = function ( target, action ) {

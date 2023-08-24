@@ -39,10 +39,22 @@ defineProperties: {
       }
 
       // Adiciona evento para desferir ataque da magia após sua conclusão
-      m.events.actionChangeEnd.finish.add( action, this.content.effects.finish, { context: this.content.effects, once: true } );
+      m.events.actionChangeEnd.finish.add( action, this.content.effects.finish, { context: this.content.effects } );
 
       // Adiciona evento para revalidar magia ao início de sua aborção
-      m.events.actionChangeStart.abort.add( action, this.content.effects.revalidateToFinish, { context: this.content.effects, once: true } );
+      m.events.actionChangeStart.abort.add( action, this.content.effects.revalidateToFinish, { context: this.content.effects } );
+    }
+
+    /// Desconfigura ação 'sustentar' relativa à magia
+    spell.unconfigSustainAction = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionSustain );
+
+      // Remove evento para desferir ataque da magia após sua conclusão
+      m.events.actionChangeEnd.finish.remove( action, this.content.effects.finish, { context: this.content.effects } );
+
+      // Remove evento para revalidar magia ao início de sua aborção
+      m.events.actionChangeStart.abort.remove( action, this.content.effects.revalidateToFinish, { context: this.content.effects } );
     }
 
     /// Limpa dados próprios da magia

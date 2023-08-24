@@ -53,6 +53,9 @@ export const mixinDurationable = function () {
         while( m.GameMatch.getActiveBreaks().length )
           return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
 
+        // Desusa magia caso dono não esteja mais ativo
+        if( this.owner.activity != 'active' ) return this.disuse();
+
         // Desusa magia caso ela não deva ser sustentada
         if( this.isToStopSustain ) return this.disuse();
 

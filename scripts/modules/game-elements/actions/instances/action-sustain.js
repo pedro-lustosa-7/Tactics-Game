@@ -150,6 +150,9 @@ defineProperties: {
 
       // Desusa magia
       spell.disuse();
+
+      // Quando aplicável, remove da ação configurações adicionadas por sua magia
+      spell.unconfigSustainAction?.( this );
     }
 
     // Atribuição de propriedades de 'commitment'

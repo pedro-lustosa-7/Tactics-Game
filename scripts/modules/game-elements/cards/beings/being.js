@@ -986,17 +986,8 @@ defineProperties: {
         // Encerra bloco caso tipo do evento não seja de fim do estágio
         if( eventType != 'finish' ) break flowFinish;
 
-        // Para caso haja um ente sobre que cursor esteja
-        if( targetBeing ) {
-          // Cancela eventual exibição programada do texto suspenso do ente
-          m.app.hoverTextTimeout &&= clearTimeout( m.app.hoverTextTimeout ) ?? null;
-
-          // Captura texto suspenso do ente, se existente
-          let beingHoverText = targetBeing.hoverTextName ? m.GameScreen.current.children.find( child => child.name == targetBeing.hoverTextName ) : null;
-
-          // Remove texto suspenso do ente, caso exista
-          if( beingHoverText ) m.app.removeHoverText( beingHoverText );
-        }
+        // Caso haja um ente sobre que cursor esteja, remove seu texto suspenso
+        if( targetBeing ) Being.removeHoverText( targetBeing );
 
         // Itera por entes na partida
         for( let being of matchBeings ) {
@@ -1093,6 +1084,27 @@ defineProperties: {
 
     // Exibe texto suspenso atualizado sobre ente
     m.app.showHoverText.call( being );
+  }
+
+  // Remove eventual texto suspenso sobre ente passado
+  Being.removeHoverText = function ( being ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+
+    // Não executa função caso cursor não esteja sobre ente alvo
+    if( !being.oCheckCursorOver() ) return;
+
+    // Cancela eventual exibição programada do texto suspenso do ente
+    m.app.hoverTextTimeout &&= clearTimeout( m.app.hoverTextTimeout ) ?? null;
+
+    // Encerra função caso ente não tenha um nome para seu texto suspenso
+    if( !being.hoverTextName ) return;
+
+    // Captura texto suspenso do ente
+    let hoverText = m.GameScreen.current.children.find( child => child.name == being.hoverTextName );
+
+    // Remove texto suspenso do ente, caso exista
+    if( hoverText ) m.app.removeHoverText( hoverText );
   }
 
   // Atualiza eventual conteúdo em molduras de vinculados e pertences de um ente quando ele altera sua posição no campo

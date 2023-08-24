@@ -64,10 +64,11 @@ import * as m from '../../../../modules.js';
         return 'Select the path to be affected by the spell.';
       case 'assign-mana-cost': {
         // Identificadores
-        let modalText = 'Assign the mana for the spell\'s channeling';
+        let { polarityBurden, isEnergy } = config,
+            modalText = `Assign the ${ isEnergy ? 'energy' : 'mana' } for the spell\'s channeling`;
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
-        if( config.polarityBurden ) modalText += ', disregarding the polarity burden';
+        if( polarityBurden ) modalText += ', disregarding the polarity burden';
 
         // Ajusta final do texto
         modalText += '.';
@@ -79,14 +80,15 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
       case 'confirm-mana-cost-after-polarity-burden':
-        return `${ config.manaPoints } mana points will be spent including the polarity burden. Do you wish to proceed?`;
+        return `${ config.manaPoints } ${ config.isEnergy ? 'energy' : 'mana' } points will be spent including the polarity burden. Do you wish to proceed?`;
       case 'confirm-mana-cost-with-spell-modifiers': {
         // Identificadores
-        let { manaPoints, spellModifiers } = config,
+        let { manaPoints, spellModifiers, isEnergy } = config,
+            resource = isEnergy ? 'energy' : 'Metoth mana',
             modalText = '';
 
         // Adiciona ao texto da modal pontos de mana que serão gastos
-        modalText += manaPoints == 1 ? `${ manaPoints } Metoth mana point will be spent ` : `${ manaPoints } Metoth mana points will be spent `;
+        modalText += manaPoints == 1 ? `${ manaPoints } ${ resource } point will be spent ` : `${ manaPoints } ${ resource } points will be spent `;
 
         // Adiciona ao texto da modal origem do uso dos pontos de mana
         modalText += spellModifiers.length == 1 ?
@@ -107,9 +109,9 @@ import * as m from '../../../../modules.js';
       case 'number-of-attacks-placeholder':
         return `Digits only, between 1 and ${ config.maxNumber }.`;
       case 'confirm-spell-mana-cost':
-        return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' }. Do you wish to proceed?`;
+        return `When used, this spell will spend ${ config.manaPoints } ${ config.isEnergy ? 'energy' : 'mana' } point${ config.manaPoints == 1 ? '' : 's' }. Do you wish to proceed?`;
       case 'confirm-spell-mana-cost-and-inflicted-damage':
-        return `When used, this spell will spend ${ config.manaPoints } mana point${ config.manaPoints == 1 ? '' : 's' } and will transfer up to ${ config.damagePoints } damage point${ config.damagePoints == 1 ? '' : 's' }. Do you wish to proceed?`;
+        return `When used, this spell will spend ${ config.manaPoints } ${ config.isEnergy ? 'energy' : 'mana' } point${ config.manaPoints == 1 ? '' : 's' } and will transfer up to ${ config.damagePoints } damage point${ config.damagePoints == 1 ? '' : 's' }. Do you wish to proceed?`;
       case 'change-target-of-fireball-spell':
         return 'Do you want this spell\'s attack to target only 1 physical being?';
       case 'notify-round-winner-self':
@@ -490,6 +492,8 @@ import * as m from '../../../../modules.js';
         return 'The owner must not be an astral being.';
       case 'owner-must-not-be-in-engagement-zone':
         return 'The owner must not be in an engagement zone.';
+      case 'spirit-spell-cannot-have-extend':
+        return 'As a spirit, owner cannot channel this spell together with "Extend".';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -768,6 +772,7 @@ import * as m from '../../../../modules.js';
             { target: spellTarget } = spell,
             committerName = committer.content.designation.full,
             spellName = spell.content.designation.full,
+            resource = committer instanceof m.AstralBeing ? 'energy' : 'mana',
             tenseSnippet = matchFlow.period instanceof m.CombatPeriod && action.flowCost && !action.isCommitted ? 'will channel' : 'channeled',
             spellTargetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, committer ),
             spellExtraTargetsSnippet = '',
@@ -829,9 +834,9 @@ import * as m from '../../../../modules.js';
 
           // Identificadores
           let manaToAssignSnippet = !manaToAssign ?
-                '' : `via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }`,
+                '' : `via ${ manaToAssign } assigned ${ resource } point${ manaToAssign == 1 ? '' : 's' }`,
               spellModifiersSnippet = !spellModifiers.length ?
-                '' : `also spending ${ modifierManaToAssign } mana point${ modifierManaToAssign == 1 ? '' : 's' }`;
+                '' : `also spending ${ modifierManaToAssign } ${ resource } point${ modifierManaToAssign == 1 ? '' : 's' }`;
 
           // Apenas executa bloco caso haja ao menos 1 informação a constituir trecho final
           if( [ manaToAssignSnippet, spellModifiersSnippet ].every( snippet => !snippet ) ) break setEndSnippet;
@@ -1197,9 +1202,10 @@ import * as m from '../../../../modules.js';
             committerName = committer.content.designation.full,
             spellName = spell.content.designation.full,
             spellTargetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, committer ),
+            resource = committer instanceof m.AstralBeing ? 'energy' : 'mana',
             tenseSnippet = eventType == 'finish' ? 'finished sustaining' : 'sustained',
             manaToAssignSnippet = isFull && manaToAssign && ( eventType != 'finish' || spell.content.typeset.durationSubtype != 'constant' ) ?
-              `, via ${ manaToAssign } assigned mana point${ manaToAssign == 1 ? '' : 's' }` : '';
+              `, via ${ manaToAssign } assigned ${ resource } point${ manaToAssign == 1 ? '' : 's' }` : '';
 
         // Para caso registro seja o completo
         if( isFull ) {

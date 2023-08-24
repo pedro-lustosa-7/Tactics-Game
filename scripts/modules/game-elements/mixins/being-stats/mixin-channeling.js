@@ -38,7 +38,7 @@ export const mixinChanneling = function () {
       restore: function ( number, path ) {
         // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma restauração de energia
         if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
-          return ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.restore( number, 'energy' );
+          return setTimeout( () => ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.restore( number, 'energy' ) );
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -73,7 +73,7 @@ export const mixinChanneling = function () {
       reduce: function ( number, path ) {
         // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma redução de energia
         if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
-          return ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reduce( number, 'energy' );
+          return setTimeout( () => ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reduce( number, 'energy' ) );
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -111,7 +111,7 @@ export const mixinChanneling = function () {
       reset: function ( ...paths ) {
         // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma redefinição de sua energia
         if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
-          return ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reset( 'energy' );
+          return setTimeout( () => ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reset( 'energy' ) );
 
         // Por padrão, define sendas como todas as atuais
         if( !paths.length ) paths = Object.keys( this.current ).filter( path => path != 'total' );

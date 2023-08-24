@@ -105,6 +105,9 @@ defineProperties: {
         // Adiciona magia modificadora ao arranjo de magias modificadoras da ação
         this.spellModifiers.push( spellModifier );
 
+        // Quando existentes, adiciona à ação configurações oriundas da magia modificadora
+        spellModifier.configChannelAction?.( this );
+
         // Quando aplicável, aplica modificação da magia modificadora
         spellModifier.content.effects.applyModifier?.( this.target );
       }
@@ -124,6 +127,9 @@ defineProperties: {
       // Se ainda inexistente, define alvo da ação
       let targetSpell = this.target ??= yield this.selectTarget( 'choose-target-spell' );
 
+      // Quando existentes, adiciona à ação configurações oriundas da magia
+      targetSpell.configChannelAction?.( this );
+
       // Determinação do alvo da magia
       setSpellTarget: {
         // Não executa bloco caso alvo da magia já tenha sido definido
@@ -139,6 +145,9 @@ defineProperties: {
 
           // Redefine magia alvo da ação, enquanto o alvo da magia modificadora
           targetSpell = this.target = yield this.selectTarget( 'choose-target-for-spell-chain' );
+
+          // Quando existentes, adiciona à ação configurações oriundas da magia
+          targetSpell.configChannelAction?.( this );
         }
 
         // Aplica eventuais modificadores de magia ao alvo da ação
@@ -211,7 +220,8 @@ defineProperties: {
             yield new m.PromptModal( {
               name: 'mana-cost-modal',
               text: m.languages.notices.getModalText( 'assign-mana-cost', {
-                polarityBurden: assignableMana.max != targetSpell.applyPolarityBurden( assignableMana.max, committer )
+                polarityBurden: assignableMana.max != targetSpell.applyPolarityBurden( assignableMana.max, committer ),
+                isEnergy: committer instanceof m.AstralBeing
               } ),
               inputConfig: configManaCostModal.bind( this, assignableMana ),
               action: assignMana.bind( this )
@@ -224,7 +234,10 @@ defineProperties: {
         // Caso mana a ser atribuído seja modificável pelo ônus de polaridade, gera modal explicitando valor final do mana a ser gasto, e confirmando operação
         if( this.manaToAssign != manaToSpend )
           yield new m.ConfirmationModal( {
-            text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
+            text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', {
+              manaPoints: manaToSpend,
+              isEnergy: committer instanceof m.AstralBeing
+            } ),
             acceptAction: () => action.currentExecution.next(),
             declineAction: () => action.cancel()
           } ).insert();
@@ -236,7 +249,9 @@ defineProperties: {
         if( this.modifierManaToAssign )
           yield new m.ConfirmationModal( {
             text: m.languages.notices.getModalText( 'confirm-mana-cost-with-spell-modifiers', {
-              manaPoints: this.modifierManaToAssign, spellModifiers: this.spellModifiers
+              manaPoints: this.modifierManaToAssign,
+              spellModifiers: this.spellModifiers,
+              isEnergy: committer instanceof m.AstralBeing
             } ),
             acceptAction: () => action.currentExecution.next(),
             declineAction: () => action.cancel()
@@ -459,8 +474,27 @@ defineProperties: {
       // Encerra função caso alvo não tenha sido definido
       if( !spell ) return;
 
-      // Redefine para valor base custo de fluxo de canalização da magia
-      spell.content.stats.current.flowCost.toChannel = spell.content.stats.base.flowCost.toChannel;
+      // Quando aplicável, remove da ação configurações adicionadas por sua magia
+      spell.unconfigChannelAction?.( this );
+
+      // Redefine custo de fluxo
+      resetFlowCost: {
+        // Identificadores
+        let [ baseFlowCost, currentFlowCost ] = [ spell.content.stats.base.flowCost, spell.content.stats.current.flowCost ],
+            changeNumber = baseFlowCost.toChannel - currentFlowCost.toChannel;
+
+        // Não executa bloco caso não haja valor de custo de fluxo a ser alterado
+        if( !changeNumber ) break resetFlowCost;
+
+        // Sinaliza início da mudança de custo de fluxo
+        m.events.cardContentStart.flowCost.emit( spell, { changeNumber: changeNumber } );
+
+        // Redefine para valor base custo de fluxo de canalização da magia
+        currentFlowCost.toChannel = baseFlowCost.toChannel;
+
+        // Sinaliza fim da mudança de custo de fluxo
+        m.events.cardContentEnd.flowCost.emit( spell, { changeNumber: changeNumber } );
+      }
 
       // Encerra função caso ação tenha sido concluída
       if( eventType == 'finish' ) return;
@@ -522,11 +556,12 @@ defineProperties: {
 
       // Identificadores
       var { committer: channeler, spellModifiers } = this,
-          targetPath = spell.content.typeset.path,
+          spellPath = spell.content.typeset.path,
+          isAstralBeing = channeler instanceof m.AstralBeing,
           channelerMana = channeler.content.stats.combativeness.channeling.mana,
-          pathMana = channelerMana.current[ targetPath ],
-          metothMana = channelerMana.current.metoth,
-          totalMana = channelerMana.current.total,
+          totalMana = isAstralBeing ? channeler.content.stats.attributes.current.energy : channelerMana.current.total,
+          pathMana = isAstralBeing ? Math.min( totalMana, channelerMana.base[ spellPath ] ) : channelerMana.current[ spellPath ],
+          metothMana = isAstralBeing ? Math.min( totalMana, channelerMana.base.metoth ) : channelerMana.current.metoth,
           spellMaxMana = spell.content.stats.current.manaCost.toChannel.max,
           assignableMana = Math.min( pathMana, spellMaxMana );
 
@@ -537,7 +572,7 @@ defineProperties: {
       let modifierMana = this.getModifierMana( assignableMana );
 
       // Ajusta mana máximo para canalização e mana de modificadores da magia enquanto forem maiores que o mana total ou de Metoth do canalizador
-      while( metothMana < modifierMana || totalMana < assignableMana + modifierMana || targetPath == 'metoth' && metothMana < assignableMana + modifierMana )
+      while( metothMana < modifierMana || totalMana < assignableMana + modifierMana || spellPath == 'metoth' && metothMana < assignableMana + modifierMana )
         modifierMana = this.getModifierMana( --assignableMana );
 
       // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência

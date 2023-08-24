@@ -263,7 +263,11 @@ defineProperties: {
 
       // Informa usuário sobre mana previsto para uso e dano máximo a ser transferido, e aguarda seu consentimento
       return new m.ConfirmationModal( {
-        text: m.languages.notices.getModalText( 'confirm-spell-mana-cost-and-inflicted-damage', { manaPoints: manaToAssign, damagePoints: sufferedDamage } ),
+        text: m.languages.notices.getModalText( 'confirm-spell-mana-cost-and-inflicted-damage', {
+          manaPoints: manaToAssign,
+          damagePoints: sufferedDamage,
+          isEnergy: action.committer instanceof m.AstralBeing
+        } ),
         acceptAction: () => action.currentExecution.next( manaToAssign ),
         declineAction: () => action.cancel()
       } ).replace();
@@ -292,6 +296,9 @@ defineProperties: {
         fateBreak: {
           // Não executa bloco caso dono seja um dos alvos da magia
           if( [ damageGiver, damageReceiver ].some( being => being == owner ) ) break fateBreak;
+
+          // Não executa bloco caso dono não seja um ente que possa ser mirado por esta magia
+          if( !( owner instanceof spell.content.typeset.attachability ) ) break fateBreak;
 
           // Identificadores
           let ownerOpponent = owner.getRelationships().opponent,

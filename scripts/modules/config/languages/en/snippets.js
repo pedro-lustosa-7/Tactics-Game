@@ -107,9 +107,9 @@ import * as m from '../../../../modules.js';
         case 'action-expel':
           return `Expelling ${ snippets.getCardPosition( action.committer ) }` + finishmentText;
         case 'action-leech':
-          return `Leeching ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
+          return `Leeching ${ action.target.content.designation.full } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
         case 'action-possess':
-          return `Possessing ${ action.target.content.designation.title } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
+          return `Possessing ${ action.target.content.designation.full } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
         default:
           return '';
       }

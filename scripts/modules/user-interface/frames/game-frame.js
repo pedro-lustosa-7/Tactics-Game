@@ -1151,10 +1151,11 @@ defineProperties: {
         if( cardStats.current.range != cardStats.base.range ) {
           // Identificadores
           let [ currentRange, baseRange ] = [ cardStats.current.range, cardStats.base.range ],
-              [ currentDigit, baseDigit ] = [ currentRange.slice( currentRange.search( /\d/ ) ), baseRange.slice( baseRange.search( /\d/ ) ) ];
+              [ currentScope, baseScope ] = [ currentRange.replace( /\d/g, '' ), baseRange.replace( /\d/g, '' ) ],
+              [ currentDigit, baseDigit ] = [ currentRange.replace( /\D/g, '' ), baseRange.replace( /\D/g, '' ) ];
 
           // Ajuste de cor
-          cardDataSections.range.text.tint = currentDigit > baseDigit ? m.data.colors.green : m.data.colors.red;
+          cardDataSections.range.text.tint = currentScope == 'G' && baseScope == 'R' || currentDigit > baseDigit ? m.data.colors.green : m.data.colors.red;
         }
 
         // Terceira fileira

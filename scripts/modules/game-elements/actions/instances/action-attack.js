@@ -1079,8 +1079,9 @@ defineProperties: {
         defender instanceof attackObject.maneuver.targetType && ( !attackObject.maneuver.validateTarget || attackObject.maneuver.validateTarget( defender ) )
       );
 
-      // Submete ataques à validação de alcance
-      validAttacks = validAttacks.filter( attackObject => m.GameAction.validateRange( committer.slot, defender.slot, attackObject.maneuver.range ) );
+      // Caso parada de ataque livre não seja sobre um ataque em resposta a arrebatar, submete ataques à validação do alcance
+      if( !this.freeAttackExecution.name.startsWith( 'rapture-free-attack' ) )
+        validAttacks = validAttacks.filter( attackObject => m.GameAction.validateRange( committer.slot, defender.slot, attackObject.maneuver.range ) );
 
       // Restaura configuração 'isQuiet' para seu valor original
       m.app.isQuiet = formerIsQuiet;

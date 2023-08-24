@@ -114,7 +114,10 @@ defineProperties: {
 
       // Informa usuário sobre mana previsto para uso, e aguarda seu consentimento
       return new m.ConfirmationModal( {
-        text: m.languages.notices.getModalText( 'confirm-spell-mana-cost', { manaPoints: manaToAssign } ),
+        text: m.languages.notices.getModalText( 'confirm-spell-mana-cost', {
+          manaPoints: manaToAssign,
+          isEnergy: action.committer instanceof m.AstralBeing
+        } ),
         acceptAction: () => action.currentExecution.next( manaToAssign ),
         declineAction: () => action.cancel()
       } ).replace();
