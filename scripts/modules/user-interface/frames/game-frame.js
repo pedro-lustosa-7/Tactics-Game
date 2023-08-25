@@ -392,7 +392,7 @@ defineProperties: {
         if( Object.values( componentsMenuOptions ).some( option => option.oCheckCursorOver() ) ) break updateHoverText;
 
         // Identifica se texto suspenso provém ou não do cabeçalho
-        let isHeadingHoverText = hoverText.bitmap.text.includes( '-fixedContent-' );
+        let isHeadingHoverText = hoverText.name.includes( '-fixedContent-' );
 
         // Não executa bloco caso texto suspenso provenha do cabeçalho e ele não tenha sido atualizado
         if( isHeadingHoverText && !componentsToUpdate.includes( 'cardHeading' ) ) break updateHoverText;

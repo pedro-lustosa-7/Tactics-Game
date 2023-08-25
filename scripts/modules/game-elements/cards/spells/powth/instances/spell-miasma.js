@@ -198,7 +198,7 @@ defineProperties: {
       // Itera por segmentos de intervalo até adição do próximo marcador de enfermo
       for( let i = 0; i < this.diseasedInterval; i++ ) {
         // Identificadores
-        let currentSegment = matchFlow.period.getStageFrom( matchFlow.segment, i );
+        let currentSegment = matchFlow.period.getStageFrom( matchFlow.segment ?? spell.usageSegment, i );
 
         // Caso segmento alvo não exista, encerra iteração
         if( !currentSegment ) break;
