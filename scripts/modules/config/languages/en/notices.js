@@ -54,6 +54,24 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } had the "${ traitName }" effect activated. Do you want to make 1 free attack with them?`;
       };
+      case 'awed-free-attack-addendum': {
+        // Identificadores
+        let { target, requiredPoints } = config,
+            targetName = target.content.designation.full,
+            fatePointsSnippet = requiredPoints == 1 ? '1 fate point' : `${ requiredPoints } fate points`;
+
+        // Retorna texto para a modal
+        return ` (${ fatePointsSnippet } will be spent due to the "awed" condition on ${ targetName })`;
+      };
+      case 'confirm-fate-point-spent-for-awed-target': {
+        // Identificadores
+        let { target, requiredPoints } = config,
+            targetName = target.content.designation.full,
+            fatePointsSnippet = requiredPoints == 1 ? '1 fate point' : `${ requiredPoints } fate points`;
+
+        // Retorna texto para a modal
+        return `Due to the "awed" condition on ${ targetName }, ${ fatePointsSnippet } will be spent to make them the target of this action. Do you wish to proceed?`;
+      };
       case 'select-maneuver-for-free-attack':
         return 'Select a maneuver for the free attack.';
       case 'select-embedded-item':
@@ -460,6 +478,8 @@ import * as m from '../../../../modules.js';
         return 'The target must not have the maximum number of bravery markers.';
       case 'target-must-not-have-max-enraged-markers':
         return 'The target must not have the maximum number of enraged markers.';
+      case 'target-must-not-have-max-awed-markers':
+        return 'The target must not have the maximum number of awed markers.';
       case 'target-must-have-less-than-5-stamina':
         return 'Target\'s stamina must be less than 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
@@ -494,6 +514,10 @@ import * as m from '../../../../modules.js';
         return 'The owner must not be in an engagement zone.';
       case 'spirit-spell-cannot-have-extend':
         return 'As a spirit, owner cannot channel this spell together with "Extend".';
+      case 'awed-prevents-attack-target':
+        return 'The target must not have more "awed" markers than the committer\'s will.';
+      case 'no-fate-points-to-attack-awed-target':
+        return 'Due to the "awed" markers on the target, to target them you must spend a number of fate points that you do not have.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

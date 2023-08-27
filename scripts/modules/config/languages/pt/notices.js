@@ -54,6 +54,24 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } teve o efeito de "${ traitName }" ativado. Desejas desferir 1 ataque livre com ele?`;
       };
+      case 'awed-free-attack-addendum': {
+        // Identificadores
+        let { target, requiredPoints } = config,
+            targetName = target.content.designation.full,
+            fatePointsSnippet = requiredPoints == 1 ? '1 ponto de destino será gasto' : `${ requiredPoints } pontos de destino serão gastos`;
+
+        // Retorna texto para a modal
+        return ` (${ fatePointsSnippet } devido à condição "admirável" em ${ targetName })`;
+      };
+      case 'confirm-fate-point-spent-for-awed-target': {
+        // Identificadores
+        let { target, requiredPoints } = config,
+            targetName = target.content.designation.full,
+            fatePointsSnippet = requiredPoints == 1 ? '1 ponto de destino será gasto' : `${ requiredPoints } pontos de destino serão gastos`;
+
+        // Retorna texto para a modal
+        return `Devido à condição "admirável" em ${ targetName }, ${ fatePointsSnippet } para que esse ente seja o alvo desta ação. Desejas proceder?`;
+      };
       case 'select-maneuver-for-free-attack':
         return 'Seleciona uma manobra para o ataque livre.';
       case 'select-embedded-item':
@@ -460,6 +478,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo não deve ter a quantidade máxima de marcadores de encorajado.';
       case 'target-must-not-have-max-enraged-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de enfurecido.';
+      case 'target-must-not-have-max-awed-markers':
+        return 'O alvo não deve ter a quantidade máxima de marcadores de admirável.';
       case 'target-must-have-less-than-5-stamina':
         return 'O vigor de alvo deve ser menor que 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
@@ -494,6 +514,10 @@ import * as m from '../../../../modules.js';
         return 'O dono não deve estar em uma zona de engajamento.';
       case 'spirit-spell-cannot-have-extend':
         return 'Sendo um espírito, dono não pode canalizar esta magia em conjunto com "Estender".';
+      case 'awed-prevents-attack-target':
+        return 'O alvo não deve ter mais marcadores de "Admirável" do que a vontade de acionante.';
+      case 'no-fate-points-to-attack-awed-target':
+        return 'Devido aos marcadores de "Admirável" em alvo, para o mirar deves gastar uma quantidade de pontos de destino que não tens.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

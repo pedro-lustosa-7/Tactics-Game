@@ -56,6 +56,9 @@ defineProperties: {
     /// Ataque a ser acionado
     action.attack = null;
 
+    /// Indica pontos de destino requeridos pela condição 'Admirável' para escolha do alvo
+    action.aweRequiredFatePoints = 0;
+
     /// Converte ação em um objeto literal
     action.toObject = function () {
       // Validação
@@ -71,20 +74,22 @@ defineProperties: {
           maneuverRank: [ 'primary', 'secondary' ].find(
             rank => this.committer.content.stats.effectivity.maneuvers[ rank ].attacks.includes( this.attack.maneuver )
           )
-        }
+        },
+        aweRequiredFatePoints: this.aweRequiredFatePoints
       };
     }
 
     /// Prepara ação propagada para ser executada
     action.prepareExecution = function ( actionObject = {} ) {
       // Identificadores pré-validação
-      var { attack: attackData } = actionObject;
+      var { attack: attackData, aweRequiredFatePoints } = actionObject;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attackData?.constructor == Object );
         m.oAssert( attackData.maneuverName && typeof attackData.maneuverName == 'string' );
         m.oAssert( [ 'primary', 'secondary' ].includes( attackData.maneuverRank ) );
+        m.oAssert( Number.isInteger( aweRequiredFatePoints ) && aweRequiredFatePoints >= 0 );
       }
 
       // Identificadores pós-validação
@@ -96,6 +101,9 @@ defineProperties: {
         maneuver: committerManeuvers[ maneuverRank ].attacks.find( attack => attack.name == maneuverName ),
         maneuverSource: committerManeuvers[ maneuverRank ]
       };
+
+      // Define pontos de destino requeridos pela condição 'Admirável' para o acionamento da ação
+      this.aweRequiredFatePoints = aweRequiredFatePoints;
     }
 
     /// Inicia acionamento da ação
@@ -185,6 +193,17 @@ defineProperties: {
           // Interrompe execução da função para seleção do alvo
           defender = this.target = yield this.selectTarget( 'choose-target-being' );
 
+          // Caso pontos de destino devam ser gastos devido à condição "Admirável", aguarda confirmação do jogador sobre o alvo
+          if( this.aweRequiredFatePoints )
+            yield new m.ConfirmationModal( {
+              text: m.languages.notices.getModalText( 'confirm-fate-point-spent-for-awed-target', {
+                target: defender,
+                requiredPoints: this.aweRequiredFatePoints
+              } ),
+              acceptAction: () => action.currentExecution.next(),
+              declineAction: () => action.cancel()
+            } ).insert();
+
           // Caso partida não seja uma simulação e ação seja oriunda de um ataque livre, propaga escolha do alvo
           if( !m.GameMatch.current.isSimulation && this.isPropagated )
             m.sockets.current.emit( 'progress-action', {
@@ -215,7 +234,23 @@ defineProperties: {
 
           // Remove barra sobre seleção do alvo
           bar.remove();
+
+          // Quando aplicável, define pontos de destino que devem ser gastos devido à condição "Admirável"
+          m.ConditionAwed.validateAction( this, defender );
         }
+      }
+
+      // Uso de pontos de destino para a escolha do alvo
+      spentFatePointsForTarget: {
+        // Apenas executa bloco caso haja pontos de destino a serem gastos via a condição "Admirável"
+        if( !this.aweRequiredFatePoints ) break spentFatePointsForTarget;
+
+        // Gasta pontos de destino requeridos para a escolha do alvo
+        for( let i = this.aweRequiredFatePoints; i; i-- )
+          committer.content.stats.fatePoints ? committer.content.stats.fatePoints-- : attackingPlayer.fatePoints.decrease( 1 );
+
+        // Indica que ataque não pode ser cancelado
+        isCancelableAttack = false;
       }
 
       // Inicia acionamento da ação
@@ -855,6 +890,9 @@ defineProperties: {
       if( committer instanceof m.AstralBeing && target.conditions.some( condition => condition instanceof m.ConditionGuarded ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
 
+      // Validação da condição 'Admirável'
+      if( !m.ConditionAwed.validateAction( action, target ) ) return false;
+
       // Indica que alvo é válido
       return true;
     }
@@ -891,6 +929,9 @@ defineProperties: {
     action.clearData = function () {
       // Limpa registro de ataque da ação
       this.attack = null;
+
+      // Redefine indicação de pontos de destino requeridos pela condição 'Admirável' para escolha do alvo
+      this.aweRequiredFatePoints = 0;
     }
 
     /// Determina ataques habilitados para o acionante
@@ -1026,14 +1067,19 @@ defineProperties: {
     // Identificadores pós-validação
     var { controller: attackingPlayer, opponent } = committer.getRelationships(),
         isAttackingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == attackingPlayer,
-        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent,
-        formerIsQuiet = m.app.isQuiet;
+        isOpponent = m.GameMatch.current.isSimulation || m.GamePlayer.current == opponent;
 
     // Registra nome do ataque livre
     this.freeAttackExecution.name = name;
 
     // Sinaliza início da parada de ataque livre
     m.events.breakStart.freeAttack.emit( m.GameMatch.current, { player: attackingPlayer, opponent: opponent, committer: committer } );
+
+    // Captura valor original de 'isQuiet'
+    let formerIsQuiet = m.app.isQuiet;
+
+    // Força para ativada configuração 'isQuiet'
+    m.app.isQuiet = true;
 
     // Caso parada de ataque livre deva ser desconsiderada, encerra função
     if( this.freeAttackExecution.isToSkip ) return finishAttack();
@@ -1071,9 +1117,6 @@ defineProperties: {
 
     // Para caso um defensor já tenha sido definido
     if( defender ) {
-      // Força para ativada configuração 'isQuiet'
-      m.app.isQuiet = true;
-
       // Submete ataques a suas respectivas validações padrão ante o defensor
       validAttacks = validAttacks.filter( attackObject =>
         defender instanceof attackObject.maneuver.targetType && ( !attackObject.maneuver.validateTarget || attackObject.maneuver.validateTarget( defender ) )
@@ -1082,9 +1125,6 @@ defineProperties: {
       // Caso parada de ataque livre não seja sobre um ataque em resposta a arrebatar, submete ataques à validação do alcance
       if( !this.freeAttackExecution.name.startsWith( 'rapture-free-attack' ) )
         validAttacks = validAttacks.filter( attackObject => m.GameAction.validateRange( committer.slot, defender.slot, attackObject.maneuver.range ) );
-
-      // Restaura configuração 'isQuiet' para seu valor original
-      m.app.isQuiet = formerIsQuiet;
 
       // Não aciona ataque livre caso acionante não tenha mais ataques válidos
       if( !validAttacks.length ) return finishAttack();
@@ -1102,11 +1142,27 @@ defineProperties: {
     // Não aciona ataque livre caso acionante não tenha mais ataques válidos
     if( !validAttacks.length ) return finishAttack();
 
+    // Não aciona ataque livre caso um defensor já tenha sido definido e ação tenha sido invalidada por "Admirável" ante ele
+    if( defender && !m.ConditionAwed.validateAction( committerAttack, defender ) ) return finishAttack();
+
+    // Restaura configuração 'isQuiet' para seu valor original
+    m.app.isQuiet = formerIsQuiet;
+
     // Para caso usuário seja o a desferir ataque livre
     if( isAttackingPlayer ) {
+      // Identificadores
+      let freeAttackText = m.languages.notices.getModalText( ...confirmModalArguments );
+
+      // Caso o uso de pontos de destino seja requerido devido à condição "Admirável", acrescenta essa informação ao texto sobre o ataque livre
+      if( committerAttack.aweRequiredFatePoints )
+        freeAttackText += m.languages.notices.getModalText( 'awed-free-attack-addendum', {
+          target: defender,
+          requiredPoints: committerAttack.aweRequiredFatePoints
+        } );
+
       // Gera componente para decisão sobre desferimento ou não do ataque livre
       freeAttackComponent = new m.ConfirmationModal( {
-        text: m.languages.notices.getModalText( ...confirmModalArguments ),
+        text: freeAttackText,
         acceptAction: () => progressExecution( true ),
         declineAction: () => progressExecution( false )
       } ).insert();
@@ -1202,6 +1258,9 @@ defineProperties: {
 
     /// Encerra execução da parada de ataque livre atual
     function finishAttack( wasCommited = false ) {
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
       // Nulifica iterador do ataque livre
       ActionAttack.freeAttackExecution = null;
 

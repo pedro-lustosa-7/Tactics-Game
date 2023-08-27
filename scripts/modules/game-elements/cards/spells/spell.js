@@ -291,29 +291,27 @@ defineProperties: {
 
     /// Define potência da magia
     spell.setPotency = function ( number = 0 ) {
-      // Identificadores
-      var formerPotency = this.content.stats.current.potency;
-
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( number ) && number <= this.content.stats.current.manaCost.maxUsage );
 
-      // Caso seja menor que 0, ajusta potência a ser atribuída para esse valor
-      number = Math.max( number, 0 );
+      // Identificadores
+      var effectiveNumber = Math.max( number, 0 ),
+          changeNumber = effectiveNumber - this.content.stats.current.potency;
 
       // Encerra função caso potência atual da magia já seja igual à nova
-      if( formerPotency == number ) return this;
+      if( this.content.stats.current.potency == effectiveNumber ) return this;
 
       // Sinaliza início da mudança de potência
-      m.events.cardContentStart.potency.emit( this, { newPotency: number } );
+      m.events.cardContentStart.potency.emit( this, { changeNumber: changeNumber } );
 
       // Define potência atual da magia
-      this.content.stats.current.potency = number;
+      this.content.stats.current.potency = effectiveNumber;
 
       // Caso potência base ou atual da magia seja 0, ajusta potência base para a atual
       if( !this.content.stats.base.potency || !this.content.stats.current.potency ) this.content.stats.base.potency = this.content.stats.current.potency;
 
       // Sinaliza fim da mudança de potência
-      m.events.cardContentEnd.potency.emit( this, { formerPotency: formerPotency } );
+      m.events.cardContentEnd.potency.emit( this, { changeNumber: changeNumber } );
 
       // Retorna magia
       return this;

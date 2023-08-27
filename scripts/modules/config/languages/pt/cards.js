@@ -1730,7 +1730,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Admiração',
                 epigraph:
-                  'Vothes podem conceder até à mais torpe das criaturas uma forte aura de sublimidade, de modo que os ao seu redor sejam fascinados por sua presença.',
+                  'Vothes podem conceder até à mais torpe das criaturas uma forte aura de sublimidade, de modo que os ao seu redor fiquem fascinados com sua presença.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
                   'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
