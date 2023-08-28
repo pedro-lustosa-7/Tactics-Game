@@ -1751,7 +1751,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Unliveliness',
                 epigraph:
-                  'Life is futile, and I know you feel the burden of yours on your shoulders. But you do not have to keep dragging it out; let go of this struggle, for you will only reach peace by going after your rest.',
+                  'Why are you fighting? To protect those who don\'t care about you? To defend an abstract cause, which has meaning only for those who want to give? Drop your weapons, and fight to improve your own life.',
                 effects:
                   'Target must not have the maximum number of unlivened markers, and this spell is disused once this occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
@@ -2104,7 +2104,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Adaptive Tactics',
             description:
-              'By parity of redeployments, the first 2 full actions committed via humans are converted to free.'
+              'By parity of redeployments, the first 2 dedicated actions committed via humans are converted to free.'
           };
         case 'raging-surge':
           return {

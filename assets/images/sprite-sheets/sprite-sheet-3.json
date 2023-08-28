@@ -472,6 +472,6 @@
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
 	"related_multi_packs": [ "sprite-sheet-4.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:3631beb66c8be3ee603f4139c6071885:4cc64a93d5cea0fdb8dfba65a4606f9a:45e244bc9db246496b1bba8db95340a2$"
+	"smartupdate": "$TexturePacker:SmartUpdate:67ff1889d325005459ab7a6d6371ee90:bc5eb2d283ee39952b9b7e8098d02f9c:45e244bc9db246496b1bba8db95340a2$"
 }
 }

@@ -239,7 +239,7 @@ defineProperties: {
         }
         case 'circle-half': {
           // Renderiza arco
-          adornment.arc(0, 0, size * .5, 0, Math.PI);
+          adornment.arc( 0, 0, size * .5, 0, Math.PI );
 
           // Ajusta pivô do arco
           adornment.pivot.set( size * .5 * -1, 0 );
@@ -274,8 +274,18 @@ defineProperties: {
       // Inicia nome da forma segundo iteratividade da ação
       shapeName += action.iterativity == 'iterative' ? 'circle-' : 'square-';
 
-      // Finaliza nome da forma segundo acionamento da ação
-      shapeName += action.commitment.type == 'free' ? 'empty' : action.commitment.subtype == 'partial' ? 'half' : 'full';
+      // Finaliza nome da forma
+      shapeName += ( function () {
+        // Identificadores
+        var { committer, commitment } = action,
+            matchFlow = m.GameMatch.current.flow;
+
+        // Forma para caso período seja o da remobilização, acionante seja um humano, e menos de duas jogadas de humanos tenham sido feitas na paridade atual
+        if( matchFlow.period instanceof m.RedeploymentPeriod && committer instanceof m.Human && matchFlow.parity.humanMovesCount < 2 ) return 'empty';
+
+        // Define a forma segundo o acionamento da ação
+        return commitment.type == 'free' ? 'empty' : commitment.subtype == 'partial' ? 'half' : 'full';
+      } )();
 
       // Retorna nome da forma
       return shapeName;

@@ -1750,7 +1750,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Desalento',
                 epigraph:
-                  'A vida é fútil, e sei que tu sentes em teus ombros o fardo da tua. Porém, não precisas continuar a arrastando; larga essa luta, pois apenas chegarás à paz indo atrás de teu descanso.',
+                  'Por que lutas? Para proteger quem não se importa contigo? Para defender uma causa abstrata, que tem sentido apenas para quem quiser dar? Larga tuas armas, e luta para melhorar tua própria vida.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
@@ -2103,7 +2103,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Adaptabilidade Tática',
             description:
-              'Por paridade de remobilizações, as 2 primeiras ações plenas acionadas via humanos são convertidas para livres.'
+              'Por paridade de remobilizações, as 2 primeiras ações dedicadas acionadas via humanos são convertidas para livres.'
           };
         case 'raging-surge':
           return {

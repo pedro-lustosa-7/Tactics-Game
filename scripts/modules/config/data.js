@@ -25,7 +25,8 @@ defineProperties: {
         'human-rookie-slingman', 'human-regular-slingman', 'human-veteran-slingman', 'human-elite-slingman',
         'human-rookie-bowman', 'human-regular-bowman', 'human-veteran-bowman', 'human-elite-bowman',
         'human-rookie-crossbowman', 'human-regular-crossbowman', 'human-veteran-crossbowman', 'human-elite-crossbowman',
-        'human-novice-theurge', 'human-disciple-theurge', 'human-adept-theurge', 'human-master-theurge'
+        'human-novice-theurge', 'human-disciple-theurge', 'human-adept-theurge', 'human-master-theurge',
+        'human-novice-wizard', 'human-disciple-wizard', 'human-adept-wizard', 'human-master-wizard'
       ]
     }, {
       name: 'Bryan F. Rosado',
