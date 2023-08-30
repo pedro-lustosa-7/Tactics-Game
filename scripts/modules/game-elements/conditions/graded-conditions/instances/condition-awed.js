@@ -53,19 +53,19 @@ defineProperties: {
     // Indica que ação é válida caso acionante não seja um ente biótico
     if( !( committer instanceof m.BioticBeing ) ) return true;
 
-    // Indica que ação é válida caso o alvo não esteja na mesma casa de acionante
-    if( target.slot != committer.slot ) return true;
+    // Indica que ação é válida caso o acionante não esteja na mesma casa do alvo
+    if( committer.slot != target.slot ) return true;
 
     // Captura marcadores de 'admirável' no alvo
     let awedMarkers = target.conditions.find( condition => condition instanceof ConditionAwed )?.markers;
 
-    // Indica que ação é válida caso alvo não tenha marcadores de 'Admirável'
+    // Indica que ação é válida caso alvo não tenha marcadores de 'admirável'
     if( !awedMarkers ) return true;
 
-    // Indica que ação é válida caso vontade de acionante seja maior que marcadores de 'Admirável' em alvo por mais de 1 ponto
+    // Indica que ação é válida caso vontade de acionante seja maior que marcadores de 'admirável' em alvo por mais de 1 ponto
     if( committerWill > awedMarkers + 1 ) return true;
 
-    // Invalida ação caso vontade do acionante seja menor que marcadores de 'Admirável' do alvo
+    // Invalida ação caso vontade do acionante seja menor que marcadores de 'admirável' do alvo
     if( committerWill < awedMarkers )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'awed-prevents-attack-target' ) );
 

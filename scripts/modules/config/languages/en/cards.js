@@ -1734,8 +1734,8 @@ import * as m from '../../../../modules.js';
                   'Vothes can grant even the vilest of creatures a strong aura of sublimity, such that those around them become fascinated by their presence.',
                 effects:
                   'Target must not have the maximum number of awed markers.\n\n' +
-                  'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
-                  'This spell clashes with "Fear". In addition, for spirits, channeling it is a partial action, with G1 range.'
+                  'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s potency. The number of markers is adjusted synchronously with the potency.\n\n' +
+                  'This spell clashes with "Fear". In addition, for spirits, channeling the spell is a partial action, with G1 range.'
               };
             case 'inspiration':
               return {
@@ -1774,8 +1774,8 @@ import * as m from '../../../../modules.js';
                   'Wherever the old wanderer went, a sense of doom accompanied him. In his travels, he needed no other company for thugs to leave him alone.',
                 effects:
                   'Target must not have the maximum number of feared markers.\n\n' +
-                  'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
-                  'This spell clashes with "Awe". In addition, for spirits, channeling it is a partial action, with G1 range.'
+                  'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s potency. The number of markers is adjusted synchronously with the potency.\n\n' +
+                  'This spell clashes with "Awe". In addition, for spirits, channeling the spell is a partial action, with G1 range.'
               };
             case 'submission':
               return {

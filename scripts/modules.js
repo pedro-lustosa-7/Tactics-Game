@@ -673,6 +673,7 @@ export { ConditionEmboldened } from './modules/game-elements/conditions/graded-c
 export { ConditionEnraged } from './modules/game-elements/conditions/graded-conditions/instances/condition-enraged.js';
 export { ConditionDiseased } from './modules/game-elements/conditions/graded-conditions/instances/condition-diseased.js';
 export { ConditionAwed } from './modules/game-elements/conditions/graded-conditions/instances/condition-awed.js';
+export { ConditionFeared } from './modules/game-elements/conditions/graded-conditions/instances/condition-feared.js';
 
 //// Misturas
 

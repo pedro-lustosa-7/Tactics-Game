@@ -51,6 +51,35 @@ defineProperties: {
     /// Ente alvo da interceptação
     action.interceptedBeing = null;
 
+    /// Indica pontos de destino requeridos pela condição 'temível' para escolha do alvo
+    action.fearedRequiredFatePoints = 0;
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        fearedRequiredFatePoints: this.fearedRequiredFatePoints
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { fearedRequiredFatePoints } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( fearedRequiredFatePoints ) && fearedRequiredFatePoints >= 0 );
+
+      // Define pontos de destino requeridos pela condição 'temível' para o acionamento da ação
+      this.fearedRequiredFatePoints = fearedRequiredFatePoints;
+    }
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -59,8 +88,45 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Se ainda não definido, define o alvo da ação, segundo quantidade de casas válidas
-      this.target ??= this.validSlots.length == 1 ? this.validSlots[ 0 ] : yield this.selectTarget( 'choose-target-card-slot' );
+      // Define alvo da ação
+      setTarget: {
+        // Não executa bloco caso o alvo já tenha sido definido
+        if( this.target ) break setTarget;
+
+        // Para caso exista apenas 1 zona de engajamento válida
+        if( this.validSlots.length == 1 ) {
+          // Define o alvo como a única zona de engajamento possível
+          this.target = this.validSlots[ 0 ];
+
+          // Aplica à zona de engajamento alvo validação de 'temível', e cancela ação caso essa casa tenha sido invalidada
+          if( !m.ConditionFeared.validateAction( this, this.target ) ) return this.cancel();
+        }
+
+        // Do contrário, aguarda seleção da zona de engajamento alvo
+        else this.target = yield this.selectTarget( 'choose-target-card-slot' );
+      }
+
+      // Para caso pontos de destino devam ser gastos devido à condição 'temível'
+      if( this.fearedRequiredFatePoints ) {
+        // Identificadores
+        let { controller: committerPlayer, opponent: committerOpponent } = committer.getRelationships(),
+            isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == committerPlayer;
+
+        // Caso jogador seja o que escolheu ação, aguarda confirmação sobre o pagamento de pontos de destino
+        if( isDecidingPlayer )
+          yield new m.ConfirmationModal( {
+            text: m.languages.notices.getModalText( 'confirm-fate-point-spent-by-feared', {
+              slot: this.target.getAdjacentGridSlots( committerOpponent.parity ),
+              requiredPoints: this.fearedRequiredFatePoints
+            } ),
+            acceptAction: () => action.currentExecution.next(),
+            declineAction: () => action.cancel()
+          } ).insert();
+
+        // Gasta pontos de destino requeridos para a escolha do alvo
+        for( let i = this.fearedRequiredFatePoints; i; i-- )
+          committer.content.stats.fatePoints ? committer.content.stats.fatePoints-- : committerPlayer.fatePoints.decrease( 1 );
+      }
 
       // Define o ente alvo da interceptação como o do oponente engajando em alvo
       this.interceptedBeing = m.GameAction.currents.find( action =>
@@ -92,6 +158,9 @@ defineProperties: {
       if( !this.validSlots.includes( target ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'invalid-target' ) );
 
+      // Validação da condição 'temível'
+      if( !m.ConditionFeared.validateAction( this, target ) ) return false;
+
       // Indica que alvo é válido
       return true;
     }
@@ -115,6 +184,9 @@ defineProperties: {
 
       // Nulifica ente interceptado
       this.interceptedBeing = null;
+
+      // Redefine indicação de pontos de destino requeridos pela condição 'temível' para escolha do alvo
+      this.fearedRequiredFatePoints = 0;
     }
 
     // Atribuição de propriedades de 'commitment'
@@ -152,7 +224,7 @@ defineProperties: {
       let cardOwner = card.getRelationships().owner,
           engageActions = m.GameAction.currents.filter( action => action instanceof m.ActionEngage ),
           enemyEngagers = engageActions.map( action => action.committer ).filter( being => being.getRelationships().owner != cardOwner ),
-          emptySlots = engageActions.filter( action => enemyEngagers.includes( action.committer ) && !action.target.length ).map( action => action.target );
+          emptySlots = engageActions.filter( action => enemyEngagers.includes(action.committer) && !action.target.cards.length ).map( action => action.target );
 
       // Caso não haja zonas de engajamento vazias miradas pela ação 'engajar' de um ente adversário, invalida habilitação da ação
       if( !emptySlots.length ) break controlValidation;

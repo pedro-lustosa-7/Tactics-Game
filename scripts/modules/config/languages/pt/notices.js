@@ -72,6 +72,16 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `Devido à condição "admirável" em ${ targetName }, ${ fatePointsSnippet } para que esse ente seja o alvo desta ação. Desejas proceder?`;
       };
+      case 'confirm-fate-point-spent-by-feared': {
+        // Identificadores
+        let { slot, requiredPoints } = config,
+            slotName = slot.name.replace( /^.+-/g, '' ),
+            beingSnippet = slot instanceof m.EngagementZone ? 'de um ente do oponente' : 'do ente do oponente',
+            fatePointsSnippet = requiredPoints == 1 ? '1 ponto de destino será gasto' : `${ requiredPoints } pontos de destino serão gastos`;
+
+        // Retorna texto para a modal
+        return `Devido à condição "temível" ${ beingSnippet } em ${ slotName }, ${ fatePointsSnippet } para que esta ação seja acionada. Desejas proceder?`;
+      };
       case 'select-maneuver-for-free-attack':
         return 'Seleciona uma manobra para o ataque livre.';
       case 'select-embedded-item':
@@ -474,12 +484,14 @@ import * as m from '../../../../modules.js';
         return 'O alvo não deve ter a quantidade máxima de marcadores de enfraquecido.';
       case 'target-must-not-have-max-unlivened-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de desalentado.';
-      case 'target-must-not-have-max-bravery-markers':
+      case 'target-must-not-have-max-emboldened-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de encorajado.';
       case 'target-must-not-have-max-enraged-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de enfurecido.';
       case 'target-must-not-have-max-awed-markers':
         return 'O alvo não deve ter a quantidade máxima de marcadores de admirável.';
+      case 'target-must-not-have-max-feared-markers':
+        return 'O alvo não deve ter a quantidade máxima de marcadores de temível.';
       case 'target-must-have-less-than-5-stamina':
         return 'O vigor de alvo deve ser menor que 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
@@ -515,9 +527,27 @@ import * as m from '../../../../modules.js';
       case 'spirit-spell-cannot-have-extend':
         return 'Sendo um espírito, dono não pode canalizar esta magia em conjunto com "Estender".';
       case 'awed-prevents-attack-target':
-        return 'O alvo não deve ter mais marcadores de "Admirável" do que a vontade de acionante.';
+        return 'O alvo não deve ter mais marcadores de "admirável" do que a vontade de acionante.';
+      case 'feared-prevents-slot-choice': {
+        // Identificadores
+        let { slot } = config,
+            slotName = slot.name.replace( /^.+-/g, '' ),
+            beingSnippet = slot instanceof m.EngagementZone ? `Nenhum ente do oponente em ${ slotName }` : `O ente do oponente em ${ slotName } não`;
+
+        // Retorna texto
+        return `${ beingSnippet } deve ter mais marcadores de "temível" do que a vontade de acionante.`;
+      }
       case 'no-fate-points-to-attack-awed-target':
-        return 'Devido aos marcadores de "Admirável" em alvo, para o mirar deves gastar uma quantidade de pontos de destino que não tens.';
+        return 'Devido aos marcadores de "admirável" em alvo, para o mirar deves gastar uma quantidade de pontos de destino que não tens.';
+      case 'no-fate-points-to-move-to-target-with-feared': {
+        // Identificadores
+        let { slot } = config,
+            slotName = slot.name.replace( /^.+-/g, '' ),
+            beingSnippet = slot instanceof m.EngagementZone ? 'de um ente do oponente' : 'do ente do oponente';
+
+        // Retorna texto
+        return `Devido aos marcadores de "temível" ${ beingSnippet } em ${ slotName }, para acionar esta ação deves gastar uma quantidade de pontos de destino que não tens.`;
+      }
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

@@ -33,6 +33,19 @@ defineProperties: {
     /// Indica se magia deve ser vinculada ao alvo
     spell.isToAttach = true;
 
+    /// Adiciona magias adicionas para disputas mágicas
+    spell.addClashingSpells = function () {
+      // Identificadores
+      var { target } = this,
+          clashingSpells = [];
+
+      // Adiciona ao arranjo de magias disputantes magias 'Temor' que estejam vinculadas ao mesmo alvo desta magia
+      clashingSpells = clashingSpells.concat( target.getAllCardAttachments().filter( card => card instanceof m.SpellFear ) );
+
+      // Retorna magias disputantes
+      return clashingSpells;
+    }
+
     /// Configura ação 'canalizar' relativa à magia
     spell.configChannelAction = function ( action ) {
       // Validação
@@ -72,7 +85,7 @@ defineProperties: {
 
     /// Limpa dados próprios da magia
     spell.clearCustomData = function () {
-      // Zera quantidade de marcadores de admirável adicionada via esta magia
+      // Zera quantidade de marcadores de 'admirável' adicionada via esta magia
       this.content.effects.addedMarkers = 0;
 
       // Encerra função caso alcance da magia já seja igual a seu valor original
@@ -169,7 +182,7 @@ defineProperties: {
       // Identificadores
       var awedCondition = target.conditions.find( condition => condition instanceof m.ConditionAwed );
 
-      // Invalida alvo caso ele esteja com quantidade máxima de marcadores de "admirável"
+      // Invalida alvo caso ele esteja com quantidade máxima de marcadores de 'admirável'
       if( awedCondition && awedCondition.markers >= awedCondition.maxMarkers )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-awed-markers' ) );
 
@@ -194,7 +207,7 @@ defineProperties: {
       // Indica que efeito da magia está ativo
       this.isEnabled = true;
 
-      // Caso se esteja na fase da batalha, aplica ao alvo marcadores iniciais de "Admirável"
+      // Caso se esteja na fase da batalha, aplica ao alvo marcadores iniciais de 'admirável'
       if( m.GameMatch.current.flow.phase instanceof m.BattlePhase ) this.applyConditionMarkers();
 
       // Adiciona evento para preparar efeito a ocorrer no pré-combate
@@ -221,7 +234,7 @@ defineProperties: {
       // Indica início da inativação do efeito
       m.events.cardEffectStart.disable.emit( spell );
 
-      // Caso se esteja na fase da batalha, remove de alvo marcadores de "Admirável" adicionados via esta magia
+      // Caso se esteja na fase da batalha, remove de alvo marcadores de 'admirável' adicionados via esta magia
       if( m.GameMatch.current.flow.phase instanceof m.BattlePhase ) this.removeConditionMarkers();
 
       // Remove evento para preparar efeito a ocorrer no pré-combate
@@ -246,7 +259,7 @@ defineProperties: {
       return this.applyConditionMarkers();
     }
 
-    /// Aplica a alvo da magia marcadores de "Admirável"
+    /// Aplica a alvo da magia marcadores de 'admirável'
     effects.applyConditionMarkers = function () {
       // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return;
@@ -269,7 +282,7 @@ defineProperties: {
       m.events.conditionChangeEnd.increase.remove( awedCondition, this.setAddedMarkers, { context: this } );
     }
 
-    /// Aplica a alvo da magia marcadores de "Admirável"
+    /// Aplica a alvo da magia marcadores de 'admirável'
     effects.updateConditionMarkers = function ( eventData = {} ) {
       // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return;
@@ -298,14 +311,14 @@ defineProperties: {
       else
         while( this.addedMarkers + changedMarkers > awedCondition.maxMarkers ) changedMarkers--;
 
-      // Atualiza marcadores de condição "Admirável" de alvo oriundos desta magia
+      // Atualiza marcadores de condição 'admirável' de alvo oriundos desta magia
       awedCondition[ method ]( Math.abs( changedMarkers ) );
 
       // Atualiza registro dos marcadores da condição em alvo oriundos desta magia
       this.addedMarkers += changedMarkers;
     }
 
-    /// Remove do alvo da magia marcadores de "Admirável"
+    /// Remove do alvo da magia marcadores de 'admirável'
     effects.removeConditionMarkers = function () {
       // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return;
@@ -320,14 +333,14 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( awedCondition );
 
-      // Remove de condição "Admirável" de alvo marcadores adicionados via esta magia
+      // Remove de condição 'admirável' de alvo marcadores adicionados via esta magia
       awedCondition.decrease( this.addedMarkers );
 
       // Zera marcadores adicionados via esta magia
       this.addedMarkers = 0;
     }
 
-    /// Define marcadores de "Admirável" adicionados via esta magia
+    /// Define marcadores de 'admirável' adicionados via esta magia
     effects.setAddedMarkers = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, eventTarget, markers } = eventData;

@@ -59,6 +59,35 @@ defineProperties: {
     /// Casa em que acionante está ao acionar a ação
     action.formerSlot = null;
 
+    /// Indica pontos de destino requeridos pela condição 'temível' para escolha do alvo
+    action.fearedRequiredFatePoints = 0;
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        fearedRequiredFatePoints: this.fearedRequiredFatePoints
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { fearedRequiredFatePoints } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( fearedRequiredFatePoints ) && fearedRequiredFatePoints >= 0 );
+
+      // Define pontos de destino requeridos pela condição 'temível' para o acionamento da ação
+      this.fearedRequiredFatePoints = fearedRequiredFatePoints;
+    }
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -81,9 +110,39 @@ defineProperties: {
         // Captura zonas de engajamento adjacentes a acionante
         let adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone );
 
-        // Define o alvo da ação segundo quantidade de zonas de engajamento adjacentes a acionante
-        engagementZone = this.target = adjacentEngagementZones.length == 1 ?
-          adjacentEngagementZones[ 0 ] : yield this.selectTarget( 'choose-target-card-slot' );
+        // Para caso exista apenas 1 zona de engajamento adjacente ao acionante
+        if( adjacentEngagementZones.length == 1 ) {
+          // Define o alvo como a única zona de engajamento possível
+          engagementZone = this.target = adjacentEngagementZones[ 0 ];
+
+          // Aplica à zona de engajamento alvo validação de 'temível', e cancela ação caso essa casa tenha sido invalidada
+          if( !m.ConditionFeared.validateAction( this, engagementZone ) ) return this.cancel();
+        }
+
+        // Do contrário, aguarda seleção da zona de engajamento alvo
+        else engagementZone = this.target = yield this.selectTarget( 'choose-target-card-slot' );
+      }
+
+      // Para caso pontos de destino devam ser gastos devido à condição 'temível'
+      if( this.fearedRequiredFatePoints ) {
+        // Identificadores
+        let { controller: committerPlayer, opponent: committerOpponent } = committer.getRelationships(),
+            isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == committerPlayer;
+
+        // Caso jogador seja o que escolheu ação, aguarda confirmação sobre o pagamento de pontos de destino
+        if( isDecidingPlayer )
+          yield new m.ConfirmationModal( {
+            text: m.languages.notices.getModalText( 'confirm-fate-point-spent-by-feared', {
+              slot: engagementZone.cards[ committerOpponent.parity ].length ? engagementZone : engagementZone.getAdjacentGridSlots( committerOpponent.parity ),
+              requiredPoints: this.fearedRequiredFatePoints
+            } ),
+            acceptAction: () => action.currentExecution.next(),
+            declineAction: () => action.cancel()
+          } ).insert();
+
+        // Gasta pontos de destino requeridos para a escolha do alvo
+        for( let i = this.fearedRequiredFatePoints; i; i-- )
+          committer.content.stats.fatePoints ? committer.content.stats.fatePoints-- : committerPlayer.fatePoints.decrease( 1 );
       }
 
       // Verifica disponibilidade de ações 'interceptar', em resposta a esta ação
@@ -153,6 +212,9 @@ defineProperties: {
       if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
 
+      // Validação da condição 'temível'
+      if( !m.ConditionFeared.validateAction( this, target ) ) return false;
+
       // Indica que alvo é válido
       return true;
     }
@@ -189,6 +251,9 @@ defineProperties: {
     action.clearData = function () {
       // Nulifica registro da casa em que acionante estava ao acionar ação
       this.formerSlot = null;
+
+      // Redefine indicação de pontos de destino requeridos pela condição 'temível' para escolha do alvo
+      this.fearedRequiredFatePoints = 0;
     }
 
     // Atribuição de propriedades de 'commitment'

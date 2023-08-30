@@ -56,7 +56,7 @@ defineProperties: {
     /// Ataque a ser acionado
     action.attack = null;
 
-    /// Indica pontos de destino requeridos pela condição 'Admirável' para escolha do alvo
+    /// Indica pontos de destino requeridos pela condição 'admirável' para escolha do alvo
     action.aweRequiredFatePoints = 0;
 
     /// Converte ação em um objeto literal
@@ -102,7 +102,7 @@ defineProperties: {
         maneuverSource: committerManeuvers[ maneuverRank ]
       };
 
-      // Define pontos de destino requeridos pela condição 'Admirável' para o acionamento da ação
+      // Define pontos de destino requeridos pela condição 'admirável' para o acionamento da ação
       this.aweRequiredFatePoints = aweRequiredFatePoints;
     }
 
@@ -193,7 +193,7 @@ defineProperties: {
           // Interrompe execução da função para seleção do alvo
           defender = this.target = yield this.selectTarget( 'choose-target-being' );
 
-          // Caso pontos de destino devam ser gastos devido à condição "Admirável", aguarda confirmação do jogador sobre o alvo
+          // Caso pontos de destino devam ser gastos devido à condição 'admirável', aguarda confirmação do jogador sobre o alvo
           if( this.aweRequiredFatePoints )
             yield new m.ConfirmationModal( {
               text: m.languages.notices.getModalText( 'confirm-fate-point-spent-for-awed-target', {
@@ -235,14 +235,14 @@ defineProperties: {
           // Remove barra sobre seleção do alvo
           bar.remove();
 
-          // Quando aplicável, define pontos de destino que devem ser gastos devido à condição "Admirável"
+          // Quando aplicável, define pontos de destino que devem ser gastos devido à condição 'admirável'
           m.ConditionAwed.validateAction( this, defender );
         }
       }
 
       // Uso de pontos de destino para a escolha do alvo
       spentFatePointsForTarget: {
-        // Apenas executa bloco caso haja pontos de destino a serem gastos via a condição "Admirável"
+        // Apenas executa bloco caso haja pontos de destino a serem gastos via a condição 'admirável'
         if( !this.aweRequiredFatePoints ) break spentFatePointsForTarget;
 
         // Gasta pontos de destino requeridos para a escolha do alvo
@@ -890,7 +890,7 @@ defineProperties: {
       if( committer instanceof m.AstralBeing && target.conditions.some( condition => condition instanceof m.ConditionGuarded ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
 
-      // Validação da condição 'Admirável'
+      // Validação da condição 'admirável'
       if( !m.ConditionAwed.validateAction( action, target ) ) return false;
 
       // Indica que alvo é válido
@@ -930,7 +930,7 @@ defineProperties: {
       // Limpa registro de ataque da ação
       this.attack = null;
 
-      // Redefine indicação de pontos de destino requeridos pela condição 'Admirável' para escolha do alvo
+      // Redefine indicação de pontos de destino requeridos pela condição 'admirável' para escolha do alvo
       this.aweRequiredFatePoints = 0;
     }
 
@@ -1142,7 +1142,7 @@ defineProperties: {
     // Não aciona ataque livre caso acionante não tenha mais ataques válidos
     if( !validAttacks.length ) return finishAttack();
 
-    // Não aciona ataque livre caso um defensor já tenha sido definido e ação tenha sido invalidada por "Admirável" ante ele
+    // Não aciona ataque livre caso um defensor já tenha sido definido e ação tenha sido invalidada por 'admirável' ante ele
     if( defender && !m.ConditionAwed.validateAction( committerAttack, defender ) ) return finishAttack();
 
     // Restaura configuração 'isQuiet' para seu valor original
@@ -1153,7 +1153,7 @@ defineProperties: {
       // Identificadores
       let freeAttackText = m.languages.notices.getModalText( ...confirmModalArguments );
 
-      // Caso o uso de pontos de destino seja requerido devido à condição "Admirável", acrescenta essa informação ao texto sobre o ataque livre
+      // Caso o uso de pontos de destino seja requerido devido à condição 'admirável', acrescenta essa informação ao texto sobre o ataque livre
       if( committerAttack.aweRequiredFatePoints )
         freeAttackText += m.languages.notices.getModalText( 'awed-free-attack-addendum', {
           target: defender,

@@ -194,6 +194,7 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/goblins/commander-wimis.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-adept-sorcerer.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-disciple-sorcerer.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-elite-axeman.png</key>
@@ -367,6 +368,7 @@
                     <filename>../images/source/cards/orcs/orc-veteran-bowman.png</filename>
                     <filename>../images/source/cards/orcs/orc-veteran-maceman.png</filename>
                     <filename>../images/source/cards/orcs/orc-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/goblins/commander-wimis.png</filename>
                 </array>
             </struct>
             <key>4</key>

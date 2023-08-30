@@ -279,7 +279,7 @@ import * as m from '../../../../modules.js';
 
       // Acrescenta ao texto informação sobre controlador do ente
       text += m.GameMatch.current.isSimulation || playerUser != beingController.user ?
-        `pelo ${ m.languages.keywords.getParity( beingController.parity ).toLowerCase() }.` : 'por ti.';
+        `pelo ${ m.languages.keywords.getParity( beingController.parity ).toLowerCase() }` : 'por ti';
 
       // Retorna texto
       return text;

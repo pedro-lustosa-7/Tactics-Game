@@ -1733,7 +1733,7 @@ import * as m from '../../../../modules.js';
                   'Vothes podem conceder até à mais torpe das criaturas uma forte aura de sublimidade, de modo que os ao seu redor fiquem fascinados com sua presença.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
-                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
+                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por ponto de potência desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
                   'Esta magia disputa com "Temor". Em adição, para espíritos, canalizá-la é uma ação parcial, com alcance G1.'
               };
             case 'inspiration':
@@ -1773,7 +1773,7 @@ import * as m from '../../../../modules.js';
                   'Por onde o velho andarilho passava, um senso de perdição o acompanhava. Em suas andanças, ele não precisou de outra companhia para que delinquentes o deixassem em paz.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
-                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
+                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por ponto de potência desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
                   'Esta magia disputa com "Admiração". Em adição, para espíritos, canalizá-la é uma ação parcial, com alcance G1.'
               };
             case 'submission':

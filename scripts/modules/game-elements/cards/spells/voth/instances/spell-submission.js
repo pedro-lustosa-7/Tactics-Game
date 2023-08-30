@@ -91,7 +91,7 @@ defineProperties: {
       removeOccupiedStatus: {
         // Identificadores
         let { target } = spell,
-            occupiedIndex = target.readiness.relatedEffects.occupied.indexOf( this );
+            occupiedIndex = target?.readiness.relatedEffects.occupied.indexOf( this ) ?? -1;
 
         // Caso magia não esteja no arranjo de efeitos que tornam seu alvo ocupado, não executa bloco
         if( occupiedIndex == -1 ) break removeOccupiedStatus;

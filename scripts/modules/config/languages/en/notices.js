@@ -72,6 +72,16 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `Due to the "awed" condition on ${ targetName }, ${ fatePointsSnippet } will be spent to make them the target of this action. Do you wish to proceed?`;
       };
+      case 'confirm-fate-point-spent-by-feared': {
+        // Identificadores
+        let { slot, requiredPoints } = config,
+            slotName = slot.name.replace( /^.+-/g, '' ),
+            beingSnippet = slot instanceof m.EngagementZone ? 'an opponent\'s being' : 'the opponent\'s being',
+            fatePointsSnippet = requiredPoints == 1 ? '1 fate point' : `${ requiredPoints } fate points`;
+
+        // Retorna texto para a modal
+        return `Due to the "feared" condition of ${ beingSnippet } in ${ slotName }, ${ fatePointsSnippet } will be spent for this action to be committed. Do you wish to proceed?`;
+      };
       case 'select-maneuver-for-free-attack':
         return 'Select a maneuver for the free attack.';
       case 'select-embedded-item':
@@ -474,12 +484,14 @@ import * as m from '../../../../modules.js';
         return 'The target must not have the maximum number of weakened markers.';
       case 'target-must-not-have-max-unlivened-markers':
         return 'The target must not have the maximum number of unlivened markers.';
-      case 'target-must-not-have-max-bravery-markers':
-        return 'The target must not have the maximum number of bravery markers.';
+      case 'target-must-not-have-max-emboldened-markers':
+        return 'The target must not have the maximum number of emboldened markers.';
       case 'target-must-not-have-max-enraged-markers':
         return 'The target must not have the maximum number of enraged markers.';
       case 'target-must-not-have-max-awed-markers':
         return 'The target must not have the maximum number of awed markers.';
+      case 'target-must-not-have-max-feared-markers':
+        return 'The target must not have the maximum number of feared markers.';
       case 'target-must-have-less-than-5-stamina':
         return 'Target\'s stamina must be less than 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
@@ -516,8 +528,26 @@ import * as m from '../../../../modules.js';
         return 'As a spirit, owner cannot channel this spell together with "Extend".';
       case 'awed-prevents-attack-target':
         return 'The target must not have more "awed" markers than the committer\'s will.';
+      case 'feared-prevents-slot-choice': {
+        // Identificadores
+        let { slot } = config,
+            slotName = slot.name.replace( /^.+-/g, '' ),
+            beingSnippet = slot instanceof m.EngagementZone ? `No opponent's being in ${ slotName } must` : `The opponent's being in ${ slotName } must not`;
+
+        // Retorna texto
+        return `${ beingSnippet } have more "feared" markers than the committer\'s will.`;
+      }
       case 'no-fate-points-to-attack-awed-target':
         return 'Due to the "awed" markers on the target, to target them you must spend a number of fate points that you do not have.';
+      case 'no-fate-points-to-move-to-target-with-feared': {
+        // Identificadores
+        let { slot } = config,
+            slotName = slot.name.replace( /^.+-/g, '' ),
+            beingSnippet = slot instanceof m.EngagementZone ? 'an opponent\'s being' : 'the opponent\'s being';
+
+        // Retorna texto
+        return `Due to the "feared" markers of ${ beingSnippet } in ${ slotName }, to commit this action you must spend a number of fate points that you do not have.`;
+      }
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

@@ -53,6 +53,35 @@ defineProperties: {
     /// Identifica nome da superação
     action.superActionName = 'action-activate';
 
+    /// Indica pontos de destino requeridos pela condição 'temível' para escolha do alvo
+    action.fearedRequiredFatePoints = 0;
+
+    /// Converte ação em um objeto literal
+    action.toObject = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.committer );
+
+      // Retorna objeto a representar ação
+      return {
+        constructorName: this.constructor.name,
+        committer: this.committer.getMatchId(),
+        target: this.target.getMatchId(),
+        fearedRequiredFatePoints: this.fearedRequiredFatePoints
+      };
+    }
+
+    /// Prepara ação propagada para ser executada
+    action.prepareExecution = function ( actionObject = {} ) {
+      // Identificadores pré-validação
+      var { fearedRequiredFatePoints } = actionObject;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( fearedRequiredFatePoints ) && fearedRequiredFatePoints >= 0 );
+
+      // Define pontos de destino requeridos pela condição 'temível' para o acionamento da ação
+      this.fearedRequiredFatePoints = fearedRequiredFatePoints;
+    }
+
     /// Executa operação da ação
     action.execute = function * () {
       // Adiciona esta ação ao arranjo de ações em andamento
@@ -60,6 +89,29 @@ defineProperties: {
 
       // Se ainda inexistente, define alvo da ação
       this.target ??= yield this.selectTarget( 'choose-target-card-slot' );
+
+      // Para caso pontos de destino devam ser gastos devido à condição 'temível'
+      if( this.fearedRequiredFatePoints ) {
+        // Identificadores
+        let { committer } = this,
+            committerPlayer = committer.getRelationships().controller,
+            isDecidingPlayer = m.GameMatch.current.isSimulation || m.GamePlayer.current == committerPlayer;
+
+        // Caso jogador seja o que escolheu ação, aguarda confirmação sobre o pagamento de pontos de destino
+        if( isDecidingPlayer )
+          yield new m.ConfirmationModal( {
+            text: m.languages.notices.getModalText( 'confirm-fate-point-spent-by-feared', {
+              slot: this.target,
+              requiredPoints: this.fearedRequiredFatePoints
+            } ),
+            acceptAction: () => action.currentExecution.next(),
+            declineAction: () => action.cancel()
+          } ).insert();
+
+        // Gasta pontos de destino requeridos para a escolha do alvo
+        for( let i = this.fearedRequiredFatePoints; i; i-- )
+          committer.content.stats.fatePoints ? committer.content.stats.fatePoints-- : committerPlayer.fatePoints.decrease( 1 );
+      }
 
       // Aciona ação
       return this.commit();
@@ -102,6 +154,9 @@ defineProperties: {
         // Validação do limite de cartas
         if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
+
+        // Validação da condição 'temível'
+        if( !m.ConditionFeared.validateAction( action, target ) ) return false;
       }
 
       // Indica que alvo é válido
@@ -115,6 +170,12 @@ defineProperties: {
 
       // Ativa acionante em casa alvo
       committer.activate( target.name );
+    }
+
+    /// Limpa dados relativos à ação
+    action.clearData = function () {
+      // Redefine indicação de pontos de destino requeridos pela condição 'temível' para escolha do alvo
+      this.fearedRequiredFatePoints = 0;
     }
 
     // Atribuição de propriedades de 'commitment'

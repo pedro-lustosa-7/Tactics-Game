@@ -177,7 +177,7 @@ defineProperties: {
 
       // Invalida alvo caso ele esteja com quantidade máxima de marcadores de encorajado
       if( emboldenedCondition && emboldenedCondition.markers >= emboldenedCondition.maxMarkers )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-bravery-markers' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-emboldened-markers' ) );
 
       // Indica que alvo é válido
       return true;
