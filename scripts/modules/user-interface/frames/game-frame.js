@@ -2377,6 +2377,7 @@ defineProperties: {
         switch( eventType ) {
           case 'size':
             return [ 'cardData', 'cardEffects' ];
+          case 'mana-cost':
           case 'flow-cost':
           case 'potency':
           case 'item-in':
@@ -3166,6 +3167,9 @@ defineProperties: {
 
             // Itera por eventos a serem registrados
             eventsLoop: for( let eventData of eventsToLog ) {
+              // Filtra eventos sem uma descrição
+              if( !eventData.description ) continue;
+
               // Identificadores
               let entryContainer = new PIXI.Container(),
                   eventDescription = eventData.description,
@@ -3259,7 +3263,9 @@ defineProperties: {
         /// Retorna aos registros mais anteriores
         function toFirst() {
           // Identificadores
-          var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length ),
+          var stageNameIndex = matchLogs.findIndex( flowChain =>
+                flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.some( eventData => eventData.description )
+              ),
               newStage = matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
 
           // Para caso estágio sendo atualmente exibido seja o mais anterior
@@ -3280,7 +3286,7 @@ defineProperties: {
           // Identificadores
           var stageNameIndex = matchLogs.findIndex( flowChain => flowChain.startsWith( currentRoundName ) && stageSnippet.test( flowChain ) ),
               newFlowChain = matchLogs.slice( 0, stageNameIndex ).reverse().find(
-                flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length
+                flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.some( eventData => eventData.description )
               ) ?? '';
 
           // Retorna primeiro estágio de referência anterior ao atual que tenha eventos
@@ -3292,7 +3298,7 @@ defineProperties: {
           // Identificadores
           var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( currentRoundName ) && stageSnippet.test( flowChain ) ),
               newFlowChain = matchLogs.slice( stageNameIndex + 1 ).find(
-                flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length
+                flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.some( eventData => eventData.description )
               ) ?? '';
 
           // Retorna primeiro estágio de referência posterior ao atual que tenha eventos
@@ -3302,7 +3308,9 @@ defineProperties: {
         /// Retorna aos registros mais posteriores
         function toLast() {
           // Identificadores
-          var stageNameIndex = matchLogs.findLastIndex( flowChain => flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.length ),
+          var stageNameIndex = matchLogs.findLastIndex( flowChain =>
+                flowChain.startsWith( currentRoundName ) && matchLog.body[ flowChain ].events.some( eventData => eventData.description )
+              ),
               newStage = matchLog.getLogStage( matchLogs[ stageNameIndex ] ?? '' );
 
           // Para caso estágio sendo atualmente exibido seja o mais posterior
@@ -3326,9 +3334,12 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( this.type == 'match-log' );
 
       // Identificadores
-      var { flowChain } = eventData,
+      var { data: logData, flowChain } = eventData,
           sourceStage = this.container.source,
           stageSnippet = new RegExp( `(^|\.)${ sourceStage.replace( /-log$/, '' ) }(\.|$)` );
+
+      // Não executa função caso entrada adicionada não tenha uma descrição
+      if( !logData.description ) return;
 
       // Caso evento tenha ocorrido na cadeia de fluxo sendo exibida, apenas atualiza o registro de eventos
       if( stageSnippet.test( flowChain ) ) return this.buildLog( sourceStage, true );

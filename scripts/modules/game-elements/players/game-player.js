@@ -73,33 +73,30 @@ defineProperties: {
 
     /// Concede ao jogador pontos de destino
     fatePoints.increase = function ( number, type = 'intransitive' ) {
-      // Identificadores
-      var currentFatePoints = this.current.get(),
-          currentNumber = number;
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( [ 'intransitive', 'transitive' ].includes( type ) );
       }
 
+      // Identificadores
+      var currentFatePoints = this.current.get(),
+          changeNumber = Math.min( this.max - currentFatePoints, number );
+
       // Não executa função caso não haja pontos de destino adicionáveis
-      if( !number || currentFatePoints >= this.max ) return this.current;
+      if( changeNumber <= 0 ) return this.current;
+
+      // Não adiciona pontos de destino caso magia 'O Inverno' invalide operação
+      if( !m.SpellTheWinter.validateFatePointGain( player ) ) return this.current;
 
       // Sinaliza início do aumento de pontos de destino
-      m.events.fatePointsChangeStart.increase.emit( player, { number: number, type: type } );
+      m.events.fatePointsChangeStart.increase.emit( player, { changeNumber: changeNumber, type: type } );
 
-      // Adição dos pontos de destino
-      do {
-        // Incrementa pontos de destino atuais
-        this.current[ type ]++;
-
-        // Decrementa pontos de destino a serem adicionados
-        currentNumber--;
-      } while( currentNumber && this.max > ++currentFatePoints )
+      // Adiciona pontos de destino
+      this.current[ type ] += changeNumber;
 
       // Sinaliza fim do aumento de pontos de destino
-      m.events.fatePointsChangeEnd.increase.emit( player, { number: number, type: type } );
+      m.events.fatePointsChangeEnd.increase.emit( player, { changeNumber: changeNumber, type: type } );
 
       // Retorna pontos de destino atuais
       return this.current;
@@ -107,32 +104,33 @@ defineProperties: {
 
     /// Reduz do jogador pontos de destino
     fatePoints.decrease = function ( number ) {
-      // Identificadores
-      var currentNumber = number;
-
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Number.isInteger( number ) && number >= 0 );
 
+      // Identificadores
+      var currentFatePoints = this.current.get(),
+          changeNumber = Math.min( currentFatePoints, number );
+
       // Não executa função caso não haja pontos de destino reduzíveis
-      if( !number || !this.current.get() ) return this.current;
+      if( changeNumber <= 0 ) return this.current;
 
       // Sinaliza início da redução de pontos de destino
-      m.events.fatePointsChangeStart.decrease.emit( player, { number: number } );
+      m.events.fatePointsChangeStart.decrease.emit( player, { changeNumber: -changeNumber } );
 
       // Itera por tipos de pontos de destino alvos da redução
       for( let type of [ 'intransitive', 'transitive' ] ) {
         // Redução dos pontos de destino
-        while( currentNumber && this.current[ type ] ) {
+        while( number && this.current[ type ] ) {
           // Decrementa pontos de destino atuais
           this.current[ type ]--;
 
           // Decrementa pontos de destino a serem reduzidos
-          currentNumber--;
+          number--;
         }
       }
 
       // Sinaliza fim da redução de pontos de destino
-      m.events.fatePointsChangeEnd.decrease.emit( player, { number: number } );
+      m.events.fatePointsChangeEnd.decrease.emit( player, { changeNumber: -changeNumber } );
 
       // Retorna pontos de destino atuais
       return this.current;

@@ -194,8 +194,8 @@ defineProperties: {
       // Limpa conteúdo de molduras na tela
       for( let frame of m.GameScreen.current.frames ) frame.content.clear();
 
-      // Remove eventos 'keydown'
-      for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
+      // Remove evento para controlar avanço do fluxo
+      window.removeEventListener( 'keydown', this.flow.controlProgress );
 
       // Nulifica partida, e seu jogador atual
       GameMatch.current = m.GamePlayer.current = null;
@@ -429,11 +429,11 @@ defineProperties: {
 
     /// Configura cartas de baralhos
     decks.config = function ( cards = this.getAllCards( { skipTokens: true } ) ) {
-      // Identificadores
-      var { infoBar } = m.GameScreen.current;
-
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current instanceof m.MatchScreen );
+
+      // Identificadores
+      var { infoBar } = m.GameScreen.current;
 
       // Itera por cartas alvo
       for( let card of cards ) {
@@ -472,16 +472,19 @@ defineProperties: {
 
         // Adiciona evento para configurar fichas convocadas
         m.events.summonChangeEnd.summonIn.add( card, match.configBeing, { context: match } );
+
+        // Quando aplicável, adiciona à partida configurações próprias da carta
+        card.configMatch?.();
       }
     }
 
     /// Desconfigura cartas de baralhos
     decks.unconfig = function ( cards = this.getAllCards( { skipTokens: true } ) ) {
-      // Identificadores
-      var { infoBar } = m.GameScreen.current;
-
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current instanceof m.MatchScreen );
+
+      // Identificadores
+      var { infoBar } = m.GameScreen.current;
 
       // Itera por cartas alvo
       for( let card of cards ) {
@@ -520,6 +523,9 @@ defineProperties: {
 
         // Remove evento para configurar fichas convocadas
         m.events.summonChangeEnd.summonIn.remove( card, match.configBeing, { context: match } );
+
+        // Quando aplicável, desfaz configurações próprias da carta
+        card.unconfigMatch?.();
       }
     }
 

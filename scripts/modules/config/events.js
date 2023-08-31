@@ -787,6 +787,18 @@ defineProperties: {
       }
     };
 
+    // Mudança de custo de mana
+    cardContentStart.manaCost = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-cost', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-cost', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-mana-cost', 'card-content-start-any' );
+      }
+    };
+
     // Mudança de custo de fluxo
     cardContentStart.flowCost = {
       // Adiciona evento
@@ -1086,6 +1098,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-end-mana', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de custo de mana
+    cardContentEnd.manaCost = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-cost', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-cost', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-mana-cost', 'card-content-end-any' );
       }
     };
 
