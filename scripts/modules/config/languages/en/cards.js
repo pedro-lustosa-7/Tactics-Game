@@ -1879,7 +1879,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a creature of yours.\n\n' +
                   'When applicable to you, acts made [by/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
-                  'This spell\'s minimum mana cost increases by 2 per ended battle turn, until it equals its maximum cost.'
+                  'This spell\'s mana cost increases by 2 per ended battle turn, until it equals 8.'
               };
             case 'the-seeker':
               return {
@@ -1889,7 +1889,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In pre-combats, if target is active and without an aspiration, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
                   'When applicable to you, target\'s acts against the aspiration or their possessions use fate points automatically and for free.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 per fate point target\'s player spends via them, until it equals 2.'
+                  'This spell\'s mana cost decreases by 4 per fate point target\'s player spends via them, until it equals 2.'
               };
             case 'the-prey':
               return {
@@ -1898,7 +1898,7 @@ import * as m from '../../../../modules.js';
                   'Ah, you have such a smell of fear...',
                 effects:
                   'The opponent cannot spend fate points for your acts against target or their possessions.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 per fate point target\'s player spends via them, until it equals 2.'
+                  'This spell\'s mana cost decreases by 4 per fate point target\'s player spends via them, until it equals 2.'
               };
             case 'the-ruler':
               return {
@@ -1908,7 +1908,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a creature of yours.\n\n' +
                   'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the "retreat" action. While your commander is inactive, target cannot commit "retreat".\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per ended combat in which target was always active, until it equals 2.'
+                  'This spell\'s mana cost decreases by 2 per ended combat in which target was always active, until it equals 2.'
               };
             case 'the-hoard':
               return {
@@ -1917,7 +1917,7 @@ import * as m from '../../../../modules.js';
                   'There is no excess of wealth for those who can get wealthier.',
                 effects:
                   'Converts your current and future intransitive fate points to transitive.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per current fate point of yours, until it equals 4.'
+                  'This spell\'s mana cost decreases by 2 per current fate point of yours, until it equals 4.'
               };
             case 'the-idol':
               return {
@@ -1926,7 +1926,7 @@ import * as m from '../../../../modules.js';
                   'Anyone who does not see a creator directly finds them in their works.',
                 effects:
                   'In pre-combats, you gain 1 intransitive fate point per active relic of yours.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 per ended combat in which at least 1 of your relics was always active, until it equals 4.'
+                  'This spell\'s mana cost decreases by 4 per ended combat in which at least 1 of your relics was always active, until it equals 4.'
               };
             case 'the-host':
               return {
@@ -1935,7 +1935,7 @@ import * as m from '../../../../modules.js';
                   'The sacrifice of those below is often what raises those above.',
                 effects:
                   'You gain 1 transitive fate point as soon as a humanoid of yours is withdrawn, also retroactively.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per humanoid of yours that is withdrawn, until it equals 4.'
+                  'This spell\'s mana cost decreases by 2 per humanoid of yours that is withdrawn, until it equals 4.'
               };
             case 'the-spring':
               return {
@@ -1945,7 +1945,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In pre-combats, you gain 2 intransitive fate points.\n\n' +
                   'This spell clashes with "The Winter" while in use by the opponent.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 3 per fate point you spend in the current combat, until it equals 3.'
+                  'This spell\'s mana cost decreases by 3 per fate point you spend in the current combat, until it equals 3.'
               };
             case 'the-winter':
               return {
@@ -1955,7 +1955,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'The opponent no longer gains fate points.\n\n' +
                   'This spell clashes with "The Spring" while in use by the opponent.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 3 per fate point the opponent spends in the current combat, until it equals 3.'
+                  'This spell\'s mana cost decreases by 3 per fate point the opponent spends in the current combat, until it equals 3.'
               };
             case 'the-chalice':
               return {
@@ -1964,7 +1964,7 @@ import * as m from '../../../../modules.js';
                   'Magi who drink from the chalice of faothes are blessed when casting their finest spells.',
                 effects:
                   'In combats, you immediately gain 1 intransitive fate point for every 2 [mana/energy] points spent on the same [channeling/sustaining].\n\n' +
-                  'This spell\'s minimum mana cost decreases by 1 per 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
+                  'This spell\'s mana cost decreases by 1 per 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
               };
             case 'the-genie':
               return {
@@ -1973,7 +1973,7 @@ import * as m from '../../../../modules.js';
                   'Why limit your desires when you can desire more desires.',
                 effects:
                   'Once per pre-combat, you can spend 1 incontestable fate point to suspend 1 of your [active/withdrawn] spells.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 3 per channeling finished by you in combats, until it equals 3.'
+                  'This spell\'s mana cost decreases by 3 per channeling finished by you in combats, until it equals 3.'
               };
             case 'the-daeva':
               return {
@@ -1982,7 +1982,7 @@ import * as m from '../../../../modules.js';
                   'Mana corrupts just as well as gold.',
                 effects:
                   'In combats, the opponent spends 1 incontestable fate point at the end of the flow cost to channel any of their spells; if they cannot, the channeling is prevented.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 3 per channeling finished by the opponent in combats, until it equals 3.'
+                  'This spell\'s mana cost decreases by 3 per channeling finished by the opponent in combats, until it equals 3.'
               };
             case 'the-feast':
               return {
@@ -1992,7 +1992,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In fate breaks, you can spend 1 extra fate point to negate a contestation, in response to it.\n\n' +
                   'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, via another fate point.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per contestable fate break resolved in your favor, until it equals 2.'
+                  'This spell\'s mana cost decreases by 2 per contestable fate break resolved in your favor, until it equals 2.'
               };
             case 'the-beast':
               return {
@@ -2001,7 +2001,7 @@ import * as m from '../../../../modules.js';
                   'There is a beast lurking in the dark. Nobody ever wants to meet it, but optimism is useless: the beast is always hungry.',
                 effects:
                   'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 contestable fate point to negate this act.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per being of the opponent that is currently suspended, until it equals 2.'
+                  'This spell\'s mana cost decreases by 2 per being of the opponent that is currently suspended, until it equals 2.'
               };
             case 'the-gate':
               return {
@@ -2010,7 +2010,7 @@ import * as m from '../../../../modules.js';
                   'Everyone needs fate\'s approval to pass through each gate in life.',
                 effects:
                   'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "deploy" and "retreat". If you contest them, for the remainder of the current period the target action is disabled for the being that would commit it.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per action "deploy" and "retreat" finished by the opponent in combats and redeployments, until it equals 4.'
+                  'This spell\'s mana cost decreases by 2 per action "deploy" and "retreat" finished by the opponent in combats and redeployments, until it equals 4.'
               };
             case 'the-castle':
               return {
@@ -2019,7 +2019,7 @@ import * as m from '../../../../modules.js';
                   'Let into your castle the righteous you meet, for empty it will not protect you from the vile.',
                 effects:
                   'Once per defensive combat break of yours, you can spend 1 incontestable fate point to have the defender gain 3 defense bonus points.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per combat break initiated by the opponent, until it equals 4.'
+                  'This spell\'s mana cost decreases by 2 per combat break initiated by the opponent, until it equals 4.'
               };
             case 'the-prison':
               return {
@@ -2028,7 +2028,7 @@ import * as m from '../../../../modules.js';
                   'Every soldier is a prisoner, moving through cells while serving their war sentence.',
                 effects:
                   'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "relocate". If you contest them, for the remainder of the current period this action is disabled for the being that would commit it.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per action "relocate" finished by the opponent in combats and redeployments, until it equals 4.'
+                  'This spell\'s mana cost decreases by 2 per action "relocate" finished by the opponent in combats and redeployments, until it equals 4.'
               };
             case 'the-plot':
               return {
@@ -2057,7 +2057,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots; resets the stats and embedded items of suspended cards to the initial state. ' +
                   'Then, in order starts: one deployment; one allocation; the next battle turn. Once used, this spell is ended.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
+                  'This spell\'s mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
               };
             case 'the-lure':
               return {
@@ -2067,7 +2067,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Concerning your cards withdrawn in the last 5 segments of the current combat: suspends beings and items, and resets their stats and embedded items to the initial state; reactivates spells. ' +
                   'Once used, this spell is ended, and other uses of it are disabled for the next 5 segments.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 per troop the opponent has more than you, until it equals 2.'
+                  'This spell\'s mana cost decreases by 2 per troop the opponent has more than you, until it equals 2.'
               };
             case 'the-end':
               return {
@@ -2077,7 +2077,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Ends the round, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
                   'If both players have the same number of fate points, a tie is computed.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 5 per ended battle turn, until it equals 5.'
+                  'This spell\'s mana cost decreases by 4 per ended battle turn.'
               };
           }
         } )() );

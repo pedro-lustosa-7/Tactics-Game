@@ -550,14 +550,16 @@ defineProperties: {
     }
 
     /// Atualiza seção de pontos de destino
-    infoBar.updateFateData = function ( eventData ) {
-      // Identificadores
-      var { eventTarget: player } = eventData,
-          currentFate = player.fatePoints.current,
-          { fateData } = this.sections[ player.parity ].sections;
+    infoBar.updateFateData = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventTarget: player } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( player instanceof m.GamePlayer );
+
+      // Identificadores pós-validação
+      var currentFate = player.fatePoints.current,
+          { fateData } = this.sections[ player.parity ].sections;
 
       // Atualiza texto sobre pontos de destino do jogador alvo
       fateData.bitmap.text = currentFate.intransitive && currentFate.transitive ?

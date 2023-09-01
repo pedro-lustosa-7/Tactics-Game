@@ -27,6 +27,26 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-the-end';
 
+    /// Adiciona à partida em que se estiver configurações próprias da carta
+    spell.configMatch = function () {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          battleTurn = matchFlow.round.getChild( 'battle-turn' );
+
+      // Adiciona evento para reduzir custos de mana da magia ao fim de cada turno da batalha
+      m.events.flowChangeEnd.finish.add( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
+    }
+
+    /// Remove da partida em que se estiver configurações próprias da carta
+    spell.unconfigMatch = function () {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          battleTurn = matchFlow.round.getChild( 'battle-turn' );
+
+      // Remove evento para reduzir custos de mana da magia ao fim de cada turno da batalha
+      m.events.flowChangeEnd.finish.remove( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
+    }
+
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 
@@ -58,10 +78,54 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 40;
+    currentManaCostToChannel.min = 36;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 40;
+    currentManaCostToChannel.max = 36;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+    }
+
+    /// Atualiza custos de mana desta magia
+    effects.updateManaCost = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.BattleTurn );
+
+      // Identificadores pós-validação
+      var { manaCost } = spell.content.stats.current,
+          changeNumber = Math.min( manaCost.toChannel.min, 4 );
+
+      // Não executa função caso não haja custo de mana a ser ajustado
+      if( changeNumber <= 0 ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: -changeNumber } );
+
+      // Reduz custos de mana da magia
+      for( let key of [ 'min', 'max' ] ) manaCost.toChannel[ key ] -= changeNumber;
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: -changeNumber } );
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

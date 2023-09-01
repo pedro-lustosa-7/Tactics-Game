@@ -37,10 +37,10 @@ defineProperties: {
           combatPeriod = matchFlow.round.getChild( 'combat-period' ),
           spellPlayer = spell.getRelationships().controller;
 
-      // Adiciona evento para reduzir custo de mana da magia segundo o uso de pontos de destino do jogador desta magia
+      // Adiciona evento para reduzir custos de mana da magia segundo o uso de pontos de destino do jogador desta magia
       m.events.fatePointsChangeEnd.decrease.add( spellPlayer, spell.content.effects.updateManaCost, { context: spell.content.effects } );
 
-      // Adiciona evento para redefinir custo de mana da magia ao fim de cada combate
+      // Adiciona evento para redefinir custos de mana da magia ao fim de cada combate
       m.events.flowChangeEnd.finish.add( combatPeriod, spell.content.effects.resetManaCost, { context: spell.content.effects } );
     }
 
@@ -51,10 +51,10 @@ defineProperties: {
           combatPeriod = matchFlow.round.getChild( 'combat-period' ),
           spellPlayer = spell.getRelationships().controller;
 
-      // Remove evento para reduzir custo de mana da magia segundo o uso de pontos de destino do jogador desta magia
+      // Remove evento para reduzir custos de mana da magia segundo o uso de pontos de destino do jogador desta magia
       m.events.fatePointsChangeEnd.decrease.remove( spellPlayer, spell.content.effects.updateManaCost, { context: spell.content.effects } );
 
-      // Remove evento para redefinir custo de mana da magia ao fim de cada combate
+      // Remove evento para redefinir custos de mana da magia ao fim de cada combate
       m.events.flowChangeEnd.finish.remove( combatPeriod, spell.content.effects.resetManaCost, { context: spell.content.effects } );
     }
 
@@ -179,7 +179,7 @@ defineProperties: {
       triggeringPlayer.fatePoints.increase( 2 );
     }
 
-    /// Atualiza custo de mana desta magia
+    /// Atualiza custos de mana desta magia
     effects.updateManaCost = function ( eventData = {} ) {
       // Não executa função caso não se esteja no período do combate
       if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return;
@@ -188,8 +188,10 @@ defineProperties: {
       var { eventCategory, eventType, eventTarget: player, changeNumber: decreasedFatePoints } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert( eventCategory == 'fate-points-change' && eventType == 'decrease' && player == spell.getRelationships().owner && decreasedFatePoints < 0 );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'fate-points-change' && eventType == 'decrease' && player == spell.getRelationships().owner );
+        m.oAssert( Number.isInteger( decreasedFatePoints ) && decreasedFatePoints < 0 );
+      }
 
       // Identificadores pós-validação
       var { manaCost } = spell.content.stats.current,
@@ -199,17 +201,17 @@ defineProperties: {
       // Não executa função caso não haja custo de mana a ser ajustado
       if( changeNumber <= 0 ) return;
 
-      // Sinaliza início da mudança de custo de mana
-      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: -changeNumber } );
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: -changeNumber } );
 
-      // Reduz custo de mana da magia
-      manaCost.toChannel.min -= changeNumber;
+      // Reduz custos de mana da magia
+      for( let key of [ 'min', 'max' ] ) manaCost.toChannel[ key ] -= changeNumber;
 
-      // Sinaliza fim da mudança de custo de mana
-      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: -changeNumber } );
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: -changeNumber } );
     }
 
-    /// Redefine custo de mana desta magia para seu valor original
+    /// Redefine custos de mana desta magia para seus valores originais
     effects.resetManaCost = function () {
       // Identificadores
       var spellStats = spell.content.stats,
@@ -218,14 +220,14 @@ defineProperties: {
       // Não executa função caso não haja custo de mana a ser ajustado
       if( !changeNumber ) return;
 
-      // Sinaliza início da mudança de custo de mana
-      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: changeNumber } );
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
 
-      // Redefine custo de mana da magia
-      spellStats.current.manaCost.toChannel.min += changeNumber;
+      // Redefine custos de mana da magia
+      for( let key of [ 'min', 'max' ] ) spellStats.current.manaCost.toChannel[ key ] = spellStats.base.manaCost.toChannel[ key ];
 
-      // Sinaliza fim da mudança de custo de mana
-      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: changeNumber } );
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
     }
 
     // Atribuição de propriedades de 'coins'

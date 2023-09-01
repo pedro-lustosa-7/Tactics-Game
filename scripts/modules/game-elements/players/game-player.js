@@ -89,6 +89,9 @@ defineProperties: {
       // Não adiciona pontos de destino caso magia 'O Inverno' invalide operação
       if( !m.SpellTheWinter.validateFatePointGain( player ) ) return this.current;
 
+      // Caso pontos de destino a serem adicionados sejam intransitivos, se aplicável converte-os para transitivos
+      if( type == 'intransitive' && m.SpellTheHoard.validateFatePointConversion( player ) ) type = 'transitive';
+
       // Sinaliza início do aumento de pontos de destino
       m.events.fatePointsChangeStart.increase.emit( player, { changeNumber: changeNumber, type: type } );
 

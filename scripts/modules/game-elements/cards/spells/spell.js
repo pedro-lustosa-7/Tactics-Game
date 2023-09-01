@@ -354,10 +354,12 @@ defineProperties: {
       // Do contrário
       else {
         // Identificadores
-        let playerSpells = this.getRelationships().owner.gameDeck.cards.spells;
+        let playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
 
-        // Adiciona ao arranjo de magias disputantes magias em uso de mesmo título, do mesmo jogador e sem um alvo direto
-        clashingSpells = clashingSpells.concat( playerSpells.filter( card => card.isInUse && card.content.designation.title == spellTitle ) );
+        // Adiciona ao arranjo de magias disputantes magias em uso de mesmo título, ativadas pelo mesmo jogador e sem um alvo direto
+        clashingSpells = clashingSpells.concat( playerSpells.filter(
+          card => card.content.designation.title == spellTitle && card.isInUse && card.triggeringPlayer == this.triggeringPlayer
+        ) );
       }
 
       // Quando aplicável, adiciona ao arranjo de magias disputantes magias especificadas pela carta alvo

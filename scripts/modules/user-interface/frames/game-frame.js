@@ -2370,8 +2370,8 @@ defineProperties: {
         // Para eventos de vinculação, atualiza apenas seção de dados
         if( eventCategory == 'attachability-change' ) return [ 'cardData' ];
 
-        // Para eventos de uso, atualiza seção de dados e de estatísticas
-        if( eventCategory == 'card-use' ) return [ 'cardData', 'cardStats' ];
+        // Para eventos de uso, atualiza cabeçalho, seção de dados e de estatísticas
+        if( eventCategory == 'card-use' ) return [ 'cardHeading', 'cardData', 'cardStats' ];
 
         // Define seções padrão a partir do tipo de evento
         switch( eventType ) {
@@ -3338,8 +3338,8 @@ defineProperties: {
           sourceStage = this.container.source,
           stageSnippet = new RegExp( `(^|\.)${ sourceStage.replace( /-log$/, '' ) }(\.|$)` );
 
-      // Não executa função caso entrada adicionada não tenha uma descrição
-      if( !logData.description ) return;
+      // Não executa função caso uma entrada sem descrição tenha sido adicionada
+      if( logData && !logData.description ) return;
 
       // Caso evento tenha ocorrido na cadeia de fluxo sendo exibida, apenas atualiza o registro de eventos
       if( stageSnippet.test( flowChain ) ) return this.buildLog( sourceStage, true );
