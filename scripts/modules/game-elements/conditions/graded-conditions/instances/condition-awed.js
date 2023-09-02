@@ -77,7 +77,7 @@ defineProperties: {
         playerFatePoints = committer.getRelationships().controller.fatePoints.current.get();
 
     // Invalida ação caso jogador não tenha os pontos de destino requeridos para escolha do alvo
-    if( playerFatePoints + ( committer.content.stats.fatePoints || 0 ) < requiredPoints )
+    if( playerFatePoints + committer.content.stats.fatePoints.current < requiredPoints )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-fate-points-to-attack-awed-target' ) );
 
     // Define quantidade de pontos de destino que devem ser gastos para a escolha do alvo passado

@@ -986,6 +986,9 @@ defineProperties: {
       // Não executa função caso partida lhe relativa não exista mais
       if( GameMatch.current?.flow != this ) return false;
 
+      // Não executa função caso rodada tenha sido concluída
+      if( !this.phase ) return false;
+
       // Identificadores
       var flowState = [];
 
@@ -1032,6 +1035,9 @@ defineProperties: {
 
     /// Adiciona entrada de registro de evento
     matchLog.addEntry = function ( eventData = {} ) {
+      // Não executa função caso rodada tenha sido concluída
+      if( !flow.phase ) return false;
+
       // Identificadores pré-validação
       var { eventType, eventTarget: event, flowChain = flow.toChain() } = eventData;
 
@@ -1179,6 +1185,9 @@ defineProperties: {
 
     /// Remove entrada de registro de evento
     matchLog.removeEntry = function ( logData, flowChain = flow.toChain() ) {
+      // Não executa função caso rodada tenha sido concluída
+      if( !flow.phase ) return false;
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( logData.constructor == Object );
@@ -1316,7 +1325,7 @@ defineProperties: {
     if( this.fateBreakExecution.isToSkip ) return finishExecution( true );
 
     // Captura pontos de destino usáveis do jogador a decidir parada
-    let playerTotalFatePoints = playerFatePoints.current.get() + ( playerBeing?.content.stats.fatePoints || 0 );
+    let playerTotalFatePoints = playerFatePoints.current.get() + ( playerBeing?.content.stats.fatePoints.current ?? 0 );
 
     // Caso jogador alvo não tenha os pontos de destino requeridos, encerra parada de destino
     if( playerTotalFatePoints < requiredPoints ) return finishExecution( true );
@@ -1325,7 +1334,7 @@ defineProperties: {
     fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-heading-' + ( isDecidingPlayer ? 'player' : 'other' ), {
       player: player,
       requiredPoints: requiredPoints,
-      embeddedPoints: playerBeing?.content.stats.fatePoints ?? 0,
+      embeddedPoints: playerBeing?.content.stats.fatePoints.current ?? 0,
       isContestable: isContestable
     } );
 
@@ -1364,13 +1373,13 @@ defineProperties: {
     if( !isToUseFatePoint.player ) return finishExecution();
 
     // Gasta pontos de destino relativos à parada
-    for( let i = requiredPoints; i; i-- ) playerBeing?.content.stats.fatePoints ? playerBeing.content.stats.fatePoints-- : playerFatePoints.decrease( 1 );
+    playerFatePoints.decrease( playerBeing?.content.stats.fatePoints.spend( requiredPoints ) ?? requiredPoints );
 
     // Caso parada de destino não seja contestável, encerra função
     if( !isContestable ) return finishExecution();
 
     // Captura pontos de destino usáveis do oponente
-    let opponentTotalFatePoints = opponentFatePoints.current.get() + ( opponentBeing?.content.stats.fatePoints || 0 );
+    let opponentTotalFatePoints = opponentFatePoints.current.get() + ( opponentBeing?.content.stats.fatePoints.current ?? 0 );
 
     // Caso o oponente não tenha os pontos de destino requeridos, encerra parada de destino
     if( opponentTotalFatePoints < requiredPoints ) return finishExecution();
@@ -1382,7 +1391,7 @@ defineProperties: {
     fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {
       player: opponent,
       requiredPoints: requiredPoints,
-      embeddedPoints: opponentBeing?.content.stats.fatePoints ?? 0,
+      embeddedPoints: opponentBeing?.content.stats.fatePoints.current ?? 0,
       effect: m.languages.notices.getFateBreakText( ...playerModalArguments )
     } );
 
@@ -1418,7 +1427,7 @@ defineProperties: {
     if( !isToUseFatePoint.opponent ) return finishExecution();
 
     // Gasta pontos de destino relativos à contestação
-    for( let i = requiredPoints; i; i-- ) opponentBeing?.content.stats.fatePoints ? opponentBeing.content.stats.fatePoints-- : opponentFatePoints.decrease( 1 );
+    opponentFatePoints.decrease( opponentBeing?.content.stats.fatePoints.spend( requiredPoints ) ?? requiredPoints );
 
     // Encerra função com o contestamento da parada de destino
     return finishExecution();

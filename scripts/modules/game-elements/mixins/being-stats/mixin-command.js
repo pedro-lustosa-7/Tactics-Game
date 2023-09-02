@@ -8,6 +8,9 @@ export const mixinCommand = function () {
   // Captura carta alvo
   var sourceCard = this;
 
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( this instanceof m.Being );
+
   // Objeto da mistura
   return {
     // Escopos do comando

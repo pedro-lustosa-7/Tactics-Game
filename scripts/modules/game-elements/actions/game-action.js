@@ -566,7 +566,7 @@ defineProperties: {
   // Progride ações no arranjo de ações a serem progredidas
   GameAction.progress = function * () {
     // Identificadores
-    var delayExecution = () => setTimeout( () => GameAction.progressExecution.next(), m.app.timeoutDelay.short );
+    var delayExecution = () => setTimeout( () => GameAction.progressExecution?.next(), m.app.timeoutDelay.short );
 
     // Validação
     if( m.app.isInDevelopment ) {

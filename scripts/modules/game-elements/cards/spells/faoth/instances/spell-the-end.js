@@ -14,6 +14,9 @@ export const SpellTheEnd = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Indica que condição de vitória de pontos de destino deve ser verificada
+  SpellTheEnd.isFateVictory = false;
+
   // Iniciação de propriedades
   SpellTheEnd.init = function ( spell ) {
     // Chama 'init' ascendente
@@ -93,6 +96,12 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Sinaliza que vitória de pontos de destino deve ser verificada
+      SpellTheEnd.isFateVictory = true;
+
+      // Programa encerramento do turno da batalha atual
+      setTimeout( () => m.GameMatch.current.flow.turn.finish() );
     }
 
     /// Atualiza custos de mana desta magia

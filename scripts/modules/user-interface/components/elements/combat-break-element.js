@@ -911,7 +911,7 @@ defineProperties: {
       if( targetParity != targetPlayer?.parity ) return false;
 
       // Não executa função caso jogador alvo não possa usar pontos de destino
-      if( !targetPlayer.fatePoints.current.get() && !targetBeing.content.stats.fatePoints ) return false;
+      if( !targetPlayer.fatePoints.current.get() && !targetBeing.content.stats.fatePoints.current ) return false;
 
       // Alterna uso previsto do ponto de destino
       fateIcon.isToUseFatePoint = !fateIcon.isToUseFatePoint;
@@ -923,7 +923,9 @@ defineProperties: {
       this.updateDamagePreview();
 
       // Atualiza texto suspenso do ícone alvo
-      fateIcon.hoverText = combatBreakTexts.getFatePointHoverText( targetParity, fateIcon.isToUseFatePoint, Boolean( targetBeing.content.stats.fatePoints ) );
+      fateIcon.hoverText = combatBreakTexts.getFatePointHoverText(
+        targetParity, fateIcon.isToUseFatePoint, Boolean( targetBeing.content.stats.fatePoints.current )
+      );
 
       // Para caso cursor esteja sobre ícone alvo e um texto suspenso já exista no rodapé
       if( fateIcon.oCheckCursorOver() && hoverText ) {

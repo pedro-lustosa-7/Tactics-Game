@@ -246,8 +246,7 @@ defineProperties: {
         if( !this.aweRequiredFatePoints ) break spentFatePointsForTarget;
 
         // Gasta pontos de destino requeridos para a escolha do alvo
-        for( let i = this.aweRequiredFatePoints; i; i-- )
-          committer.content.stats.fatePoints ? committer.content.stats.fatePoints-- : attackingPlayer.fatePoints.decrease( 1 );
+        attackingPlayer.fatePoints.decrease( committer.content.stats.fatePoints.spend( this.aweRequiredFatePoints ) );
 
         // Indica que ataque não pode ser cancelado
         isCancelableAttack = false;
@@ -640,13 +639,10 @@ defineProperties: {
           let { fateIcons } = combatBreak.footer,
               attackerParity = attackingPlayer.parity,
               opponentParity = opponent.parity,
-              embeddedFatePoints = {
-                attacker: attacker.content.stats.fatePoints ?? 0, defender: defender.content.stats.fatePoints ?? 0
-              };
+              isWithEmbeddedFatePoints = Boolean( attacker.content.stats.fatePoints.current || defender.content.stats.fatePoints.current );
 
           // Encerra bloco caso nenhum dos jogadores possa usar pontos de destino
-          if( Object.values( players ).every( player => !player.fatePoints.current.get() ) && Object.values( embeddedFatePoints ).every( value => !value ) )
-            break overtime;
+          if( Object.values( players ).every( player => !player.fatePoints.current.get() ) && !isWithEmbeddedFatePoints ) break overtime;
 
           // Para caso ataque da parada seja 'Arrebatar'
           if( attack.maneuver instanceof m.ManeuverRapture ) {
@@ -666,7 +662,7 @@ defineProperties: {
             // Identificadores
             let currentPlayer = m.GamePlayer.current,
                 playerBeing = !currentPlayer ? null : currentPlayer == attackingPlayer ? attacker : defender,
-                isWithFatePoints = Boolean( currentPlayer?.fatePoints.current.get() || playerBeing?.content.stats.fatePoints ),
+                isWithFatePoints = Boolean( currentPlayer?.fatePoints.current.get() || playerBeing?.content.stats.fatePoints.current ),
                 bar;
 
             // Caso partida não seja uma simulação e usuário alvo não possa usar pontos de destino, indica ao servidor que ele já concluiu a delonga
@@ -710,7 +706,7 @@ defineProperties: {
             if( !fateIcons[ attackerParity ].isToUseFatePoint ) break attakerFatePoint;
 
             // Remove 1 ponto de destino do jogador do atacante, ou do atacante
-            embeddedFatePoints.attacker ? attacker.content.stats.fatePoints-- : players[ attackerParity ].fatePoints.decrease( 1 );
+            players[ attackerParity ].fatePoints.decrease( attacker.content.stats.fatePoints.spend( 1 ) );
           }
 
           // Para o uso do ponto de destino pelo oponente
@@ -719,7 +715,7 @@ defineProperties: {
             if( !fateIcons[ opponentParity ].isToUseFatePoint ) break opponentFatePoint;
 
             // Remove 1 ponto de destino do oponente do atacante, ou do defensor
-            embeddedFatePoints.defender ? defender.content.stats.fatePoints-- : players[ opponentParity ].fatePoints.decrease( 1 );
+            players[ opponentParity ].fatePoints.decrease( defender.content.stats.fatePoints.spend( 1 ) );
           }
         }
 

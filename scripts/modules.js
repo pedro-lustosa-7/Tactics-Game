@@ -684,6 +684,7 @@ export { mixinFighting } from './modules/game-elements/mixins/being-stats/mixin-
 export { mixinChanneling } from './modules/game-elements/mixins/being-stats/mixin-channeling.js';
 export { mixinConductivity } from './modules/game-elements/mixins/being-stats/mixin-conductivity.js';
 export { mixinResistances } from './modules/game-elements/mixins/being-stats/mixin-resistances.js';
+export { mixinFatePoints } from './modules/game-elements/mixins/being-stats/mixin-fate-points.js';
 
 ///// Extensões
 export { mixinAttachable } from './modules/game-elements/mixins/general-extensions/mixin-attachable.js';

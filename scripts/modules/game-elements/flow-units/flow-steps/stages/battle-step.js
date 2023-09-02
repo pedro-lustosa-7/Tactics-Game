@@ -50,6 +50,24 @@ defineProperties: {
           eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowTurn, m.BreakPeriod ].some( constructor => eventTarget instanceof constructor )
         );
 
+      // Verifica quantidade de pontos de destino dos jogadores
+      checkFatePoints: {
+        // Não executa bloco caso vitória de pontos de destino não tenha sido provocada
+        if( !m.SpellTheEnd.isFateVictory ) break checkFatePoints;
+
+        // Identificadores
+        let fatePoints = Object.fromEntries( matchPlayers.get( 'all' ).map( player => [ player.parity, player.fatePoints.current.get() ] ) );
+
+        // Caso o ímpar tenha mais pontos de destino que o par, sinaliza-o como vencedor
+        if( fatePoints.odd > fatePoints.even ) matchPlayers.odd.isToWin = true
+
+        // Caso o par tenha mais pontos de destino que o ímpar, sinaliza-o como vencedor
+        else if( fatePoints.even > fatePoints.odd ) matchPlayers.even.isToWin = true;
+
+        // Avança fluxo
+        return finishStep();
+      }
+
       // Verifica comandantes inativos
       checkInactiveCommanders: {
         // Itera por paridades

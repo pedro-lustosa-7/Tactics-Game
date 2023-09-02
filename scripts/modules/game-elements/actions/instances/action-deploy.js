@@ -109,8 +109,7 @@ defineProperties: {
           } ).insert();
 
         // Gasta pontos de destino requeridos para a escolha do alvo
-        for( let i = this.fearedRequiredFatePoints; i; i-- )
-          committer.content.stats.fatePoints ? committer.content.stats.fatePoints-- : committerPlayer.fatePoints.decrease( 1 );
+        committerPlayer.fatePoints.decrease( committer.content.stats.fatePoints.spend( this.fearedRequiredFatePoints ) );
       }
 
       // Aciona ação

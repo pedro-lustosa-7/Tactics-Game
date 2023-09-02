@@ -27,6 +27,26 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-the-champion';
 
+    /// Adiciona à partida em que se estiver configurações próprias da carta
+    spell.configMatch = function () {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          battleTurn = matchFlow.round.getChild( 'battle-turn' );
+
+      // Adiciona evento para aumentar custos de mana da magia ao fim de cada turno da batalha
+      m.events.flowChangeEnd.finish.add( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
+    }
+
+    /// Remove da partida em que se estiver configurações próprias da carta
+    spell.unconfigMatch = function () {
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow,
+          battleTurn = matchFlow.round.getChild( 'battle-turn' );
+
+      // Remove evento para aumentar custos de mana da magia ao fim de cada turno da batalha
+      m.events.flowChangeEnd.finish.remove( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
+    }
+
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 
@@ -64,7 +84,110 @@ defineProperties: {
     currentManaCostToChannel.min = 2;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 8;
+    currentManaCostToChannel.max = 2;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Ativa efeito da magia
+    effects.enable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return false;
+
+      // Não executa função caso efeito já esteja ativo
+      if( this.isEnabled ) return spell;
+
+
+
+
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
+
+      // Indica que efeito da magia está ativo
+      this.isEnabled = true;
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( spell );
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Desativa efeito da magia
+    effects.disable = function () {
+      // Não executa função caso efeito já esteja inativo
+      if( !this.isEnabled ) return spell;
+
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( spell );
+
+      // Indica que efeito da magia está inativo
+      this.isEnabled = false;
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( spell );
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
+
+      // Identificadores
+      var committerController = action.committer.getRelationships().controller,
+          targetOwner = target.getRelationships().owner;
+
+      // Invalida alvo caso seu dono seja diferente do controlador de acionante
+      if( committerController != targetOwner )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-player' ) );
+
+      // Invalida alvo caso ele seja um comandante
+      if( target.content.stats.command )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
+    /// Atualiza custos de mana desta magia
+    effects.updateManaCost = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.BattleTurn );
+
+      // Identificadores pós-validação
+      var { manaCost } = spell.content.stats.current,
+          maxValue = 8,
+          changeNumber = Math.min( maxValue - manaCost.toChannel.min, 2 );
+
+      // Não executa função caso não haja custo de mana a ser ajustado
+      if( changeNumber <= 0 ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+
+      // Aumenta custos de mana da magia
+      for( let key of [ 'min', 'max' ] ) manaCost.toChannel[ key ] += changeNumber;
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

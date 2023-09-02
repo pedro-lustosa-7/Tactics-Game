@@ -569,6 +569,9 @@ defineProperties: {
     /// Efetividade
     stats.effectivity = {};
 
+    /// Pontos de destino embutidos
+    stats.fatePoints = {};
+
     // Atribuição de propriedades de 'content.stats.attributes'
     Object.oAssignByCopy( stats.attributes, m.mixinAttributes.call( being ) );
 
@@ -806,6 +809,9 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances'
     Object.oAssignByCopy( effectivity.resistances, m.mixinResistances.call( being ) );
+
+    // Atribuição de propriedades de 'content.stats.fatePoints'
+    Object.oAssignByCopy( stats.fatePoints, m.mixinFatePoints.call( being ) );
 
     // Atribuição de propriedades de 'actions'
     let actions = being.actions;

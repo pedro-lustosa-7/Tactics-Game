@@ -31,10 +31,8 @@ export const Halfling = function ( config = {} ) {
   /// Ajusta habilidades de luta
   for( let weapon of [ 'sling', 'crossbow' ] ) combativeness.fighting.increase( 1, weapon, true );
 
-  // Eventos
-
-  /// Zera pontos de destino embutidos quando metadílio for removido ou alheado
-  for( let eventType of [ 'removed', 'unlinked' ] ) m.events.cardActivityEnd[ eventType ].add( this, () => this.content.stats.fatePoints = 0 );
+  /// Adiciona pontos de destino oriundos de 'Destino Agraciado'
+  this.content.stats.fatePoints.add( { name: 'blessed-fate', baseValue: 1, currentValue: 1 } );
 }
 
 /// Propriedades do construtor
@@ -65,17 +63,11 @@ defineProperties: {
       restlessScouting: {
         name: 'restless-scouting'
       },
-      // Destino Agraciado – Implementado via método local 'controlFatePoints'
+      // Destino Agraciado – Implementado via operação em construtor 'Halfling'
       blessedFate: {
        name: 'blessed-fate'
       }
     } );
-
-    // Atribuição de propriedades de 'content.stats'
-    let stats = halfling.content.stats;
-
-    /// Pontos de destino
-    stats.fatePoints = 0;
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = halfling.content.stats.attributes.current;
@@ -111,39 +103,6 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
       source: halfling
     } ) );
-  }
-
-  // Controla fluxo dos pontos de destino de 'blessedFate'
-  Halfling.controlFatePoints = function ( eventData = {} ) {
-    // Identificadores
-    var targetHalflings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } ).filter( card =>
-          card instanceof Halfling && [ 'active', 'suspended' ].includes( card.activity )
-        ),
-        { eventCategory, eventType, eventTarget } = eventData;
-
-    // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( eventCategory == 'flow-change' );
-      m.oAssert( eventType == 'begin' && eventTarget.name.startsWith( 'pre-combat-' ) || eventType == 'finish' && eventTarget instanceof m.BattleTurn );
-    }
-
-    // Não executa função caso não haja metadílios alvo
-    if( !targetHalflings.length ) return false;
-
-    // Delega operação em função do fluxo atual da partida
-    return eventType == 'begin' ? addFatePoints() : removeFatePoints();
-
-    // Concede a metadílios pontos de destino embutidos
-    function addFatePoints() {
-      // Define pontos de destino embutidos de metadílios alvo como 1
-      for( let halfling of targetHalflings ) halfling.content.stats.fatePoints = 1;
-    }
-
-    // Remove de metadílios pontos de destino embutidos
-    function removeFatePoints() {
-      // Zera pontos de destino embutidos de metadílios alvo
-      for( let halfling of targetHalflings ) halfling.content.stats.fatePoints = 0;
-    }
   }
 }
 
