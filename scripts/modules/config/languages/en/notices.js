@@ -1690,26 +1690,26 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { requiredPoints, embeddedPoints, isContestable } = config,
             headingSnippet = `Do you want to spend ${ requiredPoints } ${ isContestable ? 'contestable' : 'incontestable' } fate point${ requiredPoints == 1 ? '' : 's' }`,
-            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embedded)`;
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded)`;
 
         // Retorno do texto
         return `${ headingSnippet }${ embeddedSnippet } to `;
       }
-      case 'fate-break-heading-other':{
+      case 'fate-break-heading-other': {
         // Identificadores
         let { player, requiredPoints, embeddedPoints, isContestable } = config,
             playerParity = m.languages.keywords.getParity( player.parity ),
             headingSnippet = `${ playerParity } is considering spending ${ requiredPoints } ${ isContestable ? 'contestable' : 'incontestable' } fate point${ requiredPoints == 1 ? '' : 's' }`,
-            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embedded)`;
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded)`;
 
         // Retorno do texto
         return `${ headingSnippet }${ embeddedSnippet } to `;
       }
-      case 'fate-break-contestation-player':{
+      case 'fate-break-contestation-player': {
         // Identificadores
         let { requiredPoints, embeddedPoints, effect } = config,
             headingSnippet = `The opponent has spent ${ requiredPoints } fate point${ requiredPoints == 1 ? '' : 's' } to ${ effect }`,
-            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embedded point${ embeddedPoints == 1 ? '' : 's' } available)`;
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded point${ embeddedPoints == 1 ? '' : 's' } available)`;
 
         // Retorno do texto
         return `${ headingSnippet }. Do you want to contest the fate break?${ embeddedSnippet }`;

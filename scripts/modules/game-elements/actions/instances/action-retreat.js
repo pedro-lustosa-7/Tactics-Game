@@ -135,9 +135,14 @@ defineProperties: {
       // Caso controlador da casa em que carta está seja diferente de seu dono, invalida habilitação da ação
       if( card.slot.getController() != card.getRelationships().owner ) break controlValidation;
 
+      // Captura vinculados da carta
+      let cardAttachments = card.getAllCardAttachments();
+
       // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
-      if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
-        break controlValidation;
+      if( cardAttachments.some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) ) break controlValidation;
+
+      // Caso carta esteja vinculada a 'O Campeão', invalida habilitação da ação
+      if( cardAttachments.some( attachment => attachment instanceof m.SpellTheChampion && attachment.content.effects.isEnabled ) ) break controlValidation;
 
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { committer: card } ) );

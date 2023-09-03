@@ -1877,7 +1877,7 @@ import * as m from '../../../../modules.js';
                   'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
-                  'Sendo aplicável a ti, atos [de/contra] alvo ou seus pertences usam pontos de destino automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
+                  'Alvo ganha uma quantidade infinita de pontos de destino embutidos. Porém: alvo não pode acionar "recuar", e tem essa ação impedida, se em andamento; a remoção de alvo te derrota.\n\n' +
                   'O custo de mana desta magia aumenta em 2 por turno da batalha concluído, até ser igual a 8.'
               };
             case 'the-seeker':
@@ -2074,9 +2074,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando as preces de guerra são feitas por um faothe, a vitória chega por meios que o destino é coagido a trazer.',
                 effects:
-                  'Conclui a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
+                  'Conclui a rodada imediatamente, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
                   'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, um empate é computado.\n\n' +
-                  'O custo de mana desta magia diminui em 4 por turno da batalha concluído.'
+                  'O custo de mana desta magia diminui em 4 por turno da batalha iniciado.'
               };
           }
         } )() );
@@ -2151,7 +2151,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Destino Agraciado',
             description:
-              'Ao início de pré-combates, cada metadílio não removido ganha 1 ponto de destino intransitivo, usável em atos [de/contra] sua carta ou seus pertences, e gasto antes dos pontos de seu jogador.'
+              'Cada metadílio tem 1 ponto de destino embutido.'
           };
         case 'shared-magic':
           return {

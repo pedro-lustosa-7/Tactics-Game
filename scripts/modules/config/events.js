@@ -939,6 +939,62 @@ defineProperties: {
       }
     };
 
+    // Mudança de pontos de destino embutidos
+    cardContentStart.fate = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-fate', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-fate', target, handler, config )
+    };
+
+    // Mudança para entrada de fonte de pontos de destino embutidos
+    cardContentStart.fateIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-fate-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-fate-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-fate-in', 'card-content-start-fate', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança para uso de pontos de destino embutidos
+    cardContentStart.fateSpent = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-fate-spent', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-fate-spent', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-fate-spent', 'card-content-start-fate', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança para saída de fonte de pontos de destino embutidos
+    cardContentStart.fateOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-fate-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-fate-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-fate-out', 'card-content-start-fate', 'card-content-start-any' );
+      }
+    };
+
+    // Mudança para redefinição de fontes de pontos de destino embutidos
+    cardContentStart.fateReset = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-fate-reset', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-fate-reset', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-fate-reset', 'card-content-start-fate', 'card-content-start-any' );
+      }
+    };
+
     // Mudança de equipamento
     cardContentStart.item = {
       // Adiciona evento
@@ -1250,6 +1306,62 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-end-resistance', 'card-content-end-effectivity', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de pontos de destino embutidos
+    cardContentEnd.fate = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-fate', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-fate', target, handler, config )
+    };
+
+    // Mudança para entrada de fonte de pontos de destino embutidos
+    cardContentEnd.fateIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-fate-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-fate-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-fate-in', 'card-content-end-fate', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança para uso de pontos de destino embutidos
+    cardContentEnd.fateSpent = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-fate-spent', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-fate-spent', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-fate-spent', 'card-content-end-fate', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança para saída de fonte de pontos de destino embutidos
+    cardContentEnd.fateOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-fate-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-fate-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-fate-out', 'card-content-end-fate', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança para redefinição de fontes de pontos de destino embutidos
+    cardContentEnd.fateReset = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-fate-reset', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-fate-reset', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-fate-reset', 'card-content-end-fate', 'card-content-end-any' );
       }
     };
 

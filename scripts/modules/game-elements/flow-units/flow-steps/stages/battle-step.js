@@ -77,7 +77,10 @@ defineProperties: {
               oppositeParity = parity == 'odd' ? 'even' : 'odd';
 
           // Caso comandante do jogador alvo não esteja ativo, habilita vitória para jogador oposto
-          if( commander.activity != 'active' ) matchPlayers[ oppositeParity ].isToWin = true;
+          if( commander.activity != 'active' ) matchPlayers[ oppositeParity ].isToWin = true
+
+          // Caso magia 'O Campeão' sinalize que o jogador alvo deve perder, habilita vitória para jogador oposto
+          else if( m.SpellTheChampion.playersToLose.includes( matchPlayers[ parity ] ) ) matchPlayers[ oppositeParity ].isToWin = true;
         }
       }
 

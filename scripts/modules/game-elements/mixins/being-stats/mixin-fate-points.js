@@ -33,17 +33,26 @@ export const mixinFatePoints = function () {
       // Quando já existir lá, remove do arranjo de fontes fonte de nome passado
       this.remove( sourceName );
 
+      // Sinaliza início da adição da fonte de pontos de destino
+      m.events.cardContentStart.fateIn.emit( sourceCard, { source: source } );
+
       // Adiciona fonte alvo ao arranjo de fontes
       this.sources.push( source );
 
       // Adiciona valor atual da nova fonte aos pontos de destino embutidos
       this.current += source.currentValue;
 
+      // Sinaliza fim da adição da fonte de pontos de destino
+      m.events.cardContentEnd.fateIn.emit( sourceCard, { source: source } );
+
       // Retorna objeto de pontos de destino
       return this;
     },
     // Gasta pontos de destino de uma fonte
     spend: function ( number, sourceName ) {
+      // Não executa função caso não haja pontos de destino embutidos atuais
+      if( !this.current ) return number;
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number > 0 );
@@ -53,9 +62,15 @@ export const mixinFatePoints = function () {
       // Identificadores
       var sourcePreferences = sourceName ? [ this.sources.find( sourceObject => sourceObject.name == sourceName  ) ] : getSourcePreferences.call( this );
 
+      // Sinaliza início do uso de pontos de destino
+      m.events.cardContentStart.fateSpent.emit( sourceCard );
+
       // Remove pontos de destino embutidos, até que valor a ser removido tenha sido completado ou tenham se acabado os pontos embutidos
       for( let source of sourcePreferences )
         while( this.current && number && source.currentValue ) this.current--, number--, source.currentValue--;
+
+      // Sinaliza fim do uso de pontos de destino
+      m.events.cardContentEnd.fateSpent.emit( sourceCard );
 
       // Retorna a quantidade de pontos de destino que não foi removida
       return number;
@@ -74,10 +89,14 @@ export const mixinFatePoints = function () {
       if( m.app.isInDevelopment ) m.oAssert( sourceName && typeof sourceName == 'string' );
 
       // Identificadores
-      var sourceIndex = this.sources.findIndex( sourceObject => sourceObject.name == sourceName );
+      var sourceIndex = this.sources.findIndex( sourceObject => sourceObject.name == sourceName ),
+          source = this.sources[ sourceIndex ];
 
       // Caso fonte de nome passado não exista, encerra função
       if( sourceIndex == -1 ) return this;
+
+      // Sinaliza início da remoção da fonte de pontos de destino
+      m.events.cardContentStart.fateOut.emit( sourceCard, { source: source } );
 
       // Remove fonte alvo do arranjo de fontes
       this.sources.splice( sourceIndex, 1 );
@@ -85,11 +104,20 @@ export const mixinFatePoints = function () {
       // Atualiza valor atual de pontos de destino embutidos
       this.current = this.sources.reduce( ( accumulator, current ) => accumulator += current.currentValue, 0 );
 
+      // Sinaliza fim da remoção da fonte de pontos de destino
+      m.events.cardContentEnd.fateOut.emit( sourceCard, { source: source } );
+
       // Retorna objeto de pontos de destino
       return this;
     },
     // Redefine pontos de destino atuais
     reset: function () {
+      // Não executa função caso não haja fontes de pontos de destino
+      if( !this.sources.length ) return this;
+
+      // Sinaliza início da redefinição das fontes de pontos de destino
+      m.events.cardContentStart.fateReset.emit( sourceCard );
+
       // Zera pontos de destino embutidos atuais
       this.current = 0;
 
@@ -101,6 +129,9 @@ export const mixinFatePoints = function () {
         // Acrescenta pontos da fonte alvo aos pontos de destino embutidos
         this.current += source.currentValue;
       }
+
+      // Sinaliza fim da redefinição das fontes de pontos de destino
+      m.events.cardContentEnd.fateReset.emit( sourceCard );
 
       // Retorna objeto de pontos de destino
       return this;

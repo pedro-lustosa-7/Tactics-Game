@@ -586,7 +586,7 @@ defineProperties: {
       /// Monta seções de dados para humanoides
       function buildHumanoidData() {
         // Identificadores
-        var cardTypeset = sourceCard.content.typeset,
+        var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardDataSections = displayCard.info.cardData.sections,
             cardDataRows = displayCard.info.cardData.rows = [];
 
@@ -645,7 +645,7 @@ defineProperties: {
             fontSize: componentsFontSize,
             text: {
               value: sourceCard.weightCount.current.toString(),
-              hoverText: sourceCard.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).reduce( function( accumulator, current ) {
+              hoverText: sourceCard.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).reduce( function ( accumulator, current ) {
                 // Identificadores
                 var weightScore = m.Item.getWeightScore( current );
 
@@ -713,12 +713,34 @@ defineProperties: {
               hoverText: m.languages.keywords.getExperienceLevel( cardTypeset.experience.level.toString() )
             }
           } ),
-          // Disponibilidade
-          cardDataSections.availability = content.buildSingleComponentSection( {
-            caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
-            fontSize: componentsFontSize,
-            text: { value: cardTypeset.availability.toString() }
-          } )
+          // Varia seção em função da tela
+          m.GameScreen.current instanceof m.MatchScreen ?
+            // Pontos de destino embutidos
+            cardDataSections.fatePoints = content.buildSingleComponentSection( {
+              caption: m.languages.keywords.getMisc( 'fatePoints', { plural: true } ) + ':',
+              fontSize: componentsFontSize,
+              text: {
+                value: cardStats.fatePoints.current == Infinity ? '∞' : cardStats.fatePoints.current.toString(),
+                hoverText: cardStats.fatePoints.sources.reduce( function ( accumulator, current ) {
+                  // Identificadores
+                  var { baseValue, currentValue } = current,
+                      sourceName = m.languages.snippets.getEmbeddedFatePointsSource( current.name ),
+                      snippet = m.languages.snippets.getSomethingFrom( sourceName, currentValue == Infinity ? '∞' : currentValue.toString() );
+
+                  // Caso valor atual seja diferente do original, adiciona valor original
+                  if( currentValue != baseValue ) snippet += ` (${ m.languages.snippets.base }: ${ baseValue == Infinity ? '∞' : baseValue })`;
+
+                  // Retorna origem do ponto de destino
+                  return accumulator += snippet + '\n';
+                }, '' ).trimEnd()
+              },
+            } ) :
+            // Disponibilidade
+            cardDataSections.availability = content.buildSingleComponentSection( {
+              caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
+              fontSize: componentsFontSize,
+              text: { value: cardTypeset.availability.toString() }
+            } )
         );
 
         // Posicionamento das seções posteriores das fileiras com duas seções

@@ -81,9 +81,10 @@ defineProperties: {
       if( this.isEnabled ) return spell;
 
       // Identificadores
-      var availableActions = spell.target.actions.slice(),
+      var being = spell.target,
+          availableActions = being.actions.slice(),
           committingAction = m.GameAction.currents.find( action =>
-            action.committer == spell.target && this.actionsToDeny.some( constructor => action instanceof constructor )
+            action.committer == being && this.actionsToDeny.some( constructor => action instanceof constructor )
           );
 
       // Indica início da ativação do efeito
@@ -94,7 +95,7 @@ defineProperties: {
 
       // Revalida acionamento de ações disponíveis do alvo, de modo que as ações afetadas pelo efeito dessa magia se tornem indisponíveis
       for( let action of availableActions )
-        if( this.actionsToDeny.some( constructor => action instanceof constructor ) ) action.constructor.controlAvailability( { eventTarget: spell.target } );
+        if( this.actionsToDeny.some( constructor => action instanceof constructor ) ) action.constructor.controlAvailability( { eventTarget: being } );
 
       // Quando existente, impede ação de alvo que deva ser impedida
       committingAction?.complete( 'prevent' );

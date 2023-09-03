@@ -14,6 +14,9 @@ export const SpellTheChampion = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Arranjo que aponta jogadores que devem perder na rodada atual
+  SpellTheChampion.playersToLose = [];
+
   // Iniciação de propriedades
   SpellTheChampion.init = function ( spell ) {
     // Chama 'init' ascendente
@@ -89,48 +92,6 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Ativa efeito da magia
-    effects.enable = function () {
-      // Não executa função caso magia não esteja em uso
-      if( !spell.isInUse ) return false;
-
-      // Não executa função caso efeito já esteja ativo
-      if( this.isEnabled ) return spell;
-
-
-
-
-      // Indica início da ativação do efeito
-      m.events.cardEffectStart.enable.emit( spell );
-
-      // Indica que efeito da magia está ativo
-      this.isEnabled = true;
-
-      // Indica fim da ativação do efeito
-      m.events.cardEffectEnd.enable.emit( spell );
-
-      // Retorna magia
-      return spell;
-    }
-
-    /// Desativa efeito da magia
-    effects.disable = function () {
-      // Não executa função caso efeito já esteja inativo
-      if( !this.isEnabled ) return spell;
-
-      // Indica início da inativação do efeito
-      m.events.cardEffectStart.disable.emit( spell );
-
-      // Indica que efeito da magia está inativo
-      this.isEnabled = false;
-
-      // Indica fim da inativação do efeito
-      m.events.cardEffectEnd.disable.emit( spell );
-
-      // Retorna magia
-      return spell;
-    }
-
     /// Valida o alvo da magia
     effects.validateTarget = function ( target, action ) {
       // Validação
@@ -154,6 +115,77 @@ defineProperties: {
 
       // Indica que alvo é válido
       return true;
+    }
+
+    /// Ativa efeito da magia
+    effects.enable = function () {
+      // Não executa função caso magia não esteja em uso
+      if( !spell.isInUse ) return false;
+
+      // Não executa função caso efeito já esteja ativo
+      if( this.isEnabled ) return spell;
+
+      // Identificadores
+      var being = spell.target,
+          availableActions = being.actions;
+
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( spell );
+
+      // Indica que efeito da magia está ativo
+      this.isEnabled = true;
+
+      // Adiciona aos pontos de destino embutidos do alvo fonte de pontos desta magia
+      being.content.stats.fatePoints.add( { name: spell.name, baseValue: Infinity, currentValue: Infinity } );
+
+      // Adiciona evento para programar término da partida com a remoção do alvo
+      m.events.cardActivityStart.removed.add( being, this.addToPlayersToLose, { context: this } );
+
+      // Se aplicável, revalida acionamento de ação 'recuar' de alvo, de modo que ela se torne indisponível
+      if( availableActions.some( action => action instanceof m.ActionRetreat ) ) m.ActionRetreat.controlAvailability( { eventTarget: being } );
+
+      // Quando existente, impede ação 'recuar' de alvo
+      m.GameAction.currents.find( action => action.committer == being && action instanceof m.ActionRetreat )?.complete( 'prevent' );
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( spell );
+
+      // Retorna magia
+      return spell;
+    }
+
+    /// Desativa efeito da magia
+    effects.disable = function () {
+      // Não executa função caso efeito já esteja inativo
+      if( !this.isEnabled ) return spell;
+
+      // Identificadores
+      var being = spell.target,
+          matchFlow = m.GameMatch.current.flow,
+          isCombatPeriod = matchFlow.period instanceof m.CombatPeriod;
+
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( spell );
+
+      // Indica que efeito da magia está inativo
+      this.isEnabled = false;
+
+      // Remove dos pontos de destino embutidos do alvo fonte de pontos desta magia
+      being.content.stats.fatePoints.remove( spell.name );
+
+      // Remove evento para programar término da partida com a remoção do alvo
+      m.events.cardActivityStart.removed.remove( being, this.addToPlayersToLose, { context: this } );
+
+      // Re-executa controle de ações do alvo, segundo estágio atual
+      isCombatPeriod ? matchFlow.period.controlActions( { eventTarget: being } ) :
+      matchFlow.period ? matchFlow.period.unsetActions?.( { targetCards: [ being ] } ).setActions( { targetCards: [ being ] } ) :
+      matchFlow.step ? matchFlow.step.unsetActions?.( [ being ] ).setActions( [ being ] ) : null;
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( spell );
+
+      // Retorna magia
+      return spell;
     }
 
     /// Atualiza custos de mana desta magia
@@ -181,6 +213,19 @@ defineProperties: {
 
       // Sinaliza fim da mudança de custos de mana
       m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+    }
+
+    /// Adiciona jogador que ativou esta magia ao arranjo de jogadores que devem perder a partida
+    effects.addToPlayersToLose = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'card-activity' && [ 'withdrawn', 'ended', 'unlinked' ].includes( eventType ) && eventTarget == spell.target );
+
+      // Quando ainda não estiver lá, adiciona jogador que usou a magia ao arranjo de jogadores que devem perder a rodada
+      if( !SpellTheChampion.playersToLose.includes( spell.triggeringPlayer ) ) SpellTheChampion.playersToLose.push( spell.triggeringPlayer );
     }
 
     // Atribuição de propriedades de 'coins'

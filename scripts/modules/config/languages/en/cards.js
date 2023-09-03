@@ -1878,8 +1878,8 @@ import * as m from '../../../../modules.js';
                   'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'When applicable to you, acts made [by/against] target or their possessions use fate points automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
-                  'This spell\'s mana cost increases by 2 per ended battle turn, until it equals 8.'
+                  'Target gains an infinite number of embedded fate points. However: target cannot commit "retreat", and has this action prevented if in progress; target\'s removal defeats you.\n\n' +
+                  'This spell\'s mana cost increases by 2 per battle turn ended, until it equals 8.'
               };
             case 'the-seeker':
               return {
@@ -2075,9 +2075,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
                 effects:
-                  'Ends the round, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
+                  'Ends the round immediately, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
                   'If both players have the same number of fate points, a tie is computed.\n\n' +
-                  'This spell\'s mana cost decreases by 4 per ended battle turn.'
+                  'This spell\'s mana cost decreases by 4 per battle turn started.'
               };
           }
         } )() );
@@ -2152,7 +2152,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Blessed Fate',
             description:
-              'At the beginning of pre-combats, each non-removed halfling gains 1 intransitive fate point, usable in acts made [by/against] them or their possessions, and spent before their player\'s points.'
+              'Each halfling has 1 embedded fate point.'
           };
         case 'shared-magic':
           return {

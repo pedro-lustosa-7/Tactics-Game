@@ -1692,7 +1692,7 @@ import * as m from '../../../../modules.js';
         let { requiredPoints, embeddedPoints, isContestable } = config,
             headingSnippet = `Desejas gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
             contestableSnippet = ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
-            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
 
         // Retorno do texto
         return `${ headingSnippet }${ contestableSnippet }${ embeddedSnippet } para que `;
@@ -1703,7 +1703,7 @@ import * as m from '../../../../modules.js';
             playerParity = m.languages.keywords.getParity( player.parity ).toLowerCase(),
             headingSnippet = `O ${ playerParity } está avaliando gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
             contestableSnippet = ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
-            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
 
         // Retorno do texto
         return `${ headingSnippet }${ contestableSnippet }${ embeddedSnippet } para que `;
@@ -1712,7 +1712,7 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { requiredPoints, embeddedPoints, effect } = config,
             headingSnippet = `O oponente gastou ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino para que ${ effect }`,
-            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints } ${ embeddedPoints == 1 ? 'ponto embutido disponível' : 'pontos embutidos disponíveis' })`;
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } ${ embeddedPoints == 1 ? 'ponto embutido disponível' : 'pontos embutidos disponíveis' })`;
 
         // Retorno do texto
         return `${ headingSnippet }. Desejas o contestar?${ embeddedSnippet }`;

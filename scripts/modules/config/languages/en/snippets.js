@@ -192,6 +192,19 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Origem de pontos de destino embutidos
+    snippets.getEmbeddedFatePointsSource = function ( sourceName ) {
+      // Identifica texto a ser retornado em função do nome da origem do ponto de destino
+      switch( sourceName ) {
+        case 'spell-the-champion':
+          return '"The Champion"';
+        case 'blessed-fate':
+          return '"Blessed Fate"';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
     // Trecho para alvos de magias
     snippets.getSpellTargetSnippet = function ( target, committer ) {
       // Retorna trecho tendo como referência identidade do alvo passado

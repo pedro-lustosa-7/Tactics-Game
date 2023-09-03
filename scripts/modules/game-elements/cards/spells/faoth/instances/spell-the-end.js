@@ -36,8 +36,8 @@ defineProperties: {
       var matchFlow = m.GameMatch.current.flow,
           battleTurn = matchFlow.round.getChild( 'battle-turn' );
 
-      // Adiciona evento para reduzir custos de mana da magia ao fim de cada turno da batalha
-      m.events.flowChangeEnd.finish.add( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
+      // Adiciona evento para reduzir custos de mana da magia ao início de cada turno da batalha
+      m.events.flowChangeEnd.begin.add( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
     }
 
     /// Remove da partida em que se estiver configurações próprias da carta
@@ -46,8 +46,8 @@ defineProperties: {
       var matchFlow = m.GameMatch.current.flow,
           battleTurn = matchFlow.round.getChild( 'battle-turn' );
 
-      // Remove evento para reduzir custos de mana da magia ao fim de cada turno da batalha
-      m.events.flowChangeEnd.finish.remove( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
+      // Remove evento para reduzir custos de mana da magia ao início de cada turno da batalha
+      m.events.flowChangeEnd.begin.remove( battleTurn, spell.content.effects.updateManaCost, { context: spell.content.effects } );
     }
 
     // Atribuição de propriedades de 'content'
@@ -81,10 +81,10 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 36;
+    currentManaCostToChannel.min = 40;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 36;
+    currentManaCostToChannel.max = 40;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
@@ -111,7 +111,7 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment )
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.BattleTurn );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget instanceof m.BattleTurn );
 
       // Identificadores pós-validação
       var { manaCost } = spell.content.stats.current,

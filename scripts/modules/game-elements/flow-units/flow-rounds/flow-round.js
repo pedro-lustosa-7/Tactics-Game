@@ -195,6 +195,9 @@ defineProperties: {
       // Limpa arranjo de jogadores que não podem usar 'Apelo Celestial'
       while( m.SpellCelestialAppeal.invalidPlayers.length ) m.SpellCelestialAppeal.invalidPlayers.shift();
 
+      // Limpa arranjo de jogadores que devem perder, via o efeito de 'O Campeão'
+      while( m.SpellTheChampion.playersToLose.length ) m.SpellTheChampion.playersToLose.shift();
+
       // Redefine indicador de que vitória de pontos de destino deve ser verificada
       m.SpellTheEnd.isFateVictory = false;
     }
