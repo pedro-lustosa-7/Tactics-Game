@@ -1963,8 +1963,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Magi who drink from the chalice of faothes are blessed when casting their finest spells.',
                 effects:
-                  'In combats, you immediately gain 1 intransitive fate point for every 2 [mana/energy] points spent on the same [channeling/sustaining].\n\n' +
-                  'This spell\'s mana cost decreases by 1 per 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
+                  'In combats, you gain 1 intransitive fate point per 2 mana points you spend on a [channeling/sustaining].\n\n' +
+                  'This spell\'s mana cost decreases by 1 per 2 mana points that any player spends on a [channeling/sustaining] in combats, until it equals 3.\n\n' +
+                  'When determining spent mana points, this spell includes energy and modifier spell costs, and excludes polarity burdens.'
               };
             case 'the-genie':
               return {
@@ -2075,7 +2076,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
                 effects:
-                  'Ends the round immediately, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
+                  'Ends the round, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
                   'If both players have the same number of fate points, a tie is computed.\n\n' +
                   'This spell\'s mana cost decreases by 4 per battle turn started.'
               };

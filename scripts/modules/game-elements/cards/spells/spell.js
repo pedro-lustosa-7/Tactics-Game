@@ -59,6 +59,9 @@ export const Spell = function ( config = {} ) {
   /// Caso magia tenha um efeito a ser provocado com seu uso, adiciona evento para o provocar
   if( effects.useEffect ) m.events.cardUseEnd.useIn.add( this, effects.useEffect, { context: effects } );
 
+  /// Caso magia tenha um efeito a ser provocado com sua sustentação, adiciona evento para o provocar
+  if( effects.sustainEffect ) m.events.cardUseEnd.sustain.add( this, effects.sustainEffect, { context: effects } );
+
   /// Caso magia tenha operações pós-uso a serem feitas, adiciona evento para as realizar
   if( this.finishUse ) m.events.cardUseEnd.useIn.add( this, this.finishUse );
 
@@ -66,13 +69,19 @@ export const Spell = function ( config = {} ) {
   if( typeset.polarity == 'negative' )
     m.events.cardUseEnd.useIn.add( this, m.SpellCelestialAppeal.endCardsByNegativeSpell, { context: m.SpellCelestialAppeal } );
 
-  /// Caso magia tenha um efeito a ser provocado com sua sustentação, adiciona evento para o provocar
-  if( effects.sustainEffect ) m.events.cardUseEnd.sustain.add( this, effects.sustainEffect, { context: effects } );
+  /// Itera por eventos de uso e sustentação
+  for( let eventType of [ 'useIn', 'sustain' ] ) {
+    // Adiciona evento para reduzir custos de mana de magias 'O Cálice' após uma [canalização/sustentação]
+    m.events.cardUseStart[ eventType ].add( this, m.SpellTheChalice.reduceManaCost, { context: m.SpellTheChalice } );
 
-  /// Para atualizar atividade de vinculados da magia segundo seu desuso
+    // Adiciona evento para verificar ganho de pontos de destino oriundos de 'O Cálice'
+    m.events.cardUseStart[ eventType ].add( this, m.SpellTheChalice.checkFatePointGain, { context: m.SpellTheChalice } );
+  }
+
+  /// Adiciona evento para atualizar atividade de vinculados da magia segundo seu desuso
   m.events.cardUseEnd.useOut.add( this, this.updateCardAttachments );
 
-  /// Para controlar atividade de magias que entrarem em desuso
+  /// Adiciona evento para controlar atividade de magias que entrarem em desuso
   m.events.cardUseEnd.useOut.add( this, this.adjustDisuseActivity );
 }
 
@@ -209,7 +218,7 @@ defineProperties: {
       }
 
       // Sinaliza início da mudança de uso
-      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this, action: action } );
 
       // Identifica que magia está sendo usada
       this.isInUse = true;
@@ -245,7 +254,7 @@ defineProperties: {
       this.handleSpellClash();
 
       // Sinaliza fim da mudança de uso
-      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.owner ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this, action: action } );
 
       // Retorna magia
       return this;

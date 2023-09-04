@@ -1962,8 +1962,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Arcanistas que bebem do cálice de faothes são abençoados ao lançarem suas mais primorosas magias.',
                 effects:
-                  'Em combates, imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação].\n\n' +
-                  'O custo de mana desta magia diminui em 1 por 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação] em combates, até ser igual a 3.'
+                  'Em combates, ganhas 1 ponto de destino intransitivo por 2 pontos de mana que gastes com uma [canalização/sustentação].\n\n' +
+                  'O custo de mana desta magia diminui em 1 por 2 pontos de mana que qualquer jogador gaste com uma [canalização/sustentação] em combates, até ser igual a 3.\n\n' +
+                  'Ao determinar pontos de mana gastos, esta magia inclui energia e custos de magias modificadoras, e exclui ônus de polaridades.'
               };
             case 'the-genie':
               return {
@@ -2074,7 +2075,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando as preces de guerra são feitas por um faothe, a vitória chega por meios que o destino é coagido a trazer.',
                 effects:
-                  'Conclui a rodada imediatamente, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
+                  'Conclui a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
                   'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, um empate é computado.\n\n' +
                   'O custo de mana desta magia diminui em 4 por turno da batalha iniciado.'
               };
