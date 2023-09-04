@@ -1877,7 +1877,7 @@ import * as m from '../../../../modules.js';
                   'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
-                  'Alvo ganha uma quantidade infinita de pontos de destino embutidos. Porém: alvo não pode acionar "recuar", e tem essa ação impedida, se em andamento; a remoção de alvo te derrota.\n\n' +
+                  'Alvo ganha uma quantidade infinita de pontos de destino. Porém: alvo não pode acionar "recuar", e tem essa ação impedida, se em andamento; a remoção de alvo te derrota.\n\n' +
                   'O custo de mana desta magia aumenta em 2 por turno da batalha concluído, até ser igual a 8.'
               };
             case 'the-seeker':
@@ -2151,7 +2151,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Destino Agraciado',
             description:
-              'Cada metadílio tem 1 ponto de destino embutido.'
+              'Cada metadílio tem 1 ponto de destino.'
           };
         case 'shared-magic':
           return {

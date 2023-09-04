@@ -957,7 +957,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
-                  'Some gauntlets are magically ionized, in such a way that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning the receiver.',
+                  'Some gauntlets are magically ionized, such that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning the receiver.',
                 effects:
                   `Owner\'s "unarmed" attacks gain a collateral shock damage of ${ damageQuantity } ${ damageQuantity == 1 ? 'point' : 'points' }.`
               };
@@ -1878,7 +1878,7 @@ import * as m from '../../../../modules.js';
                   'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'Target gains an infinite number of embedded fate points. However: target cannot commit "retreat", and has this action prevented if in progress; target\'s removal defeats you.\n\n' +
+                  'Target gains an infinite number of fate points. However: target cannot commit "retreat", and has this action prevented if in progress; target\'s removal defeats you.\n\n' +
                   'This spell\'s mana cost increases by 2 per battle turn ended, until it equals 8.'
               };
             case 'the-seeker':
@@ -2152,7 +2152,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Blessed Fate',
             description:
-              'Each halfling has 1 embedded fate point.'
+              'Each halfling has 1 fate point.'
           };
         case 'shared-magic':
           return {
