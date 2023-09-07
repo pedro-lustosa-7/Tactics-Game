@@ -112,21 +112,14 @@ defineProperties: {
       // Não executa função caso efeito já esteja inativo
       if( !this.isEnabled ) return spell;
 
-      // Identificadores
-      var being = spell.target,
-          matchFlow = m.GameMatch.current.flow,
-          isCombatPeriod = matchFlow.period instanceof m.CombatPeriod;
-
       // Indica início da inativação do efeito
       m.events.cardEffectStart.disable.emit( spell );
 
       // Indica que efeito da magia está inativo
       this.isEnabled = false;
 
-      // Re-executa controle de ações do ente alvo, segundo estágio atual
-      isCombatPeriod ? matchFlow.period.controlActions( { eventTarget: being } ) :
-      matchFlow.period ? matchFlow.period.unsetActions?.( { targetCards: [ being ] } ).setActions( { targetCards: [ being ] } ) :
-      matchFlow.step ? matchFlow.step.unsetActions?.( [ being ] ).setActions( [ being ] ) : null;
+      // Re-executa controle de ações do ente alvo
+      m.GameAction.refreshActions( spell.target );
 
       // Indica fim da inativação do efeito
       m.events.cardEffectEnd.disable.emit( spell );

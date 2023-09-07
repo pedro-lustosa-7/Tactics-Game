@@ -548,6 +548,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return `Due to the "feared" markers of ${ beingSnippet } in ${ slotName }, to commit this action you must spend a number of fate points that you do not have.`;
       }
+      case 'not-enough-mana-for-given-target':
+        return `The committer does not have enough mana to choose this target, which requires ${ config.manaPoints } points.`;
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

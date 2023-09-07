@@ -173,6 +173,9 @@ defineProperties: {
     /// Trajes
     humanoid.garments = {};
 
+    /// Contagem de combates durante os que o humanoide esteve sempre ativo, para uso pela magia 'O Regente'
+    humanoid.activeCombatCount = 0;
+
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = humanoid.maxAttachments;
 

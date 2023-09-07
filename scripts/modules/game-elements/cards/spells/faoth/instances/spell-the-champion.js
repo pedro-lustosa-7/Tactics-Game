@@ -117,6 +117,33 @@ defineProperties: {
       return true;
     }
 
+    /// Atualiza custos de mana desta magia
+    effects.updateManaCost = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.BattleTurn );
+
+      // Identificadores pós-validação
+      var { manaCost } = spell.content.stats.current,
+          maxValue = 8,
+          changeNumber = Math.min( maxValue - manaCost.toChannel.min, 2 );
+
+      // Não executa função caso não haja custo de mana a ser ajustado
+      if( changeNumber <= 0 ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+
+      // Aumenta custos de mana da magia
+      for( let key of [ 'min', 'max' ] ) manaCost.toChannel[ key ] += changeNumber;
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+    }
+
     /// Ativa efeito da magia
     effects.enable = function () {
       // Não executa função caso magia não esteja em uso
@@ -160,9 +187,7 @@ defineProperties: {
       if( !this.isEnabled ) return spell;
 
       // Identificadores
-      var being = spell.target,
-          matchFlow = m.GameMatch.current.flow,
-          isCombatPeriod = matchFlow.period instanceof m.CombatPeriod;
+      var being = spell.target;
 
       // Indica início da inativação do efeito
       m.events.cardEffectStart.disable.emit( spell );
@@ -176,43 +201,14 @@ defineProperties: {
       // Remove evento para programar término da partida com a remoção do alvo
       m.events.cardActivityStart.removed.remove( being, this.addToPlayersToLose, { context: this } );
 
-      // Re-executa controle de ações do alvo, segundo estágio atual
-      isCombatPeriod ? matchFlow.period.controlActions( { eventTarget: being } ) :
-      matchFlow.period ? matchFlow.period.unsetActions?.( { targetCards: [ being ] } ).setActions( { targetCards: [ being ] } ) :
-      matchFlow.step ? matchFlow.step.unsetActions?.( [ being ] ).setActions( [ being ] ) : null;
+      // Re-executa controle de ações do ente alvo
+      m.GameAction.refreshActions( being );
 
       // Indica fim da inativação do efeito
       m.events.cardEffectEnd.disable.emit( spell );
 
       // Retorna magia
       return spell;
-    }
-
-    /// Atualiza custos de mana desta magia
-    effects.updateManaCost = function ( eventData = {} ) {
-      // Identificadores pré-validação
-      var { eventCategory, eventType, eventTarget } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.BattleTurn );
-
-      // Identificadores pós-validação
-      var { manaCost } = spell.content.stats.current,
-          maxValue = 8,
-          changeNumber = Math.min( maxValue - manaCost.toChannel.min, 2 );
-
-      // Não executa função caso não haja custo de mana a ser ajustado
-      if( changeNumber <= 0 ) return;
-
-      // Sinaliza início da mudança de custos de mana
-      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
-
-      // Aumenta custos de mana da magia
-      for( let key of [ 'min', 'max' ] ) manaCost.toChannel[ key ] += changeNumber;
-
-      // Sinaliza fim da mudança de custos de mana
-      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
     }
 
     /// Adiciona jogador que ativou esta magia ao arranjo de jogadores que devem perder a partida

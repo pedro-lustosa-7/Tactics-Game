@@ -548,6 +548,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return `Devido aos marcadores de "temível" ${ beingSnippet } em ${ slotName }, para acionar esta ação deves gastar uma quantidade de pontos de destino que não tens.`;
       }
+      case 'not-enough-mana-for-given-target':
+        return `O acionante não tem mana suficiente para a escolha desse alvo, que requer ${ config.manaPoints } pontos.`;
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

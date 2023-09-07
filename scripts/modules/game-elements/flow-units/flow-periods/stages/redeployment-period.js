@@ -152,9 +152,6 @@ defineProperties: {
 
         // Controle de 'recuar'
         retreatControl: {
-          // Caso ente alvo seja um comandante, encerra bloco
-          if( being.content.stats.command ) break retreatControl;
-
           // Executa controle da ação 'Recuar'
           m.ActionRetreat.controlAvailability( { eventTarget: being } );
 

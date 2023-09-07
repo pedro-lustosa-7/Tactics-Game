@@ -132,8 +132,14 @@ defineProperties: {
       // Caso carta não esteja ativa, invalida habilitação da ação
       if( card.activity != 'active' ) break controlValidation;
 
+      // Captura dono da carta
+      let cardOwner = card.getRelationships().owner;
+
       // Caso controlador da casa em que carta está seja diferente de seu dono, invalida habilitação da ação
-      if( card.slot.getController() != card.getRelationships().owner ) break controlValidation;
+      if( card.slot.getController() != cardOwner ) break controlValidation;
+
+      // Caso carta seja um comandante e não haja uma magia 'O Regente' ativa para seu jogador, invalida habilitação da ação
+      if( card.content.stats.command && !m.SpellTheRuler.playersWithRuler.includes( cardOwner ) ) break controlValidation;
 
       // Captura vinculados da carta
       let cardAttachments = card.getAllCardAttachments();
@@ -143,6 +149,15 @@ defineProperties: {
 
       // Caso carta esteja vinculada a 'O Campeão', invalida habilitação da ação
       if( cardAttachments.some( attachment => attachment instanceof m.SpellTheChampion && attachment.content.effects.isEnabled ) ) break controlValidation;
+
+      // Para caso carta esteja vinculada a 'O Regente'
+      if( cardAttachments.some( attachment => attachment instanceof m.SpellTheRuler && attachment.content.effects.isEnabled ) ) {
+        // Captura comandante do dono da carta
+        let playerCommander = cardOwner.gameDeck.cards.commander;
+
+        // Caso comandante do dono da carta não esteja ativo, invalida habilitação da ação
+        if( playerCommander.activity != 'active' ) break controlValidation;
+      }
 
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { committer: card } ) );

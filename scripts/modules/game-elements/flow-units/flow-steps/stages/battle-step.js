@@ -76,11 +76,23 @@ defineProperties: {
           let { commander } = matchPlayers[ parity ].gameDeck.cards,
               oppositeParity = parity == 'odd' ? 'even' : 'odd';
 
-          // Caso comandante do jogador alvo não esteja ativo, habilita vitória para jogador oposto
-          if( commander.activity != 'active' ) matchPlayers[ oppositeParity ].isToWin = true
+          // Para caso magia 'O Campeão' sinalize que o jogador alvo deve perder
+          if( m.SpellTheChampion.playersToLose.includes( matchPlayers[ parity ] ) ) {
+            // Habilita vitória para jogador oposto
+            matchPlayers[ oppositeParity ].isToWin = true;
 
-          // Caso magia 'O Campeão' sinalize que o jogador alvo deve perder, habilita vitória para jogador oposto
-          else if( m.SpellTheChampion.playersToLose.includes( matchPlayers[ parity ] ) ) matchPlayers[ oppositeParity ].isToWin = true;
+            // Avança iteração
+            continue;
+          }
+
+          // Caso comandante do jogador alvo esteja ativo, avança iteração
+          if( commander.activity == 'active' ) continue;
+
+          // Caso magia 'O Regente' impeça que jogador alvo seja afastado devido à inativação do comandante, avança iteração
+          if( m.SpellTheRuler.playersWithRuler.includes( matchPlayers[ parity ] ) ) continue;
+
+          // Habilita vitória para jogador oposto
+          matchPlayers[ oppositeParity ].isToWin = true;
         }
       }
 

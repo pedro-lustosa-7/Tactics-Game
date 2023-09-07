@@ -634,6 +634,21 @@ defineProperties: {
     }
   }
 
+  // Redefine ações do ente passado
+  GameAction.refreshActions = function ( being ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+
+    // Identificadores
+    var matchFlow = m.GameMatch.current.flow,
+        isCombatPeriod = matchFlow.period instanceof m.CombatPeriod;
+
+    // Re-executa controle de ações do ente passado, segundo estágio atual
+    return isCombatPeriod ? matchFlow.period.controlActions( { eventTarget: being } ) :
+           matchFlow.period ? matchFlow.period.unsetActions?.( { targetCards: [ being ] } ).setActions( { targetCards: [ being ] } ) :
+           matchFlow.step ? matchFlow.step.unsetActions?.( [ being ] ).setActions( [ being ] ) : false;
+  }
+
   // Impede todas as ações passadas
   GameAction.preventAllActions = function ( actions = [] ) {
     // Validação

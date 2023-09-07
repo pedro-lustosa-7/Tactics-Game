@@ -24,6 +24,9 @@ export const CombatPeriod = function ( config = {} ) {
 
   /// Para despreparo dos entes, e definição de entes adiantados
   m.events.flowChangeStart.finish.add( this, m.Being.resetReadiness, { context: m.Being } );
+
+  /// Para registro de humanoides ativos ao longo de um combate, para uso com a magia 'O Regente'
+  m.events.flowChangeEnd.transit.add( this, m.SpellTheRuler.controlActiveHumanoidsRecord, { context: m.SpellTheRuler } );
 }
 
 /// Propriedades do construtor
@@ -414,9 +417,6 @@ defineProperties: {
         retreatControl: {
           // Caso ente alvo não seja um goblin, encerra bloco
           if( !( being instanceof m.Goblin ) ) break retreatControl;
-
-          // Caso ente alvo seja um comandante, encerra bloco
-          if( being.content.stats.command ) break retreatControl;
 
           // Executa controle de 'Recuar'
           m.ActionRetreat.controlAvailability( { eventTarget: being } );
