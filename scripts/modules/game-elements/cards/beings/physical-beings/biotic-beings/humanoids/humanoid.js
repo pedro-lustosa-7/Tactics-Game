@@ -144,6 +144,9 @@ export const Humanoid = function ( config = {} ) {
 
   /// Ajusta agilidade do humanoide em função de sua contagem de peso
   m.events.cardContentEnd.item.add( this, this.weightCount.adjustAgility, { context: this.weightCount } );
+
+  /// Reduz custos de mana de magias 'A Fera' após remoção do humanoide
+  m.events.cardActivityEnd.removed.add( this, m.SpellTheBeast.reduceManaCost, { context: m.SpellTheBeast } );
 }
 
 /// Propriedades do construtor

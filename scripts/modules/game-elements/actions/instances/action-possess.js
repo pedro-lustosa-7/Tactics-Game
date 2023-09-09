@@ -67,7 +67,7 @@ defineProperties: {
         isContestable: committer instanceof m.Demon,
         successAction: () => action.complete( 'prevent' ),
         failureAction: () => action.currentExecution.next(),
-        playerModalArguments: [ `fate-break-${ this.name }`, { action: this } ]
+        modalArguments: [ `fate-break-${ this.name }`, { action: this } ]
       } );
 
       // Impede ações em andamento do alvo

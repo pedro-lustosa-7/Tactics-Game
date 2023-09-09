@@ -379,7 +379,7 @@ defineProperties: {
           opponentBeing: damager,
           isContestable: true,
           failureAction: () => m.GameAction.preventAllActions( beingActions ),
-          playerModalArguments: [ 'fate-break-prevent-actions', { committer: this } ]
+          modalArguments: [ 'fate-break-prevent-actions', { committer: this } ]
         } );
       }
     }

@@ -186,7 +186,7 @@ defineProperties: {
       match.players.clearFatePoints( eventData );
 
       // Para nulificação de paradas e da execução da progressão de ações
-      m.GameMatch.fateBreakExecution = m.ActionAttack.freeAttackExecution = m.Card.effectBreakExecution = m.GameAction.progressExecution = null;
+      m.GameMatch.fateBreakExecution = m.ActionAttack.freeAttackExecution = m.GameAction.progressExecution = null;
 
       // Limpa arranjos com ações a serem executadas ou progredidas
       for( let key of [ 'executionQueue', 'progressQueue' ] )

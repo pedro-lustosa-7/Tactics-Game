@@ -185,6 +185,8 @@ import * as m from '../../../../modules.js';
           return 'Parada de destino relativa à magia "Bola de Fogo".';
         case 'spell-fissure':
           return 'Parada de destino relativa à magia "Fissura".';
+        case 'spell-the-beast':
+          return 'Parada de destino relativa à magia "A Fera".';
         case 'condition-diseased':
           return `Parada de destino relativa à condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }".`;
         default:

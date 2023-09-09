@@ -55,8 +55,8 @@ defineProperties: {
     // Evento para avançar o fluxo de uma partida, após sincronização de todos seus participantes
     this.current.addEventListener( 'progress-flow', sockets.progressFlow );
 
-    // Evento para a progressão de uma parada de efeito
-    this.current.addEventListener( 'progress-effect-break', sockets.progressEffectBreak );
+    // Evento para a progressão do efeito de uma carta
+    this.current.addEventListener( 'progress-effect', sockets.progressEffect );
 
     // Evento para a progressão de uma parada de ataque livre
     this.current.addEventListener( 'progress-free-attack-break', sockets.progressFreeAttackBreak );
@@ -482,26 +482,28 @@ defineProperties: {
     m.GameMatch.current.flow.advance();
   }
 
-  // Progride uma parada de efeito
-  sockets.progressEffectBreak = function ( config = {} ) {
+  // Progride um efeito de uma carta
+  sockets.progressEffect = function ( config = {} ) {
     // Não executa função caso não exista mais uma partida ativa
     if( !m.GameMatch.current ) return;
 
     // Identificadores
     var { data: configData = {} } = config,
-        { effectBreakName, value } = configData;
+        { cardId, value } = configData,
+        card = m.Card.getFromMatchId( cardId );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( effectBreakName && typeof effectBreakName == 'string' );
+    if( m.app.isInDevelopment ) {
+      m.oAssert( card instanceof m.Card );
+      m.oAssert( 'currentExecution' in card.content.effects );
+    }
 
-    // Caso não haja uma parada de efeito com o mesmo nome da passada, re-executa função quando uma nova parada de efeito for gerada
-    if( m.Card.effectBreakExecution?.name != effectBreakName )
-      return m.events.breakStart.effect.add( m.GameMatch.current, () =>
-        setTimeout( sockets.progressEffectBreak.bind( sockets, config ) ),
-      { once: true } );
+    // Caso efeito da carta passada não esteja sendo no momento executado, executa esta função novamente após certo tempo
+    if( !card.content.effects.currentExecution )
+      return setTimeout( sockets.progressEffect.bind( sockets, config ), m.app.timeoutDelay.long );
 
-    // Progride parada de efeito
-    m.Card.effectBreakExecution.next( value );
+    // Progride efeito da carta
+    card.content.effects.currentExecution.next( value );
   }
 
   // Progride uma parada de ataque livre

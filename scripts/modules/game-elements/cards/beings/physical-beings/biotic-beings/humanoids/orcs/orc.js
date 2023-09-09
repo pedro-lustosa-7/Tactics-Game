@@ -176,7 +176,7 @@ defineProperties: {
         isContestable: true,
         successAction: () => orc.ragingSurgeExecution.next( new m.ConditionEnraged() ),
         failureAction: () => orc.ragingSurgeExecution.next( new m.ConditionEmboldened() ),
-        playerModalArguments: modalArguments
+        modalArguments: modalArguments
       } );
 
       // Aplica ao orque condição alvo, ou a atualiza, quando já existente
@@ -186,13 +186,13 @@ defineProperties: {
     // Preparo e iniciação do ataque livre
     setupFreeAttack: {
       // Identificadores
-      let confirmModalArguments = [ 'confirm-free-attack-by-raging-surge-trait', { attacker: orc } ];
+      let modalArguments = [ 'confirm-free-attack-by-raging-surge-trait', { attacker: orc } ];
 
       // Programa ataque livre, quando aplicável
       return m.ActionAttack.programFreeAttack( orc, {
         name: `raging-surge-free-attack-${ orc.getMatchId() }`,
         finishAction: () => orc.ragingSurgeExecution = null,
-        confirmModalArguments: confirmModalArguments
+        modalArguments: modalArguments
       } );
     }
   }

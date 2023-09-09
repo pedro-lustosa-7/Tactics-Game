@@ -271,7 +271,7 @@ defineProperties: {
               requiredPoints: requiredPoints,
               successAction: () => effects.currentExecution.next( true ),
               failureAction: () => effects.currentExecution.next( false ),
-              playerModalArguments: [ 'fate-break-prevent-actions', { committer: targetBeing } ]
+              modalArguments: [ 'fate-break-prevent-actions', { committer: targetBeing } ]
             } );
 
             // Aguarda resolução da parada de destino

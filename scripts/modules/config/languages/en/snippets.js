@@ -185,6 +185,8 @@ import * as m from '../../../../modules.js';
           return 'Fate break regarding the "Fireball" spell.';
         case 'spell-fissure':
           return 'Fate break regarding the "Fissure" spell.';
+        case 'spell-the-beast':
+          return 'Fate break regarding the "The Beast" spell.';
         case 'condition-diseased':
           return `Fate break regarding the "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition.`;
         default:

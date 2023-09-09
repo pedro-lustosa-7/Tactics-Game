@@ -78,9 +78,6 @@ export const Card = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Para indicar execução de uma parada oriunda do efeito de uma carta
-  Card.effectBreakExecution = null;
-
   // Tamanhos de cartas
   Card.sizes = {
     base: {
@@ -830,40 +827,6 @@ defineProperties: {
       default:
         throw new Error( `"${ matchId }" is an unexpected match id.` );
     }
-  }
-
-  // Inicia uma parada de efeito
-  Card.startEffectBreak = function ( card ) {
-    // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( card instanceof this );
-      m.oAssert( card.content.effects.currentExecution );
-      m.oAssert( !this.effectBreakExecution );
-    }
-
-    // Registra parada de efeito da carta alvo
-    this.effectBreakExecution = card.content.effects.currentExecution;
-
-    // Nomeia parada de efeito segundo identificação da carta atinente
-    this.effectBreakExecution.name = `${ card.name }-effect-break-${ card.getMatchId() }`;
-
-    // Sinaliza início da parada de efeito
-    m.events.breakStart.effect.emit( m.GameMatch.current, { card: card } );
-  }
-
-  // Encerra uma parada de efeito
-  Card.endEffectBreak = function () {
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( this.effectBreakExecution );
-
-    // Identificadores
-    var targetCard = this.getFromMatchId( this.effectBreakExecution.name.replace( /.+-effect-break-/, '' ) );
-
-    // Nulifica parada de efeito atual
-    this.effectBreakExecution = null;
-
-    // Sinaliza fim da parada de efeito
-    m.events.breakEnd.effect.emit( m.GameMatch.current, { card: targetCard } );
   }
 }
 

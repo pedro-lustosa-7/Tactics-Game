@@ -2000,8 +2000,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Há uma fera no escuro, à espreita. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.',
                 effects:
-                  '1 vez por pós-combate, afastas 1 ente suspenso. O oponente pode gastar 1 ponto de destino contestável para negar esse ato.\n\n' +
-                  'O custo de mana desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.'
+                  '1 vez por pós-combate, podes gastar 1 ponto de destino para afastar 1 criatura biótica ativa ou suspensa, a tua escolha. ' +
+                  'Esse ponto de destino é incontestável caso o alvo seja uma besta, e contestável caso ele seja um humanoide.\n\n' +
+                  'O custo de mana desta magia diminui em 2 por humanoide do oponente que seja removido na fase da batalha, até ser igual a 2.'
               };
             case 'the-gate':
               return {

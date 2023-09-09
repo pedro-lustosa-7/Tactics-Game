@@ -169,7 +169,7 @@ defineProperties: {
         let getValidAttacks = ( attack ) => attack.range.replace( /\d/g, '' ) == 'R' && attack.range.replace( /\D/g, '' ) >= 1;
 
         // Define argumentos da modal de confirmação do ataque livre
-        let confirmModalArguments = [ 'confirm-free-attack-by-engage-action', {
+        let modalArguments = [ 'confirm-free-attack-by-engage-action', {
               engager: committer, attacker: opponentBeing, slot: engagementZone
             } ];
 
@@ -179,7 +179,7 @@ defineProperties: {
           defender: committer,
           getValidAttacks: getValidAttacks,
           finishAction: () => committer.slot?.pullBeings?.(),
-          confirmModalArguments: confirmModalArguments
+          modalArguments: modalArguments
         } );
       }
 

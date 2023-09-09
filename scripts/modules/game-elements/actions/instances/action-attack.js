@@ -313,7 +313,7 @@ defineProperties: {
         if( !freeAttack.getValidAttacks ) break checkFreeAttack;
 
         // Define argumentos da modal de confirmação do ataque livre
-        let confirmModalArguments = [ 'confirm-free-attack-by-defender', {
+        let modalArguments = [ 'confirm-free-attack-by-defender', {
               attacker: committer, defender: defender, attack: attack.maneuver, maneuverSource: attack.maneuverSource
             } ];
 
@@ -326,7 +326,7 @@ defineProperties: {
           defender: committer,
           getValidAttacks: freeAttack.getValidAttacks,
           finishAction: () => action.currentExecution?.next(),
-          confirmModalArguments: confirmModalArguments
+          modalArguments: modalArguments
         } );
 
         // Remove evento para cancelamento circunstancial de parada de destino
@@ -1041,7 +1041,7 @@ defineProperties: {
   // Executa uma parada de ataque livre
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
-    var { name, defender = null, getValidAttacks = () => true, finishAction, confirmModalArguments } = config,
+    var { name, defender = null, getValidAttacks = () => true, finishAction, modalArguments } = config,
         freeAttackComponent;
 
     // Validação
@@ -1049,15 +1049,15 @@ defineProperties: {
       m.oAssert( this.freeAttackExecution );
       m.oAssert( committer instanceof m.Being );
       m.oAssert( Object.keys( config ).every( key => [
-        'name', 'defender', 'getValidAttacks', 'finishAction', 'confirmModalArguments'
+        'name', 'defender', 'getValidAttacks', 'finishAction', 'modalArguments'
       ].includes( key ) ) );
       m.oAssert( name && typeof name == 'string' );
       m.oAssert( !defender || defender instanceof m.Being );
       m.oAssert( typeof getValidAttacks == 'function' );
       m.oAssert( !finishAction || typeof finishAction == 'function' );
-      m.oAssert( Array.isArray( confirmModalArguments ) );
-      m.oAssert( confirmModalArguments[ 0 ] && typeof confirmModalArguments[ 0 ] == 'string' );
-      m.oAssert( !confirmModalArguments[ 1 ] || confirmModalArguments[ 1 ].constructor == Object );
+      m.oAssert( Array.isArray( modalArguments ) );
+      m.oAssert( modalArguments[ 0 ] && typeof modalArguments[ 0 ] == 'string' );
+      m.oAssert( !modalArguments[ 1 ] || modalArguments[ 1 ].constructor == Object );
     }
 
     // Identificadores pós-validação
@@ -1147,7 +1147,7 @@ defineProperties: {
     // Para caso usuário seja o a desferir ataque livre
     if( isAttackingPlayer ) {
       // Identificadores
-      let freeAttackText = m.languages.notices.getModalText( ...confirmModalArguments );
+      let freeAttackText = m.languages.notices.getModalText( ...modalArguments );
 
       // Caso o uso de pontos de destino seja requerido devido à condição 'admirável', acrescenta essa informação ao texto sobre o ataque livre
       if( committerAttack.aweRequiredFatePoints )

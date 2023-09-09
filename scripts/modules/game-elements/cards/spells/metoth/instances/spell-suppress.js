@@ -161,7 +161,7 @@ defineProperties: {
             isContestable: false,
             successAction: () => effects.currentExecution.next( true ),
             failureAction: () => effects.currentExecution.next( false ),
-            playerModalArguments: [ `fate-break-${ spell.name }`, { spell: targetSpell } ]
+            modalArguments: [ `fate-break-${ spell.name }`, { spell: targetSpell } ]
           } );
 
           // Aguarda resolução da parada de destino

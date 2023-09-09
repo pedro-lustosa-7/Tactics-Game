@@ -267,6 +267,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar ativo.';
       case 'target-must-be-suspended':
         return 'O alvo deve estar suspenso.';
+      case 'target-must-be-active-or-suspended':
+        return 'O alvo deve estar ativo ou suspenso.';
       case 'target-must-be-in-use':
         return 'O alvo deve estar em uso.';
       case 'target-must-be-in-disuse':
@@ -652,6 +654,15 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `O ${ player } está escolhendo uma defesa para o ataque de ${ committer }.`;
       }
+      case 'canceling-action': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
+            committer = config.action.committer.content.designation.full;
+
+        // Retorno do texto
+        return `O ${ player } cancelou a ação "${ actionName }" de ${ committer }.`;
+      }
       case 'choosing-free-attack': {
         // Identificadores
         let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
@@ -676,14 +687,26 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `O ${ player } está escolhendo uma manobra para o ataque livre de ${ committer }.`;
       }
-      case 'canceling-action': {
+      case 'choosing-fate-break-target': {
         // Identificadores
-        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
-            actionName = m.languages.keywords.getAction( config.action.name ).toLowerCase(),
-            committer = config.action.committer.content.designation.full;
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
+
+        // Retorna texto para a modal
+        return `O ${ player } está escolhendo um alvo para o efeito da parada de destino.`;
+      }
+      case 'chose-fate-break-target': {
+        // Identificadores
+        let targetName = config.target instanceof m.Being ? config.target.content.designation.full : config.target.content.designation.title;
+
+        // Retorna texto para a modal
+        return `${ targetName } foi escolhido como alvo para o efeito da parada de destino.`;
+      }
+      case 'canceling-fate-break-target': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
 
         // Retorno do texto
-        return `O ${ player } cancelou a ação "${ actionName }" de ${ committer }.`;
+        return `O ${ player } cancelou o efeito da parada de destino.`;
       }
       case 'fate-break-choice': {
         // Identificadores
@@ -1537,14 +1560,15 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { fateBreakName, fateBreakResult, decidingPlayer, isContestable, requiredPoints } = config,
             playerName = m.languages.keywords.getParity( decidingPlayer.parity ).toLowerCase(),
-            headingSnippet = `O ${ playerName } resolveu uma parada de destino ${ isContestable ? 'contestável' : 'incontestável' }`,
-            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ).replace( /^parada de destino ?/, '' ),
+            headingSnippet = `O ${ playerName } resolveu uma parada de destino`,
+            contestableSnippet = isContestable ? ' contestável' : isContestable === false ? ' incontestável' : '',
+            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).replace( /\.$/, '' ).replace( /^Parada de destino ?/i, '' ),
             useSnippet = fateBreakResult.player ? 'usou ' : 'não usou ',
             fatePointsSnippet = `${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
             contestationSnippet = fateBreakResult.opponent ? ', e foi contestado' : '';
 
         // Retorno do texto
-        return `${ headingSnippet } ${ fateBreakSnippet }. Ele ${ useSnippet }${ fatePointsSnippet }${ contestationSnippet }.`;
+        return `${ headingSnippet }${ contestableSnippet } ${ fateBreakSnippet }. Ele ${ useSnippet }${ fatePointsSnippet }${ contestationSnippet }.`;
       }
       case 'condition-gained': {
         // Identificadores
@@ -1693,7 +1717,7 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { requiredPoints, embeddedPoints, isContestable } = config,
             headingSnippet = `Desejas gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
-            contestableSnippet = ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
+            contestableSnippet = isContestable === null ? '' : ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
             embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
 
         // Retorno do texto
@@ -1704,7 +1728,7 @@ import * as m from '../../../../modules.js';
         let { player, requiredPoints, embeddedPoints, isContestable } = config,
             playerParity = m.languages.keywords.getParity( player.parity ).toLowerCase(),
             headingSnippet = `O ${ playerParity } está avaliando gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino`,
-            contestableSnippet = ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
+            contestableSnippet = isContestable === null ? '' : ` ${ isContestable ? 'contestáve' : 'incontestáve' }${ requiredPoints == 1 ? 'l' : 'is' }`,
             embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embutido${ embeddedPoints == 1 ? '' : 's' })`;
 
         // Retorno do texto
@@ -1756,6 +1780,14 @@ import * as m from '../../../../modules.js';
         return `o ataque de "${ config.spell.content.designation.title }" tenha 8 pontos de dano, e mire apenas ${ config.spell.target.content.designation.full }, em vez de todos os entes físicos em ${ config.spell.target.slot.name }`;
       case 'fate-break-spell-fissure':
         return `${ config.spell.target.content.designation.full } seja afastado via "${ config.spell.content.designation.title }"`;
+      case 'fate-break-spell-the-beast': {
+        // Identificadores
+        let { spell } = config,
+            { fateBreakTarget } = spell.content.effects;
+
+        // Retorno do texto
+        return `${ fateBreakTarget?.content.designation.full ?? 'um ente biótico' } seja afastado via "${ spell.content.designation.title }"`;
+      }
       case 'fate-break-condition-diseased':
         return `${ config.being.content.designation.full } seja afastado pela condição "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }"`;
     }

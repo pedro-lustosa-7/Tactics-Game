@@ -2001,8 +2001,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'There is a beast lurking in the dark. Nobody ever wants to meet it, but optimism is useless: the beast is always hungry.',
                 effects:
-                  'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 contestable fate point to negate this act.\n\n' +
-                  'This spell\'s mana cost decreases by 2 per being of the opponent that is currently suspended, until it equals 2.'
+                  'Once per post-combat, you can spend 1 fate point to withdraw 1 active or suspended biotic creature, chosen by you. ' +
+                  'This fate point is incontestable if the target is a beast, and contestable if they are a humanoid.\n\n' +
+                  'This spell\'s mana cost decreases by 2 per humanoid of the opponent that is removed in the battle phase, until it equals 2.'
               };
             case 'the-gate':
               return {

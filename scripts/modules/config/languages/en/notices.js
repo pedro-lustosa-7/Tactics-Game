@@ -264,9 +264,11 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-from-committer-deck':
         return 'The target must be a card from the committer\'s deck.';
       case 'target-must-be-active':
-        return 'The target must be an active card.';
+        return 'The target must be active.';
       case 'target-must-be-suspended':
-        return 'The target must be a suspended card.';
+        return 'The target must be suspended.';
+      case 'target-must-be-active-or-suspended':
+        return 'The target must be active or suspended.';
       case 'target-must-be-in-use':
         return 'The target must be in use.';
       case 'target-must-be-in-disuse':
@@ -684,6 +686,27 @@ import * as m from '../../../../modules.js';
 
         // Retorna texto para a modal
         return `${ player } is choosing a maneuver for the free attack of ${ committer }.`;
+      }
+      case 'choosing-fate-break-target': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity );
+
+        // Retorna texto para a modal
+        return `${ player } is choosing a target for the effect of the fate break.`;
+      }
+      case 'chose-fate-break-target': {
+        // Identificadores
+        let targetName = config.target instanceof m.Being ? config.target.content.designation.full : config.target.content.designation.title;
+
+        // Retorna texto para a modal
+        return `${ targetName } was chosen as the target for the effect of the fate break.`;
+      }
+      case 'canceling-fate-break-target': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity );
+
+        // Retorno do texto
+        return `${ player } canceled the effect of the fate break.`;
       }
       case 'fate-break-choice': {
         // Identificadores
@@ -1537,14 +1560,15 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { fateBreakName, fateBreakResult, decidingPlayer, isContestable, requiredPoints } = config,
             playerName = m.languages.keywords.getParity( decidingPlayer.parity ),
-            headingSnippet = `${ playerName } resolved ${ isContestable ? 'a contestable' : 'an incontestable' }`,
-            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).toLowerCase().replace( /\.$/, '' ),
+            headingSnippet = `${ playerName } resolved`,
+            contestableSnippet = isContestable ? 'a contestable' : isContestable === false ? 'an incontestable' : 'a',
+            fateBreakSnippet = m.languages.snippets.getFateBreak( fateBreakName ).replace( /\.$/, '' ).replace( /^F/, 'f' ),
             useSnippet = fateBreakResult.player ? 'used ' : 'did not use ',
             fatePointsSnippet = `${ requiredPoints } fate point${ requiredPoints == 1 ? '' : 's' }`,
             contestationSnippet = fateBreakResult.opponent ? ', and was contested' : '';
 
         // Retorno do texto
-        return `${ headingSnippet } ${ fateBreakSnippet }. That player ${ useSnippet }${ fatePointsSnippet }${ contestationSnippet }.`;
+        return `${ headingSnippet } ${ contestableSnippet } ${ fateBreakSnippet }. That player ${ useSnippet }${ fatePointsSnippet }${ contestationSnippet }.`;
       }
       case 'condition-gained': {
         // Identificadores
@@ -1691,7 +1715,8 @@ import * as m from '../../../../modules.js';
       case 'fate-break-heading-player': {
         // Identificadores
         let { requiredPoints, embeddedPoints, isContestable } = config,
-            headingSnippet = `Do you want to spend ${ requiredPoints } ${ isContestable ? 'contestable' : 'incontestable' } fate point${ requiredPoints == 1 ? '' : 's' }`,
+            contestableSnippet = isContestable ? ' contestable' : isContestable === false ? ' incontestable' : '',
+            headingSnippet = `Do you want to spend ${ requiredPoints }${ contestableSnippet } fate point${ requiredPoints == 1 ? '' : 's' }`,
             embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded)`;
 
         // Retorno do texto
@@ -1701,7 +1726,8 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { player, requiredPoints, embeddedPoints, isContestable } = config,
             playerParity = m.languages.keywords.getParity( player.parity ),
-            headingSnippet = `${ playerParity } is considering spending ${ requiredPoints } ${ isContestable ? 'contestable' : 'incontestable' } fate point${ requiredPoints == 1 ? '' : 's' }`,
+            contestableSnippet = isContestable ? ' contestable' : isContestable === false ? ' incontestable' : '',
+            headingSnippet = `${ playerParity } is considering spending ${ requiredPoints }${ contestableSnippet } fate point${ requiredPoints == 1 ? '' : 's' }`,
             embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded)`;
 
         // Retorno do texto
@@ -1753,6 +1779,14 @@ import * as m from '../../../../modules.js';
         return `have the attack from "${ config.spell.content.designation.title }" deal 8 damage points, and target only ${ config.spell.target.content.designation.full } instead of all physical beings in ${ config.spell.target.slot.name }`;
       case 'fate-break-spell-fissure':
         return `have ${ config.spell.target.content.designation.full } withdrawn via "${ config.spell.content.designation.title }"`;
+      case 'fate-break-spell-the-beast': {
+        // Identificadores
+        let { spell } = config,
+            { fateBreakTarget } = spell.content.effects;
+
+        // Retorno do texto
+        return `have ${ fateBreakTarget?.content.designation.full ?? 'a biotic creature' } withdrawn via "${ config.spell.content.designation.title }"`;
+      }
       case 'fate-break-condition-diseased':
         return `have ${ config.being.content.designation.full } withdrawn by the "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition`;
     }

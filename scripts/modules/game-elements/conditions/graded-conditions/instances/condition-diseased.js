@@ -187,7 +187,7 @@ defineProperties: {
           isContestable: Boolean( remainingStamina ),
           successAction: () => condition.currentExecution.next( true ),
           failureAction: () => condition.currentExecution.next( false ),
-          playerModalArguments: [ `fate-break-${ condition.name }`, { being: being } ]
+          modalArguments: [ `fate-break-${ condition.name }`, { being: being } ]
         } );
 
         // Aguarda resolução da parada de destino
