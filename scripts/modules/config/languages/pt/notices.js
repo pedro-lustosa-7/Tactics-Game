@@ -724,6 +724,36 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `O ${ player } escolheu ${ decision } a parada de destino.`;
       }
+      case 'choosing-deny-fate-break-contestation': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
+
+        // Retorno do texto
+        return `O ${ player } está avaliando negar a contestação da parada de destino, via "O Festim".`;
+      }
+      case 'deny-fate-break-contestation-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            decision = config.isToDeny ? 'negar' : 'não negar';
+
+        // Retorno do texto
+        return `O ${ player } escolheu ${ decision } a contestação da parada de destino.`;
+      }
+      case 'choosing-contest-fate-break-denying': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
+
+        // Retorno do texto
+        return `O ${ player } está avaliando contestar a negação de sua contestação, via "O Festim".`;
+      }
+      case 'contest-fate-break-denying-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase(),
+            decision = config.isToContest ? 'contestar' : 'não contestar';
+
+        // Retorno do texto
+        return `O ${ player } escolheu ${ decision } a negação de sua contestação.`;
+      }
       case 'awaiting-player-choice': {
         // Identificadores
         let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
@@ -1753,6 +1783,24 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ headingSnippet }${ embeddedSnippet }.`;
+      }
+      case 'the-feast-contestation-player': {
+        // Identificadores
+        let { requiredPoints, embeddedPoints } = config,
+            headingSnippet = `Desejas gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino para negar a contestação do oponente, via "O Festim"?`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } ${ embeddedPoints == 1 ? 'ponto embutido disponível' : 'pontos embutidos disponíveis' })`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ embeddedSnippet }`;
+      }
+      case 'the-feast-contestation-opponent': {
+        // Identificadores
+        let { requiredPoints, embeddedPoints } = config,
+            headingSnippet = `Desejas gastar ${ requiredPoints } ponto${ requiredPoints == 1 ? '' : 's' } de destino para contestar a negação do oponente, via "O Festim"?`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } ${ embeddedPoints == 1 ? 'ponto embutido disponível' : 'pontos embutidos disponíveis' })`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ embeddedSnippet }`;
       }
       case 'fate-break-prevent-actions':
         return `${ config.committer.content.designation.full } não tenha suas ações em andamento impedidas`;

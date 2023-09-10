@@ -1990,9 +1990,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A fortuna sorri para nós, e nos abarrota de fartura. Aproveitemos todo meu vinho, pois hoje ele não há de acabar.',
                 effects:
-                  'Em paradas de destino, podes gastar 1 ponto de destino extra para negar uma contestação, em resposta a ela.\n\n' +
+                  'Em paradas de destino contestadas pelo oponente, podes gastar 1 ponto de destino adicional para negar essa contestação. ' +
                   'Porém, se o oponente tiver uma magia de mesmo título em uso, ele pode, então, recontestar a parada, via outro ponto de destino.\n\n' +
-                  'O custo de mana desta magia diminui em 2 por parada de destino contestável resolvida em teu favor, até ser igual a 2.'
+                  'O custo de mana desta magia diminui em 2 por parada de destino contestável tua resolvida em teu favor, até ser igual a 2.'
               };
             case 'the-beast':
               return {

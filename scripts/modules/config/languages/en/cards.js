@@ -1991,9 +1991,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fortune smiles upon us, and fills us with plenty. Let us enjoy all my wine, because today it will not end.',
                 effects:
-                  'In fate breaks, you can spend 1 extra fate point to negate a contestation, in response to it.\n\n' +
+                  'In fate breaks contested by the opponent, you can spend 1 additional fate point to negate the contestation. ' +
                   'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, via another fate point.\n\n' +
-                  'This spell\'s mana cost decreases by 2 per contestable fate break resolved in your favor, until it equals 2.'
+                  'This spell\'s mana cost decreases by 2 per contestable fate break of yours resolved in your favor, until it equals 2.'
               };
             case 'the-beast':
               return {

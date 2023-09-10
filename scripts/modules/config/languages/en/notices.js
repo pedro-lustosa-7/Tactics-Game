@@ -724,6 +724,36 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ player } chose ${ decision } the fate break.`;
       }
+      case 'choosing-deny-fate-break-contestation': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity );
+
+        // Retorno do texto
+        return `${ player } is considering denying the fate break's contestation, via "The Feast".`;
+      }
+      case 'deny-fate-break-contestation-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            decision = config.isToDeny ? 'to negate' : 'to not negate';
+
+        // Retorno do texto
+        return `${ player } chose ${ decision } the fate break's contestation.`;
+      }
+      case 'choosing-contest-fate-break-denying': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity );
+
+        // Retorno do texto
+        return `${ player } is considering to contest the denying of their contestation, via "The Feast".`;
+      }
+      case 'contest-fate-break-denying-choice': {
+        // Identificadores
+        let player = m.languages.keywords.getParity( config.playerParity ),
+            decision = config.isToContest ? 'to contest' : 'to not contest';
+
+        // Retorno do texto
+        return `${ player } chose ${ decision } the denying of their contestation.`;
+      }
       case 'awaiting-player-choice': {
         // Identificadores
         let player = m.languages.keywords.getParity( config.playerParity ).toLowerCase();
@@ -1752,6 +1782,24 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ headingSnippet }${ embeddedSnippet }.`;
+      }
+      case 'the-feast-contestation-player': {
+        // Identificadores
+        let { requiredPoints, embeddedPoints } = config,
+            headingSnippet = `Do you want to spend ${ requiredPoints } fate point${ requiredPoints == 1 ? '' : 's' } to negate the opponent's contestation, via "The Feast"?`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded point${ embeddedPoints == 1 ? '' : 's' } available)`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ embeddedSnippet }`;
+      }
+      case 'the-feast-contestation-opponent': {
+        // Identificadores
+        let { requiredPoints, embeddedPoints } = config,
+            headingSnippet = `Do you want to spend ${ requiredPoints } fate point${ requiredPoints == 1 ? '' : 's' } to contest the opponent's denying, via "The Feast"?`,
+            embeddedSnippet = !embeddedPoints ? '' : ` (${ embeddedPoints == Infinity ? '∞' : embeddedPoints } embedded point${ embeddedPoints == 1 ? '' : 's' } available)`;
+
+        // Retorno do texto
+        return `${ headingSnippet }${ embeddedSnippet }`;
       }
       case 'fate-break-prevent-actions':
         return `not have the actions in progress of ${ config.committer.content.designation.full } prevented`;

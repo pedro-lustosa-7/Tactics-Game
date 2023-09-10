@@ -1446,6 +1446,92 @@ defineProperties: {
     // Gasta pontos de destino relativos à contestação
     opponentFatePoints.decrease( opponentBeing?.content.stats.fatePoints.spend( requiredPoints ) ?? requiredPoints );
 
+    // Caso a magia 'O Festim' não seja aplicável para o jogador da parada, encerra função
+    if( !m.SpellTheFeast.checkCounterContestation( player, playerBeing ) ) return finishExecution();
+
+    // Remove da tela modal atual
+    fateBreakComponent.remove();
+
+    // Para caso usuário seja o a decidir parada de destino
+    if( isDecidingPlayer ) {
+      // Gera componente para decisão sobre uso do ponto de destino via 'O Festim'
+      fateBreakComponent = new m.ConfirmationModal( {
+        text: m.languages.notices.getFateBreakText( 'the-feast-contestation-player', {
+          requiredPoints: requiredPoints,
+          embeddedPoints: playerBeing?.content.stats.fatePoints.current ?? 0,
+        } ),
+        acceptAction: () => progressExecution( false ),
+        declineAction: () => progressExecution( true )
+      } ).insert();
+    }
+
+    // Do contrário
+    else {
+      // Gera componente avisando sobre decisão do jogador da parada de destino
+      fateBreakComponent = new m.StaticBar( {
+        text: m.languages.notices.getChoiceText( 'choosing-deny-fate-break-contestation', { playerParity: player.parity } )
+      } ).insert();
+    }
+
+    // Captura decisão sobre negação da contestação
+    isToUseFatePoint.opponent = yield;
+
+    // Caso usuário não seja o jogador responsável pela decisão, informa decisão a usuário
+    if( !isDecidingPlayer )
+      m.noticeBar.show(
+        m.languages.notices.getChoiceText( 'deny-fate-break-contestation-choice', { playerParity: player.parity, isToDeny: !isToUseFatePoint.opponent } ),
+        isOpponent && isToUseFatePoint.opponent ? 'green' : 'red'
+      );
+
+    // Caso jogador tenha optado por não negar a contestação, encerra função
+    if( isToUseFatePoint.opponent ) return finishExecution();
+
+    // Gasta pontos de destino relativos à negação da contestação
+    playerFatePoints.decrease( playerBeing?.content.stats.fatePoints.spend( requiredPoints ) ?? requiredPoints );
+
+    // Caso a magia 'O Festim' não seja aplicável para o oponente, encerra função
+    if( !m.SpellTheFeast.checkCounterContestation( opponent, opponentBeing ) ) return finishExecution();
+
+    // Remove da tela modal atual
+    fateBreakComponent.remove();
+
+    // Para caso usuário seja o oponente
+    if( isOpponent ) {
+      // Gera componente para decisão sobre contestação da negação da parada de destino
+      fateBreakComponent = new m.ConfirmationModal( {
+        text: m.languages.notices.getFateBreakText( 'the-feast-contestation-opponent', {
+          requiredPoints: requiredPoints,
+          embeddedPoints: opponentBeing?.content.stats.fatePoints.current ?? 0,
+        } ),
+        acceptAction: () => progressExecution( true ),
+        declineAction: () => progressExecution( false )
+      } ).insert();
+    }
+
+    // Do contrário
+    else {
+      // Gera componente avisando sobre decisão do oponente
+      fateBreakComponent = new m.StaticBar( {
+        text: m.languages.notices.getChoiceText( 'choosing-contest-fate-break-denying', { playerParity: opponent.parity } )
+      } ).insert();
+    }
+
+    // Captura decisão sobre contestação da negação
+    isToUseFatePoint.opponent = yield;
+
+    // Caso usuário não seja o oponente, informa-o sobre sua decisão
+    if( !isOpponent )
+      m.noticeBar.show(
+        m.languages.notices.getChoiceText( 'contest-fate-break-denying-choice', { playerParity: opponent.parity, isToContest: isToUseFatePoint.opponent } ),
+        isDecidingPlayer && !isToUseFatePoint.opponent ? 'green' : 'red'
+      );
+
+    // Caso oponente tenha optado por não contestar a negação da contestação, encerra função
+    if( !isToUseFatePoint.opponent ) return finishExecution();
+
+    // Gasta pontos de destino relativos à contestação da negação
+    opponentFatePoints.decrease( opponentBeing?.content.stats.fatePoints.spend( requiredPoints ) ?? requiredPoints );
+
     // Encerra função com o contestamento da parada de destino
     return finishExecution();
 
@@ -1485,7 +1571,9 @@ defineProperties: {
       wasSuccess ? successAction?.() : failureAction?.();
 
       // Sinaliza fim da parada de destino
-      m.events.breakEnd.fate.emit( GameMatch.current, { player: player, opponent: opponent, isContestable: isContestable, wasSuccess: wasSuccess } );
+      m.events.breakEnd.fate.emit( GameMatch.current, {
+        player: player, opponent: opponent, isContestable: isContestable, wasSkipped: isToSkipLog, wasSuccess: wasSuccess
+      } );
     }
   }
 }
