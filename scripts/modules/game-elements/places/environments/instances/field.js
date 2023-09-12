@@ -248,23 +248,38 @@ defineProperties: {
       return card;
     }
 
-    /// Remove cartas no ambiente
-    field.clear = function ( ...parities ) {
-      // Identificadores
-      var parities = parities.length ? parities : [ 'odd', 'even' ],
-          removedCards = [];
+    /// Remove componentes no ambiente
+    field.clear = function ( config = {} ) {
+      // Identificadores pré-validação
+      var { skipOdd = false, skipEven = false, skipFieldGrid = false, skipEngagementZones = false, skipMana = false } = config;
 
       // Validação
-      if( m.app.isInDevelopment ) parities.every( parity => [ 'odd', 'even' ].includes( parity ) );
+      if( m.app.isInDevelopment )
+        m.oAssert( Object.keys( config ).every( key => [ 'skipOdd', 'skipEven', 'skipFieldGrid', 'skipEngagementZones', 'skipMana' ].includes( key ) ) );
 
-      // Itera por paridades passadas
-      for( let parity of parities ) {
-        // Identificadores
-        let targetCards = this.grids[ parity ].cards.concat( this.divider.slots.flatMap( slot => slot.cards[ parity ] ) );
+      // Identificadores pós-validação
+      var targetParities = [],
+          removedCards = [];
 
-        // Remove cartas da paridade alvo, e as adiciona ao arranjo de cartas removidas
-        for( let card of targetCards ) removedCards.push( card.inactivate( 'suspended' ) );
+      // Se aplicável, adiciona o ímpar ao arranjo de paridades a serem alvo da remoção
+      if( !skipOdd ) targetParities.push( 'odd' );
+
+      // Se aplicável, adiciona o par ao arranjo de paridades a serem alvo da remoção
+      if( !skipEven ) targetParities.push( 'even' );
+
+      // Itera por paridades a serem alvo da remoção
+      for( let parity of targetParities ) {
+        // Se aplicável, remove cartas da paridade alvo na grade do campo
+        if( !skipFieldGrid )
+          this.grids[ parity ].cards.slice().forEach( card => removedCards.push( card.inactivate( 'suspended' ) ) );
+
+        // Se aplicável, remove cartas da paridade alvo nas zonas de engajamento
+        if( !skipEngagementZones )
+          this.divider.slots.flatMap( slot => slot.cards[ parity ] ).forEach( card => removedCards.push( card.inactivate( 'suspended' ) ) );
       }
+
+      // Se aplicável, remove o mana de casas
+      if( !skipMana ) this.getSlots().forEach( slot => slot.detach( slot.attachments.mana, 'mana' ) );
 
       // Retorna cartas removidas
       return removedCards;

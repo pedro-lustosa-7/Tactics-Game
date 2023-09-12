@@ -119,9 +119,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
-
-        // Para vinculados embutidos
-        if( this.isEmbedded ) m.oAssert( this.attacher.activity != 'active' || this.content.typeset.usage == 'dynamic' );
+        m.oAssert( !this.isEmbedded || this.attacher.activity != 'active' || this.content.typeset.usage == 'dynamic' );
       }
 
       // Encerra função caso equipamento já esteja com atividade alvo

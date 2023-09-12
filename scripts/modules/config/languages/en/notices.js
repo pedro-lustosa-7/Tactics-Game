@@ -552,6 +552,10 @@ import * as m from '../../../../modules.js';
       }
       case 'not-enough-mana-for-given-target':
         return `The committer does not have enough mana to choose this target, which requires ${ config.manaPoints } points.`;
+      case 'spell-already-used-in-battle':
+        return 'This spell has already exceeded its usage limit in the current battle.';
+      case 'turn-not-allowed-for-spell-truce':
+        return 'This spell can only be channeled on battle turns 3 or 4.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

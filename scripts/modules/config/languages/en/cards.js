@@ -2055,11 +2055,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Truce',
                 epigraph:
-                  'In peace we find time to prepare new war operations.',
+                  'In peace we find the opportunity to prepare new war operations.',
                 effects:
-                  'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots; resets the stats and embedded items of suspended cards to the initial state. ' +
-                  'Then, in order starts: one deployment; one allocation; the next battle turn. Once used, this spell is ended.\n\n' +
-                  'This spell\'s mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
+                  'In the post-combat after use, ends the turn and: suspends troops; removes tokens, and mana in card slots; resets the stats and items of beings to their initial state. ' +
+                  'Then, in the following order starts: a deployment; an allocation; the next battle turn.\n\n' +
+                  'This spell\'s mana cost decreases by 2 per troop you have more than the opponent, until it equals 2. In addition, this spell can only be used once per battle, on turns 3 or 4; after using one, all cards with its title are ended.'
               };
             case 'the-lure':
               return {

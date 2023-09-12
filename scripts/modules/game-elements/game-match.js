@@ -530,34 +530,27 @@ defineProperties: {
     }
 
     /// Dispõe baralhos em seus róis
-    decks.arrange = function ( parities = [ 'odd', 'even' ] ) {
-      // Itera por paridades
-      for( let parity of parities ) {
-        // Captura baralhos do jogador alvo
-        let playerGameDeck = this[ parity ],
-            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
+    decks.arrange = function () {
+      // Identificadores
+      var cards = this.getAllCards( { skipTokens: true } );
 
-        // Itera por baralhos do jogador alvo
-        for( let deck of playerDecks ) {
-          // Itera por cartas do baralho alvo
-          for( let card of deck.cards ) {
-            // Coloca carta em seu respectivo ambiente
-            match.environments.pools[ parity ].put( card );
+      // Itera por cartas
+      for( let card of cards ) {
+        // Coloca carta em seu respectivo ambiente do rol
+        match.environments.pools[ card.deck.owner.parity ].put( card );
 
-            // Suspende cartas no baralho principal
-            if( deck instanceof m.MainDeck ) card.inactivate( 'suspended' );
-          }
-        }
+        // Suspende cartas no baralho principal
+        if( card.deck instanceof m.MainDeck ) card.inactivate( 'suspended' );
       }
     }
 
     /// Remove dos ambientes da partida todas as cartas de baralhos
-    decks.clear = function ( parities = [ 'odd', 'even' ] ) {
+    decks.clear = function () {
       // Remoção das cartas do campo
-      match.environments.field.clear( ...parities );
+      match.environments.field.clear();
 
       // Remoção das cartas dos róis
-      for( let parity of parities ) match.environments.pools[ parity ].clear();
+      for( let parity of [ 'odd', 'even' ] ) match.environments.pools[ parity ].clear();
     }
 
     // Atribuição de propriedades de 'environments'

@@ -2054,11 +2054,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'A Trégua',
                 epigraph:
-                  'Na paz encontramos tempo para preparar novas operações de guerra.',
+                  'Na paz encontramos oportunidade para preparar novas operações de guerra.',
                 effects:
-                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e o mana em casas; volta ao estado inicial as estatísticas e equipamentos embutidos de cartas suspensas. ' +
-                  'Então, em ordem inicia: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
-                  'O custo de mana desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
+                  'No pós-combate após o uso, conclui o turno e: suspende tropas; remove fichas, e o mana em casas; retorna ao estado inicial as estatísticas e equipamentos de entes. ' +
+                  'Então, nesta ordem inicia: uma mobilização; uma alocação; o próximo turno da batalha.\n\n' +
+                  'O custo de mana desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2. Em adição, esta magia pode ser usada apenas 1 vez por batalha, nos turnos 3 ou 4; após o uso de uma, todas as cartas com seu título são findadas.'
               };
             case 'the-lure':
               return {

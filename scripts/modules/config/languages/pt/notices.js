@@ -552,6 +552,10 @@ import * as m from '../../../../modules.js';
       }
       case 'not-enough-mana-for-given-target':
         return `O acionante não tem mana suficiente para a escolha desse alvo, que requer ${ config.manaPoints } pontos.`;
+      case 'spell-already-used-in-battle':
+        return 'Esta magia já excedeu seu limite de uso na batalha atual.';
+      case 'turn-not-allowed-for-spell-truce':
+        return 'Esta magia apenas pode ser canalizada nos turnos da batalha 3 ou 4.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,

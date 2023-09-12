@@ -147,6 +147,9 @@ export const Humanoid = function ( config = {} ) {
 
   /// Reduz custos de mana de magias 'A Fera' após remoção do humanoide
   m.events.cardActivityEnd.removed.add( this, m.SpellTheBeast.reduceManaCost, { context: m.SpellTheBeast } );
+
+  /// Atualiza custos de mana de magias 'A Trégua' segundo entrada e saída do humanoide no campo
+  m.events.fieldSlotCardChangeEnd.any.add( this, m.SpellTheTruce.updateManaCost, { context: m.SpellTheTruce } );
 }
 
 /// Propriedades do construtor

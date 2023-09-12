@@ -200,6 +200,9 @@ defineProperties: {
 
       // Redefine indicador de que vitória de pontos de destino deve ser verificada
       m.SpellTheEnd.isFateVictory = false;
+
+      // Redefine indicador de se magia 'A Trégua' já foi usada na batalha atual
+      m.SpellTheTruce.wasUsed = false;
     }
   }
 }

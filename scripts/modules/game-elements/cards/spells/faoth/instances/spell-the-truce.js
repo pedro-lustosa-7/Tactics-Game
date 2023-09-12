@@ -14,6 +14,9 @@ export const SpellTheTruce = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Indica se magia já foi usada na batalha atual
+  SpellTheTruce.wasUsed = false;
+
   // Iniciação de propriedades
   SpellTheTruce.init = function ( spell ) {
     // Chama 'init' ascendente
@@ -68,6 +71,185 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 12;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Execução atual do efeito da magia
+    effects.currentExecution = null;
+
+    /// Atualiza custos de mana desta magia
+    effects.updateManaCost = function () {
+      // Identificadores
+      var troopsDifference = getTroopsDifference(),
+          spellStats = spell.content.stats,
+          minValue = 2,
+          manaToReduce = Math.max( troopsDifference, 0 ) * 2,
+          newManaCost = Math.max( spellStats.base.manaCost.toChannel.max - manaToReduce, minValue ),
+          changeNumber = newManaCost - spellStats.current.manaCost.toChannel.max;
+
+      // Não executa função caso não haja custo de mana a ser ajustado
+      if( !changeNumber ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+
+      // Reduz custos de mana da magia
+      for( let key of [ 'min', 'max' ] ) spellStats.current.manaCost.toChannel[ key ] += changeNumber;
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
+
+      // Funções
+
+      /// Retorna diferença entre quantidade de tropas ativas dos jogadores
+      function getTroopsDifference() {
+        // Identificadores
+        var spellOwner = spell.getRelationships().owner,
+            spellOpponent = m.GameMatch.current.players[ spellOwner.parity == 'odd' ? 'even' : 'odd' ],
+            troopsCount = {
+              owner: spellOwner.gameDeck.cards.active.filter( card => card instanceof m.Humanoid ).length,
+              opponent: spellOpponent.gameDeck.cards.active.filter( card => card instanceof m.Humanoid ).length
+            };
+
+        // Retorna diferença entre tropas do dono da magia e do oponente
+        return troopsCount.owner - troopsCount.opponent;
+      }
+    }
+
+    /// Valida o dono da magia
+    effects.validateOwner = function ( owner, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !spell.owner || spell.owner == owner );
+        m.oAssert( action instanceof m.ActionChannel );
+      }
+
+      // Identificadores
+      var matchFlow = m.GameMatch.current.flow;
+
+      // Invalida dono caso magia já tenha sido usada na batalha
+      if( SpellTheTruce.wasUsed )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-already-used-in-battle' ) );
+
+      // Invalida dono caso turno da batalha atual não seja o 3 ou o 4
+      if( !( matchFlow.turn instanceof m.BattleTurn ) || ![ 3, 4 ].includes( matchFlow.turn.counter ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'turn-not-allowed-for-spell-truce' ) );
+
+      // Indica que dono é válido
+      return true;
+    }
+
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Identificadores pós-validação
+      var postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
+
+      // Indica que magia já foi usada na batalha atual
+      SpellTheTruce.wasUsed = true;
+
+      // Adiciona evento para preparar efeito a ocorrer no pós-combate
+      m.events.flowChangeEnd.begin.add( postCombat, postCombat.scheduleEffect, { context: spell } );
+
+      // Programa findamento de magias 'A Trégua' que estejam nos baralhos principais
+      return setTimeout( endSpells );
+
+      // Funções
+
+      /// Finda magias 'A Trégua' que estejam nos baralhos principais
+      function endSpells() {
+        // Identificadores
+        var playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
+
+        // Itera por magias dos jogadores
+        for( let playerSpell of playerSpells ) {
+          // Filtra magias que não sejam 'A Trégua'
+          if( !( playerSpell instanceof SpellTheTruce ) ) continue;
+
+          // Finda magia
+          playerSpell.inactivate( 'ended' );
+        }
+      }
+    }
+
+    /// Aplica efeito da magia a ser resolvido no pós-combate
+    effects.applyPostCombatEffect = function () {
+      // Captura e inicia execução da magia
+      ( this.currentExecution = executeEffect() ).next();
+
+      // Função para início da execução da magia
+      function * executeEffect() {
+        // Identificadores
+        var { decks: matchDecks, environments: matchEnvironments } = m.GameMatch.current,
+            { field } = matchEnvironments;
+
+        // Suspende cartas no campo, no processo removendo as que forem fichas e limpando o mana de casas
+        field.clear();
+
+        // Captura entes suspensos
+        let suspendedBeings = [ 'odd', 'even' ].flatMap( parity => matchDecks[ parity ].cards.beings.filter( being => being.activity == 'suspended' ) );
+
+        // Itera por entes suspensos
+        for( let being of suspendedBeings ) {
+          // Restaura vida ou energia do ente alvo para o valor original
+          being.content.stats.attributes.reset( being instanceof m.AstralBeing ? 'energy' : 'health' );
+
+          // Caso ente tenha estatísticas de canalização, restaura o mana de suas sendas para o valor original
+          being.content.stats.combativeness.channeling?.mana.reset();
+
+          // Quando aplicável, restaura equipamentos embutidos removidos do ente
+          being.resetEmbeddedItems?.();
+        }
+
+        // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
+      }
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 40;
+  }
+
+  // Atualiza custos de mana de magias 'A Trégua'
+  SpellTheTruce.updateManaCost = function ( eventData = {} ) {
+    // Identificadores
+    var { eventCategory, eventType, eventTarget: humanoid } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'field-slot-card-change' );
+      m.oAssert( humanoid instanceof m.Humanoid );
+    }
+
+    // Programa atualização do mana para ocorrer após o fim de todos os eventos acionados pela mudança de posicionamento do humanoide alvo
+    setTimeout( function () {
+      // Não executa função caso não haja uma partida em andamento
+      if( !m.GameMatch.current ) return;
+
+      // Identificadores
+      var playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
+
+      // Itera por magias dos jogadores
+      for( let spell of playerSpells ) {
+        // Filtra magias que não sejam 'A Trégua'
+        if( !( spell instanceof SpellTheTruce ) ) continue;
+
+        // Atualiza custo de mana da magia alvo
+        spell.content.effects.updateManaCost();
+      }
+    } );
   }
 
   // Ordem inicial das variações desta carta na grade
