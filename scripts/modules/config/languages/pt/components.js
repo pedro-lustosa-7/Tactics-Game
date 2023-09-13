@@ -656,6 +656,9 @@ import * as m from '../../../../modules.js';
           var stageText = m.languages.keywords.getFlow( stageName.replace( /(^|-)\d+?(-|$)/g, '' ) ),
               preposition = [ 'Turno', 'Período', 'Bloco', 'Segmento' ].some( flowUnit => stageText.startsWith( flowUnit ) ) ? 'do' : 'da';
 
+          // Caso estágio seja uma etapa e seu número seja menor que 2, ajusta-o para que seja omitido
+          if( stageName.includes( '-step-' ) && stageNumber < 2 ) stageNumber = 0;
+
           // Retorna texto do cabeçalho do registro de eventos
           return `Eventos ${ preposition } ${ stageText }${ stageNumber ? ' ' + stageNumber : '' }`;
         },

@@ -25,6 +25,15 @@ export const BreakPeriod = function ( config = {} ) {
   // Superconstrutor
   m.FlowPeriod.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.FlowBlock( { name: 'being-block', parent: this, segments: 10 } ),
+    new m.FlowBlock( { name: 'item-block', parent: this, segments: 10 } ),
+    new m.FlowBlock( { name: 'spell-block', parent: this, segments: 20 } )
+  );
+
   // Eventos
 
   /// Para o pré-combate
@@ -64,13 +73,6 @@ defineProperties: {
     /// Nome
     period.name = 'break-period';
 
-    /// Estágios descendentes
-    period.children.push(
-      new m.FlowBlock( { name: 'being-block', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'item-block', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'spell-block', parent: period, segments: 20 } )
-    );
-
     /// Retorna paridades do período
     period.getParities = function () {
       // Identificadores
@@ -90,12 +92,12 @@ defineProperties: {
     period.scheduleEffect = function ( eventData = {} ) {
       // Identificadores pré-validação
       var source = this,
-          { eventCategory, eventType, eventTarget: period } = eventData;
+          { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ m.Card, m.GameCondition ].some( constructor => source instanceof constructor ) );
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' && eventTarget == period );
       }
 
       // Identificadores pós-validação

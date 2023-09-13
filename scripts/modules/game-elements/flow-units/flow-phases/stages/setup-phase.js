@@ -13,6 +13,15 @@ export const SetupPhase = function ( config = {} ) {
 
   // Superconstrutor
   m.FlowPhase.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.ArrangementStep( { parent: this } ),
+    new m.DeploymentStep( { parent: this } ),
+    new m.AllocationStep( { parent: this } )
+  );
 }
 
 /// Propriedades do construtor
@@ -32,13 +41,6 @@ defineProperties: {
 
     /// Nome de exibição
     phase.displayName = m.languages.keywords.getFlow( phase.name );
-
-    /// Estágios descendentes
-    phase.children.push(
-      new m.ArrangementStep( { parent: phase } ),
-      new m.DeploymentStep( { parent: phase } ),
-      new m.AllocationStep( { parent: phase } )
-    );
   }
 }
 

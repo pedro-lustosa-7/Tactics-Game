@@ -95,7 +95,7 @@ export const mixinEquipable = function () {
       item.disuse();
 
       // Desvincula equipamento
-      this.detach( item );
+      this.detach( item, item.isEmbedded ? 'embedded' : 'external' );
 
       // Retira pontuação de peso do equipamento da contagem de peso de seu dono
       item.owner.weightCount.current -= m.Item.getWeightScore( item );

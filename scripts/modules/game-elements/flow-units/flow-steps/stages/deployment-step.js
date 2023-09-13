@@ -13,6 +13,13 @@ export const DeploymentStep = function ( config = {} ) {
 
   // Superconstrutor
   m.FlowStep.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.SetupTurn( { parent: this } )
+  );
 }
 
 /// Propriedades do construtor
@@ -32,11 +39,6 @@ defineProperties: {
 
     /// Nome de exibição
     step.displayName = m.languages.keywords.getFlow( step.name );
-
-    /// Estágios descendentes
-    step.children.push(
-      new m.SetupTurn( { parent: step } )
-    );
 
     /// Gera as ações da etapa, por turno do preparo
     step.setActions = function ( targetBeings ) {
@@ -122,16 +124,16 @@ defineProperties: {
 
     /// Verifica condições para o fim da etapa
     step.checkEndConditions = function ( eventData = {} ) {
-      // Identificadores
-      var matchFlow = m.GameMatch.current.flow,
-          finishStep = () => m.events.flowChangeEnd.finish.add( matchFlow.turn, matchFlow.step.progress, { context: matchFlow.step, once: true } ),
-          { eventCategory, eventType, eventTarget } = eventData;
+      // Identificadores pré-validação
+      var { eventCategory, eventPhase, eventType, eventTarget } = eventData;
 
       // Validação
       if( m.app.isInDevelopment )
-        m.oAssert(
-          eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowTurn, m.BreakPeriod ].some( constructor => eventTarget instanceof constructor )
-        );
+        m.oAssert( eventCategory == 'flow-change' && eventPhase == 'start' && eventType == 'finish' && eventTarget instanceof m.SetupTurn );
+
+      // Identificadores pós-validação
+      var matchFlow = m.GameMatch.current.flow,
+          finishStep = () => m.events.flowChangeEnd.finish.add( matchFlow.turn, matchFlow.step.progress, { context: matchFlow.step, once: true } );
 
       // Avança fluxo caso seu turno tenha se encerrado sem que ao menos 1 de suas jogadas tenha sido concluída
       if( matchFlow.moves.every( move => move.development < 1 ) ) return finishStep();

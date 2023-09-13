@@ -14,6 +14,16 @@ export const BattleTurn = function ( config = {} ) {
   // Superconstrutor
   m.FlowTurn.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.BreakPeriod( { name: 'pre-combat', parent: this } ),
+    new m.CombatPeriod( { parent: this } ),
+    new m.BreakPeriod( { name: 'post-combat', parent: this } ),
+    new m.RedeploymentPeriod( { parent: this } )
+  );
+
   // Eventos
 
   /// Para limpeza dos pontos de destino dos jogadores
@@ -37,14 +47,6 @@ defineProperties: {
 
     /// Nome
     turn.name = 'battle-turn';
-
-    /// Estágios descendentes
-    turn.children.push(
-      new m.BreakPeriod( { name: 'pre-combat', parent: turn } ),
-      new m.CombatPeriod( { parent: turn } ),
-      new m.BreakPeriod( { name: 'post-combat', parent: turn } ),
-      new m.RedeploymentPeriod( { parent: turn } )
-    );
 
     // Retorna paridades do turno
     turn.getParities = function () {

@@ -123,15 +123,16 @@ defineProperties: {
     /// Controla visibilidade de molduras, e o conteúdo a ser exibido nelas
     frames.controlVisibility = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType, eventTarget } = eventData;
+      var { eventCategory, eventType, eventTarget: arrangementStep } = eventData;
 
       // Validação
       if( m.app.isInDevelopment )
-        m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && eventTarget instanceof m.ArrangementStep );
+        m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) && arrangementStep instanceof m.ArrangementStep );
 
       // Identificadores
-      var arrangementName = eventTarget.name,
-          deploymentName = arrangementName.replace( 'arrangement', 'deployment' );
+      var deploymentStep = m.GameMatch.current.flow.phase.getChild( 'deployment-step' ),
+          arrangementName = arrangementStep.name + '-' + arrangementStep.counter,
+          deploymentName = deploymentStep.name + '-' + deploymentStep.counter;
 
       // Executa operações em função de se etapa do arranjo foi iniciada ou encerrada
       switch( eventType ) {

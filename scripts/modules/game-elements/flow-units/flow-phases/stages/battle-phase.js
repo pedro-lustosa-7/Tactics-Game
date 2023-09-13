@@ -14,6 +14,13 @@ export const BattlePhase = function ( config = {} ) {
   // Superconstrutor
   m.FlowPhase.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.BattleStep( { parent: this } )
+  );
+
   // Eventos
 
   /// Para geração dos símbolos dos entes nos baralhos principais
@@ -37,11 +44,6 @@ defineProperties: {
 
     /// Nome de exibição
     phase.displayName = m.languages.keywords.getFlow( phase.name );
-
-    /// Estágios descendentes
-    phase.children.push(
-      new m.BattleStep( { parent: phase } )
-    );
   }
 }
 

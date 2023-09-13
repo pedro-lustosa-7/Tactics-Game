@@ -19,6 +19,14 @@ export const SetupTurn = function ( config = {} ) {
   // Superconstrutor
   m.FlowTurn.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.FlowParity( { parent: this, parity: 'odd' } ),
+    new m.FlowParity( { parent: this, parity: 'even' } )
+  );
+
   // Eventos
 
   /// Para geração de ações
@@ -42,12 +50,6 @@ defineProperties: {
 
     /// Nome
     turn.name = 'setup-turn';
-
-    /// Estágios descendentes
-    turn.children.push(
-      new m.FlowParity( { parent: turn, parity: 'odd' } ),
-      new m.FlowParity( { parent: turn, parity: 'even' } )
-    );
 
     /// Gera as jogadas do turno
     turn.setMoves = function ( eventData = {} ) {

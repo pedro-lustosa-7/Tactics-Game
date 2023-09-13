@@ -1738,6 +1738,8 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `O ataque de ${ committerName } via "${ spellName }" não foi desferido, por não ser mais válido.`;
       }
+      case 'spell-the-truce-effect':
+        return `O efeito da magia "${ config.card.content.designation.title }" foi provocado, concluindo prematuramente o pós-combate e seu turno da batalha.`;
       default:
         return m.languages.defaultFallback;
     }

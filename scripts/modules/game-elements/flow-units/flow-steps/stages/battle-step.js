@@ -13,6 +13,13 @@ export const BattleStep = function ( config = {} ) {
 
   // Superconstrutor
   m.FlowStep.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.BattleTurn( { parent: this } )
+  );
 }
 
 /// Propriedades do construtor
@@ -33,22 +40,19 @@ defineProperties: {
     /// Nome de exibição
     step.displayName = m.languages.keywords.getFlow( step.name );
 
-    /// Estágios descendentes
-    step.children.push(
-      new m.BattleTurn( { parent: step } )
-    );
-
     /// Verifica condições para o fim da etapa
     step.checkEndConditions = function ( eventData = {} ) {
-      // Identificadores
-      var { eventCategory, eventType, eventTarget } = eventData,
-          { stats: matchStats, players: matchPlayers, environments: matchEnvironments, flow: matchFlow } = m.GameMatch.current;
+      // Identificadores pré-validação
+      var { eventCategory, eventPhase, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert(
-          eventCategory == 'flow-change' && eventType == 'finish' && [ m.FlowTurn, m.BreakPeriod ].some( constructor => eventTarget instanceof constructor )
-        );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'flow-change' && eventPhase == 'start' && eventType == 'finish' );
+        m.oAssert( [ m.BattleTurn, m.BreakPeriod ].some( constructor => eventTarget instanceof constructor ) );
+      }
+
+      // Identificadores pós-validação
+      var { stats: matchStats, players: matchPlayers, environments: matchEnvironments, flow: matchFlow } = m.GameMatch.current;
 
       // Verifica quantidade de pontos de destino dos jogadores
       checkFatePoints: {

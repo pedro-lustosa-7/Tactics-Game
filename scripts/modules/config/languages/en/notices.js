@@ -1737,6 +1737,8 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `The attack of ${ committerName } via "${ spellName }" was not made, because it was no longer valid.`;
       }
+      case 'spell-the-truce-effect':
+        return `The effect of the spell "The Truce" was triggered, prematurely ending the post-combat and its battle turn.`;
       default:
         return m.languages.defaultFallback;
     }

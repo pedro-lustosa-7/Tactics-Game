@@ -974,19 +974,21 @@ defineProperties: {
       }
     }
 
-    /// Condensa fluxo atual da partida em uma string a representar uma cadeia das unidades de fluxo atuais
+    /// Condensa fluxo atual da partida em um texto a representar uma cadeia das unidades de fluxo atuais
     flow.toChain = function () {
       // Não executa função caso partida lhe relativa não exista mais
       if( GameMatch.current?.flow != this ) return false;
 
-      // Não executa função caso rodada tenha sido concluída
+      // Não executa função caso não haja uma fase ativa
       if( !this.phase ) return false;
 
       // Identificadores
       var flowState = [];
 
       // Adição da rodada, fase, etapa e turno
-      flowState.push( this.round.name + '-' + this.round.counter, this.phase.name, this.step.name, this.turn.name + '-' + this.turn.counter );
+      flowState.push(
+        this.round.name + '-' + this.round.counter, this.phase.name, this.step.name + '-' + this.step.counter, this.turn.name + '-' + this.turn.counter
+      );
 
       // Adição de quase todas as demais unidades de fluxo, quando existentes
       flowState = flowState.concat( [ 'period', 'block', 'segment', 'parity' ].map( name => flow[ name ]?.name ).filter( flowUnit => flowUnit ) );
@@ -1028,7 +1030,7 @@ defineProperties: {
 
     /// Adiciona entrada de registro de evento
     matchLog.addEntry = function ( eventData = {} ) {
-      // Não executa função caso rodada tenha sido concluída
+      // Não executa função caso não haja uma fase ativa
       if( !flow.phase ) return false;
 
       // Identificadores pré-validação
@@ -1178,7 +1180,7 @@ defineProperties: {
 
     /// Remove entrada de registro de evento
     matchLog.removeEntry = function ( logData, flowChain = flow.toChain() ) {
-      // Não executa função caso rodada tenha sido concluída
+      // Não executa função caso não haja uma fase ativa
       if( !flow.phase ) return false;
 
       // Validação

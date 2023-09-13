@@ -156,8 +156,8 @@ defineProperties: {
       // Indica que magia já foi usada na batalha atual
       SpellTheTruce.wasUsed = true;
 
-      // Adiciona evento para preparar efeito a ocorrer no pós-combate
-      m.events.flowChangeEnd.begin.add( postCombat, postCombat.scheduleEffect, { context: spell } );
+      // Prepara efeito a ocorrer no pós-combate
+      postCombat.scheduleEffect.call( spell );
 
       // Programa findamento de magias 'A Trégua' que estejam nos baralhos principais
       return setTimeout( endSpells );
@@ -182,14 +182,34 @@ defineProperties: {
 
     /// Aplica efeito da magia a ser resolvido no pós-combate
     effects.applyPostCombatEffect = function () {
-      // Captura e inicia execução da magia
-      ( this.currentExecution = executeEffect() ).next();
+      // Programa execução do efeito para após execução do efeito de outras operações na paridade atual
+      return setTimeout( () => ( effects.currentExecution = executeEffect() ).next() );
 
-      // Função para início da execução da magia
+      // Funções
+
+      /// Executa efeito da magia
       function * executeEffect() {
+        // Caso haja paradas na tela, aguarda suas conclusões antes de iniciar execução da função
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
+
         // Identificadores
-        var { decks: matchDecks, environments: matchEnvironments } = m.GameMatch.current,
-            { field } = matchEnvironments;
+        var { decks: matchDecks, environments: matchEnvironments, flow: matchFlow } = m.GameMatch.current,
+            { field } = matchEnvironments,
+            setupPhase = matchFlow.round.getChild( 'setup-phase' );
+
+        // Registra uso de magia 'A Trégua'
+        effects.addLogEntry();
+
+        // Finaliza fase da batalha
+        matchFlow.phase.finish();
+
+        // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
+        while( m.GameMatch.getActiveBreaks().length )
+          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
+
+        // Caso rodada não esteja mais ativa, não continua função
+        if( !matchFlow.round.isActive ) return effects.currentExecution = null;
 
         // Suspende cartas no campo, no processo removendo as que forem fichas e limpando o mana de casas
         field.clear();
@@ -212,7 +232,40 @@ defineProperties: {
         // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
         while( m.GameMatch.getActiveBreaks().length )
           yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => effects.currentExecution.next() ), { once: true } );
+
+        // Limpa programação para avanço do fluxo, caso exista
+        matchFlow.advanceTimeout &&= clearTimeout( matchFlow.advanceTimeout ) ?? null;
+
+        // Reinicia fase do preparo, tomando como estágio inicial a etapa da mobilização
+        setupPhase.begin( 1 );
+
+        // Indica que fase atualmente ativa da rodada é a fase do preparo
+        matchFlow.round.children.active = setupPhase;
+
+        // Nulifica execução atual do efeito da magia
+        effects.currentExecution = null;
       }
+    }
+
+    /// Adiciona registro sobre ativação do efeito da magia
+    effects.addLogEntry = function () {
+      // Identificadores
+      var match = m.GameMatch.current,
+          flowChain = match.flow.toChain(),
+          logData = {
+            name: spell.name,
+            type: 'card-effect',
+            description: m.languages.notices.getOutcome( `${ spell.name }-effect`, { card: spell } )
+          };
+
+      // Indica início do registro do evento
+      m.events.logChangeStart.insert.emit( match, { event: spell, data: logData, flowChain: flowChain } );
+
+      // Atualiza arranjo de eventos do estágio em que se estiver
+      match.log.body[ flowChain ].events.push( logData );
+
+      // Indica fim do registro do evento
+      m.events.logChangeEnd.insert.emit( match, { event: spell, data: logData, flowChain: flowChain } );
     }
 
     // Atribuição de propriedades de 'coins'

@@ -14,6 +14,15 @@ export const CombatPeriod = function ( config = {} ) {
   // Superconstrutor
   m.FlowPeriod.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.FlowBlock( { name: 'block-3', parent: this, segments: 10 } ),
+    new m.FlowBlock( { name: 'block-2', parent: this, segments: 10 } ),
+    new m.FlowBlock( { name: 'block-1', parent: this, segments: 10 } )
+  );
+
   // Eventos
 
   /// Para geração de ações
@@ -46,13 +55,6 @@ defineProperties: {
 
     /// Nome de exibição
     period.displayName = m.languages.keywords.getFlow( period.name );
-
-    /// Estágios descendentes
-    period.children.push(
-      new m.FlowBlock( { name: 'block-3', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'block-2', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'block-1', parent: period, segments: 10 } )
-    );
 
     /// Gera as jogadas do período
     period.setMoves = function ( eventData = {} ) {

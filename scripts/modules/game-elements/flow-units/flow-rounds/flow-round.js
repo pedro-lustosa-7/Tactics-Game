@@ -14,6 +14,14 @@ export const FlowRound = function ( config = {} ) {
   // Superconstrutor
   m.FlowUnit.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.SetupPhase( { parent: this } ),
+    new m.BattlePhase( { parent: this } )
+  );
+
   // Eventos
 
   /// Para limpeza de dados diversos definidos ao longo da rodada
@@ -47,22 +55,19 @@ defineProperties: {
     /// Contador de rodadas
     round.counter = 0;
 
-    /// Estágios descendentes
-    round.children.push(
-      new m.SetupPhase( { parent: round } ),
-      new m.BattlePhase( { parent: round } )
-    );
-
     /// Atualiza contagem da rodada
     round.incrementCounter = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType } = eventData;
+      var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget == this );
 
       // Incremento do contador, e atualização do nome
-      return this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
+      this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
+
+      // Retorna rodada
+      return this;
     }
 
     /// Determina vencedor da rodada
@@ -71,12 +76,12 @@ defineProperties: {
       if( !m.GameMatch.current.stats.isFinished ) return;
 
       // Identificadores pré-validação
-      var { eventCategory, eventType } = eventData,
+      var { eventCategory, eventType, eventTarget } = eventData,
           match = m.GameMatch.current;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == this );
         m.oAssert( match instanceof m.GameMatch );
       }
 
@@ -173,12 +178,12 @@ defineProperties: {
     /// Limpa dados diversos eventualmente definidos ao longo de uma rodada
     round.clearMiscData = function ( eventData = {} ) {
       // Identificadores pré-validação
-      var { eventCategory, eventType } = eventData,
+      var { eventCategory, eventType, eventTarget } = eventData,
           match = m.GameMatch.current;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == this );
         m.oAssert( match instanceof m.GameMatch );
       }
 

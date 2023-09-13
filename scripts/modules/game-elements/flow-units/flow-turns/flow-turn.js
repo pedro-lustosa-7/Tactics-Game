@@ -11,10 +11,16 @@ export const FlowTurn = function ( config = {} ) {
   // Superconstrutor
   m.FlowUnit.call( this, config );
 
+  // Identificadores
+  var parentStep = this.getParent( 'step' );
+
   // Eventos
 
   /// Para verificar condições para o fim da etapa atual
-  m.events.flowChangeStart.finish.add( this, eventData => m.GameMatch.current.flow.step.checkEndConditions( eventData ) );
+  m.events.flowChangeStart.finish.add( this, parentStep.checkEndConditions, { context: parentStep } );
+
+  /// Para redefinição do contador do turno ao fim da progressão de sua etapa
+  m.events.flowChangeEnd.progress.add( parentStep, this.resetCounter, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -71,17 +77,26 @@ defineProperties: {
     /// Atualiza contagem do turno
     turn.incrementCounter = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType } = eventData;
+      var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget == this );
 
       // Incremento do contador, e atualização do nome
-      return this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
+      this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
+
+      // Retorna turno
+      return this;
     }
 
     /// Redefine contador do turno
-    turn.resetCounter = function () {
+    turn.resetCounter = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'progress' && eventTarget == this.getParent( 'step' ) );
+
       // Se contador for um número par, redefine ordem das paridades, quando aplicável
       if( this.counter % 2 == 0 ) this.swapParities?.();
 

@@ -14,6 +14,14 @@ export const RedeploymentPeriod = function ( config = {} ) {
   // Superconstrutor
   m.FlowPeriod.call( this, config );
 
+  // Configurações pós-superconstrutor
+
+  /// Atribuição dos estágios descendentes
+  this.children.push(
+    new m.FlowParity( { parent: this, parity: 'odd' } ),
+    new m.FlowParity( { parent: this, parity: 'even' } )
+  );
+
   // Eventos
 
   /// Para geração de ações
@@ -43,12 +51,6 @@ defineProperties: {
 
     /// Nome de exibição
     period.displayName = m.languages.keywords.getFlow( period.name );
-
-    /// Estágios descendentes
-    period.children.push(
-      new m.FlowParity( { parent: period, parity: 'odd' } ),
-      new m.FlowParity( { parent: period, parity: 'even' } )
-    );
 
     /// Gera as jogadas do período
     period.setMoves = function ( eventData = {} ) {

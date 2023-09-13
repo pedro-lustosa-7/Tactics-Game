@@ -8,12 +8,8 @@ export const FlowUnit = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ this.name, this.displayName, this.flowType ].every( value => value && typeof value == 'string' ) );
-    m.oAssert(
-      [ 'setMoves', 'unsetMoves' ].every( key => !( key in this ) ) || [ 'setMoves', 'unsetMoves' ].every( key => typeof this[ key ] == 'function' )
-    );
-    m.oAssert(
-      [ 'setActions', 'unsetActions' ].every( key => !( key in this ) ) || [ 'setActions', 'unsetActions' ].every( key => typeof this[ key ] == 'function' )
-    );
+    for( let set of [ [ 'setMoves', 'unsetMoves' ], [ 'setActions', 'unsetActions' ] ] )
+      m.oAssert( set.every( key => !( key in this ) ) || set.every( key => typeof this[ key ] == 'function' ) );
   }
 
   // Superconstrutor
@@ -67,24 +63,20 @@ defineProperties: {
     flowUnit.isActive = false;
 
     /// Inicia estágio
-    flowUnit.begin = function () {
-      // Identificadores
-      var matchFlow = m.GameMatch.current?.flow;
-
+    flowUnit.begin = function ( childToBegin = 0 ) {
       // Não executa função se estágio já estiver ativo
       if( this.isActive ) return false;
 
-      // Não executa função se estágio tiver um ascendente e ele não esteja ativo
-      if( this.parent && !this.parent.isActive ) return false;
+      // Identificadores
+      var matchFlow = m.GameMatch.current?.flow;
 
-      // Não executa função se não houver uma partida ativa
-      if( !matchFlow ) return false;
-
-      // Não executa função se estágio não pertencer à partida ativa
-      if( ![ this, this.getParent( 'round' ) ].includes( matchFlow.round ) ) return false;
-
-      // Não executa função caso exista uma mesma unidade de fluxo ativa
-      if( matchFlow[ this.flowType ]?.isActive ) return false;
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( matchFlow );
+        m.oAssert( !this.parent || this.parent.isActive );
+        m.oAssert( [ this, this.getParent( 'round' ) ].includes( matchFlow.round ) );
+        m.oAssert( !matchFlow[ this.flowType ]?.isActive );
+      }
 
       // Para estágios outros que jogadas, sinaliza início da mudança de fluxo
       if( !( this instanceof m.FlowMove ) ) m.events.flowChangeStart.begin.emit( this );
@@ -95,8 +87,8 @@ defineProperties: {
       // Na partida, atualiza unidade de fluxo correspondente ao estágio
       matchFlow[ this.flowType ] = this;
 
-      // Se com estágios descendentes, ativa o primeiro
-      if( this.children.length ) this.children.active = this.children[ 0 ].begin();
+      // Se com estágios descendentes, ativa o primeiro, ou o passado para a função
+      if( this.children.length ) this.children.active = this.children[ childToBegin ].begin();
 
       // Para estágios outros que jogadas, sinaliza fim da mudança de fluxo
       if( !( this instanceof m.FlowMove ) ) m.events.flowChangeEnd.begin.emit( this );
@@ -118,6 +110,9 @@ defineProperties: {
 
       // Encerra estágio descendente atualmente ativo
       this.children.active.finish();
+
+      // Não continua função caso estágio não esteja mais ativo
+      if( !this.isActive ) return this;
 
       // Atualiza estágio descendente atualmente ativo
       this.children.active = this.children[ this.children.indexOf( this.children.active ) + 1 ] || null;
@@ -171,9 +166,6 @@ defineProperties: {
 
       // Para estágios outros que jogadas, sinaliza fim da mudança de fluxo
       if( !( this instanceof m.FlowMove ) ) m.events.flowChangeEnd.finish.emit( this );
-
-      // Se estágio for um turno, redefine seu contador
-      if( this instanceof m.FlowTurn ) this.resetCounter();
 
       // Retorna estágio
       return this;
@@ -281,8 +273,8 @@ defineProperties: {
       // Identificadores
       let flowId = flowUnits[ flowUnit ],
           regExp = new RegExp( `(^|-)${ flowUnit }(-|$)` ),
-          stageName = flowChainArray.find( stage => regExp.test( stage ) )?.replace( regExp, '' ),
-          charIndex = stageName == 'allocation' ? 1 : 0;
+          stageName = flowChainArray.find( stage => regExp.test( stage ) )?.replace( regExp, '' ) ?? '',
+          charIndex = stageName.startsWith( 'allocation' ) ? 1 : 0;
 
       // Filtra unidades de fluxo sem estágio encontrado
       if( !stageName ) continue;
@@ -298,6 +290,9 @@ defineProperties: {
 
       // Elabora identificador do estágio alvo, em função de se ele aponta para um número ou palavra
       let stageId = /^\d+/.test( stageName ) ? stageName.slice( 0, stageName.search( /\D|$/ ) ) : stageName[ charIndex ].toUpperCase();
+
+      // Para etapas cujo contador esteja acima de um, adiciona contador
+      if( flowUnit == 'step' && stageName.replace( /\D/g, '' ) > 1 ) stageId += stageName.replace( /\D/g, '' );
 
       // Cria trecho abreviado relativo ao estágio alvo
       flowText += flowId.replace( '*', stageId ) + '-';
