@@ -376,13 +376,13 @@ defineProperties: {
       if( !weightScore ) return;
 
       // Caso evento seja um de entrada de equipamento, desconta da agilidade atual peso do novo equipamento, até o valor mínimo de 0
-      if( eventType == 'item-in' ) return humanoidAttributes.reduce( weightScore, 'agility' );
+      if( eventType == 'item-in' ) return humanoidAttributes.reduce( weightScore, 'agility', { triggeringCard: item } );
 
       // Não continua função caso contagem de peso atual leve agilidade base para seu valor mínimo
       if( baseAgility - this.current <= 0 ) return;
 
       // Caso evento seja um de saída de equipamento, aumenta agilidade atual por até toda pontuação de peso retirada, até o valor máximo de 10
-      return humanoidAttributes.increase( Math.min( baseAgility - this.current, weightScore ), 'agility' );
+      return humanoidAttributes.increase( Math.min( baseAgility - this.current, weightScore ), 'agility', { triggeringCard: item } );
     }
 
     // Atribuição de propriedades de 'garments'

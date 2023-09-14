@@ -145,8 +145,11 @@ defineProperties: {
     // Caso o comandante do oponente não seja Ixohch, encerra execução da função
     if( !( opponentCommander instanceof this ) ) return;
 
+    // Captura jogador responsável pela inativação do humanoide
+    let triggeringPlayer = context.triggeringCard ? context.triggeringCard.triggeringPlayer ?? context.triggeringCard.getRelationships().controller : null;
+
     // Caso humanoide não tenha sido removido via seu oponente, encerra execução da função
-    if( !( context.triggeringPlayer instanceof humanoidOpponent ) ) return;
+    if( triggeringPlayer != humanoidOpponent ) return;
 
     // Identifica se ponto de destino a ser concedido deve ser transitivo
     let isTransitive = [ m.Orc, m.Goblin, m.Ogre ].every( constructor => !( humanoid instanceof constructor ) );

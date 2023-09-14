@@ -80,10 +80,10 @@ defineProperties: {
     /// Operação a ser executada quando ação terminar sua conclusão
     action.finishExecution = function ( eventData = {} ) {
       // Identificadores
-      var { actionTarget: target } = eventData;
+      var { actionCommitter: committer, actionTarget: target } = eventData;
 
       // Finda alvo
-      target.inactivate( 'ended' );
+      target.inactivate( 'ended', { triggeringCard: committer } );
     }
 
     // Atribuição de propriedades de 'commitment'

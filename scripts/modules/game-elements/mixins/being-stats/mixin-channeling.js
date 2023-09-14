@@ -41,7 +41,9 @@ export const mixinChanneling = function () {
       restore: function ( number, path ) {
         // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma restauração de energia
         if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
-          return setTimeout( () => ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.restore( number, 'energy' ) );
+          return setTimeout( () =>
+            ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.restore(number, 'energy', { triggeringCard: sourceCard.astralForm ?? sourceCard })
+          );
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -76,7 +78,9 @@ export const mixinChanneling = function () {
       reduce: function ( number, path ) {
         // Caso ente seja um ser astral ou esteja sendo representado por um ser astral, converte operação em uma redução de energia
         if( sourceCard instanceof m.AstralBeing || sourceCard.astralForm )
-          return setTimeout( () => ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reduce( number, 'energy' ) );
+          return setTimeout( () =>
+            ( sourceCard.astralForm ?? sourceCard ).content.stats.attributes.reduce( number, 'energy', { triggeringCard: sourceCard.astralForm ?? sourceCard } )
+          );
 
         // Validação
         if( m.app.isInDevelopment ) {

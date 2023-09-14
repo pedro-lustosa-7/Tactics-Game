@@ -33,7 +33,7 @@ export const mixinSummonable = function () {
         m.events.summonChangeStart.summonIn.emit( eventTarget, { summoner: this, summon: creature } );
 
       // Ativa criatura, ou encerra função caso isso não tenha sido possível
-      if( !creature.activate( slotName ) ) return false;
+      if( !creature.activate( slotName, { triggeringCard: this } ) ) return false;
 
       // Adiciona criatura às convocadas de seu convocante
       summons.push( creature );

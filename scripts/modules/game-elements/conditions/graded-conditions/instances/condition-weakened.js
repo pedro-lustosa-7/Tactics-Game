@@ -83,7 +83,7 @@ defineProperties: {
     condition.updateStamina = function ( eventData = {} ) {
       // Identificadores pré-validação
       var { target: being } = this,
-          { eventCategory, eventType } = eventData;
+          { eventCategory, eventType, context = {} } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'condition-change' && [ 'increase', 'decrease' ].includes( eventType ) );
@@ -92,7 +92,7 @@ defineProperties: {
       var beingAttributes = being.content.stats.attributes;
 
       // Aplica atualização do vigor do ente, de modo assíncrono para garantir que condição será completamente aplicada antes de ser potencialmente removida
-      setTimeout( () => beingAttributes.updateModificableAttribute( 'stamina', -condition.markers, condition.name ) );
+      setTimeout( () => beingAttributes.updateModificableAttribute( 'stamina', -condition.markers, condition.name, context ) );
     }
 
     /// Atualiza modificador de dano da condição em manobras de seu alvo

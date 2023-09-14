@@ -142,7 +142,7 @@ defineProperties: {
     if( [ owner, owner.sourceBeing ].every( being => !( being instanceof this ) ) ) return false;
 
     // Suspende magia passada
-    spell.inactivate( 'suspended' );
+    spell.inactivate( 'suspended', { triggeringCard: owner } );
 
     // Indica que efeito da característica foi aplicado
     return true;

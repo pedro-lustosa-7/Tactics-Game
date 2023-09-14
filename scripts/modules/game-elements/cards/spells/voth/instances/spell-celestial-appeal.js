@@ -172,7 +172,7 @@ defineProperties: {
       if( card instanceof this && card.triggeringPlayer == spellController ) card.disuse();
 
       // Finda anjos do controlador da magia negativa
-      angels.forEach( angel => angel.inactivate( 'ended' ) );
+      angels.forEach( angel => angel.inactivate( 'ended', { triggeringCard: negativeSpell } ) );
     }
 
     // Itera por cartas no baralho do oponente do controlador da magia negativa

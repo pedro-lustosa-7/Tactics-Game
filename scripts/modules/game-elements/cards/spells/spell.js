@@ -482,7 +482,7 @@ defineProperties: {
       if( m.Gnome.checkSharedMagic( this ) ) return;
 
       // Caso dono da magia tenha sido removido, altera atividade da magia para a de seu dono
-      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.owner.activity ) ) return this.inactivate( this.owner.activity );
+      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( this.owner.activity ) ) return this.inactivate( this.owner.activity, { triggeringCard: this.owner } );
     }
 
     /// Limpa dados de magias que já interagiram com a partida

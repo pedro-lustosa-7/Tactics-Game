@@ -144,13 +144,13 @@ defineProperties: {
           weakenedCondition = target.conditions.find( condition => condition instanceof m.ConditionWeakened );
 
       // Caso alvo tenha condição 'enfraquecido', decrementa em 1 seus marcadores e encerra função
-      if( weakenedCondition ) return weakenedCondition.decrease();
+      if( weakenedCondition ) return weakenedCondition.decrease( 1, { triggeringCard: spell } );
 
       // Captura ou gera condição 'fortalecido'
       let strengthenedCondition = target.conditions.find( condition => condition instanceof m.ConditionStrengthened ) ?? new m.ConditionStrengthened();
 
       // Aplica a alvo condição 'fortalecido', ou incrementa em 1 seu marcador
-      strengthenedCondition.apply( target );
+      strengthenedCondition.apply( target, null, 1, { triggeringCard: spell } );
 
       // Caso marcadores de fortalecido tenham atingido seu limite, indica que magia não deve (mais) ser sustentada
       if( strengthenedCondition.markers >= strengthenedCondition.maxMarkers ) spell.isToStopSustain = true;

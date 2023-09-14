@@ -93,14 +93,14 @@ defineProperties: {
             beingAttributes = being.content.stats.attributes;
 
         // Caso agilidade do alvo seja menor que 2, afasta-o e encerra execução do efeito
-        if( beingAttributes.current.agility < 2 ) return being.inactivate( 'withdrawn' );
+        if( beingAttributes.current.agility < 2 ) return being.inactivate( 'withdrawn', { triggeringCard: spell } );
 
         // Caso alvo esteja vinculado a 'Aperto da Terra', afasta-o e encerra execução do efeito
         if( being.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
-          return being.inactivate( 'withdrawn' );
+          return being.inactivate( 'withdrawn', { triggeringCard: spell } );
 
         // Gasta 2 pontos da agilidade do alvo
-        beingAttributes.reduce( 2, 'agility' );
+        beingAttributes.reduce( 2, 'agility', { triggeringCard: spell } );
 
         // Caso alvo não esteja esgotado, encerra execução do efeito
         if( being.readiness.status != 'exhausted' ) return;
@@ -120,7 +120,7 @@ defineProperties: {
         let wasUsedFatePoint = yield;
 
         // Caso parada de destino tenha sido bem-sucedida, afasta alvo
-        if( wasUsedFatePoint ) being.inactivate( 'withdrawn' );
+        if( wasUsedFatePoint ) being.inactivate( 'withdrawn', { triggeringCard: spell } );
       }
     }
 

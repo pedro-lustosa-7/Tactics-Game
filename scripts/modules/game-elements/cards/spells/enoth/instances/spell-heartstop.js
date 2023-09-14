@@ -107,7 +107,7 @@ defineProperties: {
       var { target } = spell;
 
       // Afasta alvo
-      target.inactivate( 'withdrawn' );
+      target.inactivate( 'withdrawn', { triggeringCard: spell } );
     }
 
     // Atribuição de propriedades de 'coins'

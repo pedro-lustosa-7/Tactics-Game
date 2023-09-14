@@ -301,13 +301,14 @@ defineProperties: {
     /// Retorna relações da carta com [usuários/jogadores]
     card.getRelationships = function () {
       // Identificadores
-      var relationships = {};
+      var relationships = {},
+          cardDeck = this.deck ?? this.summoner.deck;
 
       // Identifica dono da carta, enquanto sendo o usuário ou jogador que a tem em seu baralho
-      relationships.owner = ( this.deck ?? this.summoner.deck ).owner;
+      relationships.owner = cardDeck?.owner ?? null;
 
       // Identifica usuário que tem carta em seu baralho
-      relationships.user = relationships.owner instanceof m.GameUser ? relationships.owner : relationships.owner?.user;
+      relationships.user = relationships.owner instanceof m.GameUser ? relationships.owner : relationships.owner?.user ?? null;
 
       // Identifica jogador que tem carta em seu baralho
       relationships.player = relationships.owner instanceof m.GamePlayer ? relationships.owner : null;

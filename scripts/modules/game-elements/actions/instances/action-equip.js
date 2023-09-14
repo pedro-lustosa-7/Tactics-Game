@@ -184,11 +184,11 @@ defineProperties: {
     /// Operação a ser executada quando ação terminar sua conclusão
     action.finishExecution = function ( eventData = {} ) {
       // Identificadores
-      var { actionTarget: target } = eventData,
+      var { actionCommitter: committer, actionTarget: target } = eventData,
           { itemAttacher } = this;
 
       // Vincula equipamento ao vinculante escolhido
-      target.activate( itemAttacher );
+      target.activate( itemAttacher, { triggeringCard: committer } );
     }
 
     /// Limpa dados relativos à ação

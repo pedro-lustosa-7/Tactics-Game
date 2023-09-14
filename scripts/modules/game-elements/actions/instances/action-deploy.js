@@ -168,7 +168,7 @@ defineProperties: {
       var { actionCommitter: committer, actionTarget: target } = eventData;
 
       // Ativa acionante em casa alvo
-      committer.activate( target.name );
+      committer.activate( target.name, { triggeringCard: committer } );
     }
 
     /// Limpa dados relativos à ação

@@ -251,7 +251,7 @@ defineProperties: {
           { token } = this;
 
       // Caso ficha a ser convocada seja uma de golem, finda o ente na casa alvo
-      if( token instanceof m.Golem ) target.card.inactivate( 'ended' );
+      if( token instanceof m.Golem ) target.card.inactivate( 'ended', { triggeringCard: committer } );
 
       // Ativa convocação em casa alvo
       committer.summon( token, target.name );

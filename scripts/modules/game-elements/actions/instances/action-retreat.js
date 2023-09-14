@@ -100,7 +100,7 @@ defineProperties: {
       var { actionCommitter: committer } = eventData;
 
       // Suspende acionante
-      committer.inactivate( 'suspended' );
+      committer.inactivate( 'suspended', { triggeringCard: committer } );
     }
 
     // Atribuição de propriedades de 'commitment'

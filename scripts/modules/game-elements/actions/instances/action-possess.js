@@ -176,7 +176,7 @@ defineProperties: {
           possessedCondition = new m.ConditionPossessed( { controller: committer.getRelationships().controller } );
 
       // Reduz energia de acionante
-      committer.content.stats.attributes.reduce( target.content.stats.attributes.current.stamina * 2, 'energy' );
+      committer.content.stats.attributes.reduce( target.content.stats.attributes.current.stamina * 2, 'energy', { triggeringCard: committer } );
 
       // Torna alvo possuído
       possessedCondition.apply( target, expireStage );

@@ -20,11 +20,12 @@ export const mixinAttributes = function () {
     /// Para registro de mudanças nos atributos
     changes: {},
     // Aumenta valor atual de atributo segundo íntegro passado
-    increase: function ( number, attribute ) {
+    increase: function ( number, attribute, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
+        m.oAssert( context.constructor == Object );
       }
 
       // Identificadores
@@ -34,7 +35,7 @@ export const mixinAttributes = function () {
             Math.round( currentAttribute * ( 1 + ( .05 * number ) ) ) - currentAttribute :
             Math.min( attributeCeil - currentAttribute, number ),
           dataToEmit = {
-            method: 'increase', attribute: attribute, changeNumber: changeNumber
+            method: 'increase', attribute: attribute, changeNumber: changeNumber, context: context
           };
 
       // Não executa função caso não haja um valor a ser adicionado
@@ -53,11 +54,12 @@ export const mixinAttributes = function () {
       return this;
     },
     // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
-    decrease: function ( number, attribute ) {
+    decrease: function ( number, attribute, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
+        m.oAssert( context.constructor == Object );
       }
 
       // Identificadores
@@ -67,7 +69,7 @@ export const mixinAttributes = function () {
             currentAttribute - Math.max( Math.round( currentAttribute * ( 1 - ( .05 * number ) ) ), attributeFloor ) :
             Math.min( currentAttribute - attributeFloor, number ),
           dataToEmit = {
-            method: 'decrease', attribute: attribute, changeNumber: -changeNumber
+            method: 'decrease', attribute: attribute, changeNumber: -changeNumber, context: context
           };
 
       // Não executa função caso não haja um valor a ser diminuído
@@ -86,11 +88,12 @@ export const mixinAttributes = function () {
       return this;
     },
     // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
-    restore: function ( number, attribute ) {
+    restore: function ( number, attribute, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
+        m.oAssert( context.constructor == Object );
       }
 
       // Identificadores
@@ -98,7 +101,7 @@ export const mixinAttributes = function () {
           currentAttribute = this.current[ attribute ],
           changeNumber = Math.min( attributeCeil - currentAttribute, number ),
           dataToEmit = {
-            method: 'restore', attribute: attribute, changeNumber: changeNumber
+            method: 'restore', attribute: attribute, changeNumber: changeNumber, context: context
           };
 
       // Não executa função caso não haja um valor a ser restaurado
@@ -117,11 +120,12 @@ export const mixinAttributes = function () {
       return this;
     },
     // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
-    reduce: function ( number, attribute ) {
+    reduce: function ( number, attribute, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( Number.isInteger( number ) && number >= 0 );
         m.oAssert( attribute in this.current );
+        m.oAssert( context.constructor == Object );
       }
 
       // Identificadores
@@ -129,7 +133,7 @@ export const mixinAttributes = function () {
           currentAttribute = this.current[ attribute ],
           changeNumber = Math.min( currentAttribute - attributeFloor, number ),
           dataToEmit = {
-            method: 'reduce', attribute: attribute, changeNumber: -changeNumber
+            method: 'reduce', attribute: attribute, changeNumber: -changeNumber, context: context
           };
 
       // Não executa função caso não haja um valor a ser reduzido
@@ -185,7 +189,7 @@ export const mixinAttributes = function () {
       return this;
     },
     // Atualiza um atributo que possa ser atualizado via a conjunção de seus modificadores
-    updateModificableAttribute: function ( attribute, number, modifierName ) {
+    updateModificableAttribute: function ( attribute, number, modifierName, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.changes );
@@ -223,7 +227,7 @@ export const mixinAttributes = function () {
             valueToApply = currentValue - finalResult;
 
         // Realiza ajuste no atributo alvo
-        valueToApply < 0 ? this.increase( Math.abs( valueToApply ), attribute ) : this.reduce( valueToApply, attribute );
+        valueToApply < 0 ? this.increase( Math.abs( valueToApply ), attribute, context ) : this.reduce( valueToApply, attribute, context );
       }
 
       // Retorna atributos

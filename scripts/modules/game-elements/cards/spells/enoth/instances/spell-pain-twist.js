@@ -337,7 +337,7 @@ defineProperties: {
           // Para caso haja pontos de vida a serem restaurados
           if( healedDamage > 0 ) {
             // Restaura vida do ente a transferir dano
-            giverAttributes.restore( damageToAssign, 'health' );
+            giverAttributes.restore( damageToAssign, 'health', { triggeringCard: spell } );
 
             // Registra restauração da vida
             m.GameMatch.current.log.addEntry( { eventType: 'heal', eventTarget: healedDamage, healTarget: damageGiver, source: spell } );

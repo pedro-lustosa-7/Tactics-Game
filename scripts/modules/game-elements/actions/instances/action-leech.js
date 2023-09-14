@@ -64,7 +64,7 @@ defineProperties: {
       // Enquanto ação puder ser sustentada, realiza sua sustentação
       while( true ) {
         // Restaura a energia de acionante, tendo como referência metade do vigor atual de alvo
-        committerAttributes.restore( Math.round( this.target.content.stats.attributes.current.stamina * .5 ), 'energy' );
+        committerAttributes.restore( Math.round( this.target.content.stats.attributes.current.stamina * .5 ), 'energy', { triggeringCard: committer } );
 
         // Caso energia atual de acionante seja igual à máxima lhe permitida, encerra operação
         if( committerAttributes.current.energy >= committerAttributes.base.energy ) return;

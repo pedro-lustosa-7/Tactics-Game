@@ -217,13 +217,13 @@ defineProperties: {
           unlivenedCondition = target.conditions.find( condition => condition instanceof m.ConditionUnlivened );
 
       // Caso alvo tenha condição 'desalentado', decrementa em 1 seus marcadores e encerra função
-      if( unlivenedCondition ) return unlivenedCondition.decrease();
+      if( unlivenedCondition ) return unlivenedCondition.decrease( 1, { triggeringCard: spell } );
 
       // Captura ou gera condição 'alentado'
       let enlivenedCondition = target.conditions.find( condition => condition instanceof m.ConditionEnlivened ) ?? new m.ConditionEnlivened();
 
       // Aplica a alvo condição 'alentado', ou incrementa em 1 seu marcador
-      enlivenedCondition.apply( target );
+      enlivenedCondition.apply( target, null, 1, { triggeringCard: spell } );
 
       // Caso marcadores de alentado tenham atingido seu limite, indica que magia não deve (mais) ser sustentada
       if( enlivenedCondition.markers >= enlivenedCondition.maxMarkers ) spell.isToStopSustain = true;

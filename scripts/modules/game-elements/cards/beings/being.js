@@ -343,7 +343,7 @@ defineProperties: {
     /// Remove ente caso algum de seus atributos-chave chege a 0
     being.removeOnLackOfAttribute = function ( eventData = {} ) {
       // Identificadores
-      var { eventCategory, eventType } = eventData,
+      var { eventCategory, eventType, context = {} } = eventData,
           beingAttributes = this.content.stats.attributes;
 
       // Validação
@@ -353,7 +353,7 @@ defineProperties: {
       }
 
       // Caso atributo alvo tenha sido ajustado para 0, afasta seu ente
-      if( !beingAttributes.current[ eventType ] ) this.inactivate( 'withdrawn' );
+      if( !beingAttributes.current[ eventType ] ) this.inactivate( 'withdrawn', context );
     }
 
     /// Previne eventuais ações de ente após ele sofrer dano

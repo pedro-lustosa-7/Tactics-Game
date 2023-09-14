@@ -173,7 +173,7 @@ defineProperties: {
           let wasUsedFatePoint = yield;
 
           // Caso parada de destino tenha sido bem-sucedida, afasta alvo da magia
-          if( wasUsedFatePoint ) target.inactivate( 'withdrawn' );
+          if( wasUsedFatePoint ) target.inactivate( 'withdrawn', { triggeringCard: spell } );
         }
       }
     }

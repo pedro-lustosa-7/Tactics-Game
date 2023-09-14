@@ -141,7 +141,7 @@ defineProperties: {
       if( healthToRestore <= 0 ) return;
 
       // Restaura vida do alvo da magia
-      beingAttributes.restore( healthToRestore, 'health' );
+      beingAttributes.restore( healthToRestore, 'health', { triggeringCard: spell } );
 
       // Registra restauração da vida
       m.GameMatch.current.log.addEntry( { eventType: 'heal', eventTarget: healthToRestore, healTarget: being, source: spell } );

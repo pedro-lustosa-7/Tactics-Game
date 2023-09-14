@@ -201,9 +201,9 @@ export const mixinAttachable = function () {
                 case 'unlinked':
                   return ( attachment ) => attachment.unlink();
                 case 'active':
-                  return ( attachment ) => attachment.activate( this );
+                  return ( attachment ) => attachment.activate( this, { triggeringCard: this } );
                 default:
-                  return ( attachment ) => attachment.inactivate( this.activity );
+                  return ( attachment ) => attachment.inactivate( this.activity, { triggeringCard: this } );
               }
             } ).call( this );
 

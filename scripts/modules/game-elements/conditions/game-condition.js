@@ -48,7 +48,7 @@ defineProperties: {
     condition.targetType = m.Being;
 
     // Aplica condição a um ente
-    condition.apply = function ( target, expireStage, gainedMarkers = 1 ) {
+    condition.apply = function ( target, expireStage, gainedMarkers = 1, context = {} ) {
       // Identificadores pré-validação
       var matchFlow = m.GameMatch.current.flow;
 
@@ -113,7 +113,7 @@ defineProperties: {
       // Atualiza dados da condição
       function updateData() {
         // Atualiza marcadores da condição, caso ela seja uma condição gradativa
-        this.increase?.( gainedMarkers );
+        this.increase?.( gainedMarkers, context );
 
         // Atualiza estágio de término da condição
         return this.updateStage( expireStage );

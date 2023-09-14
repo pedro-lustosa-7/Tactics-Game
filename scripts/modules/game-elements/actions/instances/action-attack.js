@@ -614,14 +614,16 @@ defineProperties: {
 
           // Caso exista uma defesa, reduz pontos de defesa atribuídos dos pontos da fonte de manobras do defensor, ou de sua agilidade
           if( defense )
-            defense.maneuver instanceof m.ManeuverDodge ?
-              defenderAttributes.reduce( assignedPoints.defense, 'agility' ) : defenderManeuvers.spendPoints( defense.maneuver, assignedPoints.defense );
+            defense.maneuver instanceof m.ManeuverDodge ? defenderAttributes.reduce( assignedPoints.defense, 'agility', { triggeringCard: defender } ) :
+                                                          defenderManeuvers.spendPoints( defense.maneuver, assignedPoints.defense );
 
           // Reduz pontos de agilidade usados nos modificadores de ataque, se aplicável
-          if( 'agility' in attackerAttributes.current ) attackerAttributes.reduce( assignedPoints.attackModifiers.agility ?? 0, 'agility' );
+          if( 'agility' in attackerAttributes.current )
+            attackerAttributes.reduce( assignedPoints.attackModifiers.agility ?? 0, 'agility', { triggeringCard: attacker } );
 
           // Reduz pontos de agilidade usados nos modificadores de defesa, se aplicável
-          if( 'agility' in defenderAttributes.current ) defenderAttributes.reduce( assignedPoints.defenseModifiers.agility ?? 0, 'agility' );
+          if( 'agility' in defenderAttributes.current )
+            defenderAttributes.reduce( assignedPoints.defenseModifiers.agility ?? 0, 'agility', { triggeringCard: defender } );
 
           // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
           if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack );

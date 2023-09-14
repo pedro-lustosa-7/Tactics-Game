@@ -86,7 +86,7 @@ defineProperties: {
         let spirit = new m.Spirit( { source: target } );
 
         // Ativa espírito na casa do campo onde estava o alvo da condição
-        spirit.activate( cardFieldSlot.name );
+        spirit.activate( cardFieldSlot.name, { triggeringCard: target } );
 
         // Adiciona evento para remover condição caso seu espírito seja inativado
         m.events.cardActivityEnd.inactive.add( spirit, () => setTimeout( condition.drop.bind( condition ) ) );
@@ -134,7 +134,8 @@ defineProperties: {
       ownerDeck.remove( [ spirit ] );
 
       // Sincroniza atividade do alvo da condição com a última do espírito
-      spiritActivity == 'active' ? target.activate( cardSlot.name ) : target.inactivate( spiritActivity );
+      spiritActivity == 'active' ? target.activate( cardSlot.name, { triggeringCard: spirit } ) :
+                                   target.inactivate( spiritActivity, { triggeringCard: spirit } );
 
       // Para caso alvo da condição ainda esteja ativo
       if( target.activity == 'active' ) {

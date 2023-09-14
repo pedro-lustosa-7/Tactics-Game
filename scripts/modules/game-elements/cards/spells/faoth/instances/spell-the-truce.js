@@ -175,7 +175,7 @@ defineProperties: {
           if( !( playerSpell instanceof SpellTheTruce ) ) continue;
 
           // Finda magia
-          playerSpell.inactivate( 'ended' );
+          playerSpell.inactivate( 'ended', { triggeringCard: spell } );
         }
       }
     }

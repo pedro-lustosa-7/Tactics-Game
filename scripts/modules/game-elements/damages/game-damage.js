@@ -213,7 +213,7 @@ defineProperties: {
         m.events.damageChangeStart.inflict.emit( damage, dataToEmit );
 
         // Reduz pontos de [vida/energia] do alvo
-        beingAttributes.reduce( damage.totalPoints, targetAttribute );
+        beingAttributes.reduce( damage.totalPoints, targetAttribute, { triggeringCard: this.source } );
 
         // Sinaliza para dano fim de seu infligimento
         m.events.damageChangeEnd.inflict.emit( damage, dataToEmit );

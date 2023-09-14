@@ -55,7 +55,7 @@ defineProperties: {
 
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
-          ignitedCondition = being.conditions.find( condition => condition instanceof m.ConditionIgnited ) ?? new m.ConditionIgnited();
+          ignitedCondition = being.conditions.find( condition => condition instanceof m.ConditionIgnited ) ?? new m.ConditionIgnited( { source: this.source } );
 
       // Não executa função caso não haja dano a ser infligido
       if( !this.totalPoints ) return false;
@@ -65,6 +65,9 @@ defineProperties: {
 
       // Não executa função caso não se esteja no período do combate
       if( !( matchFlow.period instanceof m.CombatPeriod ) ) return false;
+
+      // Caso dano de fogo a ser infligido via esta operação seja maior que o dano de fogo já previsto para ser infligido, atualiza a origem da condição
+      if( ignitedCondition.damageToInflict < this.totalPoints ) ignitedCondition.source = this.source;
 
       // Incrementa dano total a ser infligido pela condição
       ignitedCondition.damageToInflict += this.totalPoints;

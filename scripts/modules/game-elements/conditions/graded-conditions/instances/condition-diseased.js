@@ -19,7 +19,7 @@ export const ConditionDiseased = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição da carta de referência para aplicar efeito da condição no pós-combate
+  /// Atribuição da carta que provocou a condição
   this.source = source;
 
   // Eventos
@@ -52,7 +52,7 @@ defineProperties: {
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 10;
 
-    /// Indica carta de referência para aplicar efeito da condição no pós-combate
+    /// Indica carta que provocou a condição
     condition.source = null;
 
     /// Execução atual do efeito de pós-combate da condição
@@ -177,7 +177,7 @@ defineProperties: {
         if( remainingStamina > 1 ) return condition.currentExecution = null;
 
         // Caso vigor do alvo da condição seja menor que quantidade de marcadores, afasta o alvo da condição
-        if( remainingStamina < 0 ) return being.inactivate( 'withdrawn' );
+        if( remainingStamina < 0 ) return being.inactivate( 'withdrawn', { triggeringCard: condition.source } );
 
         // Lança parada de destino sobre afastamento do ente
         m.GameMatch.programFateBreak( being.getRelationships().opponent, {
@@ -194,7 +194,7 @@ defineProperties: {
         let wasUsedFatePoint = yield;
 
         // Caso parada de destino tenha sido bem-sucedida, afasta alvo
-        if( wasUsedFatePoint ) return being.inactivate( 'withdrawn' );
+        if( wasUsedFatePoint ) return being.inactivate( 'withdrawn', { triggeringCard: condition.source } );
 
         // Encerra execução do efeito
         condition.currentExecution = null;

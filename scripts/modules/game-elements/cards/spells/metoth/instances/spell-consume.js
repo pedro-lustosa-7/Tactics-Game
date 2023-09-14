@@ -140,7 +140,7 @@ defineProperties: {
         ownerMana.restore( targetEnergy, 'metoth' );
 
         // Finda alvo
-        target.inactivate( 'ended' );
+        target.inactivate( 'ended', { triggeringCard: spell } );
 
         // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função
         while( m.GameMatch.getActiveBreaks().length )

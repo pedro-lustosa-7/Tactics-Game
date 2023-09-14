@@ -259,7 +259,7 @@ defineProperties: {
       }
 
       // Ativa magias que ainda não estiverem ativas
-      [ targetSpell ].concat( this.spellModifiers ).forEach( spell => spell.activate( committer ) );
+      [ targetSpell ].concat( this.spellModifiers ).forEach( spell => spell.activate( committer, { triggeringCard: committer } ) );
 
       // Aciona ação
       return this.commit();

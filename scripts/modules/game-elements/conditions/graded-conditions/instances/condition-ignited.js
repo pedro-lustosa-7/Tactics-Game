@@ -8,8 +8,19 @@ export const ConditionIgnited = function ( config = {} ) {
   // Iniciação de propriedades
   ConditionIgnited.init( this );
 
+  // Identificadores
+  var { source } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( source instanceof m.Card );
+
   // Superconstrutor
   m.GradedCondition.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição da carta que provocou a condição
+  this.source = source;
 
   // Eventos
 
@@ -40,6 +51,9 @@ defineProperties: {
 
     /// Quantidade máxima de marcadores
     condition.maxMarkers = 3;
+
+    /// Indica carta que provocou a condição
+    condition.source = null;
 
     /// Dano total a ser infligido
     condition.damageToInflict = 0;
@@ -175,7 +189,7 @@ defineProperties: {
           // Identificadores
           let targetBeing = this.target,
               beingAttributes = targetBeing.content.stats.attributes,
-              fireDamage = new m.DamageFire( { totalPoints: damageSum } ),
+              fireDamage = new m.DamageFire( { totalPoints: damageSum, source: this.source } ),
               dataToEmit = {
                 mainDamage: fireDamage,
                 validDamages: [ fireDamage ],
@@ -191,7 +205,7 @@ defineProperties: {
           m.events.damageChangeStart.inflict.emit( fireDamage, dataToEmit );
 
           // Reduz pontos de vida do alvo da condição
-          beingAttributes.reduce( fireDamage.totalPoints, 'health' );
+          beingAttributes.reduce( fireDamage.totalPoints, 'health', { triggeringCard: this.source } );
 
           // Sinaliza fim do infligimento do dano
           m.events.damageChangeEnd.inflict.emit( fireDamage, dataToEmit );

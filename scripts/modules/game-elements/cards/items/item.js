@@ -109,7 +109,7 @@ defineProperties: {
       }
 
       // Caso equipamento não seja vinculável, afasta-o
-      if( !this.isToAttach ) this.inactivate( 'withdrawn' );
+      if( !this.isToAttach ) this.inactivate( 'withdrawn', { triggeringCard: attacher } );
 
       // Retorna equipamento
       return this;

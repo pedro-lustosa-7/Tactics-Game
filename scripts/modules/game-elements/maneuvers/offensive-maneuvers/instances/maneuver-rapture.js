@@ -67,7 +67,7 @@ defineProperties: {
 
       // Adiciona evento para reduzir energia de ente astral após término de seu ataque
       m.events.actionChangeEnd.complete.add( beingAttack, () =>
-        ( new m.DamageRaw( { totalPoints: spentPoints * 2, maneuver: this } ) ).inflictPoints( this.source ),
+        ( new m.DamageRaw( { totalPoints: spentPoints * 2, maneuver: this, source: this.source } ) ).inflictPoints( this.source ),
       { context: this, once: true } );
     }
   }

@@ -57,7 +57,7 @@ defineProperties: {
     /// Restaura energia da tulpa
     astralBeing.restoreEnergy = function () {
       // Restaura 2 pontos de energia por vez
-      return this.content.stats.attributes.restore( 2, 'energy' );
+      return this.content.stats.attributes.restore( 2, 'energy', { triggeringCard: this } );
     }
 
     // Atribuição de propriedades de 'content'

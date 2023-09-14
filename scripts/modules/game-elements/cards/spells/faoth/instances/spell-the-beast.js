@@ -270,7 +270,7 @@ defineProperties: {
       /// Afasta alvo escolhido via a parada de destino
       function withdrawTarget() {
         // Afasta alvo escolhido para a parada de destino
-        effects.fateBreakTarget.inactivate( 'withdrawn' );
+        effects.fateBreakTarget.inactivate( 'withdrawn', { triggeringCard: spell } );
 
         // Limpa dados relativos à parada de destino
         clearData();
