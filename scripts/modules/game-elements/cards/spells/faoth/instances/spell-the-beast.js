@@ -345,13 +345,13 @@ defineProperties: {
       m.oAssert( humanoid instanceof m.Humanoid );
     }
 
+    // Não executa função caso atividade antiga do ente não tenha sido ativa ou suspensa
+    if( ![ 'active', 'suspended' ].includes( formerActivity ) ) return;
+
     // Identificadores pós-validação
     var humanoidOwner = humanoid.getRelationships().owner,
         humanoidOpponent = m.GameMatch.current.players[ humanoidOwner.parity == 'odd' ? 'even' : 'odd' ],
         opponentSpells = humanoidOpponent.gameDeck.cards.spells;
-
-    // Não executa função caso atividade antiga do ente não tenha sido ativa ou suspensa
-    if( ![ 'active', 'suspended' ].includes( eventData.formerActivity ) ) return;
 
     // Itera por magias do oponente do humanoide removido
     for( let spell of opponentSpells ) {

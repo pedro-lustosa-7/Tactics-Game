@@ -120,22 +120,30 @@ defineProperties: {
     being.conditions = [];
 
     /// Ativa ente
-    being.activate = function ( slotName ) {
+    being.activate = function ( slotName, context = {} ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( slotName && typeof slotName == 'string' );
+        m.oAssert( context.constructor == Object );
+      }
+
       // Identificadores
-      var match = m.GameMatch.current,
-          [ formerActivity, formerUsage ] = [ this.activity, this.isInUse ];
+      var formerUsage = this.isInUse,
+          dataToEmit = {
+            formerActivity: this.activity, newActivity: 'active', context: context
+          };
 
       // Sinaliza início da mudança de atividade, se aplicável
-      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
+      if( this.activity != 'active' ) m.events.cardActivityStart.active.emit( this, dataToEmit );
 
       // Sinaliza início da mudança de uso, se aplicável
       if( !formerUsage ) m.events.cardUseStart.useIn.emit( this, { useTarget: this } );
 
       // Coloca ente no campo, ou encerra função caso isso não tenha sido possível
-      if( !match.environments.field.put( this, slotName ) ) return false;
+      if( !m.GameMatch.current.environments.field.put( this, slotName ) ) return false;
 
       // Encerra função caso ente já esteja ativo
-      if( formerActivity == 'active' ) return this;
+      if( this.activity == 'active' ) return this;
 
       // Altera atividade para ativa
       this.activity = 'active';
@@ -147,7 +155,7 @@ defineProperties: {
       this.content.effects.enable();
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
+      m.events.cardActivityEnd.active.emit( this, dataToEmit );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( !formerUsage ) m.events.cardUseEnd.useIn.emit( this, { useTarget: this } );
@@ -157,24 +165,30 @@ defineProperties: {
     }
 
     /// Inativa ente
-    being.inactivate = function ( newActivity ) {
-      // Identificadores
-      var [ formerActivity, formerUsage ] = [ this.activity, this.isInUse ];
-
+    being.inactivate = function ( newActivity, context = {} ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ 'suspended', 'withdrawn', 'ended', 'unlinked' ].includes( newActivity ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'suspended', 'withdrawn', 'ended', 'unlinked' ].includes( newActivity ) );
+        m.oAssert( context.constructor == Object );
+      }
+
+      // Identificadores
+      var formerUsage = this.isInUse,
+          dataToEmit = {
+            formerActivity: this.activity, newActivity: newActivity, context: context
+          };
 
       // Caso atividade passada seja a alheia ou ente não seja um de baralho, alheia-o
       if( newActivity == 'unlinked' || !this.deck ) return this.unlink();
 
       // Encerra função caso ente já esteja com atividade alvo
-      if( formerActivity == newActivity ) return this;
+      if( this.activity == newActivity ) return this;
 
       // Sinaliza início da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+      m.events.cardActivityStart[ newActivity ].emit( this, dataToEmit );
 
       // Desabilita efeito do ente
       this.content.effects.disable();
@@ -192,7 +206,7 @@ defineProperties: {
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+      m.events.cardActivityEnd[ newActivity ].emit( this, dataToEmit );
 
       // Retorna ente
       return this;

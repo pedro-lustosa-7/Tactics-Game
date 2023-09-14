@@ -120,6 +120,41 @@ defineProperties: {
     combativeness.channeling = {};
   }
 
+  // Verifica se ponto de destino pode ser ganho via o efeito de Ixohch
+  CommanderIxohch.checkFatePointGain = function ( eventData = {} ) {
+    // Não executa função caso não se esteja na fase da batalha
+    if( !( m.GameMatch.current?.flow.phase instanceof m.BattlePhase ) ) return;
+
+    // Identificadores
+    var { eventCategory, eventType, eventTarget: humanoid, formerActivity, context } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'card-activity' && [ 'withdrawn', 'ended', 'unlinked' ].includes( eventType ) );
+      m.oAssert( humanoid instanceof m.Humanoid );
+    }
+
+    // Não executa função caso atividade antiga do ente não tenha sido ativa ou suspensa
+    if( ![ 'active', 'suspended' ].includes( formerActivity ) ) return;
+
+    // Identificadores pós-validação
+    var humanoidOwner = humanoid.getRelationships().owner,
+        humanoidOpponent = m.GameMatch.current.players[ humanoidOwner.parity == 'odd' ? 'even' : 'odd' ],
+        opponentCommander = humanoidOpponent.gameDeck.cards.commander;
+
+    // Caso o comandante do oponente não seja Ixohch, encerra execução da função
+    if( !( opponentCommander instanceof this ) ) return;
+
+    // Caso humanoide não tenha sido removido via seu oponente, encerra execução da função
+    if( !( context.triggeringPlayer instanceof humanoidOpponent ) ) return;
+
+    // Identifica se ponto de destino a ser concedido deve ser transitivo
+    let isTransitive = [ m.Orc, m.Goblin, m.Ogre ].every( constructor => !( humanoid instanceof constructor ) );
+
+    // Confere ao oponente do humanoide removido 1 ponto de destino
+    humanoidOpponent.fatePoints.increase( 1, isTransitive ? 'transitive' : 'intransitive' );
+  }
+
   // Ordem inicial das variações desta carta na grade
   CommanderIxohch.gridOrder = m.data.cards.commanders.push( CommanderIxohch );
 }

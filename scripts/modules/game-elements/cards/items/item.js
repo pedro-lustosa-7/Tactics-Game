@@ -62,27 +62,32 @@ defineProperties: {
     item.isEmbedded = false;
 
     /// Ativa equipamento
-    item.activate = function ( attacher ) {
-      // Identificadores
-      var match = m.GameMatch.current,
-          formerActivity = this.activity;
-
+    item.activate = function ( attacher, context = {} ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( attacher.activity == 'active' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ m.Humanoid, m.Weapon ].some( constructor => attacher instanceof constructor ) );
+        m.oAssert( attacher.activity == 'active' );
+        m.oAssert( context.constructor == Object );
+      }
+
+      // Identificadores
+      var dataToEmit = {
+            formerActivity: this.activity, newActivity: 'active', context: context
+          };
 
       // Sinaliza início da mudança de atividade, se aplicável
-      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
+      if( this.activity != 'active' ) m.events.cardActivityStart.active.emit( this, dataToEmit );
 
       // Equipa equipamentos vinculáveis e externos, ou encerra função caso isso não tenha sido possível
       if( this.isToAttach && !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
 
       // Para caso equipamento ainda não esteja ativo
-      if( formerActivity != 'active' ) {
+      if( this.activity != 'active' ) {
         // Altera atividade
         this.activity = 'active';
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
+        m.events.cardActivityEnd.active.emit( this, dataToEmit );
       }
 
       // Usa equipamento, se estático
@@ -111,22 +116,24 @@ defineProperties: {
     }
 
     /// Inativa equipamento
-    item.inactivate = function ( newActivity ) {
-      // Identificadores
-      var match = m.GameMatch.current,
-          formerActivity = this.activity;
-
+    item.inactivate = function ( newActivity, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
         m.oAssert( !this.isEmbedded || this.attacher.activity != 'active' || this.content.typeset.usage == 'dynamic' );
+        m.oAssert( context.constructor == Object );
       }
+
+      // Identificadores
+      var dataToEmit = {
+            formerActivity: this.activity, newActivity: newActivity, context: context
+          };
 
       // Encerra função caso equipamento já esteja com atividade alvo
       if( this.activity == newActivity ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+      m.events.cardActivityStart[ newActivity ].emit( this, dataToEmit );
 
       // Para caso equipamento seja do baralho
       if( this.deck ) {
@@ -141,7 +148,7 @@ defineProperties: {
       this.activity = newActivity;
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+      m.events.cardActivityEnd[ newActivity ].emit( this, dataToEmit );
 
       // Retorna equipamento
       return this;

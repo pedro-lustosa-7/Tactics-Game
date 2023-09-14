@@ -119,24 +119,30 @@ defineProperties: {
     spell.extraTargets = [];
 
     /// Ativa magia
-    spell.activate = function ( channeler ) {
-      // Identificadores
-      var match = m.GameMatch.current,
-          formerActivity = this.activity,
-          channelerSpells = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
+    spell.activate = function ( channeler, context = {} ) {
+      // Identificadores pré-validação
+      var channelerSpells = channeler?.content?.stats?.combativeness?.channeling?.paths[ this.content.typeset.path ].spells;
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( channeler instanceof m.Being );
+        m.oAssert( channeler.content.stats.combativeness.channeling );
+        m.oAssert( context.constructor == Object );
         m.oAssert( [ 'suspended', 'active' ].includes( this.activity ) );
         m.oAssert( !this.owner || this.owner == channeler );
         m.oAssert( this.activity == 'active' || !channelerSpells.includes( this ) );
       }
 
+      // Identificadores pós-validação
+      var dataToEmit = {
+            formerActivity: this.activity, newActivity: 'active', context: context
+          };
+
       // Encerra função caso magia já esteja ativa
       if( this.activity == 'active' ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
+      m.events.cardActivityStart.active.emit( this, dataToEmit );
 
       // Identifica que canalizador passado é o dono da magia
       this.owner = channeler;
@@ -148,30 +154,34 @@ defineProperties: {
       this.activity = 'active';
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity, newActivity: 'active' } );
+      m.events.cardActivityEnd.active.emit( this, dataToEmit );
 
       // Retorna magia
       return this;
     }
 
     /// Inativa magia
-    spell.inactivate = function ( newActivity ) {
-      // Identificadores
-      var match = m.GameMatch.current,
-          formerActivity = this.activity,
-          channelerSpells = this.owner?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
+    spell.inactivate = function ( newActivity, context = {} ) {
+      // Identificadores pré-validação
+      var channelerSpells = this.owner?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].spells;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
+        m.oAssert( context.constructor == Object );
         m.oAssert( !channelerSpells || channelerSpells.includes( this ) );
       }
 
+      // Identificadores pós-validação
+      var dataToEmit = {
+            formerActivity: this.activity, newActivity: newActivity, context: context
+          };
+
       // Encerra função caso magia já esteja com atividade alvo
-      if( formerActivity == newActivity ) return this;
+      if( this.activity == newActivity ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+      m.events.cardActivityStart[ newActivity ].emit( this, dataToEmit );
 
       // Para caso magia seja do baralho
       if( this.deck ) {
@@ -195,7 +205,7 @@ defineProperties: {
       this.activity = newActivity;
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity, newActivity: newActivity } );
+      m.events.cardActivityEnd[ newActivity ].emit( this, dataToEmit );
 
       // Retorna magia
       return this;

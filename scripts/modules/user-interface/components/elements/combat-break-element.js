@@ -601,6 +601,7 @@ defineProperties: {
       var { attacker, defender } = this,
           { maneuver, maneuverSource } = being == attacker ? this.attack : ( this.defense ?? {} ),
           { pointSources } = this.body.sections[ being == attacker ? 'attackModifiers' : 'defenseModifiers' ]?.body.pointsDisplayer ?? {},
+          { controller: beingController, opponent: beingOpponent } = being.getRelationships(),
           beingManeuvers = being.content.stats.effectivity.maneuvers,
           maneuverRank = [ 'primary', 'secondary' ].find( rank => beingManeuvers[ rank ] == maneuverSource ),
           modifiers = {};
@@ -675,6 +676,10 @@ defineProperties: {
       // Caso manobra seja 'Esquivar' e ela esteja sendo usada contra ataque 'Arremessar', captura penalidade atribuída por 'Arremessar'
       if( maneuver instanceof m.ManeuverDodge && this.attack.maneuver instanceof m.ManeuverThrow )
         modifiers.throwPenalty = -2;
+
+      // Caso ente seja o atacante e comandante de seu controlador seja o Ixohch, adiciona um modificador igual à diferença entre os pontos de destino dos jogadores
+      if( being == attacker && beingController.gameDeck.cards.commander instanceof m.CommanderIxohch )
+        modifiers.ixohchEffect = beingController.fatePoints.current.get() - beingOpponent.fatePoints.current.get();
 
       // Itera por origem dos pontos de modificadores
       for( let pointSource in pointSources ) {

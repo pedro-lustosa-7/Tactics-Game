@@ -171,21 +171,25 @@ defineProperties: {
     Object.oAssignByCopy( card, m.mixinAttachable.call( card ) );
 
     /// Alheia carta
-    card.unlink = function () {
-      // Identificadores
-      var [ formerActivity, formerUsage ] = [ this.activity, this.isInUse ];
-
+    card.unlink = function ( context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( this.isToken || this.sourceBeing || formerActivity != 'active' );
+        m.oAssert( context.constructor == Object );
+        m.oAssert( this.isToken || this.sourceBeing || this.activity != 'active' );
         m.oAssert( !this.attachments.external.some( attachment => attachment instanceof m.Item ) );
       }
 
+      // Identificadores
+      var formerUsage = this.isInUse,
+          dataToEmit = {
+            formerActivity: this.activity, newActivity: 'unlinked', context: context
+          };
+
       // Encerra função caso carta já esteja alheia
-      if( formerActivity == 'unlinked' ) return this;
+      if( this.activity == 'unlinked' ) return this;
 
       // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart.unlinked.emit( this, { formerActivity: formerActivity, newActivity: 'unlinked' } );
+      m.events.cardActivityStart.unlinked.emit( this, dataToEmit );
 
       // Sinaliza início da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
@@ -209,7 +213,7 @@ defineProperties: {
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.unlinked.emit( this, { formerActivity: formerActivity, newActivity: 'unlinked' } );
+      m.events.cardActivityEnd.unlinked.emit( this, dataToEmit );
 
       // Retorna carta
       return this;

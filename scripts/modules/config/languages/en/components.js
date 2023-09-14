@@ -193,6 +193,9 @@ import * as m from '../../../../modules.js';
           // Adiciona modificador de agilidade, se existente
           if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 
+          // Adiciona modificador do efeito de Ixohch, se existente
+          if( modifiers.ixohchEffect ) hoverText += `\n  ${ modifiers.ixohchEffect } from Ixohch's effect`;
+
           // Retorna texto suspenso
           return hoverText;
         },

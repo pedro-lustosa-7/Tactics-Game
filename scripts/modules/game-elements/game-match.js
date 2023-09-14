@@ -749,6 +749,9 @@ defineProperties: {
       // Caso partida seja uma simulação, avança o fluxo automaticamente
       if( match.isSimulation ) return setTimeout( this.advance.bind( this ) );
 
+      // Caso partida esteja nos períodos intersticiais, avança o fluxo automaticamente
+      if( this.period instanceof m.BreakPeriod ) return setTimeout( this.advance.bind( this ) );
+
       // Monta barra sobre notificação de aguardo de sincronização do fluxo da partida
       new m.StaticBar( {
         name: 'synchronizing-flow',
@@ -769,6 +772,9 @@ defineProperties: {
 
       // Caso haja ações a serem progredidas, realiza essa progressão
       if( m.GameAction.progressQueue.length ) return ( m.GameAction.progressExecution = m.GameAction.progress() ).next();
+
+      // Caso partida esteja nos períodos intersticiais, programa avanço imediato do fluxo
+      if( this.period instanceof m.BreakPeriod ) return this.advanceTimeout = setTimeout( progressFlow.bind( this ) );
 
       // Identificadores
       var currentParity = this.parity.parity,
@@ -792,8 +798,8 @@ defineProperties: {
         return false;
       }
 
-      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, avança o fluxo quase imediatamente
-      if( !isWithOpenMoves && !isWithActionsInProgress ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 5 )
+      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, programa avanço imediato do fluxo
+      if( !isWithOpenMoves && !isWithActionsInProgress ) this.advanceTimeout = setTimeout( progressFlow.bind( this ) )
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
       else if( !currentParityMoves.length ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 )
@@ -815,14 +821,17 @@ defineProperties: {
 
       /// Progride fluxo da partida após intervalo
       function progressFlow() {
+        // Identificadores
+        var isInBreakPeriod = this.period instanceof m.BreakPeriod;
+
         // Limpa programação para avanço do fluxo
         this.advanceTimeout = null;
 
         // Tenta progredir fluxo, e caso progressão não tenha sido bem-sucedida, encerra execução da função
         if( !this.progress() ) return;
 
-        // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation )
+        // Caso partida seja real e usuário não [esteja/tenha saído] de um período intersticial, propaga interação com o fluxo para os outros sockets na partida
+        if( !match.isSimulation && !isInBreakPeriod )
           m.sockets.current.emit( 'control-flow-progress', {
             matchName: match.name,
             data: { flowChain: flowChain, method: 'progress' }
@@ -1366,6 +1375,9 @@ defineProperties: {
     // Caso jogador tenha optado por não usar pontos de destino, encerra função
     if( !isToUseFatePoint.player ) return finishExecution();
 
+    // Remove da tela modal atual
+    fateBreakComponent.remove();
+
     // Para caso haja uma função a ser executada antes do gasto do ponto de destino
     if( middleAction ) {
       // Executa função
@@ -1395,9 +1407,6 @@ defineProperties: {
 
     // Caso o oponente não tenha os pontos de destino requeridos, encerra parada de destino
     if( opponentTotalFatePoints < requiredPoints ) return finishExecution();
-
-    // Remove da tela modal atual
-    fateBreakComponent.remove();
 
     // Define texto padrão do componente de contestação da parada de destino
     fateBreakText = m.languages.notices.getFateBreakText( 'fate-break-contestation-' + ( isOpponent ? 'player' : 'other' ), {

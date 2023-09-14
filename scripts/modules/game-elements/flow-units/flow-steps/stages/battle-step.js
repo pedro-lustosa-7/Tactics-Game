@@ -77,7 +77,7 @@ defineProperties: {
         // Itera por paridades
         for( let parity of [ 'odd', 'even' ] ) {
           // Identificadores
-          let { commander } = matchPlayers[ parity ].gameDeck.cards,
+          let { commander, beings: playerBeings } = matchPlayers[ parity ].gameDeck.cards,
               oppositeParity = parity == 'odd' ? 'even' : 'odd';
 
           // Para caso magia 'O Campeão' sinalize que o jogador alvo deve perder
@@ -94,6 +94,10 @@ defineProperties: {
 
           // Caso magia 'O Regente' impeça que jogador alvo seja afastado devido à inativação do comandante, avança iteração
           if( m.SpellTheRuler.playersWithRuler.includes( matchPlayers[ parity ] ) ) continue;
+
+          // Caso comandante do jogador seja o Gaspar e ainda haja ao menos 1 tropa de nível 4, avança iteração
+          if( commander instanceof m.CommanderGaspar && playerBeings.some( card => card.activity == 'active' && card.content.typeset.experience?.level == 4 ) )
+            continue;
 
           // Habilita vitória para jogador oposto
           matchPlayers[ oppositeParity ].isToWin = true;
