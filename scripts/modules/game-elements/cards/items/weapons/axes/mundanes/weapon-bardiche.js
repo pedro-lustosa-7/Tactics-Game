@@ -72,9 +72,12 @@ defineProperties: {
       defenses: [
         new m.ManeuverBlock( {
           modifier: 1,
+          recovery: 1,
           source: weapon
         } ),
         new m.ManeuverRepel( {
+          modifier: 0,
+          recovery: 1,
           source: weapon
         } )
       ]

@@ -55,7 +55,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Disponibilidade
-    typeset.availability = 2;
+    typeset.availability = 1;
 
     /// Duração
     typeset.duration = 'permanent';

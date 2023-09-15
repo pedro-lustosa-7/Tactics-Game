@@ -63,12 +63,15 @@ defineProperties: {
           modifier: 1,
           recovery: 3,
           damage: { slash: 5 },
+          penetration: 0,
           range: 'M2',
           source: weapon
         } ),
         new m.ManeuverThrust( {
-          recovery: 4,
+          modifier: 0,
+          recovery: 2,
           damage: { pierce: 3 },
+          penetration: 0,
           range: 'M2',
           source: weapon
         } )
@@ -77,10 +80,12 @@ defineProperties: {
       defenses: [
         new m.ManeuverBlock( {
           modifier: 2,
+          recovery: 2,
           source: weapon
         } ),
         new m.ManeuverRepel( {
-          modifier: 1,
+          modifier: 0,
+          recovery: 1,
           source: weapon
         } )
       ]

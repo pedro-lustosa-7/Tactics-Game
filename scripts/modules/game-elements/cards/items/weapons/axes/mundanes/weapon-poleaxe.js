@@ -60,6 +60,7 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverCut( {
+          modifier: 1,
           recovery: 3,
           damage: { slash: 4 },
           penetration: 1,
@@ -67,14 +68,18 @@ defineProperties: {
           source: weapon
         } ),
         new m.ManeuverThrust( {
+          modifier: 0,
           recovery: 3,
           damage: { pierce: 3 },
+          penetration: 0,
           range: 'M3',
           source: weapon
         } ),
         new m.ManeuverBash( {
+          modifier: 0,
           recovery: 3,
           damage: { blunt: 3 },
+          penetration: 0,
           range: 'M3',
           source: weapon
         } )
@@ -83,9 +88,12 @@ defineProperties: {
       defenses: [
         new m.ManeuverBlock( {
           modifier: 1,
+          recovery: 2,
           source: weapon
         } ),
         new m.ManeuverRepel( {
+          modifier: 1,
+          recovery: 2,
           source: weapon
         } )
       ]

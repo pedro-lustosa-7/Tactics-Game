@@ -46,7 +46,7 @@ defineProperties: {
     typeset.grade = 'relic';
 
     /// Empunhadura
-    typeset.wielding = 'two-handed';
+    typeset.wielding = 'multi-handed';
 
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
@@ -55,8 +55,17 @@ defineProperties: {
       new m.ManeuverCut( {
           modifier: 1,
           recovery: 3,
-          damage: { slash: 6 },
-          range: 'M3',
+          damage: { slash: 5 },
+          penetration: 0,
+          range: 'M2',
+          source: weapon
+        } ),
+        new m.ManeuverThrust( {
+          modifier: 0,
+          recovery: 2,
+          damage: { pierce: 3 },
+          penetration: 0,
+          range: 'M2',
           source: weapon
         } )
       ],
@@ -64,10 +73,12 @@ defineProperties: {
       defenses: [
         new m.ManeuverBlock( {
           modifier: 2,
+          recovery: 2,
           source: weapon
         } ),
         new m.ManeuverRepel( {
-          modifier: 1,
+          modifier: 0,
+          recovery: 1,
           source: weapon
         } )
       ]

@@ -60,8 +60,10 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverShoot( {
+          modifier: 0,
           recovery: 4,
           damage: { pierce: 1 },
+          penetration: 0,
           range: 'R0',
           source: weapon
         } )

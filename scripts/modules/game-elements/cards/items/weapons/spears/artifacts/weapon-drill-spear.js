@@ -44,7 +44,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Peso
-    typeset.weight = 'medium';
+    typeset.weight = 'light';
 
     /// Categoria
     typeset.grade = 'artifact';
@@ -57,33 +57,40 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverThrust( {
-          recovery: 3,
+          modifier: 0,
+          recovery: 4,
           damage: { pierce: 4 },
-          penetration: 3,
+          penetration: 2,
           range: 'M4',
           source: weapon
         } ),
         new m.ManeuverBash( {
-          modifier: 1,
-          recovery: 3,
+          modifier: 2,
+          recovery: 1,
           damage: { blunt: 2 },
+          penetration: 0,
           range: 'M4',
           source: weapon
         } ),
         new m.ManeuverThrow( {
-          modifier: -1,
+          modifier: -2,
+          recovery: 0,
           damage: { pierce: 4 },
-          penetration: 3,
+          penetration: 2,
+          range: 'R0',
           source: weapon
         } )
       ],
       // Defesas
       defenses: [
         new m.ManeuverBlock( {
-          modifier: 1,
+          modifier: 2,
+          recovery: 0,
           source: weapon
         } ),
         new m.ManeuverRepel( {
+          modifier: 1,
+          recovery: 4,
           source: weapon
         } )
       ]

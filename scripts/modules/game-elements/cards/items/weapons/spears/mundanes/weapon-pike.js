@@ -63,18 +63,16 @@ defineProperties: {
           modifier: -1,
           recovery: 2,
           damage: { pierce: 5 },
+          penetration: 0,
           range: 'M5',
           source: weapon
-        } ),
+        } )
       ],
       // Defesas
       defenses: [
-        new m.ManeuverBlock( {
-          modifier: -1,
-          source: weapon
-        } ),
         new m.ManeuverRepel( {
-          modifier: -1,
+          modifier: 1,
+          recovery: 2,
           source: weapon
         } )
       ]

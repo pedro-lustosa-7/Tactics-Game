@@ -84,7 +84,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Disponibilidade
-    typeset.availability = 2;
+    typeset.availability = 1;
 
     /// Polaridade
     typeset.polarity = 'positive';

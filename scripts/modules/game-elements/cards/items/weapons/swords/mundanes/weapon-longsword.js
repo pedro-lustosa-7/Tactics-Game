@@ -60,9 +60,10 @@ defineProperties: {
       // Ataques
       attacks: [
         new m.ManeuverCut( {
-          modifier: 1,
-          recovery: 3,
+          modifier: 2,
+          recovery: 2,
           damage: { slash: 6 },
+          penetration: 0,
           range: 'M3',
           source: weapon
         } )
@@ -71,10 +72,12 @@ defineProperties: {
       defenses: [
         new m.ManeuverBlock( {
           modifier: 2,
+          recovery: 1,
           source: weapon
         } ),
         new m.ManeuverRepel( {
-          modifier: 1,
+          modifier: 0,
+          recovery: 0,
           source: weapon
         } )
       ]
