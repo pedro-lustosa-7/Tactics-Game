@@ -129,6 +129,9 @@ defineProperties: {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
+      // Caso ação já tenha sido acionada, conclui-a e encerra execução da função
+      if( this.isCommitted ) return this.complete( 'finish' );
+
       // Identificadores
       var matchFlow = m.GameMatch.current.flow;
 
@@ -139,8 +142,17 @@ defineProperties: {
       if( this.commitment.type == 'dedicated' )
         matchFlow.moves.find( move => move.source == this.committer && move.isOpen ).develop( this.commitment.degree );
 
-      // Completa ação
-      this.complete( completeType );
+      // Para caso ação tenha custo de fluxo
+      if( this.flowCost ) {
+        // Altera disponibilidade do acionante para ocupado
+        this.committer.readiness.change( 'occupied' );
+
+        // Programa progressão da ação na próxima paridade do jogador alvo, quando aplicável
+        this.programProgress();
+      }
+
+      // Caso ação não atenda condição acima, completa-a imediatamente
+      else this.complete( completeType );
 
       // Indica que ação foi acionada
       this.isCommitted = true;
@@ -148,8 +160,8 @@ defineProperties: {
       // Sinaliza fim do acionamento da ação
       m.events.actionChangeEnd.commit.emit( this, { actionCommitter: this.committer, actionTarget: this.target } );
 
-      // Redefine acionamento da ação
-      this.isCommitted = false;
+      // Caso ação não tenha custo de fluxo, redefine indicação de seu acionamento
+      if( !this.flowCost ) this.isCommitted = false;
 
       // Programa avanço do fluxo caso não haja mais jogadas abertas do controlador do fluxo, ou caso ele não tenha entes preparados
       if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) )
@@ -182,6 +194,21 @@ defineProperties: {
 
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
+
+      // Ajusta custo de fluxo da ação
+      adjustFlowCost: {
+        // Apenas executa bloco para ataques 'Disparar' de bestas
+        if( !( attack.maneuver.source instanceof m.WeaponCrossbow ) || !( attack.maneuver instanceof m.ManeuverShoot ) ) break adjustFlowCost;
+
+        // Ajusta para 1 custo de fluxo da ação
+        this.flowCost = 1;
+
+        // Aplica validação padrão do custo de fluxo de ações
+        if( !m.GameAction.validateFlowCost( committer, this.flowCost ) ) return this.cancel();
+
+        // Indica que ataque não pode ser cancelado
+        isCancelableAttack = false;
+      }
 
       // Define alvo da ação
       setTarget: {
@@ -254,6 +281,9 @@ defineProperties: {
 
       // Inicia acionamento da ação
       await this.startCommit();
+
+      // Caso ação tenha custo de fluxo, encerra seu acionamento, e aguarda seu término
+      if( this.flowCost ) yield this.endCommit();
 
       // Impedimento de ações atuais do defensor
       preventActions: {
@@ -928,6 +958,9 @@ defineProperties: {
       // Limpa registro de ataque da ação
       this.attack = null;
 
+      // Zera custo de fluxo da ação
+      this.flowCost = 0;
+
       // Redefine indicação de pontos de destino requeridos pela condição 'admirável' para escolha do alvo
       this.aweRequiredFatePoints = 0;
     }
@@ -964,6 +997,10 @@ defineProperties: {
 
         // Filtra manobras que estejam sem nenhum dano
         enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => Object.values( attack.damage ).some( value => value ) );
+
+        // Para ataques livres, filtra manobras 'Disparar' de bestas
+        if( this.commitment.type == 'free' && committerManeuvers[ rank ].source instanceof m.WeaponCrossbow )
+          enabledAttacks[ rank ] = enabledAttacks[ rank ].filter( attack => !( attack instanceof m.ManeuverShoot ) );
 
         // Caso o acionante esteja vinculado a uma magia 'Casulo Eólico', filtra manobras 'Disparar' e 'Arremessar'
         if( committer.getAllCardAttachments().some( attachment => attachment instanceof m.SpellAirCocoon && attachment.content.effects.isEnabled ) )

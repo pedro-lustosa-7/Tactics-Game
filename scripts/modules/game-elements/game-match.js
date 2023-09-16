@@ -1109,8 +1109,8 @@ defineProperties: {
 
       /// Configura o objeto de evento para ações
       function configAction() {
-        // Não executa função caso ação tenha sido concluída e ainda não acionada, visto que o registro seria uma cópia do sobre o acionamento da ação
-        if( eventType == 'finish' && !event.isCommitted ) return false;
+        // Não executa função caso ação tenha sido concluída e [ainda não acionada/seja atacar], visto que o registro seria uma cópia de um já existente
+        if( eventType == 'finish' && ( !event.isCommitted || event instanceof m.ActionAttack ) ) return false;
 
         // Identificadores
         var description = eventType == 'prevent' ?

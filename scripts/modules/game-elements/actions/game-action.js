@@ -247,7 +247,7 @@ defineProperties: {
       return this;
     }
 
-    /// Progama progressão da ação em períodos do combate
+    /// Programa progressão da ação em períodos do combate
     action.programProgress = function () {
       // Identificadores pré-validação
       var matchFlow = m.GameMatch.current.flow;
@@ -322,8 +322,8 @@ defineProperties: {
       // Realiza execução pós-acionamento da ação, e conclui ação caso não sejam sinalizadas novas re-execuções
       if( ( await this.currentExecution.next() ).done ) this.complete( 'finish' )
 
-      // Para caso ação ainda deva ser pós-executada posteriormente
-      else {
+      // Para caso execução da ação não tenha sido concluída e ela não seja 'Atacar'
+      else if( !( this instanceof m.ActionAttack ) ) {
         // Registra execução atual da ação
         m.GameMatch.current.log.addEntry( { eventTarget: this } );
 

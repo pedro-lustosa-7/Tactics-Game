@@ -64,6 +64,8 @@ import * as m from '../../../../modules.js';
 
       // Identifica texto a ser retornado em função do nome da ação passada
       switch( action.name ) {
+        case 'action-attack':
+          return `Atacando ${ action.target.content.designation.full } ${ snippets.getCardPosition( action.target ) }` + finishmentText;
         case 'action-engage':
           return `Engajando em ${ action.target.name }` + finishmentText;
         case 'action-disengage':
@@ -73,7 +75,7 @@ import * as m from '../../../../modules.js';
         case 'action-channel': {
           // Identificadores
           let [ spell, spellTarget ] = [ action.target, action.target.target ],
-              targetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, action.committer ).trim();
+              targetSnippet = snippets.getSpellTargetSnippet( spellTarget, action.committer ).trim();
 
           // Para caso exista um trecho sobre o alvo
           if( targetSnippet ) {
@@ -81,7 +83,7 @@ import * as m from '../../../../modules.js';
             targetSnippet = ' ' + targetSnippet;
 
             // Caso alvo não seja o acionante e esteja em uma casa, adiciona essa informação
-            if( spellTarget != action.committer && spellTarget.slot ) targetSnippet += ` ${ m.languages.snippets.getCardPosition( spellTarget ) }`;
+            if( spellTarget != action.committer && spellTarget.slot ) targetSnippet += ` ${ snippets.getCardPosition( spellTarget ) }`;
           }
 
           // Retorna texto
@@ -90,7 +92,7 @@ import * as m from '../../../../modules.js';
         case 'action-sustain': {
           // Identificadores
           let [ spell, spellTarget ] = [ action.target, action.target.target ],
-              targetSnippet = m.languages.snippets.getSpellTargetSnippet( spellTarget, action.committer ).trim();
+              targetSnippet = snippets.getSpellTargetSnippet( spellTarget, action.committer ).trim();
 
           // Para caso exista um trecho sobre o alvo
           if( targetSnippet ) {
@@ -98,7 +100,7 @@ import * as m from '../../../../modules.js';
             targetSnippet = ' ' + targetSnippet;
 
             // Caso alvo não seja o acionante e esteja em uma casa, adiciona essa informação
-            if( spellTarget != action.committer && spellTarget.slot ) targetSnippet += ` ${ m.languages.snippets.getCardPosition( spellTarget ) }`;
+            if( spellTarget != action.committer && spellTarget.slot ) targetSnippet += ` ${ snippets.getCardPosition( spellTarget ) }`;
           }
 
           // Retorna texto
