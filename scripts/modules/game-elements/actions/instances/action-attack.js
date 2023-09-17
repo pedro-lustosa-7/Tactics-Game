@@ -129,8 +129,8 @@ defineProperties: {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
-      // Caso ação já tenha sido acionada, conclui-a e encerra execução da função
-      if( this.isCommitted ) return this.complete( 'finish' );
+      // Caso ação já tenha sido acionada, finaliza-a e encerra execução da função
+      if( this.isCommitted ) return this.complete( completeType );
 
       // Identificadores
       var matchFlow = m.GameMatch.current.flow;
@@ -366,8 +366,8 @@ defineProperties: {
         while( m.GameMatch.getActiveBreaks().length )
           yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => action.currentExecution?.next() ), { once: true } );
 
-        // Caso ação tenha sido impedida por falta de pontos de ataque, encerra sua execução
-        if( preventAttackOnLackOfPoints() ) return;
+        // Caso prosseguimento da ação não tenha sido revalidado, encerra sua execução
+        if( !revalidateActionProgress() ) return;
       }
 
       // Define defesas válidas
@@ -390,6 +390,9 @@ defineProperties: {
 
             // Filtra defesas inválidas para o ataque de acionante
             if( !attack.maneuver.defenses.includes( defense.constructor ) ) continue;
+
+            // Caso ataque seja 'Bater' e de um mangual, filtra defesa 'Bloquear'
+            if( attack.maneuver.source instanceof m.WeaponFlail && attack.maneuver instanceof m.ManeuverBash && defense instanceof m.ManeuverBlock ) continue;
 
             // Adiciona defesa alvo ao arranjo de defesas válidas
             validDefenses.push( {
@@ -657,6 +660,12 @@ defineProperties: {
 
           // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
           if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack );
+
+          // Caso arma usada na defesa da parada tenha sido um escutum, quando aplicável registra pontos de defesa usados
+          else if( defense?.maneuver.source instanceof m.WeaponScutum ) defense.maneuver.source.content.effects.withstandDamage( combatBreak );
+
+          // Caso arma usada na defesa da parada tenha sido um ranseur, quando aplicável afasta arma atacante
+          else if( defense?.maneuver.source instanceof m.WeaponRanseur ) defense.maneuver.source.content.effects.removeWeapon( combatBreak );
         }
 
         // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate
@@ -857,18 +866,30 @@ defineProperties: {
         return this.cancel();
       }
 
-      /// Verifica pontos de manobra atuais, impedindo ação caso ataque não possa mais ser desferido
-      function preventAttackOnLackOfPoints() {
-        if( !attack.maneuverSource.currentPoints ) {
-          // Notifica usuário sobre impedimento do ataque
-          m.noticeBar.show(
-            m.languages.notices.getInvalidationText( 'attack-prevented-by-lack-of-points', { attacker: committer } ),
-            !m.GameMatch.isSimulation && isOpponent ? 'green' : 'red'
-          );
+      /// Revalida execução da ação, para caso um ataque livre tenha sido desferido
+      function revalidateActionProgress() {
+        // Identificadores
+        var invalidationMessage = '';
 
-          // Finaliza acionamento da ação, enquanto impedindo prosseguimento do ataque
-          return action.endCommit( 'prevent' );
-        }
+        // Caso eventual arma a ser usada no ataque não esteja mais ativa, define mensagem de invalidação apropriada
+        if( attack.maneuver.source instanceof m.Weapon && attack.maneuver.source.activity != 'active' )
+          invalidationMessage ||= 'attack-prevented-by-removed-weapon';
+
+        // Caso não haja mais pontos disponíveis na fonte de manobras do ataque, define mensagem de invalidação apropriada
+        if( !attack.maneuverSource.currentPoints )
+          invalidationMessage ||= 'attack-prevented-by-lack-of-points';
+
+        // Caso não tenha sido gerada uma mensagem de invalidação, indica que ação pode prosseguir
+        if( !invalidationMessage ) return true;
+
+        // Notifica usuário sobre impedimento do ataque
+        m.noticeBar.show(
+          m.languages.notices.getInvalidationText( invalidationMessage, { attacker: committer } ),
+          !m.GameMatch.isSimulation && isOpponent ? 'green' : 'red'
+        );
+
+        // Finaliza acionamento da ação, enquanto impedindo prosseguimento do ataque
+        action.endCommit( 'prevent' );
       }
 
       /// Valida início de eventual parada de destino sobre impedimento de ações, quando iniciada por força de um ataque livre
@@ -879,8 +900,8 @@ defineProperties: {
         // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
         if( !fateBreak?.name.startsWith( 'prevent-actions-fate-break-' ) ) return;
 
-        // Caso ataque original tenha sido impedido por falta de pontos, indica que parada de destino deve ser desconsiderada
-        if( preventAttackOnLackOfPoints() ) fateBreak.isToSkip = true;
+        // Caso ação não seja mais válida, indica que parada de destino deve ser desconsiderada
+        if( !revalidateActionProgress() ) fateBreak.isToSkip = true;
       }
     }
 

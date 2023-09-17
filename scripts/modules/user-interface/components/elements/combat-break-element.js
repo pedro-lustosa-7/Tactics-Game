@@ -723,21 +723,24 @@ defineProperties: {
     }
 
     /// Calcula pontos de ataque a serem infligidos ao fim da parada
-    component.gaugeInflictedAttack = function () {
+    component.gaugeInflictedAttack = function ( isUnboundedPoints = false ) {
       // Identificadores
       var { body } = this,
           { sections: bodySections } = body,
           { attack, defense, attackModifiers, defenseModifiers } = bodySections,
           inflictedPoints = 0;
 
-      // Subtrai modificadores de defesa dos modificadores da ataque
+      // Subtrai modificadores de defesa dos modificadores de ataque
       inflictedPoints = Number( attackModifiers.body.assignedPoints.text ) - Number( defenseModifiers.body.assignedPoints.text );
 
       // Subtrai modificador de combate dos pontos de defesa
       inflictedPoints = Math.min( 10, Math.max( 0, Number( defense.body.assignedPoints.text ) - inflictedPoints ) );
 
       // Subtrai pontos de defesa ajustados dos pontos de ataque
-      inflictedPoints = Math.min( 10, Math.max( 0, Number( attack.body.assignedPoints.text ) - inflictedPoints ) );
+      inflictedPoints = Number( attack.body.assignedPoints.text ) - inflictedPoints;
+
+      // Caso pontos finais da parada devam ser retornados sob seus limites mínimo e máximo, realiza essa delimitação
+      if( !isUnboundedPoints ) inflictedPoints = Math.min( 10, Math.max( 0, inflictedPoints ) );
 
       // Retorna pontos de ataque a serem infligidos
       return inflictedPoints;
@@ -1008,6 +1011,9 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( modal instanceof m.GameModal );
+
+      // Nulifica execução atual da parada de combate
+      this.currentExecution = null;
 
       // Remove do canvas barras estáticas sobre parada do combate, quando existentes
       for( let bar of combatBreakBars ) bar.remove();

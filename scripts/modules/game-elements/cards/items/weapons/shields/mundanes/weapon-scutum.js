@@ -28,6 +28,11 @@ export const WeaponScutum = function ( config = {} ) {
 
   // Superconstrutor
   m.WeaponShield.call( this, config );
+
+  // Eventos
+
+  /// Para zerar pontos de defesa efetivos já gastos após arma ser removida
+  m.events.cardActivityEnd.removed.add( this, this.clearCustomData );
 }
 
 /// Propriedades do construtor
@@ -40,6 +45,14 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponScutum );
 
+    // Atribuição de propriedades iniciais
+
+    /// Limpa dados próprios da carta
+    weapon.clearCustomData = function () {
+      // Zera pontos de defesa efetivos já gastos
+      this.content.effects.spentDefensePoints = 0;
+    }
+
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
@@ -50,7 +63,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Peso
-    typeset.weight = 'heavy';
+    typeset.weight = 'medium';
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
@@ -87,6 +100,45 @@ defineProperties: {
         } )
       ]
     };
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Registro de pontos efetivos de defesa usados contra ataques cortantes
+    effects.spentDefensePoints = 0;
+
+    /// Computa pontos de defesa usados, e afasta arma após certo valor
+    effects.withstandDamage = function ( combatBreak ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( combatBreak instanceof m.CombatBreakElement );
+        m.oAssert( combatBreak.currentExecution );
+        m.oAssert( combatBreak.defense?.maneuver.source == weapon );
+      }
+
+      // Identificadores
+      var { defense, damages } = combatBreak,
+          mainDamage = damages[ 0 ];
+
+      // Não executa função caso defesa usada não tenha sido 'Bloquear'
+      if( !( defense.maneuver instanceof m.ManeuverBlock ) ) return;
+
+      // Não executa função caso dano principal não tenha sido um cortante
+      if( !( mainDamage instanceof m.DamageSlash ) ) return;
+
+      // Captura o menor valor entre pontos de defesa e de ataque usados
+      let { attack: attackPoints, defense: defensePoints } = combatBreak.getAssignedPoints(),
+          effectiveDefensePoints = Math.min( attackPoints, defensePoints );
+
+      // Caso não haja pontos efetivos de defesa, encerra função
+      if( effectiveDefensePoints <= 0 ) return;
+
+      // Registra pontos efetivos de defesa
+      this.spentDefensePoints += effectiveDefensePoints;
+
+      // Caso pontos efetivos de defesa já usados sejam iguais ou maiores que 10, programa afastamento da arma
+      if( this.spentDefensePoints >= 10 ) m.events.breakEnd.combat.add( m.GameMatch.current, () => weapon.inactivate( 'withdrawn' ), { once: true } );
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

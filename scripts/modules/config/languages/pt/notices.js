@@ -438,8 +438,10 @@ import * as m from '../../../../modules.js';
         return `Esse ente não pode ser um alvo direto de magias.`;
       case 'attack-rapture-too-high-health':
         return `Esse ente precisa estar com no máximo ${ config.maxHealth } ponto${ config.maxHealth == 1 ? '' : 's' } de vida para ser mirável por essa manobra.`;
+      case 'attack-prevented-by-removed-weapon':
+        return `O ataque de ${ config.attacker.content.designation.full } foi impedido devido a sua arma ter sido removida.`;
       case 'attack-prevented-by-lack-of-points':
-        return `O ataque de ${ config.attacker.content.designation.title } foi impedido devido à falta de pontos para seu acionamento.`;
+        return `O ataque de ${ config.attacker.content.designation.full } foi impedido devido à falta de pontos para seu acionamento.`;
       case 'target-occupant-able-to-commit-relocate':
         return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
       case 'target-occupant-able-to-do-distinct-move':

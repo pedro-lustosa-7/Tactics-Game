@@ -141,8 +141,9 @@ defineProperties: {
         if( !( this.slot?.environment instanceof m.Table ) ) this.deck.owner.pool.put( this );
       }
 
-      // Para equipamentos ativos, desequipa equipamento, ou, se ele for invinculável ou embutido, apenas o desusa
-      if( this.activity == 'active' ) !this.isToAttach || this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
+      // Para equipamentos ativos, desequipa equipamento, ou apenas o desusa, caso ele seja invinculável ou embutido e a nova atividade seja a suspensa
+      if( this.activity == 'active' )
+        !this.isToAttach || this.isEmbedded && newActivity == 'suspended' ? this.disuse() : this.attacher.unequip( this );
 
       // Altera atividade
       this.activity = newActivity;

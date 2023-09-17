@@ -82,6 +82,38 @@ defineProperties: {
         } )
       ]
     };
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Quando aplicável, afasta arma contra a que esta se defendeu com 'Repelir'
+    effects.removeWeapon = function ( combatBreak ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( combatBreak instanceof m.CombatBreakElement );
+        m.oAssert( combatBreak.currentExecution );
+        m.oAssert( combatBreak.defense?.maneuver.source == weapon );
+      }
+
+      // Identificadores
+      var { attack, defense } = combatBreak,
+          attackSource = attack.maneuver.source;
+
+      // Não executa função caso defesa usada não tenha sido 'Repelir'
+      if( !( defense.maneuver instanceof m.ManeuverRepel ) ) return;
+
+      // Não executa função caso ataque não tenha sido provocado por uma arma
+      if( !( attackSource instanceof m.Weapon ) ) return;
+
+      // Captura pontos de ataque a serem infligidos ao fim da parada, desconsiderando seus limites mínimo e máximo
+      let attackPoints = combatBreak.gaugeInflictedAttack( true );
+
+      // Caso pontos finais de defesa não tenham sido superiores aos de ataque por ao menos 3 pontos, encerra função
+      if( attackPoints > -3 ) return;
+
+      // Programa afastamento da arma atacante
+      m.events.breakEnd.combat.add( m.GameMatch.current, () => attackSource.inactivate( 'withdrawn' ), { once: true } );
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

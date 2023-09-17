@@ -685,7 +685,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ranseures são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de desarmar o adversário.',
                 effects:
-                  'Em paradas de combate de sua defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de 3 pontos ou mais.'
+                  'Ao fim de paradas de combate em que esta arma use a defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada caso seus pontos de ataque sejam menores que os pontos finais de defesa por uma diferença de 3 pontos ou mais.'
               };
             case 'halberd':
               return {
@@ -723,18 +723,15 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Rodelas são escudos redondos de médio porte, geralmente metálicos. Elas balanceam proteção e mobilidade.'
               };
-            case 'scutum': {
-              // Define variável para texto sobre efeito
-              let damageLimit = cardSize == 'large' ? 150 : cardSize == 'medium' ? 100 : 50;
-
+            case 'scutum':
               return {
                 title: 'Escutum',
                 epigraph:
-                  'Escutuns são grandes escudos retangulares de madeira, geralmente capazes de cobrir seu portador por inteiro. Conferem ótima proteção, mas são frágeis, e tendem a rachar ante fortes colisões.',
+                  'Escutuns são grandes escudos retangulares de madeira, geralmente capazes de cobrir seu portador por inteiro. Conferem ótima proteção, mas tendem a rachar ante fortes colisões.',
                 effects:
-                  `Esta arma é afastada após sua defesa "bloquear" impedir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
+                  'Em paradas de combate em que esta arma use a defesa "bloquear" contra um ataque cujo dano principal seja de corte, esta arma registra o menor valor entre os pontos de ataque e de defesa da respectiva parada de combate.\n\n' +
+                  'Ao fim de uma parada de combate, esta arma é afastada caso a soma dos pontos registrados por ela ao longo de paradas de combate seja maior que 9.'
               };
-            }
             case 'aspis':
               return {
                 title: 'Áspide',

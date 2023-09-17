@@ -28,6 +28,11 @@ export const WeaponGada = function ( config = {} ) {
 
   // Superconstrutor
   m.WeaponMace.call( this, config );
+
+  // Eventos
+
+  /// Para atordoar alvo caso seja infligido um dano crítico via 'Bater'
+  m.events.damageChangeEnd.inflict.add( this, this.content.effects.stunTarget, { context: this.content.effects } );
 }
 
 /// Propriedades do construtor
@@ -77,6 +82,35 @@ defineProperties: {
         } )
       ]
     };
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Atordoa alvo de ataques 'Bater'
+    effects.stunTarget = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, eventTarget, mainDamage, damageTarget } = eventData,
+          matchFlow = m.GameMatch.current.flow;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'damage-change' && eventType == 'inflict' && eventTarget == weapon && mainDamage instanceof m.DamageBlunt );
+
+      // Não executa função caso não se esteja no período do combate
+      if( !( matchFlow.period instanceof m.CombatPeriod ) ) return;
+
+      // Não executa função caso manobra que provocou o dano não tenha sido 'Bater'
+      if( !( mainDamage.maneuver instanceof m.ManeuverBash ) ) return;
+
+      // Não executa função caso dano não tenha sido um crítico
+      if( !mainDamage.isCritical ) return;
+
+      // Não executa função caso alvo do dano não seja um ente biótico
+      if( !( damageTarget instanceof m.BioticBeing ) ) return;
+
+      // Atordoa alvo do dano
+      new m.ConditionStunned().apply( damageTarget, matchFlow.parity );
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

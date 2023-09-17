@@ -438,8 +438,10 @@ import * as m from '../../../../modules.js';
         return `This being cannot be a direct target of spells.`;
       case 'attack-rapture-too-high-health':
         return `This being needs to have at most ${ config.maxHealth } health point${ config.maxHealth == 1 ? '' : 's' } to be targetable by this maneuver.`;
+      case 'attack-prevented-by-removed-weapon':
+        return `The attack of ${ config.attacker.content.designation.full } was prevented due to its weapon having been removed.`;
       case 'attack-prevented-by-lack-of-points':
-        return `The attack of ${ config.attacker.content.designation.title } was prevented due to the lack of points for its commitment.`;
+        return `The attack of ${ config.attacker.content.designation.full } was prevented due to the lack of points for its commitment.`;
       case 'target-occupant-able-to-commit-relocate':
         return 'The target\'s current occupant must be able to commit "relocate".';
       case 'target-occupant-able-to-do-distinct-move':

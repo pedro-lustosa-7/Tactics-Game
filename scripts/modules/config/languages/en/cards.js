@@ -685,7 +685,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ranseurs are spears with laminated side projections, capable of better intercepting attacks and disarming the opponent.',
                 effects:
-                  'In combat breaks of its "repel" defense against a weapon\'s attack, the attacking weapon is withdrawn if its attack points are less than the final defense points by a difference of 3 points or more.'
+                  'At the end of combat breaks in which this weapon uses the "repel" defense against a weapon\'s attack, the attacking weapon is withdrawn if its attack points are less than the final defense points by a difference of 3 points or more.'
               };
             case 'halberd':
               return {
@@ -723,18 +723,15 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Rondaches are medium-sized round shields, usually made of metal. They balance protection and mobility.'
               };
-            case 'scutum': {
-              // Define variável para texto sobre efeito
-              let damageLimit = cardSize == 'large' ? 150 : cardSize == 'medium' ? 100 : 50;
-
+            case 'scutum':
               return {
                 title: 'Scutum',
                 epigraph:
-                  'Scutums are large rectangular wooden shields, usually capable of covering their bearer entirely. They provide great protection, but are fragile, and tend to crack when subjected to strong collisions.',
+                  'Scutums are large rectangular wooden shields, usually capable of covering their bearer entirely. They provide great protection, but tend to crack when subjected to strong collisions.',
                 effects:
-                  `This weapon is withdrawn after its "block" defense prevents, over 1 or more commitments, a total of ${ damageLimit } damage points.`
+                  'In combat breaks in which this weapon uses the "block" defense against an attack whose main damage is slashing, this weapon registers the lowest value between the respective combat break\'s attack and defense points.\n\n' +
+                  'At the end of a combat break, this weapon is withdrawn if the sum of the points registered by it over the course of combat breaks is greater than 9.'
               };
-            }
             case 'aspis':
               return {
                 title: 'Aspis',
