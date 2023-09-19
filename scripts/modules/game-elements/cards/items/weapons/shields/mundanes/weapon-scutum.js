@@ -107,7 +107,7 @@ defineProperties: {
     /// Registro de pontos efetivos de defesa usados contra ataques cortantes
     effects.spentDefensePoints = 0;
 
-    /// Computa pontos de defesa usados, e afasta arma após certo valor
+    /// Registra pontos de defesa usados
     effects.withstandDamage = function ( combatBreak ) {
       // Validação
       if( m.app.isInDevelopment ) {
@@ -137,7 +137,47 @@ defineProperties: {
       this.spentDefensePoints += effectiveDefensePoints;
 
       // Caso pontos efetivos de defesa já usados sejam iguais ou maiores que 10, programa afastamento da arma
-      if( this.spentDefensePoints >= 10 ) m.events.breakEnd.combat.add( m.GameMatch.current, () => weapon.inactivate( 'withdrawn' ), { once: true } );
+      if( this.spentDefensePoints >= 10 ) m.events.breakEnd.combat.add( m.GameMatch.current, this.removeWeapon, { once: true } );
+    }
+
+    /// Remove esta arma, por força de seu efeito
+    effects.removeWeapon = function () {
+      // Identificadores
+      var isOpponent = m.GamePlayer.current == weapon.getRelationships().opponent,
+          weaponOwner = weapon.owner;
+
+      // Não executa função caso a arma já tenha sido removida
+      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( weapon.activity ) ) return;
+
+      // Afasta a arma
+      weapon.inactivate( 'withdrawn' );
+
+      // Notifica usuário sobre afastamento da arma
+      m.noticeBar.show(
+        m.languages.notices.getOutcome( 'weapon-withdrawn-by-its-effect', { owner: weaponOwner } ),
+        !m.GameMatch.current.isSimulation && isOpponent ? 'green' : 'red'
+      );
+
+      // Adiciona entrada de registro sobre o efeito da arma
+      addLogEntry: {
+        // Identificadores
+        let match = m.GameMatch.current,
+            flowChain = match.flow.toChain(),
+            logData = {
+              name: weapon.name,
+              type: 'card-effect',
+              description: m.languages.notices.getOutcome( 'weapon-withdrawn-by-its-effect', { owner: weaponOwner, isFull: true } )
+            };
+
+        // Indica início do registro do evento
+        m.events.logChangeStart.insert.emit( match, { event: weapon, data: logData, flowChain: flowChain } );
+
+        // Atualiza arranjo de eventos do estágio em que se estiver
+        match.log.body[ flowChain ].events.push( logData );
+
+        // Indica fim do registro do evento
+        m.events.logChangeEnd.insert.emit( match, { event: weapon, data: logData, flowChain: flowChain } );
+      }
     }
   }
 

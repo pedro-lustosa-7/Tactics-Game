@@ -86,8 +86,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Quando aplicável, afasta arma contra a que esta se defendeu com 'Repelir'
-    effects.removeWeapon = function ( combatBreak ) {
+    /// Verifica possibilidade de afastamento de uma arma atacante
+    effects.checkWeaponRemoval = function ( combatBreak ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( combatBreak instanceof m.CombatBreakElement );
@@ -112,7 +112,50 @@ defineProperties: {
       if( attackPoints > -3 ) return;
 
       // Programa afastamento da arma atacante
-      m.events.breakEnd.combat.add( m.GameMatch.current, () => attackSource.inactivate( 'withdrawn' ), { once: true } );
+      m.events.breakEnd.combat.add( m.GameMatch.current, () => this.removeWeapon( attackSource ), { context: this, once: true } );
+    }
+
+    /// Remove uma arma atacante, por força do efeito desta arma
+    effects.removeWeapon = function ( attackingWeapon ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( attackingWeapon instanceof m.Weapon );
+
+      // Identificadores
+      var isOpponent = m.GamePlayer.current == attackingWeapon.getRelationships().opponent,
+          weaponOwner = attackingWeapon.owner;
+
+      // Não executa função caso a arma alvo já tenha sido removida
+      if( [ 'withdrawn', 'ended', 'unlinked' ].includes( attackingWeapon.activity ) ) return;
+
+      // Afasta a arma
+      attackingWeapon.inactivate( 'withdrawn' );
+
+      // Notifica usuário sobre afastamento da arma
+      m.noticeBar.show(
+        m.languages.notices.getOutcome( 'weapon-ranseur-effect', { owner: weaponOwner } ),
+        !m.GameMatch.current.isSimulation && isOpponent ? 'green' : 'red'
+      );
+
+      // Adiciona entrada de registro sobre o efeito da arma
+      addLogEntry: {
+        // Identificadores
+        let match = m.GameMatch.current,
+            flowChain = match.flow.toChain(),
+            logData = {
+              name: weapon.name,
+              type: 'card-effect',
+              description: m.languages.notices.getOutcome( 'weapon-ranseur-effect', { owner: weaponOwner, isFull: true } )
+            };
+
+        // Indica início do registro do evento
+        m.events.logChangeStart.insert.emit( match, { event: weapon, data: logData, flowChain: flowChain } );
+
+        // Atualiza arranjo de eventos do estágio em que se estiver
+        match.log.body[ flowChain ].events.push( logData );
+
+        // Indica fim do registro do evento
+        m.events.logChangeEnd.insert.emit( match, { event: weapon, data: logData, flowChain: flowChain } );
+      }
     }
   }
 

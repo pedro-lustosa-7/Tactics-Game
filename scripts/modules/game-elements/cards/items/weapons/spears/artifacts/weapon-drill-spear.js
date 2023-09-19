@@ -60,7 +60,7 @@ defineProperties: {
           modifier: 0,
           recovery: 4,
           damage: { pierce: 4 },
-          penetration: 2,
+          penetration: 3,
           range: 'M4',
           source: weapon
         } ),
@@ -76,7 +76,7 @@ defineProperties: {
           modifier: -2,
           recovery: 0,
           damage: { pierce: 4 },
-          penetration: 2,
+          penetration: 3,
           range: 'R0',
           source: weapon
         } )

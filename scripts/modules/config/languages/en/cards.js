@@ -569,30 +569,38 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When in doubt whether a simple club will be enough for a fight, primitive peoples often add spikes to it.'
               };
-            case 'flanged-mace':
+            case 'flanged-mace': {
+              // Define variável para texto sobre efeito
+              let maxPenetration = cardSize == 'large' ? 6 : cardSize == 'medium' ? 4 : 2;
+
               return {
                 title: 'Flanged Mace',
                 epigraph:
                   'Flanged maces counter heavy armor in particular, as their flanges minimize the risk of collisions against it being deflected.',
                 effects:
-                  'The penetration of its "bash" attack does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".'
+                  `In combat breaks, the penetration of this weapon's "bash" attack becomes equal to the lesser of ${ maxPenetration } and the sum of the defender's blunt resistances from: garments whose weight is medium and heavy; "Ironskin"; for golems, the natural resistance.`
               };
-            case 'war-hammer':
+            }
+            case 'war-hammer': {
+              // Define variável para texto sobre efeito
+              let maxPenetration = cardSize == 'large' ? 6 : cardSize == 'medium' ? 4 : 2;
+
               return {
                 title: 'War Hammer',
                 epigraph:
                   'War hammers are designed to destroy heavy armor – and whoever is wearing it.',
                 effects:
-                  'The penetration of its "bash" attack does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
+                  `In combat breaks, the penetration of this weapon's "bash" attack becomes equal to the lesser of ${ maxPenetration } and the sum of the defender's blunt resistances from: garments whose weight is medium and heavy; "Ironskin"; for golems, the natural resistance.\n\n` +
                   'This weapon is withdrawn if its "thrust" attack inflicts on its target at least 1 attack point but does not remove them.'
               };
+            }
             case 'gada':
               return {
                 title: 'Gada',
                 epigraph:
                   'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'If its "bash" attack inflicts critical damage, its target is stunned for the remainder of the current parity.'
+                  'If this weapon\'s "bash" attack inflicts critical damage, its target is stunned for the remainder of the current parity.'
               };
             case 'flail':
               return {
@@ -600,7 +608,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Flails do not make accurate attacks, but since their attacks are made in quick succession, eventually one hits its target.',
                 effects:
-                  'Its "bash" attack cannot be defended with "block".'
+                  'This weapon\'s "bash" attack cannot be defended with "block".'
               };
             case 'smasher-maul':
               return {
@@ -608,7 +616,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'If its "bash" attack inflicts critical damage, its target: is withdrawn, if they are attached to "Stoneskin"; otherwise, is stunned for the remainder of the current parity.'
+                  'If this weapon\'s "bash" attack inflicts critical damage, its target: is withdrawn, if they are attached to "Stoneskin"; otherwise, is stunned for the remainder of the current parity.'
               };
             case 'gladius':
               return {
@@ -677,7 +685,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Easy to produce and easy to use, few are the armies that do not make spears their main melee weapon.',
                 effects:
-                  'Its "throw" attack withdraws this weapon if it does not remove its target.'
+                  'This weapon\'s "throw" attack withdraws the weapon if it does not remove its target.'
               };
             case 'ranseur':
               return {
@@ -709,7 +717,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'If thrust properly, this spear makes its way into the body of enemies protected even by heavy armor.',
                 effects:
-                  'Its "throw" attack withdraws this weapon if it does not remove its target.'
+                  'This weapon\'s "throw" attack withdraws the weapon if it does not remove its target.'
               };
             case 'buckler':
               return {
@@ -768,7 +776,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Crossbows cannot be fired as quickly as bows and slings, but their shots are usually more powerful, and they require little practice to be used effectively.',
                 effects:
-                  'Its "shoot" attack: has a flow cost, of 1 segment; does not make free attacks.'
+                  'This weapon\'s "shoot" attack: has an 1 segment flow cost; does not make free attacks.'
               };
             case 'gambeson':
               return {

@@ -306,7 +306,7 @@ defineProperties: {
         // Notifica usuário sobre ação a ser impedida
         m.noticeBar.show(
           m.languages.notices.getOutcome( 'action-prevented', { action: this, isInvalid: true } ),
-          !m.GameMatch.isSimulation && m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ) ? 'green' : 'red'
+          !m.GameMatch.current.isSimulation && m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ) ? 'green' : 'red'
         );
 
         // Impede ação

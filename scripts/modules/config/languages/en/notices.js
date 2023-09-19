@@ -1739,6 +1739,40 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `The attack of ${ committerName } via "${ spellName }" was not made, because it was no longer valid.`;
       }
+      case 'weapon-withdrawn-by-its-effect': {
+        // Identificadores
+        let { owner, isFull = false } = config,
+            ownerName = owner.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do dono com índice de sua posição no baralho ante outras cartas com a mesma designação
+          ownerName += owner.content.designation.getIndex( true );
+
+          // Complementa nome do dono com indicação de em que casa está
+          ownerName += m.languages.snippets.getCardPosition( owner );
+        }
+
+        // Retorno do texto
+        return `The weapon used by ${ ownerName } in the last combat break was withdrawn, due to its effect.`;
+      }
+      case 'weapon-ranseur-effect': {
+        // Identificadores
+        let { owner, isFull = false } = config,
+            ownerName = owner.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do dono com índice de sua posição no baralho ante outras cartas com a mesma designação
+          ownerName += owner.content.designation.getIndex( true );
+
+          // Complementa nome do dono com indicação de em que casa está
+          ownerName += m.languages.snippets.getCardPosition( owner );
+        }
+
+        // Retorno do texto
+        return `The weapon used by ${ ownerName } in the last combat break was withdrawn, due to the effect of the defender's ranseur.`;
+      }
       case 'spell-the-truce-effect':
         return `The effect of the spell "The Truce" was triggered, prematurely ending the post-combat and its battle turn.`;
       default:

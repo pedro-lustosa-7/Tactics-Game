@@ -571,6 +571,9 @@ defineProperties: {
             [ attackerManeuvers, defenderManeuvers ] = [ attacker.content.stats.effectivity.maneuvers, defender.content.stats.effectivity.maneuvers ],
             [ attackerAttributes, defenderAttributes ] = [ attacker.content.stats.attributes, defender.content.stats.attributes ];
 
+        // Quando aplicável, realiza configurações a serem executadas após início da parada de combate
+        for( let maneuver of [ attack.maneuver, defense?.maneuver ] ) maneuver?.source?.content.effects.configOnCombatBreak?.( combatBreak );
+
         // Condução da parada de combate
         combatBreakFlow: {
           // Identificadores
@@ -659,13 +662,17 @@ defineProperties: {
             defenderAttributes.reduce( assignedPoints.defenseModifiers.agility ?? 0, 'agility', { triggeringCard: defender } );
 
           // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
-          if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack );
+          if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack )
+
+          // Caso arma usada no ataque da parada seja passível de ser removida, quando aplicável verifica possibilidade de seu afastamento
+          else if( [ m.WeaponWarHammer, m.WeaponDefaultSpear ].some( constructor => attack.maneuver.source instanceof constructor ) )
+            attack.maneuver.source.content.effects.checkWeaponRemoval( combatBreak );
 
           // Caso arma usada na defesa da parada tenha sido um escutum, quando aplicável registra pontos de defesa usados
-          else if( defense?.maneuver.source instanceof m.WeaponScutum ) defense.maneuver.source.content.effects.withstandDamage( combatBreak );
+          if( defense?.maneuver.source instanceof m.WeaponScutum ) defense.maneuver.source.content.effects.withstandDamage( combatBreak )
 
-          // Caso arma usada na defesa da parada tenha sido um ranseur, quando aplicável afasta arma atacante
-          else if( defense?.maneuver.source instanceof m.WeaponRanseur ) defense.maneuver.source.content.effects.removeWeapon( combatBreak );
+          // Caso arma usada na defesa da parada tenha sido um ranseur, quando aplicável verifica possibilidade de afastamento da arma atacante
+          else if( defense?.maneuver.source instanceof m.WeaponRanseur ) defense.maneuver.source.content.effects.checkWeaponRemoval( combatBreak );
         }
 
         // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate
@@ -885,7 +892,7 @@ defineProperties: {
         // Notifica usuário sobre impedimento do ataque
         m.noticeBar.show(
           m.languages.notices.getInvalidationText( invalidationMessage, { attacker: committer } ),
-          !m.GameMatch.isSimulation && isOpponent ? 'green' : 'red'
+          !m.GameMatch.current.isSimulation && isOpponent ? 'green' : 'red'
         );
 
         // Finaliza acionamento da ação, enquanto impedindo prosseguimento do ataque

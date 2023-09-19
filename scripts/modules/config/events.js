@@ -170,7 +170,7 @@ defineProperties: {
         }
 
         // Adiciona aos dados de evento aquele que engatilhou ativação da cadeia de eventos
-        eventData.eventName = eventNames[0];
+        eventData.eventName = eventNames[ 0 ];
 
         // Adiciona aos dados de evento sua categoria
         eventData.eventCategory = eventData.eventName.slice( 0, eventData.eventName.search( offset ) );

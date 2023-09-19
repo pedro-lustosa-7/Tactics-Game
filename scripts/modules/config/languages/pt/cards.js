@@ -569,30 +569,38 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando em dúvida se um simples porrete bastará para uma luta, povos primitivos costumam adicionar cravas a ele.'
               };
-            case 'flanged-mace':
+            case 'flanged-mace': {
+              // Define variável para texto sobre efeito
+              let maxPenetration = cardSize == 'large' ? 6 : cardSize == 'medium' ? 4 : 2;
+
               return {
                 title: 'Maça Flangeada',
                 epigraph:
                   'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra essas armaduras serem defletidas.',
                 effects:
-                  'A penetração de seu ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".'
+                  `Em paradas de combate, a penetração do ataque "bater" desta arma se torna igual ao menor valor entre ${ maxPenetration } e a soma das resistências contra concussão de fontes do defensor que sejam: trajes de peso médio e pesado; "Pele Ferrosa"; para golens, a resistência natural.`
               };
-            case 'war-hammer':
+            }
+            case 'war-hammer': {
+              // Define variável para texto sobre efeito
+              let maxPenetration = cardSize == 'large' ? 6 : cardSize == 'medium' ? 4 : 2;
+
               return {
                 title: 'Martelo de Guerra',
                 epigraph:
                   'Martelos de guerra são projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
                 effects:
-                  'A penetração de seu ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
-                  'Esta arma é afastada se seu ataque "perfurar" infligir a seu alvo ao menos 1 ponto de ataque mas não o remover.'
+                  `Em paradas de combate, a penetração do ataque "bater" desta arma se torna igual ao menor valor entre ${ maxPenetration } e a soma das resistências contra concussão de fontes do defensor que sejam: trajes de peso médio e pesado; "Pele Ferrosa"; para golens, a resistência natural.\n\n` +
+                  'Esta arma é afastada caso seu ataque "perfurar" inflija a seu alvo ao menos 1 ponto de ataque mas não o remova.'
               };
+            }
             case 'gada':
               return {
                 title: 'Gada',
                 epigraph:
                   'Gadas, empregados desde os primórdios de muitas civilizações, continuam sendo armas eficazes, mas apenas quando usados por combatentes com a força adequada.',
                 effects:
-                  'Caso seu ataque "bater" inflija um dano crítico, seu alvo é atordoado durante o resto da paridade em que se estiver.'
+                  'Caso o ataque "bater" desta arma inflija um dano crítico, seu alvo é atordoado durante o resto da paridade em que se estiver.'
               };
             case 'flail':
               return {
@@ -600,7 +608,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Manguais não desferem ataques precisos, mas, por os desferirem em rápida sucessão, eventualmente algum acerta seu alvo.',
                 effects:
-                  'Seu ataque "bater" não pode ser defendido com "bloquear".'
+                  'O ataque "bater" desta arma não pode ser defendido com "bloquear".'
               };
             case 'smasher-maul':
               return {
@@ -608,7 +616,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Destemido, o anão desferiu com seu malho encantado uma poderosa pancada contra o busto do inimigo. Após o impacto, de seu corpo rochoso não restou nada senão ruína e pó.',
                 effects:
-                  'Caso seu ataque "bater" inflija um dano crítico, seu alvo: é afastado, caso esteja vinculado a "Pele Rochosa"; do contrário, é atordoado durante o resto da paridade em que se estiver.'
+                  'Caso o ataque "bater" desta arma inflija um dano crítico, seu alvo: é afastado, caso esteja vinculado a "Pele Rochosa"; do contrário, é atordoado durante o resto da paridade em que se estiver.'
               };
             case 'gladius':
               return {
@@ -677,7 +685,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fáceis de produzir e fáceis de usar, poucos são os exércitos que não fazem de lanças sua arma branca principal.',
                 effects:
-                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo.'
+                  'O ataque "arremessar" desta arma a afasta caso não remova seu alvo.'
               };
             case 'ranseur':
               return {
@@ -709,7 +717,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Com o devido impulso, esta lança abre caminho até o corpo de inimigos protegidos mesmo por armaduras pesadas.',
                 effects:
-                  'Seu ataque "arremessar" afasta esta arma caso não remova seu alvo.'
+                  'O ataque "arremessar" desta arma a afasta caso não remova seu alvo.'
               };
             case 'buckler':
               return {
@@ -768,7 +776,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus disparos costumam ser mais potentes, e elas requerem pouca prática para serem usadas com eficácia.',
                 effects:
-                  'Seu ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
+                  'O ataque "disparar" desta arma: tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
               };
             case 'gambeson':
               return {

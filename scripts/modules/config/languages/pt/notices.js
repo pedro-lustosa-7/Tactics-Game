@@ -1740,6 +1740,40 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `O ataque de ${ committerName } via "${ spellName }" não foi desferido, por não ser mais válido.`;
       }
+      case 'weapon-withdrawn-by-its-effect': {
+        // Identificadores
+        let { owner, isFull = false } = config,
+            ownerName = owner.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do dono com índice de sua posição no baralho ante outras cartas com a mesma designação
+          ownerName += owner.content.designation.getIndex( true );
+
+          // Complementa nome do dono com indicação de em que casa está
+          ownerName += m.languages.snippets.getCardPosition( owner );
+        }
+
+        // Retorno do texto
+        return `A arma usada por ${ ownerName } na última parada de combate foi afastada, devido a seu efeito.`;
+      }
+      case 'weapon-ranseur-effect': {
+        // Identificadores
+        let { owner, isFull = false } = config,
+            ownerName = owner.content.designation.full;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do dono com índice de sua posição no baralho ante outras cartas com a mesma designação
+          ownerName += owner.content.designation.getIndex( true );
+
+          // Complementa nome do dono com indicação de em que casa está
+          ownerName += m.languages.snippets.getCardPosition( owner );
+        }
+
+        // Retorno do texto
+        return `A arma usada por ${ ownerName } na última parada de combate foi afastada, devido ao efeito do ranseur do defensor.`;
+      }
       case 'spell-the-truce-effect':
         return `O efeito da magia "${ config.card.content.designation.title }" foi provocado, concluindo prematuramente o pós-combate e seu turno da batalha.`;
       default:

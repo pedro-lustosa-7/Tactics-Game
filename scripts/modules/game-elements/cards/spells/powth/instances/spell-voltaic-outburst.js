@@ -191,7 +191,7 @@ defineProperties: {
 
       // Notifica que ataque relativo à magia não pode ser desferido
       return m.noticeBar.show( m.languages.notices.getOutcome( `voltaic-outburst-attack-prevented`, { action: action } ),
-        !m.GameMatch.isSimulation && m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ) ? 'green' : 'red'
+        !m.GameMatch.current.isSimulation && m.GamePlayer.current == m.GameMatch.current.players.get( 'opponent' ) ? 'green' : 'red'
       );
     }
 
