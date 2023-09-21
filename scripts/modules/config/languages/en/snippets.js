@@ -156,6 +156,8 @@ import * as m from '../../../../modules.js';
           return `Free attack triggered by the "${ m.languages.keywords.getAction( 'engage' ).toLowerCase() }" action.`;
         case 'raging-surge':
           return `Free attack triggered by the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
+        case 'weapon-pike':
+          return 'Free attack triggered by a pike\'s effect.';
         default:
           return 'Free attack.';
       }

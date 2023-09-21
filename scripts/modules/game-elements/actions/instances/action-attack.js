@@ -9,13 +9,16 @@ export const ActionAttack = function ( config = {} ) {
   ActionAttack.init( this );
 
   // Identificadores
-  var { committer, isFree = false } = config,
+  var { committer, customValidations = [], isFree = false } = config,
       committerManeuvers = committer.content.stats.effectivity.maneuvers;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.Being );
     m.oAssert( committer.activity == 'active' );
+    m.oAssert( Array.isArray( customValidations ) && customValidations.every( object =>
+      object.constructor == Object && typeof object.validate == 'function' && object.message && typeof object.message == 'string'
+    ) );
     m.oAssert( !isFree || committer.readiness.status != 'occupied' );
     m.oAssert( [ 'primary', 'secondary' ].some( rank => committerManeuvers[ rank ].attacks.length && committerManeuvers[ rank ].currentPoints ) );
   }
@@ -27,6 +30,9 @@ export const ActionAttack = function ( config = {} ) {
 
   /// Do contrário, caso o acionante esteja com ao menos 3 marcadores de encorajado, ajusta seu subtipo de acionamento para parcial
   else if( committer.conditions.find( condition => condition instanceof m.ConditionEmboldened )?.markers >= 3 ) this.commitment.subtype = 'partial';
+
+  /// Quando existente, atribui validações de escolha de alvo próprias para esta ação
+  this.customValidations = customValidations;
 
   // Superconstrutor
   m.GameAction.call( this, config );
@@ -55,6 +61,9 @@ defineProperties: {
 
     /// Ataque a ser acionado
     action.attack = null;
+
+    /// Arranjo com validações próprias para o alvo do ataque
+    action.customValidations = [];
 
     /// Indica pontos de destino requeridos pela condição 'admirável' para escolha do alvo
     action.aweRequiredFatePoints = 0;
@@ -355,16 +364,9 @@ defineProperties: {
           name: freeAttack.name,
           defender: committer,
           getValidAttacks: freeAttack.getValidAttacks,
-          finishAction: () => action.currentExecution?.next(),
+          finishAction: () => setTimeout( resumeActionProgress ),
           modalArguments: modalArguments
         } );
-
-        // Remove evento para cancelamento circunstancial de parada de destino
-        m.events.breakStart.fate.remove( m.GameMatch.current, validateFateBreakStart );
-
-        // Antes de prosseguir com ataque original, aguarda resolução de todas as eventuais paradas geradas por ataque livre
-        while( m.GameMatch.getActiveBreaks().length )
-          yield m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => action.currentExecution?.next() ), { once: true } );
 
         // Caso prosseguimento da ação não tenha sido revalidado, encerra sua execução
         if( !revalidateActionProgress() ) return;
@@ -662,17 +664,26 @@ defineProperties: {
             defenderAttributes.reduce( assignedPoints.defenseModifiers.agility ?? 0, 'agility', { triggeringCard: defender } );
 
           // Caso ataque da parada tenha sido 'Raio de Mana', reduz pontos de mana de Powth de seu canalizador
-          if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack )
+          if( attack.maneuver instanceof m.ManeuverManaBolt ) attack.maneuver.reduceManaPoints( assignedPoints.attack );
+        }
+
+        // Operações variáveis por arma
+        weaponConfig: {
+          // Identificadores
+          let [ attackSource, defenseSource ] = [ attack.maneuver.source, defense?.maneuver.source ];
 
           // Caso arma usada no ataque da parada seja passível de ser removida, quando aplicável verifica possibilidade de seu afastamento
-          else if( [ m.WeaponWarHammer, m.WeaponDefaultSpear ].some( constructor => attack.maneuver.source instanceof constructor ) )
-            attack.maneuver.source.content.effects.checkWeaponRemoval( combatBreak );
+          if( [ m.WeaponWarHammer, m.WeaponDefaultSpear ].some( constructor => attackSource instanceof constructor ) )
+            attackSource.content.effects.checkWeaponRemoval( combatBreak )
+
+          // Caso arma usada no ataque da parada seja um pique, verifica possibilidade de se acionar um ataque livre
+          else if( attackSource instanceof m.WeaponPike ) attackSource.content.effects.checkFreeAttack( combatBreak );
 
           // Caso arma usada na defesa da parada tenha sido um escutum, quando aplicável registra pontos de defesa usados
-          if( defense?.maneuver.source instanceof m.WeaponScutum ) defense.maneuver.source.content.effects.withstandDamage( combatBreak )
+          if( defenseSource instanceof m.WeaponScutum ) defenseSource.content.effects.withstandDamage( combatBreak )
 
           // Caso arma usada na defesa da parada tenha sido um ranseur, quando aplicável verifica possibilidade de afastamento da arma atacante
-          else if( defense?.maneuver.source instanceof m.WeaponRanseur ) defense.maneuver.source.content.effects.checkWeaponRemoval( combatBreak );
+          else if( defenseSource instanceof m.WeaponRanseur ) defenseSource.content.effects.checkWeaponRemoval( combatBreak );
         }
 
         // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate
@@ -873,6 +884,21 @@ defineProperties: {
         return this.cancel();
       }
 
+      /// Valida início de eventual parada de destino sobre impedimento de ações, quando iniciada por força de um ataque livre
+      function validateFateBreakStart() {
+        // Identificadores
+        var fateBreak = m.GameMatch.fateBreakExecution;
+
+        // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
+        if( !fateBreak?.name.startsWith( 'prevent-actions-fate-break-' ) ) return;
+
+        // Apenas executa função caso ente alvo da parada de destino seja o acionante desta ação
+        if( fateBreak.playerBeing != committer ) return;
+
+        // Caso ação não seja mais válida, indica que parada de destino deve ser desconsiderada
+        if( !revalidateActionProgress() ) fateBreak.isToSkip = true;
+      }
+
       /// Revalida execução da ação, para caso um ataque livre tenha sido desferido
       function revalidateActionProgress() {
         // Identificadores
@@ -899,23 +925,24 @@ defineProperties: {
         action.endCommit( 'prevent' );
       }
 
-      /// Valida início de eventual parada de destino sobre impedimento de ações, quando iniciada por força de um ataque livre
-      function validateFateBreakStart() {
-        // Identificadores
-        var fateBreak = m.GameMatch.fateBreakExecution;
+      /// Retoma execução da ação, após eventual desferimento de um ataque livre
+      function resumeActionProgress() {
+        // Antes de prosseguir com ataque original, aguarda resolução de todas as eventuais paradas geradas por ataque livre
+        while( m.GameMatch.getActiveBreaks().length )
+          return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( resumeActionProgress ), { once: true } );
 
-        // Apenas executa função caso parada de destino a ser iniciada seja a sobre impedimento de ações
-        if( !fateBreak?.name.startsWith( 'prevent-actions-fate-break-' ) ) return;
+        // Remove evento para cancelamento circunstancial de parada de destino
+        m.events.breakStart.fate.remove( m.GameMatch.current, validateFateBreakStart );
 
-        // Caso ação não seja mais válida, indica que parada de destino deve ser desconsiderada
-        if( !revalidateActionProgress() ) fateBreak.isToSkip = true;
+        // Quando ainda aplicável, continua execução da ação
+        action.currentExecution?.next();
       }
     }
 
     /// Valida alvo da ação
     action.validateTarget = function ( target = this.target ) {
       // Identificadores
-      var { committer, attack: { maneuver, maneuver: { targetType } } } = this;
+      var { committer, attack: { maneuver, maneuver: { targetType } }, customValidations } = this;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -945,6 +972,10 @@ defineProperties: {
       // Validação do amparo
       if( committer instanceof m.AstralBeing && target.conditions.some( condition => condition instanceof m.ConditionGuarded ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-guarded' ) );
+
+      // Validações personalizadas
+      for( let validationObject of customValidations )
+        if( !validationObject.validate( target ) ) return m.noticeBar.show( validationObject.message );
 
       // Validação da condição 'admirável'
       if( !m.ConditionAwed.validateAction( action, target ) ) return false;
@@ -1108,7 +1139,7 @@ defineProperties: {
   // Executa uma parada de ataque livre
   ActionAttack.executeFreeAttack = function * ( committer, config = {} ) {
     // Identificadores pré-validação
-    var { name, defender = null, getValidAttacks = () => true, finishAction, modalArguments } = config,
+    var { name, defender = null, getValidAttacks = () => true, customValidations = [], finishAction, modalArguments } = config,
         freeAttackComponent;
 
     // Validação
@@ -1116,11 +1147,14 @@ defineProperties: {
       m.oAssert( this.freeAttackExecution );
       m.oAssert( committer instanceof m.Being );
       m.oAssert( Object.keys( config ).every( key => [
-        'name', 'defender', 'getValidAttacks', 'finishAction', 'modalArguments'
+        'name', 'defender', 'getValidAttacks', 'customValidations', 'finishAction', 'modalArguments'
       ].includes( key ) ) );
       m.oAssert( name && typeof name == 'string' );
       m.oAssert( !defender || defender instanceof m.Being );
       m.oAssert( typeof getValidAttacks == 'function' );
+      m.oAssert( Array.isArray( customValidations ) && customValidations.every( object =>
+        object.constructor == Object && typeof object.validate == 'function' && object.message && typeof object.message == 'string'
+      ) );
       m.oAssert( !finishAction || typeof finishAction == 'function' );
       m.oAssert( Array.isArray( modalArguments ) );
       m.oAssert( modalArguments[ 0 ] && typeof modalArguments[ 0 ] == 'string' );
@@ -1195,7 +1229,7 @@ defineProperties: {
 
     // Gera ataque livre, e captura ataques lhe habilitados
     let committerAttack = new ActionAttack( {
-          committer: committer, target: defender, isFree: true, isPropagated: true
+          committer: committer, target: defender, customValidations: customValidations, isFree: true, isPropagated: true
         } ),
         enabledAttacks = Object.values( committerAttack.getEnabledAttacks() ).flat();
 

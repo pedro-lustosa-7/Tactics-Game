@@ -54,6 +54,13 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } teve o efeito de "${ traitName }" ativado. Desejas desferir 1 ataque livre com ele?`;
       };
+      case 'confirm-free-attack-by-pike': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full;
+
+        // Retorna texto para a modal
+        return `Desejas desferir 1 ataque livre com ${ attackerName }, via a manobra "perfurar" de seu pique em uso?`;
+      };
       case 'awed-free-attack-addendum': {
         // Identificadores
         let { target, requiredPoints } = config,
@@ -259,6 +266,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma carta.';
       case 'target-must-be-from-player':
         return 'O alvo deve ser uma carta tua.';
+      case 'target-must-be-from-opponent':
+        return 'O alvo deve ser uma carta do oponente.';
       case 'target-must-be-from-side-deck':
         return 'O alvo deve ser uma carta de teu baralho coadjuvante.';
       case 'target-must-be-from-committer-deck':

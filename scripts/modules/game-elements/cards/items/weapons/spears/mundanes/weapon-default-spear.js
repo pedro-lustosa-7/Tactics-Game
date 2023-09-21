@@ -115,7 +115,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( combatBreak instanceof m.CombatBreakElement );
         m.oAssert( combatBreak.currentExecution );
-        m.oAssert( combatBreak.attack.maneuver.source == weapon );
+        m.oAssert( attack.maneuver.source == weapon );
         m.oAssert( actionAttack );
         m.oAssert( !this.currentExecution );
       }

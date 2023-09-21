@@ -707,9 +707,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The greatest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen make attacks as the distance between the formation and the enemy decreases.',
                 effects:
-                  'Owner gains 1 free attack per attack made by another being of yours in the same card slot via a pike\'s "thrust" maneuver. ' +
-                  'This attack: follows the one that triggered it; uses this weapon\'s "thrust" maneuver; targets an opponent\'s card chosen by you.\n\n' +
-                  'If a single attack triggers more than 1 free attack via this effect, they occur in the order in which each committer occupied their current card slot, from first to last.'
+                  'Once this weapon finishes a "thrust" attack whose commitment is dedicated or which was triggered by a weapon\'s range, if there is another pike of yours in use on the same card slot, its owner gains 1 free attack via the pike\'s " thrust " maneuver, against an opponent\'s target chosen by you. ' +
+                  'If more than 1 being can make this free attack, the attacker is chosen according to the following criteria, in order of preference: whoever can assign the most points to the attack; whoever occupied the current card slot first.'
               };
             case 'drill-spear':
               return {

@@ -54,6 +54,13 @@ import * as m from '../../../../modules.js';
         // Retorna texto para a modal
         return `${ attackerName } had the "${ traitName }" effect activated. Do you want to make 1 free attack with them?`;
       };
+      case 'confirm-free-attack-by-pike': {
+        // Identificadores
+        let attackerName = config.attacker.content.designation.full;
+
+        // Retorna texto para a modal
+        return `Do you want to make 1 free attack with ${ attackerName }, via the "thrust" maneuver of their pike in use?`;
+      };
       case 'awed-free-attack-addendum': {
         // Identificadores
         let { target, requiredPoints } = config,
@@ -259,6 +266,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be a card.';
       case 'target-must-be-from-player':
         return 'The target must be a card of yours.';
+      case 'target-must-be-from-opponent':
+        return 'The target must be an opponent\'s card.';
       case 'target-must-be-from-side-deck':
         return 'The target must be a card of your side deck.';
       case 'target-must-be-from-committer-deck':

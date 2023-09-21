@@ -707,9 +707,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O maior benefício dos piques está na formação quadricular de seus combatentes, em que mais e mais fileiras de piqueiros desferem ataques conforme a distância entre a formação e o inimigo diminui.',
                 effects:
-                  'Dono ganha 1 ataque livre por ataque desferido por outro ente teu na mesma casa via a manobra "perfurar" de um pique. ' +
-                  'Esse ataque livre ocorre após o que o gerou, usa a manobra "perfurar" desta arma, e mira um alvo do oponente a tua escolha.\n\n' +
-                  'Se um único ataque gerar mais de 1 ataque livre via este efeito, eles ocorrem na ordem em que cada acionante ocupou a casa atual, do primeiro ao último.'
+                  'Após esta arma concluir um ataque "perfurar" dedicado ou livre provocado pelo alcance de uma arma, se houver na mesma casa outro pique teu em uso, seu dono ganha 1 ataque livre via a manobra "perfurar" do pique, contra um alvo do oponente a tua escolha. ' +
+                  'Se mais de 1 ente puder desferir esse ataque livre, o atacante é determinado segundo, nesta ordem de preferência, estes critérios: quem puder atribuir ao ataque livre mais pontos; quem tiver ocupado primeiro a casa atual.'
               };
             case 'drill-spear':
               return {

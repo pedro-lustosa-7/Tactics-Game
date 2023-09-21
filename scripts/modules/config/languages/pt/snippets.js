@@ -156,6 +156,8 @@ import * as m from '../../../../modules.js';
           return `Ataque livre provocado pela ação "${ m.languages.keywords.getAction( 'engage' ).toLowerCase() }".`;
         case 'raging-surge':
           return `Ataque livre provocado pela característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
+        case 'weapon-pike':
+          return 'Ataque livre provocado pelo efeito de um pique.';
         default:
           return 'Ataque livre.';
       }
