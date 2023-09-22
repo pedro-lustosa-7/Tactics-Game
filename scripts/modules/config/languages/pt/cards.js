@@ -876,7 +876,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
                 effects:
-                  `Em combates, dono ganha ação parcial "preparar", que, quando concluída, prepara tropas tuas que do contrário se tornariam preparadas em até ${ segmentsQuantity } após ao de conclusão dessa ação.`
+                  `Em combates, dono ganha a ação parcial "preparar", que, quando concluída, abre jogadas de tropas tuas que estejam em até ${ segmentsQuantity } após o de conclusão dessa ação.`
               };
             }
             case 'pavise':

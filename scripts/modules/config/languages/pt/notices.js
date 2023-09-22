@@ -1259,6 +1259,25 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet } ${ targetName }.`;
       }
+      case 'action-prepare': {
+        // Identificadores
+        let { committer } = action,
+            committerName = committer.content.designation.full,
+            committerSize = committer.content.typeset.size,
+            segmentsQuantity = committerSize == 'large' ? '3 segmentos' : committerSize == 'medium' ? '2 segmentos' : '1 segmento';
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome do acionante com índice de sua posição no baralho ante outras cartas com a mesma designação
+          committerName += committer.content.designation.getIndex( true );
+
+          // Complementa nome do acionante com indicação de em que casa está
+          committerName += m.languages.snippets.getCardPosition( committer );
+        }
+
+        // Retorno do texto
+        return `${ committerName } abriu jogadas de seu jogador em até ${ segmentsQuantity }.`;
+      }
       case 'action-relocate': {
         // Identificadores
         let { committer, target, formerSlot } = action,

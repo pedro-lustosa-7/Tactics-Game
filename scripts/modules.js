@@ -605,6 +605,7 @@ export { ActionHandle } from './modules/game-elements/actions/instances/action-h
 export { ActionIntercept } from './modules/game-elements/actions/instances/action-intercept.js';
 export { ActionLeech } from './modules/game-elements/actions/instances/action-leech.js';
 export { ActionPossess } from './modules/game-elements/actions/instances/action-possess.js';
+export { ActionPrepare } from './modules/game-elements/actions/instances/action-prepare.js';
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
 export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';

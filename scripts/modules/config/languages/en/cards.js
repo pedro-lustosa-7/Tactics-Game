@@ -876,7 +876,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In battles, horns are used to signal troops about the completion of a certain action or event.',
                 effects:
-                  `In combats, owner gains the "prepare" partial action, which, once finished, prepares your troops that would otherwise become prepared within ${ segmentsQuantity } following the one in which this action is finished.`
+                  `In combats, owner gains the partial action "prepare", which, once finished, opens moves from your troops that are within ${ segmentsQuantity } following the one in which this action is finished.`
               };
             }
             case 'pavise':

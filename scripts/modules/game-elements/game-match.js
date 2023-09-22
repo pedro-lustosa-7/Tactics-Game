@@ -296,7 +296,7 @@ defineProperties: {
             moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ beingSegmentNumber }` ),
             moveParity = moveSegment.getChild( `${ ownerParity }-parity` );
 
-        // Gera jogada para o ente, e o adiciona ao palco do fluxo atual
+        // Gera jogada para o ente, e a adiciona ao palco do fluxo atual
         let move = new m.FlowMove( { parent: moveParity, source: being } ).add();
 
         // Para caso segmento de preparo do ente já tenha se passado, ou seja o atual e paridade do ente já tenha se passado
@@ -727,6 +727,9 @@ defineProperties: {
 
       // Itera por jogadas na paridade alvo
       for( let move of parityStage.children ) {
+        // Filtra jogadas que já estejam abertas, ou que já tenham sido concluídas
+        if( move.isOpen || move.development >= 1 ) continue;
+
         // Abre jogada alvo
         move.isOpen = true;
 
@@ -765,25 +768,20 @@ defineProperties: {
     /// Avança fluxo, em alguns casos após certo intervalo
     flow.advance = function () {
       // Não executa função caso partida lhe relativa não exista mais
-      if( GameMatch.current?.flow != this ) return false;
+      if( GameMatch.current?.flow != this ) return;
 
       // Não executa função caso fluxo já esteja programado para ser avançado
-      if( this.advanceTimeout ) return false;
+      if( this.advanceTimeout ) return;
+
+      // Identificadores
+      var currentParity = this.parity.parity,
+          flowChain = this.toChain();
 
       // Caso haja ações a serem progredidas, realiza essa progressão
       if( m.GameAction.progressQueue.length ) return ( m.GameAction.progressExecution = m.GameAction.progress() ).next();
 
       // Caso partida esteja nos períodos intersticiais, programa avanço imediato do fluxo
       if( this.period instanceof m.BreakPeriod ) return this.advanceTimeout = setTimeout( progressFlow.bind( this ) );
-
-      // Identificadores
-      var currentParity = this.parity.parity,
-          isWithOpenMoves = this.moves.some( checkOpenness ),
-          isWithActionsInProgress = m.GameAction.currents.some( action =>
-            action.committer instanceof m.Being && action.committer.getRelationships().controller.parity == currentParity
-          ),
-          currentParityMoves = this.parity.parent.children.flatMap( parityStage => parityStage.children ).filter( checkOpenness ),
-          flowChain = this.toChain();
 
       // Para caso usuário não seja o controlador do fluxo
       if( m.GamePlayer.current != GameMatch.current.players.get( 'flow-controller' ) ) {
@@ -795,29 +793,40 @@ defineProperties: {
           } ).insert();
 
         // Encerra execução da função
-        return false;
+        return;
       }
+
+      // Em relação ao controlador do fluxo, identifica se existem jogadas abertas ou ações em andamento
+      let isWithOpenMoves = this.moves.some( checkOpenness ),
+          isWithActionsInProgress = m.GameAction.currents.some( action =>
+            action.committer instanceof m.Being && action.committer.getRelationships().controller.parity == currentParity
+          );
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, programa avanço imediato do fluxo
-      if( !isWithOpenMoves && !isWithActionsInProgress ) this.advanceTimeout = setTimeout( progressFlow.bind( this ) )
+      if( !isWithOpenMoves && !isWithActionsInProgress ) return this.advanceTimeout = setTimeout( progressFlow.bind( this ) );
+
+      // Identifica se existem jogadas abertas na paridade atual
+      let currentParityMoves = this.parity.parent.children.flatMap( parityStage => parityStage.children ).filter( checkOpenness );
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
-      else if( !currentParityMoves.length ) this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 )
+      if( !currentParityMoves.length ) return this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 );
 
-      // Do contrário
-      else {
-        // Suspende fluxo
-        this.suspend();
+      // Suspende fluxo
+      this.suspend();
 
-        // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
-        if( !match.isSimulation )
-          m.sockets.current.emit( 'control-flow-progress', {
-            matchName: match.name,
-            data: { flowChain: flowChain, method: 'suspend' }
-          } );
-      }
+      // Caso partida seja uma real, propaga interação com o fluxo para os outros sockets na partida
+      if( !match.isSimulation )
+        m.sockets.current.emit( 'control-flow-progress', {
+          matchName: match.name,
+          data: { flowChain: flowChain, method: 'suspend' }
+        } );
 
       // Funções
+
+      /// Verifica se jogada alvo pode ser acionada na paridade atual
+      function checkOpenness( move ) {
+        return move.isOpen && ( move.source.parity == currentParity || move.source.getRelationships?.().controller.parity == currentParity );
+      }
 
       /// Progride fluxo da partida após intervalo
       function progressFlow() {
@@ -836,11 +845,6 @@ defineProperties: {
             matchName: match.name,
             data: { flowChain: flowChain, method: 'progress' }
           } );
-      }
-
-      /// Verifica se jogada alvo pode ser acionada na paridade atual
-      function checkOpenness( move ) {
-        return move.isOpen && ( move.source.parity == currentParity || move.source.getRelationships?.().controller.parity == currentParity );
       }
     }
 

@@ -300,6 +300,9 @@ defineProperties: {
       // Não executa função caso nenhuma jogada tenha sido encontrada para o ente alvo
       if( !beingFirstMove ) return;
 
+      // Não executa função caso primeira jogada do ente já esteja aberta
+      if( beingFirstMove.isOpen ) return;
+
       // Não executa função caso primeira jogada do ente já tenha sido desenvolvida
       if( beingFirstMove.development ) return;
 

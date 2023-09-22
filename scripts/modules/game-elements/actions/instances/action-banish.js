@@ -51,7 +51,7 @@ defineProperties: {
       return this.commit();
     }
 
-     /// Valida alvo da ação
+    /// Valida alvo da ação
     action.validateTarget = function ( target = this.target ) {
       // Validação do componente
       if( target instanceof m.CardSlot )

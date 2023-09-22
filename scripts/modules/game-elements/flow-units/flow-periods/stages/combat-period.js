@@ -195,6 +195,10 @@ defineProperties: {
         for( let action of [ m.ActionHandle ] )
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
+        /// De mudança de uso
+        for( let action of [ m.ActionPrepare ] )
+          m.events.cardUseEnd.useInOut.remove( being, action.controlAvailability, { context: action } );
+
         /// De entrada em casa do campo
         for( let action of [ m.ActionEngage, m.ActionIntercept, m.ActionDisengage, m.ActionChannel, m.ActionExpel, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
@@ -430,6 +434,20 @@ defineProperties: {
 
           /// De entrada em casa do campo
           m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
+        }
+
+        // Controle de 'preparar'
+        prepareControl: {
+          // Caso ente alvo não seja um humanoide, encerra bloco
+          if( !( being instanceof m.Humanoid ) ) break prepareControl;
+
+          // Executa controle de 'Preparar'
+          m.ActionPrepare.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Preparar'
+
+          /// De mudança de uso
+          m.events.cardUseEnd.useInOut.add( being, m.ActionPrepare.controlAvailability, { context: m.ActionPrepare } );
         }
       }
 
