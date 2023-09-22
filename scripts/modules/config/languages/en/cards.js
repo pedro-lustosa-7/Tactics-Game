@@ -885,8 +885,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The pavise is a rectangular shield, typically similar in size to its bearer. It is usually fixed to the ground in front of the bearer to provide them with cover against projectiles.',
                 effects:
-                  'Owner cannot be the direct target of the opponent\'s ranged maneuvers.\n\n' +
-                  'This implement has no effect while owner is levitated, or in an engagement zone, or occupied with: the "attack" action; an act that when finished results in a magical shot.'
+                  'Owner cannot be the target of the opponent\'s "shoot" maneuvers.\n\n' +
+                  'This implement has no effect while owner is levitated, or in an engagement zone, or occupied with: the actions "attack", "engage", "retreat", "mana bolt", "fire bolt", "ether blast"; the actions "channel" or "sustain", provided they have a direct target that is not a spell.'
               };
             case 'poison':
               return {

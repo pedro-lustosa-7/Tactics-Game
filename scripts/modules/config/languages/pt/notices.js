@@ -531,6 +531,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar sendo ocupado por ao menos 1 ente físico.';
       case 'target-must-not-be-with-air-cocoon':
         return 'O alvo não deve estar vinculado à magia "Casulo Eólico".';
+      case 'target-must-not-be-with-pavise':
+        return 'O alvo não deve estar com um pavês em uso.';
       case 'player-cannot-use-celestial-appeal':
         return 'Esta magia não pode ser usada por ti, por já teres usado uma magia negativa.';
       case 'owner-must-not-be-astral-being':

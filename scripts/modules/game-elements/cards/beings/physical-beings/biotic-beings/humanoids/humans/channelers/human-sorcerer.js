@@ -125,20 +125,14 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSorcerer );
 
-    // Atribuição de propriedades de 'content'
-    let content = creature.content;
-
-    /// Imagem
-    content.image = 'card-front';
-
     // Atribuição de propriedades de 'content.typeset.role'
-    let role = content.typeset.role;
+    let role = creature.content.typeset.role;
 
     /// Nome
     role.name = 'sorcerer';
 
     // Atribuição de propriedades de 'content.stats.combativeness'
-    let combativeness = content.stats.combativeness;
+    let combativeness = creature.content.stats.combativeness;
 
     /// Habilidade de canalização
     combativeness.channeling = {};

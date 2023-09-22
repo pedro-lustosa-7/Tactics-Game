@@ -531,6 +531,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be occupied by at least 1 physical being.';
       case 'target-must-not-be-with-air-cocoon':
         return 'The target must not be attached to the "Air Cocoon" spell.';
+      case 'target-must-not-be-with-pavise':
+        return 'The target must not be with a pavise in use.';
       case 'player-cannot-use-celestial-appeal':
         return 'This spell cannot be used by you, as you have already used a negative spell.';
       case 'owner-must-not-be-astral-being':
