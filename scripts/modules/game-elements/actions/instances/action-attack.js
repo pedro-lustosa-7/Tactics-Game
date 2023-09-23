@@ -672,18 +672,31 @@ defineProperties: {
           // Identificadores
           let [ attackSource, defenseSource ] = [ attack.maneuver.source, defense?.maneuver.source ];
 
-          // Caso arma usada no ataque da parada seja passível de ser removida, quando aplicável verifica possibilidade de seu afastamento
-          if( [ m.WeaponWarHammer, m.WeaponDefaultSpear ].some( constructor => attackSource instanceof constructor ) )
-            attackSource.content.effects.checkWeaponRemoval( combatBreak )
+          // Para caso meio de ataque tenha sido via uma arma
+          if( attackSource instanceof m.Weapon ) {
+            // Identificadores
+            let weaponAttachments = attackSource.getAllCardAttachments();
 
-          // Caso arma usada no ataque da parada seja um pique, verifica possibilidade de se acionar um ataque livre
-          else if( attackSource instanceof m.WeaponPike ) attackSource.content.effects.checkFreeAttack( combatBreak );
+            // Caso arma usada no ataque da parada seja passível de ser removida, quando aplicável verifica possibilidade de seu afastamento
+            if( [ m.WeaponWarHammer, m.WeaponDefaultSpear ].some( constructor => attackSource instanceof constructor ) )
+              attackSource.content.effects.checkWeaponRemoval( combatBreak )
 
-          // Caso arma usada na defesa da parada tenha sido um escutum, quando aplicável registra pontos de defesa usados
-          if( defenseSource instanceof m.WeaponScutum ) defenseSource.content.effects.withstandDamage( combatBreak )
+            // Caso arma usada no ataque da parada seja um pique, verifica possibilidade de se acionar um ataque livre
+            else if( attackSource instanceof m.WeaponPike ) attackSource.content.effects.checkFreeAttack( combatBreak );
 
-          // Caso arma usada na defesa da parada tenha sido um ranseur, quando aplicável verifica possibilidade de afastamento da arma atacante
-          else if( defenseSource instanceof m.WeaponRanseur ) defenseSource.content.effects.checkWeaponRemoval( combatBreak );
+            // Para vinculados da arma que sejam venenos em uso, prepara aplicação de seus efeitos
+            for( let attachment of weaponAttachments )
+              if( attachment instanceof m.ImplementPoison && attachment.isInUse ) attachment.content.effects.checkDiseasedGain( combatBreak );
+          }
+
+          // Para caso meio de defesa tenha sido via uma arma
+          if( defenseSource instanceof m.Weapon ) {
+            // Caso arma usada na defesa da parada tenha sido um escutum, quando aplicável registra pontos de defesa usados
+            if( defenseSource instanceof m.WeaponScutum ) defenseSource.content.effects.withstandDamage( combatBreak )
+
+            // Caso arma usada na defesa da parada tenha sido um ranseur, quando aplicável verifica possibilidade de afastamento da arma atacante
+            else if( defenseSource instanceof m.WeaponRanseur ) defenseSource.content.effects.checkWeaponRemoval( combatBreak );
+          }
         }
 
         // Caso não haja pontos de ataque a serem infligidos, encerra parada de combate

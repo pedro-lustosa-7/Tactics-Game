@@ -48,6 +48,9 @@ defineProperties: {
     /// Pontos de ataque que resultaram no dano
     damage.attackPoints = 0;
 
+    /// Pontos de ataque que infligiram ao menos 1 ponto de dano
+    damage.damagingAttackPoints = 0;
+
     /// Pontos de dano por ponto de ataque
     damage.singlePoints = 0;
 
@@ -87,8 +90,8 @@ defineProperties: {
       // Define pontos de ataque do dano como iguais aos pontos de ataque passados
       this.attackPoints = attackPoints;
 
-      // Zera dano total atual
-      this.totalPoints = 0;
+      // Zera dano total atual, e pontos de ataque que infligiram danos
+      this.damagingAttackPoints = this.totalPoints = 0;
 
       // Redefine indicadores de se dano é um crítico ou escoriação
       this.isGraze = this.isCritical = false;
@@ -113,8 +116,14 @@ defineProperties: {
         // Subtrai da resistência valor passado de penetração, sob o valor mínimo de 0
         resistanceValue = Math.max( resistanceValue - penetration, 0 );
 
-        // Incrementa pontos de dano totais com dano do ponto de ataque menos resistência aferida, sob o valor mínimo de 0
-        this.totalPoints += Math.max( this.singlePoints - resistanceValue, 0 );
+        // Define pontos de dano infligidos
+        let inflictedDamage = Math.max( this.singlePoints - resistanceValue, 0 );
+
+        // Incrementa pontos de dano totais com pontos de dano infligidos atuais
+        this.totalPoints += inflictedDamage;
+
+        // Caso haja pontos de dano infligidos, incrementa registro pertinente
+        if( inflictedDamage ) this.damagingAttackPoints++;
       }
 
       // Quando aplicável, modifica dano segundo o uso de pontos de destino

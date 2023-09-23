@@ -895,7 +895,7 @@ import * as m from '../../../../modules.js';
                   'Uma boa dose de qualquer um dos venenos mais potentes é suficiente para tombar até as maiores criaturas.',
                 effects:
                   'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
-                  'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.'
+                  'Ao fim de paradas de combate em que vinculante tenha infligido a um ente biótico um dano de corte ou de perfuração, esse ente ganha 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.'
               };
             case 'pitch':
               return {

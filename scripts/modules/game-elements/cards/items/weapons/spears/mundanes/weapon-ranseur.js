@@ -87,7 +87,7 @@ defineProperties: {
     let effects = content.effects;
 
     /// Verifica possibilidade de afastamento de uma arma atacante
-    effects.checkWeaponRemoval = function ( combatBreak ) {
+    effects.checkWeaponRemoval = function ( combatBreak = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( combatBreak instanceof m.CombatBreakElement );

@@ -895,7 +895,7 @@ import * as m from '../../../../modules.js';
                   'A good dose of any of the most potent poisons is enough to tumble even the largest creatures.',
                 effects:
                   'Attacher must have an attack with slashing or piercing damage.\n\n' +
-                  'Attacher\'s attacks with slashing or piercing damage add to their targeted biotic beings 1 diseased marker per attack point that inflicted at least 1 point of one of these damage types.'
+                  'At the end of combat breaks in which attacher has inflicted slashing or piercing damage on a biotic being, that being gains 1 diseased marker per attack point that inflicted at least 1 point of one of these damage types.'
               };
             case 'pitch':
               return {
