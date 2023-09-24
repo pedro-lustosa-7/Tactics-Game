@@ -6,15 +6,14 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const OffensiveManeuver = function ( config = {} ) {
   // Identificadores
-  var { damage: damages } = config;
+  var { damage: damages } = config,
+      damageTypes = [ 'blunt', 'slash', 'pierce', 'fire', 'shock', 'mana', 'ether' ];
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( damages?.constructor == Object );
     m.oAssert( Object.keys( damages ).length );
-    m.oAssert( Object.keys( damages ).every( name =>
-      [ 'blunt', 'slash', 'pierce', 'fire', 'shock', 'mana', 'ether' ].includes( name ) && Number.isInteger( damages[ name ] ) && damages[ name ] >= 0
-    ) );
+    m.oAssert( Object.keys( damages ).every( name => damageTypes.includes( name ) && Number.isInteger( damages[ name ] ) && damages[ name ] >= 0 ) );
     m.oAssert( !config.penetration || config.penetration >= 0 && config.penetration <= 5 );
     m.oAssert( [ /^M[0-5]$/, /^R[0-5]$/, /^G[0-2]$/ ].some( regex => regex.test( config.range ?? this.range ) ) );
   }
@@ -31,11 +30,10 @@ export const OffensiveManeuver = function ( config = {} ) {
 
     // Adiciona propriedade alvo ao objeto de alterações
     this.changes[ property ] = property == 'damage' ? {} : [];
-
-    // Caso propriedade seja o dano, adiciona suas subpropriedades ao registro de alterações
-    if( property == 'damage' )
-      Object.assign( this.changes.damage, Object.fromEntries( Object.entries( this.damage ).map( damage => [ damage[ 0 ], [] ] ) ) );
   }
+
+  // Para o dano, adiciona suas possíveis subpropriedades ao registro de alterações
+  Object.assign( this.changes.damage, Object.fromEntries( damageTypes.map( damageType => [ damageType, [] ] ) ) );
 }
 
 /// Propriedades do construtor

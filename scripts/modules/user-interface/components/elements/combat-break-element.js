@@ -661,6 +661,10 @@ defineProperties: {
       else if( this.attack.maneuver.range.startsWith( 'R' ) ) {
         // Para caso ente seja o atacante
         if( being == attacker ) {
+          // Identificadores
+          let isWeaponWithPitch = maneuver.source instanceof m.Weapon &&
+                                  maneuver.source.getAllCardAttachments().some( card => card instanceof m.ImplementPitch && card.isInUse );
+
           // Captura penalidade de alcance efetivo
           modifiers.effectiveRange = ( function () {
             // Caso defensor seja um ente astral acionando uma ação que mire o atacante, retorna sempre 0
@@ -670,6 +674,9 @@ defineProperties: {
             // Do contrário, retorna distância esperada
             return m.FieldSlot.getDistanceFrom( attacker.slot, defender.slot ) * -1;
           } )();
+
+          // Caso manobra distante seja 'Disparar' e sua origem seja uma arma com um piche em uso, dobra penalidade de alcance efetivo
+          if( maneuver instanceof m.ManeuverShoot && isWeaponWithPitch ) modifiers.effectiveRange *= 2;
         }
       }
 

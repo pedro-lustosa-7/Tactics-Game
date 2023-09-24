@@ -684,9 +684,8 @@ defineProperties: {
             // Caso arma usada no ataque da parada seja um pique, verifica possibilidade de se acionar um ataque livre
             else if( attackSource instanceof m.WeaponPike ) attackSource.content.effects.checkFreeAttack( combatBreak );
 
-            // Para vinculados da arma que sejam venenos em uso, prepara aplicação de seus efeitos
-            for( let attachment of weaponAttachments )
-              if( attachment instanceof m.ImplementPoison && attachment.isInUse ) attachment.content.effects.checkDiseasedGain( combatBreak );
+            // Caso arma usada no ataque tenha um veneno em uso, prepara aplicação de seu efeito
+            weaponAttachments.find( card => card instanceof m.ImplementPoison && card.isInUse )?.content.effects.checkDiseasedGain( combatBreak );
           }
 
           // Para caso meio de defesa tenha sido via uma arma

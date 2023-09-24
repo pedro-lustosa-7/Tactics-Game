@@ -75,6 +75,62 @@ defineProperties: {
       // Indica que vinculante é válido
       return true;
     }
+
+    /// Ativa efeito do equipamento
+    effects.enable = function () {
+      // Não executa função caso equipamento não esteja em uso
+      if( !implement.isInUse ) return false;
+
+      // Não executa função caso efeito já esteja ativo
+      if( this.isEnabled ) return implement;
+
+      // Identificadores
+      var shootManeuver = implement.attacher.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot );
+
+      // Indica início da ativação do efeito
+      m.events.cardEffectStart.enable.emit( implement );
+
+      // Indica que efeito do equipamento está ativo
+      this.isEnabled = true;
+
+      // Concede 2 pontos de dano de fogo a 'Disparar'
+      shootManeuver.applyModifier( 'damage-fire', 2, 'pitch' );
+
+      // Diminui em 1 alcance de 'Disparar'
+      shootManeuver.applyModifier( 'range', -1, 'pitch' );
+
+      // Indica fim da ativação do efeito
+      m.events.cardEffectEnd.enable.emit( implement );
+
+      // Retorna equipamento
+      return implement;
+    }
+
+    /// Desativa efeito do equipamento
+    effects.disable = function () {
+      // Não executa função caso efeito já esteja inativo
+      if( !this.isEnabled ) return implement;
+
+      // Identificadores
+      var weaponAttachments = implement.attacher.getAllCardAttachments(),
+          shootManeuver = implement.attacher.content.stats.effectivity.current.attacks.find( attack => attack instanceof m.ManeuverShoot );
+
+      // Indica início da inativação do efeito
+      m.events.cardEffectStart.disable.emit( implement );
+
+      // Indica que efeito do equipamento está inativo
+      this.isEnabled = false;
+
+      // Caso vinculante não tenha nenhum outro piche em uso, remove da manobra 'Disparar' modificadores do efeito
+      if( !weaponAttachments.some( card => card instanceof ImplementPitch && card.isInUse && card != implement ) )
+        for( let key of [ 'damage-fire', 'range' ] ) shootManeuver.dropModifier( key, 'pitch' );
+
+      // Indica fim da inativação do efeito
+      m.events.cardEffectEnd.disable.emit( implement );
+
+      // Retorna equipamento
+      return implement;
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

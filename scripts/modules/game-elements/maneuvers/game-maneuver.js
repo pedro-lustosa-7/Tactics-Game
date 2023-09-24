@@ -73,7 +73,7 @@ defineProperties: {
         // Identificadores
         let sourceSize = this.source.content.typeset.size,
             sizeModifier = sourceSize == 'large' ? 3 : sourceSize == 'medium' ? 2 : 1,
-            currentValue = statName == 'range' ? Number( this.range.replace( /\D/g, '' ) ) : statHeading[ lastKey ];
+            currentValue = statName == 'range' ? Number( this.range.replace( /\D/g, '' ) ) : statHeading[ lastKey ] || 0;
 
         // Impede que modificador resulte em um valor negativo
         while( currentValue + number < 0 ) number++;
@@ -107,7 +107,7 @@ defineProperties: {
       if( statName == 'range' ) statHeading[ lastKey ] = this.range.replace( /\d/g, '' ) + ( Number( this.range.replace( /\D/g, '' ) ) + number )
 
       // Do contrário, realiza alteração padrão
-      else statHeading[ lastKey ] += number;
+      else statHeading[ lastKey ] = ( statHeading[ lastKey ] || 0 ) + number;
 
       // Adiciona modificador passado à manobra
       modifiersArray.push( { name: modifierName, value: number } );
@@ -155,6 +155,9 @@ defineProperties: {
       // Remove modificador passado da manobra
       modifiersArray.splice( currentModifierIndex, 1 );
 
+      // Caso estatística modificada tenha sido o dano, remove seu tipo de dano caso seu valor original seja 0 e não haja mais modificadores o afetando
+      if( statName.startsWith( 'damage-' ) && !modifiersArray.length && !statHeading[ lastKey ] ) delete statHeading[ lastKey ];
+
       // Sinaliza fim da mudança da estatística alvo
       m.events.cardContentEnd[ statPath[ 0 ] ].emit( this.source, dataToEmit );
 
@@ -172,7 +175,7 @@ defineProperties: {
 
       // Identificadores
       var statPath = statName.split( '-' ),
-          statValue = statPath.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], this ),
+          statValue = statPath.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], this ) || 0,
           modifiersArray = statPath.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], this.changes );
 
       // Subtrai do valor atual da estatística valor de seus modificadores
