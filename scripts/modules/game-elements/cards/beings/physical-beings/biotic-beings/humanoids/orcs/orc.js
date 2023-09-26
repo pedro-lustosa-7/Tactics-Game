@@ -5,31 +5,8 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Orc = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
-
-  // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequeno aumento da agilidade e grande redução da vontade
-    if( role.type == 'melee' ) attributes.increase( 1, 'agility' ).decrease( 2, 'will' )
-
-    // Para combatentes distantes, pequena redução da agilidade e vontade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'agility' ).decrease( 1, 'will' )
-
-    // Para combatentes mágicos, grande redução do vigor e agilidade e pequeno aumento da vontade
-    else if( role.type == 'magical' ) attributes.decrease( 2, 'stamina' ).decrease( 2, 'agility' ).increase( 1, 'will' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  for( let weapon of [ 'mace', 'axe' ] ) combativeness.fighting.increase( 1, weapon, true );
 
   // Eventos
 
@@ -97,6 +74,12 @@ defineProperties: {
     /// Vontade
     currentAttributes.will = 4;
 
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = orc.content.stats.combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    for( let weapon of [ 'mace', 'axe' ] ) fighting.increase( 1, weapon, true );
+
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = orc.content.stats.effectivity.maneuvers.natural.current;
 
@@ -113,6 +96,12 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
       source: orc
     } ) );
+
+    // Atribuição de propriedades de 'coins'
+    let coins = orc.coins;
+
+    /// Incremento devido à raça do ente
+    coins.raceIncrement = 10;
   }
 
   // Ativação do efeito da característica 'ragingSurge'

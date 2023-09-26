@@ -42,13 +42,13 @@ export const mixinAttributes = function () {
       if( changeNumber <= 0 ) return this;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
 
       // Atualiza valor do atributo alvo
       this.current[ attribute ] += changeNumber;
 
       // Sinaliza fim da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
 
       // Retorna atributos
       return this;
@@ -76,13 +76,13 @@ export const mixinAttributes = function () {
       if( changeNumber <= 0 ) return this;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
 
       // Atualiza valor do atributo alvo
       this.current[ attribute ] -= changeNumber;
 
       // Sinaliza fim da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
 
       // Retorna atributos
       return this;
@@ -108,13 +108,13 @@ export const mixinAttributes = function () {
       if( changeNumber <= 0 ) return this;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
 
       // Atualiza valor do atributo alvo
       this.current[ attribute ] += changeNumber;
 
       // Sinaliza fim da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
 
       // Retorna atributos
       return this;
@@ -140,13 +140,13 @@ export const mixinAttributes = function () {
       if( changeNumber <= 0 ) return this;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
 
       // Atualiza valor do atributo alvo
       this.current[ attribute ] -= changeNumber;
 
       // Sinaliza fim da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
+      m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
 
       // Retorna atributos
       return this;
@@ -173,7 +173,7 @@ export const mixinAttributes = function () {
         if( !changeNumber ) continue;
 
         // Sinaliza início da mudança de atributo
-        if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
+        m.events.cardContentStart[ attribute ].emit( sourceCard, dataToEmit );
 
         // Redefine atributo alvo
         this.current[ attribute ] += changeNumber;
@@ -182,7 +182,7 @@ export const mixinAttributes = function () {
         while( this.changes[ attribute ]?.length ) this.changes[ attribute ].pop();
 
         // Sinaliza fim da mudança de atributo
-        if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
+        m.events.cardContentEnd[ attribute ].emit( sourceCard, dataToEmit );
       }
 
       // Retorna atributos

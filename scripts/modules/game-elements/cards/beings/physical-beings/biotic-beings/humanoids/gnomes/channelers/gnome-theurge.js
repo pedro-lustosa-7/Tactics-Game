@@ -39,11 +39,6 @@ export const GnomeTheurge = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Gnome.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -96,8 +91,8 @@ export const GnomeTheurge = function ( config = {} ) {
       [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'positive', 5 ];
   }
 
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Gnome.call( this, config );
 }
 
 /// Propriedades do construtor

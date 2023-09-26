@@ -120,13 +120,13 @@ Object.defineProperties( mixinConductivity, {
       if( formerValue == newValue ) return conductivity.current;
 
       // Sinaliza início da mudança da condutividade
-      if( sourceCard._events ) m.events.cardContentStart.conductivity.emit( sourceCard, { newValue: newValue } );
+      m.events.cardContentStart.conductivity.emit( sourceCard, { newValue: newValue } );
 
       // Altera valor da condutividade
       conductivity.current = newValue;
 
       // Sinaliza fim da mudança da condutividade
-      if( sourceCard._events ) m.events.cardContentEnd.conductivity.emit( sourceCard, { formerValue: formerValue } );
+      m.events.cardContentEnd.conductivity.emit( sourceCard, { formerValue: formerValue } );
 
       // Retorna condutividade atual do alvo
       return conductivity.current;

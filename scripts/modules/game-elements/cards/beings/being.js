@@ -27,9 +27,6 @@ export const Being = function ( config = {} ) {
     // Atribui disponibilidade
     typeset.availability = 1;
 
-    // Atribui comando
-    Object.oAssignByCopy( stats.command, m.mixinCommand.call( this ) );
-
     // Ajusta ordem da carta em grades
     this.gridOrder = this.constructor.gridOrder;
   }
@@ -63,6 +60,9 @@ export const Being = function ( config = {} ) {
 
   /// Atribuição das resistências naturais
   for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( resistances.natural[ origin ], resistances.current );
+
+  // Para canalizadores, define configurações finais de canalização
+  if( stats.combativeness.channeling ) m.mixinChanneling.close( this );
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -718,7 +718,7 @@ defineProperties: {
       var beingFighting = being.content.stats.combativeness.fighting;
 
       // Sinaliza início da mudança de pontos de fonte de manobras
-      if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'setPoints' } );
+      m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'setPoints' } );
 
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
@@ -736,7 +736,7 @@ defineProperties: {
       }
 
       // Sinaliza fim da mudança de pontos de fonte de manobras
-      if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'setPoints' } );
+      m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'setPoints' } );
 
       // Retorna manobras
       return this;
@@ -761,7 +761,7 @@ defineProperties: {
       if( !number ) return this;
 
       // Sinaliza início da mudança de pontos de manobra
-      if( being._events ) m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'spendPoints' } );
+      m.events.cardContentStart.maneuverPoints.emit( being, { trigger: 'spendPoints' } );
 
       // Diminui pontos disponíveis da fonte de manobras passada
       maneuverSource.currentPoints -= number;
@@ -773,7 +773,7 @@ defineProperties: {
       maneuverSource.recoveryBonus = Math.min( maneuver.recovery, number );
 
       // Sinaliza fim da mudança de pontos de manobra
-      if( being._events ) m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'spendPoints' } );
+      m.events.cardContentEnd.maneuverPoints.emit( being, { trigger: 'spendPoints' } );
 
       // Retorna manobras
       return this;

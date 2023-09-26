@@ -39,11 +39,6 @@ export const GnomeSlingman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Gnome.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -100,6 +95,9 @@ export const GnomeSlingman = function ( config = {} ) {
       /// Besta
       this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
   }
+
+  // Superconstrutor
+  m.Gnome.call( this, config );
 }
 
 /// Propriedades do construtor

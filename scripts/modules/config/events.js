@@ -160,8 +160,11 @@ defineProperties: {
     // Emite eventos
     emitEvents: {
       value: function ( target, eventData, ...eventNames ) {
+        // Apenas executa função caso o alvo possa emitir eventos
+        if( !target._events ) return false;
+
         // Identificadores
-        var offset = [ '-start-', '-end-' ].find( value => eventNames[0].includes( value ) );
+        var offset = [ '-start-', '-end-' ].find( value => eventNames[ 0 ].includes( value ) );
 
         // Validação
         if( m.app.isInDevelopment ) {

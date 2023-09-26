@@ -6,13 +6,13 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config = {} ) {
   // Identificadores
-  var { content, content: { designation, typeset, stats } } = this;
+  var { content, content: { designation, typeset, stats }, coins } = this;
 
   // Atribuição dos dados de localização
   Card.setLocationData( this );
 
   // Até que quantidade de moedas de uma carta seja definida, torna-a 100
-  if( !stats.command && !this.isToken && !this.sourceBeing ) this.coins.current ||= 100;
+  if( !stats.command && !this.isToken && !this.sourceBeing ) coins.current ||= 100;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -21,7 +21,7 @@ export const Card = function ( config = {} ) {
     ) );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.summoner );
-    m.oAssert( ( stats.command || this.isToken || this.sourceBeing ) && !this.coins.current || this.coins.current >= 1 && this.coins.current <= 200 );
+    m.oAssert( ( stats.command || this.isToken || this.sourceBeing ) && !coins.current || Number.isInteger( coins.current ) && coins.current >= 1 );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( this.isToken || this.sourceBeing ) && !typeset.availability || typeset.availability >= 1 && typeset.availability <= 4 );
   }
@@ -32,16 +32,13 @@ export const Card = function ( config = {} ) {
   // Configurações pós-superconstrutor
 
   /// Define moedas originais
-  this.coins.base = this.coins.current;
+  coins.base = coins.current;
 
   /// Define corpo
   this.body.build();
 
   /// Torna carta interativa
   this.buttonMode = this.interactive = true;
-
-  /// Define se carta pode se vincular a equipamentos
-  if( [ 'weapon', 'garment', 'implement' ].some( equipage => this.maxAttachments[ equipage ] ) ) Object.oAssignByCopy( this, m.mixinEquipable.call( this ) );
 
   /// Inseri no contedor da carta sua frente
   this.addChild( this.body.front );

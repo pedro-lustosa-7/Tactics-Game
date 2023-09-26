@@ -39,11 +39,6 @@ export const OrcSpearman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Orc.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -124,6 +119,9 @@ export const OrcSpearman = function ( config = {} ) {
       /// Arco Curto
       this.equip( new m.WeaponShortbow() );
   }
+
+  // Superconstrutor
+  m.Orc.call( this, config );
 }
 
 /// Propriedades do construtor

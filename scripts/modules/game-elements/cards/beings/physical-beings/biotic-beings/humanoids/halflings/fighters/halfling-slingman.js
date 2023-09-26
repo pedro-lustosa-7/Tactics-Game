@@ -39,11 +39,6 @@ export const HalflingSlingman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Halfling.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -121,6 +116,9 @@ export const HalflingSlingman = function ( config = {} ) {
       /// Pavês
       this.equip( new m.ImplementPavise( { size: 'small' } ) );
   }
+
+  // Superconstrutor
+  m.Halfling.call( this, config );
 }
 
 /// Propriedades do construtor

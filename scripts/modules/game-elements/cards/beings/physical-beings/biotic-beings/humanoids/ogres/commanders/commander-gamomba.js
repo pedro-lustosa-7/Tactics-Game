@@ -11,10 +11,20 @@ export const CommanderGamomba = function ( config = {} ) {
   // Identificadores
   var { command, combativeness: { fighting } } = this.content.stats;
 
-  // Superconstrutor
-  m.Ogre.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de luta
+
+  //// Machados
+  fighting.increase( 4, 'axe' );
+
+  /// Equipamentos
+
+  //// Bardiche
+  this.equip( new m.WeaponBardiche( { size: 'large' } ) );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson( { size: 'large' } ) );
 
   /// Escopos do comando
   command.setScopes( {
@@ -53,18 +63,8 @@ export const CommanderGamomba = function ( config = {} ) {
     mainDeck: 3500, sideDeck: 1160
   } );
 
-  /// Habilidades de luta
-
-  //// Machados
-  fighting.increase( 4, 'axe' );
-
-  /// Equipamentos
-
-  //// Bardiche
-  this.equip( new m.WeaponBardiche( { size: 'large' } ) );
-
-  //// Jaquetão
-  this.equip( new m.GarmentGambeson( { size: 'large' } ) );
+  // Superconstrutor
+  m.Ogre.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -101,7 +101,7 @@ defineProperties: {
     let stats = commander.content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

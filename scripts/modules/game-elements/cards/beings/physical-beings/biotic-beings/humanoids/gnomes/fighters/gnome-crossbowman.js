@@ -39,11 +39,6 @@ export const GnomeCrossbowman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Gnome.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -121,6 +116,9 @@ export const GnomeCrossbowman = function ( config = {} ) {
       /// Jaquetão
       this.equip( new m.GarmentGambeson( { size: 'small' } ) );
   }
+
+  // Superconstrutor
+  m.Gnome.call( this, config );
 }
 
 /// Propriedades do construtor

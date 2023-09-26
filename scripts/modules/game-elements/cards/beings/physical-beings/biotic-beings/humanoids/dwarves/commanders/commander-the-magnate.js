@@ -11,10 +11,7 @@ export const CommanderTheMagnate = function ( config = {} ) {
   // Identificadores
   var { command } = this.content.stats;
 
-  // Superconstrutor
-  m.Dwarf.call( this, config );
-
-  // Configurações pós-superconstrutor
+  // Configurações pré-superconstrutor
 
   /// Escopos do comando
   command.setScopes( {
@@ -57,6 +54,9 @@ export const CommanderTheMagnate = function ( config = {} ) {
   Object.assign( command.availableCoins, {
     mainDeck: 4500, sideDeck: 0
   } );
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -90,7 +90,7 @@ defineProperties: {
     let stats = commander.content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

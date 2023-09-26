@@ -39,11 +39,6 @@ export const GoblinAxeman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Goblin.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -115,6 +110,9 @@ export const GoblinAxeman = function ( config = {} ) {
       /// Veneno
       this.attachments.embedded.find( attachment => attachment instanceof m.WeaponBardiche ).equip( new m.ImplementPoison() );
   }
+
+  // Superconstrutor
+  m.Goblin.call( this, config );
 }
 
 /// Propriedades do construtor

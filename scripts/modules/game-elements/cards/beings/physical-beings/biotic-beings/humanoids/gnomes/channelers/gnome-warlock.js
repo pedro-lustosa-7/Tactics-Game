@@ -39,11 +39,6 @@ export const GnomeWarlock = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Gnome.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -90,8 +85,8 @@ export const GnomeWarlock = function ( config = {} ) {
       [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
   }
 
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Gnome.call( this, config );
 }
 
 /// Propriedades do construtor

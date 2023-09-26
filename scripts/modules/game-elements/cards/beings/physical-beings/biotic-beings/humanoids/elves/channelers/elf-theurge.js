@@ -39,11 +39,6 @@ export const ElfTheurge = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Elf.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -148,8 +143,8 @@ export const ElfTheurge = function ( config = {} ) {
       channeling.paths.powth.skill = 5;
   }
 
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Elf.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -178,7 +173,7 @@ defineProperties: {
     let combativeness = content.stats.combativeness;
 
     /// Habilidade de canalização
-    combativeness.channeling = {};
+    combativeness.channeling = Object.oAssignByCopy( {}, m.mixinChanneling.call( creature ) );
   }
 
   // Ordem inicial das variações desta carta na grade

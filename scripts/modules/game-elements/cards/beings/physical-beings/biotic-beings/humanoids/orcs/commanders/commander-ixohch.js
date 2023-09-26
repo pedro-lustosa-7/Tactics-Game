@@ -11,10 +11,22 @@ export const CommanderIxohch = function ( config = {} ) {
   // Identificadores
   var { command, combativeness: { fighting, channeling } } = this.content.stats;
 
-  // Superconstrutor
-  m.Orc.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de luta
+
+  //// Machados
+  fighting.increase( 4, 'axe' );
+
+  /// Equipamentos
+
+  //// Machado de guerra
+  this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+
+  /// Habilidades de canalização
+
+  //// Faoth
+  [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
 
   /// Escopos do comando
   command.setScopes( {
@@ -58,23 +70,8 @@ export const CommanderIxohch = function ( config = {} ) {
     mainDeck: 3000, sideDeck: 1000
   } );
 
-  /// Habilidades de luta
-
-  //// Machados
-  fighting.increase( 4, 'axe' );
-
-  /// Equipamentos
-
-  //// Machado de guerra
-  this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
-
-  /// Habilidades de canalização
-
-  //// Faoth
-  [ channeling.paths.faoth.polarity, channeling.paths.faoth.skill ] = [ 'negative', 3 ];
-
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Orc.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -111,13 +108,13 @@ defineProperties: {
     let stats = commander.content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
 
     // Atribuição de propriedades de 'content.stats.combativeness'
     let combativeness = stats.combativeness;
 
     /// Habilidade de canalização
-    combativeness.channeling = {};
+    combativeness.channeling = Object.oAssignByCopy( {}, m.mixinChanneling.call( commander ) );
   }
 
   // Verifica se ponto de destino pode ser ganho via o efeito de Ixohch

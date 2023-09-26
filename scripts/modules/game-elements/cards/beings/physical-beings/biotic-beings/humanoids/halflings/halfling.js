@@ -5,31 +5,10 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Halfling = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
 
   // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequena redução da vontade
-    if( role.type == 'melee' ) attributes.decrease( 1, 'will' )
-
-    // Para combatentes distantes, pequena redução da agilidade e vontade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'agility' ).decrease( 1, 'will' )
-
-    // Para combatentes mágicos, grande redução do vigor e pequena redução da agilidade
-    else if( role.type == 'magical' ) attributes.decrease( 2, 'stamina' ).decrease( 1, 'agility' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  for( let weapon of [ 'sling', 'crossbow' ] ) combativeness.fighting.increase( 1, weapon, true );
 
   /// Adiciona pontos de destino oriundos de 'Destino Agraciado'
   this.content.stats.fatePoints.add( { name: 'blessed-fate', baseValue: 1, currentValue: 1 } );
@@ -86,6 +65,12 @@ defineProperties: {
 
     /// Vontade
     currentAttributes.will = 4;
+
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = halfling.content.stats.combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    for( let weapon of [ 'sling', 'crossbow' ] ) fighting.increase( 1, weapon, true );
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = halfling.content.stats.effectivity.maneuvers.natural.current;

@@ -29,9 +29,6 @@ export const mixinFighting = function () {
     // Aumento da habilidade nas propriedades pertinentes
     for( let property of properties ) this.weapons[ weapon ][ property ] = Math.min( this.weapons[ weapon ][ property ] + number, 10 );
 
-    // Reajusta pontos das manobras do ente
-    sourceCard.content.stats.effectivity.maneuvers.setPoints();
-
     // Retorna habilidades de luta
     return this;
   }
@@ -47,11 +44,8 @@ export const mixinFighting = function () {
     // Identificadores
     var properties = [ 'skill' ].concat( isRaceSkill ? [ 'raceSkill' ] : [] );
 
-    // Aumento da habilidade nas propriedades pertinentes
+    // Redução da habilidade nas propriedades pertinentes
     for( let property of properties ) this.weapons[ weapon ][ property ] = Math.max( this.weapons[ weapon ][ property ] - number, 1 );
-
-    // Reajusta pontos das manobras do ente
-    sourceCard.content.stats.effectivity.maneuvers.setPoints();
 
     // Retorna habilidades de luta
     return this;

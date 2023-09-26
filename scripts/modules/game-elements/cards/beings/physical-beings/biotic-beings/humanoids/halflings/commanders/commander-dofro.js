@@ -11,10 +11,29 @@ export const CommanderDofro = function ( config = {} ) {
   // Identificadores
   var { command, combativeness: { fighting } } = this.content.stats;
 
-  // Superconstrutor
-  m.Halfling.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de luta
+
+  //// Espadas
+  fighting.increase( 2, 'sword' );
+
+  //// Bestas
+  fighting.increase( 1, 'crossbow' );
+
+  /// Equipamentos
+
+  //// Espada bastarda
+  this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
+
+  //// Besta
+  this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+  //// Brigantina
+  this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson( { size: 'small' } ) );
 
   /// Escopos do comando
   command.setScopes( {
@@ -65,27 +84,8 @@ export const CommanderDofro = function ( config = {} ) {
     mainDeck: 2750, sideDeck: 920
   } );
 
-  /// Habilidades de luta
-
-  //// Espadas
-  fighting.increase( 2, 'sword' );
-
-  //// Bestas
-  fighting.increase( 1, 'crossbow' );
-
-  /// Equipamentos
-
-  //// Espada bastarda
-  this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
-
-  //// Besta
-  this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
-
-  //// Brigantina
-  this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-
-  //// Jaquetão
-  this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+  // Superconstrutor
+  m.Halfling.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -128,7 +128,7 @@ defineProperties: {
     let stats = content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -39,11 +39,6 @@ export const DwarfAxeman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Dwarf.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -127,6 +122,9 @@ export const DwarfAxeman = function ( config = {} ) {
       /// Cota de malhas
       this.equip( new m.GarmentChainMail() );
   }
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
 }
 
 /// Propriedades do construtor

@@ -5,31 +5,8 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Human = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
-
-  // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequeno aumento do vigor e grande redução da vontade
-    if( role.type == 'melee' ) attributes.increase( 1, 'stamina' ).decrease( 2, 'will' )
-
-    // Para combatentes distantes, pequena redução do vigor e agilidade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'agility' )
-
-    // Para combatentes mágicos, grande redução do vigor e pequena redução da agilidade
-    else if( role.type == 'magical' ) attributes.decrease( 2, 'stamina' ).decrease( 1, 'agility' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  for( let weapon of [ 'sword', 'shield' ] ) combativeness.fighting.increase( 1, weapon, true );
 }
 
 /// Propriedades do construtor
@@ -84,6 +61,12 @@ defineProperties: {
     /// Vontade
     currentAttributes.will = 5;
 
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = human.content.stats.combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    for( let weapon of [ 'sword', 'shield' ] ) fighting.increase( 1, weapon, true );
+
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = human.content.stats.effectivity.maneuvers.natural.current;
 
@@ -100,6 +83,12 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
       source: human
     } ) );
+
+    // Atribuição de propriedades de 'coins'
+    let coins = human.coins;
+
+    /// Incremento devido à raça do ente
+    coins.raceIncrement = 30;
   }
 
   // Ativação do efeito da característica 'racialMix'

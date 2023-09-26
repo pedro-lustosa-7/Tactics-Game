@@ -11,10 +11,26 @@ export const CommanderFinnael = function ( config = {} ) {
   // Identificadores
   var { command, combativeness: { fighting } } = this.content.stats;
 
-  // Superconstrutor
-  m.Gnome.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de luta
+
+  //// Bestas
+  fighting.increase( 3, 'crossbow' );
+
+  //// Espadas
+  fighting.increase( 1, 'sword' );
+
+  /// Equipamentos
+
+  //// Besta
+  this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+  //// Alfange
+  this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson( { size: 'small' } ) );
 
   /// Escopos do comando
   command.setScopes( {
@@ -55,24 +71,8 @@ export const CommanderFinnael = function ( config = {} ) {
     mainDeck: 3250, sideDeck: 1080
   } );
 
-  /// Habilidades de luta
-
-  //// Bestas
-  fighting.increase( 3, 'crossbow' );
-
-  //// Espadas
-  fighting.increase( 1, 'sword' );
-
-  /// Equipamentos
-
-  //// Besta
-  this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
-
-  //// Alfange
-  this.equip( new m.WeaponFalchion( { size: 'small' } ) );
-
-  //// Jaquetão
-  this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+  // Superconstrutor
+  m.Gnome.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -115,7 +115,7 @@ defineProperties: {
     let stats = content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

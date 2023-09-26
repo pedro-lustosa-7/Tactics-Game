@@ -12,10 +12,29 @@ export const CommanderGaspar = function ( config = {} ) {
   var commander = this,
       { command, combativeness: { fighting } } = this.content.stats;
 
-  // Superconstrutor
-  m.Human.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de luta
+
+  //// Arcos
+  fighting.increase( 6, 'bow' );
+
+  //// Espadas
+  fighting.increase( 4, 'sword' );
+
+  /// Equipamentos
+
+  //// Arco longo
+  this.equip( new m.WeaponLongbow( { grade: 'masterpiece' } ) );
+
+  //// Espada bastarda
+  this.equip( new m.WeaponBastardSword() );
+
+  //// Armadura de placas
+  this.equip( new m.GarmentPlateArmor() );
+
+  //// Jaquetão
+  this.equip( new m.GarmentGambeson() );
 
   /// Escopos do comando
   command.setScopes( {
@@ -67,27 +86,8 @@ export const CommanderGaspar = function ( config = {} ) {
     mainDeck: 3000, sideDeck: 1000
   } );
 
-  /// Habilidades de luta
-
-  //// Arcos
-  fighting.increase( 6, 'bow' );
-
-  //// Espadas
-  fighting.increase( 4, 'sword' );
-
-  /// Equipamentos
-
-  //// Arco longo
-  this.equip( new m.WeaponLongbow( { grade: 'masterpiece' } ) );
-
-  //// Espada bastarda
-  this.equip( new m.WeaponBastardSword() );
-
-  //// Armadura de placas
-  this.equip( new m.GarmentPlateArmor() );
-
-  //// Jaquetão
-  this.equip( new m.GarmentGambeson() );
+  // Superconstrutor
+  m.Human.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -130,7 +130,7 @@ defineProperties: {
     let stats = content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

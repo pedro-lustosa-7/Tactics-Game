@@ -39,11 +39,6 @@ export const GoblinCrossbowman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Goblin.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -118,6 +113,9 @@ export const GoblinCrossbowman = function ( config = {} ) {
       /// Cota de malhas
       this.equip( new m.GarmentChainMail( { size: 'small' } ) );
   }
+
+  // Superconstrutor
+  m.Goblin.call( this, config );
 }
 
 /// Propriedades do construtor

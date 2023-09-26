@@ -5,49 +5,8 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Gnome = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
-
-  // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequeno aumento do vigor e grande redução da vontade
-    if( role.type == 'melee' ) attributes.increase( 1, 'stamina' ).decrease( 2, 'will' )
-
-    // Para combatentes distantes, pequena redução do vigor e vontade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'will' )
-
-    // Para combatentes mágicos, grande redução do vigor e agilidade, e pequeno aumento da vontade
-    else if( role.type == 'magical' ) attributes.decrease( 2, 'stamina' ).decrease( 2, 'agility' ).increase( 1, 'will' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  fighting: {
-    // Identificadores
-    let meleeWeapons = Object.values( combativeness.fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
-
-    // Ajuste das habilidades de combate próximo
-    for( let weapon of meleeWeapons ) combativeness.fighting.decrease( 1, weapon, true );
-  }
-
-  /// Ajusta habilidades de canalização
-  channeling: {
-    // Identificadores
-    let vothPath = combativeness.channeling.paths.voth;
-
-    // Ajuste das habilidades de Voth
-    [ vothPath.polarity, vothPath.raceSkill, vothPath.skill ] = [ 'positive', 1, 1 ];
-
-    // Para lutadores, define configurações finais de canalização
-    if( role.type != 'magical' ) m.mixinChanneling.close( this );
-  }
 }
 
 /// Propriedades do construtor
@@ -106,7 +65,31 @@ defineProperties: {
     let combativeness = gnome.content.stats.combativeness;
 
     /// Habilidade de canalização
-    combativeness.channeling = {};
+    combativeness.channeling = Object.oAssignByCopy( {}, m.mixinChanneling.call( gnome ) );
+
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    adjustFighting: {
+      // Identificadores
+      let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
+
+      // Ajuste das habilidades de combate próximo
+      for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon, true );
+    }
+
+    // Atribuição de propriedades de 'content.stats.combativeness.channeling'
+    let channeling = combativeness.channeling;
+
+    /// Ajusta habilidades de canalização
+    adjustChanneling: {
+      // Identificadores
+      let vothPath = channeling.paths.voth;
+
+      // Define estatísticas iniciais de Voth
+      [ vothPath.polarity, vothPath.raceSkill, vothPath.skill ] = [ 'positive', 1, 1 ];
+    }
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = gnome.content.stats.effectivity.maneuvers.natural.current;
@@ -124,6 +107,12 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
       source: gnome
     } ) );
+
+    // Atribuição de propriedades de 'coins'
+    let coins = gnome.coins;
+
+    /// Incremento devido à raça do ente
+    coins.raceIncrement = 40;
   }
 
   // Verificação do dono da magia para aplicação do efeito da característica 'sharedMagic'

@@ -11,10 +11,15 @@ export const CommanderNathera = function ( config = {} ) {
   // Identificadores
   var { command, combativeness: { channeling } } = this.content.stats;
 
-  // Superconstrutor
-  m.Elf.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de canalização
+
+  //// Enoth
+  [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 5 ];
+
+  //// Voth
+  [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 5 ];
 
   /// Escopos do comando
   command.setScopes( {
@@ -45,16 +50,8 @@ export const CommanderNathera = function ( config = {} ) {
     mainDeck: 2500, sideDeck: 840
   } );
 
-  /// Habilidades de canalização
-
-  //// Enoth
-  [ channeling.paths.enoth.polarity, channeling.paths.enoth.skill ] = [ 'positive', 5 ];
-
-  //// Voth
-  [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 5 ];
-
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Elf.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -97,13 +94,13 @@ defineProperties: {
     let stats = content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
 
     // Atribuição de propriedades de 'content.stats.combativeness'
     let combativeness = stats.combativeness;
 
     /// Habilidade de canalização
-    combativeness.channeling = {};
+    combativeness.channeling = Object.oAssignByCopy( {}, m.mixinChanneling.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

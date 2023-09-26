@@ -60,7 +60,7 @@ export const mixinChanneling = function () {
         if( effectiveNumber <= 0 ) return this;
 
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart.mana.emit( sourceCard, { method: 'restore', path: path, number: effectiveNumber } );
+        m.events.cardContentStart.mana.emit( sourceCard, { method: 'restore', path: path, number: effectiveNumber } );
 
         // Atualiza valor do mana alvo
         this.current[ path ] += effectiveNumber;
@@ -69,7 +69,7 @@ export const mixinChanneling = function () {
         this.current.total = Object.values( this.current ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
 
         // Sinaliza fim da mudança de mana
-        if( sourceCard._events ) m.events.cardContentEnd.mana.emit( sourceCard, { method: 'restore', path: path, number: effectiveNumber } );
+        m.events.cardContentEnd.mana.emit( sourceCard, { method: 'restore', path: path, number: effectiveNumber } );
 
         // Retorna mana
         return this;
@@ -97,7 +97,7 @@ export const mixinChanneling = function () {
         if( effectiveNumber <= 0 ) return this;
 
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart.mana.emit( sourceCard, { method: 'reduce', path: path, number: effectiveNumber } );
+        m.events.cardContentStart.mana.emit( sourceCard, { method: 'reduce', path: path, number: effectiveNumber } );
 
         // Atualiza valor do mana alvo
         this.current[ path ] -= effectiveNumber;
@@ -109,7 +109,7 @@ export const mixinChanneling = function () {
         for( let manaPath in this.current ) this.current[ manaPath ] = Math.min( this.current[ manaPath ], this.current.total );
 
         // Sinaliza fim da mudança de mana
-        if( sourceCard._events ) m.events.cardContentEnd.mana.emit( sourceCard, { method: 'reduce', path: path, number: effectiveNumber } );
+        m.events.cardContentEnd.mana.emit( sourceCard, { method: 'reduce', path: path, number: effectiveNumber } );
 
         // Retorna mana
         return this;
@@ -137,7 +137,7 @@ export const mixinChanneling = function () {
           if( !effectiveNumber ) continue;
 
           // Sinaliza início da mudança de mana
-          if( sourceCard._events ) m.events.cardContentStart.mana.emit( sourceCard, { method: 'reset', path: path, number: effectiveNumber } );
+          m.events.cardContentStart.mana.emit( sourceCard, { method: 'reset', path: path, number: effectiveNumber } );
 
           // Redefine mana alvo
           this.current[ path ] += effectiveNumber;
@@ -146,7 +146,7 @@ export const mixinChanneling = function () {
           this.current.total = Math.max( this.current[ path ], this.current.total );
 
           // Sinaliza fim da mudança de mana
-          if( sourceCard._events ) m.events.cardContentEnd.mana.emit( sourceCard, { method: 'reset', path: path, number: effectiveNumber } );
+          m.events.cardContentEnd.mana.emit( sourceCard, { method: 'reset', path: path, number: effectiveNumber } );
         }
 
         // Retorna mana
@@ -174,6 +174,9 @@ Object.defineProperties( mixinChanneling, {
         m.oAssert( Object.values( paths ).every( path => path.skill >= 0 && path.skill <= 5 ) );
         m.oAssert( Object.values( paths ).every( path => !path.skill || [ 'positive', 'apolar', 'negative' ].includes( path.polarity ) ) );
       }
+
+      // Não executa função caso um mana total já tenha sido definido
+      if( mana.base.total ) return;
 
       // Determinação do mana das sendas
       for( let path in paths ) mana.base[ path ] = mana.current[ path ] = paths[ path ].skill * 4;

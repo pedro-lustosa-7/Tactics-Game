@@ -84,7 +84,7 @@ Object.defineProperties( mixinResistances, {
       if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Being );
 
       // Sinaliza início da mudança de resistências
-      if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: 'any' } );
+      m.events.cardContentStart.resistance.emit( sourceCard, { resistance: 'any' } );
 
       // Itera por resistências passadas
       for( let resistance in targetResistances ) {
@@ -98,7 +98,7 @@ Object.defineProperties( mixinResistances, {
         if( isReduction ) number *= -1;
 
         // Sinaliza início da mudança da resistência alvo
-        if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: resistance, number: number } );
+        m.events.cardContentStart.resistance.emit( sourceCard, { resistance: resistance, number: number } );
 
         // Atualiza resistência alvo
         cardResistances.current[ resistance ] += number;
@@ -107,11 +107,11 @@ Object.defineProperties( mixinResistances, {
         if( !isGarment ) cardResistances.natural.current[ resistance ] += number;
 
         // Sinaliza fim da mudança da resistência alvo
-        if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, number: number } );
+        m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, number: number } );
       }
 
       // Sinaliza fim da mudança de resistências
-      if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: 'any' } );
+      m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: 'any' } );
 
       // Retorna resistências atuais
       return cardResistances.current;

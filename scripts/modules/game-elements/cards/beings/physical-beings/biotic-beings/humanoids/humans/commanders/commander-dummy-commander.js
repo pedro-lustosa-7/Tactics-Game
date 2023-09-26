@@ -11,8 +11,7 @@ export const CommanderDummyCommander = function ( config = {} ) {
   // Identificadores
   var { command } = this.content.stats;
 
-  // Superconstrutor
-  m.Human.call( this, config );
+  // Configurações pré-superconstrutor
 
   /// Escopos do comando
   command.setScopes( {
@@ -58,6 +57,9 @@ export const CommanderDummyCommander = function ( config = {} ) {
   Object.assign( command.availableCoins, {
     mainDeck: 3000, sideDeck: 1000
   } );
+
+  // Superconstrutor
+  m.Human.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -97,7 +99,7 @@ defineProperties: {
     let stats = content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

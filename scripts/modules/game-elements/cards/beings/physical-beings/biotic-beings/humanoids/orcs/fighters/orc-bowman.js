@@ -39,11 +39,6 @@ export const OrcBowman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Orc.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -109,6 +104,9 @@ export const OrcBowman = function ( config = {} ) {
       /// Porrete Liso
       this.equip( new m.WeaponSmoothClub() );
   }
+
+  // Superconstrutor
+  m.Orc.call( this, config );
 }
 
 /// Propriedades do construtor

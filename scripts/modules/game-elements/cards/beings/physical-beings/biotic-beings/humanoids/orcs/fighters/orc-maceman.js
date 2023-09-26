@@ -39,11 +39,6 @@ export const OrcMaceman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Orc.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -103,6 +98,9 @@ export const OrcMaceman = function ( config = {} ) {
       /// Gada
       this.equip( new m.WeaponGada( { grade: 'masterpiece' } ) );
   }
+
+  // Superconstrutor
+  m.Orc.call( this, config );
 }
 
 /// Propriedades do construtor

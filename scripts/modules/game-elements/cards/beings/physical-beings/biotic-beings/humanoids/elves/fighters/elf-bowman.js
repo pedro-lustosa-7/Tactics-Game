@@ -39,11 +39,6 @@ export const ElfBowman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Elf.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -133,6 +128,9 @@ export const ElfBowman = function ( config = {} ) {
       /// Veneno
       this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
   }
+
+  // Superconstrutor
+  m.Elf.call( this, config );
 }
 
 /// Propriedades do construtor

@@ -5,31 +5,8 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Ogre = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
-
-  // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequeno aumento da agilidade e grande redução da vontade
-    if( role.type == 'melee' ) attributes.increase( 1, 'agility' ).decrease( 2, 'will' )
-
-    // Para combatentes distantes, pequena redução do vigor e agilidade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'agility' )
-
-    // Para combatentes mágicos, pequena redução do vigor e grande redução da agilidade
-    else if( role.type == 'magical' ) attributes.decrease( 1, 'stamina' ).decrease( 2, 'agility' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  for( let weapon of [ 'unarmed', 'mace' ] ) combativeness.fighting.increase( 1, weapon, true );
 }
 
 /// Propriedades do construtor
@@ -84,6 +61,12 @@ defineProperties: {
     /// Vontade
     currentAttributes.will = 5;
 
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = ogre.content.stats.combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    for( let weapon of [ 'unarmed', 'mace' ] ) fighting.increase( 1, weapon, true );
+
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = ogre.content.stats.effectivity.maneuvers.natural.current;
 
@@ -100,6 +83,12 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
       source: ogre
     } ) );
+
+    // Atribuição de propriedades de 'coins'
+    let coins = ogre.coins;
+
+    /// Incremento devido à raça do ente
+    coins.raceIncrement = 30;
   }
 
   // Validação de ações de ogros em remobilizações ante a característica 'stubbornTactics'

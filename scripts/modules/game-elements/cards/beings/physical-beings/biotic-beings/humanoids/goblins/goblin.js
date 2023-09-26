@@ -5,37 +5,8 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Goblin = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
-
-  // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequeno aumento do vigor e grande redução da vontade
-    if( role.type == 'melee' ) attributes.increase( 1, 'stamina' ).decrease( 2, 'will' )
-
-    // Para combatentes distantes, pequena redução do vigor e agilidade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'agility' )
-
-    // Para combatentes mágicos, grande redução do vigor e pequena redução da agilidade
-    else if( role.type == 'magical' ) attributes.decrease( 2, 'stamina' ).decrease( 1, 'agility' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  fighting: {
-    // Identificadores
-    let rangedWeapons = Object.values( combativeness.fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
-
-    // Ajuste das habilidades de combate distante
-    for( let weapon of rangedWeapons ) combativeness.fighting.decrease( 1, weapon, true );
-  }
 }
 
 /// Propriedades do construtor
@@ -90,6 +61,18 @@ defineProperties: {
     /// Vontade
     currentAttributes.will = 3;
 
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = goblin.content.stats.combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    adjustFighting: {
+      // Identificadores
+      let rangedWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
+
+      // Ajuste das habilidades de combate distante
+      for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon, true );
+    }
+
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = goblin.content.stats.effectivity.maneuvers.natural.current;
 
@@ -106,6 +89,12 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( new m.ManeuverDodge( {
       source: goblin
     } ) );
+
+    // Atribuição de propriedades de 'coins'
+    let coins = goblin.coins;
+
+    /// Incremento devido à raça do ente
+    coins.raceIncrement = 40;
   }
 }
 

@@ -39,11 +39,6 @@ export const HumanSwordsman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Human.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -133,6 +128,9 @@ export const HumanSwordsman = function ( config = {} ) {
       /// Jaquetão
       this.equip( new m.GarmentGambeson() );
   }
+
+  // Superconstrutor
+  m.Human.call( this, config );
 }
 
 /// Propriedades do construtor

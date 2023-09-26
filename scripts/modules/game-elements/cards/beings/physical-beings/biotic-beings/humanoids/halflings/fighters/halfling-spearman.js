@@ -39,11 +39,6 @@ export const HalflingSpearman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Halfling.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -145,6 +140,9 @@ export const HalflingSpearman = function ( config = {} ) {
       /// Jaquetão
       this.equip( new m.GarmentGambeson( { size: 'small' } ) );
   }
+
+  // Superconstrutor
+  m.Halfling.call( this, config );
 }
 
 /// Propriedades do construtor

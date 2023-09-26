@@ -39,11 +39,6 @@ export const HalflingBowman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Halfling.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -121,6 +116,9 @@ export const HalflingBowman = function ( config = {} ) {
       /// Piche
       this.attachments.embedded.find( attachment => attachment instanceof m.WeaponLongbow ).equip( new m.ImplementPitch() );
   }
+
+  // Superconstrutor
+  m.Halfling.call( this, config );
 }
 
 /// Propriedades do construtor

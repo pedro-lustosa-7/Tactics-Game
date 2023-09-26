@@ -5,31 +5,8 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const Dwarf = function ( config = {} ) {
-  // Identificadores
-  var { content, content: { typeset, typeset: { role, experience }, stats, stats: { attributes, combativeness } } } = this;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
-
-  // Configurações pós-superconstrutor
-
-  /// Para humanoides de nível 2, ajusta atributos por cargo
-  if( experience.level == 2 ) {
-    // Para combatentes próximos, pequena redução da vontade
-    if( role.type == 'melee' ) attributes.decrease( 1, 'will' )
-
-    // Para combatentes distantes, pequena redução do vigor e vontade
-    else if( role.type == 'ranged' ) attributes.decrease( 1, 'stamina' ).decrease( 1, 'will' )
-
-    // Para combatentes mágicos, pequena redução do vigor e grande redução da agilidade
-    else if( role.type == 'magical' ) attributes.decrease( 1, 'stamina' ).decrease( 2, 'agility' );
-  }
-
-  /// Define valores originais dos atributos
-  Object.oAssignByCopy( attributes.base, attributes.current );
-
-  /// Ajusta habilidades de luta
-  for( let weapon of [ 'spear', 'shield' ] ) combativeness.fighting.increase( 1, weapon, true );
 }
 
 /// Propriedades do construtor
@@ -84,6 +61,12 @@ defineProperties: {
     /// Vontade
     currentAttributes.will = 6;
 
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+    let fighting = dwarf.content.stats.combativeness.fighting;
+
+    /// Ajusta habilidades de luta
+    for( let weapon of [ 'spear', 'shield' ] ) fighting.increase( 1, weapon, true );
+
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
     let currentNaturalManeuvers = dwarf.content.stats.effectivity.maneuvers.natural.current;
 
@@ -109,6 +92,12 @@ defineProperties: {
       // Elementais
       mana: 3
     } );
+
+    // Atribuição de propriedades de 'coins'
+    let coins = dwarf.coins;
+
+    /// Incremento devido à raça do ente
+    coins.raceIncrement = 20;
   }
 
   // Ativação do efeito da característica 'ingeniousCraftsmanship'

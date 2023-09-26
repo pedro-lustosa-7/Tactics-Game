@@ -39,11 +39,6 @@ export const DwarfSwordsman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Dwarf.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -133,6 +128,9 @@ export const DwarfSwordsman = function ( config = {} ) {
       /// Armadura escamada
       this.equip( new m.GarmentScaleArmor() );
   }
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
 }
 
 /// Propriedades do construtor

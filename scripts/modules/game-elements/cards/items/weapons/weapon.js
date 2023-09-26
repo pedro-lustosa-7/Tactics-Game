@@ -85,6 +85,9 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Atribuição da capacidade de usar equipamentos
+    Object.oAssignByCopy( weapon, m.mixinEquipable.call( weapon ) );
+
     /// Usa arma
     weapon.use = function() {
       // Identificadores

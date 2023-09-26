@@ -39,11 +39,6 @@ export const OgreWizard = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Ogre.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -101,8 +96,8 @@ export const OgreWizard = function ( config = {} ) {
       channeling.paths.metoth.skill = 4;
   }
 
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Ogre.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -125,7 +120,7 @@ defineProperties: {
     let combativeness = creature.content.stats.combativeness;
 
     /// Habilidade de canalização
-    combativeness.channeling = {};
+    combativeness.channeling = Object.oAssignByCopy( {}, m.mixinChanneling.call( creature ) );
   }
 
   // Ordem inicial das variações desta carta na grade

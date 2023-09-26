@@ -11,10 +11,25 @@ export const CommanderWimis = function ( config = {} ) {
   // Identificadores
   var { command, combativeness: { fighting, channeling } } = this.content.stats;
 
-  // Superconstrutor
-  m.Goblin.call( this, config );
+  // Configurações pré-superconstrutor
 
-  // Configurações pós-superconstrutor
+  /// Habilidades de luta
+
+  //// Espadas
+  fighting.increase( 2, 'sword' );
+
+  /// Equipamentos
+
+  //// Gládio
+  this.equip( new m.WeaponGladius( { size: 'small' } ) );
+
+  /// Habilidades de canalização
+
+  //// Powth
+  channeling.paths.powth.skill = 3;
+
+  //// Voth
+  [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
 
   /// Escopos do comando
   command.setScopes( {
@@ -60,26 +75,8 @@ export const CommanderWimis = function ( config = {} ) {
     mainDeck: 2500, sideDeck: 840
   } );
 
-  /// Habilidades de luta
-
-  //// Espadas
-  fighting.increase( 2, 'sword' );
-
-  /// Equipamentos
-
-  //// Gládio
-  this.equip( new m.WeaponGladius( { size: 'small' } ) );
-
-  /// Habilidades de canalização
-
-  //// Powth
-  channeling.paths.powth.skill = 3;
-
-  //// Voth
-  [ channeling.paths.voth.polarity, channeling.paths.voth.skill ] = [ 'negative', 3 ];
-
-  /// Definição de configurações finais de canalização
-  m.mixinChanneling.close( this );
+  // Superconstrutor
+  m.Goblin.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -116,13 +113,13 @@ defineProperties: {
     let stats = commander.content.stats;
 
     /// Comando
-    stats.command = {};
+    stats.command = Object.oAssignByCopy( {}, m.mixinCommand.call( commander ) );
 
     // Atribuição de propriedades de 'content.stats.combativeness'
     let combativeness = stats.combativeness;
 
     /// Habilidade de canalização
-    combativeness.channeling = {};
+    combativeness.channeling = Object.oAssignByCopy( {}, m.mixinChanneling.call( commander ) );
   }
 
   // Ordem inicial das variações desta carta na grade

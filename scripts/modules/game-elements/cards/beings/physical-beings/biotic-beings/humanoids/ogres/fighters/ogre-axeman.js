@@ -39,11 +39,6 @@ export const OgreAxeman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Ogre.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -121,6 +116,9 @@ export const OgreAxeman = function ( config = {} ) {
       /// Armadura de Placas
       this.equip( new m.GarmentPlateArmor( { size: 'large' } ) );
   }
+
+  // Superconstrutor
+  m.Ogre.call( this, config );
 }
 
 /// Propriedades do construtor

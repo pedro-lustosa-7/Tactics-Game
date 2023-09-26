@@ -39,11 +39,6 @@ export const DwarfCrossbowman = function ( config = {} ) {
   /// Nome
   this.name = `${ typeset.race }-${ experience.grade }-${ role.name }`;
 
-  // Superconstrutor
-  m.Dwarf.call( this, config );
-
-  // Configurações pós-superconstrutor
-
   /// Combatividade
   switch( experience.level ) {
     // Nível 1
@@ -133,6 +128,9 @@ export const DwarfCrossbowman = function ( config = {} ) {
       /// Piche
       this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
   }
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
 }
 
 /// Propriedades do construtor
