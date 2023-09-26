@@ -82,6 +82,12 @@ defineProperties: {
         } )
       ]
     };
+
+    // Atribuição de propriedades de 'coins'
+    let coins = weapon.coins;
+
+    /// Atual
+    coins.current = 6;
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -179,6 +179,12 @@ defineProperties: {
         m.events.logChangeEnd.insert.emit( match, { event: weapon, data: logData, flowChain: flowChain } );
       }
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = weapon.coins;
+
+    /// Atual
+    coins.current = 10;
   }
 
   // Ordem inicial das variações desta carta na grade

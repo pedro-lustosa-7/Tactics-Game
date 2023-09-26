@@ -71,6 +71,12 @@ defineProperties: {
       // Defesas
       defenses: []
     };
+
+    // Atribuição de propriedades de 'coins'
+    let coins = weapon.coins;
+
+    /// Atual
+    coins.current = 15;
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -158,6 +158,12 @@ defineProperties: {
 
     /// Equipagem
     typeset.equipage = 'garment';
+
+    // Atribuição de propriedades de 'coins'
+    let coins = garment.coins;
+
+    /// Multiplicador devido ao tamanho
+    coins.sizeMultiplier = .75;
   }
 }
 

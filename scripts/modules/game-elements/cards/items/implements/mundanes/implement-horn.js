@@ -57,6 +57,15 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
+
+    // Atribuição de propriedades de 'coins'
+    let coins = implement.coins;
+
+    /// Atual
+    coins.current = 14;
+
+    /// Multiplicador devido ao tamanho
+    coins.sizeMultiplier = 1;
   }
 
   // Ordem inicial das variações desta carta na grade

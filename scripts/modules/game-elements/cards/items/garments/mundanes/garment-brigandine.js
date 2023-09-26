@@ -64,7 +64,13 @@ defineProperties: {
         // Astrais
         ether: 0
       }
-    }
+    };
+
+    // Atribuição de propriedades de 'coins'
+    let coins = garment.coins;
+
+    /// Atual
+    coins.current = 22;
   }
 
   // Ordem inicial das variações desta carta na grade

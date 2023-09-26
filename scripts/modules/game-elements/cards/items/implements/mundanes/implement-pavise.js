@@ -57,6 +57,12 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
+
+    // Atribuição de propriedades de 'coins'
+    let coins = implement.coins;
+
+    /// Atual
+    coins.current = 30;
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -118,6 +118,12 @@ defineProperties: {
       // Aplica condição de enfermo ao ente alvo
       diseasedCondition.apply( being, null, markers );
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = implement.coins;
+
+    /// Atual
+    coins.current = 8;
   }
 
   // Ordem inicial das variações desta carta na grade

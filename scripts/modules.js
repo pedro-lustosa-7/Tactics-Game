@@ -273,82 +273,56 @@ export { Weapon } from './modules/game-elements/cards/items/weapons/weapon.js';
 
 /////// Clavas
 export { WeaponMace } from './modules/game-elements/cards/items/weapons/maces/weapon-mace.js';
-
-//////// Mundanas
 export { WeaponSmoothClub } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-smooth-club.js';
 export { WeaponSpikedClub } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-spiked-club.js';
 export { WeaponFlangedMace } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-flanged-mace.js';
 export { WeaponWarHammer } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-war-hammer.js';
 export { WeaponGada } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-gada.js';
 export { WeaponFlail } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-flail.js';
-
-//////// Artefatos
 export { WeaponSmasherMaul } from './modules/game-elements/cards/items/weapons/maces/artifacts/weapon-smasher-maul.js';
 
 /////// Espadas
 export { WeaponSword } from './modules/game-elements/cards/items/weapons/swords/weapon-sword.js';
-
-//////// Mundanas
 export { WeaponGladius } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-gladius.js';
 export { WeaponFalchion } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-falchion.js';
 export { WeaponBastardSword } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-bastard-sword.js';
 export { WeaponLongsword } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-longsword.js';
-
-//////// Relíquias
 export { WeaponRadiance } from './modules/game-elements/cards/items/weapons/swords/relics/weapon-radiance.js';
 
 /////// Machados
 export { WeaponAxe } from './modules/game-elements/cards/items/weapons/axes/weapon-axe.js';
-
-//////// Mundanos
 export { WeaponBattleAxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-battle-axe.js';
-export { WeaponBardiche } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-bardiche.js';
 export { WeaponPoleaxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-poleaxe.js';
-
-//////// Relíquias
+export { WeaponBardiche } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-bardiche.js';
 export { WeaponDesolator } from './modules/game-elements/cards/items/weapons/axes/relics/weapon-desolator.js';
 
 /////// Lanças
 export { WeaponSpear } from './modules/game-elements/cards/items/weapons/spears/weapon-spear.js';
-
-//////// Mundanas
 export { WeaponDefaultSpear } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-default-spear.js';
 export { WeaponRanseur } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-ranseur.js';
 export { WeaponHalberd } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-halberd.js';
 export { WeaponPike } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-pike.js';
-
-//////// Artefatos
 export { WeaponDrillSpear } from './modules/game-elements/cards/items/weapons/spears/artifacts/weapon-drill-spear.js';
 
 /////// Escudos
 export { WeaponShield } from './modules/game-elements/cards/items/weapons/shields/weapon-shield.js';
-
-//////// Mundanos
 export { WeaponBuckler } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-buckler.js';
 export { WeaponRondache } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-rondache.js';
-export { WeaponScutum } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-scutum.js';
 export { WeaponAspis } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-aspis.js';
-
-//////// Artefatos
+export { WeaponScutum } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-scutum.js';
 export { WeaponWatchfulShield } from './modules/game-elements/cards/items/weapons/shields/artifacts/weapon-watchful-shield.js';
 
 /////// Fundas
 export { WeaponSling } from './modules/game-elements/cards/items/weapons/slings/weapon-sling.js';
-
-//////// Mundanas
 export { WeaponDefaultSling } from './modules/game-elements/cards/items/weapons/slings/mundanes/weapon-default-sling.js';
 
 /////// Arcos
 export { WeaponBow } from './modules/game-elements/cards/items/weapons/bows/weapon-bow.js';
-
-//////// Mundanos
 export { WeaponShortbow } from './modules/game-elements/cards/items/weapons/bows/mundanes/weapon-shortbow.js';
 export { WeaponLongbow } from './modules/game-elements/cards/items/weapons/bows/mundanes/weapon-longbow.js';
 
 /////// Bestas
 export { WeaponCrossbow } from './modules/game-elements/cards/items/weapons/crossbows/weapon-crossbow.js';
-
-//////// Mundanos
 export { WeaponDefaultCrossbow } from './modules/game-elements/cards/items/weapons/crossbows/mundanes/weapon-default-crossbow.js';
 
 ////// Trajes

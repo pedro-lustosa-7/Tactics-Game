@@ -175,6 +175,12 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = '';
+
+    // Atribuição de propriedades de 'coins'
+    let coins = weapon.coins;
+
+    /// Multiplicador devido ao tamanho
+    coins.sizeMultiplier = .75;
   }
 }
 

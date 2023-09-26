@@ -111,6 +111,12 @@ defineProperties: {
       // Atordoa alvo do dano
       new m.ConditionStunned().apply( damageTarget, matchFlow.parity );
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = weapon.coins;
+
+    /// Atual
+    coins.current = 11;
   }
 
   // Ordem inicial das variações desta carta na grade

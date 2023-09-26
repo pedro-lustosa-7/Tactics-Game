@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Item = function ( config = {} ) {
   // Identificadores
-  var { content, content: { typeset, stats, stats: { effectivity } } } = this;
+  var { content, content: { typeset, stats, stats: { effectivity } }, coins } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -16,6 +16,7 @@ export const Item = function ( config = {} ) {
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'ordinary', 'masterpiece', 'artifact', 'relic' ].includes( typeset.grade ) );
+    m.oAssert( coins.sizeMultiplier >= 0 && coins.sizeMultiplier <= 1 );
   }
 
   // Configurações pré-superconstrutor
@@ -33,6 +34,25 @@ export const Item = function ( config = {} ) {
         return 1;
     }
   } )();
+
+  // Ajusta custo em moedas do equipamento
+  adjustCoins: {
+    // Apenas executa bloco caso moedas já tenham sido definidas para o equipamento alvo
+    if( !coins.current ) break adjustCoins;
+
+    // Identificadores
+    let sizeCount = typeset.size == 'large' ? 2 : typeset.size == 'medium' ? 1 : 0,
+        sizeIncrement = 0;
+
+    // Define valor adicional de moedas segundo tamanho do equipamento
+    for( let i = 0; i < sizeCount; i++ ) sizeIncrement += Math.floor( coins.current * coins.sizeMultiplier );
+
+    // Caso equipamento seja uma arma obra-prima, acrescenta custo adicional pertinente, segundo alcance da arma
+    if( this instanceof m.Weapon && typeset.grade == 'masterpiece' ) sizeIncrement += typeset.role.type == 'melee' ? 1 : 2;
+
+    // Efetiva ajuste de moedas
+    coins.current += sizeIncrement;
+  }
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -219,6 +239,12 @@ defineProperties: {
       /// Atual
       effectivity.current = {};
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = item.coins;
+
+    /// Multiplicador devido ao tamanho
+    coins.sizeMultiplier = 0;
   }
 
   // Retorna pontuação de peso do equipamento passado

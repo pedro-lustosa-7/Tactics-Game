@@ -21,7 +21,7 @@ export const Card = function ( config = {} ) {
     ) );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.summoner );
-    m.oAssert( ( stats.command || this.isToken || this.sourceBeing ) && !this.coins.current || this.coins.current >= 5 && this.coins.current <= 200 );
+    m.oAssert( ( stats.command || this.isToken || this.sourceBeing ) && !this.coins.current || this.coins.current >= 1 && this.coins.current <= 200 );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( this.isToken || this.sourceBeing ) && !typeset.availability || typeset.availability >= 1 && typeset.availability <= 4 );
   }

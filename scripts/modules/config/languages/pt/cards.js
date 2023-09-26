@@ -886,7 +886,7 @@ import * as m from '../../../../modules.js';
                   'O pavês é um escudo retangular, comumente de tamanho similar ao de seu carregador. Ele costuma ser firmado ao terreno em frente ao carregador, para lhe fornecer cobertura contra projéteis.',
                 effects:
                   'Dono não pode ser o alvo de manobras "disparar" do oponente.\n\n' +
-                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com: as ações "atacar", "engajar", "recuar", "raio de mana", "raio de fogo", "explosão de éter"; as ações "canalizar" ou "sustentar", desde que tenham um alvo direto que não seja uma magia.'
+                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com: as ações "atacar", "engajar", "recuar", "raio de mana", "raio de fogo", "explosão de éter"; as ações "canalizar" ou "sustentar", desde que tenham um alvo direto que não seja uma magia nem dono.'
               };
             case 'poison':
               return {

@@ -68,8 +68,9 @@ defineProperties: {
         // Filtra ações do alvo que sejam 'canalizar' ou 'sustentar'
         let spellActions = beingActions.filter( action => [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
 
-        // Encerra bloco caso alvo esteja ocupado com 'canalizar' ou 'sustentar' enquanto com um alvo direto que não seja uma magia
-        if( spellActions.some( action => action.target.target && !( action.target.target instanceof m.Spell ) ) ) break paviseValidation;
+        // Encerra bloco caso alvo esteja ocupado com 'canalizar' ou 'sustentar' enquanto com um alvo direto que não seja uma magia nem si mesmo
+        if( spellActions.some( action => action.target.target && action.target.target != target && !( action.target.target instanceof m.Spell ) ) )
+          break paviseValidation;
 
         // Invalida alvo
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-with-pavise' ) );

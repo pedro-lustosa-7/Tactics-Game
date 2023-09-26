@@ -131,6 +131,12 @@ defineProperties: {
       // Retorna equipamento
       return implement;
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = implement.coins;
+
+    /// Atual
+    coins.current = 4;
   }
 
   // Ordem inicial das variações desta carta na grade

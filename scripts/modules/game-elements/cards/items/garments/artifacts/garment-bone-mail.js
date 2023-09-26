@@ -64,7 +64,7 @@ defineProperties: {
         // Astrais
         ether: 1
       }
-    }
+    };
   }
 
   // Ordem inicial das variações desta carta na grade
