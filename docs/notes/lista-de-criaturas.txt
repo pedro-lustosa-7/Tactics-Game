@@ -40,9 +40,9 @@ Humanos
 Orques
   Claveiros
     1. Porrete Cravado + Berrante
-    2. Gada
-    3. Gada
-    4. Gada Obra-Prima
+    2. Gada + Berrante
+    3. Gada + Berrante
+    4. Gada Obra-Prima + Berrante
   Machadeiros
     1. Machado de Guerra + Broquel
     2. Machado de Guerra + Broquel
@@ -200,11 +200,6 @@ Ogros
     2. Funda
     3. Funda Obra-Prima
     4. Funda Obra-Prima + Jaquetão
-  Magos
-    1. Berrante
-    2. Berrante
-    3. Berrante
-    4. Berrante
 
 -------------------------------------------------------------------------------------
 
@@ -218,9 +213,9 @@ Claveiros
     4. Maça Flangeada Obra-Prima + Rodela + Brigantina
   Orques
     1. Porrete Cravado + Berrante
-    2. Gada
-    3. Gada
-    4. Gada Obra-Prima
+    2. Gada + Berrante
+    3. Gada + Berrante
+    4. Gada Obra-Prima + Berrante
   Anões
     1. Martelo de Guerra + Áspide
     2. Martelo de Guerra + Áspide + Cota de Malhas
@@ -400,13 +395,6 @@ Teurgos
     2. Alfange + Jaquetão
     3. Alfange + Alfange + Jaquetão
     4. Alfange Obra-Prima + Alfange Obra-Prima + Jaquetão
-
-Magos
-  Ogros
-    1. Berrante
-    2. Berrante
-    3. Berrante
-    4. Berrante
 
 Feiticeiros
   Metadílios

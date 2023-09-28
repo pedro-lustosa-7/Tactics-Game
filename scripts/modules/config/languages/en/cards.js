@@ -232,7 +232,7 @@ import * as m from '../../../../modules.js';
             case 'orc-maceman':
               return {
                 epigraph:
-                  'Orc macemen traditionally fight with massive gadas, weighing more than 20 kilograms. However, those without much strength yet usually use clubs, and act as scouts and signallers.'
+                  'Orc macemen traditionally fight with massive gadas, weighing more than 20 kilograms. However, those without much strength yet usually use clubs, and mainly act as scouts and signallers.'
               };
             case 'orc-axeman':
               return {

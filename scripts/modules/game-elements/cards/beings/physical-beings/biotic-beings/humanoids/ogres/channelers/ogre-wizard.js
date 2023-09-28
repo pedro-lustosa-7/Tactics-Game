@@ -43,11 +43,6 @@ export const OgreWizard = function ( config = {} ) {
   switch( experience.level ) {
     // Nível 1
     case 1:
-      // Equipamentos
-
-      /// Berrante
-      this.equip( new m.ImplementHorn( { size: 'large' } ) );
-
       // Habilidades de canalização
 
       /// Metoth
@@ -57,11 +52,6 @@ export const OgreWizard = function ( config = {} ) {
       break;
     // Nível 2
     case 2:
-      // Equipamentos
-
-      /// Berrante
-      this.equip( new m.ImplementHorn( { size: 'large' } ) );
-
       // Habilidades de canalização
 
       /// Metoth
@@ -71,11 +61,6 @@ export const OgreWizard = function ( config = {} ) {
       break;
     // Nível 3
     case 3:
-      // Equipamentos
-
-      /// Berrante
-      this.equip( new m.ImplementHorn( { size: 'large' } ) );
-
       // Habilidades de canalização
 
       /// Metoth
@@ -85,11 +70,6 @@ export const OgreWizard = function ( config = {} ) {
       break;
     // Nível 4
     case 4:
-      // Equipamentos
-
-      /// Berrante
-      this.equip( new m.ImplementHorn( { size: 'large' } ) );
-
       // Habilidades de canalização
 
       /// Metoth

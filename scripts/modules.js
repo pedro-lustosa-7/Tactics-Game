@@ -119,8 +119,6 @@ export { Human } from './modules/game-elements/cards/beings/physical-beings/biot
 
 ////////// Comandantes
 export { CommanderGaspar } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-gaspar.js';
-if( app.isInDevelopment )
-  import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
 
 ////////// Lutadores
 export { HumanMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-maceman.js';
@@ -666,3 +664,12 @@ export { mixinAttachable } from './modules/game-elements/mixins/general-extensio
 export { mixinEquipable } from './modules/game-elements/mixins/general-extensions/mixin-equipable.js';
 export { mixinSummonable } from './modules/game-elements/mixins/general-extensions/mixin-summonable.js';
 export { mixinDurationable } from './modules/game-elements/mixins/general-extensions/mixin-durationable.js';
+
+//// Módulos apenas para o ambiente de desenvolvimento
+if( app.isInDevelopment ) {
+  // Comandante de testes
+  import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
+
+  // Para a exibição do preço de cartas
+  import( './modules/config/vendors/utils/log-cards-price.js' );
+}

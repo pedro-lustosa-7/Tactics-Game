@@ -232,7 +232,7 @@ import * as m from '../../../../modules.js';
             case 'orc-maceman':
               return {
                 epigraph:
-                  'Orques claveiros tradicionalmente combatem com gadas massivos, de peso superior a 20 quilos. Porém, os ainda sem muita força costumam usar porretes, e atuam como batedores e sinaleiros.'
+                  'Orques claveiros tradicionalmente combatem com gadas massivos, de peso superior a 20 quilos. Porém, os ainda sem muita força costumam usar porretes, e atuam mormente como batedores e sinaleiros.'
               };
             case 'orc-axeman':
               return {

@@ -70,6 +70,9 @@ export const OrcMaceman = function ( config = {} ) {
       /// Gada
       this.equip( new m.WeaponGada() );
 
+      /// Berrante
+      this.equip( new m.ImplementHorn() );
+
       // Encerra operação
       break;
     // Nível 3
@@ -84,6 +87,9 @@ export const OrcMaceman = function ( config = {} ) {
       /// Gada
       this.equip( new m.WeaponGada() );
 
+      /// Berrante
+      this.equip( new m.ImplementHorn() );
+
       // Encerra operação
       break;
     // Nível 4
@@ -97,6 +103,9 @@ export const OrcMaceman = function ( config = {} ) {
 
       /// Gada
       this.equip( new m.WeaponGada( { grade: 'masterpiece' } ) );
+
+      /// Berrante
+      this.equip( new m.ImplementHorn() );
   }
 
   // Superconstrutor
