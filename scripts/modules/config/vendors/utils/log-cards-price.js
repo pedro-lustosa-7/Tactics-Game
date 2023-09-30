@@ -3,12 +3,13 @@ import * as m from '../../../../modules.js';
 
 // Exibe o preço das cartas que atenderem aos argumentos passados
 window.logCardsPrice = function ( primitiveType, condition ) {
-  // Valida argumento 'primitiveType'
-  if( ![ 'all', 'creatures', 'items', 'spells' ].includes( primitiveType ) )
-    throw new Error( 'Argument "primitiveType" must be "all", "creatures", "items", or "spells".' );
+  // Validação
+  
+  /// De 'primitiveType'
+  m.oAssert( [ 'all', 'creatures', 'items', 'spells' ].includes( primitiveType ) );
 
-  // Valida argumento 'condition'
-  if( condition && typeof condition != 'function' ) throw new Error( 'Argument "condition" must be falsy, or a function.' );
+  /// De 'condition'
+  m.oAssert( !condition || typeof condition == 'function' );
 
   // Identificadores
   var cardsToShowPrice = [],

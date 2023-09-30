@@ -189,6 +189,9 @@ defineProperties: {
       // Caso carta não esteja ativa, invalida habilitação da ação
       if( card.activity != 'active' ) break controlValidation;
 
+      // Caso não se esteja no período do combate e carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) && card.slot instanceof m.EngagementZone ) break controlValidation;
+
       // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
       if( card.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
         break controlValidation;

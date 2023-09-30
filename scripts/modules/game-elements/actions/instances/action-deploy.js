@@ -125,23 +125,8 @@ defineProperties: {
       if( target instanceof m.Card )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-card-slot' ) );
 
-      // Para caso não se esteja no período do combate
-      if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) {
-        // Validação do tipo de casa
-        if( !( target instanceof m.FieldGridSlot ) )
-          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-field-grid-slot' ) );
-
-        // Validação da ocupação
-        if( target.card )
-          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-unoccupied-card-slot' ) );
-
-        // Validação do jogador
-        if( committerOwner != target.owner )
-          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-field-grid' ) );
-      }
-
       // Para caso se esteja no período do combate
-      else {
+      if( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) {
         // Validação do tipo de casa
         if( !( target instanceof m.EngagementZone ) )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-engagement-zone' ) );
@@ -156,6 +141,47 @@ defineProperties: {
 
         // Validação da condição 'temível'
         if( !m.ConditionFeared.validateAction( action, target ) ) return false;
+      }
+
+      // Para caso não se esteja no período do combate
+      else {
+        // Validação para zonas de engajamento
+        validateEngagementZones: {
+          // Encerra bloco caso alvo não seja uma zona de engajamento
+          if( !( target instanceof m.EngagementZone ) ) break validateEngagementZones;
+
+          // Captura dados de uso da magia 'O Engodo' em relação ao jogador do acionante
+          let theLureUsageData = m.SpellTheLure.triggeringPlayers.find( usageData => usageData.player == committerOwner );
+
+          // Encerra bloco caso jogador de acionante não tenha usado uma magia 'O Engodo' no turno atual
+          if( !theLureUsageData?.wasOnThisTurn ) break validateEngagementZones;
+
+          // Validação da ocupação
+          if( !target.cards.length )
+            return m.noticeBar.show( m.languages.notices.getInvalidationText( 'engagement-zone-target-must-be-occupied' ) );
+
+          // Validação do limite de cartas
+          if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
+            return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-have-max-player-occupants' ) );
+
+          // Validação da condição 'temível'
+          if( !m.ConditionFeared.validateAction( action, target ) ) return false;
+
+          // Indica que alvo é válido
+          return true;
+        }
+
+        // Validação do tipo de casa
+        if( !( target instanceof m.FieldGridSlot ) )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-field-grid-slot' ) );
+
+        // Validação da ocupação
+        if( target.card )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-unoccupied-card-slot' ) );
+
+        // Validação do jogador
+        if( committerOwner != target.owner )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-committer-field-grid' ) );
       }
 
       // Indica que alvo é válido

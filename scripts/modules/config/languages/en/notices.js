@@ -566,9 +566,11 @@ import * as m from '../../../../modules.js';
       case 'not-enough-mana-for-given-target':
         return `The committer does not have enough mana to choose this target, which requires ${ config.manaPoints } points.`;
       case 'spell-already-used-in-battle':
-        return 'This spell has already exceeded its usage limit in the current battle.';
-      case 'turn-not-allowed-for-spell-truce':
-        return 'This spell can only be channeled on battle turns 3 or 4.';
+        return 'This spell no longer can be used in the current battle.';
+      case 'spell-already-used-by-you-in-battle':
+        return 'This spell no longer can be used by you in the current battle.';
+      case 'spell-only-usable-in-middle-battle':
+        return 'This spell can only be used on battle turns 3 or 4.';
       case 'swap-over-max-coins': {
         // Identificadores
         let { invalidDeckTypes } = config,
@@ -1805,6 +1807,36 @@ import * as m from '../../../../modules.js';
       }
       case 'spell-the-truce-effect':
         return `The effect of the spell "The Truce" was triggered, prematurely ending the post-combat and its battle turn.`;
+      case 'spell-the-lure-effect': {
+        // Identificadores
+        let { card: spell, beings } = config,
+            headingText = `The effect of the spell "${ spell.content.designation.title }" was triggered, `,
+            beingSnippet = `and has suspended ${ beings.length } being${ beings.length == 1 ? '' : 's' }: `;
+
+        // Para caso nenhum ente tenha sido suspenso
+        if( !beings.length ) return headingText + 'but no being was suspended.';
+
+        // Itera por entes afetados
+        for( let being of beings ) {
+          // Identificadores
+          let beingName = being.content.designation.full;
+
+          // Complementa nome do ente com índice de sua posição no baralho ante outras cartas com a mesma designação
+          beingName += being.content.designation.getIndex( true );
+
+          // Complementa nome do ente com indicação de em que casa está
+          beingName += m.languages.snippets.getCardPosition( being );
+
+          // Adiciona ente ao trecho sobre entes afetados
+          beingSnippet += beingName + '; ';
+        }
+
+        // Trata final do trecho sobre entes afetados
+        beingSnippet = beingSnippet.replace( /; $/, '.' );
+
+        // Retorno do texto
+        return headingText + beingSnippet;
+      }
       default:
         return m.languages.defaultFallback;
     }

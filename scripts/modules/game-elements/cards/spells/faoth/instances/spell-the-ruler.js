@@ -95,6 +95,33 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
+    /// Atualiza custos de mana desta magia
+    effects.updateManaCost = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.CombatPeriod );
+
+      // Identificadores pós-validação
+      var { manaCost } = spell.content.stats.current,
+          minValue = 2,
+          changeNumber = Math.min( manaCost.toChannel.min -  minValue, 2 );
+
+      // Não executa função caso não haja custo de mana a ser ajustado
+      if( changeNumber <= 0 ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: -changeNumber } );
+
+      // Reduz custo de mana mínimo da magia
+      manaCost.toChannel.min -= changeNumber;
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: -changeNumber } );
+    }
+
     /// Define quantidade mínima de mana para canalização da magia
     effects.getMinMana = function ( target = spell.target ) {
       // Validação
@@ -154,33 +181,6 @@ defineProperties: {
 
       // Indica que alvo é válido
       return true;
-    }
-
-    /// Atualiza custos de mana desta magia
-    effects.updateManaCost = function ( eventData = {} ) {
-      // Identificadores pré-validação
-      var { eventCategory, eventType, eventTarget } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget instanceof m.CombatPeriod );
-
-      // Identificadores pós-validação
-      var { manaCost } = spell.content.stats.current,
-          minValue = 2,
-          changeNumber = Math.min( manaCost.toChannel.min -  minValue, 2 );
-
-      // Não executa função caso não haja custo de mana a ser ajustado
-      if( changeNumber <= 0 ) return;
-
-      // Sinaliza início da mudança de custos de mana
-      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: -changeNumber } );
-
-      // Reduz custo de mana mínimo da magia
-      manaCost.toChannel.min -= changeNumber;
-
-      // Sinaliza fim da mudança de custos de mana
-      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel.min', changeNumber: -changeNumber } );
     }
 
     /// Define o mana a ser usado pela magia

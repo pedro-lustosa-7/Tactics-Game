@@ -26,6 +26,9 @@ export const BattleTurn = function ( config = {} ) {
 
   // Eventos
 
+  /// Para ordenação das paridades no novo turno
+  m.events.flowChangeStart.begin.add( this, this.setParityOrder );
+
   /// Para limpeza dos pontos de destino dos jogadores
   m.events.flowChangeEnd.finish.add( this, eventData => m.GameMatch.current.players.clearFatePoints( eventData ) );
 
@@ -54,13 +57,26 @@ defineProperties: {
       return this.children.flatMap( period => period.getParities() );
     }
 
-    // Troca posição de paridades do turno
-    turn.swapParities = function () {
-      // Identificadores
-      var paritiesArray = this.getParities();
+    // Define ordem das paridades segundo turno atual
+    turn.setParityOrder = function ( eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
 
-      // Troca da posição das paridades
-      for( let parities of paritiesArray ) parities.push( parities.shift() );
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' && eventTarget == this );
+
+      // Identificadores pós-validação
+      var paritiesArray = this.getParities(),
+          isOddFirst = !this.counter || Boolean( this.counter % 2 );
+
+      // Itera por paridades do turno
+      for( let parities of paritiesArray ) {
+        // Identificadores
+        let firstParity = parities[ 0 ].parity;
+
+        // Quando aplicável, inverte ordem das paridades do conjunto alvo
+        if( isOddFirst && firstParity == 'even' || !isOddFirst && firstParity == 'odd' ) parities.push( parities.shift() );
+      }
     }
   }
 }

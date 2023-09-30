@@ -92,31 +92,6 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Valida o alvo da magia
-    effects.validateTarget = function ( target, action ) {
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( target instanceof typeset.attachability );
-        m.oAssert( action instanceof m.ActionChannel );
-        m.oAssert( action.target == spell );
-      }
-
-      // Identificadores
-      var committerController = action.committer.getRelationships().controller,
-          targetOwner = target.getRelationships().owner;
-
-      // Invalida alvo caso seu dono seja diferente do controlador de acionante
-      if( committerController != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-player' ) );
-
-      // Invalida alvo caso ele seja um comandante
-      if( target.content.stats.command )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
-
-      // Indica que alvo é válido
-      return true;
-    }
-
     /// Atualiza custos de mana desta magia
     effects.updateManaCost = function ( eventData = {} ) {
       // Identificadores pré-validação
@@ -144,6 +119,31 @@ defineProperties: {
       m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel', changeNumber: changeNumber } );
     }
 
+    /// Valida o alvo da magia
+    effects.validateTarget = function ( target, action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( target instanceof typeset.attachability );
+        m.oAssert( action instanceof m.ActionChannel );
+        m.oAssert( action.target == spell );
+      }
+
+      // Identificadores
+      var committerController = action.committer.getRelationships().controller,
+          targetOwner = target.getRelationships().owner;
+
+      // Invalida alvo caso seu dono seja diferente do controlador de acionante
+      if( committerController != targetOwner )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-be-from-player' ) );
+
+      // Invalida alvo caso ele seja um comandante
+      if( target.content.stats.command )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-commander' ) );
+
+      // Indica que alvo é válido
+      return true;
+    }
+
     /// Ativa efeito da magia
     effects.enable = function () {
       // Não executa função caso magia não esteja em uso
@@ -153,8 +153,7 @@ defineProperties: {
       if( this.isEnabled ) return spell;
 
       // Identificadores
-      var being = spell.target,
-          availableActions = being.actions;
+      var being = spell.target;
 
       // Indica início da ativação do efeito
       m.events.cardEffectStart.enable.emit( spell );
@@ -167,12 +166,6 @@ defineProperties: {
 
       // Adiciona evento para programar término da partida com a remoção do alvo
       m.events.cardActivityStart.removed.add( being, this.addToPlayersToLose, { context: this } );
-
-      // Se aplicável, revalida acionamento de ação 'recuar' de alvo, de modo que ela se torne indisponível
-      if( availableActions.some( action => action instanceof m.ActionRetreat ) ) m.ActionRetreat.controlAvailability( { eventTarget: being } );
-
-      // Quando existente, impede ação 'recuar' de alvo
-      m.GameAction.currents.find( action => action.committer == being && action instanceof m.ActionRetreat )?.complete( 'prevent' );
 
       // Indica fim da ativação do efeito
       m.events.cardEffectEnd.enable.emit( spell );
@@ -200,9 +193,6 @@ defineProperties: {
 
       // Remove evento para programar término da partida com a remoção do alvo
       m.events.cardActivityStart.removed.remove( being, this.addToPlayersToLose, { context: this } );
-
-      // Re-executa controle de ações do ente alvo
-      m.GameAction.refreshActions( being );
 
       // Indica fim da inativação do efeito
       m.events.cardEffectEnd.disable.emit( spell );

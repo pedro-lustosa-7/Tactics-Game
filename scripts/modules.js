@@ -667,9 +667,9 @@ export { mixinDurationable } from './modules/game-elements/mixins/general-extens
 
 //// Módulos apenas para o ambiente de desenvolvimento
 if( app.isInDevelopment ) {
-  // Comandante de testes
-  import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
-
   // Para a exibição do preço de cartas
   import( './modules/config/vendors/utils/log-cards-price.js' );
+
+  // Comandante de testes
+  import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
 }

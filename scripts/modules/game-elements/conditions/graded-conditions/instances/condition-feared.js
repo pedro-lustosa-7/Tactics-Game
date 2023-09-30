@@ -46,8 +46,7 @@ defineProperties: {
     }
 
     // Identificadores
-    var { committer } = action,
-        committerWill = committer.content.stats.attributes.current.will;
+    var { committer } = action;
 
     // Indica que ação é válida caso acionante não seja um ente biótico
     if( !( committer instanceof m.BioticBeing ) ) return true;
@@ -55,19 +54,27 @@ defineProperties: {
     // Indica que ação é válida caso acionante esteja possuído
     if( committer.conditions.some( condition => condition instanceof m.ConditionPossessed ) ) return true;
 
-    // Filtra entes em alvo com a condição 'temível'
-    let emboldenedMarkers = committer.conditions.some( condition => condition instanceof m.ConditionEmboldened )?.markers ?? 0,
-        beingsWithFeared = getBeingsWithFeared(),
-        fearedSlot = beingsWithFeared[ 0 ]?.slot,
+    // Filtra entes em alvo com a condição 'temível', e captura marcadores do ente que tiver mais
+    let beingsWithFeared = getBeingsWithFeared(),
         fearedMarkers = beingsWithFeared.reduce(
           ( accumulator, current ) => Math.max( accumulator, current.conditions.find( condition => condition instanceof this ).markers ), 0
         );
 
+    // Indica que ação é válida caso não haja em alvo um ente do oponente com marcadores de 'temível'
+    if( !fearedMarkers ) return true;
+
+    // Captura marcadores de 'encorajado' do acionante
+    let emboldenedMarkers = committer.conditions.some( condition => condition instanceof m.ConditionEmboldened )?.markers ?? 0;
+
     // Ajusta marcadores de 'temível' para que relevem marcadores de 'encorajado' de acionante
     fearedMarkers = Math.max( fearedMarkers - emboldenedMarkers * 2, 0 );
 
-    // Indica que ação é válida caso não haja em alvo um ente do oponente com marcadores de 'temível'
+    // Indica que ação é válida caso não haja mais marcadores de 'temível' a serem relevados
     if( !fearedMarkers ) return true;
+
+    // Identificadores para o prosseguimento da validação
+    let committerWill = committer.content.stats.attributes.current.will,
+        fearedSlot = beingsWithFeared[ 0 ].slot;
 
     // Indica que ação é válida caso vontade de acionante seja maior que marcadores de 'temível' por mais de 1 ponto
     if( committerWill > fearedMarkers + 1 ) return true;
@@ -101,8 +108,9 @@ defineProperties: {
       var opponentParity = committer.getRelationships().opponent.parity,
           opponentBeings = cardSlot.cards[ opponentParity ];
 
-      // Caso não haja entes do oponente na zona de engajamento alvo, define ente do oponente como o que seria deslocado para lá
-      if( !opponentBeings.length ) opponentBeings = opponentBeings.concat( cardSlot.getAdjacentGridSlots( opponentParity ).card ?? [] );
+      // Caso ação não seja "mobilizar" e não haja entes do oponente na zona de engajamento alvo, define ente do oponente como o que seria deslocado para lá
+      if( !( action instanceof m.ActionDeploy ) && !opponentBeings.length )
+        opponentBeings = opponentBeings.concat( cardSlot.getAdjacentGridSlots( opponentParity ).card ?? [] );
 
       // Retorna entes do oponente com marcadores de 'temível'
       return opponentBeings.filter( being => being.conditions.some( condition => condition instanceof ConditionFeared ) );

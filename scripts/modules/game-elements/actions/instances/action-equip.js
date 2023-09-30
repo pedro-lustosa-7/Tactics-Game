@@ -223,16 +223,23 @@ defineProperties: {
       m.oAssert( !eventCategory || eventCategory == 'card-activity' );
     }
 
-    // Para caso carta esteja ativa
-    if( card.activity == 'active' ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( card.slot instanceof m.EngagementZone ) break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionEquip( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 }
 

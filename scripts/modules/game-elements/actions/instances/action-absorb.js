@@ -204,14 +204,7 @@ defineProperties: {
 
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-absorb' ),
-        cardMana = card.content.stats?.combativeness?.channeling?.mana,
-        slotMana = card.slot.attachments?.mana,
-        inUseAbsorbItem = card.getAllCardAttachments().find( attachment =>
-          attachment.isInUse && [ m.ImplementRodOfAbsorption, m.ImplementEctoplasmUrn ].some(
-            constructor => attachment instanceof constructor && attachment.maxAttachments.mana > attachment.attachments.mana
-          )
-        );
+        actionIndex = card.actions.findIndex( action => action.name == 'action-absorb' );
 
     // Validação
     if( m.app.isInDevelopment ) {
@@ -220,16 +213,37 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'card-use', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa, sua casa tenha mana, e essa carta possa restaurar mana de Metoth ou use um equipamento que habilite ação 'Absorver'
-    if( card.activity == 'active' && slotMana && ( cardMana?.base.metoth > cardMana?.current.metoth || inUseAbsorbItem ) ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( card.slot instanceof m.EngagementZone ) break controlValidation;
+
+      // Caso casa em que carta esteja não tenha mana, invalida habilitação da ação
+      if( !card.slot.attachments.mana ) break controlValidation;
+
+      // Identificadores para prosseguir validação
+      let cardMana = card.content.stats.combativeness?.channeling?.mana,
+          inUseAbsorbItem = card.getAllCardAttachments().find( attachment =>
+            attachment.isInUse && [ m.ImplementRodOfAbsorption, m.ImplementEctoplasmUrn ].some(
+              constructor => attachment instanceof constructor && attachment.maxAttachments.mana > attachment.attachments.mana
+            )
+          );
+
+      // Caso carta não possa restaurar mana de Metoth e não tenha um equipamento que absorva mana, invalida habilitação da ação
+      if( cardMana?.base.metoth <= cardMana?.current.metoth && !inUseAbsorbItem ) break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionAbsorb( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 }
 

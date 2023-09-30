@@ -203,11 +203,14 @@ defineProperties: {
       // Limpa arranjo de jogadores que devem perder, via o efeito de 'O Campeão'
       while( m.SpellTheChampion.playersToLose.length ) m.SpellTheChampion.playersToLose.shift();
 
-      // Redefine indicador de que vitória de pontos de destino deve ser verificada
-      m.SpellTheEnd.isFateVictory = false;
+      // Limpa arranjo de jogadores que já usaram a magia 'O Engodo' na batalha atual
+      while( m.SpellTheLure.triggeringPlayers.length ) m.SpellTheLure.triggeringPlayers.shift();
 
       // Redefine indicador de se magia 'A Trégua' já foi usada na batalha atual
       m.SpellTheTruce.wasUsed = false;
+
+      // Redefine indicador de que vitória de pontos de destino deve ser verificada
+      m.SpellTheEnd.isFateVictory = false;
     }
   }
 }

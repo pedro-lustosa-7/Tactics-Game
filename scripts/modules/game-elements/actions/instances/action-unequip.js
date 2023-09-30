@@ -121,16 +121,26 @@ defineProperties: {
       m.oAssert( !eventCategory || eventCategory == 'card-content' );
     }
 
-    // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
-    if( card.getAllCardAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( card.slot instanceof m.EngagementZone ) break controlValidation;
+
+      // Caso carta não tenha nenhum equipamento externo, invalida habilitação da ação
+      if( !card.getAllCardAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) ) break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionUnequip( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 }
 

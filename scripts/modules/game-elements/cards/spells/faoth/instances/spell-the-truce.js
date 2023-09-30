@@ -136,7 +136,7 @@ defineProperties: {
 
       // Invalida dono caso turno da batalha atual não seja o 3 ou o 4
       if( !( matchFlow.turn instanceof m.BattleTurn ) || ![ 3, 4 ].includes( matchFlow.turn.counter ) )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'turn-not-allowed-for-spell-truce' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-only-usable-in-middle-battle' ) );
 
       // Indica que dono é válido
       return true;
@@ -158,26 +158,6 @@ defineProperties: {
 
       // Prepara efeito a ocorrer no pós-combate
       postCombat.scheduleEffect.call( spell );
-
-      // Programa findamento de magias 'A Trégua' que estejam nos baralhos principais
-      return setTimeout( endSpells );
-
-      // Funções
-
-      /// Finda magias 'A Trégua' que estejam nos baralhos principais
-      function endSpells() {
-        // Identificadores
-        var playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
-
-        // Itera por magias dos jogadores
-        for( let playerSpell of playerSpells ) {
-          // Filtra magias que não sejam 'A Trégua'
-          if( !( playerSpell instanceof SpellTheTruce ) ) continue;
-
-          // Finda magia
-          playerSpell.inactivate( 'ended', { triggeringCard: spell } );
-        }
-      }
     }
 
     /// Aplica efeito da magia a ser resolvido no pós-combate

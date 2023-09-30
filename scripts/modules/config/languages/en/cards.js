@@ -1882,7 +1882,7 @@ import * as m from '../../../../modules.js';
                   'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'Target gains an infinite number of fate points. However: target cannot commit "retreat", and has this action prevented if in progress; target\'s removal defeats you.\n\n' +
+                  'Target gains an infinite number of fate points. However, you lose the round if they are removed.\n\n' +
                   'This spell\'s mana cost increases by 2 per battle turn ended, until it equals 8.'
               };
             case 'the-seeker':
@@ -1911,7 +1911,7 @@ import * as m from '../../../../modules.js';
                   'First they got the deeds of a leader, then they gave the authority to lead.',
                 effects:
                   'Target must be a creature of yours.\n\n' +
-                  'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the "retreat" action. While your commander is inactive, target cannot commit "retreat".\n\n' +
+                  'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the "retreat" action. While your commander is inactive, target cannot be suspended, except via the spell "The Truce".\n\n' +
                   'This spell\'s mana cost decreases by 2 per ended combat in which target was always active, until it equals 2.'
               };
             case 'the-hoard':
@@ -2061,9 +2061,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In peace we find the opportunity to prepare new war operations.',
                 effects:
-                  'In the post-combat after use, ends the turn and: suspends troops; removes tokens, and mana in card slots; resets the stats and items of beings to their initial state. ' +
+                  'In the post-combat of the turn of use, ends the turn and: suspends troops; removes tokens, and mana in card slots; resets the stats and items of suspended beings to their initial state. ' +
                   'Then, in the following order starts: a deployment; an allocation; the next battle turn.\n\n' +
-                  'This spell\'s mana cost decreases by 2 per troop you have more than the opponent, until it equals 2. In addition, this spell can only be used once per battle, on turns 3 or 4; after using one, all cards with its title are ended.'
+                  'This spell\'s mana cost decreases by 2 per troop you have more than the opponent, until it equals 2. In addition, this spell can only be used once per battle, on turns 3 or 4.'
               };
             case 'the-lure':
               return {
@@ -2071,9 +2071,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Those who rush into their onslaught are the most likely to stumble toward the enemy.',
                 effects:
-                  'Concerning your cards withdrawn in the last 5 segments of the current combat: suspends beings and items, and resets their stats and embedded items to the initial state; reactivates spells. ' +
-                  'Once used, this spell is ended, and other uses of it are disabled for the next 5 segments.\n\n' +
-                  'This spell\'s mana cost decreases by 2 per troop the opponent has more than you, until it equals 2.'
+                  'In the post-combat of the turn of use, suspends your humanoid creatures in engagement zones not controlled by you, when possible. ' +
+                  'In the redeployment of the turn of use: you gain 1 move per being suspended in that way; your "deploy" actions can target occupied engagement zones.\n\n' +
+                  'This spell\'s mana cost decreases by 2 per troop the opponent has more than you, until it equals 2. In addition, this spell can only be used by you once per battle.'
               };
             case 'the-end':
               return {

@@ -1881,7 +1881,7 @@ import * as m from '../../../../modules.js';
                   'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
-                  'Alvo ganha uma quantidade infinita de pontos de destino. Porém: alvo não pode acionar "recuar", e tem essa ação impedida, se em andamento; a remoção de alvo te derrota.\n\n' +
+                  'Alvo ganha uma quantidade infinita de pontos de destino. Porém, tu perdes a rodada caso ele seja removido.\n\n' +
                   'O custo de mana desta magia aumenta em 2 por turno da batalha concluído, até ser igual a 8.'
               };
             case 'the-seeker':
@@ -1910,7 +1910,7 @@ import * as m from '../../../../modules.js';
                   'Primeiro receberam os atos de um líder, depois deram a autoridade para liderar.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
-                  'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
+                  'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode ser suspenso, à exceção de via a magia "A Trégua".\n\n' +
                   'O custo de mana desta magia diminui em 2 por combate concluído em que alvo esteve sempre ativo, até ser igual a 2.'
               };
             case 'the-hoard':
@@ -2060,9 +2060,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Na paz encontramos oportunidade para preparar novas operações de guerra.',
                 effects:
-                  'No pós-combate após o uso, conclui o turno e: suspende tropas; remove fichas, e o mana em casas; retorna ao estado inicial as estatísticas e equipamentos de entes. ' +
+                  'No pós-combate do turno de uso, conclui o turno e: suspende tropas; remove fichas, e o mana em casas; retorna ao estado inicial as estatísticas e equipamentos de entes suspensos. ' +
                   'Então, nesta ordem inicia: uma mobilização; uma alocação; o próximo turno da batalha.\n\n' +
-                  'O custo de mana desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2. Em adição, esta magia pode ser usada apenas 1 vez por batalha, nos turnos 3 ou 4; após o uso de uma, todas as cartas com seu título são findadas.'
+                  'O custo de mana desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2. Em adição, esta magia pode ser usada apenas 1 vez por batalha, nos turnos 3 ou 4.'
               };
             case 'the-lure':
               return {
@@ -2070,9 +2070,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.',
                 effects:
-                  'Concernindo a tuas cartas afastadas nos últimos 5 segmentos do combate atual: suspende entes e equipamentos, e volta ao estado inicial suas estatísticas e equipamentos embutidos; reativa magias. ' +
-                  'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
-                  'O custo de mana desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.'
+                  'No pós-combate do turno de uso, quando possível suspende criaturas humanoides tuas em zonas de engajamento não controladas por ti. ' +
+                  'Na remobilização do turno de uso: ganhas 1 jogada por ente suspenso desse modo; tuas ações "mobilizar" podem mirar zonas de engajamento ocupadas.\n\n' +
+                  'O custo de mana desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2. Em adição, esta magia pode ser usada por ti apenas 1 vez por batalha.'
               };
             case 'the-end':
               return {

@@ -61,9 +61,6 @@ defineProperties: {
       // Sinaliza início da mudança de fluxo
       m.events.flowChangeStart.begin.emit( this );
 
-      // Troca posição de paridades do turno, quando aplicável
-      this.swapParities?.();
-
       // Redefine estágio descendente ativo do turno
       this.children.active = this.children[ 0 ];
 
@@ -97,14 +94,14 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'progress' && eventTarget == this.getParent( 'step' ) );
 
-      // Se contador for um número par, redefine ordem das paridades, quando aplicável
-      if( this.counter % 2 == 0 ) this.swapParities?.();
-
       // Redefine nome de exibição
       this.displayName = m.languages.keywords.getFlow( this.flowType );
 
       // Zera contador
       this.counter = 0;
+
+      // Quando aplicável, redefine ordem das paridades
+      this.setParityOrder?.();
 
       // Retorna turno
       return this;

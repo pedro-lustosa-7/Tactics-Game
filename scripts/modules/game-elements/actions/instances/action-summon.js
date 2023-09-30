@@ -294,6 +294,9 @@ defineProperties: {
       // Caso carta não esteja ativa, invalida habilitação da ação
       if( card.activity != 'active' ) break controlValidation;
 
+      // Caso carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( card.slot instanceof m.EngagementZone ) break controlValidation;
+
       // Identificadores para prosseguir validação
       let isVothe = Boolean( card.content.stats.combativeness.channeling?.paths.voth.skill ),
           isUsingAnvil = card.getAllCardAttachments().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );

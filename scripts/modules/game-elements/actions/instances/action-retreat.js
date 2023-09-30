@@ -132,6 +132,9 @@ defineProperties: {
       // Caso carta não esteja ativa, invalida habilitação da ação
       if( card.activity != 'active' ) break controlValidation;
 
+      // Caso não se esteja no período do combate e carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) && card.slot instanceof m.EngagementZone ) break controlValidation;
+
       // Captura dono da carta
       let cardOwner = card.getRelationships().owner;
 
@@ -146,9 +149,6 @@ defineProperties: {
 
       // Caso carta esteja vinculada a 'Aperto da Terra', invalida habilitação da ação
       if( cardAttachments.some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) ) break controlValidation;
-
-      // Caso carta esteja vinculada a 'O Campeão', invalida habilitação da ação
-      if( cardAttachments.some( attachment => attachment instanceof m.SpellTheChampion && attachment.content.effects.isEnabled ) ) break controlValidation;
 
       // Para caso carta esteja vinculada a 'O Regente'
       if( cardAttachments.some( attachment => attachment instanceof m.SpellTheRuler && attachment.content.effects.isEnabled ) ) {

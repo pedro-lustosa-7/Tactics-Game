@@ -181,16 +181,26 @@ defineProperties: {
       m.oAssert( !eventCategory || [ 'card-activity', 'card-content' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa e tenha equipamentos dinâmicos
-    if( card.activity == 'active' && card.getAllCardAttachments().some( card => card instanceof m.Item && card.content.typeset.usage == 'dynamic' ) ) {
+    // Bloco para melhor separar em etapas validação da habilitação da ação
+    controlValidation: {
+      // Caso carta não esteja ativa, invalida habilitação da ação
+      if( card.activity != 'active' ) break controlValidation;
+
+      // Caso não se esteja no período do combate e carta esteja em uma zona de engajamento, invalida habilitação da ação
+      if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) && card.slot instanceof m.EngagementZone ) break controlValidation;
+
+      // Caso carta não tenha nenhum equipamento dinâmico, invalida habilitação da ação
+      if( !card.getAllCardAttachments().some( card => card instanceof m.Item && card.content.typeset.usage == 'dynamic' ) ) break controlValidation;
+
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionHandle( { committer: card } ) );
+
+      // Encerra operação
+      return;
     }
-    // Do contrário
-    else {
-      // Remove ação, caso ela exista no arranjo de ações da carta
-      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-    }
+
+    // Remove ação, caso ela exista no arranjo de ações da carta
+    if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
   }
 }
 
