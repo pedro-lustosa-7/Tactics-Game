@@ -252,7 +252,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 100;
   }
 
   // Atualiza custos de mana de magias 'A Trégua'

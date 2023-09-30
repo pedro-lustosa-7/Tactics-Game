@@ -141,7 +141,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 100;
   }
 
   // Desusa cartas desta magia e finda anjos em função do uso de uma magia negativa

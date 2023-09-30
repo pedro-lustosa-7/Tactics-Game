@@ -308,7 +308,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 20;
+    coins.current = 40;
   }
 
   // Ordem inicial das variações desta carta na grade

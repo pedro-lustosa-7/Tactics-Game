@@ -348,6 +348,12 @@ defineProperties: {
         }
       }
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = spell.coins;
+
+    /// Atual
+    coins.current = 80;
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -328,7 +328,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 60;
   }
 
   // Reduz custos de mana de magias 'A Fera'

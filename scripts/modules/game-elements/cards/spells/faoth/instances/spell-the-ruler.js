@@ -345,7 +345,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 60;
   }
 
   // Controla registro de humanoides ativos ao longo de um combate

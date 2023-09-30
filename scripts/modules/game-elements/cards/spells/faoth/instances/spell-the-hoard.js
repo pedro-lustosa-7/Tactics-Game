@@ -150,7 +150,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 80;
   }
 
   // Valida conversão de pontos de destino para transitivos

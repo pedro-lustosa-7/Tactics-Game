@@ -129,7 +129,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 60;
   }
 
   // Valida aplicação de uma condição ante efeito da magia

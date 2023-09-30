@@ -126,7 +126,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 40;
+    coins.current = 60;
   }
 
   // Verifica se uma parada de destino pode ser recontestada
