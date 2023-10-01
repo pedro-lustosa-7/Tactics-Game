@@ -38,8 +38,17 @@ defineProperties: {
       // Identificadores
       var spellStats = this.content.stats;
 
+      // Não executa função caso custos de mana atuais já sejam iguais aos originais
+      if( [ 'min', 'max' ].every( key => spellStats.current.manaCost.toChannel[ key ] == spellStats.base.manaCost.toChannel[ key ] ) ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( this, { type: 'toChannel' } );
+
       // Redefine para valores originais manas mínimo e máximo para canalização
       for( let key of [ 'min', 'max' ] ) spellStats.current.manaCost.toChannel[ key ] = spellStats.base.manaCost.toChannel[ key ];
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( this, { type: 'toChannel' } );
     }
 
     // Atribuição de propriedades de 'content'
@@ -158,11 +167,17 @@ defineProperties: {
       var { manaCost } = spell.content.stats.current,
           minMana = this.getMinMana();
 
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel' } );
+
       // Define o custo mínimo de canalização da magia e seu custo de persistência como igual ao mana mínimo definido
       manaCost.toPersist = manaCost.toChannel.min = minMana;
 
       // Define o custo máximo de canalização da magia como igual a três vezes o custo mínimo, ou seu maior múltiplo que seja menor que o custo máximo de uso
       for( let i = minMana; i <= minMana * 3 && i <= manaCost.maxUsage; i += minMana ) manaCost.toChannel.max = i;
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel' } );
 
       // Prossegue com execução da ação
       return action.currentExecution.next();
@@ -179,8 +194,17 @@ defineProperties: {
       // Identificadores pós-validação
       var spellStats = spell.content.stats;
 
+      // Não executa função caso custos de mana atuais já sejam iguais aos originais
+      if( [ 'min', 'max' ].every( key => spellStats.current.manaCost.toChannel[ key ] == spellStats.base.manaCost.toChannel[ key ] ) ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel' } );
+
       // Redefine para valores originais manas mínimo e máximo para canalização
       for( let key of [ 'min', 'max' ] ) spellStats.current.manaCost.toChannel[ key ] = spellStats.base.manaCost.toChannel[ key ];
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel' } );
     }
 
     /// Ativa efeito da magia

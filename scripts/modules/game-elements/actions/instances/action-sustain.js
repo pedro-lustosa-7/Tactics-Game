@@ -79,8 +79,7 @@ defineProperties: {
     action.revalidate = function () {
       // Identificadores
       var { committer, target: targetSpell } = this,
-          { target: spellTarget } = targetSpell,
-          formerIsQuiet = m.app.isQuiet;
+          { target: spellTarget } = targetSpell;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -100,41 +99,30 @@ defineProperties: {
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
       if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
-      // Para magias com mana a ser gasto
-      if( this.manaToAssign ) {
-        // Força para ativada configuração 'isQuiet'
-        m.app.isQuiet = true;
-
-        // Captura resultado da validação do custo de mana
-        let validationResult = m.Spell.validateManaCost( this );
-
-        // Restaura configuração 'isQuiet' para seu valor original
-        m.app.isQuiet = formerIsQuiet;
-
-        // Invalida ação caso acionante não possa pagar custo de mana atribuído para a sustentação da magia
-        if( !validationResult ) return false;
-      }
-
-      // Invalida ação caso acionante não atenda mais aos requisitos definidos pela magia para sua canalização
-      if( targetSpell.content.effects.validateOwner && !targetSpell.content.effects.validateOwner( committer, this ) ) return false;
-
       // Invalida ação caso acionante esteja com ao menos 3 marcadores de enfurecido
       if( committer.conditions.find( condition => condition instanceof m.ConditionEnraged )?.markers >= 3 ) return false;
 
-      // Para magias com alvo
-      if( spellTarget ) {
-        // Força para ativada configuração 'isQuiet'
-        m.app.isQuiet = true;
+      // Identificadores para o prosseguimento da revalidação
+      let validationResult = true,
+          formerIsQuiet = m.app.isQuiet;
 
-        // Captura resultado da validação do alvo da magia
-        let validationResult = m.Spell.validateTarget( this );
+      // Força para ativada configuração 'isQuiet'
+      m.app.isQuiet = true;
 
-        // Restaura configuração 'isQuiet' para seu valor original
-        m.app.isQuiet = formerIsQuiet;
+      // Atualiza resultado da validação com validação do dono ante a magia
+      validationResult &&= targetSpell.content.effects.validateOwner?.( committer, this ) ?? true;
 
-        // Invalida ação caso alvo de sua magia não seja mais válido
-        if( !validationResult ) return false;
-      }
+      // Para magias com mana a ser gasto, atualiza resultado da validação com validação desse mana
+      if( this.manaToAssign ) validationResult &&= m.Spell.validateManaCost( this );
+
+      // Para magias com alvo, atualiza resultado da validação com validação desse alvo
+      if( spellTarget ) validationResult &&= m.Spell.validateTarget( this );
+
+      // Restaura configuração 'isQuiet' para seu valor original
+      m.app.isQuiet = formerIsQuiet;
+
+      // Invalida ação caso quando isso tiver sido explicitado
+      if( !validationResult ) return false;
 
       // Indica que ação foi revalidada com sucesso
       return true;

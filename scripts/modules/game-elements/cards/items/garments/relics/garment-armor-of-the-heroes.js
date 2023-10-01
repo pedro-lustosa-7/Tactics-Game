@@ -61,6 +61,15 @@ defineProperties: {
         ether: 0
       }
     };
+
+    // Atribuição de propriedades de 'coins'
+    let coins = garment.coins;
+
+    /// Atual
+    coins.current = 80;
+
+    /// Multiplicador devido ao tamanho
+    coins.sizeMultiplier = 0;
   }
 
   // Ordem inicial das variações desta carta na grade

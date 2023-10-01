@@ -121,6 +121,9 @@ defineProperties: {
       // Desabilita efeito do equipamento
       this.content.effects.disable();
 
+      // Quando aplicável, limpa dados próprios do equipamento
+      this.clearCustomData?.();
+
       // Remove equipamento de vinculante
       switch( rank ) {
         case 'primary':

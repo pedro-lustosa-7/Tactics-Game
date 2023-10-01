@@ -35,8 +35,17 @@ defineProperties: {
       // Identificadores
       var spellStats = this.content.stats;
 
+      // Não executa função caso custos de mana atuais já sejam iguais aos originais
+      if( [ 'min', 'max' ].every( key => spellStats.current.manaCost.toChannel[ key ] == spellStats.base.manaCost.toChannel[ key ] ) ) return;
+
+      // Sinaliza início da mudança de custos de mana
+      m.events.cardContentStart.manaCost.emit( this, { type: 'toChannel' } );
+
       // Redefine para valores originais manas mínimo e máximo para canalização
       for( let key of [ 'min', 'max' ] ) spellStats.current.manaCost.toChannel[ key ] = spellStats.base.manaCost.toChannel[ key ];
+
+      // Sinaliza fim da mudança de custos de mana
+      m.events.cardContentEnd.manaCost.emit( this, { type: 'toChannel' } );
     }
 
     // Atribuição de propriedades de 'content'
@@ -114,8 +123,14 @@ defineProperties: {
           } ).insert();
         }
 
+        // Sinaliza início da mudança de custos de mana
+        m.events.cardContentStart.manaCost.emit( spell, { type: 'toChannel' } );
+
         // Ajusta custos mínimo e máximo da magia para que sejam iguais à quantidade de ataques
         manaCost.toChannel.min = manaCost.toChannel.max = targetsToChoose;
+
+        // Sinaliza fim da mudança de custos de mana
+        m.events.cardContentEnd.manaCost.emit( spell, { type: 'toChannel' } );
 
         // Define alvo da magia, para caso haja apenas 1
         if( targetsToChoose == 1 ) spell.target = yield action.selectTarget( 'choose-target-being' )

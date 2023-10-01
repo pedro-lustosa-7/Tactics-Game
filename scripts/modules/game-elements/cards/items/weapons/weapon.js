@@ -32,8 +32,8 @@ export const Weapon = function ( config = {} ) {
     for( let maneuvers of [ attacks, defenses ] ) {
       // Itera por manobras
       for( let maneuver of maneuvers ) {
-        // Adiciona à recuperação modificador de obra-prima, quando resultado não ultrapassar 5
-        maneuver.recovery = Math.min( maneuver.recovery + masterpieceModifier, 5 );
+        // Quando aplicável, adiciona à recuperação modificador de obra-prima
+        maneuver.applyModifier( 'recovery', masterpieceModifier, 'masterpiece' );
 
         // Filtra defesas
         if( maneuver instanceof m.DefensiveManeuver ) continue;
@@ -43,8 +43,8 @@ export const Weapon = function ( config = {} ) {
           // Multiplica dano por modificador de tamanho
           maneuver.damage[ damageType ] *= sizeModifier;
 
-          // Adiciona a danos físicos modificador de obra-prima
-          if( [ 'blunt', 'slash', 'pierce' ].includes( damageType ) ) maneuver.damage[ damageType ] += masterpieceModifier;
+          // Quando aplicável, adiciona a danos físicos modificador de obra-prima
+          if( [ 'blunt', 'slash', 'pierce' ].includes( damageType ) ) maneuver.applyModifier( `damage-${ damageType }`, masterpieceModifier, 'masterpiece' );
         }
 
         // Multiplica penetração pelo modificador de tamanho
@@ -106,8 +106,8 @@ defineProperties: {
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
-      // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
-      if( !this.attacher.hands.put( this, rank ) ) return false;
+      // Adiciona equipamento a mãos do vinculante
+      this.attacher.hands.put( this, rank );
 
       // Identifica que equipamento está sendo usado
       this.isInUse = true;
@@ -133,14 +133,17 @@ defineProperties: {
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
-      // Desabilita efeito do equipamento
-      this.content.effects.disable();
-
       // Desusa equipamentos vinculados
       this.getAllCardAttachments().filter( attachment => attachment instanceof m.Item ).forEach( item => item.disuse() );
 
-      // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
-      if( !this.attacher.hands.release( this ) ) return false;
+      // Desabilita efeito do equipamento
+      this.content.effects.disable();
+
+      // Quando aplicável, limpa dados próprios do equipamento
+      this.clearCustomData?.();
+
+      // Remove equipamento de mãos do vinculante
+      this.attacher.hands.release( this );
 
       // Identifica que equipamento não está mais sendo usado
       this.isInUse = false;

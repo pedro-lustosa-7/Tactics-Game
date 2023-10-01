@@ -69,9 +69,15 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' );
 
-      // Habilitação da capacidade de convocação, quando aplicável
+      // Habilitação da capacidade de convocação, se ainda sem
       if( !attacher.summon ) Object.oAssignByCopy( attacher, m.mixinSummonable.call( attacher ) );
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = implement.coins;
+
+    /// Atual
+    coins.current = 100;
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -1141,7 +1141,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Commonly used to produce golems, this anvil captures the soul of those who die upon it, and transfers it to the metal it casts.',
                 effects:
-                  'In redeployments: owner gains the "summon" action, if applicable; owner\'s "summon" action gains the "golem" option.\n\n' +
+                  'In redeployments: owner gains the "summon" action, if not already available; owner\'s "summon" action gains the "golem" option.\n\n' +
                   'For owner to summon a golem, you must end a troop other than them, which must be a creature in your field grid; the golem token is then placed in the card slot previously occupied by the ended troop.'
               };
           }

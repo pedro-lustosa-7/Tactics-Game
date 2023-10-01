@@ -163,7 +163,7 @@ defineProperties: {
       }
 
       // Não coloca equipamento em mãos caso ele já esteja lá
-      if( Object.values( humanoidItems ).includes( item ) ) return false;
+      if( Object.values( humanoidItems ).includes( item ) ) return item;
 
       // Sinaliza início da mudança de fonte de manobras
       m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
@@ -219,7 +219,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => item instanceof constructor ) );
 
       // Não executa função caso equipamento não esteja em nenhuma fonte de manobras
-      if( !rank ) return false;
+      if( !rank ) return item;
 
       // Sinaliza início da mudança de fonte de manobras
       m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'release', maneuverTarget: item } );

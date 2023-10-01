@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config = {} ) {
   // Identificadores
-  var { content, content: { designation, typeset, stats }, coins } = this;
+  var { content, content: { designation, typeset, stats, effects }, coins } = this;
 
   // Atribuição dos dados de localização
   Card.setLocationData( this );
@@ -71,6 +71,9 @@ export const Card = function ( config = {} ) {
   /// Para, quando carta for inativada ou alheada, impedir eventuais ações em andamento em que ela seja o alvo
   for( let eventName of [ 'inactive', 'unlinked' ] )
     m.events.cardActivityEnd[ eventName ].add( this, () => m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.target == this ) ) );
+
+  /// Caso carta tenha um efeito a ser provocado com seu uso, adiciona evento para o provocar
+  if( effects.useEffect ) m.events.cardUseEnd.useIn.add( this, effects.useEffect, { context: effects } );
 }
 
 /// Propriedades do construtor

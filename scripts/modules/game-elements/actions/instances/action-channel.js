@@ -132,11 +132,14 @@ defineProperties: {
 
       // Determinação do alvo da magia
       setSpellTarget: {
-        // Não executa bloco caso alvo da magia já tenha sido definido
-        if( targetSpell.target ) break setSpellTarget;
+        // Para caso alvo da magia já tenha sido definido, ou para caso ela não tenha um alvo
+        if( targetSpell.target || !targetSpell.content.typeset.attachability ) {
+          // Quando aplicável, aplica à magia efeitos do traje 'Manto dos Arcanistas'
+          m.GarmentRobeOfTheMagi.checkEffectApplication( this, targetSpell );
 
-        // Não executa bloco caso magia mirada pela ação não tenha um alvo
-        if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
+          // Encerra bloco
+          break setSpellTarget;
+        }
 
         // Para enquanto alvo da ação for uma magia modificadora
         while( targetSpell.isSpellModifier ) {
@@ -152,6 +155,9 @@ defineProperties: {
 
         // Aplica eventuais modificadores de magia ao alvo da ação
         this.spellModifiers.forEach( spellModifier => spellModifier.content.effects.applyModifier?.( targetSpell ) );
+
+        // Quando aplicável, aplica à magia efeitos do traje 'Manto dos Arcanistas'
+        m.GarmentRobeOfTheMagi.checkEffectApplication( this, targetSpell );
 
         // Encerra bloco caso magia mirada pela ação não tenha um alvo
         if( !targetSpell.content.typeset.attachability ) break setSpellTarget;
@@ -395,9 +401,8 @@ defineProperties: {
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer, target: targetSpell } = this,
-          spellTargets = [ targetSpell.target, ...targetSpell.extraTargets ].filter( target => target ),
-          formerIsQuiet = m.app.isQuiet;
+      var { committer, target: targetSpell, spellModifiers } = this,
+          spellTargets = [ targetSpell.target, ...targetSpell.extraTargets ].filter( target => target );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -411,32 +416,27 @@ defineProperties: {
       // Invalida ação caso acionante não esteja mais em uma casa controlada por seu jogador
       if( committer.slot.getController() != committer.getRelationships().owner ) return false;
 
+      // Identificadores para o prosseguimento da revalidação
+      let validationResult = true,
+          formerIsQuiet = m.app.isQuiet;
+
       // Força para ativada configuração 'isQuiet'
       m.app.isQuiet = true;
 
-      // Captura resultado da validação da magia
-      let validationResult = this.validateSpell();
+      // Atualiza resultado da validação com indicação de se magia ainda é válida
+      validationResult &&= this.validateSpell();
+
+      // Atualiza resultado da validação com validação do dono ante as magias modificadoras desta magia
+      for( let spellModifier of spellModifiers ) validationResult &&= spellModifier.content.effects.validateOwner?.( committer, this ) ?? true;
+
+      // Atualiza resultado da validação com validação dos alvos da magia
+      for( let target of spellTargets ) validationResult &&= m.Spell.validateTarget( this, target );
 
       // Restaura configuração 'isQuiet' para seu valor original
       m.app.isQuiet = formerIsQuiet;
 
-      // Invalida ação caso magia tenha sido invalidada
+      // Invalida ação quando isso tiver sido explicitado
       if( !validationResult ) return false;
-
-      // Itera por eventuais alvos da magia
-      for( let target of spellTargets ) {
-        // Força para ativada configuração 'isQuiet'
-        m.app.isQuiet = true;
-
-        // Captura resultado da validação do alvo atual
-        let validationResult = m.Spell.validateTarget( this, target );
-
-        // Restaura configuração 'isQuiet' para seu valor original
-        m.app.isQuiet = formerIsQuiet;
-
-        // Invalida ação caso alvo de sua magia não seja mais válido
-        if( !validationResult ) return false;
-      }
 
       // Indica que ação foi revalidada com sucesso
       return true;

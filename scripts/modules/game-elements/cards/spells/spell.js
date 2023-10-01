@@ -56,9 +56,6 @@ export const Spell = function ( config = {} ) {
 
   // Eventos
 
-  /// Caso magia tenha um efeito a ser provocado com seu uso, adiciona evento para o provocar
-  if( effects.useEffect ) m.events.cardUseEnd.useIn.add( this, effects.useEffect, { context: effects } );
-
   /// Caso magia tenha um efeito a ser provocado com sua sustentação, adiciona evento para o provocar
   if( effects.sustainEffect ) m.events.cardUseEnd.sustain.add( this, effects.sustainEffect, { context: effects } );
 

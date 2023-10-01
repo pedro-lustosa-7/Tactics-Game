@@ -56,14 +56,14 @@ defineProperties: {
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
-      // Colocação do equipamento em mãos do vinculante, se aplicável
+      // Para caso equipamento requeira mãos
       if( wielding != 'non-handed' ) {
         // Identificadores
         let attacherManeuvers = attacher.content.stats.effectivity.maneuvers,
             rank = attacherManeuvers.secondary.source && !attacherManeuvers.primary.source ? 'primary' : 'secondary';
 
-        // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
-        if( !attacher.hands.put( this, rank ) ) return false;
+        // Adiciona equipamento a mãos do vinculante
+        attacher.hands.put( this, rank );
       }
 
       // Identifica que equipamento está sendo usado
@@ -91,14 +91,14 @@ defineProperties: {
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
-      // Remoção do equipamento de mãos do vinculante, se aplicável
-      if( wielding != 'non-handed' ) {
-        // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
-        if( !attacher.hands.release( this ) ) return false;
-      }
-
       // Desabilita efeito do equipamento
       this.content.effects.disable();
+
+      // Quando aplicável, limpa dados próprios do equipamento
+      this.clearCustomData?.();
+
+      // Caso equipamento requeira mãos, remove-o das mãos do vinculante
+      if( wielding != 'non-handed' ) attacher.hands.release( this );
 
       // Identifica que equipamento não está mais sendo usado
       this.isInUse = false;

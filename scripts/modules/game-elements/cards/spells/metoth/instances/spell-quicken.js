@@ -84,11 +84,11 @@ defineProperties: {
           ownerGarments = Object.values( owner.garments ?? {} );
 
       // Invalida dono caso uma magia de mesmo nome já esteja no arranjo de magias modificadoras da ação
-      if( spellModifiers.some( spellModifier => spellModifier.name == spell.name ) )
+      if( spellModifiers.some( spellModifier => spellModifier.name == spell.name && spellModifier != spell ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-modifier-must-be-distinct' ) );
 
-      // Invalida dono caso ele esteja vinculado ao traje 'Manto dos Arcanistas'
-      if( ownerGarments.length == 1 && ownerGarments[ 0 ].source instanceof m.GarmentRobeOfTheMagi )
+      // Invalida dono caso ele esteja vinculado ao traje 'Manto dos Arcanistas' e seu efeito esteja ativo
+      if( ownerGarments.some( garment => garment.source instanceof m.GarmentRobeOfTheMagi && garment.source.content.effects.isEnabled ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-with-robe-of-the-magi' ) );
 
       // Indica que dono é válido

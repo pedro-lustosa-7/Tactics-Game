@@ -1141,7 +1141,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Usada comumente para produzir golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
                 effects:
-                  'Em remobilizações: dono ganha ação "convocar", se aplicável; dono ganha a opção "golem" em sua ação "convocar".\n\n' +
+                  'Em remobilizações: dono ganha a ação "convocar", se ainda sem; dono ganha a opção "golem" em sua ação "convocar".\n\n' +
                   'Para que dono convoque um golem, deves findar uma tropa que não ele, que esteja em tua grade do campo e seja uma criatura; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
               };
           }
