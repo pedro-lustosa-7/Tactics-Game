@@ -57,7 +57,7 @@ defineProperties: {
       var beingAttributes = being.content.stats.attributes;
 
       // Aplica atualização da vontade do ente, de modo assíncrono para garantir que condição será completamente aplicada antes de ser potencialmente removida
-      setTimeout( () => beingAttributes.updateModificableAttribute( 'will', condition.markers, condition.name, context ) );
+      setTimeout( () => beingAttributes.controlModifier( 'will', condition.markers, condition.name, context ) );
     }
 
     /// Atualiza iniciativa do alvo da condição
@@ -73,7 +73,7 @@ defineProperties: {
       var beingAttributes = being.content.stats.attributes;
 
       // Aplica atualização da iniciativa do ente
-      beingAttributes.updateModificableAttribute( 'initiative', condition.getInitiativeModifier(), condition.name, context );
+      beingAttributes.controlModifier( 'initiative', condition.getInitiativeModifier(), condition.name, context );
     }
 
     /// Retorna modificador de iniciativa da condição

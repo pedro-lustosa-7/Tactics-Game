@@ -92,7 +92,7 @@ defineProperties: {
       var beingAttributes = being.content.stats.attributes;
 
       // Aplica atualização do vigor do ente, de modo assíncrono para garantir que condição será completamente aplicada antes de ser potencialmente removida
-      setTimeout( () => beingAttributes.updateModificableAttribute( 'stamina', -condition.markers, condition.name, context ) );
+      setTimeout( () => beingAttributes.controlModifier( 'stamina', -condition.markers, condition.name, context ) );
     }
 
     /// Atualiza modificador de dano da condição em manobras de seu alvo

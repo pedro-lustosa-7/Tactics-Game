@@ -1059,8 +1059,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber a melhor maneira de proceder ante cada situação em que esteja.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa se torna 10.'
+                  'Ao início do combate seguinte ao uso deste apetrecho: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa é aumentada até que seja 10, sendo esse ajuste desfeito ao fim do combate.'
               };
             case 'nimbleness-potion':
               return {
@@ -1068,9 +1067,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os que tomam esta poção se tornam irrequietos, e não se cansam ante atividades corporais. Porém, apenas os mais resistentes não são debilitados pela exaustão corporal que marca o fim de seu efeito.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, a agilidade de alvo tem 5 pontos de recuperação, aplicáveis tanto para manobras quanto para os demais casos de uso.\n\n' +
-                  'No pós-combate seguinte a seu uso, se o vigor de alvo for inferior a 8 ele é afastado caso não gastes 1 ponto de destino contestável.'
+                  'Durante o combate seguinte ao uso deste apetrecho, alvo ganha 3 pontos de bônus em todas suas paradas de combate próximas.\n\n' +
+                  'No pós-combate seguinte ao uso deste apetrecho, se o vigor de alvo for menor que 8 ele é afastado caso não gastes 1 ponto de destino incontestável.'
               };
             case 'alertness-potion':
               return {
@@ -1078,8 +1076,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Usada em situações de risco, quem toma esta poção se torna capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, o fluxo retrocede 5 segmentos, ou, na falta disso, até o início do combate.\n\n' +
+                  'No combate seguinte ao uso deste apetrecho, tão logo o oponente remova alvo pela primeira vez, o fluxo retrocede 5 segmentos, ou, na falta disso, até o início do combate.\n\n' +
                   'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos deste apetrecho; desabilitados usos de "A Visão".'
               };
             case 'anticombustible-oil':
@@ -1088,8 +1085,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre o local em que foi passado.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, alvo: ganha 4 pontos de resistência natural contra fogo; não pode ser incendiado, pelo que todo dano de fogo lhe destinado é infligido imediatamente.'
+                  'Durante o combate seguinte ao uso deste apetrecho, alvo: ganha 4 pontos de resistência natural contra fogo; não pode ser incendiado, pelo que todo dano de fogo lhe destinado é infligido imediatamente.'
               };
             case 'frenzy-fragrance':
               return {
@@ -1097,8 +1093,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O soldado que se aproximou exalava um aroma parecido com o de framboesa, que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.'
+                  'Durante o combate seguinte ao uso deste apetrecho, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.'
               };
             case 'holy-water':
               return {
@@ -1106,8 +1101,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Soldado, não temas o mal extrafísico: foste ungido com uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.'
+                  'Durante o combate seguinte ao uso deste apetrecho, alvo não pode ser diretamente mirado por entes astrais.'
               };
             case 'mask-of-concealment':
               return {

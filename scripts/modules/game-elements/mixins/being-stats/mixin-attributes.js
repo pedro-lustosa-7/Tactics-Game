@@ -188,8 +188,8 @@ export const mixinAttributes = function () {
       // Retorna atributos
       return this;
     },
-    // Atualiza um atributo que possa ser atualizado via a conjunção de seus modificadores
-    updateModificableAttribute: function ( attribute, number, modifierName, context = {} ) {
+    // Controla o modificador de um atributo que possa ser atualizado via a conjunção de seus modificadores
+    controlModifier: function ( attribute, number, modifierName, context = {} ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.changes );
@@ -198,37 +198,35 @@ export const mixinAttributes = function () {
       }
 
       // Identificadores
-      var attributeModifiers = this.changes[ attribute ];
+      var attributeModifiers = this.changes[ attribute ],
+          modifierIndex = attributeModifiers.findIndex( modifierObject => modifierObject.name == modifierName );
 
-      // Adiciona ou atualiza modificação ao atributo alvo
-      updateModifiers: {
-        // Identificadores
-        let modifierIndex = attributeModifiers.findIndex( modifierObject => modifierObject.name == modifierName );
+      // Caso modificador passado já exista, remove o antigo
+      if( modifierIndex != -1 ) attributeModifiers.splice( modifierIndex, 1 );
 
-        // Caso modificador passado ainda não exista, adiciona-o ao registro de atributos
-        if( modifierIndex == -1 ) attributeModifiers.push( { name: modifierName, value: number  } )
-
-        // Do contrário
-        else {
-          // Atualiza valor do modificador
-          attributeModifiers[ modifierIndex ].value = number;
-
-          // Caso valor atual do modificador seja 0, remove-o
-          if( !attributeModifiers[ modifierIndex ].value ) attributeModifiers.splice( modifierIndex, 1 );
-        }
-      }
+      // Caso haja um valor associado ao modificador passado, adiciona modificador
+      if( number ) attributeModifiers.push( { name: modifierName, value: number  } );
 
       // Atualiza valor do atributo alvo
-      updateAttribute: {
-        // Identificadores
-        let [ baseValue, currentValue ] = [ this.base[ attribute ], this.current[ attribute ] ],
-            modifiersSum = attributeModifiers.reduce( ( accumulator, current ) => accumulator += current.value, 0 ),
-            finalResult = Math.max( 0, Math.min( 10, baseValue + modifiersSum ) ),
-            valueToApply = currentValue - finalResult;
+      this.update( attribute, context );
 
-        // Realiza ajuste no atributo alvo
-        valueToApply < 0 ? this.increase( Math.abs( valueToApply ), attribute, context ) : this.reduce( valueToApply, attribute, context );
-      }
+      // Retorna atributos
+      return this;
+    },
+    // Atualiza um atributo que possa ser atualizado via a conjunção de seus modificadores
+    update: function ( attribute, context = {} ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( attribute in this.changes );
+
+      // Identificadores
+      var [ baseValue, currentValue ] = [ this.base[ attribute ], this.current[ attribute ] ],
+          attributeModifiers = this.changes[ attribute ],
+          modifiersSum = attributeModifiers.reduce( ( accumulator, current ) => accumulator += current.value, 0 ),
+          finalResult = Math.max( 0, Math.min( 10, baseValue + modifiersSum ) ),
+          valueToApply = currentValue - finalResult;
+
+      // Realiza atualização do valor do atributo alvo
+      valueToApply < 0 ? this.increase( Math.abs( valueToApply ), attribute, context ) : this.reduce( valueToApply, attribute, context );
 
       // Retorna atributos
       return this;

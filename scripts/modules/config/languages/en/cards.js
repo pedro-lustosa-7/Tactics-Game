@@ -1059,8 +1059,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When I drink this potion, I become more attentive, and immediately feel like I know the best way to proceed in every situation I find myself in.',
                 effects:
-                  'This implement is a consumable.\n\n' +
-                  'In the combat following its use: if target is a creature that is not forwarded, they become forwarded; otherwise, their initiative becomes 10.'
+                  'At the start of the combat following this implement\'s use: if target is a creature that is not forwarded, they become forwarded; otherwise, their initiative is increased until it is 10, with this adjustment being undone at the end of the combat.'
               };
             case 'nimbleness-potion':
               return {
@@ -1068,9 +1067,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Those who drink this potion become restless, and do not get tired by bodily activities. However, only the most resistant are not debilitated by the bodily exhaustion that marks the end of its effect.',
                 effects:
-                  'This implement is a consumable.\n\n' +
-                  'In the combat following its use, target\'s agility has 5 recovery points, applicable for maneuvers as well as all other use cases.\n\n' +
-                  'In the post-combat following its use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 contestable fate point.'
+                  'During the combat following this implement\'s use, target gains 3 bonus points in all their melee combat breaks.\n\n' +
+                  'In the post-combat following this implement\'s use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 incontestable fate point.'
               };
             case 'alertness-potion':
               return {
@@ -1078,8 +1076,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Used in risky situations, whoever drinks this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
                 effects:
-                  'This implement is a consumable.\n\n' +
-                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow regresses 5 segments, or, lacking that quantity, back to the beginning of the combat.\n\n' +
+                  'In the combat following this implement\'s use, as soon as the opponent removes target for the first time, the flow regresses 5 segments, or, lacking that quantity, back to the beginning of the combat.\n\n' +
                   'In the new resolution of the regressed segments: the use of "The Vision" is disabled; this implement\'s effects are suppressed.'
               };
             case 'anticombustible-oil':
@@ -1088,8 +1085,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'This oil inhibits combustion, quickly extinguishing any flames set over the spot on which it was passed.',
                 effects:
-                  'This implement is a consumable.\n\n' +
-                  'In the combat following its use, target: gains 4 points of natural fire resistance; cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
+                  'During the combat following this implement\'s use, target: gains 4 points of natural fire resistance; cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
               };
             case 'frenzy-fragrance':
               return {
@@ -1097,8 +1093,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The approaching soldier exuded a raspberry-like aroma, which somehow boiled my blood, and clouded my mind. Under a bestial state, soon all I could think of was slaughtering him.',
                 effects:
-                  'This implement is a consumable.\n\n' +
-                  'In the combat following its use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of the opponent, they can spend 1 contestable fate point to keep the troop under their control.'
+                  'During the combat following this implement\'s use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of the opponent, they can spend 1 contestable fate point to keep the troop under their control.'
               };
             case 'holy-water':
               return {
@@ -1106,8 +1101,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Soldier, do not fear any extraphysical evil: you have been anointed with water blessed by a High Priest. As long as its effect lasts, no astral entity will have power over you.',
                 effects:
-                  'This implement is a consumable.\n\n' +
-                  'In the combat following its use, target cannot be directly targeted by astral beings.'
+                  'During the combat following this implement\'s use, target cannot be directly targeted by astral beings.'
               };
             case 'mask-of-concealment':
               return {

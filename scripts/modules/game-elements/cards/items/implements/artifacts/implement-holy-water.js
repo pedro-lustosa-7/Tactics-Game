@@ -27,7 +27,7 @@ defineProperties: {
     /// Nome
     implement.name = 'holy-water';
 
-    /// Indica se apetrecho é consumível
+    /// Indica se apetrecho é vinculável
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'

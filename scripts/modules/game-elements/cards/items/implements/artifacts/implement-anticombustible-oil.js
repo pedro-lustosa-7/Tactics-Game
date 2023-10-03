@@ -27,7 +27,7 @@ defineProperties: {
     /// Nome
     implement.name = 'anticombustible-oil';
 
-    /// Indica se apetrecho é consumível
+    /// Indica se apetrecho é vinculável
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
