@@ -130,10 +130,14 @@ defineProperties: {
 
       // Identificadores
       var { target: cardSlot } = spell,
-          adjacentSlots = cardSlot.getAdjacentSlots().sort( sortCardSlots );
+          adjacentSlots = cardSlot.getAdjacentSlots().sort( sortCardSlots ),
+          transferredMana = {};
 
       // Itera por casas adjacentes à casa alvo
       for( let slot of adjacentSlots ) {
+        // Cria registro de mana transferido da casa alvo
+        transferredMana[ slot.name ] = 0;
+
         // Operação para enquanto casa alvo tiver mana e casa mirada pela magia puder receber mana
         while( slot.attachments.mana && cardSlot.maxAttachments.mana > cardSlot.attachments.mana ) {
           // Desvincula 1 ponto de mana da casa alvo
@@ -141,8 +145,17 @@ defineProperties: {
 
           // Vincula 1 ponto de mana à casa mirada pela magia
           cardSlot.attach( 1, 'mana' );
+
+          // Incrementa registro de mana transferido da casa alvo
+          transferredMana[ slot.name ]++;
         }
+
+        // Caso nenhum ponto de mana tenha sido transferido para a casa alvo, apaga registro pertinente
+        if( !transferredMana[ slot.name ] ) delete transferredMana[ slot.name ];
       }
+
+      // Caso algum ponto de mana tenha sido transferido, registra uso desta magia
+      if( Object.keys( transferredMana ).length ) this.addLogEntry( transferredMana );
 
       // Funções
 
@@ -176,6 +189,27 @@ defineProperties: {
         // Compara valor da primeira casa com a segunda, e as ordena decrescentemente
         return slotValues[ 1 ] - slotValues[ 0 ];
       }
+    }
+
+    /// Adiciona registro sobre ativação do efeito da magia
+    effects.addLogEntry = function ( transferredMana ) {
+      // Identificadores
+      var match = m.GameMatch.current,
+          flowChain = match.flow.toChain(),
+          logData = {
+            name: spell.name,
+            type: 'card-effect',
+            description: m.languages.notices.getOutcome( `${ spell.name }-effect`, { card: spell, transferredMana: transferredMana } )
+          };
+
+      // Indica início do registro do evento
+      m.events.logChangeStart.insert.emit( match, { event: spell, data: logData, flowChain: flowChain } );
+
+      // Atualiza arranjo de eventos do estágio em que se estiver
+      match.log.body[ flowChain ].events.push( logData );
+
+      // Indica fim do registro do evento
+      m.events.logChangeEnd.insert.emit( match, { event: spell, data: logData, flowChain: flowChain } );
     }
 
     // Atribuição de propriedades de 'coins'

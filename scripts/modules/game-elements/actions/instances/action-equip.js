@@ -155,6 +155,10 @@ defineProperties: {
         // Caso equipamento não possa ser vinculado ao acionante, invalida-o
         if( !m.Item.validateAttacher( target, this.committer ) ) return false;
 
+        // Caso construtor do equipamento tenha um arranjo com humanoides afetados e caso acionante esteja nele, invalida-o
+        if( Array.isArray( target.constructor.affectedBeings ) && target.constructor.affectedBeings.includes( this.committer ) )
+          return m.noticeBar.show( m.languages.notices.getInvalidationText( 'consumable-already-used-by-being' ) );
+
         // Adiciona o acionante ao arranjo de vinculantes válidos
         this.validAttachers.push( this.committer );
 

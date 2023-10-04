@@ -1059,13 +1059,13 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber a melhor maneira de proceder ante cada situação em que esteja.',
                 effects:
-                  'Ao início do combate seguinte ao uso deste apetrecho: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa é aumentada até que seja 10, sendo esse ajuste desfeito ao fim do combate.'
+                  'Ao início do combate seguinte ao uso deste apetrecho: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa é aumentada até que seja 10, sendo esse ajuste desfeito ao fim do pós-combate que se seguir.'
               };
             case 'nimbleness-potion':
               return {
                 title: 'Poção da Ligeireza',
                 epigraph:
-                  'Os que tomam esta poção se tornam irrequietos, e não se cansam ante atividades corporais. Porém, apenas os mais resistentes não são debilitados pela exaustão corporal que marca o fim de seu efeito.',
+                  'Os que tomam esta poção se tornam irrequietos, e dificilmente se fadigam. Porém, é preciso muita resistência para não ser debilitado pela exaustão corporal que marca o fim de seu efeito.',
                 effects:
                   'Durante o combate seguinte ao uso deste apetrecho, alvo ganha 3 pontos de bônus em todas suas paradas de combate próximas.\n\n' +
                   'No pós-combate seguinte ao uso deste apetrecho, se o vigor de alvo for menor que 8 ele é afastado caso não gastes 1 ponto de destino incontestável.'

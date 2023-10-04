@@ -173,6 +173,8 @@ import * as m from '../../../../modules.js';
           return `Fate break regarding the "${ m.languages.cards.getTrait( 'raging-surge' ).title }" trait.`;
         case 'action-possess':
           return `Fate break regarding the "${ m.languages.keywords.getAction( 'possess' ).toLowerCase() }" action.`;
+        case 'nimbleness-potion':
+          return 'Fate break regarding the "Nimbleness Potion" implement.';
         case 'spell-poke':
           return 'Fate break regarding the "Poke" spell.';
         case 'spell-tear':

@@ -178,7 +178,7 @@ defineProperties: {
             { field } = matchEnvironments,
             setupPhase = matchFlow.round.getChild( 'setup-phase' );
 
-        // Registra uso de magia 'A Trégua'
+        // Registra uso desta magia
         effects.addLogEntry();
 
         // Finaliza fase da batalha

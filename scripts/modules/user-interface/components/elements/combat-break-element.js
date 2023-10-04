@@ -655,6 +655,9 @@ defineProperties: {
           // Caso ente esteja enfurecido, captura modificador da condição
           if( enragedCondition ) modifiers.enraged = enragedCondition.getDefenseModifier();
         }
+
+        // Caso ente esteja no arranjo de entes afetados pelo efeito de um apetrecho 'Poção da Ligeireza', adiciona modificador pertinente
+        if( m.ImplementNimblenessPotion.affectedBeings.includes( being ) ) modifiers.nimblenessPotion = 3;
       }
 
       // Para caso ataque seja distante

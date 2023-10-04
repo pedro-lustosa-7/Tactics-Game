@@ -197,6 +197,10 @@ defineProperties: {
       for( let key of [ 'executionQueue', 'progressQueue' ] )
         while( m.GameAction[ key ].length ) m.GameAction[ key ].shift();
 
+      // Limpa arranjo de entes afetados de cartas que os têm
+      for( let constructor of [ m.ImplementAwarenessPotion, m.ImplementNimblenessPotion ] )
+        while( constructor.affectedBeings.length ) constructor.affectedBeings.shift();
+
       // Limpa arranjo de jogadores que não podem usar 'Apelo Celestial'
       while( m.SpellCelestialAppeal.invalidPlayers.length ) m.SpellCelestialAppeal.invalidPlayers.shift();
 

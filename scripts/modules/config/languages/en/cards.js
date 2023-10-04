@@ -1059,13 +1059,13 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When I drink this potion, I become more attentive, and immediately feel like I know the best way to proceed in every situation I find myself in.',
                 effects:
-                  'At the start of the combat following this implement\'s use: if target is a creature that is not forwarded, they become forwarded; otherwise, their initiative is increased until it is 10, with this adjustment being undone at the end of the combat.'
+                  'At the start of the combat following this implement\'s use: if target is a creature that is not forwarded, they become forwarded; otherwise, their initiative is increased until it is 10, with this adjustment being undone at the end of the following post-combat.'
               };
             case 'nimbleness-potion':
               return {
                 title: 'Nimbleness Potion',
                 epigraph:
-                  'Those who drink this potion become restless, and do not get tired by bodily activities. However, only the most resistant are not debilitated by the bodily exhaustion that marks the end of its effect.',
+                  'Those who drink this potion become restless and hardly get tired. However, it takes a lot of stamina to not be impaired by the bodily exhaustion that marks the end of its effect.',
                 effects:
                   'During the combat following this implement\'s use, target gains 3 bonus points in all their melee combat breaks.\n\n' +
                   'In the post-combat following this implement\'s use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 incontestable fate point.'

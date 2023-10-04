@@ -190,7 +190,7 @@ defineProperties: {
       // Define contador de jogadas a serem geradas
       this.movesToAdd = targetBeings.length;
 
-      // Registra uso de magia 'O Engodo'
+      // Registra uso desta magia
       this.addLogEntry( targetBeings );
 
       // Suspende entes alvo

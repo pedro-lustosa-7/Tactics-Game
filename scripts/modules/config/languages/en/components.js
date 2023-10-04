@@ -190,11 +190,14 @@ import * as m from '../../../../modules.js';
           // Adiciona modificador de 'enfermo', se existente
           if( modifiers.diseased ) hoverText += `\n  ${ modifiers.diseased } from "${ m.languages.keywords.getCondition( 'diseased' ).toLowerCase() }" condition`;
 
-          // Adiciona modificador de agilidade, se existente
-          if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
+          // Adiciona modificador do efeito de 'Poção da Ligeireza', se existente
+          if( modifiers.nimblenessPotion ) hoverText += `\n  ${ modifiers.nimblenessPotion } from the effect of "Nimbleness Potion"`;
 
           // Adiciona modificador do efeito de Ixohch, se existente
-          if( modifiers.ixohchEffect ) hoverText += `\n  ${ modifiers.ixohchEffect } from Ixohch's effect`;
+          if( modifiers.ixohchEffect ) hoverText += `\n  ${ modifiers.ixohchEffect } from the effect of Ixohch`;
+
+          // Adiciona modificador de agilidade, se existente
+          if( modifiers.agility ) hoverText += `\n  ${ modifiers.agility } from ${ m.languages.keywords.getAttribute( 'agility' ).toLowerCase() }`;
 
           // Retorna texto suspenso
           return hoverText;

@@ -14,6 +14,9 @@ export const ImplementAwarenessPotion = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Arranjo de entes afetados pelo efeito do equipamento
+  ImplementAwarenessPotion.affectedBeings = [];
+
   // Iniciação de propriedades
   ImplementAwarenessPotion.init = function ( implement ) {
     // Chama 'init' ascendente
@@ -66,16 +69,31 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == implement );
 
       // Identificadores pós-validação
-      var preCombat = m.GameMatch.current.flow.round.getChild( 'pre-combat-break-period' );
+      var affectedBeing = implement.owner,
+          preCombat = m.GameMatch.current.flow.round.getChild( 'pre-combat-break-period' ),
+          postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
+
+      // Caso ainda não esteja lá, adiciona ente ao arranjo de entes afetados pelo efeito deste equipamento
+      if( !ImplementAwarenessPotion.affectedBeings.includes( affectedBeing ) ) ImplementAwarenessPotion.affectedBeings.push( affectedBeing );
 
       // Adiciona evento para aplicar efeito do equipamento ao fim do próximo pré-combate
-      m.events.flowChangeEnd.finish.add( preCombat, this.apply.bind( this, implement.owner ), { context: this, once: true } );
+      m.events.flowChangeEnd.finish.add( preCombat, this.apply.bind( this, affectedBeing ), { context: this, once: true } );
+
+      // Adiciona evento para remover dados do efeito da magia ao fim do próximo pós-combate
+      m.events.flowChangeEnd.finish.add( postCombat, this.clearData.bind( this, affectedBeing ), { context: this, once: true } );
     }
 
     /// Aplica efeito do equipamento
-    effects.apply = function ( being ) {
+    effects.apply = function ( being, eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
+
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( being instanceof m.Being );
+        m.oAssert( ImplementAwarenessPotion.affectedBeings.includes( being ) );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget?.name == 'pre-combat-break-period' );
+      }
 
       // Não executa função caso ente alvo não esteja mais ativo e não seja um goblin suspenso
       if( being.activity != 'active' && ( being.activity != 'suspended' || !( being instanceof m.Goblin ) ) ) return;
@@ -84,8 +102,7 @@ defineProperties: {
       if( !being.content.stats.command && !being.readiness.isForwarded ) return being.readiness.isForwarded = true;
 
       // Identificadores para caso iniciativa de ente deva ser ajustada
-      let combatPeriod = m.GameMatch.current.flow.round.getChild( 'combat-period' ),
-          beingAttributes = being.content.stats.attributes,
+      let beingAttributes = being.content.stats.attributes,
           changeNumber = 10 - beingAttributes.current.initiative;
 
       // Não continua função caso não haja um ajuste de iniciativa a ser feito
@@ -93,11 +110,26 @@ defineProperties: {
 
       // Ajusta iniciativa de ente
       beingAttributes.controlModifier( 'initiative', changeNumber, implement.name, { triggeringCard: implement } );
+    }
 
-      // Adiciona evento para remover modificador de ente após o fim do próximo combate
-      m.events.flowChangeEnd.finish.add( combatPeriod,
-        () => beingAttributes.controlModifier( 'initiative', 0, implement.name, { triggeringCard: implement } ),
-      { once: true } );
+    /// Limpa dados do efeito da magia
+    effects.clearData = function ( being, eventData = {} ) {
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData,
+          { affectedBeings } = ImplementAwarenessPotion;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( being instanceof m.Being );
+        m.oAssert( affectedBeings.includes( being ) );
+        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget?.name == 'post-combat-break-period' );
+      }
+
+      // Remove ente do arranjo de entes afetados pelo efeito deste equipamento
+      affectedBeings.splice( affectedBeings.indexOf( being ), 1 );
+
+      // Quando aplicável, remove modificador de iniciativa do efeito deste equipamento
+      being.content.stats.attributes.controlModifier( 'initiative', 0, implement.name, { triggeringCard: implement } );
     }
 
     // Atribuição de propriedades de 'coins'

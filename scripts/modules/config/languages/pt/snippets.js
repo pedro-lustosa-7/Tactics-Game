@@ -173,6 +173,8 @@ import * as m from '../../../../modules.js';
           return `Parada de destino relativa à característica "${ m.languages.cards.getTrait( 'raging-surge' ).title }".`;
         case 'action-possess':
           return `Parada de destino relativa à ação "${ m.languages.keywords.getAction( 'possess' ).toLowerCase() }".`;
+        case 'nimbleness-potion':
+          return 'Parada de destino relativa ao apetrecho "Poção da Ligeireza".';
         case 'spell-poke':
           return 'Parada de destino relativa à magia "Cutucar".';
         case 'spell-tear':

@@ -334,6 +334,8 @@ import * as m from '../../../../modules.js';
         return 'A pontuação de peso do equipamento somada à contagem de peso do vinculante não deve ultrapassar 5.';
       case 'garment-weight-must-be-distinct':
         return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
+      case 'consumable-already-used-by-being':
+        return `Um consumível com o mesmo título já foi usado por este ente ${ m.GameMatch.current?.flow.period ? 'no período' : 'na etapa' } atual.`;
       case 'item-already-attached':
         return 'O equipamento não deve já estar vinculado ao vinculante.';
       case 'item-over-max-attachments':
@@ -1061,6 +1063,7 @@ import * as m from '../../../../modules.js';
         let { committer, target, itemAttacher } = action,
             committerName = committer.content.designation.full,
             targetName = target.content.designation.title,
+            verbSnippet = target.isToAttach ? 'equipou' : 'usou',
             itemAttacherSnippet = itemAttacher == committer ? '' : ' a ' + itemAttacher.content.designation.title;
 
         // Para caso registro seja o completo
@@ -1086,7 +1089,7 @@ import * as m from '../../../../modules.js';
         }
 
         // Retorno do texto
-        return `${ committerName } equipou ${ targetName }${ itemAttacherSnippet }.`;
+        return `${ committerName } ${ verbSnippet } ${ targetName }${ itemAttacherSnippet }.`;
       }
       case 'action-expel': {
         // Identificadores
@@ -1806,6 +1809,27 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `A arma usada por ${ ownerName } na última parada de combate foi afastada, devido ao efeito do ranseur do defensor.`;
       }
+      case 'spell-attract-effect': {
+        // Identificadores
+        let { card: spell, transferredMana } = config,
+            headingText = `O efeito da magia "${ spell.content.designation.title }" transferiu para ${ spell.target.name }: `,
+            transferredManaSnippet = '';
+
+        // Itera por casas que tiveram pontos de mana transferidos para o alvo da magia
+        for( let slotName in transferredMana ) {
+          // Identificadores
+          let manaPoints = transferredMana[ slotName ];
+
+          // Adiciona pontos de mana transferidos da casa alvo ao texto sobre mana transferido
+          transferredManaSnippet += `${ manaPoints } ponto${ manaPoints == 1 ? '' : 's' } de mana de ${ slotName }; `;
+        }
+
+        // Trata final do trecho sobre mana transferido
+        transferredManaSnippet = transferredManaSnippet.replace( /; $/, '.' );
+
+        // Retorno do texto
+        return headingText + transferredManaSnippet;
+      }
       case 'spell-the-truce-effect':
         return `O efeito da magia "${ config.card.content.designation.title }" foi provocado, concluindo prematuramente o pós-combate e seu turno da batalha.`;
       case 'spell-the-lure-effect': {
@@ -1916,6 +1940,8 @@ import * as m from '../../../../modules.js';
         return `${ config.orc.content.designation.full } não ganhe ${ config.markers } ${ config.markers == 1 ? 'marcador' : 'marcadores' } de encorajado`;
       case 'fate-break-action-possess':
         return `a ação "${ m.languages.keywords.getAction( config.action.name ).toLowerCase() }" de ${ config.action.committer.content.designation.full } contra ${ config.action.target.content.designation.full } seja impedida`;
+      case 'fate-break-nimbleness-potion':
+        return `${ config.being.content.designation.full } não seja afastado via "${ config.item.content.designation.title }"`;
       case 'fate-break-spell-poke':
         return `o efeito da magia "${ config.spell.content.designation.title }" de ${ config.spell.owner.content.designation.full } contra ${ config.spell.target.content.designation.full } seja negado`;
       case 'fate-break-spell-tear':
