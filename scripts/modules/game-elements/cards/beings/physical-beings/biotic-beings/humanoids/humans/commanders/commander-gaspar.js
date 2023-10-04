@@ -30,8 +30,8 @@ export const CommanderGaspar = function ( config = {} ) {
   //// Espada bastarda
   this.equip( new m.WeaponBastardSword() );
 
-  //// Armadura de placas
-  this.equip( new m.GarmentPlateArmor() );
+  //// Brigantina
+  this.equip( new m.GarmentBrigandine() );
 
   //// Jaquetão
   this.equip( new m.GarmentGambeson() );

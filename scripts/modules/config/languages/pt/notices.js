@@ -334,6 +334,8 @@ import * as m from '../../../../modules.js';
         return 'A pontuação de peso do equipamento somada à contagem de peso do vinculante não deve ultrapassar 5.';
       case 'garment-weight-must-be-distinct':
         return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
+      case 'implement-with-same-title-already-attached':
+        return 'Um apetrecho com o mesmo título não deve estar já vinculado ao vinculante.';
       case 'consumable-already-used-by-being':
         return `Um consumível com o mesmo título já foi usado por este ente ${ m.GameMatch.current?.flow.period ? 'no período' : 'na etapa' } atual.`;
       case 'item-already-attached':

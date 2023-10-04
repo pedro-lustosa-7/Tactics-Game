@@ -334,6 +334,8 @@ import * as m from '../../../../modules.js';
         return 'The sum of the item\'s weight score and the attacher\'s weight count must not exceed 5.';
       case 'garment-weight-must-be-distinct':
         return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
+      case 'implement-with-same-title-already-attached':
+        return 'An implement with the same title must not already be attached to the attacher.';
       case 'consumable-already-used-by-being':
         return `A consumable with the same title has already been used by this being in the current ${ m.GameMatch.current?.flow.period ? 'period' : 'step' }.`;
       case 'item-already-attached':

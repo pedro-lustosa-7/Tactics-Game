@@ -259,9 +259,9 @@ defineProperties: {
   // Retorna pontuação de peso do equipamento passado
   Item.getWeightScore = function ( item ) {
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( item instanceof Item );
+    if( m.app.isInDevelopment ) m.oAssert( item instanceof this );
 
-    // Identificação da pontuação de peso
+    // Retorna pontuação de peso segundo peso do equipamento
     switch( item.content.typeset.weight ) {
       case 'light':
         return 0;
@@ -276,14 +276,16 @@ defineProperties: {
 
   // Valida vinculante para o equipamento alvo
   Item.validateAttacher = function ( item, attacher ) {
-    // Identificadores
-    var [ itemAttachability, itemSize, attacherSize ] = [ item.content.typeset.attachability, item.content.typeset.size, attacher.content.typeset.size ];
-
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( item instanceof m.Item );
+      m.oAssert( item instanceof this );
       m.oAssert( [ m.Humanoid, m.Weapon ].some( constructor => attacher instanceof constructor ) );
     }
+
+    // Identificadores
+    var [ itemSize, attacherSize ] = [ item.content.typeset.size, attacher.content.typeset.size ],
+        itemAttachability = item.content.typeset.attachability,
+        attacherItems = attacher.getAllCardAttachments().filter( attachment => attachment instanceof this && attachment.attacher == attacher );
 
     // Validação da vinculatividade
     if( !( attacher instanceof itemAttachability ) )
@@ -292,38 +294,41 @@ defineProperties: {
       ) );
 
     // Validação do vinculante
-    if( [ 'embedded', 'external' ].some( property => attacher.attachments[ property ].includes( item ) ) )
+    if( attacherItems.includes( item ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'item-already-attached' ) );
+
+    // Para apetrechos, validação da distinção
+    if( item instanceof m.Implement && attacherItems.some( attachment => attachment.name == item.name ) )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'implement-with-same-title-already-attached' ) );
 
     // Validação do tamanho
     if( itemSize && attacherSize != itemSize )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'item-size-must-match' ) );
 
-    // Apenas equipa vinculante se sua contagem de peso permitir
+    // Validação da contagem de peso
     if( attacher.weightCount && attacher.weightCount.current + this.getWeightScore( item ) > attacher.weightCount.max )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'item-over-weight-count' ) );
 
     // Validação segundo equipagem
     equipageValidation: {
-      // Identificadores
-      let equipage = item.content.typeset.equipage,
-          currentItems = [];
+      // Não executa bloco caso equipamento seja invinculável
+      if( !item.isToAttach ) break equipageValidation;
 
-      // Captura equipamentos de mesma equipagem atualmente em alvo
-      for( let attachmentType of [ 'embedded', 'external' ] )
-        currentItems = currentItems.concat( attacher.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage ) );
+      // Identificadores
+      let { equipage } = item.content.typeset,
+          currentItems = attacherItems.filter( attachment => attachment.content.typeset.equipage == equipage );
 
       // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
       if( currentItems.length >= attacher.maxAttachments[ equipage ] )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'item-over-max-attachments' ) );
 
-      // Filtra equipamentos outros que trajes
+      // Encerra bloco para equipamentos outros que trajes
       if( equipage != 'garment' ) break equipageValidation;
 
       // Validação entre trajes
       if( currentItems.length ) {
         // Captura traje já equipado
-        let currentGarment = currentItems[0];
+        let currentGarment = currentItems[ 0 ];
 
         // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
         if( currentGarment.content.typeset.weight == item.content.typeset.weight )

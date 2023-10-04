@@ -52,7 +52,7 @@ import * as m from '../../../../modules.js';
                 title: 'Gaspar',
                 epigraph:
                   'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
-                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para comandar um exército fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
+                  'Em conjunto com Baltazar – um campeão de um clã anão – e Melquior – um sábio canalizador elfo –, ele foi escolhido para comandar um exército fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
                 effects:
                   'A inativação deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
                 creaturesConstraint:
