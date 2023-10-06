@@ -284,6 +284,9 @@ defineProperties: {
         m.oAssert( !this.currentExecution );
       }
 
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
+
       // Captura e inicia execução da magia
       ( this.currentExecution = executeEffect() ).next();
 
@@ -318,8 +321,23 @@ defineProperties: {
           // Aguarda resolução da parada de destino
           let wasUsedFatePoint = yield;
 
-          // Caso parada de destino tenha sido bem-sucedida, ajusta ente a receber dano de modo que ele seja igual a dono
-          if( wasUsedFatePoint ) damageReceiver = owner;
+          // Para caso parada de destino tenha sido bem-sucedida
+          if( wasUsedFatePoint ) {
+            // Ajusta ente a receber dano de modo que ele seja igual a dono
+            spell.target = damageReceiver = owner;
+
+            // Para impedir revalidação ante 'Pingente de Oricalco', retira ente do qual transferir dano do arranjo de alvos adicionais
+            spell.extraTargets.splice( spell.extraTargets.indexOf( damageGiver ), 1 );
+
+            // Verifica se magia deve ter sua potência reduzida, segundo o efeito de 'Pingente de Oricalco'
+            m.ImplementOrichalcumPendant.checkEffectActivation( spell );
+
+            // Recoloca ente do qual transferir dano no arranjo de alvos adicionais
+            spell.extraTargets.push( damageGiver );
+
+            // Caso magia não tenha mais potência, encerra execução do efeito
+            if( !spell.content.stats.current.potency ) return;
+          }
         }
 
         // Atribuição da cura e dano

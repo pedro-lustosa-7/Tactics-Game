@@ -997,8 +997,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas concediam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
                 effects:
-                  'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] cujo alvo direto seja dono.\n\n' +
-                  'Durante cada combate, o efeito deste apetrecho volta a ser provocável a cada 3 segmentos desde o em que foi provocado pela última vez.'
+                  'Em combates, magias de [Enoth/Voth] com custo de mana e cujo alvo direto seja dono reduzem, no momento de uso, 1 ponto de potência por ponto de mana vinculável a este apetrecho. ' +
+                  'O efeito de magias cuja potência seja desse modo reduzida a 0 é negado. Em adição, os pontos reduzidos são vinculados a este apetrecho, enquanto pontos de mana.\n\n' +
+                  '[Em pré-combates/Ao ser inativado], este apetrecho remove todo mana vinculado a si.'
               };
             case 'ring-of-protection':
               return {

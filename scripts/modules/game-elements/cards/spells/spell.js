@@ -257,6 +257,9 @@ defineProperties: {
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
       if( this.isToAttach ) this.target.attach( this );
 
+      // Verifica se magia deve ter sua potência reduzida, segundo o efeito de 'Pingente de Oricalco'
+      m.ImplementOrichalcumPendant.checkEffectActivation( spell );
+
       // Resolve resolução de eventuais disputas mágicas, ativando o efeito da magia quando aplicável
       this.handleSpellClash();
 
@@ -404,8 +407,11 @@ defineProperties: {
       // Desabilita efeito das magias que não a primeira no arranjo de magias disputantes
       clashingSpells.slice( 1 ).forEach( card => card.content.effects.disable() );
 
-      // Habilita efeito da primeira magia no arranjo de magias disputantes
-      clashingSpells[ 0 ].content.effects.enable();
+      // Captura primeira magia no arranjo de magias disputantes
+      let winnerSpell = clashingSpells[ 0 ];
+
+      // Habilita efeito da magia vencedora da disputa, contanto que ela tenha potência ou que ela não tenha custo de uso
+      winnerSpell.content.effects[ winnerSpell.content.stats.current.potency || !winnerSpell.content.stats.current.manaCost.usage ? 'enable' : 'disable' ]();
 
       // Retorna magia alvo
       return this;

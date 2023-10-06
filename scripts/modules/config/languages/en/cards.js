@@ -997,8 +997,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Orichalcum, a now precious metal, was once used extensively. Its anti-magical properties gave cities a degree of stability and security rarely attainable nowadays.',
                 effects:
-                  'In combats, automatically and for free negates the effect of the first [Enoth/Voth] spell whose direct target is owner.\n\n' +
-                  'During each combat, this implement\'s effect can be triggered again every 3 segments since the one in which it was last triggered.'
+                  'In combats, [Enoth/Voth] spells with a mana cost and whose direct target is owner reduce, at the time of use, 1 potency point per mana point attachable to this implement. ' +
+                  'The effect of spells whose potency is in this way reduced to 0 is negated. In addition, the reduced potency points are attached to this implement, as mana points.\n\n' +
+                  '[In pre-combats/When inactivated], this implement removes all mana attached to it.'
               };
             case 'ring-of-protection':
               return {

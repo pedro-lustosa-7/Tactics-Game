@@ -298,7 +298,7 @@ defineProperties: {
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'item-already-attached' ) );
 
     // Para apetrechos, validação da distinção
-    if( item instanceof m.Implement && attacherItems.some( attachment => attachment.name == item.name ) )
+    if( item instanceof m.Implement && attacherItems.some( attachment => attachment.content.designation.title == item.content.designation.title ) )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'implement-with-same-title-already-attached' ) );
 
     // Validação do tamanho

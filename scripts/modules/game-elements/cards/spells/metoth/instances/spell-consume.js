@@ -123,6 +123,9 @@ defineProperties: {
         m.oAssert( !this.currentExecution );
       }
 
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
+
       // Captura e inicia execução da magia
       ( this.currentExecution = executeEffect() ).next();
 

@@ -1740,6 +1740,8 @@ import * as m from '../../../../modules.js';
         // Retorno do texto
         return `The "${ actionName }" action of ${ committerName } was prevented${ validitySnippet }.`;
       }
+      case 'orichalcum-pendant-spell-prevented':
+        return `The ${ config.item.content.designation.title } of ${ config.item.owner.content.designation.full } negated the effect of the "${ config.spell.content.designation.title }" spell.`;
       case 'magical-shot-prevented-by-attract': {
         // Identificadores
         let spellName = config.spell.content.designation.full,

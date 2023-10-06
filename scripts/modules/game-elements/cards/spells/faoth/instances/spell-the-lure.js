@@ -149,6 +149,9 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
 
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
+
       // Identificadores pós-validação
       var matchFlow = m.GameMatch.current.flow,
           postCombat = matchFlow.turn.getChild( 'post-combat-break-period' ),

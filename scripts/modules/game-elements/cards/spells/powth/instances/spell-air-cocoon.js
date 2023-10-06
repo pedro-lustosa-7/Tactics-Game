@@ -92,8 +92,8 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
 
-      // Caso efeito da magia esteja inativo, indica que ela não deve ser sustentada
-      if( !this.isEnabled ) return spell.isToStopSustain = true;
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
 
       // Identificadores pós-validação
       var targetAction = m.GameAction.currents.find( action =>

@@ -97,6 +97,9 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
 
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
+
       // Sinaliza que vitória de pontos de destino deve ser verificada
       SpellTheEnd.isFateVictory = true;
 

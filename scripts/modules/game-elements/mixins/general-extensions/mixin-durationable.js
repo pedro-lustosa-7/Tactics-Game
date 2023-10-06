@@ -19,6 +19,8 @@ export const mixinDurationable = function () {
       return getSustainedProperties.call( this );
     case 'persistent':
       return getPersistentProperties.call( this );
+    case 'permanent':
+      return getPermanentProperties.call( this );
     default:
       return {};
   }
@@ -33,7 +35,7 @@ export const mixinDurationable = function () {
       while( m.GameMatch.getActiveBreaks().length )
         return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
 
-      // Desusa magia
+      // Programa desuso da magia
       return setTimeout( () => spell.disuse() );
     }
   }
@@ -55,6 +57,9 @@ export const mixinDurationable = function () {
 
         // Desusa magia caso dono não esteja mais ativo
         if( this.owner.activity != 'active' ) return this.disuse();
+
+        // Desusa magia caso seu efeito não esteja ativo
+        if( !this.content.effects.isEnabled ) return this.disuse();
 
         // Desusa magia caso ela não deva ser sustentada
         if( this.isToStopSustain ) return this.disuse();
@@ -163,6 +168,9 @@ export const mixinDurationable = function () {
           spellStats = this.content.stats,
           framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == this );
 
+      // Programa desuso da magia caso ela não tenha mais potência
+      if( !spellStats.current.potency ) return setTimeout( () => spell.disuse() );
+
       // Registra segmento de uso
       this.usageSegment = matchFlow.step instanceof m.BattleStep ?
         matchFlow.segment : matchFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
@@ -195,21 +203,18 @@ export const mixinDurationable = function () {
       if( !this.attachments.external.some( attachment => attachment instanceof m.SpellFreeze && attachment.content.effects.isEnabled ) )
         this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
 
-      // Caso potência atual da magia ainda não tenha chegado a 0
-      if( spellStats.current.potency ) {
-        // Refaz eventuais disputas mágicas relativas à magia, também controlando habilitação de seu efeito
-        this.handleSpellClash();
+      // Caso potência atual da magia tenha chegado a 0, desusa-a
+      if( !spellStats.current.potency ) return this.disuse();
 
-        // Caso período atual seja um intersticial, atualiza segmento de uso ao seu fim
-        if( m.GameMatch.current.flow.period instanceof m.BreakPeriod )
-          return m.events.flowChangeEnd.finish.add( m.GameMatch.current.flow.period, updateUsageSegment, { context: this, once: true } );
+      // Refaz eventuais disputas mágicas relativas à magia, também controlando habilitação de seu efeito
+      this.handleSpellClash();
 
-        // Do contrário, apenas programa novo evento para redução da potência da magia via seu custo de persistência
-        return m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } );
-      }
+      // Caso período atual seja um intersticial, atualiza segmento de uso ao seu fim
+      if( m.GameMatch.current.flow.period instanceof m.BreakPeriod )
+        return m.events.flowChangeEnd.finish.add( m.GameMatch.current.flow.period, updateUsageSegment, { context: this, once: true } );
 
-      // Desusa magia
-      this.disuse();
+      // Do contrário, apenas programa novo evento para redução da potência da magia via seu custo de persistência
+      return m.events.flowChangeEnd.finish.add( this.usageSegment, this.applyToPersistCost, { context: this, once: true } );
 
       // Atualiza segmento de uso de um período intersticial
       function updateUsageSegment( eventData = {} ) {
@@ -237,5 +242,20 @@ export const mixinDurationable = function () {
 
     /// Custo de mana para persistência
     currentManaCost.toPersist ||= 0;
+  }
+
+  // Retorna propriedades de magias permanentes
+  function getPermanentProperties() {
+    // Atribuição de propriedades iniciais
+
+    /// Encerra uso da magia
+    this.finishUse = function () {
+      // Caso haja paradas na tela, aguarda suas conclusões antes de executar função
+      while( m.GameMatch.getActiveBreaks().length )
+        return m.events.breakEnd.any.add( m.GameMatch.current, () => setTimeout( () => spell.finishUse() ), { once: true } );
+
+      // Programa desuso da magia caso ela não tenha mais potência
+      if( !this.content.stats.current.potency ) return setTimeout( () => spell.disuse() );
+    }
   }
 };
