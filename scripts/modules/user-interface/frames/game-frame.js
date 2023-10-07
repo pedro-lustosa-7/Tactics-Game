@@ -743,6 +743,11 @@ defineProperties: {
             } )
         );
 
+        // Caso seção de pontos de destino exista e seu valor atual esteja abaixo do original, ajusta cor de seu texto
+        if( cardDataSections.fatePoints )
+          if( cardStats.fatePoints.current < cardStats.fatePoints.sources.reduce( ( accumulator, current ) => accumulator += current.baseValue, 0 ) )
+            cardDataSections.fatePoints.text.tint = m.data.colors.red;
+
         // Posicionamento das seções posteriores das fileiras com duas seções
         setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 

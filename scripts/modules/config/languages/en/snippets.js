@@ -204,10 +204,12 @@ import * as m from '../../../../modules.js';
     snippets.getEmbeddedFatePointsSource = function ( sourceName ) {
       // Identifica texto a ser retornado em função do nome da origem do ponto de destino
       switch( sourceName ) {
-        case 'spell-the-champion':
-          return '"The Champion"';
         case 'blessed-fate':
           return '"Blessed Fate"';
+        case 'ring-of-protection':
+          return '"Ring of Protection"';
+        case 'spell-the-champion':
+          return '"The Champion"';
         default:
           return m.languages.defaultFallback;
       }

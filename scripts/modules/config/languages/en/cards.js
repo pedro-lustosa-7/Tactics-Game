@@ -1007,7 +1007,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The captain is never seen without that ring. And, after all, why should he? After surviving the third assassination attempt, we begin to believe that the ring is indeed a kind of protective talisman.',
                 effects:
-                  'In combats, the opponent\'s first act against owner for which you can spend 1 fate point uses it automatically and for free.'
+                  'Owner gains 1 fate point.\n\n' +
+                  'The fate point gained can only be used in combat breaks in which owner is the defender, or in fate breaks whose outcome could: remove owner; reduce owner\'s health, stamina, or will; make owner possessed.'
               };
             case 'flute-of-wolfmancy':
               return {

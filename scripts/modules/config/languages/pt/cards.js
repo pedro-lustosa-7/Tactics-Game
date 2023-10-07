@@ -1007,7 +1007,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O capitão nunca é visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele é de fato uma espécie de talismã protetor.',
                 effects:
-                  'Em combates, o primeiro ato do oponente contra dono para o qual possas gastar 1 ponto de destino o usa automática e gratuitamente.'
+                  'Dono ganha 1 ponto de destino.\n\n' +
+                  'O ponto de destino ganho apenas pode ser usado em paradas de combate em que dono seja o defensor, ou em paradas de destino cujo desfecho possa: remover dono; reduzir a vida, o vigor ou a vontade de dono; tornar dono possuído.'
               };
             case 'flute-of-wolfmancy':
               return {

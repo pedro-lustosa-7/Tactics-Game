@@ -79,8 +79,15 @@ export const mixinFatePoints = function () {
 
       /// Retorna arranjo com fontes de pontos de destino na ordem de preferência para o uso
       function getSourcePreferences() {
-        // Ordena fontes de pontos de destino em ordem decrescente de quantidade de pontos atuais
-        return this.sources.slice().sort( ( a, b ) => b.currentValue - a.currentValue );
+        // Identificadores
+        var sources = this.sources.slice();
+
+        // Caso haja uma fonte proveniente de 'Anel da Proteção' e seu efeito não seja válido nesse caso, retira-a
+        if( sources.some( sourceObject => sourceObject.name == 'ring-of-protection' ) && !m.ImplementRingOfProtection.validateFatePointUsage( sourceCard ) )
+          sources.splice( sources.findIndex( sourceObject => sourceObject.name == 'ring-of-protection' ), 1 );
+
+        // Retorna fontes de pontos de destino, em ordem decrescente de quantidade de pontos atuais
+        return sources.sort( ( a, b ) => b.currentValue - a.currentValue );
       }
     },
     // Remove fonte de pontos de destino

@@ -88,10 +88,14 @@ defineProperties: {
 
     // Identificadores relativos a pontos de destino requeridos devido à condição
     let requiredPoints = 1,
-        playerFatePoints = committer.getRelationships().controller.fatePoints.current.get();
+        playerFatePoints = committer.getRelationships().controller.fatePoints.current.get(),
+        committerFatePoints = committer.content.stats.fatePoints.current;
+
+    // Subtrai de pontos de destino do acionante eventual ponto de destino oriundo de anel da proteção
+    committerFatePoints -= committer.content.stats.fatePoints.sources.find( sourceObject => sourceObject.name == 'ring-of-protection' )?.currentValue ?? 0;
 
     // Invalida ação caso jogador não tenha os pontos de destino requeridos para escolha do alvo
-    if( playerFatePoints + committer.content.stats.fatePoints.current < requiredPoints )
+    if( playerFatePoints + committerFatePoints < requiredPoints )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'no-fate-points-to-move-to-target-with-feared', { slot: fearedSlot } ) );
 
     // Define quantidade de pontos de destino que devem ser gastos para a escolha do alvo passado
