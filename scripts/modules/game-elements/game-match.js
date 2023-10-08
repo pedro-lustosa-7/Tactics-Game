@@ -290,6 +290,9 @@ defineProperties: {
 
       // Para configurar jogada do ente
       setupMove: {
+        // Não executa bloco caso ente não esteja ativo
+        if( being.activity != 'active' ) break setupMove;
+
         // Identificadores
         let ownerParity = being.getRelationships().owner.parity,
             beingSegmentNumber = being.content.stats.attributes.current.initiative,
@@ -304,8 +307,8 @@ defineProperties: {
           // Abre jogada
           move.isOpen = true;
 
-          // Programa atualização da disponibilidade do ente
-          setTimeout( being.readiness.update.bind( being.readiness ) );
+          // Atualiza disponibilidade do ente
+          being.readiness.update();
         }
       }
     }

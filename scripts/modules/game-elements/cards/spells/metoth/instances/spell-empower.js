@@ -89,7 +89,7 @@ defineProperties: {
 
       // Invalida dono caso ele esteja vinculado ao traje 'Manto dos Arcanistas' e seu efeito esteja ativo
       if( ownerGarments.some( garment => garment.source instanceof m.GarmentRobeOfTheMagi && garment.source.content.effects.isEnabled ) )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-with-robe-of-the-magi' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-not-be-with-robe-of-the-magi' ) );
 
       // Indica que dono é válido
       return true;

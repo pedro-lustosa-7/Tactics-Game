@@ -342,13 +342,13 @@ defineProperties: {
       // Define arranjos de cartas do baralho segundo seu tipo primitivo
       segmentCards: {
         // Definição do comandante
-        cards.commander = cards.find( card => !card.astralForm && ( card.sourceBeing ?? card ).content.stats.command );
+        cards.commander = cards.find( card => card.content.stats.command );
 
         // Definição dos entes
         cards.beings = cards.filter( card => card instanceof m.Being && !card.astralForm );
 
         // Definição das criaturas
-        cards.creatures = cards.beings.filter( card => !card.content.stats.command && !card.sourceBeing?.content.stats.command );
+        cards.creatures = cards.beings.filter( card => !card.content.stats.command );
 
         // Definição dos ativos
         cards.assets = cards.filter( card => [ m.Item, m.Spell ].some( constructor => card instanceof constructor ) );

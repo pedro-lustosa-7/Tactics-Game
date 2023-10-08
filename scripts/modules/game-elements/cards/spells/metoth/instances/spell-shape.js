@@ -134,7 +134,7 @@ defineProperties: {
 
       // Invalida dono caso ele seja um ente astral
       if( owner instanceof m.AstralBeing )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-astral-being' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-not-be-astral-being' ) );
 
       // Invalida dono caso ele não tenha níveis em nenhuma senda que não Metoth
       if( !allowedPaths.length )

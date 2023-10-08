@@ -81,7 +81,7 @@ defineProperties: {
 
       // Invalida dono caso ele não tenha níveis em Powth
       if( !channeling.paths.powth.skill )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'must-be-powthe-owner' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'must-be-powthe-committer' ) );
 
       // Indica que dono é válido
       return true;

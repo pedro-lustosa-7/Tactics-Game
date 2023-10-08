@@ -260,6 +260,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma zona de engajamento ocupada.';
       case 'engagement-zone-target-must-be-occupied':
         return 'Sendo uma zona de engajamento, o alvo deve ter 1 ou mais ocupantes.';
+      case 'engagement-zone-target-must-not-be-with-astral-being':
+        return 'Sendo o alvo uma zona de engajamento, o acionante não deve ser um ente astral.';
       case 'target-must-not-have-max-player-occupants':
         return 'O alvo não deve ter atingido o limite de ocupantes teus.';
       case 'target-must-be-card':
@@ -417,12 +419,12 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser capaz de ter magias vinculadas.';
       case 'spell-over-max-attachments':
         return 'O vinculante já alcançou seu limite de magias vinculadas.';
-      case 'must-be-powthe-owner':
-        return 'O dono deve ter ao menos 1 nível em Powth.';
+      case 'must-be-powthe-committer':
+        return 'O acionante deve ter ao menos 1 nível em Powth.';
       case 'must-be-powthe-summoner':
         return 'O convocante deve ter ao menos 1 nível em Powth.';
-      case 'spell-wrong-voth-polarity-owner':
-        return `O dono deve ter polaridade ${ config.polarity } em Voth.`;
+      case 'spell-wrong-voth-polarity-committer':
+        return `O acionante deve ter polaridade ${ config.polarity } em Voth.`;
       case 'spell-wrong-voth-polarity-summoner':
         return `O convocante deve ter polaridade ${ config.polarity } em Voth.`;
       case 'voth-greater-min-level-summoner':
@@ -482,11 +484,11 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-tulpa-or-spirit':
         return 'O alvo deve ser uma tulpa ou um espírito.';
       case 'target-energy-must-not-be-greater-than-committer-metoth-mana':
-        return 'A energia de alvo não deve ser maior que o mana base de Metoth de dono.';
+        return 'A energia de alvo não deve ser maior que o mana base de Metoth de acionante.';
       case 'spell-modifier-must-be-distinct':
         return 'A magia escolhida não pode ser uma já escolhida nesta cadeia de magias.';
-      case 'owner-must-not-be-with-robe-of-the-magi':
-        return 'Dono não deve estar com o efeito de "Manto dos Arcanistas" ativo.';
+      case 'committer-must-not-be-with-robe-of-the-magi':
+        return 'O acionante não deve estar com o efeito de "Manto dos Arcanistas" ativo.';
       case 'target-must-have-channeling-mana-cost':
         return 'O alvo deve ter custo de mana para canalização.';
       case 'target-must-have-channeling-flow-cost':
@@ -539,12 +541,12 @@ import * as m from '../../../../modules.js';
         return 'O alvo não deve estar com um pavês em uso.';
       case 'player-cannot-use-celestial-appeal':
         return 'Esta magia não pode ser usada por ti, por já teres usado uma magia negativa.';
-      case 'owner-must-not-be-astral-being':
-        return 'O dono não deve ser um ente astral.';
-      case 'owner-must-not-be-in-engagement-zone':
-        return 'O dono não deve estar em uma zona de engajamento.';
+      case 'committer-must-not-be-astral-being':
+        return 'O acionante não deve ser um ente astral.';
+      case 'committer-must-not-be-in-engagement-zone':
+        return 'O acionante não deve estar em uma zona de engajamento.';
       case 'spirit-spell-cannot-have-extend':
-        return 'Sendo um espírito, dono não pode canalizar esta magia em conjunto com "Estender".';
+        return 'Sendo um espírito, o acionante não pode canalizar esta magia em conjunto com "Estender".';
       case 'awed-prevents-attack-target':
         return 'O alvo não deve ter mais marcadores de "admirável" do que a vontade de acionante.';
       case 'feared-prevents-slot-choice': {

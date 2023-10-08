@@ -78,7 +78,7 @@ defineProperties: {
 
       // Invalida dono caso ele seja um ente astral
       if( owner instanceof m.AstralBeing )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-astral-being' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-not-be-astral-being' ) );
 
       // Invalida dono caso seu mana atual de Metoth seja igual ou maior que seu mana base
       if( ownerMana.current.metoth >= ownerMana.base.metoth )

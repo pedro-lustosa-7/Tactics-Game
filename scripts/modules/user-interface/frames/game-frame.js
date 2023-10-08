@@ -1689,8 +1689,9 @@ defineProperties: {
       function buildCommandSections( commander ) {
         // Identificadores
         var scopes = commander.content.stats.command.scopes,
-            creatures = commander.deck?.cards.creatures.map( creature => creature.sourceBeing ?? creature ) ?? [],
-            items = commander.deck?.cards.items ?? [],
+            deckCards = commander.deck?.cards,
+            creatures = deckCards?.creatures.map( creature => creature.sourceBeing ?? creature ).filter( creature => !creature.content.stats.command ) ?? [],
+            items = deckCards?.items ?? [],
             commandSections = displayCard.info.cardCommand.sections;
 
         // Seção dos tipos primitivos

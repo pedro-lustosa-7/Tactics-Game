@@ -455,10 +455,16 @@ defineProperties: {
       // Restaura para o valor original estatísticas do ente que são por padrão passíveis dessa restauração
       this.resetDynamicStats();
 
-      // Para entes removidos
-      if( this.activity != 'suspended' ) {
-        // Para canalizadores, ajusta atividade de magias em desuso
-        this.content.stats.combativeness.channeling?.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() );
+      // Para canalizadores removidos
+      if( this.activity != 'suspended' && this.content.stats.combativeness.channeling ) {
+        // Identificadores
+        let { channeling } = this.content.stats.combativeness;
+
+        // Ajusta atividade de magias em desuso
+        channeling.getOwnedSpells().filter( spell => !spell.isInUse ).forEach( spell => spell.adjustDisuseActivity() );
+
+        // Zera mana atual em sendas do canalizador
+        for( let pathName in channeling.paths ) channeling.mana.reduce( channeling.mana.current[ pathName ], pathName );
       }
     }
 

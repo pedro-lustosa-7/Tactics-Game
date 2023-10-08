@@ -88,7 +88,7 @@ defineProperties: {
       // Invalida dono caso sua polaridade em Voth não seja negativa
       if( channeling.paths[ spell.content.typeset.path ].polarity != 'negative' )
         return m.noticeBar.show( m.languages.notices.getInvalidationText(
-          'spell-wrong-voth-polarity-owner', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
+          'spell-wrong-voth-polarity-committer', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
         ) );
 
       // Indica que dono é válido

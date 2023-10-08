@@ -156,6 +156,10 @@ defineProperties: {
           // Encerra bloco caso jogador de acionante não tenha usado uma magia 'O Engodo' no turno atual
           if( !theLureUsageData?.wasOnThisTurn ) break validateEngagementZones;
 
+          // Validação da raça
+          if( this.committer instanceof m.AstralBeing )
+            return m.noticeBar.show( m.languages.notices.getInvalidationText( 'engagement-zone-target-must-not-be-with-astral-being' ) );
+
           // Validação da ocupação
           if( !target.cards.length )
             return m.noticeBar.show( m.languages.notices.getInvalidationText( 'engagement-zone-target-must-be-occupied' ) );

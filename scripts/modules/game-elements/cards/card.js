@@ -302,7 +302,7 @@ defineProperties: {
     card.getRelationships = function () {
       // Identificadores
       var relationships = {},
-          cardDeck = this.deck ?? this.summoner.deck;
+          cardDeck = this.deck ?? this.summoner?.deck;
 
       // Identifica dono da carta, enquanto sendo o usuário ou jogador que a tem em seu baralho
       relationships.owner = cardDeck?.owner ?? null;
@@ -341,7 +341,7 @@ defineProperties: {
     /// Retorna um identificador único para a carta em relação a uma partida
     card.getMatchId = function () {
       // Identificadores pré-validação
-      var cardDeck = this.deck ?? this.summoner.deck,
+      var cardDeck = this.deck ?? this.summoner?.deck,
           cardPlayer = cardDeck?.owner;
 
       // Validação

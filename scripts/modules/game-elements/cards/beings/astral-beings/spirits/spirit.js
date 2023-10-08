@@ -235,8 +235,8 @@ defineProperties: {
         ownerDeck.cards.inUse.splice( ownerDeck.cards.inUse.indexOf( source ), 1 );
     }
 
-    // Integração do espírito no fluxo da partida atual
-    m.GameMatch.current.configBeing( { summon: spirit } );
+    // Programa integração do espírito no fluxo da partida atual
+    setTimeout( () => m.GameMatch.current?.configBeing( { summon: spirit } ) );
   }
 
   // Ordem inicial das variações desta carta na grade

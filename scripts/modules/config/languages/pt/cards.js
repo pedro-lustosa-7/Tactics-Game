@@ -988,8 +988,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A morte de quem porta este amuleto não o deixa muito distante dos vivos. O espírito do morto ainda consegue exercer alguns de seus deveres terrenos, estando comprometido com eles.',
                 effects:
-                  'Reativa dono no pré-combate do turno da batalha seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade do campo, a tua escolha.\n\n' +
-                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa desocupada em tua grade do campo.'
+                  'Caso dono seja afastado, ele é, em sequência, alheado, e uma carta de espírito é adicionada a teu baralho principal e suspensa na casa da banca previamente ocupada por dono.\n\n' +
+                  'O espírito gerado equivale a um gerado por uma projeção de dono, sendo seus atributos definidos segundo os valores base dos de dono. Em adição, o espírito conserva a posse das magias de dono antes de seu afastamento, e, em vez de uma ficha ou comandante, é sempre considerado uma criatura de baralho.'
               };
             case 'orichalcum-pendant':
               return {

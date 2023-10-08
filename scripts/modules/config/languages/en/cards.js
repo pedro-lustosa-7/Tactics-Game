@@ -988,8 +988,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The death of whoever wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to them.',
                 effects:
-                  'Reactivates owner in the pre-combat of the battle turn following the one on which they are withdrawn, while permanently projected and occupying an unoccupied card slot in your field grid, chosen by you.\n\n' +
-                  'This implement has no effect if in the pre-combat in which it would occur there are no unoccupied card slots in your field grid.'
+                  'If owner is withdrawn, they are then unlinked, and a spirit card is added to your main deck and suspended in your table\'s card slot previously occupied by owner.\n\n' +
+                  'The created spirit equals one from a projection of owner, and their attributes are set according to the base values of owner\'s attributes. In addition, the spirit retains possession of the spells of owner prior to owner\'s removal, and, instead of as a token or commander, is always regarded as a creature from a deck.'
               };
             case 'orichalcum-pendant':
               return {

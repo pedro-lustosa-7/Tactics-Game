@@ -75,11 +75,11 @@ defineProperties: {
 
       // Invalida dono caso ele seja um ente astral
       if( owner instanceof m.AstralBeing )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-astral-being' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-not-be-astral-being' ) );
 
       // Invalida dono caso ele esteja em uma zona de engajamento
       if( owner.slot instanceof m.EngagementZone )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'owner-must-not-be-in-engagement-zone' ) );
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'committer-must-not-be-in-engagement-zone' ) );
 
       // Indica que dono é válido
       return true;

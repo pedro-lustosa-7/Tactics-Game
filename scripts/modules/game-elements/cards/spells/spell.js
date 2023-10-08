@@ -125,7 +125,6 @@ defineProperties: {
         m.oAssert( channeler instanceof m.Being );
         m.oAssert( channeler.content.stats.combativeness.channeling );
         m.oAssert( context.constructor == Object );
-        m.oAssert( [ 'suspended', 'active' ].includes( this.activity ) );
         m.oAssert( !this.owner || this.owner == channeler );
         m.oAssert( this.activity == 'active' || !channelerSpells.includes( this ) );
       }

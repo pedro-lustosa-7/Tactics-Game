@@ -260,6 +260,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be an occupied engagement zone.';
       case 'engagement-zone-target-must-be-occupied':
         return 'As an engagement zone, the target must have 1 or more occupants.';
+      case 'engagement-zone-target-must-not-be-with-astral-being':
+        return 'If the target is an engagement zone, the committer must not be an astral being.';
       case 'target-must-not-have-max-player-occupants':
         return 'The target must not have reached the limit of your occupants.';
       case 'target-must-be-card':
@@ -417,12 +419,12 @@ import * as m from '../../../../modules.js';
         return 'The target must be able to have attached spells.';
       case 'spell-over-max-attachments':
         return 'The attacher has already reached their limit of attached spells.';
-      case 'must-be-powthe-owner':
-        return 'The owner must have at least 1 level in Powth.';
+      case 'must-be-powthe-committer':
+        return 'The committer must have at least 1 level in Powth.';
       case 'must-be-powthe-summoner':
         return 'The summoner must have at least 1 level in Powth.';
-      case 'spell-wrong-voth-polarity-owner':
-        return `The owner must have ${ config.polarity } polarity in Voth.`;
+      case 'spell-wrong-voth-polarity-committer':
+        return `The committer must have ${ config.polarity } polarity in Voth.`;
       case 'spell-wrong-voth-polarity-summoner':
         return `The summoner must have ${ config.polarity } polarity in Voth.`;
       case 'voth-greater-min-level-summoner':
@@ -482,11 +484,11 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-tulpa-or-spirit':
         return 'The target must be a tulpa or spirit.';
       case 'target-energy-must-not-be-greater-than-committer-metoth-mana':
-        return 'Target\'s energy must not be greater than the owner\'s base Metoth mana.';
+        return 'Target\'s energy must not be greater than the committer\'s base Metoth mana.';
       case 'spell-modifier-must-be-distinct':
         return 'The chosen spell cannot be one already chosen in this spell chain.';
-      case 'owner-must-not-be-with-robe-of-the-magi':
-        return 'Owner must not have active the effect of "Robe of the Magi".';
+      case 'committer-must-not-be-with-robe-of-the-magi':
+        return 'The committer must not have active the effect of "Robe of the Magi".';
       case 'target-must-have-channeling-mana-cost':
         return 'The target must have channeling mana cost.';
       case 'target-must-have-channeling-flow-cost':
@@ -539,12 +541,12 @@ import * as m from '../../../../modules.js';
         return 'The target must not be with a pavise in use.';
       case 'player-cannot-use-celestial-appeal':
         return 'This spell cannot be used by you, as you have already used a negative spell.';
-      case 'owner-must-not-be-astral-being':
-        return 'The owner must not be an astral being.';
-      case 'owner-must-not-be-in-engagement-zone':
-        return 'The owner must not be in an engagement zone.';
+      case 'committer-must-not-be-astral-being':
+        return 'The committer must not be an astral being.';
+      case 'committer-must-not-be-in-engagement-zone':
+        return 'The committer must not be in an engagement zone.';
       case 'spirit-spell-cannot-have-extend':
-        return 'As a spirit, owner cannot channel this spell together with "Extend".';
+        return 'As a spirit, the committer cannot channel this spell together with "Extend".';
       case 'awed-prevents-attack-target':
         return 'The target must not have more "awed" markers than the committer\'s will.';
       case 'feared-prevents-slot-choice': {
