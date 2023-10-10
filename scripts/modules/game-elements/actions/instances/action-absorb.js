@@ -139,7 +139,7 @@ defineProperties: {
         // Identificadores
         var { committer, target, manaReceiver } = this,
             { htmlInput } = targetInput,
-            committerMana = committer.content.stats?.combativeness?.channeling?.mana,
+            committerMana = committer.content.stats.combativeness?.channeling?.mana,
             maxMana = Math.min( target.attachments.mana, manaReceiver == committer ?
               committerMana.base.metoth - committerMana.current.metoth : manaReceiver.maxAttachments.mana - manaReceiver.attachments.mana
             );
@@ -154,7 +154,7 @@ defineProperties: {
         // Configura propriedades do campo de inserção
 
         /// Texto de aviso
-        targetInput.placeholder = m.languages.notices.getModalText( 'assign-mana-to-absorb-placeholder', { manaPoints: maxMana } );
+        targetInput.placeholder = m.languages.notices.getModalText( 'assign-mana-placeholder', { manaPoints: maxMana } );
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 2;
@@ -233,7 +233,7 @@ defineProperties: {
           );
 
       // Caso carta não possa restaurar mana de Metoth e não tenha um equipamento que absorva mana, invalida habilitação da ação
-      if( cardMana?.base.metoth <= cardMana?.current.metoth && !inUseAbsorbItem ) break controlValidation;
+      if( ( !cardMana || cardMana.base.metoth <= cardMana.current.metoth ) && !inUseAbsorbItem ) break controlValidation;
 
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionAbsorb( { committer: card } ) );

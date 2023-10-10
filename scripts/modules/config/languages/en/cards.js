@@ -1019,19 +1019,15 @@ import * as m from '../../../../modules.js';
                   'While using this implement, owner is occupied, but they can disuse it by committing "abort".\n\n' +
                   'In post-combats, if this implement was in use during at least the last 10 segments of the last combat, it summons 2 wolves to an engagement zone chosen by you.'
               };
-            case 'ectoplasm-urn': {
-              // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
-
+            case 'ectoplasm-urn':
               return {
                 title: 'Ectoplasm Urn',
                 epigraph:
                   'The acolyte spent the day with the urn, collecting remnants of the city\'s mana. At night she returned it to the temple, and when it was opened, its ectoplasm quenched the needs of the spirits there.',
                 effects:
-                  `In redeployments, if the mana attached to this implement is below the limit: owner gains the "absorb" action, if applicable; owner\'s "absorb" action attaches the removed mana to this implement, under the limit of ${ manaLimit } points.\n\n` +
-                  'In combats, owner gains the "energize" partial action, whereby you choose a [spirit/demon] of yours to gain 1 energy point per mana point you remove from this implement.'
+                  'In combats, owner gains the "energize" partial action, whereby you choose an active [spirit/demon] of yours to gain 1 energy point per mana point you remove from this implement.\n\n' +
+                  'In redeployments, if this implement is not with the maximum number of attached mana points: owner gains the "absorb" action, if applicable; owner\'s "absorb" action attaches the removed mana to this implement.'
               };
-            }
             case 'flying-carpet':
               return {
                 title: 'Flying Carpet',
@@ -2057,7 +2053,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In peace we find the opportunity to prepare new war operations.',
                 effects:
-                  'In the post-combat of the turn of use, ends the turn and: suspends troops; removes tokens, and mana in card slots; resets the stats and items of suspended beings to their initial state. ' +
+                  'In the post-combat of the turn of use, ends the turn and: suspends troops; removes tokens, and mana in card slots; resets the stats and attachments of suspended cards to their initial state. ' +
                   'Then, in the following order starts: a deployment; an allocation; the next battle turn.\n\n' +
                   'This spell\'s mana cost decreases by 2 per troop you have more than the opponent, until it equals 2. In addition, this spell can only be used once per battle, on turns 3 or 4.'
               };

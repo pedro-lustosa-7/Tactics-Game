@@ -197,8 +197,9 @@ defineProperties: {
         // Suspende cartas no campo, no processo removendo as que forem fichas e limpando o mana de casas
         field.clear();
 
-        // Captura entes suspensos
-        let suspendedBeings = [ 'odd', 'even' ].flatMap( parity => matchDecks[ parity ].cards.beings.filter( being => being.activity == 'suspended' ) );
+        // Captura entes e equipamentos suspensos
+        let suspendedBeings = [ 'odd', 'even' ].flatMap( parity => matchDecks[ parity ].cards.beings.filter( being => being.activity == 'suspended' ) ),
+            suspendedItems = [ 'odd', 'even' ].flatMap( parity => matchDecks[ parity ].cards.items.filter( item => item.activity == 'suspended' ) );
 
         // Itera por entes suspensos
         for( let being of suspendedBeings ) {
@@ -210,6 +211,15 @@ defineProperties: {
 
           // Quando aplicável, restaura equipamentos embutidos removidos do ente
           being.resetEmbeddedItems?.();
+        }
+
+        // Itera por equipamentos suspensos
+        for( let item of suspendedItems ) {
+          // Filtra pingentes de oricalcos
+          if( item instanceof m.ImplementOrichalcumPendant ) continue;
+
+          // Quando equipamento puder se vincular a mana, restaura seu mana para o valor máximo
+          item.attachments.mana = item.maxAttachments.mana;
         }
 
         // Caso haja paradas na tela, aguarda suas conclusões antes de prosseguir execução da função

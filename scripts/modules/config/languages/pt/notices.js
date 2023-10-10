@@ -137,7 +137,9 @@ import * as m from '../../../../modules.js';
       }
       case 'assign-mana-to-absorb':
         return 'Atribui o mana a ser absorvido.';
-      case 'assign-mana-to-absorb-placeholder':
+      case 'assign-mana-to-transfer':
+        return 'Atribui o mana a ser transferido.';
+      case 'assign-mana-placeholder':
         return `Até ${ config.manaPoints } ${ config.manaPoints == 1 ? 'ponto' : 'pontos' }`;
       case 'set-number-of-attacks':
         return `Define quantos ataques serão gerados.`;
@@ -304,8 +306,12 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser um ente biótico.';
       case 'target-must-be-humanoid':
         return 'O alvo deve ser um humanoide.';
+      case 'target-must-be-spirit-or-demon':
+        return 'O alvo deve ser um espírito ou demônio.';
       case 'target-must-be-demon-or-spell':
         return 'O alvo deve ser um demônio ou uma magia.';
+      case 'target-energy-must-be-lower-than-base':
+        return 'A energia atual do alvo deve estar abaixo de sua energia base.';
       case 'target-must-have-less-will-than-committer':
         return 'A vontade do acionante deve ser maior que a do alvo.';
       case 'target-must-have-less-stamina-than-committer-energy':
@@ -1042,6 +1048,35 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet } para ${ targetName }.`;
+      }
+      case 'action-energize': {
+        // Identificadores
+        let { committer, target, manaToTransfer } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full,
+            manaToTransferSnippet = `${ manaToTransfer } ponto${ manaToTransfer == 1 ? '' : 's' } de mana`;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } energizou ${ targetName } via ${ manaToTransferSnippet }.`;
       }
       case 'action-engage': {
         // Identificadores

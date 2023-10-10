@@ -196,7 +196,7 @@ defineProperties: {
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de uso
-        for( let action of [ m.ActionPrepare ] )
+        for( let action of [ m.ActionPrepare, m.ActionEnergize ] )
           m.events.cardUseEnd.useInOut.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
@@ -448,6 +448,20 @@ defineProperties: {
 
           /// De mudança de uso
           m.events.cardUseEnd.useInOut.add( being, m.ActionPrepare.controlAvailability, { context: m.ActionPrepare } );
+        }
+
+        // Controle de 'energizar'
+        energizeControl: {
+          // Caso ente alvo não seja um humanoide, encerra bloco
+          if( !( being instanceof m.Humanoid ) ) break energizeControl;
+
+          // Executa controle de 'Energizar'
+          m.ActionEnergize.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Energizar'
+
+          /// De mudança de uso
+          m.events.cardUseEnd.useInOut.add( being, m.ActionEnergize.controlAvailability, { context: m.ActionEnergize } );
         }
       }
 

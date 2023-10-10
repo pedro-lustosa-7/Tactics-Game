@@ -1019,19 +1019,15 @@ import * as m from '../../../../modules.js';
                   'Durante o uso deste apetrecho, dono se ocupa, mas pode o desusar ao acionar "abortar".\n\n' +
                   'Em pós-combates, se este apetrecho esteve em uso durante ao menos os últimos 10 segmentos do último combate, ele convoca 2 lobos para uma zona de engajamento a tua escolha.'
               };
-            case 'ectoplasm-urn': {
-              // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
-
+            case 'ectoplasm-urn':
               return {
                 title: 'Urna de Ectoplasma',
                 epigraph:
                   'A acólita passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
                 effects:
-                  `Em remobilizações, caso o mana vinculado a este apetrecho esteja abaixo do limite: dono ganha ação "absorver", se aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, dono ganha ação parcial "energizar", em que escolhes um [espírito/demônio] teu para ganhar 1 ponto de energia por ponto de mana que removeres deste apetrecho.'
+                  'Em combates, dono ganha a ação parcial "energizar", em que escolhes um [espírito/demônio] ativo teu para ganhar 1 ponto de energia por ponto de mana que removeres deste apetrecho.\n\n' +
+                  'Em remobilizações, caso este apetrecho não esteja com a quantidade máxima de mana: dono ganha a ação "absorver", quando aplicável; a ação "absorver" de dono vincula o mana removido a este apetrecho.'
               };
-            }
             case 'flying-carpet':
               return {
                 title: 'Tapete Voador',
@@ -2056,7 +2052,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Na paz encontramos oportunidade para preparar novas operações de guerra.',
                 effects:
-                  'No pós-combate do turno de uso, conclui o turno e: suspende tropas; remove fichas, e o mana em casas; retorna ao estado inicial as estatísticas e equipamentos de entes suspensos. ' +
+                  'No pós-combate do turno de uso, conclui o turno e: suspende tropas; remove fichas, e o mana em casas; retorna ao estado inicial as estatísticas e vinculados de cartas suspensas. ' +
                   'Então, nesta ordem inicia: uma mobilização; uma alocação; o próximo turno da batalha.\n\n' +
                   'O custo de mana desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2. Em adição, esta magia pode ser usada apenas 1 vez por batalha, nos turnos 3 ou 4.'
               };

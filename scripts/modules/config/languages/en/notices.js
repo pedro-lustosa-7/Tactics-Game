@@ -137,7 +137,9 @@ import * as m from '../../../../modules.js';
       }
       case 'assign-mana-to-absorb':
         return 'Assign the mana to be absorbed.';
-      case 'assign-mana-to-absorb-placeholder':
+      case 'assign-mana-to-transfer':
+        return 'Assign the mana to be transferred.';
+      case 'assign-mana-placeholder':
         return `Up to ${ config.manaPoints } ${ config.manaPoints == 1 ? 'point' : 'points' }`;
       case 'set-number-of-attacks':
         return `Set how many attacks will be generated.`;
@@ -293,7 +295,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-have-finished-all-moves':
         return 'The target must have finished all their moves.';
       case 'target-effect-must-be-enabled':
-        return 'Target\'s effect must be enabled.';
+        return 'The target\'s effect must be enabled.';
       case 'target-usage-must-be-dynamic':
         return 'The target\'s usage must be dynamic.';
       case 'target-must-not-be-commander':
@@ -304,14 +306,18 @@ import * as m from '../../../../modules.js';
         return 'The target must be a biotic being.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
+      case 'target-must-be-spirit-or-demon':
+        return 'The target must be a spirit or a demon.';
       case 'target-must-be-demon-or-spell':
         return 'The target must be a demon or a spell.';
+      case 'target-energy-must-be-lower-than-base':
+        return 'The target\'s current energy must be below their base energy.';
       case 'target-must-have-less-will-than-committer':
-        return 'Committer\'s will must be greater than that of the target.';
+        return 'The committer\'s will must be greater than that of the target.';
       case 'target-must-have-less-stamina-than-committer-energy':
-        return 'Committer\'s energy must be greater than twice target\'s stamina.';
+        return 'The committer\'s energy must be greater than twice target\'s stamina.';
       case 'target-must-have-less-experience-than-committer-power':
-        return 'Committer\'s power must be greater than target\'s experience level.';
+        return 'The committer\'s power must be greater than target\'s experience level.';
       case 'being-is-already-guarded':
         return 'This being is already being guarded.';
       case 'target-must-not-be-guarded':
@@ -484,7 +490,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-tulpa-or-spirit':
         return 'The target must be a tulpa or spirit.';
       case 'target-energy-must-not-be-greater-than-committer-metoth-mana':
-        return 'Target\'s energy must not be greater than the committer\'s base Metoth mana.';
+        return 'The target\'s energy must not be greater than the committer\'s base Metoth mana.';
       case 'spell-modifier-must-be-distinct':
         return 'The chosen spell cannot be one already chosen in this spell chain.';
       case 'committer-must-not-be-with-robe-of-the-magi':
@@ -512,7 +518,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-not-have-max-feared-markers':
         return 'The target must not have the maximum number of feared markers.';
       case 'target-must-have-less-than-5-stamina':
-        return 'Target\'s stamina must be less than 5.';
+        return 'The target\'s stamina must be less than 5.';
       case 'damage-giver-must-have-suffered-physical-damage':
         return 'The target must have suffered physical damage in the current combat.';
       case 'damage-giver-has-not-enough-damage-to-assign':
@@ -522,9 +528,9 @@ import * as m from '../../../../modules.js';
       case 'target-must-have-size':
         return 'The target must have size.';
       case 'target-size-must-be-smaller-than-large':
-        return 'Target\'s size must be smaller than large.';
+        return 'The target\'s size must be smaller than large.';
       case 'target-size-must-be-larger-than-small':
-        return 'Target\'s size must be larger than small.';
+        return 'The target\'s size must be larger than small.';
       case 'target-must-have-less-attachments-with-size-for-spell':
         return 'The target must have less embedded attachments with size, so that the committer can pay the minimum mana required by the spell.';
       case 'target-must-have-conductivity':
@@ -1042,6 +1048,35 @@ import * as m from '../../../../modules.js';
 
         // Retorno do texto
         return `${ committerName } ${ tenseSnippet } to ${ targetName }.`;
+      }
+      case 'action-energize': {
+        // Identificadores
+        let { committer, target, manaToTransfer } = action,
+            committerName = committer.content.designation.full,
+            targetName = target.content.designation.full,
+            manaToTransferSnippet = `${ manaToTransfer } mana point${ manaToTransfer == 1 ? '' : 's' }`;
+
+        // Para caso registro seja o completo
+        if( isFull ) {
+          // Complementa nome de cartas com índice de sua posição no baralho ante outras cartas com a mesma designação
+
+          /// Para o acionante
+          committerName += committer.content.designation.getIndex( true );
+
+          /// Para o alvo
+          targetName += target.content.designation.getIndex( true );
+
+          // Complementa nome de cartas com indicação de em que casa estão
+
+          /// Para o acionante
+          committerName += m.languages.snippets.getCardPosition( committer );
+
+          /// Para o alvo
+          targetName += m.languages.snippets.getCardPosition( target );
+        }
+
+        // Retorno do texto
+        return `${ committerName } energized ${ targetName } via ${ manaToTransferSnippet }.`;
       }
       case 'action-engage': {
         // Identificadores
