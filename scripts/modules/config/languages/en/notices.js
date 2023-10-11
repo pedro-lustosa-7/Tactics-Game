@@ -2058,6 +2058,8 @@ import * as m from '../../../../modules.js';
         return 'You have 1 or more required moves to finish.';
       case 'must-deploy-commander':
         return 'You must deploy your commander.';
+      case 'must-deploy-commander-or-ruler':
+        return 'You must deploy your commander, or your being with "The Ruler".';
       default:
         return m.languages.defaultFallback;
     }

@@ -50,8 +50,10 @@ defineProperties: {
 
       // Itera por entes a se conceder ações
       for( let being of targetBeings ) {
-        // Caso turno da mobilização seja o primeiro, filtra todos os entes que não comandantes
-        if( this.getChild( 'deployment-setup-turn' ).counter == 1 && !being.content.stats.command ) continue;
+        // Caso turno da mobilização seja o primeiro, filtra todos os entes que não sejam comandantes e não estejam vinculados a "O Regente"
+        if( this.getChild( 'deployment-setup-turn' ).counter == 1 )
+          if( !being.content.stats.command && !being.getAllCardAttachments().some( card => card instanceof m.SpellTheRuler && card.content.effects.isEnabled ) )
+            continue;
 
         // Controle de 'mobilizar'
         deployControl: {

@@ -98,6 +98,10 @@ defineProperties: {
         // Caso agilidade do alvo seja menor que 2, afasta-o e encerra execução do efeito
         if( beingAttributes.current.agility < 2 ) return being.inactivate( 'withdrawn', { triggeringCard: spell } );
 
+        // Caso alvo esteja indefeso, afasta-o e encerra execução do efeito
+        if( being.conditions.some( condition => condition instanceof m.ConditionIncapacitated ) )
+          return being.inactivate( 'withdrawn', { triggeringCard: spell } );
+
         // Caso alvo esteja vinculado a 'Aperto da Terra', afasta-o e encerra execução do efeito
         if( being.getAllCardAttachments().some( attachment => attachment instanceof m.SpellEarthGrip && attachment.content.effects.isEnabled ) )
           return being.inactivate( 'withdrawn', { triggeringCard: spell } );

@@ -53,39 +53,65 @@ defineProperties: {
 
     /// Gera as jogadas do turno
     turn.setMoves = function ( eventData = {} ) {
-      // Identificadores
-      var parities = this.children,
-          isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
-          requiredMessage = isRequired ? m.languages.notices.getFlowText( 'must-deploy-commander' ) : '',
-          { eventCategory, eventType } = eventData;
+      // Identificadores pré-validação
+      var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget == this );
 
-      // Gera jogada por paridade, e a adiciona ao palco atual
-      for( let parityStage of parities )
+      // Identificadores pós-validação
+      var match = m.GameMatch.current,
+          parityStages = this.children,
+          isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1;
+
+      // Itera por estágios de paridade
+      for( let parityStage of parityStages ) {
+        // Identificadores
+        let requiredMessage = isRequired ? getRequiredMessage( parityStage ) : '';
+
+        // Gera jogada para o estágio alvo, e a adiciona ao fluxo
         new m.FlowMove( {
           parent: parityStage,
-          source: m.GameMatch.current.players[ parityStage.parity ],
+          source: match.players[ parityStage.parity ],
           isRequired: isRequired,
           requiredMessage: requiredMessage
         } ).add();
+      }
 
       // Retorna turno
       return this;
+
+      // Funções
+
+      /// Retorna mensagem de jogada obrigatória a ser enviada
+      function getRequiredMessage( parityStage ) {
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( parityStage instanceof m.FlowParity );
+
+        // Identificadores
+        var messageName = 'must-deploy-commander',
+            parityPlayer = match.players[ parityStage.parity ],
+            playerSpells = [ 'odd', 'even' ].flatMap( parity => match.decks[ parity ].cards.spells );
+
+        // Caso haja uma magia 'O Regente' em uso para o jogador da paridade alvo, ajusta mensagem de jogada obrigatória
+        if( playerSpells.some( spell => spell instanceof m.SpellTheRuler && spell.content.effects.isEnabled && spell.triggeringPlayer == parityPlayer ) )
+          messageName = 'must-deploy-commander-or-ruler';
+
+        // Retorna mensagem de jogada obrigatória
+        return m.languages.notices.getFlowText( messageName );
+      }
     }
 
     /// Remove as jogadas do turno, quando concluído
     turn.unsetMoves = function ( eventData = {} ) {
       // Identificadores
-      var matchFlow = m.GameMatch.current.flow,
-          { eventCategory, eventType } = eventData;
+      var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == this );
 
       // Remoção das jogadas
-      while( matchFlow.moves.length ) matchFlow.moves[0].remove();
+      while( m.GameMatch.current.flow.moves.length ) m.GameMatch.current.flow.moves[ 0 ].remove();
 
       // Retorna turno
       return this;
@@ -94,14 +120,14 @@ defineProperties: {
     /// Gera as ações do turno, segundo sua etapa
     turn.setActions = function ( eventData = {} ) {
       // Identificadores
-      var currentStep = this.getParent( 'step' ),
-          { eventCategory, eventType, targetCards } = eventData;
+      var { eventCategory, eventType, eventTarget, targetCards } = eventData,
+          currentStep = this.getParent( 'step' );
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( currentStep instanceof m.FlowStep );
-        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' );
+        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'begin' && eventTarget == this );
         m.oAssert( !targetCards || Array.isArray( targetCards ) );
+        m.oAssert( currentStep instanceof m.FlowStep );
       }
 
       // Delega configuração das ações para a etapa atual
@@ -114,14 +140,14 @@ defineProperties: {
     /// Remove as ações do turno, segundo sua etapa
     turn.unsetActions = function ( eventData = {} ) {
       // Identificadores
-      var currentStep = this.getParent( 'step' ),
-          { eventCategory, eventType, targetCards } = eventData;
+      var { eventCategory, eventType, eventTarget, targetCards } = eventData,
+          currentStep = this.getParent( 'step' );
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( currentStep instanceof m.FlowStep );
-        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'finish' );
+        m.oAssert( !eventCategory || eventCategory == 'flow-change' && eventType == 'finish' && eventTarget == this );
         m.oAssert( !targetCards || Array.isArray( targetCards ) );
+        m.oAssert( currentStep instanceof m.FlowStep );
       }
 
       // Delega configuração das ações para a etapa atual

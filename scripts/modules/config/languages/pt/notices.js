@@ -2059,6 +2059,8 @@ import * as m from '../../../../modules.js';
         return 'Tens 1 ou mais jogadas obrigatórias para concluir.';
       case 'must-deploy-commander':
         return 'Deves mobilizar teu comandante.';
+      case 'must-deploy-commander-or-ruler':
+        return 'Deves mobilizar teu comandante, ou teu ente com "O Regente".';
       default:
         return m.languages.defaultFallback;
     }
