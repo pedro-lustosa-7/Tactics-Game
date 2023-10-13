@@ -8,7 +8,7 @@ export const GameManeuver = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'maneuver-' ) );
-    m.oAssert( [ m.Being, m.Weapon ].some( constructor => config.source instanceof constructor ) );
+    m.oAssert( [ m.Being, m.Weapon, m.Implement ].some( constructor => config.source instanceof constructor ) );
     m.oAssert( !config.modifier || config.modifier >= -5 && config.modifier <= 5 );
     m.oAssert( !config.recovery || config.recovery >= 0 && config.recovery <= 5 );
   }

@@ -27,8 +27,8 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-flaming-darts';
 
-    /// Indica se magia é disparada
-    spell.isShot = true;
+    /// Indica se magia é um disparo mágico
+    spell.isMagicShot = true;
 
     /// Limpa dados próprios da magia
     spell.clearCustomData = function () {
@@ -213,7 +213,7 @@ defineProperties: {
       }
 
       // Invalida alvo caso ele não possa ser mirado devido à validação de 'Atrair'
-      if( !m.SpellAttract.validateMagicalShot( target, action, true ) ) return false;
+      if( !m.SpellAttract.validateMagicShot( target, action, true ) ) return false;
 
       // Indica que alvo é válido
       return true;

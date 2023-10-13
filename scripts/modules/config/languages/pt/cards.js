@@ -886,7 +886,7 @@ import * as m from '../../../../modules.js';
                   'O pavês é um escudo retangular, comumente de tamanho similar ao de seu carregador. Ele costuma ser firmado ao terreno em frente ao carregador, para lhe fornecer cobertura contra projéteis.',
                 effects:
                   'Dono não pode ser o alvo de manobras "disparar" do oponente.\n\n' +
-                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com: as ações "atacar", "engajar", "recuar", "raio de mana", "raio de fogo", "explosão de éter"; as ações "canalizar" ou "sustentar", desde que tenham um alvo direto que não seja uma magia nem dono.'
+                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com: as ações "atacar", "engajar", "recuar"; as ações "canalizar" ou "sustentar", desde que tenham um alvo direto que não seja uma magia nem dono.'
               };
             case 'poison':
               return {
@@ -915,31 +915,25 @@ import * as m from '../../../../modules.js';
                   'Impede que tuas fichas [sejam removidas/se tornem incontroláveis] devido à inativação do convocante.\n\n' +
                   'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado imediatamente sofrem os efeitos que ele impediu, à exceção de as cujo convocante esteja novamente ativo.'
               };
-            case 'rod-of-absorption': {
-              // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
-
+            case 'rod-of-absorption':
               return {
                 title: 'Bastão de Absorção',
                 epigraph:
                   'Caminhei pela campina com o bastão, até o sentir vibrar levemente em minha mão. Ergui-o e a gema em sua ponta, ao começar a cintilar, sinalizou que estava absorvendo o mana que detectara.',
                 effects:
-                  `Em remobilizações, caso o mana vinculado a este apetrecho esteja abaixo do limite: dono ganha ação "absorver", se aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, dono ganha ações plenas "raio de mana" – que é como a manobra homônima – e "rasgar" – que é como a magia homônima –, em que o mana usável por elas é o neste apetrecho.'
+                  'Dono ganha a manobra "raio de mana" e, em combates, a ação plena "rasgar" – que é como a magia homônima. Em ambos os casos, o mana usável é o vinculado a este apetrecho.\n\n' +
+                  'Em remobilizações, caso este apetrecho não esteja com a quantidade máxima de mana: dono ganha a ação "absorver", quando aplicável; a ação "absorver" de dono vincula o mana removido a este apetrecho.'
               };
-            }
             case 'blazing-staff': {
               // Define variável para texto sobre efeito
-              let damageQuantity = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+              let attackPoints = cardSize == 'large' ? 8 : cardSize == 'medium' ? 6 : 4;
 
               return {
                 title: 'Cajado Chamejante',
                 epigraph:
                   'Este cajado armazena uma quantidade oscilante de energia, convertida em fogo ao ser disparada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
                 effects:
-                  'Em combates, dono ganha ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
-                  '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
-                  `2. O dano é de ${ damageQuantity } pontos de fogo por ponto de ataque.`
+                  `Dono ganha a manobra ofensiva "raio de fogo", que é como a manobra "raio de mana", com estas diferenças: seus pontos de ataque iniciais são ${ attackPoints }; pontos de ataque gastos não reduzem o eventual mana de dono; seu dano é de 4 pontos de fogo por ponto de ataque.`
               };
             }
             case 'shadow-wand': {
@@ -951,7 +945,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Este báculo, nomeado em alusão ao povo das sombras, é capaz de consumir espíritos. Ele também pode ejetar o éter dos espíritos consumidos, via o disparo de uma esfera explosiva.',
                 effects:
-                  `Em combates, dono ganha ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que 1 ponto do mana vinculado a este apetrecho é removido por ponto de ataque.`
+                  `Em combates, dono ganha as ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R2 que mira uma casa e desfere contra seus ocupantes 1 ataque de até ${ maxEnergy } pontos e 3 pontos de dano de éter, em que 1 ponto do mana vinculado a este apetrecho é removido por ponto de ataque.`
               };
             }
             case 'shock-gauntlets': {
@@ -1035,7 +1029,7 @@ import * as m from '../../../../modules.js';
                   'Infatigáveis e tão rápidos quanto as melhores montarias, tapetes voadores são ótimos meios de locomoção. Contudo, não suportam muito peso, e devem ser constantemente manobrados por seu condutor.',
                 effects:
                   'Dono se torna levitado.\n\n' +
-                  'Em combates, dono ganha ação "posicionar", enquanto sendo parcial e mirando uma casa de tua grade ou uma zona de engajamento ocupada.\n\n' +
+                  'Em combates, dono ganha a ação "posicionar", enquanto sendo parcial e mirando uma casa de tua grade ou uma zona de engajamento ocupada.\n\n' +
                   'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de 3.'
               };
             case 'boots-of-levitation': {
@@ -1125,7 +1119,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado que um cochilo.',
                 effects:
-                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, dono ganha ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
+                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, dono ganha a ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
               };
             case 'anvil-of-souls':
               return {

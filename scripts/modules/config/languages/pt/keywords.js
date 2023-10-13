@@ -569,6 +569,8 @@ import * as m from '../../../../modules.js';
           return 'Enxamear';
         case 'burn':
           return 'Incendiar';
+        case 'fire-bolt':
+          return 'Raio de Fogo';
         case 'mana-bolt':
           return 'Raio de Mana';
         case 'rapture':
@@ -802,8 +804,6 @@ import * as m from '../../../../modules.js';
           return 'Possuir';
         case 'prepare':
           return 'Preparar';
-        case 'fire-bolt':
-          return 'Raio de Fogo';
         case 'mana-bolt':
           return 'Raio de Mana';
         case 'tear':

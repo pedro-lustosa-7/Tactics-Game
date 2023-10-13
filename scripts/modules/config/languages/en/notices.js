@@ -459,8 +459,8 @@ import * as m from '../../../../modules.js';
         return `This being cannot be a direct target of spells.`;
       case 'attack-rapture-too-high-health':
         return `This being needs to have at most ${ config.maxHealth } health point${ config.maxHealth == 1 ? '' : 's' } to be targetable by this maneuver.`;
-      case 'attack-prevented-by-removed-weapon':
-        return `The attack of ${ config.attacker.content.designation.full } was prevented due to its weapon having been removed.`;
+      case 'attack-prevented-by-removed-item':
+        return `The attack of ${ config.attacker.content.designation.full } was prevented due to the means of attack having been removed.`;
       case 'attack-prevented-by-lack-of-points':
         return `The attack of ${ config.attacker.content.designation.full } was prevented due to the lack of points for its commitment.`;
       case 'target-occupant-able-to-commit-relocate':
@@ -1779,7 +1779,7 @@ import * as m from '../../../../modules.js';
       }
       case 'orichalcum-pendant-spell-prevented':
         return `The ${ config.item.content.designation.title } of ${ config.item.owner.content.designation.full } negated the effect of the "${ config.spell.content.designation.title }" spell.`;
-      case 'magical-shot-prevented-by-attract': {
+      case 'magic-shot-prevented-by-attract': {
         // Identificadores
         let spellName = config.spell.content.designation.full,
             targetName = config.target.content.designation.full,

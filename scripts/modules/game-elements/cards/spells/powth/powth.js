@@ -21,8 +21,8 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Indica se magia é disparada
-    spell.isShot = false;
+    /// Indica se magia é um disparo mágico
+    spell.isMagicShot = false;
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = spell.content.typeset;

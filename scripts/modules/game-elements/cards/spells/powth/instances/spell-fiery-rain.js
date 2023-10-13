@@ -27,8 +27,8 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-fiery-rain';
 
-    /// Indica se magia é disparada
-    spell.isShot = true;
+    /// Indica se magia é um disparo mágico
+    spell.isMagicShot = true;
 
     // Atribuição de propriedades de 'content'
     let content = spell.content;

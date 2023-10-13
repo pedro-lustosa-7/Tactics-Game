@@ -886,7 +886,7 @@ import * as m from '../../../../modules.js';
                   'The pavise is a rectangular shield, typically similar in size to its bearer. It is usually fixed to the ground in front of the bearer to provide them with cover against projectiles.',
                 effects:
                   'Owner cannot be the target of the opponent\'s "shoot" maneuvers.\n\n' +
-                  'This implement has no effect while owner is levitated, or in an engagement zone, or occupied with: the actions "attack", "engage", "retreat", "mana bolt", "fire bolt", "ether blast"; the actions "channel" or "sustain", provided they have a direct target that is neither owner nor a spell.'
+                  'This implement has no effect while owner is levitated, or in an engagement zone, or occupied with: the actions "attack", "engage", "retreat"; the actions "channel" or "sustain", provided they have a direct target that is neither owner nor a spell.'
               };
             case 'poison':
               return {
@@ -915,31 +915,25 @@ import * as m from '../../../../modules.js';
                   'Prevents your tokens from [being removed/becoming uncontrollable] due to the summoner\'s inactivation.\n\n' +
                   'When disused, tokens to which this implement\'s effect was applied immediately suffer the effects it prevented, with the exception of those whose summoner is active again.'
               };
-            case 'rod-of-absorption': {
-              // Define variável para texto sobre efeito
-              let manaLimit = cardSize == 'large' ? 12 : cardSize == 'medium' ? 8 : 4;
-
+            case 'rod-of-absorption':
               return {
                 title: 'Rod of Absorption',
                 epigraph:
                   'I walked across the meadow with the rod, until I felt it vibrate slightly in my hand. I lifted it and the gem on its tip, as it began to glow, signaled that it was absorbing the mana it had detected.',
                 effects:
-                  `In redeployments, if the mana attached to this implement is below the limit: owner gains the "absorb" action, if applicable; owner\'s "absorb" action attaches the removed mana to this implement, under the limit of ${ manaLimit } points.\n\n` +
-                  'In combats, owner gains the "mana bolt" and "tear" full actions, which are respectively like the homonymous maneuver and spell, and whereby this implement\'s mana is the one spent.'
+                  'Owner gains the "mana bolt" maneuver and, in combats, the "tear" full action – which is like the homonymous spell. In both cases, the mana spent is the one attached to this implement.\n\n' +
+                  'In redeployments, if this implement is not with the maximum number of attached mana points: owner gains the "absorb" action, if applicable; owner\'s "absorb" action attaches the removed mana to this implement.'
               };
-            }
             case 'blazing-staff': {
               // Define variável para texto sobre efeito
-              let damageQuantity = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+              let attackPoints = cardSize == 'large' ? 8 : cardSize == 'medium' ? 6 : 4;
 
               return {
                 title: 'Blazing Staff',
                 epigraph:
                   'This staff stores an oscillating amount of energy, which is converted into fire when shot from its mouth. The staff reaches its peak energy when it becomes almost too hot to touch.',
                 effects:
-                  'In combats, owner gains the "fire bolt" full action, which is like the "mana bolt" maneuver, with these differences:\n\n' +
-                  '1. In each combat, its attack points start at 1, but increase according to the segments already ended in the current combat, at the rate of 1 point per 3 segments.\n\n' +
-                  `2. Its damage is ${ damageQuantity } fire points per attack point.`
+                  `Owner gains the "fire bolt" offensive maneuver, which is like the "mana bolt" maneuver, with these differences: its starting attack points are ${ attackPoints }; spent attack points do not reduce the possible mana of owner; its damage is 4 fire points per attack point.`
               };
             }
             case 'shadow-wand': {
@@ -995,7 +989,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Orichalcum Pendant',
                 epigraph:
-                  'Orichalcum, a now precious metal, was once used extensively. Its anti-magical properties gave cities a degree of stability and security rarely attainable nowadays.',
+                  'Orichalcum, a now precious metal, was once used extensively. Its anti-magic properties gave cities a degree of stability and security rarely attainable nowadays.',
                 effects:
                   'In combats, [Enoth/Voth] spells with a mana cost and whose direct target is owner reduce, at the time of use, 1 potency point per mana point attachable to this implement. ' +
                   'The effect of spells whose potency is in this way reduced to 0 is negated. In addition, the reduced potency points are attached to this implement, as mana points.\n\n' +
@@ -1200,10 +1194,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Attract',
                 epigraph:
-                  'In nature, free mana is concentrated in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
+                  'In nature, free mana is concentrated in a few, magically more attractive places. Metothes can commonly increase the magic attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
                   'In post-combats, until target reaches its attachable mana limit, transfers to it the mana attached to adjacent card slots, under this precedence: rows C, B, A; opponent\'s grid, your grid; columns 4, 3, 2, 1.\n\n' +
-                  'In addition, occupants in target cannot be directly targeted by magical shots from spells whose potency is no greater than twice that of this spell.'
+                  'In addition, occupants in target cannot be directly targeted by magic shots from spells whose potency is no greater than twice that of this spell.'
               };
             case 'wither':
               return {
@@ -1483,7 +1477,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Abiosphere',
                 epigraph:
-                  'Unbeknown to the occupants, the cantonment had been enveloped in a magical sphere hostile to life. All vitality there was slowly sucked out, and those who did not leave in time were taken by illness.',
+                  'Unbeknown to the occupants, the cantonment had been enveloped in a magic sphere hostile to life. All vitality there was slowly sucked out, and those who did not leave in time were taken by illness.',
                 effects:
                   'In pre-combats, biotic beings in the opponent\'s field grid gain 2 diseased markers per battle turn ended since this spell came into its current use.\n\n' +
                   'This spell clashes with "Sanctuary" while in use by the opponent.'
@@ -1542,7 +1536,7 @@ import * as m from '../../../../modules.js';
                   'As she encircled the camp, the powthe molded with her magic a wall of solid mana. It took an afternoon before this wall surrounded the place, but it protected everyone there during the night.',
                 effects:
                   'Owner must be in your field grid. This spell affects all card slots on: owner\'s row, if it is A; owner\'s grid, otherwise.\n\n' +
-                  'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magical shots; the "attack", "move", "engage", "intercept", and "disengage" actions; adjustment placements.'
+                  'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magic shots; the "attack", "move", "engage", "intercept", and "disengage" actions; adjustment placements.'
               };
             case 'voltaic-outburst':
               return {

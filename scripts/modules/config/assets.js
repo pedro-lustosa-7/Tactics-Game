@@ -184,6 +184,7 @@ defineProperties: {
         bite: 'bite',
         swarm: 'swarm',
         burn: 'fire',
+        fireBolt: 'fire',
         manaBolt: 'mana',
         rapture: 'rapture',
         repress: 'ether',

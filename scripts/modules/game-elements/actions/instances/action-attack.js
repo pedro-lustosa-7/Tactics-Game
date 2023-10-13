@@ -916,9 +916,9 @@ defineProperties: {
         // Identificadores
         var invalidationMessage = '';
 
-        // Caso eventual arma a ser usada no ataque não esteja mais ativa, define mensagem de invalidação apropriada
-        if( attack.maneuver.source instanceof m.Weapon && attack.maneuver.source.activity != 'active' )
-          invalidationMessage ||= 'attack-prevented-by-removed-weapon';
+        // Caso eventual equipamento a ser usado no ataque não esteja mais ativo, define mensagem de invalidação apropriada
+        if( attack.maneuver.source instanceof m.Item && attack.maneuver.source.activity != 'active' )
+          invalidationMessage ||= 'attack-prevented-by-removed-item';
 
         // Caso não haja mais pontos disponíveis na fonte de manobras do ataque, define mensagem de invalidação apropriada
         if( !attack.maneuverSource.currentPoints )

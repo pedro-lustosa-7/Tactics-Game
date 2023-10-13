@@ -603,6 +603,7 @@ export { ManeuverScratch } from './modules/game-elements/maneuvers/offensive-man
 export { ManeuverBite } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-bite.js';
 export { ManeuverSwarm } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-swarm.js';
 export { ManeuverBurn } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-burn.js';
+export { ManeuverFireBolt } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-fire-bolt.js';
 export { ManeuverManaBolt } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-mana-bolt.js';
 export { ManeuverRapture } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-rapture.js';
 export { ManeuverRepress } from './modules/game-elements/maneuvers/offensive-maneuvers/instances/maneuver-repress.js';

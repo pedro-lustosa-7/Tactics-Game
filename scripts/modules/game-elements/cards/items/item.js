@@ -236,7 +236,7 @@ defineProperties: {
     let stats = item.content.stats;
 
     /// Efetividade
-    if( [ m.Weapon, m.Garment ].some( constructor => item instanceof constructor ) ) stats.effectivity = {};
+    if( [ m.Weapon, m.Garment, m.ImplementBlazingStaff ].some( constructor => item instanceof constructor ) ) stats.effectivity = {};
 
     // Atribuição de propriedades de 'content.stats.effectivity'
     if( stats.effectivity ) {

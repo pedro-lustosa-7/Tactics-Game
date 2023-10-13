@@ -27,8 +27,8 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-fireball';
 
-    /// Indica se magia é disparada
-    spell.isShot = true;
+    /// Indica se magia é um disparo mágico
+    spell.isMagicShot = true;
 
     /// Adiciona preparativos para a execução de uma ação propagada
     spell.prepareActionExecution = function ( action, actionObject = {} ) {
@@ -162,7 +162,7 @@ defineProperties: {
       /// Para validação de entes físicos
       function validatePhysicalBeing() {
         // Invalida alvo caso ele não possa ser mirado devido à validação de 'Atrair'
-        if( !m.SpellAttract.validateMagicalShot( target, action, true ) ) return false;
+        if( !m.SpellAttract.validateMagicShot( target, action, true ) ) return false;
 
         // Indica que alvo é válido
         return true;

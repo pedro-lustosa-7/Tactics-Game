@@ -455,8 +455,8 @@ defineProperties: {
       // Restaura para o valor original estatísticas do ente que são por padrão passíveis dessa restauração
       this.resetDynamicStats();
 
-      // Para canalizadores removidos
-      if( this.activity != 'suspended' && this.content.stats.combativeness.channeling ) {
+      // Para canalizadores afastados ou findadados
+      if( this.content.stats.combativeness.channeling && [ 'withdrawn', 'ended' ].includes( this.activity ) ) {
         // Identificadores
         let { channeling } = this.content.stats.combativeness;
 
@@ -633,17 +633,17 @@ defineProperties: {
 
     /// Altera origem de fonte de manobras alvo
     maneuvers.change = function ( rank, source ) {
-      // Identificadores
-      var beingFighting = being.content.stats.combativeness.fighting,
-          sourceManeuvers = source == 'natural' ? setNaturalManeuvers.call( this ) : source.content.stats.effectivity?.current ?? {},
-          weaponName = source == 'natural' ? sourceManeuvers.attacks[ 0 ]?.name.replace( /^maneuver-/, '' ) ?? null :
-                       source instanceof m.Weapon ? source.content.typeset.role.name : null;
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
         m.oAssert( source == 'natural' || [ m.Weapon, m.Implement ].some( constructor => source instanceof constructor ) );
       }
+
+      // Identificadores
+      var beingFighting = being.content.stats.combativeness.fighting,
+          sourceManeuvers = source == 'natural' ? setNaturalManeuvers.call( this ) : source.content.stats.effectivity?.current ?? {},
+          weaponName = source == 'natural' ? sourceManeuvers.attacks[ 0 ]?.name.replace( /^maneuver-/, '' ) ?? null :
+                       source instanceof m.Weapon ? source.content.typeset.role.name : null;
 
       // Não executa função caso manobra natural alvo seja a mesma na fonte de manobras alvo
       if( source == 'natural' && this[ rank ].attacks[ 0 ] == sourceManeuvers.attacks[ 0 ] ) return this;
@@ -657,18 +657,21 @@ defineProperties: {
       // Captura nova origem da fonte de manobras
       this[ rank ].source = source == 'natural' ? null : source;
 
-      // Define pontos atuais da fonte de manobras
-      this[ rank ].currentPoints =
-        weaponName == 'mana-bolt' ? Math.max( 0, Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth - this[ rank ].spentPoints ) ) :
-        weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
-
       // Zera bônus de recuperação
       this[ rank ].recoveryBonus = 0;
+
+      // Define pontos atuais da fonte de manobras
+      this[ rank ].currentPoints =
+        source.content?.effects.setManeuverSourcePoints ? source.content.effects.setManeuverSourcePoints( this[ rank ] ) :
+        weaponName == 'mana-bolt' ? Math.max( 0, Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth - this[ rank ].spentPoints ) ) :
+        weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
 
       // Retorna manobras
       return this;
 
-      // Define manobras naturais alvo
+      // Funções
+
+      /// Define manobras naturais alvo
       function setNaturalManeuvers() {
         // Identificadores
         var sourceManeuvers = { attacks: [], defenses: [] },
@@ -729,16 +732,18 @@ defineProperties: {
       // Itera por fontes de manobras
       for( let rank of [ 'primary', 'secondary' ] ) {
         // Identificadores
-        let sourceRole = this[ rank ].source?.content.typeset.role?.name,
+        let source = this[ rank ].source,
+            sourceRole = source?.content.typeset.role?.name,
             firstAttack = this[ rank ].attacks[ 0 ];
-
-        // Define pontos atuais da fonte de manobras alvo
-        this[ rank ].currentPoints =
-          firstAttack?.name == 'maneuver-mana-bolt' ? Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth ) :
-          firstAttack ? beingFighting.weapons[ sourceRole ?? firstAttack.name.replace(  /^maneuver-/, ''  ) ].skill : 0;
 
         // Zera pontos gastos e bônus de recuperação da fonte de manobras alvo
         for( let property of [ 'spentPoints', 'recoveryBonus' ] ) this[ rank ][ property ] = 0;
+
+        // Define pontos atuais da fonte de manobras alvo
+        this[ rank ].currentPoints =
+          source?.content.effects.setManeuverSourcePoints ? source.content.effects.setManeuverSourcePoints( this[ rank ] ) :
+          firstAttack?.name == 'maneuver-mana-bolt' ? Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth ) :
+          firstAttack ? beingFighting.weapons[ sourceRole ?? firstAttack.name.replace(  /^maneuver-/, ''  ) ].skill : 0;
       }
 
       // Sinaliza fim da mudança de pontos de fonte de manobras

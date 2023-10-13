@@ -1911,8 +1911,8 @@ defineProperties: {
             // Filtra fontes de manobras sem ataques
             if( !attacks.length ) continue;
 
-            // Para fontes de manobras naturais
-            if( !source ) {
+            // Para fontes de manobras naturais e de apetrechos
+            if( !source || source instanceof m.Implement ) {
               // Identificadores
               let attack = attacks[ 0 ],
                   attackName = attack.name.replace( /^maneuver-/, '' ).oKebadToCamel(),

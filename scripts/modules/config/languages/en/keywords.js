@@ -551,6 +551,8 @@ import * as m from '../../../../modules.js';
           return 'Swarm';
         case 'burn':
           return 'Burn';
+        case 'fire-bolt':
+          return 'Fire Bolt';
         case 'mana-bolt':
           return 'Mana Bolt';
         case 'rapture':
@@ -764,8 +766,6 @@ import * as m from '../../../../modules.js';
           return 'Ether Blast';
         case 'expel':
           return 'Expel';
-        case 'fire-bolt':
-          return 'Fire Bolt';
         case 'guard':
           return 'Guard';
         case 'handle':

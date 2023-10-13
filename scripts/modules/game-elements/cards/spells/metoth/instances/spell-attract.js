@@ -220,7 +220,7 @@ defineProperties: {
   }
 
   // Valida aplicação de uma magia a um ente em uma casa vinculada a 'Atrair'
-  SpellAttract.validateMagicalShot = function( target, action, isBeforeApply = false ) {
+  SpellAttract.validateMagicShot = function( target, action, isBeforeApply = false ) {
     // Identificadores
     var { target: spell } = action;
 
@@ -233,7 +233,7 @@ defineProperties: {
     }
 
     // Valida aplicação da magia caso ela não seja um disparo mágico
-    if( !spell.isShot ) return true;
+    if( !spell.isMagicShot ) return true;
 
     // Valida aplicação da magia caso casa em que alvo esteja não seja uma do campo
     if( !( target.slot instanceof m.FieldSlot ) ) return true;
@@ -249,7 +249,7 @@ defineProperties: {
 
     // Notifica que aplicação da condição a alvo foi impedida
     return m.noticeBar.show( m.languages.notices.getOutcome(
-      'magical-shot-prevented-by-attract', { target: target, spell: spell, presentTense: isBeforeApply }
+      'magic-shot-prevented-by-attract', { target: target, spell: spell, presentTense: isBeforeApply }
     ), isBeforeApply || target.getRelationships().opponent == m.GamePlayer.current ? 'red' : 'green' );
   }
 

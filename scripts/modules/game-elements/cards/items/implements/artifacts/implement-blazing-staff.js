@@ -57,6 +57,47 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
+
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    content.stats.effectivity.current = {
+      // Ataques
+      attacks: [
+        new m.ManeuverFireBolt( {
+          source: implement
+        } )
+      ],
+      // Defesas
+      defenses: []
+    };
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Define pontos da fonte de manobras deste apetrecho
+    effects.setManeuverSourcePoints = function ( maneuverSource ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( maneuverSource.constructor == Object );
+        m.oAssert( maneuverSource.source == implement );
+      }
+
+      // Identificadores
+      var { owner } = implement,
+          ownerSize = owner.content.typeset.size,
+          basePoints = ownerSize == 'large' ? 8 : ownerSize == 'medium' ? 6 : 4;
+
+      // Retorna pontos de manobra para o ataque do apetrecho na fonte de manobras alvo
+      return Math.max( basePoints - maneuverSource.spentPoints, 0 );
+    }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = implement.coins;
+
+    /// Atual
+    coins.current = 36;
+
+    /// Multiplicador devido ao tamanho
+    coins.sizeMultiplier = .8;
   }
 
   // Ordem inicial das variações desta carta na grade

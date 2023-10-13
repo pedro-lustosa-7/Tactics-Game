@@ -459,8 +459,8 @@ import * as m from '../../../../modules.js';
         return `Esse ente não pode ser um alvo direto de magias.`;
       case 'attack-rapture-too-high-health':
         return `Esse ente precisa estar com no máximo ${ config.maxHealth } ponto${ config.maxHealth == 1 ? '' : 's' } de vida para ser mirável por essa manobra.`;
-      case 'attack-prevented-by-removed-weapon':
-        return `O ataque de ${ config.attacker.content.designation.full } foi impedido devido a sua arma ter sido removida.`;
+      case 'attack-prevented-by-removed-item':
+        return `O ataque de ${ config.attacker.content.designation.full } foi impedido devido ao meio de ataque ter sido removido.`;
       case 'attack-prevented-by-lack-of-points':
         return `O ataque de ${ config.attacker.content.designation.full } foi impedido devido à falta de pontos para seu acionamento.`;
       case 'target-occupant-able-to-commit-relocate':
@@ -1779,7 +1779,7 @@ import * as m from '../../../../modules.js';
       }
       case 'orichalcum-pendant-spell-prevented':
         return `O ${ config.item.content.designation.title } de ${ config.item.owner.content.designation.full } negou o efeito da magia "${ config.spell.content.designation.title }".`;
-      case 'magical-shot-prevented-by-attract': {
+      case 'magic-shot-prevented-by-attract': {
         // Identificadores
         let spellName = config.spell.content.designation.full,
             targetName = config.target.content.designation.full,

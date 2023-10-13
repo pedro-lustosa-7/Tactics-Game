@@ -146,15 +146,6 @@ defineProperties: {
 
     /// Coloca equipamento em mãos
     hands.put = function ( item, rank ) {
-      // Identificadores
-      var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
-          humanoidItems = Object.fromEntries( [ 'primary', 'secondary' ].map( rank => [ rank, humanoidManeuvers[ rank ].source ] ) ),
-          preferredRank = item instanceof m.Weapon ? 'primary' : 'secondary',
-          unpreferredRank = preferredRank == 'primary' ? 'secondary' : 'primary',
-          recoveryBonusToKeep = humanoidManeuvers[ unpreferredRank ].recoveryBonus,
-          { wielding } = item.content.typeset,
-          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1;
-
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( humanoid.activity == 'active' );
@@ -162,11 +153,22 @@ defineProperties: {
         m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
       }
 
+      // Identificadores
+      var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
+          humanoidItems = Object.fromEntries( [ 'primary', 'secondary' ].map( rank => [ rank, humanoidManeuvers[ rank ].source ] ) ),
+          preferredRank = item instanceof m.Weapon ? 'primary' : 'secondary',
+          unpreferredRank = preferredRank == 'primary' ? 'secondary' : 'primary',
+          recoveryBonusToKeep = humanoidManeuvers[ unpreferredRank ].recoveryBonus,
+          wieldingModifier = item.content.typeset.wielding == 'two-handed' ? 2 : item.content.typeset.wielding == 'non-handed' ? 0 : 1,
+          dataToEmit = {
+            trigger: 'put', maneuverTarget: item
+          };
+
       // Não coloca equipamento em mãos caso ele já esteja lá
       if( Object.values( humanoidItems ).includes( item ) ) return item;
 
       // Sinaliza início da mudança de fonte de manobras
-      m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
+      m.events.cardContentStart.maneuverSource.emit( humanoid, dataToEmit );
 
       // Libera mão da categoria alvo
       humanoidItems[ rank ]?.disuse();
@@ -201,7 +203,7 @@ defineProperties: {
       this.available -= wieldingModifier;
 
       // Sinaliza fim da mudança de fonte de manobras
-      m.events.cardContentEnd.maneuverSource.emit( humanoid, { trigger: 'put', maneuverTarget: item } );
+      m.events.cardContentEnd.maneuverSource.emit( humanoid, dataToEmit );
 
       // Retorna equipamento
       return item;
@@ -209,20 +211,22 @@ defineProperties: {
 
     /// Remove equipamento de mãos
     hands.release = function ( item ) {
-      // Identificadores
-      var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
-          { wielding } = item.content.typeset,
-          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1,
-          rank = [ 'primary', 'secondary' ].find( rank => humanoidManeuvers[ rank ].source == item );
-
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => item instanceof constructor ) );
+
+      // Identificadores
+      var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
+          rank = [ 'primary', 'secondary' ].find( rank => humanoidManeuvers[ rank ].source == item ),
+          wieldingModifier = item.content.typeset.wielding == 'two-handed' ? 2 : item.content.typeset.wielding == 'non-handed' ? 0 : 1,
+          dataToEmit = {
+            trigger: 'release', maneuverTarget: item
+          };
 
       // Não executa função caso equipamento não esteja em nenhuma fonte de manobras
       if( !rank ) return item;
 
       // Sinaliza início da mudança de fonte de manobras
-      m.events.cardContentStart.maneuverSource.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
+      m.events.cardContentStart.maneuverSource.emit( humanoid, dataToEmit );
 
       // Remove equipamento da fonte de manobras alvo do humanoide, e ajusta fonte de manobras de suas outras manobras
       switch( rank ) {
@@ -281,7 +285,7 @@ defineProperties: {
       this.available += wieldingModifier;
 
       // Sinaliza fim da mudança de fonte de manobras
-      m.events.cardContentEnd.maneuverSource.emit( humanoid, { trigger: 'release', maneuverTarget: item } );
+      m.events.cardContentEnd.maneuverSource.emit( humanoid, dataToEmit );
 
       // Retorna equipamento
       return item;
