@@ -309,7 +309,7 @@ defineProperties: {
       if( !deckBuildingScreen.infoContainer.sections.middleFrame.content.container?.components?.validation.sections.body.isValidDeck ) return false;
 
       // Caso conjunto de baralhos ainda possa receber cartas, retorna uma modal de confirmação da operação de salvar
-      if( decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
+      if( decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 20 ) )
         yield new m.ConfirmationModal( {
           text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
           acceptAction: () => decks.saveDecksSetExecution.next(),

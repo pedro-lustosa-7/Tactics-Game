@@ -72,7 +72,7 @@ export const CommanderWimis = function ( config = {} ) {
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 2500, sideDeck: 840
+    mainDeck: 2000, sideDeck: 660
   } );
 
   // Superconstrutor

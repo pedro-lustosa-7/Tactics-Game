@@ -60,7 +60,7 @@ export const CommanderGamomba = function ( config = {} ) {
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 3500, sideDeck: 1160
+    mainDeck: 2750, sideDeck: 920
   } );
 
   // Superconstrutor

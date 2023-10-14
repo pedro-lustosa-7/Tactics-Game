@@ -94,7 +94,7 @@ defineProperties: {
     let coins = goblin.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 40;
+    coins.raceIncrement = 20;
   }
 }
 

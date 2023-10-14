@@ -68,7 +68,7 @@ export const CommanderFinnael = function ( config = {} ) {
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 3250, sideDeck: 1080
+    mainDeck: 2750, sideDeck: 920
   } );
 
   // Superconstrutor

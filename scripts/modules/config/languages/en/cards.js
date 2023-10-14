@@ -2114,7 +2114,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Arcane Mastery',
             description:
-              'Each channeler elf grants their deck credits, separated by path and equal to the elf\'s level in the path times 10. These credits are spent on the deck\'s spells of their path, before coins.'
+              'Each channeler elf grants their deck credits, separated by path and equal to the elf\'s level in the path times 6. These credits are spent on the deck\'s spells of their path, before coins.'
           };
         case 'dexterous-wielding':
           return {
@@ -2126,7 +2126,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Ingenious Craftsmanship',
             description:
-              'Each dwarf grants their deck 20 credit points times their experience level. These credits are spent on the deck\'s items, before coins.'
+              'Each dwarf grants their deck 15 credit points times their experience level. These credits are spent on the deck\'s items, before coins.'
           };
         case 'antimagic-essence':
           return {

@@ -39,7 +39,7 @@ export const CommanderGaspar = function ( config = {} ) {
   /// Escopos do comando
   command.setScopes( {
     creature: {
-      total: { min: 8, max: 10, constraint: {
+      total: { min: 7, max: 10, constraint: {
         check: ( ...cards ) => cards.every( card =>
           card.content.typeset.experience.level != 4 ||
           ( card.content.typeset.race == 'dwarf' && card.content.typeset.role.type == 'melee' && ( !card.deck || !commander.deck?.cards.some(
@@ -68,22 +68,22 @@ export const CommanderGaspar = function ( config = {} ) {
       }
     },
     item: {
-      total: { min: 4, max: 17 },
+      total: { min: 4, max: 18 },
       grade: {
-        ordinary: { max: 17 },
-        masterpiece: { max: 17 },
-        artifact: { max: 17 },
+        ordinary: { max: 18 },
+        masterpiece: { max: 18 },
+        artifact: { max: 18 },
         relic: { max: 2 }
       }
     },
     spell: {
-      total: { min: 4, max: 17 }
+      total: { min: 4, max: 18 }
     }
   } );
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 3000, sideDeck: 1000
+    mainDeck: 2500, sideDeck: 840
   } );
 
   // Superconstrutor

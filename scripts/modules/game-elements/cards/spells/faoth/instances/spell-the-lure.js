@@ -266,7 +266,7 @@ defineProperties: {
     let coins = spell.coins;
 
     /// Atual
-    coins.current = 100;
+    coins.current = 40;
   }
 
   // Atualiza custos de mana de magias 'O Engodo'

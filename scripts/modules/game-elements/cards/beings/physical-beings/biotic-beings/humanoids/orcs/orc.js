@@ -101,7 +101,7 @@ defineProperties: {
     let coins = orc.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 10;
+    coins.raceIncrement = 5;
   }
 
   // Ativação do efeito da característica 'ragingSurge'

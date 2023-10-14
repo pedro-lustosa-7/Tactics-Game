@@ -88,7 +88,7 @@ defineProperties: {
     let coins = ogre.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 30;
+    coins.raceIncrement = 15;
   }
 
   // Validação de ações de ogros em remobilizações ante a característica 'stubbornTactics'

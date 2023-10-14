@@ -97,7 +97,7 @@ defineProperties: {
     let coins = dwarf.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 20;
+    coins.raceIncrement = 10;
   }
 
   // Ativação do efeito da característica 'ingeniousCraftsmanship'
@@ -105,7 +105,7 @@ defineProperties: {
     // Identificadores
     var deckItems = deck.cards.items,
         dwarvesArray = deck.cards.beings.filter( being => being instanceof Dwarf ),
-        totalCredits = dwarvesArray.reduce( ( accumulator, current ) => accumulator += current.content.typeset.experience.level * 20, 0 ),
+        totalCredits = dwarvesArray.reduce( ( accumulator, current ) => accumulator += current.content.typeset.experience.level * 15, 0 ),
         currentCredits = totalCredits;
 
     // Validação

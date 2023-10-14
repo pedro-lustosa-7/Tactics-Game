@@ -31,18 +31,18 @@ export const CommanderIxohch = function ( config = {} ) {
   /// Escopos do comando
   command.setScopes( {
     creature: {
-      total: { min: 9, max: 11, constraint: {
+      total: { min: 8, max: 11, constraint: {
         check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' )
       } },
       race: {
-        orc: { min: 4, max: 8 },
-        goblin: { min: 2, max: 4 },
-        ogre: { min: 1, max: 3 }
+        orc: { min: 5, max: 11 },
+        goblin: { min: 0, max: 3 },
+        ogre: { min: 0, max: 3 }
       },
       roleType: {
-        melee: { min: 4, max: 8 },
-        ranged: { max: 4 },
-        magical: { min: 2, max: 4 }
+        melee: { min: 4, max: 9 },
+        ranged: { max: 3 },
+        magical: { min: 2, max: 5 }
       },
       experienceLevel: {
         1: { max: 11 },
@@ -61,13 +61,13 @@ export const CommanderIxohch = function ( config = {} ) {
       }
     },
     spell: {
-      total: { min: 12, max: 20 }
+      total: { min: 10, max: 21 }
     }
   } );
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 3000, sideDeck: 1000
+    mainDeck: 2500, sideDeck: 840
   } );
 
   // Superconstrutor

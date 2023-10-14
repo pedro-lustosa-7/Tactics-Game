@@ -52,7 +52,7 @@ export const CommanderTheMagnate = function ( config = {} ) {
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 4500, sideDeck: 0
+    mainDeck: 3000, sideDeck: 0
   } );
 
   // Superconstrutor

@@ -11,8 +11,8 @@ export const Card = function ( config = {} ) {
   // Atribuição dos dados de localização
   Card.setLocationData( this );
 
-  // Até que quantidade de moedas de uma carta seja definida, torna-a 1
-  if( !stats.command && !this.isToken && !this.sourceBeing ) coins.current ||= 1;
+  // Até que quantidade de moedas de uma carta seja definida, torna-a um valor que a impossibilita ser usada
+  if( !stats.command && !this.isToken && !this.sourceBeing ) coins.current ||= 9999;
 
   // Validação
   if( m.app.isInDevelopment ) {

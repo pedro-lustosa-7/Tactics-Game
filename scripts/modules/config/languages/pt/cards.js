@@ -2113,7 +2113,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Maestria Arcana',
             description:
-              'Cada elfo canalizador concede a seu baralho créditos, separados por senda e iguais ao nível do elfo na senda vezes 10. Esses créditos são gastos com magias de sua senda no baralho, antes de moedas.'
+              'Cada elfo canalizador concede a seu baralho créditos, separados por senda e iguais ao nível do elfo na senda vezes 6. Esses créditos são gastos com magias de sua senda no baralho, antes de moedas.'
           };
         case 'dexterous-wielding':
           return {
@@ -2125,7 +2125,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Produção Engenhosa',
             description:
-              'Cada anão concede a seu baralho 20 pontos de crédito vezes seu nível de experiência. Esses créditos são gastos com equipamentos no baralho, antes de moedas.'
+              'Cada anão concede a seu baralho 15 pontos de crédito vezes seu nível de experiência. Esses créditos são gastos com equipamentos no baralho, antes de moedas.'
           };
         case 'antimagic-essence':
           return {

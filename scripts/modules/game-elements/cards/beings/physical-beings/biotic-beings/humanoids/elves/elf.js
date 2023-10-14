@@ -88,7 +88,7 @@ defineProperties: {
     let coins = elf.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 20;
+    coins.raceIncrement = 10;
   }
 
   // Ativação do efeito da característica 'arcaneMastery'
@@ -106,7 +106,7 @@ defineProperties: {
     for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
       creditsByPath[ path ] = elfChannelers.reduce(
         ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0
-      ) * 10;
+      ) * 6;
 
     // Define créditos totais de magias
     totalCredits = Object.values( creditsByPath ).reduce( ( accumulator, current ) => accumulator += current, 0 );

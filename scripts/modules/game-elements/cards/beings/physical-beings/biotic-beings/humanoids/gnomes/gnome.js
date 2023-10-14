@@ -112,7 +112,7 @@ defineProperties: {
     let coins = gnome.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 40;
+    coins.raceIncrement = 20;
   }
 
   // Verificação do dono da magia para aplicação do efeito da característica 'sharedMagic'

@@ -81,7 +81,7 @@ export const CommanderDofro = function ( config = {} ) {
 
   /// Moedas disponíveis
   Object.assign( command.availableCoins, {
-    mainDeck: 2750, sideDeck: 920
+    mainDeck: 2250, sideDeck: 750
   } );
 
   // Superconstrutor

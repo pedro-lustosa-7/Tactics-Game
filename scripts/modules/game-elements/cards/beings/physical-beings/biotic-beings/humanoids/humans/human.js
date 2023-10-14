@@ -88,7 +88,7 @@ defineProperties: {
     let coins = human.coins;
 
     /// Incremento devido à raça do ente
-    coins.raceIncrement = 30;
+    coins.raceIncrement = 15;
   }
 
   // Ativação do efeito da característica 'racialMix'
