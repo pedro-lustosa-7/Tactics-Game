@@ -69,11 +69,8 @@ export const Being = function ( config = {} ) {
 
   // Eventos
 
-  /// Para definir texto suspenso sobre ente
-  this.addListener( 'mouseover', Being.updateHoverText, Being );
-
-  /// Para exibir texto suspenso sobre ente
-  this.addListener( 'mouseover', m.app.showHoverText );
+  /// Para atualizar eventual texto suspenso de ente segundo mudança de sua disponibilidade
+  m.events.beingReadinessEnd.any.add( this, () => m.Card.updateHoverText( { currentTarget: this } ) );
 
   /// Para atualizar eventual conteúdo em molduras de vinculados e pertences de um ente quando ele alterar sua posição no campo
   m.events.fieldSlotCardChangeEnd.enter.add( this, Being.updateRelatedCardsInFrames, { context: Being } );
@@ -107,17 +104,11 @@ defineProperties: {
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;
 
+    /// Arranjo para registro de condições do ente
+    being.conditions = [];
+
     /// Indica preparo de ente para acionar ações
     being.readiness = {};
-
-    /// Texto suspenso a exibir informações sobre ente
-    being.hoverText = '';
-
-    /// Nome do texto suspenso a exibir informações sobre ente
-    being.hoverTextName = '';
-
-    /// Condições
-    being.conditions = [];
 
     /// Ativa ente
     being.activate = function ( slotName, context = {} ) {
@@ -969,176 +960,6 @@ defineProperties: {
       if( !being.content.stats.command )
         being.readiness.isForwarded = Boolean( beingMoves.length ) && beingMoves.every( move => !move.development );
     }
-  }
-
-  // Controla textos suspensos sobre entes
-  Being.controlHoverText = function ( eventData = {} ) {
-    // Identificadores
-    var { eventCategory, eventType, eventTarget } = eventData;
-
-    // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( [ 'flow-change', 'being-readiness' ].includes( eventCategory ) );
-      m.oAssert( eventCategory != 'flow-change' || [ 'begin', 'finish' ].includes( eventType ) );
-      m.oAssert( eventCategory != 'flow-change' || [ m.FlowStep, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor ) );
-      m.oAssert( eventCategory != 'being-readiness' || eventTarget instanceof Being );
-    }
-
-    // Delega execução da operação em função do tipo do evento
-    return eventCategory == 'flow-change' ? controlTextByFlow.call( this ) : this.updateReadinessText( { currentTarget: eventTarget } );
-
-    // Controle da exibição do texto suspenso para eventos de fluxo
-    function controlTextByFlow() {
-      // Identificadores
-      var { decks: matchDecks, flow: matchFlow } = m.GameMatch.current,
-          matchBeings = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
-          targetBeing = matchBeings.find( being => being.oCheckCursorOver() );
-
-      // Controle para o início de estágios
-      flowBegin: {
-        // Encerra bloco caso tipo do evento não seja de início do estágio
-        if( eventType != 'begin' ) break flowBegin;
-
-        // Encerra bloco caso não se esteja no período do combate
-        if( !( eventTarget instanceof m.CombatPeriod ) ) break flowBegin;
-
-        // Para caso haja um ente sobre que cursor esteja e ele esteja no campo
-        if( targetBeing?.slot instanceof m.FieldSlot ) {
-          // Atualiza texto sobre seu estado de preparo
-          targetBeing.hoverText = m.languages.keywords.getReadiness( targetBeing.readiness.status );
-
-          // Exibe texto sobre seu estado de preparo
-          m.app.showHoverText.call( targetBeing );
-        }
-
-        // Adiciona evento de controle do texto suspenso de entes em função de seu preparo
-        for( let being of matchBeings ) m.events.beingReadinessEnd.any.add( being, this.controlHoverText, { context: this } );
-      }
-
-      // Controle para o fim de estágios
-      flowFinish: {
-        // Encerra bloco caso tipo do evento não seja de fim do estágio
-        if( eventType != 'finish' ) break flowFinish;
-
-        // Caso haja um ente sobre que cursor esteja, remove seu texto suspenso
-        if( targetBeing ) Being.removeHoverText( targetBeing );
-
-        // Itera por entes na partida
-        for( let being of matchBeings ) {
-          // Remove evento de controle do texto suspenso de entes em função de seu preparo, quando existente
-          m.events.beingReadinessEnd.any.remove( being, this.controlHoverText, { context: this } );
-
-          // Limpa informações relativas ao texto suspenso de entes
-          being.hoverText = being.hoverTextName = '';
-        }
-      }
-    }
-  }
-
-  // Atualiza texto suspenso do ente passado
-  Being.updateHoverText = function ( eventData = {} ) {
-    // Delega atualização do texto suspenso em função do período atual
-    return Being[ m.GameMatch.current?.flow.period instanceof m.CombatPeriod ? 'updateReadinessText' : 'updateSpentFlowCostText' ]( eventData );
-  }
-
-  // Atualiza texto suspenso sobre custo de fluxo de ações gastas do ente
-  Being.updateSpentFlowCostText = function ( eventData = {} ) {
-    // Identificadores
-    var { currentTarget: being } = eventData;
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
-
-    // Não executa função caso cursor não esteja sobre ente alvo
-    if( !being.oCheckCursorOver() ) return;
-
-    // Não executa função caso se esteja no período do combate
-    if( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) return;
-
-    // Caso não tenha sido computada nenhuma ação com custo de fluxo gasta por ente, não exibe nenhum texto suspenso
-    if( !being.actions.spentFlowCost ) return being.hoverText = '';
-
-    // Define texto sobre o custo de fluxo de ações gastas por ente
-    being.hoverText = m.languages.snippets.spentFlowCost + `: ${ being.actions.spentFlowCost }`;
-
-    // Atualiza nome do texto suspenso sobre ente
-    being.hoverTextName = 'being-spent-flow-cost-hover-text';
-
-    // Encerra função caso texto suspenso do ente alvo ainda não esteja sendo exibido
-    if( !m.GameScreen.current.children.some( child => child.name == being.hoverTextName ) ) return;
-
-    // Remove texto suspenso atual sobre ente
-    m.app.removeHoverText( m.GameScreen.current.children.find( child => child.name == being.hoverTextName ) );
-
-    // Exibe texto suspenso atualizado sobre ente
-    m.app.showHoverText.call( being );
-  }
-
-  // Atualiza texto suspenso sobre estado de preparo atual do ente passado
-  Being.updateReadinessText = function ( eventData = {} ) {
-    // Identificadores
-    var { currentTarget: being } = eventData;
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
-
-    // Não executa função caso cursor não esteja sobre ente alvo
-    if( !being.oCheckCursorOver() ) return;
-
-    // Não executa função caso não se esteja no período do combate
-    if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return;
-
-    // Caso ente esteja atualmente despreparado e esteja no rol, não exibe nenhum texto suspenso
-    if( being.readiness.status == 'unprepared' && being.slot instanceof m.PoolSlot ) return being.hoverText = '';
-
-    // Define texto sobre o estado de preparo do ente
-    being.hoverText = m.languages.keywords.getReadiness( being.readiness.status );
-
-    // Caso ente esteja ocupado, ajusta seu texto suspenso em função da eventual ação que esteja acionando
-    if( being.readiness.status == 'occupied' )
-      being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
-
-    // Para caso ente esteja com a condição 'possuído'
-    if( being.conditions.some( condition => condition instanceof m.ConditionPossessed ) ) {
-      // Identificadores
-      let { owner: beingOwner, controller: beingController } = being.getRelationships();
-
-      // Caso dono e controlador de ente sejam distintos, adiciona informação sobre seu controlador
-      if( beingOwner != beingController ) being.hoverText += '\n' + m.languages.snippets.getController( being );
-    }
-
-    // Atualiza nome do texto suspenso sobre ente
-    being.hoverTextName = 'being-readiness-hover-text';
-
-    // Encerra função caso texto suspenso do ente alvo ainda não esteja sendo exibido
-    if( !m.GameScreen.current.children.some( child => child.name == being.hoverTextName ) ) return;
-
-    // Remove texto suspenso atual sobre ente
-    m.app.removeHoverText( m.GameScreen.current.children.find( child => child.name == being.hoverTextName ) );
-
-    // Exibe texto suspenso atualizado sobre ente
-    m.app.showHoverText.call( being );
-  }
-
-  // Remove eventual texto suspenso sobre ente passado
-  Being.removeHoverText = function ( being ) {
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
-
-    // Não executa função caso cursor não esteja sobre ente alvo
-    if( !being.oCheckCursorOver() ) return;
-
-    // Cancela eventual exibição programada do texto suspenso do ente
-    m.app.hoverTextTimeout &&= clearTimeout( m.app.hoverTextTimeout ) ?? null;
-
-    // Encerra função caso ente não tenha um nome para seu texto suspenso
-    if( !being.hoverTextName ) return;
-
-    // Captura texto suspenso do ente
-    let hoverText = m.GameScreen.current.children.find( child => child.name == being.hoverTextName );
-
-    // Remove texto suspenso do ente, caso exista
-    if( hoverText ) m.app.removeHoverText( hoverText );
   }
 
   // Atualiza eventual conteúdo em molduras de vinculados e pertences de um ente quando ele altera sua posição no campo

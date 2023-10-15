@@ -16,8 +16,8 @@ export const FlowStep = function ( config = {} ) {
   /// Para limpeza de informações relativas a ações de cartas
   m.events.flowChangeStart.finish.add( this, m.GameAction.clearCardsData, { context: m.GameAction } );
 
-  /// Para controle dos textos suspensos de entes
-  m.events.flowChangeStart.transit.add( this, m.Being.controlHoverText, { context: m.Being } );
+  /// Para controle dos textos suspensos de cartas
+  m.events.flowChangeStart.transit.add( this, m.Card.controlHoverText, { context: m.Card } );
 
   /// Para redefinição do contador da etapa ao fim de sua rodada
   m.events.flowChangeEnd.finish.add( this.getParent( 'round' ), this.resetCounter, { context: this } );

@@ -90,7 +90,7 @@ defineProperties: {
         // Para caso preço de um baralho esteja inválido
         if( validation.maxCoinsSpent === false )
           return m.noticeBar.show( m.languages.notices.getInvalidationText(
-            'swap-over-max-coins', { invalidDeckTypes: Object.keys( invalidData.maxCoinsSpent ) }
+            'swap-over-max-coins', { invalidDeckTypes: invalidData.maxCoinsSpent }
           ) );
 
         // Itera por validações de comando
@@ -129,6 +129,12 @@ defineProperties: {
 
       // Redispõe cartas em seus ambientes
       for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ committer.deck.owner.parity ] );
+
+      // Captura eventual carta sobre que cursor esteja
+      let cardInFocus = m.GameMatch.current.decks.getAllCards().find( card => card.oCheckCursorOver() );
+
+      // Caso cursor esteja sobre uma carta, atualiza seu texto suspenso
+      if( cardInFocus ) m.Card.updateHoverText( { currentTarget: cardInFocus } );
     }
 
     // Atribuição de propriedades de 'commitment'

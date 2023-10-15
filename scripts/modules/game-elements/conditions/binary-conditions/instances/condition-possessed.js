@@ -65,7 +65,7 @@ defineProperties: {
       m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
 
       // Caso controlador do alvo seja diferente de seu dono, atualiza eventual texto suspenso do alvo da condição
-      if( beingController != beingOwner ) m.Being.updateReadinessText( { currentTarget: target } );
+      if( beingController != beingOwner ) m.Card.updateHoverText( { currentTarget: target } );
 
       // Retorna condição
       return this;
@@ -86,7 +86,7 @@ defineProperties: {
       m.GameAction.preventAllActions( m.GameAction.currents.filter( action => action.committer == target ) );
 
       // Caso controlador do alvo seja diferente de seu dono, atualiza eventual texto suspenso do alvo da condição
-      if( beingController != beingOwner ) m.Being.updateReadinessText( { currentTarget: target } );
+      if( beingController != beingOwner ) m.Card.updateHoverText( { currentTarget: target } );
 
       // Retorna condição
       return this;

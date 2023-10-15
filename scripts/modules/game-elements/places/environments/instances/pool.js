@@ -148,8 +148,8 @@ defineProperties: {
       // Não executa função caso carta não esteja em sua grade
       if( !poolGridCards ) return false;
 
-      // Caso carta seja um ente, remove seu eventual texto suspenso
-      if( card instanceof m.Being ) m.Being.removeHoverText( card );
+      // Remove eventual texto suspenso da carta
+      m.Card.removeHoverText( card );
 
       // Retira carta da casa
       card.slot.removeChild( card );

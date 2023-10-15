@@ -588,8 +588,15 @@ import * as m from '../../../../modules.js';
         let { invalidDeckTypes } = config,
             noticeText = 'This swap is above the coin limit ';
 
-        // Ajusta texto de validação
-        for( let deckType of invalidDeckTypes ) noticeText += `of the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
+        // Itera por baralhos cuja troca excederia o limite de moedas
+        for( let deckType in invalidDeckTypes ) {
+          // Identificadores
+          let coinsDifference = invalidDeckTypes[ deckType ];
+
+          // Acrescenta texto sobre invalidação do baralho alvo
+          noticeText +=
+            `of the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } by ${ coinsDifference } coin${ coinsDifference == 1 ? '' : 's' } and `;
+        }
 
         // Remove conjunção final
         noticeText = noticeText.replace( / and $/, '.' );

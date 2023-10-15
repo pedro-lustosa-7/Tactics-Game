@@ -57,6 +57,9 @@ export const Card = function ( config = {} ) {
   /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
 
+  /// Para atualizar texto suspenso sobre carta
+  this.addListener( 'mouseover', Card.updateHoverText, Card );
+
   /// Para aplicar filtro de tons de cinza à carta quando seu efeito tiver sido inativado, ou quando ela tiver entrada em uso
   for( let eventPath of [ m.events.cardEffectEnd.disable, m.events.cardUseStart.useIn ] )
     eventPath.add( this, this.body.applyGrayScale, { context: this.body } );
@@ -131,20 +134,14 @@ defineProperties: {
     /// Nome
     card.name = '';
 
-    /// Baralho
-    card.deck = null;
+    /// Texto suspenso a exibir informações sobre carta
+    card.hoverText = '';
 
-    /// Estrutura visual
-    card.body = {};
+    /// Nome do texto suspenso a exibir informações sobre carta
+    card.hoverTextName = '';
 
-    /// Conteúdo
-    card.content = {};
-
-    /// Moedas
-    card.coins = {};
-
-    /// Casa em que carta está
-    card.slot = null;
+    /// Atividade da carta
+    card.activity = 'unlinked';
 
     /// Ordem da carta em grades
     card.gridOrder = 0;
@@ -155,17 +152,29 @@ defineProperties: {
     /// Indica se carta é uma ficha
     card.isToken = false;
 
+    /// Casa em que carta está
+    card.slot = null;
+
     /// Para pertences, indica dono da carta
     card.owner = null;
 
     /// Para fichas, indica convocante da carta
     card.summoner = null;
 
-    /// Atividade
-    card.activity = 'unlinked';
+    /// Baralho da carta
+    card.deck = null;
 
-    /// Ações
+    /// Arranjo para registro de ações que carta pode acionar
     card.actions = [];
+
+    /// Estrutura visual
+    card.body = {};
+
+    /// Conteúdo
+    card.content = {};
+
+    /// Moedas
+    card.coins = {};
 
     /// Vinculatividade
     Object.oAssignByCopy( card, m.mixinAttachable.call( card ) );
@@ -685,39 +694,6 @@ defineProperties: {
     actions.singleCommitments = [];
   }
 
-  // Atribui à carta passada seus dados de localização
-  Card.setLocationData = function ( card ) {
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
-
-    // Identificadores
-    var cardData = m.languages.cards.getData( card );
-
-    // Atribuição do título e do subtítulo
-    for( let property of [ 'title', 'subtitle' ] ) card.content.designation[ property ] = cardData[ property ];
-
-    // Atribuição da designação completa
-    card.content.designation.full = cardData.fullDesignation;
-
-    // Atribuição da epígrafe
-    card.content.epigraph = cardData.epigraph;
-
-    // Atribuição da descrição do efeito, quando existente
-    card.content.effects.description = cardData.effects ?? '';
-
-    // Para comandantes, caso existam restrições especiais, atribui sua descrição
-    if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
-
-    // Para caso carta seja um ente de baralho baseado em outro
-    if( card instanceof m.Being && card.sourceBeing && !card.isToken ) {
-      // Ajusta designação completa para que contemple nome do ente a que carta se baseia
-      card.content.designation.full = m.languages.snippets.getSomethingOf( card.sourceBeing.content.designation.title, card.content.designation.title );
-
-      // Ajusta título da carta para que seja igual ao do ente em que ela se baseia
-      card.content.designation.title = card.sourceBeing.content.designation.title;
-    }
-  }
-
   // Reproduz uma carta, através de seus dados de registro
   Card.load = function ( cardData = {} ) {
     // Identificadores pré-validação
@@ -832,6 +808,208 @@ defineProperties: {
       default:
         throw new Error( `"${ matchId }" is an unexpected match id.` );
     }
+  }
+
+  // Atribui à carta passada seus dados de localização
+  Card.setLocationData = function ( card ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( card instanceof this );
+
+    // Identificadores
+    var cardData = m.languages.cards.getData( card );
+
+    // Atribuição do título e do subtítulo
+    for( let property of [ 'title', 'subtitle' ] ) card.content.designation[ property ] = cardData[ property ];
+
+    // Atribuição da designação completa
+    card.content.designation.full = cardData.fullDesignation;
+
+    // Atribuição da epígrafe
+    card.content.epigraph = cardData.epigraph;
+
+    // Atribuição da descrição do efeito, quando existente
+    card.content.effects.description = cardData.effects ?? '';
+
+    // Para comandantes, caso existam restrições especiais, atribui sua descrição
+    if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
+
+    // Para caso carta seja um ente de baralho baseado em outro
+    if( card instanceof m.Being && card.sourceBeing && !card.isToken ) {
+      // Ajusta designação completa para que contemple nome do ente a que carta se baseia
+      card.content.designation.full = m.languages.snippets.getSomethingOf( card.sourceBeing.content.designation.title, card.content.designation.title );
+
+      // Ajusta título da carta para que seja igual ao do ente em que ela se baseia
+      card.content.designation.title = card.sourceBeing.content.designation.title;
+    }
+  }
+
+  // Controla textos suspensos de cartas
+  Card.controlHoverText = function ( eventData = {} ) {
+    // Identificadores pré-validação
+    var { eventCategory, eventType, eventTarget } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'flow-change' && [ 'begin', 'finish' ].includes( eventType ) );
+      m.oAssert( [ m.FlowStep, m.FlowPeriod ].some( constructor => eventTarget instanceof constructor ) );
+    }
+
+    // Identificadores pós-validação
+    var matchCards = m.GameMatch.current.decks.getAllCards();
+
+    // Delega operação em função de tipo do evento
+    return eventType == 'begin' ? controlOnBegin() : controlOnFinish();
+
+    // Funções
+
+    /// Para o controle de textos suspensos ao se entrar em novo estágio
+    function controlOnBegin() {
+      // Identificadores
+      var targetCard = matchCards.find( card => card.oCheckCursorOver() );
+
+      // Caso cursor esteja sobre uma determinada carta, programa exibição de seu texto suspenso
+      if( targetCard ) setTimeout( Card.updateHoverText.bind( Card, { currentTarget: targetCard } ) );
+    }
+
+    /// Para o controle de textos suspensos ao se sair de um estágio alvo
+    function controlOnFinish() {
+      // Remove texto suspenso de cartas, e dados relativos a ele
+      for( let card of matchCards ) Card.removeHoverText( card );
+    }
+  }
+
+  // Atualiza texto suspenso da carta passada
+  Card.updateHoverText = function ( event = {} ) {
+    // Identificadores
+    var { currentTarget: card } = event;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( card instanceof this );
+
+    // Não executa função caso cursor não esteja sobre carta alvo
+    if( !card.oCheckCursorOver() ) return;
+
+    // Remove texto suspenso antigo da carta, caso exista
+    this.removeHoverText( card );
+
+    // Apenas continua função caso haja uma partida atual
+    if( !m.GameMatch.current ) return;
+
+    // Atualiza conteúdo do texto suspenso da carta em função do estágio em que se estiver
+    m.GameMatch.current.flow.step instanceof m.ArrangementStep ? updateArrangementStepHoverText() :
+    m.GameMatch.current.flow.step instanceof m.AllocationStep ? updateAllocationStepHoverText() :
+    m.GameMatch.current.flow.period instanceof m.CombatPeriod ? updateCombatPeriodHoverText() : null;
+
+    // Quando existente, exibe texto suspenso da carta
+    return m.app.showHoverText.call( card );
+
+    // Funções
+
+    /// Para atualização do texto suspenso da etapa do arranjo
+    function updateArrangementStepHoverText() {
+      // Identificadores
+      var isCommander = card.content.stats.command;
+
+      // Não executa função caso carta não tenha um preço em moedas e não seja um comandante
+      if( !card.coins.base && !isCommander ) return;
+
+      // Define texto suspenso da carta
+      card.hoverText = ( function () {
+        // Caso carta não seja um comandante, retorna seu valor em moedas
+        if( !isCommander ) return m.languages.snippets.coins + `: ${ card.coins.base }`;
+
+        // Identificadores para definição do texto suspenso para comandantes
+        var text = '',
+            mainDeck = card.getRelationships().owner.gameDeck,
+            { sideDeck } = mainDeck,
+            deckTexts = m.languages.components.deckFrame();
+
+        // Caso não haja um baralho coadjuvante com cartas, encerra função
+        if( !sideDeck?.cards.length ) return text;
+
+        // Inicia texto sobre moedas disponíveis
+        text += `${ deckTexts.availableCoins }:\n`;
+
+        // Adiciona moedas disponíveis de cada baralho
+        for( let deck of [ mainDeck, sideDeck ] ) text += `  ${ m.languages.keywords.getDeck( deck.type ) }: ${ deck.coins.max - deck.coins.spent }\n`;
+
+        // Retorna texto sobre moedas
+        return text.trimEnd();
+      } )();
+
+      // Atualiza nome do texto suspenso sobre carta
+      card.hoverTextName = card.hoverText ? 'card-current-coins-hover-text' : '';
+    }
+
+    /// Para atualização do texto suspenso da etapa da alocação
+    function updateAllocationStepHoverText() {
+      // Apenas executa função caso carta seja um ente
+      if( !( card instanceof m.Being ) ) return;
+
+      // Apenas executa função caso tenham sido computadas ações com custo de fluxo gastas
+      if( !card.actions.spentFlowCost ) return;
+
+      // Define texto sobre o custo de fluxo de ações gastas por carta
+      card.hoverText = m.languages.snippets.spentFlowCost + `: ${ card.actions.spentFlowCost }`;
+
+      // Atualiza nome do texto suspenso sobre carta
+      card.hoverTextName = 'card-spent-flow-cost-hover-text';
+    }
+
+    /// Para atualização do texto suspenso do período do combate
+    function updateCombatPeriodHoverText() {
+      // Apenas executa função caso carta seja um ente
+      if( !( card instanceof m.Being ) ) return;
+
+      // Não executa função caso ente esteja atualmente despreparado e esteja no rol
+      if( card.readiness.status == 'unprepared' && card.slot instanceof m.PoolSlot ) return;
+
+      // Define texto sobre o estado de preparo do ente
+      card.hoverText = m.languages.keywords.getReadiness( card.readiness.status );
+
+      // Caso ente esteja ocupado, ajusta seu texto suspenso em função da eventual ação que esteja acionando
+      if( card.readiness.status == 'occupied' )
+        card.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == card ) ) || card.hoverText;
+
+      // Para caso ente esteja com a condição 'possuído'
+      if( card.conditions.some( condition => condition instanceof m.ConditionPossessed ) ) {
+        // Identificadores
+        let { owner: cardOwner, controller: cardController } = card.getRelationships();
+
+        // Caso dono e controlador de ente sejam distintos, adiciona informação sobre seu controlador
+        if( cardOwner != cardController ) card.hoverText += '\n' + m.languages.snippets.getController( card );
+      }
+
+      // Atualiza nome do texto suspenso sobre carta
+      card.hoverTextName = 'being-readiness-hover-text';
+    }
+  }
+
+  // Remove eventual texto suspenso sobre carta passada
+  Card.removeHoverText = function ( card ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( card instanceof this );
+
+    // Para remoção efetiva do texto suspenso
+    removeHoverText: {
+      // Não executa bloco caso cursor não esteja sobre carta alvo
+      if( !card.oCheckCursorOver() ) break removeHoverText;
+
+      // Cancela eventual exibição programada do texto suspenso
+      m.app.hoverTextTimeout &&= clearTimeout( m.app.hoverTextTimeout ) ?? null;
+
+      // Encerra bloco caso carta não tenha um nome para seu texto suspenso
+      if( !card.hoverTextName ) break removeHoverText;
+
+      // Captura texto suspenso da carta
+      let hoverText = m.GameScreen.current.children.find( child => child.name == card.hoverTextName );
+
+      // Remove texto suspenso da carta, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+    }
+
+    // Limpa dados do texto suspenso da carta
+    card.hoverText = card.hoverTextName = '';
   }
 }
 

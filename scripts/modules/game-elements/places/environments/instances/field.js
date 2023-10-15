@@ -209,7 +209,7 @@ defineProperties: {
       for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeStart.leave.emit( eventTarget, { slot: slot, card: card } );
 
       // Remove eventual texto suspenso da carta
-      m.Being.removeHoverText( card );
+      m.Card.removeHoverText( card );
 
       // Retira carta da casa
       slot.removeChild( card );

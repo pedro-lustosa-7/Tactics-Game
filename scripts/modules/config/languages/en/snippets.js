@@ -329,6 +329,9 @@ import * as m from '../../../../modules.js';
     // Dinâmico
     snippets.dynamic = 'Dynamic';
 
+    // Moedas
+    snippets.coins = 'Coins';
+
     // Custo de fluxo gasto
     snippets.spentFlowCost = 'Spent flow cost';
 

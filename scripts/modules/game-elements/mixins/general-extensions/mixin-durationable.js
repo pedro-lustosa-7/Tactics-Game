@@ -76,8 +76,8 @@ export const mixinDurationable = function () {
         // Executa ação 'sustentar'
         ( actionSustain.currentExecution = actionSustain.execute() ).next();
 
-        // Atualiza texto suspenso sobre preparo do dono, quando aplicável
-        m.Being.updateReadinessText( { currentTarget: this.owner } );
+        // Atualiza texto suspenso de dono, quando aplicável
+        m.Card.updateHoverText( { currentTarget: this.owner } );
       } ).bind( this ) );
     }
 

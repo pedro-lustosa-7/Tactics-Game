@@ -330,8 +330,8 @@ defineProperties: {
         // Zera custo de fluxo gasto do acionante com ação alvo
         committer.actions.spentFlowCost = 0;
 
-        // Atualiza texto suspenso sobre preparo do acionante, quando aplicável
-        m.Being.updateReadinessText( { currentTarget: committer } );
+        // Atualiza texto suspenso sobre acionante, quando aplicável
+        m.Card.updateHoverText( { currentTarget: committer } );
 
         // Programa próxima progressão da ação
         this.programProgress();
@@ -366,11 +366,8 @@ defineProperties: {
       // Sinaliza fim do término da ação
       m.events.actionChangeEnd[ eventType ].emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
-      // Caso período atual seja o do combate, atualiza disponibilidade do acionante
-      if( isCombatPeriod ) actionCommitter.readiness.update()
-
-      // Do contrário, caso se esteja na etapa da alocação, atualiza texto sobre custo de fluxo de ações gastas do acionante
-      else if( matchFlow.step instanceof m.AllocationStep ) m.Being.updateSpentFlowCostText( { currentTarget: actionCommitter } );
+      // Caso período atual seja o do combate, atualiza disponibilidade do acionante; do contrário, atualiza seu eventual texto suspenso
+      isCombatPeriod ? actionCommitter.readiness.update() : m.Card.updateHoverText( { currentTarget: actionCommitter } );
 
       // Retorna ação
       return this;
