@@ -479,7 +479,7 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
-	"related_multi_packs": [ "sprite-sheet-4.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:181dd155adb6534c25d1d113d7f6db14:8dab96c84b2fab3e424aa467cc55af45:45e244bc9db246496b1bba8db95340a2$"
+	"related_multi_packs": [ "sprite-sheet-4.json", "sprite-sheet-5.json" ],
+	"smartupdate": "$TexturePacker:SmartUpdate:6594d59b9a98735f0f3792d3a0b91f62:5d2543d896b467eb1e274150181ef96a:cb24789e41c6baa9b6bf5718f49f9e1d$"
 }
 }

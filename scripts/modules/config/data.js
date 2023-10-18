@@ -26,6 +26,7 @@ defineProperties: {
         'human-rookie-bowman', 'human-regular-bowman', 'human-veteran-bowman', 'human-elite-bowman',
         'human-rookie-crossbowman', 'human-regular-crossbowman', 'human-veteran-crossbowman', 'human-elite-crossbowman',
         'human-novice-theurge', 'human-disciple-theurge', 'human-adept-theurge', 'human-master-theurge',
+        'human-novice-warlock', 'human-disciple-warlock', 'human-adept-warlock', 'human-master-warlock',
         'human-novice-wizard', 'human-disciple-wizard', 'human-adept-wizard', 'human-master-wizard',
         'human-novice-sorcerer', 'human-disciple-sorcerer', 'human-adept-sorcerer', 'human-master-sorcerer'
       ]

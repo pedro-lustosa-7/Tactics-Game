@@ -213,9 +213,11 @@
             <key type="filename">../images/source/cards/goblins/goblin-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/humans/human-adept-sorcerer.png</key>
             <key type="filename">../images/source/cards/humans/human-adept-theurge.png</key>
+            <key type="filename">../images/source/cards/humans/human-adept-warlock.png</key>
             <key type="filename">../images/source/cards/humans/human-adept-wizard.png</key>
             <key type="filename">../images/source/cards/humans/human-disciple-sorcerer.png</key>
             <key type="filename">../images/source/cards/humans/human-disciple-theurge.png</key>
+            <key type="filename">../images/source/cards/humans/human-disciple-warlock.png</key>
             <key type="filename">../images/source/cards/humans/human-disciple-wizard.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-elite-bowman.png</key>
@@ -226,9 +228,11 @@
             <key type="filename">../images/source/cards/humans/human-elite-swordsman.png</key>
             <key type="filename">../images/source/cards/humans/human-master-sorcerer.png</key>
             <key type="filename">../images/source/cards/humans/human-master-theurge.png</key>
+            <key type="filename">../images/source/cards/humans/human-master-warlock.png</key>
             <key type="filename">../images/source/cards/humans/human-master-wizard.png</key>
             <key type="filename">../images/source/cards/humans/human-novice-sorcerer.png</key>
             <key type="filename">../images/source/cards/humans/human-novice-theurge.png</key>
+            <key type="filename">../images/source/cards/humans/human-novice-warlock.png</key>
             <key type="filename">../images/source/cards/humans/human-novice-wizard.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-axeman.png</key>
             <key type="filename">../images/source/cards/humans/human-regular-bowman.png</key>
@@ -400,46 +404,56 @@
                     <filename>../images/source/cards/dwarves/dwarf-veteran-maceman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-spearman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-swordsman.png</filename>
+                </array>
+            </struct>
+            <key>5</key>
+            <struct type="SpriteSheet">
+                <key>files</key>
+                <array>
+                    <filename>../images/source/cards/humans/human-adept-sorcerer.png</filename>
+                    <filename>../images/source/cards/humans/human-adept-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-adept-wizard.png</filename>
+                    <filename>../images/source/cards/humans/human-disciple-sorcerer.png</filename>
+                    <filename>../images/source/cards/humans/human-disciple-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-disciple-wizard.png</filename>
                     <filename>../images/source/cards/humans/human-elite-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-elite-crossbowman.png</filename>
                     <filename>../images/source/cards/humans/human-elite-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-elite-slingman.png</filename>
                     <filename>../images/source/cards/humans/human-elite-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-elite-swordsman.png</filename>
+                    <filename>../images/source/cards/humans/human-master-sorcerer.png</filename>
+                    <filename>../images/source/cards/humans/human-master-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-master-wizard.png</filename>
+                    <filename>../images/source/cards/humans/human-novice-sorcerer.png</filename>
+                    <filename>../images/source/cards/humans/human-novice-theurge.png</filename>
+                    <filename>../images/source/cards/humans/human-novice-wizard.png</filename>
                     <filename>../images/source/cards/humans/human-regular-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-regular-crossbowman.png</filename>
                     <filename>../images/source/cards/humans/human-regular-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-regular-slingman.png</filename>
                     <filename>../images/source/cards/humans/human-regular-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-regular-swordsman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-rookie-crossbowman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-slingman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-rookie-swordsman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-axeman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-bowman.png</filename>
+                    <filename>../images/source/cards/humans/human-veteran-crossbowman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-maceman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-slingman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-spearman.png</filename>
                     <filename>../images/source/cards/humans/human-veteran-swordsman.png</filename>
-                    <filename>../images/source/cards/humans/human-elite-bowman.png</filename>
-                    <filename>../images/source/cards/humans/human-regular-bowman.png</filename>
-                    <filename>../images/source/cards/humans/human-rookie-bowman.png</filename>
-                    <filename>../images/source/cards/humans/human-veteran-bowman.png</filename>
-                    <filename>../images/source/cards/humans/human-elite-crossbowman.png</filename>
-                    <filename>../images/source/cards/humans/human-regular-crossbowman.png</filename>
-                    <filename>../images/source/cards/humans/human-rookie-crossbowman.png</filename>
-                    <filename>../images/source/cards/humans/human-veteran-crossbowman.png</filename>
-                    <filename>../images/source/cards/humans/human-adept-theurge.png</filename>
-                    <filename>../images/source/cards/humans/human-disciple-theurge.png</filename>
-                    <filename>../images/source/cards/humans/human-master-theurge.png</filename>
-                    <filename>../images/source/cards/humans/human-novice-theurge.png</filename>
-                    <filename>../images/source/cards/humans/human-adept-wizard.png</filename>
-                    <filename>../images/source/cards/humans/human-disciple-wizard.png</filename>
-                    <filename>../images/source/cards/humans/human-master-wizard.png</filename>
-                    <filename>../images/source/cards/humans/human-novice-wizard.png</filename>
-                    <filename>../images/source/cards/humans/human-adept-sorcerer.png</filename>
-                    <filename>../images/source/cards/humans/human-disciple-sorcerer.png</filename>
-                    <filename>../images/source/cards/humans/human-master-sorcerer.png</filename>
-                    <filename>../images/source/cards/humans/human-novice-sorcerer.png</filename>
+                    <filename>../images/source/cards/humans/human-adept-warlock.png</filename>
+                    <filename>../images/source/cards/humans/human-disciple-warlock.png</filename>
+                    <filename>../images/source/cards/humans/human-master-warlock.png</filename>
+                    <filename>../images/source/cards/humans/human-novice-warlock.png</filename>
                 </array>
             </struct>
         </map>
