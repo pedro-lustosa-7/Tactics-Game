@@ -4,7 +4,7 @@
         <key>fileFormatVersion</key>
         <int>6</int>
         <key>texturePackerVersion</key>
-        <string>7.0.1</string>
+        <string>7.0.2</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -192,7 +192,7 @@
             <key type="filename">../images/source/backgrounds/dummy-background.jpg</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
+                <point_f>0,0</point_f>
                 <key>spriteScale</key>
                 <double>1</double>
                 <key>scale9Enabled</key>
@@ -243,13 +243,13 @@
             <struct type="SpriteSheet">
                 <key>files</key>
                 <array>
-                    <filename>../images/source/backgrounds/dummy-background.jpg</filename>
                     <filename>../images/source/backgrounds/the-field.jpg</filename>
                     <filename>../images/source/backgrounds/the-pool.jpg</filename>
                     <filename>../images/source/backgrounds/card-slots-body.jpg</filename>
                     <filename>../images/source/backgrounds/engagement-zone.png</filename>
                     <filename>../images/source/cards/card-back.png</filename>
                     <filename>../images/source/cards/card-front.jpg</filename>
+                    <filename>../images/source/backgrounds/dummy-background.jpg</filename>
                 </array>
             </struct>
         </map>

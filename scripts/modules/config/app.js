@@ -11,6 +11,9 @@ defineProperties: {
   // Canvas do jogo
   app.view = document.getElementById( 'game-canvas' );
 
+  // Versão atual do jogo
+  app.version = '0.1';
+
   // Medidas preferenciais do canvas do jogo
   app.defaultViewSize = {
     width: 1920, height: 960

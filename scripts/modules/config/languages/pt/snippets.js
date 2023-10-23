@@ -308,6 +308,9 @@ import * as m from '../../../../modules.js';
       return text;
     }
 
+    // Versão
+    snippets.version = 'Versão';
+
     // Ordem
     snippets.order = 'Ordem';
 

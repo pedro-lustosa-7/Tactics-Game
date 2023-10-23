@@ -40,8 +40,19 @@ export const CardsList = function ( config = {} ) {
     // Identificação do tipo de lista
     switch( type ) {
       case 'command': {
-        // Adiciona à lista cartas de comandantes
-        for( let cardConstructor of m.data.cards.commanders ) this.cards.push( new cardConstructor() );
+        // Identificadores
+        let supportedCommanders = [ m.CommanderGaspar, m.CommanderIxohch ];
+
+        // Itera por construtores de comandantes
+        for( let cardConstructor of m.data.cards.commanders ) {
+          // Caso ambiente não seja o de desenvolvimento, filtra cartas que ainda não foram implementadas
+          if( !m.app.isInDevelopment && !supportedCommanders.includes( cardConstructor ) ) continue;
+
+          // Adiciona carta à lista
+          this.cards.push( new cardConstructor() );
+        }
+
+        // Encerra operação
         break;
       }
       case 'creature': {
@@ -56,6 +67,9 @@ export const CardsList = function ( config = {} ) {
           // Identificadores
           let sampleCard = new cardConstructor(),
               [ cardRace, cardRoleType ] = [ sampleCard.content.typeset.race, sampleCard.content.typeset.role?.type ];
+
+          // Caso ambiente não seja o de desenvolvimento, filtra cartas que ainda não foram implementadas
+          if( !m.app.isInDevelopment && sampleCard.coins.base >= 9999 ) continue;
 
           // Filtra fichas
           if( sampleCard.isToken ) continue;
@@ -78,6 +92,8 @@ export const CardsList = function ( config = {} ) {
             this.cards.push( currentCard );
           }
         }
+
+        // Encerra operação
         break;
       }
       case 'item': {
@@ -115,6 +131,9 @@ export const CardsList = function ( config = {} ) {
           // Identificadores
           let sampleCard = new cardConstructor(),
               { equipage: cardEquipage, size: cardSize, grade: cardGrade } = sampleCard.content.typeset;
+
+          // Caso ambiente não seja o de desenvolvimento, filtra cartas que ainda não foram implementadas
+          if( !m.app.isInDevelopment && sampleCard.coins.base >= 9999 ) continue;
 
           // Filtra categorias fora do escopo, se não advirem de armas mundanas
           if( ( cardEquipage != 'weapon' || [ 'artifact', 'relic' ].includes( cardGrade ) ) && !scopes.item.grade[ cardGrade ].max ) continue;
@@ -182,6 +201,8 @@ export const CardsList = function ( config = {} ) {
             }
           }
         }
+
+        // Encerra operação
         break;
       }
       case 'spell': {
@@ -195,7 +216,7 @@ export const CardsList = function ( config = {} ) {
                 human: 1, elf: 1, halfling: 1, gnome: 1, goblin: 3, ogre: 1
               },
               enoth: {
-                human: 2, orc: 1, elf: 1, gnome: 1, goblin: 2
+                human: 1, orc: 1, elf: 1, gnome: 1, goblin: 2
               },
               powth: {
                 human: 1, elf: 1, halfling: 1, goblin: 1
@@ -213,8 +234,12 @@ export const CardsList = function ( config = {} ) {
         /// Por raça e experiência
         forPath: for( let path in pathsByRaceAndLevel ) {
           forRace: for( let race in pathsByRaceAndLevel[ path ] ) {
+            // Para caso raça alvo seja suportada pelo escopo enquanto com um nível de experiência em que canalizadores da raça tenham acesso à senda alvo
             if( scopeRaces.includes( race ) && scopeExperienceLevels.some( level => level >= pathsByRaceAndLevel[ path ][ race ] ) ) {
+              // Adiciona senda alvo ao arranjo de sendas suportadas pelo escopo
               scopePaths.push( path );
+
+              // Avança para próxima senda
               continue forPath;
             }
           }
@@ -228,6 +253,9 @@ export const CardsList = function ( config = {} ) {
         for( let cardConstructor of m.data.cards.spells ) {
           // Identificadores
           let sampleCard = new cardConstructor();
+
+          // Caso ambiente não seja o de desenvolvimento, filtra cartas que ainda não foram implementadas
+          if( !m.app.isInDevelopment && sampleCard.coins.base >= 9999 ) continue;
 
           // Filtra magias cuja senda esteja fora do escopo
           if( !scopePaths.includes( sampleCard.content.typeset.path ) ) continue;

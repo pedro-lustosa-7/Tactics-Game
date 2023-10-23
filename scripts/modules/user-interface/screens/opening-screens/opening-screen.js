@@ -46,6 +46,9 @@ defineProperties: {
     /// Menu
     openingScreen.menu = {};
 
+    /// Indicador da versão atual do jogo
+    openingScreen.version = new PIXI.Container();
+
     // Atribuição de propriedades de 'menu'
     let menu = openingScreen.menu;
 
@@ -221,14 +224,32 @@ Object.defineProperties( OpeningScreen, {
   // Configura entrada da tela
   setupScreenEntering: {
     value: function () {
-      // Identificadores
-      var { menu } = this;
+      // Configurações do menu
+      configMenu: {
+        // Identificadores
+        let { menu } = this;
 
-      // Monta seções do menu
-      OpeningScreen.setMenuSections.call( this, menu );
+        // Monta seções do menu
+        OpeningScreen.setMenuSections.call( this, menu );
 
-      // Torna contedor do menu principal visível
-      menu.container.visible = true;
+        // Torna contedor do menu principal visível
+        menu.container.visible = true;
+      }
+
+      // Configurações do contedor da versão atual do jogo
+      configVersion: {
+        // Identificadores
+        let { version: versionContainer } = this,
+            versionText = versionContainer.addChild( new PIXI.BitmapText(
+              `${ m.languages.snippets.version } ${ m.app.version }`, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -14 }
+            ) );
+
+        // Posiciona contedor da versão
+        versionContainer.position.set( this.width - versionContainer.width - 20, this.height - versionContainer.height - 20 );
+
+        // Inseri contedor da versão na tela
+        this.addChild( versionContainer );
+      }
     }
   },
   // Monta seção do menu
