@@ -172,10 +172,10 @@ defineProperties: {
       }
 
       // Identificadores
-      var { spellModifiers } = action;
+      var { adjunctSpells } = action;
 
       // Invalida dono caso ele seja um ente astral e magia seria modificada por 'estender'
-      if( owner instanceof m.AstralBeing && spellModifiers?.some( spellModifier => spellModifier instanceof m.SpellExtend ) )
+      if( owner instanceof m.AstralBeing && adjunctSpells?.some( adjunctSpell => adjunctSpell instanceof m.SpellExtend ) )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spirit-spell-cannot-have-extend' ) );
 
       // Indica que dono é válido

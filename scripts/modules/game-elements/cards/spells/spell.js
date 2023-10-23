@@ -240,8 +240,8 @@ defineProperties: {
         // Se aplicável, gasta o mana para a canalização da magia
         if( !this.isToSkipManaSpending ) ownerMana.reduce( this.applyPolarityBurden( action.manaToAssign ), spellPath );
 
-        // Quando existente, gasta mana oriundo de modificadores da magia
-        ownerMana.reduce( action.modifierManaToAssign, 'metoth' );
+        // Quando existente, gasta mana oriundo de magias adjuntas
+        ownerMana.reduce( action.adjunctManaToAssign, 'metoth' );
 
         // Define custo de uso inicial da magia
         spellStats.current.manaCost.usage = action.manaToAssign;
@@ -614,12 +614,12 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
       m.oAssert( spell instanceof this );
-      m.oAssert( !action.target || spell == action.target || action.target.isSpellModifier );
+      m.oAssert( !action.target || spell == action.target || action.target.isAdjunct );
       m.oAssert( channeler?.content.stats.combativeness.channeling );
     }
 
     // Identificadores pós-validação
-    var { spellModifiers = [] } = action,
+    var { adjunctSpells = [] } = action,
         spellPath = spell.content.typeset.path,
         spellManaCost = spell.content.stats.current.manaCost,
         isAstralBeing = channeler instanceof m.AstralBeing,
@@ -629,31 +629,31 @@ defineProperties: {
         metothMana = isAstralBeing ? Math.min( totalMana, channelerMana.base.metoth ) : channelerMana.current.metoth,
         manaToAssign = action.manaToAssign || spellManaCost.toChannel.min,
         adjustedManaToAssign = spell.applyPolarityBurden( manaToAssign, channeler ),
-        modifierManaToAssign = action.modifierManaToAssign || action.getModifierMana?.( manaToAssign ) || 0;
+        adjunctManaToAssign = action.adjunctManaToAssign || action.getAdjunctSpellsMana?.( manaToAssign ) || 0;
 
     // Invalida custo de mana caso ele esteja acima do mana disponível a seu canalizador
     if( pathMana < adjustedManaToAssign )
       return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-mana-cost-must-be-paid', {
         isEnergy: isAstralBeing,
-        isWithModifier: !spell.isSpellModifier && spellModifiers.length,
+        isWithAdjunct: !spell.isAdjunct && adjunctSpells.length,
         polarityBurden: manaToAssign != adjustedManaToAssign
       } ) );
 
-    // Invalida custo de mana caso custo de mana dos modificadores esteja acima do mana disponível de Metoth de seu canalizador
-    if( metothMana < modifierManaToAssign )
-      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-modifier-mana-cost-must-be-paid', {
+    // Invalida custo de mana caso custo de mana das magias adjuntas esteja acima do mana disponível de Metoth de seu canalizador
+    if( metothMana < adjunctManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'adjunct-spells-mana-cost-must-be-paid', {
         isEnergy: isAstralBeing
       } ) );
 
-    // Invalida custo de mana caso magia seja de Metoth e seu custo de mana somado ao dos modificadores esteja acima do mana disponível de Metoth de seu canalizador
-    if( spellPath == 'metoth' && metothMana < adjustedManaToAssign + modifierManaToAssign )
-      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-modifier-spells-mana-cost-must-less-than-metoth-mana', {
+    // Invalida custo de mana caso magia seja de Metoth e seu custo de mana somado ao das magias adjuntas esteja acima do mana disponível de Metoth de seu canalizador
+    if( spellPath == 'metoth' && metothMana < adjustedManaToAssign + adjunctManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-adjunct-spells-mana-cost-must-be-less-than-metoth-mana', {
         isEnergy: isAstralBeing
       } ) );
 
-    // Invalida custo de mana caso ele somado ao dos modificadores esteja acima do mana total de seu canalizador
-    if( totalMana < adjustedManaToAssign + modifierManaToAssign )
-      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-modifier-spells-mana-cost-must-less-than-total-mana', {
+    // Invalida custo de mana caso ele somado ao das magias adjuntas esteja acima do mana total de seu canalizador
+    if( totalMana < adjustedManaToAssign + adjunctManaToAssign )
+      return m.noticeBar.show( m.languages.notices.getInvalidationText( 'main-spell-and-adjunct-spells-mana-cost-must-be-less-than-total-mana', {
         isEnergy: isAstralBeing
       } ) );
 

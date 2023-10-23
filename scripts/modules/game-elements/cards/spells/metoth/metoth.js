@@ -7,10 +7,10 @@ import * as m from '../../../../../modules.js';
 export const Metoth = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !this.modifierMultiplier || this.isSpellModifier );
-    m.oAssert( !this.isSpellModifier || this.content.typeset.attachability == m.Spell );
-    m.oAssert( !this.isSpellModifier || this.content.typeset.duration == 'immediate' );
-    m.oAssert( !this.isSpellModifier || !this.content.stats.current.flowCost.toChannel );
+    m.oAssert( !this.adjunctMultiplier || this.isAdjunct );
+    m.oAssert( !this.isAdjunct || this.content.typeset.attachability == m.Spell );
+    m.oAssert( !this.isAdjunct || this.content.typeset.duration == 'immediate' );
+    m.oAssert( !this.isAdjunct || !this.content.stats.current.flowCost.toChannel );
   }
 
   // Superconstrutor
@@ -29,11 +29,11 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Indica se magia é um modificador de outras magias
-    spell.isSpellModifier = false;
+    /// Indica se magia é uma magia adjunta
+    spell.isAdjunct = false;
 
-    /// Para magias modificadoras, valor a ser multiplicado pelo custo de mana da magia modificada, a fim de se determinar custo de mana da magia modificadora
-    spell.modifierMultiplier = 0;
+    /// Para magias adjuntas, valor a ser multiplicado pelo custo de mana da magia modificada, a fim de se determinar custo de mana da magia adjunta
+    spell.adjunctMultiplier = 0;
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = spell.content.typeset;

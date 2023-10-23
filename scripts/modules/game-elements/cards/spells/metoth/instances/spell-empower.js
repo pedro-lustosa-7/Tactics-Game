@@ -27,11 +27,11 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-empower';
 
-    /// Indica que magia é um modificador de outras magias
-    spell.isSpellModifier = true;
+    /// Indica que magia é uma magia adjunta
+    spell.isAdjunct = true;
 
-    /// Valor a ser multiplicado pelo custo de mana da magia modificada, a fim de se determinar custo de mana da magia modificadora
-    spell.modifierMultiplier = .5;
+    /// Valor a ser multiplicado pelo custo de mana da magia modificada, a fim de se determinar custo de mana da magia adjunta
+    spell.adjunctMultiplier = .5;
 
     // Atribuição de propriedades de 'content'
     let content = spell.content;
@@ -80,12 +80,12 @@ defineProperties: {
       }
 
       // Identificadores
-      var { spellModifiers } = action,
+      var { adjunctSpells } = action,
           ownerGarments = Object.values( owner.garments ?? {} );
 
-      // Invalida dono caso uma magia de mesmo nome já esteja no arranjo de magias modificadoras da ação
-      if( spellModifiers.some( spellModifier => spellModifier.name == spell.name && spellModifier != spell ) )
-        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'spell-modifier-must-be-distinct' ) );
+      // Invalida dono caso uma magia de mesmo nome já esteja no arranjo de magias adjuntas da ação
+      if( adjunctSpells.some( adjunctSpell => adjunctSpell.name == spell.name && adjunctSpell != spell ) )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'adjunct-spell-must-be-distinct' ) );
 
       // Invalida dono caso ele esteja vinculado ao traje 'Manto dos Arcanistas' e seu efeito esteja ativo
       if( ownerGarments.some( garment => garment.source instanceof m.GarmentRobeOfTheMagi && garment.source.content.effects.isEnabled ) )
@@ -101,37 +101,37 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof typeset.attachability );
         m.oAssert( action instanceof m.ActionChannel );
-        m.oAssert( action.spellModifiers.includes( spell ) );
+        m.oAssert( action.adjunctSpells.includes( spell ) );
       }
 
       // Identificadores
       var targetStats = target.content.stats.current,
-          spellModifierIndex = action.spellModifiers.indexOf( spell ),
+          adjunctSpellIndex = action.adjunctSpells.indexOf( spell ),
           validationResult;
 
-      // Caso alvo seja outra magia modificadora, valida-o em função da validade de sua canalização por acionante
-      if( target.isSpellModifier ) return action.validateSpell( target );
+      // Caso alvo seja outra magia adjunta, valida-o em função da validade de sua canalização por acionante
+      if( target.isAdjunct ) return action.validateSpell( target );
 
       // Invalida alvo caso ele não tenha custo de mana para canalização
       if( !targetStats.manaCost.toChannel.min )
         return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-have-channeling-mana-cost' ) );
 
-      // Para caso magia modificadora não seja a primeira escolhida na cadeia de magias
-      if( spellModifierIndex ) {
-        // Captura resultado da magia modificadora anterior a esta
-        validationResult = action.spellModifiers[ spellModifierIndex - 1 ].content.effects.validateTarget( target, action );
+      // Para caso magia adjunta não seja a primeira escolhida na cadeia de magias
+      if( adjunctSpellIndex ) {
+        // Captura resultado da magia adjunta anterior a esta
+        validationResult = action.adjunctSpells[ adjunctSpellIndex - 1 ].content.effects.validateTarget( target, action );
       }
 
       // Do contrário
       else {
         // Aplica à magia alvo todos os ajustes devidos de modificadores
-        action.spellModifiers.forEach( spellModifier => spellModifier.content.effects.applyModifier?.( target ) );
+        action.adjunctSpells.forEach( adjunctSpell => adjunctSpell.content.effects.applyModifier?.( target ) );
 
         // Verifica se alvo é canalizável por acionante, e captura resultado da validação
         validationResult = action.validateSpell( target );
 
         // Desfaz da magia alvo todos os ajustes devidos de modificadores
-        action.spellModifiers.forEach( spellModifier => spellModifier.content.effects.dropModifier?.( target ) );
+        action.adjunctSpells.forEach( adjunctSpell => adjunctSpell.content.effects.dropModifier?.( target ) );
       }
 
       // Retorna resultado da validação de canalização de alvo
@@ -143,7 +143,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof m.Spell );
-        m.oAssert( !target.isSpellModifier );
+        m.oAssert( !target.isAdjunct );
       }
 
       // Aplica alteração à magia alvo
@@ -158,7 +158,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( target instanceof m.Spell );
-        m.oAssert( !target.isSpellModifier );
+        m.oAssert( !target.isAdjunct );
       }
 
       // Desfaz alteração assumidamente aplicada à magia alvo

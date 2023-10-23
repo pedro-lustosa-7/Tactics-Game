@@ -111,7 +111,7 @@ defineProperties: {
     }
 
     // Identificadores pós-validação
-    var manaSpent = ( spell.isToSkipManaSpending ? 0 : action.manaToAssign ) + ( action.modifierManaToAssign ?? 0 ),
+    var manaSpent = ( spell.isToSkipManaSpending ? 0 : action.manaToAssign ) + ( action.adjunctManaToAssign ?? 0 ),
         playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
 
     // Invalida redução de mana caso menos de 2 pontos de mana tenham sido gastos
@@ -143,7 +143,7 @@ defineProperties: {
 
     // Identificadores pós-validação
     var spellController = spell.getRelationships().controller,
-        manaSpent = ( spell.isToSkipManaSpending ? 0 : action.manaToAssign ) + ( action.modifierManaToAssign ?? 0 ),
+        manaSpent = ( spell.isToSkipManaSpending ? 0 : action.manaToAssign ) + ( action.adjunctManaToAssign ?? 0 ),
         gainedFatePoints = Math.floor( manaSpent * .5 ),
         playerSpells = [ 'odd', 'even' ].flatMap( parity => m.GameMatch.current.decks[ parity ].cards.spells );
 

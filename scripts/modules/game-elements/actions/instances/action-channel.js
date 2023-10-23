@@ -41,16 +41,16 @@ defineProperties: {
     action.targetStages = [ m.AllocationStep, m.CombatPeriod ];
 
     /// Componentes a serem animados pela ação
-    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target', 'target.extraTargets', 'spellModifiers' ];
+    action.animationTargets = [ 'committer', 'manaToAssign', 'target', 'target.target', 'target.extraTargets', 'adjunctSpells' ];
 
-    /// Magias modificadoras da magia final canalizada pela ação
-    action.spellModifiers = [];
+    /// Arranjo de magias adjuntas
+    action.adjunctSpells = [];
 
     /// Mana a ser atribuído para a canalização da magia
     action.manaToAssign = 0;
 
-    /// Mana a ser atribuído para a canalização dos modificadores da magia
-    action.modifierManaToAssign = 0;
+    /// Mana a ser atribuído para a canalização das magias adjuntas
+    action.adjunctManaToAssign = 0;
 
     /// Converte ação em um objeto literal
     action.toObject = function () {
@@ -64,9 +64,9 @@ defineProperties: {
         target: this.target.getMatchId(),
         spellTarget: this.target.target?.getMatchId() ?? null,
         spellExtraTargets: this.target.extraTargets.map( target => target.getMatchId() ),
-        spellModifiers: this.spellModifiers.map( spellModifier => spellModifier.getMatchId() ),
+        adjunctSpells: this.adjunctSpells.map( adjunctSpell => adjunctSpell.getMatchId() ),
         manaToAssign: this.manaToAssign,
-        modifierManaToAssign: this.modifierManaToAssign
+        adjunctManaToAssign: this.adjunctManaToAssign
       };
 
       // Caso magia alvo da ação tenha dados próprios a serem passados, passa-os
@@ -79,13 +79,13 @@ defineProperties: {
     /// Prepara ação propagada para ser executada
     action.prepareExecution = function ( actionObject = {} ) {
       // Identificadores pré-validação
-      var { spellTarget: spellTargetId, spellExtraTargets, spellModifiers } = actionObject;
+      var { spellTarget: spellTargetId, spellExtraTargets, adjunctSpells } = actionObject;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( !spellTargetId || typeof spellTargetId == 'string' );
-        m.oAssert( [ spellExtraTargets, spellModifiers ].every( value => Array.isArray( value ) && value.every( id => id && typeof id == 'string' ) ) );
-        m.oAssert( [ 'manaToAssign', 'modifierManaToAssign' ].every( key => Number.isInteger( actionObject[ key ] ) && actionObject[ key ] >= 0 ) );
+        m.oAssert( [ spellExtraTargets, adjunctSpells ].every( value => Array.isArray( value ) && value.every( id => id && typeof id == 'string' ) ) );
+        m.oAssert( [ 'manaToAssign', 'adjunctManaToAssign' ].every( key => Number.isInteger( actionObject[ key ] ) && actionObject[ key ] >= 0 ) );
       }
 
       // Quando existente, atribui à ação o alvo de sua magia
@@ -95,21 +95,21 @@ defineProperties: {
       for( let extraTargetId of spellExtraTargets ) this.target.extraTargets.push( m.data.getFromMatchId( extraTargetId ) );
 
       // Atribui à ação mana a ser gasto via ela
-      for( let key of [ 'manaToAssign', 'modifierManaToAssign' ] ) this[ key ] = actionObject[ key ];
+      for( let key of [ 'manaToAssign', 'adjunctManaToAssign' ] ) this[ key ] = actionObject[ key ];
 
-      // Para caso haja modificadores da magia
-      for( let spellModifierId of spellModifiers ) {
+      // Para caso haja magias adjuntas
+      for( let adjunctSpellId of adjunctSpells ) {
         // Identificadores
-        let spellModifier = m.Card.getFromMatchId( spellModifierId );
+        let adjunctSpell = m.Card.getFromMatchId( adjunctSpellId );
 
-        // Adiciona magia modificadora ao arranjo de magias modificadoras da ação
-        this.spellModifiers.push( spellModifier );
+        // Adiciona magia adjunta ao arranjo de magias adjuntas da ação
+        this.adjunctSpells.push( adjunctSpell );
 
-        // Quando existentes, adiciona à ação configurações oriundas da magia modificadora
-        spellModifier.configChannelAction?.( this );
+        // Quando existentes, adiciona à ação configurações oriundas da magia adjunta
+        adjunctSpell.configChannelAction?.( this );
 
-        // Quando aplicável, aplica modificação da magia modificadora
-        spellModifier.content.effects.applyModifier?.( this.target );
+        // Quando aplicável, aplica modificação da magia adjunta
+        adjunctSpell.content.effects.applyModifier?.( this.target );
       }
 
       // Caso magia alvo da ação tenha dados próprios a serem registrados, registra-os
@@ -141,20 +141,20 @@ defineProperties: {
           break setSpellTarget;
         }
 
-        // Para enquanto alvo da ação for uma magia modificadora
-        while( targetSpell.isSpellModifier ) {
-          // Adiciona alvo da ação ao arranjo de magias modificadoras da ação
-          this.spellModifiers.push( targetSpell );
+        // Para enquanto alvo da ação for uma magia adjunta
+        while( targetSpell.isAdjunct ) {
+          // Adiciona alvo da ação ao arranjo de magias adjuntas da ação
+          this.adjunctSpells.push( targetSpell );
 
-          // Redefine magia alvo da ação, enquanto o alvo da magia modificadora
+          // Redefine magia alvo da ação, enquanto o alvo da magia adjunta
           targetSpell = this.target = yield this.selectTarget( 'choose-target-for-spell-chain' );
 
           // Quando existentes, adiciona à ação configurações oriundas da magia
           targetSpell.configChannelAction?.( this );
         }
 
-        // Aplica eventuais modificadores de magia ao alvo da ação
-        this.spellModifiers.forEach( spellModifier => spellModifier.content.effects.applyModifier?.( targetSpell ) );
+        // Aplica eventuais modificadores de magias adjuntas ao alvo da ação
+        this.adjunctSpells.forEach( adjunctSpell => adjunctSpell.content.effects.applyModifier?.( targetSpell ) );
 
         // Quando aplicável, aplica à magia efeitos do traje 'Manto dos Arcanistas'
         m.GarmentRobeOfTheMagi.checkEffectApplication( this, targetSpell );
@@ -248,15 +248,15 @@ defineProperties: {
             declineAction: () => action.cancel()
           } ).insert();
 
-        // Captura mana a ser gasto por modificadores da magia
-        this.modifierManaToAssign = this.getModifierMana();
+        // Captura mana a ser gasto por magias adjuntas
+        this.adjunctManaToAssign = this.getAdjunctSpellsMana();
 
-        // Caso haja mana a ser gasto por modificadores, gera modal indicando seu valor, e confirmando operação
-        if( this.modifierManaToAssign )
+        // Caso haja mana a ser gasto por magias adjuntas, gera modal indicando seu valor, e confirmando operação
+        if( this.adjunctManaToAssign )
           yield new m.ConfirmationModal( {
-            text: m.languages.notices.getModalText( 'confirm-mana-cost-with-spell-modifiers', {
-              manaPoints: this.modifierManaToAssign,
-              spellModifiers: this.spellModifiers,
+            text: m.languages.notices.getModalText( 'confirm-mana-cost-with-adjunct-spells', {
+              manaPoints: this.adjunctManaToAssign,
+              adjunctSpells: this.adjunctSpells,
               isEnergy: committer instanceof m.AstralBeing
             } ),
             acceptAction: () => action.currentExecution.next(),
@@ -265,7 +265,7 @@ defineProperties: {
       }
 
       // Ativa magias que ainda não estiverem ativas
-      [ targetSpell ].concat( this.spellModifiers ).forEach( spell => spell.activate( committer, { triggeringCard: committer } ) );
+      [ targetSpell ].concat( this.adjunctSpells ).forEach( spell => spell.activate( committer, { triggeringCard: committer } ) );
 
       // Aciona ação
       return this.commit();
@@ -371,7 +371,7 @@ defineProperties: {
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do tipo de magia
-        if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Spell )
+        if( target.content.typeset.duration != 'persistent' && !target.isAdjunct )
           return m.noticeBar.show( m.languages.notices.getInvalidationText( 'allocation-step-spell-targets' ) );
       }
 
@@ -401,7 +401,7 @@ defineProperties: {
     /// Revalida ação, para a ratificar ante eventuais mudanças durante seu progresso
     action.revalidate = function () {
       // Identificadores
-      var { committer, target: targetSpell, spellModifiers } = this,
+      var { committer, target: targetSpell, adjunctSpells } = this,
           spellTargets = [ targetSpell.target, ...targetSpell.extraTargets ].filter( target => target );
 
       // Validação
@@ -426,8 +426,8 @@ defineProperties: {
       // Atualiza resultado da validação com indicação de se magia ainda é válida
       validationResult &&= this.validateSpell();
 
-      // Atualiza resultado da validação com validação do dono ante as magias modificadoras desta magia
-      for( let spellModifier of spellModifiers ) validationResult &&= spellModifier.content.effects.validateOwner?.( committer, this ) ?? true;
+      // Atualiza resultado da validação com validação do dono ante as magias adjuntas desta magia
+      for( let adjunctSpell of adjunctSpells ) validationResult &&= adjunctSpell.content.effects.validateOwner?.( committer, this ) ?? true;
 
       // Atualiza resultado da validação com validação dos alvos da magia
       for( let target of spellTargets ) validationResult &&= m.Spell.validateTarget( this, target );
@@ -457,18 +457,18 @@ defineProperties: {
       var { eventType, actionTarget: spell } = eventData;
 
       // Zera estatísticas da ação sobre custo de fluxo e mana a ser atribuído
-      for( let key of [ 'flowCost', 'manaToAssign', 'modifierManaToAssign' ] ) this[ key ] = 0;
+      for( let key of [ 'flowCost', 'manaToAssign', 'adjunctManaToAssign' ] ) this[ key ] = 0;
 
-      // Itera por arranjo de magias modificadoras
-      while( this.spellModifiers.length ) {
+      // Itera por arranjo de magias adjuntas
+      while( this.adjunctSpells.length ) {
         // Identificadores
-        let spellModifier = this.spellModifiers[ 0 ];
+        let adjunctSpell = this.adjunctSpells[ 0 ];
 
-        // Quando aplicável, desfaz alteração do modificador
-        if( spell && !spell.isSpellModifier ) spellModifier.content.effects.dropModifier?.( spell );
+        // Quando aplicável, desfaz alteração da magia adjunta
+        if( spell && !spell.isAdjunct ) adjunctSpell.content.effects.dropModifier?.( spell );
 
-        // Remove modificador alvo
-        this.spellModifiers.shift();
+        // Remove magia adjunta alvo
+        this.adjunctSpells.shift();
       }
 
       // Encerra função caso alvo não tenha sido definido
@@ -517,7 +517,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( spell instanceof m.Spell );
-        m.oAssert( !this.target || spell == this.target || this.target.isSpellModifier );
+        m.oAssert( !this.target || spell == this.target || this.target.isAdjunct );
       }
 
       // Identificadores
@@ -551,11 +551,11 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( spell instanceof m.Spell );
-        m.oAssert( !this.target || spell == this.target || this.target.isSpellModifier );
+        m.oAssert( !this.target || spell == this.target || this.target.isAdjunct );
       }
 
       // Identificadores
-      var { committer: channeler, spellModifiers } = this,
+      var { committer: channeler, adjunctSpells } = this,
           spellPath = spell.content.typeset.path,
           isAstralBeing = channeler instanceof m.AstralBeing,
           channelerMana = channeler.content.stats.combativeness.channeling.mana,
@@ -568,12 +568,12 @@ defineProperties: {
       // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
       while( pathMana < spell.applyPolarityBurden( assignableMana, channeler ) ) assignableMana--;
 
-      // Define mana a ser gasto por modificadores da magia
-      let modifierMana = this.getModifierMana( assignableMana );
+      // Define mana a ser gasto por magias adjuntas
+      let adjunctMana = this.getAdjunctSpellsMana( assignableMana );
 
-      // Ajusta mana máximo para canalização e mana de modificadores da magia enquanto forem maiores que o mana total ou de Metoth do canalizador
-      while( metothMana < modifierMana || totalMana < assignableMana + modifierMana || spellPath == 'metoth' && metothMana < assignableMana + modifierMana )
-        modifierMana = this.getModifierMana( --assignableMana );
+      // Ajusta mana máximo para canalização e mana de magias adjuntas enquanto forem maiores que o mana total ou de Metoth do canalizador
+      while( metothMana < adjunctMana || totalMana < assignableMana + adjunctMana || spellPath == 'metoth' && metothMana < assignableMana + adjunctMana )
+        adjunctMana = this.getAdjunctSpellsMana( --assignableMana );
 
       // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
       if( spell.content.typeset.duration == 'persistent' )
@@ -583,16 +583,16 @@ defineProperties: {
       return assignableMana;
     }
 
-    /// Retorna mana a ser gasto por modificadores da magia, tomando como referência quantidade de mana passada ou atribuída para a magia principal
-    action.getModifierMana = function ( manaToAssign = this.manaToAssign ) {
+    /// Retorna mana a ser gasto por magias adjuntas, tomando como referência quantidade de mana passada ou atribuída para a magia principal
+    action.getAdjunctSpellsMana = function ( manaToAssign = this.manaToAssign ) {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( !this.manaToAssign || manaToAssign == this.manaToAssign );
 
       // Identificadores
-      var { spellModifiers } = this;
+      var { adjunctSpells } = this;
 
-      // Retorna mana a ser gasto por modificadores da magia
-      return Math.round( manaToAssign * spellModifiers.reduce( ( accumulator, current ) => accumulator += current.modifierMultiplier ?? 0, 0 ) );
+      // Retorna mana a ser gasto por magias adjuntas
+      return Math.round( manaToAssign * adjunctSpells.reduce( ( accumulator, current ) => accumulator += current.adjunctMultiplier ?? 0, 0 ) );
     }
 
     // Atribuição de propriedades de 'commitment'
