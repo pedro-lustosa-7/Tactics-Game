@@ -139,7 +139,7 @@ defineProperties: {
       DeckBuildingScreen.setLayout( 2 );
 
       // Foca moldura esquerda
-      m.GameFrame.setFocusedFrame( infoSections.leftFrame );
+      infoSections.leftFrame.focus();
 
       // Limpa conteúdo da moldura esquerda
       infoSections.leftFrame.content.clear();
@@ -657,11 +657,8 @@ defineProperties: {
     // Identifica novo modo de layout
     switch( layoutMode ) {
       case 1: {
-        // Identificadores
-        let focusedFrame = m.GameScreen.current.frames.find( frame => frame.isInFocus );
-
-        // Desfaz foco de molduras, se aplicável
-        if( focusedFrame ) m.GameFrame.setFocusedFrame( focusedFrame );
+        // Quando existente, desfaz foco de molduras
+        m.GameScreen.current.frames.find( frame => frame.isInFocus )?.blur();
 
         // Define próxima moldura a exibir conteúdo de cartas como a esquerda
         infoContainer.nextDisplayFrame = leftFrame;
@@ -1367,12 +1364,12 @@ Object.defineProperties( DeckBuildingScreen, {
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       event.preventDefault();
 
-      // Alteração da moldura em foco
+      // Alternação da moldura em foco
       switch( event.code ) {
         case 'Digit1':
-          return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.leftFrame );
+          return m.GameScreen.current.infoContainer.sections.leftFrame.toggleFocus();
         case 'Digit3':
-          return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.rightFrame );
+          return m.GameScreen.current.infoContainer.sections.rightFrame.toggleFocus();
       }
     }
   },

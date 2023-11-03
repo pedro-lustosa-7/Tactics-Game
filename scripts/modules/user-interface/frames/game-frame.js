@@ -83,58 +83,6 @@ defineProperties: {
     /// Conteúdo atualmente exibido pela moldura
     frame.content = {};
 
-    /// Exibe moldura
-    frame.show = function () {
-      // Não executa função caso moldura já esteja visível
-      if( this.visible ) return this;
-
-      // Identificadores
-      var hoverText = m.GameScreen.current.children.find( child => child.name?.endsWith( '-hover-text' ) ),
-          actionsMenu = m.GameScreen.current.children.find( child => child.name?.endsWith( 'actions-menu' ) && !child.isSubMenu );
-
-      // Caso um texto suspenso esteja sendo exibido e cursor esteja na área em que aparecerá moldura, remove o texto suspenso
-      if( hoverText && this.oCheckCursorOver() ) m.app.removeHoverText( hoverText );
-
-      // Caso um menu de ações esteja sendo exibido e esteja na área em que aparecerá moldura, oculta menu
-      if( actionsMenu && this.oCheckElementOver( actionsMenu ) ) actionsMenu.hide();
-
-      // Oculta elemento substituto da moldura, se aplicável
-      if( this.substitute ) this.substitute.visible = false;
-
-      // Exibe moldura
-      this.visible = true;
-
-      // Retorna moldura
-      return this;
-    }
-
-    /// Oculta moldura
-    frame.hide = function () {
-      // Não executa função caso moldura já esteja oculta
-      if( !this.visible ) return this;
-
-      // Identificadores
-      var hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( this.name + '-' ) && child.name.endsWith( '-hover-text' ) );
-
-      // Remove texto suspenso de moldura, caso exista
-      if( hoverText ) m.app.removeHoverText( hoverText );
-
-      // Oculta moldura
-      this.visible = false;
-
-      // Exibe elemento substituto da moldura, se aplicável
-      if( this.substitute ) this.substitute.visible = true;
-
-      // Retorna moldura
-      return this;
-    }
-
-    /// Alterna exibição da moldura
-    frame.toggle = function () {
-      // Alternação da exibição de moldura
-      return this.visible ? this.hide() : this.show();
-    }
-
     /// Renderiza moldura
     frame.draw = function ( targetWidth, targetHeight ) {
       // Identificadores
@@ -193,6 +141,112 @@ defineProperties: {
 
       // Retorna moldura
       return this;
+    }
+
+    /// Exibe moldura
+    frame.show = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( this ) );
+
+      // Não executa função caso moldura já esteja visível
+      if( this.visible ) return this;
+
+      // Identificadores
+      var hoverText = m.GameScreen.current.children.find( child => child.name?.endsWith( '-hover-text' ) ),
+          actionsMenu = m.GameScreen.current.children.find( child => child.name?.endsWith( 'actions-menu' ) && !child.isSubMenu );
+
+      // Caso um texto suspenso esteja sendo exibido e cursor esteja na área em que aparecerá moldura, remove o texto suspenso
+      if( hoverText && this.oCheckCursorOver() ) m.app.removeHoverText( hoverText );
+
+      // Caso um menu de ações esteja sendo exibido e esteja na área em que aparecerá moldura, oculta menu
+      if( actionsMenu && this.oCheckElementOver( actionsMenu ) ) actionsMenu.hide();
+
+      // Oculta elemento substituto da moldura, se aplicável
+      if( this.substitute ) this.substitute.visible = false;
+
+      // Exibe moldura
+      this.visible = true;
+
+      // Retorna moldura
+      return this;
+    }
+
+    /// Oculta moldura
+    frame.hide = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( this ) );
+
+      // Não executa função caso moldura já esteja oculta
+      if( !this.visible ) return this;
+
+      // Identificadores
+      var hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( this.name + '-' ) && child.name.endsWith( '-hover-text' ) );
+
+      // Remove texto suspenso de moldura, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
+      // Quando existente, remove foco da moldura
+      this.blur();
+
+      // Oculta moldura
+      this.visible = false;
+
+      // Exibe elemento substituto da moldura, se aplicável
+      if( this.substitute ) this.substitute.visible = true;
+
+      // Retorna moldura
+      return this;
+    }
+
+    /// Alterna exibição da moldura
+    frame.toggleDisplay = function () {
+      // Alternação da exibição de moldura
+      return this.visible ? this.hide() : this.show();
+    }
+
+    /// Foca moldura
+    frame.focus = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( this ) );
+
+      // Não executa função caso moldura já esteja em foco
+      if( this.isInFocus ) return this;
+
+      // Caso exista uma moldura em foco, desfoca-a
+      m.GameScreen.current.frames.find( screenFrame => screenFrame.isInFocus )?.blur();
+
+      // Indica que moldura está em foco
+      this.isInFocus = true;
+
+      // Atualiza renderização da moldura
+      this.draw();
+
+      // Retorna moldura
+      return this;
+    }
+
+    /// Desfoca moldura
+    frame.blur = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( this ) );
+
+      // Não executa função caso moldura já não esteja em foco
+      if( !this.isInFocus ) return this;
+
+      // Indica que moldura não está mais em foco
+      this.isInFocus = false;
+
+      // Atualiza renderização da moldura
+      this.draw();
+
+      // Retorna moldura
+      return this;
+    }
+
+    /// Alterna foco da moldura
+    frame.toggleFocus = function () {
+      // Alternação do foco da moldura
+      return this.isInFocus ? this.blur() : this.focus();
     }
 
     // Atribuição de propriedades de 'content'
@@ -3760,36 +3814,6 @@ defineProperties: {
     }
   }
 
-  // Define moldura em foco
-  GameFrame.setFocusedFrame = function( targetFrame ) {
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( targetFrame ) );
-
-    // Captura moldura atualmente em foco, se existente
-    var focusedFrame = m.GameScreen.current.frames.find( frame => frame.isInFocus );
-
-    // Para caso exista uma moldura em foco
-    if( focusedFrame ) {
-      // Desfaz foco da moldura
-      focusedFrame.isInFocus = false;
-
-      // Atualiza renderização da moldura
-      focusedFrame.draw();
-
-      // Caso moldura alvo tenha sido a em foco, encerra a função
-      if( targetFrame == focusedFrame ) return targetFrame;
-    }
-
-    // Coloca moldura alvo em foco
-    targetFrame.isInFocus = true;
-
-    // Atualiza renderização da moldura
-    targetFrame.draw();
-
-    // Retorna moldura alvo
-    return targetFrame;
-  }
-
   // Exibe o conteúdo da carta alvo em dada moldura
   GameFrame.showCard = function ( eventData = {} ) {
     // Não executa função caso tecla 'Ctrl' esteja sendo pressionada
@@ -3811,10 +3835,10 @@ defineProperties: {
               switch( owner.parity ) {
                 case 'odd':
                   return m.GameMatch.current?.flow.step instanceof m.ArrangementStep ?
-                    screenFrames[ m.GamePlayer.current?.parity == 'odd' ? 3 : 2 ] : screenFrames[ 0 ];
+                    screenFrames[ m.GameMatch.current.isSimulation || m.GamePlayer.current?.parity == 'odd' ? 3 : 2 ] : screenFrames[ 0 ];
                 case 'even':
                   return m.GameMatch.current?.flow.step instanceof m.ArrangementStep ?
-                    screenFrames[ m.GamePlayer.current?.parity == 'odd' ? 2 : 3 ] : screenFrames[ 1 ];
+                    screenFrames[ m.GameMatch.current.isSimulation || m.GamePlayer.current?.parity == 'odd' ? 2 : 3 ] : screenFrames[ 1 ];
               }
             }
             // Tela de montagem de baralhos

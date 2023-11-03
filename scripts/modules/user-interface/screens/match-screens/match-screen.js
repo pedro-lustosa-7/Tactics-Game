@@ -1268,8 +1268,8 @@ Object.defineProperties( MatchScreen, {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
 
-      // Alteração da moldura em foco
-      m.GameFrame.setFocusedFrame( m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
+      // Alterna foco da moldura alvo
+      m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].toggleFocus();
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();
@@ -1288,7 +1288,7 @@ Object.defineProperties( MatchScreen, {
       var targetFrame = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ];
 
       // Se moldura alvo estiver em foco ou uma tecla de controle foi pressionada, sempre mostra moldura; do contrário, alterna sua exibição
-      targetFrame.isInFocus || [ event.shiftKey, event.ctrlKey, event.altKey ].some( key => key ) ? targetFrame.show() : targetFrame.toggle();
+      targetFrame.isInFocus || [ event.shiftKey, event.ctrlKey, event.altKey ].some( key => key ) ? targetFrame.show() : targetFrame.toggleDisplay();
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();
