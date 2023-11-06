@@ -621,7 +621,7 @@ defineProperties: {
         if( being instanceof m.Elf ) break wieldingPenalties;
 
         // Captura penalidade da mão inábil, quando aplicável
-        if( maneuverRank == 'secondary' ) modifiers.offHandWeapon = -2;
+        if( maneuverRank == 'secondary' ) modifiers.secondaryHandWeapon = -2;
 
         // Captura penalidade da arma multimanual, quando aplicável
         if( maneuverSource.source.content.typeset.wielding == 'multi-handed' && !being.hands.available ) modifiers.multiHandedWeapon = -2;

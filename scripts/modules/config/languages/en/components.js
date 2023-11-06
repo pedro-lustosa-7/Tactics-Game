@@ -170,7 +170,7 @@ import * as m from '../../../../modules.js';
           if( modifiers.recoveryBonus ) hoverText += `\n  ${ modifiers.recoveryBonus } from recovery`;
 
           // Adiciona modificador da mão inábil, se existente
-          if( modifiers.offHandWeapon ) hoverText += `\n  ${ modifiers.offHandWeapon } from off-hand`;
+          if( modifiers.secondaryHandWeapon ) hoverText += `\n  ${ modifiers.secondaryHandWeapon } from secondary hand`;
 
           // Adiciona modificador da arma multimanual, se existente
           if( modifiers.multiHandedWeapon ) hoverText += `\n  ${ modifiers.multiHandedWeapon } from multi-handed weapon`;
@@ -417,7 +417,7 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para ocupação de mãos
         frameData.hands = {
           primary: 'Primary hand with ',
-          off: 'Off-hand with ',
+          secondary: 'Secondary hand with ',
           all: 'Both hands with '
         };
       }

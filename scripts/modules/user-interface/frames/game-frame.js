@@ -742,10 +742,12 @@ defineProperties: {
                 if( twoHandedItemRank ) return frameTexts.hands.all + beingManeuvers[ twoHandedItemRank ].source.content.designation.title;
 
                 // Caso exista, acrescenta ao texto suspenso equipamento na mão hábil
-                if( beingManeuvers.primary.source ) hoverText += frameTexts.hands.primary + beingManeuvers.primary.source.content.designation.title;
+                if( beingManeuvers.primary.source )
+                  hoverText += frameTexts.hands.primary + beingManeuvers.primary.source.content.designation.title;
 
                 // Caso exista, acrescenta ao texto suspenso equipamento na mão inábil
-                if( beingManeuvers.secondary.source ) hoverText += '\n' + frameTexts.hands.off + beingManeuvers.secondary.source.content.designation.title;
+                if( beingManeuvers.secondary.source )
+                  hoverText += '\n' + frameTexts.hands.secondary + beingManeuvers.secondary.source.content.designation.title;
 
                 // Retorna texto suspenso
                 return hoverText.trimStart();
