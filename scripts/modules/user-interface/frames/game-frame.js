@@ -1454,7 +1454,7 @@ defineProperties: {
                     // Caso magia tenha um segmento de uso, exibe-o
                     if( sourceCard.usageSegment )
                       hoverText +=
-                        `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingFrom(
+                        `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingOf(
                           sourceCard.usageSegment.getParent( 'block' ).displayName, sourceCard.usageSegment.displayName
                         ) + '\n';
 

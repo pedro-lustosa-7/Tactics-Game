@@ -775,7 +775,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus disparos costumam ser mais potentes, e elas requerem pouca prática para serem usadas com eficácia.',
                 effects:
-                  'O ataque "disparar" desta arma: tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
+                  'O ataque "disparar" desta arma: tem custo de fluxo, igual a 1; não desfere ataques livres.'
               };
             case 'gambeson':
               return {

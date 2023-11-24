@@ -775,7 +775,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Crossbows cannot be fired as quickly as bows and slings, but their shots are usually more powerful, and they require little practice to be used effectively.',
                 effects:
-                  'This weapon\'s "shoot" attack: has an 1 segment flow cost; does not make free attacks.'
+                  'This weapon\'s "shoot" attack: has a flow cost of 1; does not make free attacks.'
               };
             case 'gambeson':
               return {
