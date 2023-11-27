@@ -654,7 +654,7 @@ defineProperties: {
       // Define pontos atuais da fonte de manobras
       this[ rank ].currentPoints =
         source.content?.effects.setManeuverSourcePoints ? source.content.effects.setManeuverSourcePoints( this[ rank ] ) :
-        weaponName == 'mana-bolt' ? Math.max( 0, Math.min( 10, being.content.stats.combativeness.channeling.mana.current.powth - this[ rank ].spentPoints ) ) :
+        weaponName == 'mana-bolt' ? Math.max( 0, Math.min( 10 - this[ rank ].spentPoints, being.content.stats.combativeness.channeling.mana.current.powth ) ) :
         weaponName ? Math.max( beingFighting.weapons[ weaponName ].skill - this[ rank ].spentPoints, 0 ) : 0;
 
       // Retorna manobras

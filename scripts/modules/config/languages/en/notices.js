@@ -1978,7 +1978,7 @@ import * as m from '../../../../modules.js';
         return `${ headingSnippet }${ embeddedSnippet }`;
       }
       case 'fate-break-prevent-actions':
-        return `not have the actions in progress of ${ config.committer.content.designation.full } prevented`;
+        return `not have the action in progress of ${ config.committer.content.designation.full } prevented`;
       case 'fate-break-raging-surge-gain-enraged-prevent-emboldened':
         return `have ${ config.orc.content.designation.full } gain ${ config.markers } enraged ${ config.markers == 1 ? 'marker' : 'markers' }, instead of emboldened`;
       case 'fate-break-raging-surge-gain-enraged':
