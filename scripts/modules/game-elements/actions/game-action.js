@@ -183,6 +183,7 @@ defineProperties: {
 
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
+          flowParity = matchFlow.parity,
           isCombatPeriod = matchFlow.period instanceof m.CombatPeriod,
           { committer, target } = this;
 
@@ -240,8 +241,8 @@ defineProperties: {
       if( !this.flowCost || !isCombatPeriod ) this.isCommitted = false;
 
       // Programa avanço do fluxo caso não haja mais jogadas abertas do controlador do fluxo, ou caso seja o período do combate e ele não tenha entes preparados
-      if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
-        setTimeout( () => matchFlow.progress() );
+      if( matchFlow.moves[ flowParity.parity ].every( move => !move.isOpen || isCombatPeriod && move.source.readiness.status != 'prepared' ) )
+        setTimeout( () => matchFlow.parity == flowParity ? matchFlow.progress() : null );
 
       // Retorna ação
       return this;

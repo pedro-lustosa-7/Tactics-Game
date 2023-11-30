@@ -1616,7 +1616,7 @@ import * as m from '../../../../modules.js';
         // Identificadores
         let { damages, damageTarget: being, isToBeRemoved = false, isFull = false } = config,
             beingName = being.content.designation.full,
-            damageTypeSnippet = damages[ 0 ].isCritical ? 'critical ' : damages[ 0 ].isGraze ? 'grazed ' : '',
+            damageTypeSnippet = damages[ 0 ].isCritical ? 'critical ' : damages[ 0 ].isGraze ? 'graze ' : '',
             damageText = '';
 
         // Para caso registro seja o completo

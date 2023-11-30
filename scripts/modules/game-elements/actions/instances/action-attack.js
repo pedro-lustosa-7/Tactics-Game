@@ -142,7 +142,8 @@ defineProperties: {
       if( this.isCommitted ) return this.complete( completeType );
 
       // Identificadores
-      var matchFlow = m.GameMatch.current.flow;
+      var matchFlow = m.GameMatch.current.flow,
+          flowParity = matchFlow.parity;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( completeType && typeof completeType == 'string' );
@@ -173,8 +174,8 @@ defineProperties: {
       if( !this.flowCost ) this.isCommitted = false;
 
       // Programa avanço do fluxo caso não haja mais jogadas abertas do controlador do fluxo, ou caso ele não tenha entes preparados
-      if( matchFlow.moves[ matchFlow.parity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) )
-        setTimeout( () => matchFlow.progress() );
+      if( matchFlow.moves[ flowParity.parity ].every( move => !move.isOpen || move.source.readiness.status != 'prepared' ) )
+        setTimeout( () => matchFlow.parity == flowParity ? matchFlow.progress() : null );
 
       // Retorna ação
       return this;
