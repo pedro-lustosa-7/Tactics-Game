@@ -12,7 +12,7 @@ defineProperties: {
   app.view = document.getElementById( 'game-canvas' );
 
   // Versão atual do jogo
-  app.version = '0.1';
+  app.version = '0.11';
 
   // Medidas preferenciais do canvas do jogo
   app.defaultViewSize = {
@@ -20,7 +20,7 @@ defineProperties: {
   };
 
   // Identifica se jogo está em ambiente de desenvolvimento
-  app.isInDevelopment = ![ 'tactics-card-game.com', 'www.tactics-card-game.com' ].includes( location.hostname );
+  app.isInDevelopment = location.hostname.endsWith( '.local' );
 
   // Identifica se jogo deve omitir exibição na tela de mensagens sobre invalidações e afins
   app.isQuiet = false;
