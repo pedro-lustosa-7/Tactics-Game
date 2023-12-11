@@ -360,6 +360,6 @@
 	"size": {"w":2048,"h":4096},
 	"scale": "1",
 	"related_multi_packs": [ "sprite-sheet-3.json", "sprite-sheet-4.json" ],
-	"smartupdate": "$TexturePacker:SmartUpdate:6594d59b9a98735f0f3792d3a0b91f62:5d2543d896b467eb1e274150181ef96a:cb24789e41c6baa9b6bf5718f49f9e1d$"
+	"smartupdate": "$TexturePacker:SmartUpdate:d6adcfe5868f1e7ed0fa9c683397a071:85215ecbfdd56e6e4080d73a7022140e:cb24789e41c6baa9b6bf5718f49f9e1d$"
 }
 }

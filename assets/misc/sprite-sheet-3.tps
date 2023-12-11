@@ -194,6 +194,18 @@
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-maceman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-spearman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-veteran-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-elite-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-elite-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-elite-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-regular-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-regular-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-regular-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-rookie-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-rookie-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-rookie-swordsman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-veteran-slingman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-veteran-spearman.png</key>
+            <key type="filename">../images/source/cards/elves/elf-veteran-swordsman.png</key>
             <key type="filename">../images/source/cards/goblins/commander-wimis.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-adept-sorcerer.png</key>
             <key type="filename">../images/source/cards/goblins/goblin-disciple-sorcerer.png</key>
@@ -404,6 +416,18 @@
                     <filename>../images/source/cards/dwarves/dwarf-veteran-maceman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-spearman.png</filename>
                     <filename>../images/source/cards/dwarves/dwarf-veteran-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-elite-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-elite-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-elite-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-regular-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-regular-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-regular-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-rookie-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-rookie-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-rookie-swordsman.png</filename>
+                    <filename>../images/source/cards/elves/elf-veteran-slingman.png</filename>
+                    <filename>../images/source/cards/elves/elf-veteran-spearman.png</filename>
+                    <filename>../images/source/cards/elves/elf-veteran-swordsman.png</filename>
                 </array>
             </struct>
             <key>5</key>
