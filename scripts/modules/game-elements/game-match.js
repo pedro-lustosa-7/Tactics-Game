@@ -21,8 +21,8 @@ export const GameMatch = function ( config = {} ) {
 
   // Identificadores pós-validação
   var matchNumber = Number( name.replace( /\D/g, '' ) ),
-      oddUser = users.oCycle( matchNumber ),
-      evenUser = users.oCycle( matchNumber + 1 );
+      oddUser = users[ 0 ],
+      evenUser = users[ 1 ];
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
@@ -158,7 +158,7 @@ defineProperties: {
         let dataPath = `matches.${ this.name }.playerParity`;
 
         // Caso usuário seja o ímpar, atualiza servidor sobre estado da partida e de jogadores
-        if( m.GamePlayer.current.parity == 'odd' ) this.updateServer();
+        if( m.GamePlayer.current.parity == 'odd' ) this.updateServer( true );
 
         // Envia evento para atualização da paridade do jogador no servidor
         m.sockets.current.emit( 'set-data', { [ dataPath ]: m.GamePlayer.current.parity } );
@@ -205,7 +205,7 @@ defineProperties: {
     }
 
     /// Atualiza servidor sobre estatísticas da partida e de seus jogadores
-    match.updateServer = async function () {
+    match.updateServer = async function ( isFirstUpdate = false ) {
       // Não executa função caso partida seja uma simulação
       if( this.isSimulation ) return false;
 
@@ -213,14 +213,25 @@ defineProperties: {
       if( !m.GamePlayer.current ) return false;
 
       // Identificadores
-      var matchPlayers = this.players.get( 'all' );
+      var matchPlayers = this.players.get( 'all' ),
+          matchData = {
+            'stats': this.stats,
+            'log': this.log.formatToServer()
+          };
+
+      // Caso seja primeira atualização para o servidor, inclui informação sobre baralhos a serem usados na partida
+      if( isFirstUpdate )
+        for( let parity of [ 'odd', 'even' ] ) matchData[ `players.${ parity }.gameDeck` ] = this.decks[ parity ].toObject();
 
       // Salva no servidor estatísticas da partida
       m.app.sendHttpRequest( {
         path: `/actions/update-match${ location.search }`,
         method: 'PATCH',
         headers: [ [ 'content-type', 'application/json' ] ],
-        body: JSON.stringify( { match: this.name, dataObject: { 'stats': this.stats } } ),
+        body: JSON.stringify( {
+          match: this.name,
+          dataObject: matchData
+        } ),
         isSilentError: true
       } );
 
@@ -234,7 +245,10 @@ defineProperties: {
           path: `/actions/update-user${ location.search }`,
           method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ] ],
-          body: JSON.stringify( { user: player.user.name, dataObject: { 'matches': player.user.matches } } ),
+          body: JSON.stringify( {
+            user: player.user.name,
+            dataObject: { 'matches': player.user.matches }
+          } ),
           isSilentError: true
         } );
 
@@ -243,7 +257,11 @@ defineProperties: {
           path: `/actions/update-deck${ location.search }`,
           method: 'PATCH',
           headers: [ [ 'content-type', 'application/json' ] ],
-          body: JSON.stringify( { user: player.user.name, deck: userDeck.toObject(), index: player.user.decks.indexOf( userDeck ) } ),
+          body: JSON.stringify( {
+            user: player.user.name,
+            deck: userDeck.toObject(),
+            index: player.user.decks.indexOf( userDeck )
+          } ),
           isSilentError: true
         } );
       }
@@ -1246,6 +1264,54 @@ defineProperties: {
 
       // Indica que não foi encontrado um estágio preferencial
       return false;
+    }
+
+    /// Formata registros, para serem enviados ao servidor
+    matchLog.formatToServer = function () {
+      // Identificadores
+      var matchLogs = this.body,
+          formattedLogs = {};
+
+      // Itera por cadeias de fluxo
+      for( let flowChain in matchLogs ) {
+        // Captura entrada de registros da cadeia de fluxo alvo
+        let logEntry = matchLogs[ flowChain ];
+
+        // Filtra entradas sem eventos
+        if( !logEntry.events.length ) continue;
+
+        // Filtra eventos da entrada alvo, transferindo apenas eventos conversíveis em Json
+        formattedLogs[ m.FlowUnit.displayFlowChain( flowChain ) ] = filterEventData( logEntry.events );
+      }
+
+      // Retorna registros da partida formatados
+      return formattedLogs;
+
+      // Funções
+
+      /// Filtra dados de eventos, de modo a remover dados que não possam ser convertidos em Json
+      function filterEventData( eventData ) {
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( eventData?.constructor == Object || Array.isArray( eventData ) );
+
+        // Identificadores
+        var filteredData = Array.isArray( eventData ) ? [] : {};
+
+        // Itera por chaves do evento atual
+        for( let key in eventData ) {
+          // Identificadores
+          let currentData = eventData[ key ];
+
+          // Caso dado atual seja um tipo primitivo escalar, transfere-o para os dados filtrados
+          if( !currentData || [ 'string', 'number', 'boolean' ].includes( typeof currentData ) ) filteredData[ key ] = currentData
+
+          // Caso dado atual seja um objeto literal ou um arranjo, realiza recursão sobre suas chaves
+          else if( currentData.constructor == Object || Array.isArray( currentData ) ) filteredData[ key ] = filterEventData( currentData );
+        }
+
+        // Retorna dados filtrados
+        return filteredData;
+      }
     }
   }
 

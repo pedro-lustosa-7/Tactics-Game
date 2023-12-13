@@ -166,23 +166,28 @@ defineProperties: {
   }
 
   // Gera uma nova partida
-  sockets.createMatch = function ( matchName, usersData ) {
+  sockets.createMatch = function ( usersData, matchData ) {
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( matchName && typeof matchName == 'string' );
       m.oAssert( Array.isArray( usersData ) && usersData.length == 2 );
-      m.oAssert( usersData.every( userData => userData.constructor == Object ) );
+      m.oAssert( usersData.every( userData => userData.constructor == Object && userData.name ) );
+      m.oAssert( matchData.constructor == Object );
+      m.oAssert( matchData.name && typeof matchData.name == 'string' );
+      m.oAssert( [ 'odd', 'even' ].every( parity => usersData.some( userData => userData.name == matchData.players?.[ parity ]?.name ) ) );
     }
 
     // Identificadores
     var matchUsers = usersData.map( userData => userData.name == m.GameUser.current.name ? m.GameUser.current : new m.GameUser( { userData: userData } ) );
+
+    // Se necessário, ajusta ordem dos usuários no arranjo, para que esteja alinhada com suas paridades
+    if( matchUsers[ 0 ].name != matchData.players.odd.name ) matchUsers.push( matchUsers.shift() );
 
     // Indica que uma partida não está mais sendo procurada
     m.GameMatch.isInMatchmaking = false;
 
     // Navega para a tela de partidas
     return m.GameScreen.change( new m.MatchScreen( {
-      matchName: matchName,
+      matchName: matchData.name,
       matchUsers: matchUsers,
       matchDecks: [ matchUsers[ 0 ].decks[ 0 ], matchUsers[ 1 ].decks[ 0 ] ]
     } ) );
