@@ -1840,7 +1840,7 @@ import * as m from '../../../../modules.js';
                   'After being summoned via dark rituals, demons tend to serve their summoner willingly, for they know that this subordination will continue in the afterlife, but with them having power to reverse it.',
                 effects:
                   'Owner must have negative polarity in Voth.\n\n' +
-                  'In redeployments, your channelers with at least 2 negative levels in Voth gain the "demon" option in the "summon" action. This option is disabled for one while they have 1 active demon per 2 levels in Voth.'
+                  'In redeployments, your channelers with at least 2 negative levels in Voth gain the "demon" option in the "summon" action. This option is disabled for a channeler while they have 1 active demon per 2 levels in Voth.'
               };
             case 'macabre-communion':
               return {
@@ -1859,7 +1859,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Owner must have at least 1 level in Powth.\n\n' +
                   'In redeployments, your powthe channelers with at least 2 levels in Voth gain the "golden salamander" option in the "summon" action. In addition, those with also negative polarity in Voth gain the "indigo salamander" option. ' +
-                  'This spell\'s options are disabled for one while they have 1 active salamander per 2 levels in Voth.'
+                  'This spell\'s options are disabled for a channeler while they have 1 active salamander per 2 levels in Voth.'
               };
             case 'the-champion':
               return {
@@ -2068,7 +2068,7 @@ import * as m from '../../../../modules.js';
                   'When war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
                 effects:
                   'Ends the round, and sets its winner as the player with the most fate points at the time of the ending.\n\n' +
-                  'If both players have the same number of fate points, a tie is computed.\n\n' +
+                  'If both players have the same number of fate points, a draw is computed.\n\n' +
                   'This spell\'s mana cost decreases by 4 per battle turn started.'
               };
           }

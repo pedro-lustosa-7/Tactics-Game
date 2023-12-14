@@ -1839,7 +1839,7 @@ import * as m from '../../../../modules.js';
                   'Após conjurados via rituais sombrios, demônios costumam servir a seu conjurador de bom grado, pois sabem que essa subordinação se manterá no pós-vida, mas com eles tendo então poder para a inverter.',
                 effects:
                   'Dono deve ter polaridade negativa em Voth.\n\n' +
-                  'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
+                  'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "convocar". Essa opção é desabilitada a um canalizador enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
               };
             case 'macabre-communion':
               return {
@@ -1858,7 +1858,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Dono deve ter ao menos 1 nível em Powth.\n\n' +
                   'Em remobilizações, teus canalizadores powthes com ao menos 2 níveis em Voth ganham a opção "salamandra dourada" na ação "convocar". Em adição, os com também polaridade negativa em Voth ganham a opção "salamandra anilada". ' +
-                  'As opções desta magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
+                  'As opções desta magia são desabilitadas a um canalizador enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
               };
             case 'the-champion':
               return {

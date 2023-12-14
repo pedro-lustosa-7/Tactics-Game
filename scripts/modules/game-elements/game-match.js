@@ -53,10 +53,10 @@ export const GameMatch = function ( config = {} ) {
     // Gera baralhos da partida
     Object.assign( this.decks, {
       odd: decks.find( deck => deck.owner == this.players.odd.user ).copy( {
-        owner: this.players.odd, includeName: true, includeDate: true, includeMatches: true
+        owner: this.players.odd, includeName: true, includeIsStarter: true, includeDate: true, includeMatches: true
       } ),
       even: decks.findLast( deck => deck.owner == this.players.even.user ).copy( {
-        owner: this.players.even, includeName: true, includeDate: true, includeMatches: true
+        owner: this.players.even, includeName: true, includeIsStarter: true, includeDate: true, includeMatches: true
       } )
     } );
 
@@ -76,6 +76,9 @@ export const GameMatch = function ( config = {} ) {
     // Gera róis
     for( let parity of [ 'odd', 'even' ] ) this.environments.pools[ parity ] = new m.Pool( { owner: this.players[ parity ] } );
   }
+
+  // Para facilitar depuração através de relatórios dos testadores
+  if( !this.isSimulation ) console.log( `The name of this match is "${ this.name }".` );
 }
 
 /// Propriedades do construtor

@@ -209,7 +209,7 @@ defineProperties: {
       } ).insert();
 
       // Gera uma réplica do baralho selecionado
-      copiedMainDeck = targetDeck.copy();
+      copiedMainDeck = targetDeck.copy( { includeIsStarter: true } );
 
       // Salva baralho replicado no servidor
       yield m.app.sendHttpRequest( {

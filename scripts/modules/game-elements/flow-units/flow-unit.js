@@ -274,7 +274,7 @@ defineProperties: {
       let flowId = flowUnits[ flowUnit ],
           regExp = new RegExp( `(^|-)${ flowUnit }(-|$)` ),
           stageName = flowChainArray.find( stage => regExp.test( stage ) )?.replace( regExp, '' ) ?? '',
-          charIndex = stageName.startsWith( 'allocation' ) ? 1 : 0;
+          charIndex = stageName.startsWith( 'pre-combat' ) ? 2 : [ 'allocation', 'post-combat' ].some( name => stageName.startsWith( name ) ) ? 1 : 0;
 
       // Filtra unidades de fluxo sem estágio encontrado
       if( !stageName ) continue;

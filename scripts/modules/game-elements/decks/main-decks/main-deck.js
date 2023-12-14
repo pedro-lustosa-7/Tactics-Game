@@ -84,11 +84,13 @@ defineProperties: {
     deck.copy = function ( config = {} ) {
       // Validação
       if( m.app.isInDevelopment )
-        m.oAssert( Object.keys( config ).every( key => [ 'owner', 'includeName', 'includeDate', 'includeMatches' ].includes( key ) ) );
+        m.oAssert( Object.keys( config ).every( key => [ 'owner', 'includeName', 'includeIsStarter', 'includeDate', 'includeMatches' ].includes( key ) ) );
 
       // Identificadores
-      var { owner = null, includeName = false, includeDate = false, includeMatches = false } = config,
-          propertiesToAssign = [ ( includeDate ? 'createdDate' : '' ), ( includeMatches ? 'matches' : '' ) ].filter( key => key ),
+      var { owner = null, includeName = false, includeIsStarter = false, includeDate = false, includeMatches = false } = config,
+          propertiesToAssign = [
+            ( includeIsStarter ? 'isStarter' : '' ), ( includeDate ? 'createdDate' : '' ), ( includeMatches ? 'matches' : '' )
+          ].filter( key => key ),
           copiedDeck = new MainDeck( {
             name: includeName ? this.name : '',
             displayName: this.displayName,
