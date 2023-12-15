@@ -693,7 +693,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ranseures são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de desarmar o adversário.',
                 effects:
-                  'Ao fim de paradas de combate em que esta arma use a defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada caso seus pontos de ataque sejam menores que os pontos finais de defesa por uma diferença de 3 pontos ou mais.'
+                  'Ao fim de paradas de combate em que esta arma use a defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada caso os pontos totais de ataque da parada de combate tenham sido menores que os pontos totais de defesa por 3 pontos ou mais.'
               };
             case 'halberd':
               return {

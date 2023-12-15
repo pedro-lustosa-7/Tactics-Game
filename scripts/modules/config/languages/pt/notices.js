@@ -653,21 +653,13 @@ import * as m from '../../../../modules.js';
       case 'choose-attack-target-4':
         return 'Escolhe o alvo do quarto ataque, com um duplo clique.';
       case 'choose-attack-points-player':
-        return 'Atribui os pontos de ataque da parada de combate.';
+        return 'Define os pontos totais de ataque da parada de combate.';
       case 'choose-attack-points-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está atribuindo os pontos de ataque da parada de combate.`;
+        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está definindo os pontos totais de ataque da parada de combate.`;
       case 'choose-defense-points-player':
-        return 'Atribui os pontos de defesa da parada de combate.';
+        return 'Define os pontos totais de defesa da parada de combate.';
       case 'choose-defense-points-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está atribuindo os pontos de defesa da parada de combate.`;
-      case 'choose-attack-modifiers-points-player':
-        return 'Atribui os modificadores de ataque da parada de combate.';
-      case 'choose-attack-modifiers-points-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está atribuindo os modificadores de ataque da parada de combate.`;
-      case 'choose-defense-modifiers-points-player':
-        return 'Atribui os modificadores de defesa da parada de combate.';
-      case 'choose-defense-modifiers-points-other':
-        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está atribuindo os modificadores de defesa da parada de combate.`;
+        return `O ${ m.languages.keywords.getParity( config.player.parity ).toLowerCase() } está definindo os pontos totais de defesa da parada de combate.`;
       case 'choose-assign-fate-point':
         return 'Escolhe se desejas atribuir 1 ponto de destino à parada de combate.';
       case 'opponent-choosing-assign-fate-point':
@@ -1550,9 +1542,10 @@ import * as m from '../../../../modules.js';
             defenseSnippet = defense ? `, contra "${ m.languages.keywords.getManeuver( defense.maneuver.name ).toLowerCase() }"` : '',
             inflictedPoints = combatBreak.gaugeInflictedAttack(),
             inflictedPointsSnippet =
-              inflictedPoints ? `${ inflictedPoints } ponto${ inflictedPoints == 1 ? '' : 's' } de ataque desferido${ inflictedPoints == 1 ? '' : 's' }` :
-                                'nenhum ponto de ataque desferido',
-            finalSnippet = '';
+              inflictedPoints ? `${ inflictedPoints } ponto${ inflictedPoints == 1 ? '' : 's' } de ataque infligido${ inflictedPoints == 1 ? '' : 's' }` :
+                                'nenhum ponto de ataque infligido',
+            outcomeSnippet = '',
+            fatePointsSnippet = '';
 
         // Para caso registro seja o completo
         if( isFull ) {
@@ -1561,8 +1554,14 @@ import * as m from '../../../../modules.js';
               attackModifiers = Object.values( assignedPoints.attackModifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 ),
               defenseModifiers = Object.values( assignedPoints.defenseModifiers ).reduce( ( accumulator, current ) => accumulator += current, 0 ),
               dynamicModifiers = {
-                attack: attackModifiers - assignedPoints.attackModifiers.base, defense: defenseModifiers - assignedPoints.defenseModifiers.base
-              };
+                attack: attackModifiers - assignedPoints.attackModifiers.base,
+                defense: defenseModifiers - assignedPoints.defenseModifiers.base
+              },
+              totalPoints = {
+                attack: assignedPoints.attack + attackModifiers,
+                defense: assignedPoints.defense + defenseModifiers
+              },
+              fateChoices = combatBreak.getFateChoices();
 
           // Complementa nome das cartas com índice de suas posições no baralho ante outras cartas com a mesma designação
 
@@ -1580,34 +1579,44 @@ import * as m from '../../../../modules.js';
           /// Para o defensor
           defenderName += m.languages.snippets.getCardPosition( defender );
 
-          // Adiciona pontos de fontes de manobras usados na parada de combate
+          // Define cômputo de pontos totais
+          for( let name of [ 'attack', 'defense' ] )
+            totalPoints[ name + 'Sum' ] = `(${ assignedPoints[ name ] }P + ${ assignedPoints[ name + 'Modifiers' ].base }ME + ${ dynamicModifiers[ name ] }MD)`;
 
-          /// Para o ataque
-          attackName += ` (${ assignedPoints.attack }P)`;
+          // Define trecho do resultado do ataque
 
-          /// Para a defesa, quando existente
-          if( defenseSnippet ) defenseSnippet += ` (${ assignedPoints.defense }P)`;
+          /// Início
+          outcomeSnippet += `Os pontos totais foram `;
 
-          // Adiciona quantos pontos provieram de modificadores dinâmicos
+          /// Pontos de ataque
+          outcomeSnippet += `${ totalPoints.attack } de ataque ${ totalPoints.attackSum }`;
 
-          /// Para o modificador de ataque
-          attackModifiers += ` (${ dynamicModifiers.attack } dinâmico${ dynamicModifiers.attack == 1 ? '' : 's' })`;
+          /// Pontos de defesa, se existentes
+          if( defense ) outcomeSnippet += ` e ${ totalPoints.defense } de defesa ${ totalPoints.defenseSum }`;
 
-          /// Para o modificador de defesa
-          defenseModifiers += ` (${ dynamicModifiers.defense } dinâmico${ dynamicModifiers.defense == 1 ? '' : 's' })`;
+          /// Final
+          outcomeSnippet += `, resultando em ${ inflictedPointsSnippet }`;
 
-          // Define trecho final
-          finalSnippet = `Os modificadores finais foram ${ attackModifiers } de ataque e ${ defenseModifiers } de defesa, resultando em ${ inflictedPointsSnippet }`;
+          // Define trecho dos pontos de destino gastos
+
+          /// Para caso ambos os jogadores tenham gasto pontos de destino
+          if( fateChoices.attacker && fateChoices.defender ) fatePointsSnippet += ` Ambos os jogadores gastaram 1 ponto de destino.`
+
+          /// Para caso o jogador do atacante tenha gasto 1 ponto de destino
+          else if( fateChoices.attacker ) fatePointsSnippet += ` O jogador do atacante gastou 1 ponto de destino.`
+
+          /// Para caso o jogador do defensor tenha gasto 1 ponto de destino
+          else if( fateChoices.defender ) fatePointsSnippet += ` O jogador do defensor gastou 1 ponto de destino.`;
         }
 
         // Do contrário
         else {
-          // Define trecho final
-          finalSnippet = `Isso resultou em ${ inflictedPointsSnippet }`;
+          // Define trecho do resultado do ataque
+          outcomeSnippet = `Isso resultou em ${ inflictedPointsSnippet }`;
         }
 
         // Retorno do texto
-        return `${ attackerName } atacou ${ defenderName } com ${ attackName }${ defenseSnippet }. ${ finalSnippet }.`;
+        return `${ attackerName } atacou ${ defenderName } com ${ attackName }${ defenseSnippet }. ${ outcomeSnippet }.${ fatePointsSnippet }`;
       }
       case 'combat-break-result':
         return 'Este é o resultado desta parada de combate.';

@@ -92,16 +92,6 @@ export const CombatBreakElement = function ( config = {} ) {
               availablePoints: attack.maneuverSource.currentPoints - 1,
               assignedPoints: 1
             },
-            defense: {
-              titleIcon: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
-              titleHoverText: defense ? combatBreakTexts.getDefenseHoverText( defense.maneuver, defense.maneuverSource ) : '',
-              dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
-              dieIconName: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
-              dieHoverText: defense ? combatBreakTexts.getDieDefenseHoverText( defense.maneuver ) : '',
-              availablePoints: isDodgeDefense ? defenderAttributes.agility : defense?.maneuverSource.currentPoints ?? 0,
-              assignedPoints: 0,
-              isOutsideBody: !defense
-            },
             attackModifiers: {
               titleIcon: m.assets.images.icons.stats.modifier,
               titleHoverText: combatBreakTexts.getCombatModifiersHoverText( this.getCombatModifiers( attacker ) ),
@@ -113,6 +103,16 @@ export const CombatBreakElement = function ( config = {} ) {
                 Math.min( attackerAttributes.agility, 5 ) : 0,
               assignedPoints: this.getCombatModifiers( attacker ).final
             },
+            defense: {
+              titleIcon: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
+              titleHoverText: defense ? combatBreakTexts.getDefenseHoverText( defense.maneuver, defense.maneuverSource ) : '',
+              dieName: m.assets.images.icons.dices[ defender.content.typeset.race ],
+              dieIconName: m.assets.images.icons.maneuvers[ defense?.maneuver.name.replace( /^maneuver-/, '' ) ?? 'dodge' ],
+              dieHoverText: defense ? combatBreakTexts.getDieDefenseHoverText( defense.maneuver ) : '',
+              availablePoints: isDodgeDefense ? defenderAttributes.agility : defense?.maneuverSource.currentPoints ?? 0,
+              assignedPoints: 0,
+              isOutsideBody: !defense
+            },
             defenseModifiers: {
               titleIcon: m.assets.images.icons.stats.modifier,
               titleHoverText: combatBreakTexts.getCombatModifiersHoverText( this.getCombatModifiers( defender ) ),
@@ -122,7 +122,8 @@ export const CombatBreakElement = function ( config = {} ) {
               dieHoverText: m.languages.keywords.getAttribute( 'agility' ),
               availablePoints: !attack.maneuver.range.startsWith( 'M' ) || !defense || isDodgeDefense || isDefenderWithEarthGrip ?
                 0 : Math.min( defenderAttributes.agility, 5 ),
-              assignedPoints: this.getCombatModifiers( defender ).final
+              assignedPoints: defense ? this.getCombatModifiers( defender ).final : 0,
+              isOutsideBody: !defense
             }
           };
 
@@ -328,9 +329,9 @@ export const CombatBreakElement = function ( config = {} ) {
   elementStyle: {
     // Identificadores
     let { styleData } = elementBody,
-        { marginTop: bodyMarginTop, marginBottom: bodyMarginBottom, sectionTitleSize, sectionTitleMarginRight, sectionMarginTop, arrowSize } = styleData,
+        { marginTop: bodyMarginTop, marginBottom: bodyMarginBottom, sectionTitleSize, sectionTitleMarginRight, arrowSize } = styleData,
         componentsMarginLeft = 8,
-        largestAvailablePointsWidth = Object.values( bodySections ).map( section => section.body.availablePoints ).reduce(
+        largestAvailablePointsWidth = Object.values( bodySections ).filter( section => section.parent ).map( section => section.body.availablePoints ).reduce(
           ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current
         ).width,
         { fateIcons, damagePreview, damagePreview: { short: shortPreview, long: longPreview } } = elementFooter;
@@ -420,7 +421,8 @@ export const CombatBreakElement = function ( config = {} ) {
     /// Posicionamento entre as seções do corpo
     for( let i = 0; i < elementBody.children.length; i++ ) {
       // Identificadores
-      let [ currentSection, previousSection ] = [ elementBody.children[ i ], elementBody.children[ i - 1 ] ];
+      let [ currentSection, previousSection ] = [ elementBody.children[ i ], elementBody.children[ i - 1 ] ],
+          sectionMarginTop = styleData[ currentSection == bodySections.defense ? 'defenseSectionMarginTop' : 'modifierSectionMarginTop' ];
 
       // Posicionamento do componente alvo
       currentSection.position.set( 0, previousSection ? previousSection.y + previousSection.height + sectionMarginTop : 0 );
@@ -737,20 +739,19 @@ defineProperties: {
       // Identificadores
       var { body } = this,
           { sections: bodySections } = body,
-          { attack, defense, attackModifiers, defenseModifiers } = bodySections,
-          inflictedPoints = 0;
+          { attack, attackModifiers, defense, defenseModifiers } = bodySections;
 
-      // Subtrai modificadores de defesa dos modificadores de ataque
-      inflictedPoints = Number( attackModifiers.body.assignedPoints.text ) - Number( defenseModifiers.body.assignedPoints.text );
+      // Captura soma dos pontos de ataque e modificadores de ataque
+      let totalAttackPoints = Math.max( Number( attack.body.assignedPoints.text ) + Number( attackModifiers.body.assignedPoints.text ), 0 );
 
-      // Subtrai modificador de combate dos pontos de defesa
-      inflictedPoints = Math.min( 10, Math.max( 0, Number( defense.body.assignedPoints.text ) - inflictedPoints ) );
+      // Captura soma dos pontos de defesa e modificadores de defesa
+      let totalDefensePoints = Math.max( Number( defense.body.assignedPoints.text ) + Number( defenseModifiers.body.assignedPoints.text ), 0 );
 
-      // Subtrai pontos de defesa ajustados dos pontos de ataque
-      inflictedPoints = Number( attack.body.assignedPoints.text ) - inflictedPoints;
+      // Subtrai pontos totais de defesa dos pontos totais de ataque
+      let inflictedPoints = totalAttackPoints - totalDefensePoints;
 
       // Caso pontos finais da parada devam ser retornados sob seus limites mínimo e máximo, realiza essa delimitação
-      if( !isUnboundedPoints ) inflictedPoints = Math.min( 10, Math.max( 0, inflictedPoints ) );
+      if( !isUnboundedPoints ) inflictedPoints = Math.min( Number( attack.body.assignedPoints.text ), Math.max( 0, inflictedPoints ) );
 
       // Retorna pontos de ataque a serem infligidos
       return inflictedPoints;
@@ -1012,6 +1013,27 @@ defineProperties: {
       return fateModifier;
     }
 
+    /// Retorna escolhas que jogadores fizeram na delonga da parada de combate
+    component.getFateChoices = function () {
+      // Identificadores
+      var { attacker, footer: { fateIcons } } = this,
+          attackerRelationships = attacker.getRelationships(),
+          attackerIcon = fateIcons[ attackerRelationships.controller.parity ],
+          defenderIcon = fateIcons[ attackerRelationships.opponent.parity ],
+          playerChoices = {
+            attacker: false, defender: false
+          };
+
+      // Caso um ponto de destino esteja para ser usado em favor do atacante, indica isso
+      if( attackerIcon.isToUseFatePoint ) playerChoices.attacker = true;
+
+      // Caso um ponto de destino esteja para ser usado em favor do defensor, indica isso
+      if( defenderIcon.isToUseFatePoint ) playerChoices.defender = true;
+
+      // Retorna as escolhas feitas pelos jogadores
+      return playerChoices;
+    }
+
     /// Remove parada de combate
     component.remove = function () {
       // Identificadores
@@ -1256,8 +1278,11 @@ defineProperties: {
     /// Registra margem inferior do corpo
     bodyStyleData.marginBottom = 24;
 
-    /// Registra margem vertical de uma seção
-    bodyStyleData.sectionMarginTop = 12;
+    /// Registra margem vertical da seção de defesa
+    bodyStyleData.defenseSectionMarginTop = 36;
+
+    /// Registra margem vertical de uma seção de modificador
+    bodyStyleData.modifierSectionMarginTop = 12;
 
     /// Registra tamanho do ícone de título de uma seção
     bodyStyleData.sectionTitleSize = 25;

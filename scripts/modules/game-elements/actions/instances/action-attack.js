@@ -580,30 +580,44 @@ defineProperties: {
         // Condução da parada de combate
         combatBreakFlow: {
           // Identificadores
-          let bodySections = Object.values( combatBreak.body.sections ),
-              barTextNames = [ 'choose-attack-points', 'choose-defense-points', 'choose-attack-modifiers-points', 'choose-defense-modifiers-points' ];
+          let bodySections = combatBreak.body.sections,
+              attackSections = [ bodySections.attack, bodySections.attackModifiers ],
+              defenseSections = [ bodySections.defense, bodySections.defenseModifiers ],
+              sectionSet = [ attackSections, defenseSections ],
+              barTextNames = [ 'choose-attack-points', 'choose-defense-points' ];
 
-          // Itera por seções do corpo da parada de combate
-          for( let i = 0; i <= bodySections.length; i++ ) {
+          // Itera por conjunto de seções do corpo da parada de combate
+          for( let i = 0; i <= sectionSet.length; i++ ) {
             // Identificadores
-            let [ previousSection, currentSection ] = [ bodySections[ i - 1 ], bodySections[ i ] ?? {} ],
-                { availablePoints } = currentSection.body ?? {},
+            let [ currentSections, previousSections ] = [ sectionSet[ i ] ?? [], sectionSet[ i - 1 ] ?? [] ],
                 isToEnable = m.GameMatch.current.isSimulation ? true : isAttackingPlayer ? !( i % 2 ) : isOpponent ? i % 2 : false;
 
-            // Caso exista uma seção anterior, desabilita-a e a inativa
-            if( previousSection ) previousSection.isActive = previousSection.isEnabled = false;
+            // Quando existentes, desabilita e inativa seções anteriores
+            for( let section of previousSections ) section.isActive = section.isEnabled = false;
 
-            // Filtra seções que não estejam inseridas, ou não existam
-            if( !currentSection.parent ) continue;
+            // Itera por seções atuais
+            for( let section of currentSections ) {
+              // Identificadores
+              let { availablePoints } = section.body ?? {}
 
-            // Filtra seções sem pontos disponíveis
-            if( !Number( availablePoints.text ) ) continue;
+              // Filtra seções que não estejam inseridas
+              if( !section.parent ) continue;
 
-            // Indica que seção atual é a no momento interagível
-            currentSection.isActive = true;
+              // Filtra seções sem pontos disponíveis
+              if( !Number( availablePoints.text ) ) continue;
 
-            // Determina habilitação da seção alvo, e validade da parada de combate
-            combatBreak.isValid = currentSection.isEnabled = isToEnable;
+              // Indica que seção atual é no momento interagível
+              section.isActive = true;
+
+              // Determina habilitação da seção alvo
+              section.isEnabled = isToEnable;
+            }
+
+            // Avança iteração caso não haja nenhuma seção interagível
+            if( !currentSections.some( section => section.isActive ) ) continue;
+
+            // Determina validade atual da parada de combate
+            combatBreak.isValid = isToEnable;
 
             // Atualiza cor do botão de submissão segundo validade da parada de combate
             submitButton.draw( combatBreak.isValid ? m.data.colors.darkBlue : m.data.colors.darkFadedBlue );
@@ -620,7 +634,7 @@ defineProperties: {
               removeAction: !isToEnable || i || !isCancelableAttack ? null : cancelCombatBreak.bind( action )
             } ).insert();
 
-            // Aguarda fim da interação com seção atual
+            // Aguarda fim da interação com seções atuais
             yield;
 
             // Remove barra alvo
@@ -816,7 +830,7 @@ defineProperties: {
         if( !combatBreak.isValid ) return false;
 
         // Identificadores
-        var currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ) ?? combatBreak.footer;
+        var activeSections = Object.values( combatBreak.body.sections ).filter( section => section.isActive );
 
         // Invalida parada de combate
         combatBreak.isValid = false;
@@ -827,22 +841,22 @@ defineProperties: {
         // Caso partida seja uma simulação, prossegue execução da parada de combate
         if( m.GameMatch.current.isSimulation ) return combatBreak.currentExecution.next();
 
-        // Delega continuidade da operação em função de se seção atual é uma do corpo ou do rodapé da parada de combate
-        return currentSection == combatBreak.footer ? progressFooter() : progressBody();
+        // Delega continuidade da operação em função de se parada de combate está na etapa principal ou na delonga
+        return activeSections.length ? progressBody() : progressFooter();
 
         // Funções
 
-        /// Progride uma seção no corpo da parada de combate
+        /// Progride seções no corpo da parada de combate
         function progressBody() {
           // Identificadores
-          var { assignedPoints } = currentSection.body;
+          var assignedPoints = activeSections.map( section => Number( section.body.assignedPoints.text ) );
 
           // Propaga progressão da parada de combate
           m.sockets.current.emit( 'progress-combat-break-body', {
             matchName: m.GameMatch.current.name,
             data: {
               combatBreakName: combatBreak.name,
-              assignedPoints: Number( assignedPoints.text )
+              assignedPoints: assignedPoints
             }
           } );
 
@@ -854,7 +868,7 @@ defineProperties: {
         function progressFooter() {
           // Identificadores
           var playerParity = m.GamePlayer.current.parity,
-              targetIcon = currentSection.fateIcons[ playerParity ];
+              targetIcon = combatBreak.footer.fateIcons[ playerParity ];
 
           // Propaga progressão da delonga da parada de combate
           m.sockets.current.emit( 'progress-combat-break-overtime', {

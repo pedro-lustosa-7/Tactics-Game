@@ -553,26 +553,32 @@ defineProperties: {
       { once: true } );
 
     // Identificadores pós-validação
-    var currentSection = Object.values( combatBreak.body.sections ).find( section => section.isActive ),
-        sectionTitle = currentSection.title,
-        currentAssignedPoints = Number( currentSection.body.assignedPoints.text ),
-        pointsToAssign = newAssignedPoints - currentAssignedPoints;
+    var activeSections = Object.values( combatBreak.body.sections ).filter( section => section.isActive );
 
-    // Habilita temporariamente seção alvo
-    currentSection.isEnabled = true;
+    // Itera por seções atualmente ativas da parada de combate
+    for( let i = 0; i < activeSections.length; i++ ) {
+      // Identificadores
+      let activeSection = activeSections[ i ],
+          sectionTitle = activeSection.title,
+          currentAssignedPoints = Number( activeSection.body.assignedPoints.text ),
+          pointsToAssign = newAssignedPoints[ i ] - currentAssignedPoints;
 
-    // Atribui pontos passados à seção alvo
-    for( let i = 0; i < Math.abs( pointsToAssign ); i++ )
-      pointsToAssign > 0 ? combatBreak.body.addPoint( currentSection ) : combatBreak.body.removePoint( currentSection );
+      // Habilita temporariamente seção alvo
+      activeSection.isEnabled = true;
+
+      // Atribui pontos passados à seção alvo
+      for( let point = 0; point < Math.abs( pointsToAssign ); point++ )
+        pointsToAssign > 0 ? combatBreak.body.addPoint( activeSection ) : combatBreak.body.removePoint( activeSection );
+
+      // Se aplicável, atualiza texto suspenso do título da seção
+      if( activeSection.updateTitleHoverText ) sectionTitle.hoverText = activeSection.updateTitleHoverText();
+
+      // Desabilita seção alvo
+      activeSection.isEnabled = false;
+    }
 
     // Atualiza visualizador de dano visível
-    combatBreak.updateDamagePreview( currentSection );
-
-    // Se aplicável, atualiza texto suspenso do título da seção
-    if( currentSection.updateTitleHoverText ) sectionTitle.hoverText = currentSection.updateTitleHoverText();
-
-    // Desabilita seção alvo
-    currentSection.isEnabled = false;
+    combatBreak.updateDamagePreview();
 
     // Progride parada de combate
     combatBreak.currentExecution.next();

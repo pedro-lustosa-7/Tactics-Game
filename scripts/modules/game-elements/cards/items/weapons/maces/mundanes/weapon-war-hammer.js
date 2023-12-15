@@ -177,7 +177,7 @@ defineProperties: {
         // Encerra execução caso ataque usado não tenha sido 'Perfurar'
         if( !( attack.maneuver instanceof m.ManeuverThrust ) ) return effects.currentExecution = null;
 
-        // Encerra execução caso não haja pontos de ataque a serem desferidos
+        // Encerra execução caso não haja pontos de ataque a serem infligidos
         if( !combatBreak.gaugeInflictedAttack() ) return effects.currentExecution = null;
 
         // Aguarda fim da ação para prosseguir execução do efeito

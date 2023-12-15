@@ -693,7 +693,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ranseurs are spears with laminated side projections, capable of better intercepting attacks and disarming the opponent.',
                 effects:
-                  'At the end of combat breaks in which this weapon uses the "repel" defense against a weapon\'s attack, the attacking weapon is withdrawn if its attack points are less than the final defense points by a difference of 3 points or more.'
+                  'At the end of combat breaks in which this weapon uses the "repel" defense against a weapon\'s attack, the attacking weapon is withdrawn if the combat break\'s total attack points were less than the total defense points by 3 points or more.'
               };
             case 'halberd':
               return {
