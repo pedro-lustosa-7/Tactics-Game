@@ -80,9 +80,9 @@
         <key>maxTextureSize</key>
         <QSize>
             <key>width</key>
-            <int>2048</int>
+            <int>4096</int>
             <key>height</key>
-            <int>2048</int>
+            <int>4096</int>
         </QSize>
         <key>fixedTextureSize</key>
         <QSize>
@@ -204,6 +204,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/backgrounds/opening-screen.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0,0</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>375,188,750,375</rect>
+                <key>scale9Paddings</key>
+                <rect>375,188,750,375</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/backgrounds/the-field.jpg</key>
             <key type="filename">../images/source/backgrounds/the-pool.jpg</key>
             <struct type="IndividualSpriteSettings">
@@ -249,6 +264,7 @@
                     <filename>../images/source/backgrounds/engagement-zone.png</filename>
                     <filename>../images/source/cards/card-back.png</filename>
                     <filename>../images/source/cards/card-front.jpg</filename>
+                    <filename>../images/source/backgrounds/opening-screen.png</filename>
                     <filename>../images/source/backgrounds/dummy-background.jpg</filename>
                 </array>
             </struct>
@@ -260,6 +276,7 @@
         <key>ignoredWarnings</key>
         <array>
             <string>try-pro-features</string>
+            <string>pixijs-multipack-2023-05-25</string>
         </array>
         <key>commonDivisorX</key>
         <uint>1</uint>

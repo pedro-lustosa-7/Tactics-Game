@@ -35,7 +35,7 @@ defineProperties: {
     openingScreen.name = 'opening-screen';
 
     /// Plano de fundo
-    openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'dummy-background' ] );
+    openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'opening-screen' ] );
 
     /// Músicas
     Object.assign( openingScreen.soundTracks, {
@@ -57,8 +57,8 @@ defineProperties: {
 
     /// Estilo dos textos do menu
     menu.textStyle = new PIXI.TextStyle( {
-      fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 38, padding: m.assets.fonts.padding, fill: 'white', dropShadow: true,
-      dropShadowBlur: 3, dropShadowDistance: 4
+      fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 42, padding: m.assets.fonts.padding, fill: 'white',
+      dropShadow: true, dropShadowBlur: 3, dropShadowDistance: 4
     } );
 
     // Atribuição de propriedades de 'menu.sections'
@@ -240,7 +240,7 @@ Object.defineProperties( OpeningScreen, {
       configVersion: {
         // Identificadores
         let { version: versionContainer } = this,
-            versionText = versionContainer.addChild( new PIXI.BitmapText(
+            versionText = versionContainer.bitmap = versionContainer.addChild( new PIXI.BitmapText(
               `${ m.languages.snippets.version } ${ m.app.version }`, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -14 }
             ) );
 
@@ -256,21 +256,21 @@ Object.defineProperties( OpeningScreen, {
   setMenuSections: {
     value: function ( sectionsMenu, superMenu ) {
       // Identificadores
-      var { background, menu: { textStyle } } = this,
+      var { menu: { textStyle } } = this,
           { sections } = sectionsMenu,
           menuContainer = sectionsMenu.container = new PIXI.Container(),
-          marginTop = 0;
+          offsetY = 0;
 
       // Configurações do contedor do menu
 
       /// Posicionamento
-      menuContainer.position.set( 40, background.height * .25 );
+      menuContainer.position.set( 40, 80 );
 
       /// Visibilidade
       menuContainer.visible = false;
 
       /// Inserção na tela
-      background.addChild( menuContainer );
+      this.addChild( menuContainer );
 
       // Itera por seções do menu
       for( let sectionName in sections ) {
@@ -289,10 +289,13 @@ Object.defineProperties( OpeningScreen, {
         menuContainer.addChild( section.caption );
 
         /// Posicionamento vertical
-        section.caption.y = marginTop;
+        section.caption.y = offsetY;
 
         /// Interatividade
         section.caption.buttonMode = section.caption.interactive = true;
+
+        // Incrementa distância para colocação do próximo título
+        offsetY += section.caption.height + 12;
 
         /// Eventos
 
@@ -301,7 +304,7 @@ Object.defineProperties( OpeningScreen, {
           // Evento para emissão do som de avançar
           section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
-          // Evento para sua ação
+          // Evento para executar sua ação
           section.caption.addListener( 'click', section.action );
         }
 
@@ -325,9 +328,6 @@ Object.defineProperties( OpeningScreen, {
 
         // Caso seção tenha subseções, monta-as
         if( section.sections ) OpeningScreen.setMenuSections.call( this, section, sectionsMenu );
-
-        // Incrementa margem
-        marginTop += section.caption.height + 20;
       }
     }
   },
