@@ -83,7 +83,7 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.videos,
           // Ação ao se clicar
-          action: () => window.open( `https://youtu.be/Frd8RL4a4Xw`, 'youtube-channel' )
+          action: () => window.open( `https://youtu.be/W3qtLGfutc4`, 'youtube-video' )
         },
         // Voltar
         previous: {
