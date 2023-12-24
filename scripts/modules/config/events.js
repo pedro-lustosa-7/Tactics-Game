@@ -2526,6 +2526,14 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-any', target, handler, config )
     };
 
+    // Resolução da ação
+    actionChangeStart.resolution = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-resolution', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-resolution', target, handler, config )
+    };
+
     // Acionamento da ação
     actionChangeStart.commit = {
       // Adiciona evento
@@ -2534,7 +2542,31 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-commit', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-start-commit', 'action-change-start-any' );
+        return events.emitEvents( target, eventData, 'action-change-start-commit', 'action-change-start-resolution', 'action-change-start-any' );
+      }
+    };
+
+    // Cancelamento da ação
+    actionChangeStart.cancel = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-cancel', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-cancel', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-resolution', 'action-change-start-any' );
+      }
+    };
+
+    // Execução da ação pós-acionamento
+    actionChangeStart.postExecution = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-post-execution', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-post-execution', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-post-execution', 'action-change-start-any' );
       }
     };
 
@@ -2593,30 +2625,6 @@ defineProperties: {
         );
       }
     };
-
-    // Execução da ação pós-acionamento
-    actionChangeStart.postExecution = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'action-change-start-post-execution', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-post-execution', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-start-post-execution', 'action-change-start-any' );
-      }
-    };
-
-    // Cancelamento da ação
-    actionChangeStart.cancel = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'action-change-start-cancel', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-cancel', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-any' );
-      }
-    };
   }
 
   // Atribuição de propriedades de 'actionChangeEnd'
@@ -2632,6 +2640,14 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-any', target, handler, config )
     };
 
+    // Resolução da ação
+    actionChangeEnd.resolution = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-resolution', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-resolution', target, handler, config )
+    };
+
     // Acionamento da ação
     actionChangeEnd.commit = {
       // Adiciona evento
@@ -2640,7 +2656,31 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-commit', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-end-commit', 'action-change-end-any' );
+        return events.emitEvents( target, eventData, 'action-change-end-commit', 'action-change-end-resolution', 'action-change-end-any' );
+      }
+    };
+
+    // Cancelamento da ação
+    actionChangeEnd.cancel = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-cancel', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-cancel', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-resolution', 'action-change-end-any' );
+      }
+    };
+
+    // Execução da ação pós-acionamento
+    actionChangeEnd.postExecution = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-post-execution', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-post-execution', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-post-execution', 'action-change-end-any' );
       }
     };
 
@@ -2697,30 +2737,6 @@ defineProperties: {
         return events.emitEvents(
           target, eventData, 'action-change-end-prevent', 'action-change-end-interrupt', 'action-change-end-complete', 'action-change-end-any'
         );
-      }
-    };
-
-    // Execução da ação pós-acionamento
-    actionChangeEnd.postExecution = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'action-change-end-post-execution', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-post-execution', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-end-post-execution', 'action-change-end-any' );
-      }
-    };
-
-    // Cancelamento da ação
-    actionChangeEnd.cancel = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'action-change-end-cancel', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-cancel', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-any' );
       }
     };
   }

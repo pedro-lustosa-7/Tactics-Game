@@ -331,12 +331,11 @@ defineProperties: {
     }
 
     // Identificadores pós-validação
-    var { executionQueue } = m.GameAction,
-        actionConstructor = m.data.actions.find( action => action.name == constructorName ),
-        actionParameters = {},
-        lastQueuedAction = m.GameAction.progressQueue.oCycle( -1 ) ?? null,
+    var { progressQueue, executionQueue } = m.GameAction,
+        lastQueuedAction = progressQueue.oCycle( -1 ) ?? null,
         topmostAction = m.GameAction.currents[ 0 ],
-        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), m.app.timeoutDelay.average );
+        delayExecution = () => setTimeout( sockets.executeAction.bind( sockets, config ), m.app.timeoutDelay.average ),
+        actionParameters = {};
 
     // Caso ainda não esteja lá, adiciona objeto da ação ao arranjo de ações a serem executadas
     if( executionQueue.indexOf( actionObject ) == -1 ) executionQueue.push( actionObject );
@@ -344,8 +343,9 @@ defineProperties: {
     // Caso ainda haja ações de início do estágio sendo executadas, reprograma execução desta função para depois do fim da execução da última ação lá
     if( lastQueuedAction ) return m.events.actionChangeEnd.postExecution.add( lastQueuedAction, delayExecution, { once: true } );
 
-    // Caso já haja uma ação propagada sendo acionada, reprograma execução desta função para depois do acionamento desta ação
-    if( topmostAction?.isPropagated && !topmostAction.isCommitted ) return m.events.actionChangeEnd.commit.add( topmostAction, delayExecution, { once: true } );
+    // Caso já haja uma ação propagada sendo acionada, reprograma execução desta função para depois da resolução desta ação
+    if( topmostAction?.isPropagated && !topmostAction.isCommitted )
+      return m.events.actionChangeEnd.resolution.add( topmostAction, delayExecution, { once: true } );
 
     // Caso partida esteja em uma parada, reprograma execução desta função para depois da resolução da parada
     if( m.GameMatch.getActiveBreaks().length ) return m.events.breakEnd.any.add( m.GameMatch.current, delayExecution, { once: true } );
@@ -360,13 +360,14 @@ defineProperties: {
     actionParameters.isPropagated = true;
 
     // Gera ação
-    let action = new actionConstructor( actionParameters );
+    let actionConstructor = m.data.actions.find( action => action.name == constructorName ),
+        action = new actionConstructor( actionParameters );
 
     // Quando aplicável, ajusta ação segundo operações que variam por ação
     action.prepareExecution?.( actionObject );
 
-    // Adiciona evento para realizar ajustes à ação após o fim de seu acionamento ou cancelamento
-    for( let eventName of [ 'commit', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( action, adjustExecutionEnd, { context: sockets, once: true } );
+    // Adiciona evento para realizar ajustes à ação após o fim de sua resolução
+    m.events.actionChangeEnd.resolution.add( action, adjustExecutionEnd, { context: sockets, once: true } );
 
     // Aciona ação
     return ( action.currentExecution = action.execute() ).next();
