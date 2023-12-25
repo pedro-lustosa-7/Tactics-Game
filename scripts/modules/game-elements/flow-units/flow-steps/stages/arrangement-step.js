@@ -90,6 +90,9 @@ defineProperties: {
 
     /// Verifica condições para o fim da etapa
     step.checkEndConditions = function ( eventData = {} ) {
+      // Não executa função caso partida já tenha sido concluída
+      if( m.GameMatch.current?.stats.isFinished ) return;
+
       // Identificadores pré-validação
       var { eventCategory, eventPhase, eventType, eventTarget } = eventData;
 
