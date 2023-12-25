@@ -146,12 +146,6 @@ defineProperties: {
 
   // Inicia procura por uma partida
   sockets.enterMatchmaking = async function () {
-    // Não executa função caso usuário a procurar uma partida seja o global
-    if( m.GameUser.current.name == m.GameUser.globalUser )
-      return new m.AlertModal( {
-        text: m.languages.notices.getModalText( 'only-users-allowed' )
-      } ).insert();
-
     // Não executa função caso socket não esteja conectado
     if( !sockets.current.connected ) return m.noticeBar.show( m.languages.notices.getNetworkText( 'failed-request' ), 'lifted' );
 
@@ -189,7 +183,7 @@ defineProperties: {
     return m.GameScreen.change( new m.MatchScreen( {
       matchName: matchData.name,
       matchUsers: matchUsers,
-      matchDecks: [ matchUsers[ 0 ].decks[ 0 ], matchUsers[ 1 ].decks[ 0 ] ]
+      matchDecks: matchUsers.map( user => user.decks.find( deck => deck.validate( { shortCircuit: true } ).isValid ) )
     } ) );
   }
 

@@ -209,6 +209,12 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
+      case 'not-enough-valid-decks-for-simulate':
+        return 'You must have at least 2 valid decks in order to access the simulation mode.';
+      case 'not-enough-valid-decks-for-multiplayer':
+        return 'You must have at least 1 valid deck in order to access the multiplayer mode.';
+      case 'no-access-while-searching-for-match':
+        return 'You cannot access any other screen while you are searching for a match. To stop searching for a match, reload this screen.';
       case 'deck-set-limit-reached':
         return 'You have reached the limit of decks you can have. To build a new deck, you must first remove a current deck of yours.';
       case 'confirm-deck-set-removal':

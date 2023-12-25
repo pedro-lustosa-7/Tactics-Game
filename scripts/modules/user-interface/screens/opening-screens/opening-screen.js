@@ -104,18 +104,14 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.simulate,
           // Ação ao se clicar
-          action: () => m.GameScreen.change( new m.MatchScreen( {
-            matchName: 'sample-match',
-            matchUsers: [ m.GameUser.current, m.GameUser.current ],
-            matchDecks: [ m.GameUser.current.decks[ 0 ], m.GameUser.current.decks[ 1 ] ]
-          } ) )
+          action: () => OpeningScreen.enterSimulatedMatch()
         },
         // Multijogador
         multiplayer: {
           // Título
           caption: openingMenuTexts.multiplayer,
           // Ação ao se clicar
-          action: () => m.sockets.enterMatchmaking()
+          action: () => OpeningScreen.enterMatchmaking()
         },
         // Voltar
         previous: {
@@ -136,18 +132,14 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.view,
           // Ação ao se clicar
-          action: () => m.GameScreen.change( new m.DeckViewingScreen() )
+          action: () => OpeningScreen.enterDeckViewing()
         },
         // Montar
         build: {
           // Título
           caption: openingMenuTexts.build,
           // Ação ao se clicar
-          action: () => m.GameUser.current.decks.length < m.Deck.maxQuantity ?
-            m.GameScreen.change( new m.DeckBuildingScreen() ) :
-            new m.AlertModal( {
-              text: m.languages.notices.getModalText( 'deck-set-limit-reached' )
-            } ).insert()
+          action: () => OpeningScreen.enterDeckBuilding()
         },
         // Voltar
         previous: {
@@ -349,6 +341,70 @@ Object.defineProperties( OpeningScreen, {
 
       // Exibe supermenu
       this.superMenu.container.visible = true;
+    }
+  },
+  // Entra em uma partida simulada
+  enterSimulatedMatch: {
+    value: function () {
+      // Identificadores
+      var gameUser = m.GameUser.current,
+          decksToUse = gameUser.decks.filter( deck => deck.validate( { shortCircuit: true } ).isValid ).slice( 0, 2 );
+
+      // Caso usuário esteja buscando uma partida, indica que não é possível acessar tela desejada e encerra função
+      if( m.GameMatch.isInMatchmaking ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'no-access-while-searching-for-match' ) } ).insert();
+
+      // Caso usuário não tenha ao menos 2 baralhos válidos, notifica isso a ele e encerra função
+      if( decksToUse.length != 2 ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'not-enough-valid-decks-for-simulate' ) } ).insert();
+
+      // Avança para a tela de partidas
+      return m.GameScreen.change( new m.MatchScreen( {
+        matchName: 'sample-match',
+        matchUsers: [ gameUser, gameUser ],
+        matchDecks: decksToUse
+      } ) );
+    }
+  },
+  // Entra na busca de uma partida multijogador
+  enterMatchmaking: {
+    value: function () {
+      // Identificadores
+      var gameUser = m.GameUser.current,
+          isWithValidDeck = gameUser.decks.some( deck => deck.validate( { shortCircuit: true } ).isValid );
+
+      // Não executa função caso usuário a procurar uma partida seja o global
+      if( gameUser.name == m.GameUser.globalUser ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'only-users-allowed' ) } ).insert();
+
+      // Não executa função caso usuário não tenha um baralho válido
+      if( !isWithValidDeck ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'not-enough-valid-decks-for-multiplayer' ) } ).insert();
+
+      // Inicia procura por uma partida
+      return m.sockets.enterMatchmaking();
+    }
+  },
+  // Entra na tela de visualização de baralhos
+  enterDeckViewing: {
+    value: function () {
+      // Caso usuário esteja buscando uma partida, indica que não é possível acessar tela desejada e encerra função
+      if( m.GameMatch.isInMatchmaking ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'no-access-while-searching-for-match' ) } ).insert();
+
+      // Avança para a tela de visualização de baralhos
+      return m.GameScreen.change( new m.DeckViewingScreen() );
+    }
+  },
+  // Entra na tela de montagem de baralhos
+  enterDeckBuilding: {
+    value: function () {
+      // Identificadores
+      var userDecks = m.GameUser.current.decks;
+
+      // Caso usuário esteja buscando uma partida, indica que não é possível acessar tela desejada e encerra função
+      if( m.GameMatch.isInMatchmaking ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'no-access-while-searching-for-match' ) } ).insert();
+
+      // Caso usuário tenha alcançado o limite de baralhos montados, notifica isso a ele e encerra função
+      if( userDecks.length >= m.Deck.maxQuantity ) return new m.AlertModal( { text: m.languages.notices.getModalText( 'deck-set-limit-reached' ) } ).insert();
+
+      // Avança para a tela de montagem de baralhos
+      return m.GameScreen.change( new m.DeckBuildingScreen() );
     }
   },
   // Mostra modal para controle do áudio

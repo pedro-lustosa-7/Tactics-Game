@@ -209,6 +209,12 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
+      case 'not-enough-valid-decks-for-simulate':
+        return 'Deves ter ao menos 2 baralhos válidos para que possas acessar o modo de simulação.';
+      case 'not-enough-valid-decks-for-multiplayer':
+        return 'Deves ter ao menos 1 baralho válido para que possas acessar o modo de multijogador.';
+      case 'no-access-while-searching-for-match':
+        return 'Não podes acessar outras telas enquanto estiveres procurando uma partida. Para não procurares mais uma partida, recarrega a tela.';
       case 'deck-set-limit-reached':
         return 'Alcançaste o limite de baralhos montados. Para montares um baralho novo, deves primeiro remover um baralho atual teu.';
       case 'confirm-deck-set-removal':
