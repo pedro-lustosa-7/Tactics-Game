@@ -263,7 +263,7 @@ defineProperties: {
 
     // Identificadores
     var flowUnits = {
-          'round': 'R*', 'phase': '*P', 'step': '*S', 'turn': 'T*', 'period': '*P', 'block': 'B*', 'segment': 'S*', 'parity': 'P*'
+          'round': 'R*', 'phase': '*P', 'step': '*S', 'turn': 'T*', 'period': '*P', 'block': '*B', 'segment': 'S*', 'parity': 'P*'
         },
         flowChainArray = flowChain.split( '.' ),
         flowText = '';
@@ -281,9 +281,6 @@ defineProperties: {
 
       // Para turnos, ajusta nome do estágio de modo que apenas releve seu número
       if( flowUnit == 'turn' ) stageName = stageName.replace( /\D/g, '' )
-
-      // Para blocos dos períodos intersticiais, troca posição da sigla do bloco em sua abreviação
-      else if( flowUnit == 'block' && !/\d/.test( stageName ) ) flowId = '*B'
 
       // Para paridades, substitui palavra indicadora da paridade por um número a lhe indicar
       else if( flowUnit == 'parity' ) stageName = stageName == 'odd' ? '1' : '2';

@@ -358,6 +358,8 @@ import * as m from '../../../../modules.js';
         return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
       case 'no-valid-attachers':
         return 'Não há vinculantes válidos para o equipamento alvo.';
+      case 'target-must-not-be-forwardable':
+        return 'O ente alvo não deve estar adiantável.';
       case 'attacher-invalid-attack':
         return `O vinculante deve ter o ataque "${ config.attack }".`;
       case 'shoot-invalid-damage':
@@ -1740,17 +1742,17 @@ import * as m from '../../../../modules.js';
             // Retorno do final do trecho para caso estágio seja um bloco
             if( expireStage instanceof m.FlowBlock ) return `fim do ${ expireStage.displayName.toLowerCase() }`;
 
-            // Captura nome do bloco em que estágio de expiração está
-            let blockName = expireStage.getParent( 'block' ).displayName.toLowerCase();
+            // Captura nome do bloco em que estágio de expiração possa estar
+            let blockName = expireStage.getParent( 'block' )?.displayName.toLowerCase();
 
             // Retorno do final do trecho para caso estágio seja um segmento
-            if( expireStage instanceof m.FlowSegment ) return `fim do ${ expireStage.displayName.toLowerCase() } do ${ blockName }`;
+            if( expireStage instanceof m.FlowSegment ) return `fim do ${ expireStage.displayName.toLowerCase() }${ blockName ? ` do ${ blockName }` : '' }`;
 
             // Captura nome do segmento em que estágio de expiração está
             let segmentName = expireStage.getParent( 'segment' ).displayName.toLowerCase();
 
             // Retorno do final do trecho para caso estágio seja uma paridade
-            if( expireStage instanceof m.FlowParity ) return `fim da ${ expireStageName } do ${ segmentName } do ${ blockName }`;
+            if( expireStage instanceof m.FlowParity ) return `fim da ${ expireStageName } do ${ segmentName }${ blockName ? ` do ${ blockName }` : '' }`;
           } )();
         }
 

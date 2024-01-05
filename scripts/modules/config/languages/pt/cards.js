@@ -1051,7 +1051,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber a melhor maneira de proceder ante cada situação em que esteja.',
                 effects:
-                  'Ao início do combate seguinte ao uso deste apetrecho: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa é aumentada até que seja 10, sendo esse ajuste desfeito ao fim do pós-combate que se seguir.'
+                  'Alvo não deve estar adiantável.\n\n' +
+                  'Alvo se torna adiantável.'
               };
             case 'nimbleness-potion':
               return {
@@ -1599,7 +1600,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas percebe que há algo de errado com o ar que respira quando é tarde demais.',
                 effects:
-                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos consecutivos durante os que estiverem em alvo.'
+                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 3 segmentos consecutivos durante os que estiverem em alvo.'
               };
             case 'auspicious-winds':
               return {
@@ -1783,7 +1784,7 @@ import * as m from '../../../../modules.js';
                   'O plano material é apenas um dos muitos no universo. Os outros, coletivamente chamados de astral, contém realidades pouco compreendidas, mas acessíveis por consciências fora de um corpo físico.',
                 effects:
                   'Alvo é sempre dono, que não deve: ser um espírito; estar em uma zona de engajamento.\n\n' +
-                  'Ao ser sustentada, esta magia é desusada, e dono se torna projetado.'
+                  'Dono se torna projetado.'
               };
             case 'akashic-borrowing':
               return {

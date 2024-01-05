@@ -358,6 +358,8 @@ import * as m from '../../../../modules.js';
         return 'The attacher has already reached their attachment limit for the item\'s equipage.';
       case 'no-valid-attachers':
         return 'There are no valid attachers for the target item.';
+      case 'target-must-not-be-forwardable':
+        return 'The target being must not be forwardable.';
       case 'attacher-invalid-attack':
         return `The attacher must have the attack "${ config.attack }".`;
       case 'shoot-invalid-damage':
@@ -1741,17 +1743,17 @@ import * as m from '../../../../modules.js';
             // Retorno do final do trecho para caso estágio seja um bloco
             if( expireStage instanceof m.FlowBlock ) return `end of ${ expireStage.displayName.toLowerCase() }`;
 
-            // Captura nome do bloco em que estágio de expiração está
-            let blockName = expireStage.getParent( 'block' ).displayName.toLowerCase();
+            // Captura nome do bloco em que estágio de expiração possa estar
+            let blockName = expireStage.getParent( 'block' )?.displayName.toLowerCase();
 
             // Retorno do final do trecho para caso estágio seja um segmento
-            if( expireStage instanceof m.FlowSegment ) return `end of ${ expireStage.displayName.toLowerCase() } of ${ blockName }`;
+            if( expireStage instanceof m.FlowSegment ) return `end of ${ expireStage.displayName.toLowerCase() }${ blockName ? ` of ${ blockName }` : '' }`;
 
             // Captura nome do segmento em que estágio de expiração está
             let segmentName = expireStage.getParent( 'segment' ).displayName.toLowerCase();
 
             // Retorno do final do trecho para caso estágio seja uma paridade
-            if( expireStage instanceof m.FlowParity ) return `end of ${ expireStageName } of ${ segmentName } of ${ blockName }`;
+            if( expireStage instanceof m.FlowParity ) return `end of ${ expireStageName } of ${ segmentName }${ blockName ? ` of ${ blockName }` : '' }`;
           } )();
         }
 

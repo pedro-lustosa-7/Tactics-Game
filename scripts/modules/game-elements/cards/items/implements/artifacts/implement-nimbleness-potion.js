@@ -87,11 +87,11 @@ defineProperties: {
       // Prepara efeito a ocorrer no pós-combate
       postCombat.scheduleEffect.call( implement );
 
-      // Adiciona evento para remover dados do efeito da magia ao fim do próximo pós-combate
+      // Adiciona evento para remover dados do efeito do equipamento ao fim do próximo pós-combate
       m.events.flowChangeEnd.finish.add( postCombat, this.clearData, { context: this, once: true } );
     }
 
-    /// Aplica efeito da magia a ser resolvido no pós-combate
+    /// Aplica efeito do equipamento a ser resolvido no pós-combate
     effects.applyPostCombatEffect = function () {
       // Identificadores
       var { affectedBeing } = this;
@@ -139,7 +139,7 @@ defineProperties: {
       }
     }
 
-    /// Limpa dados do efeito da magia
+    /// Limpa dados do efeito do equipamento
     effects.clearData = function ( eventData = {} ) {
       // Identificadores pré-validação
       var { eventCategory, eventType, eventTarget } = eventData,

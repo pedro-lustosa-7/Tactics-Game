@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Exibe o preço das cartas que atenderem aos argumentos passados
 window.logCardsPrice = function ( primitiveType, condition ) {
   // Validação
-  
+
   /// De 'primitiveType'
   m.oAssert( [ 'all', 'creatures', 'items', 'spells' ].includes( primitiveType ) );
 

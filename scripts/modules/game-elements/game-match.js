@@ -317,7 +317,7 @@ defineProperties: {
         // Identificadores
         let ownerParity = being.getRelationships().owner.parity,
             beingSegmentNumber = being.content.stats.attributes.current.initiative,
-            moveSegment = matchFlow.period.getChild( 'block-2' ).getChild( `segment-${ beingSegmentNumber }` ),
+            moveSegment = matchFlow.period.getChild( `segment-${ beingSegmentNumber }` ),
             moveParity = moveSegment.getChild( `${ ownerParity }-parity` );
 
         // Gera jogada para o ente, e a adiciona ao palco do fluxo atual

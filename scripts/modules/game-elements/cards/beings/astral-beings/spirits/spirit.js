@@ -134,7 +134,7 @@ defineProperties: {
     spiritAttributes.energy = 10;
 
     /// Iniciativa
-    spiritAttributes.initiative = 4;
+    spiritAttributes.initiative = 8;
 
     /// Poder
     spiritAttributes.power = summoner.content.stats.combativeness.channeling.paths.voth.skill;

@@ -29,7 +29,7 @@ export const mixinAttributes = function () {
       }
 
       // Identificadores
-      var attributeCeil = attribute == 'health' ? Infinity : attribute == 'energy' ? 20 : 10,
+      var attributeCeil = attribute == 'health' ? Infinity : attribute == 'energy' ? 20 : attribute == 'initiative' ? 15 : 10,
           currentAttribute = this.current[ attribute ],
           changeNumber = attribute == 'health' ?
             Math.round( currentAttribute * ( 1 + ( .05 * number ) ) ) - currentAttribute :
@@ -222,7 +222,8 @@ export const mixinAttributes = function () {
       var [ baseValue, currentValue ] = [ this.base[ attribute ], this.current[ attribute ] ],
           attributeModifiers = this.changes[ attribute ],
           modifiersSum = attributeModifiers.reduce( ( accumulator, current ) => accumulator += current.value, 0 ),
-          finalResult = Math.max( 0, Math.min( 10, baseValue + modifiersSum ) ),
+          attributeCeil = attribute == 'initiative' ? 15 : 10,
+          finalResult = Math.max( 0, Math.min( attributeCeil, baseValue + modifiersSum ) ),
           valueToApply = currentValue - finalResult;
 
       // Realiza atualização do valor do atributo alvo

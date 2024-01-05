@@ -168,7 +168,7 @@ defineProperties: {
           flowRostrum = this.getParent( 'period' ) ?? this.getParent( 'turn' ),
           eventTargets = [ this, flowRostrum ].filter( stage => stage );
 
-      // Sinaliza início do desenvolvimento da jogada
+      // Sinaliza início da remoção da jogada
       for( let eventTarget of eventTargets ) m.events.moveChangeStart.remove.emit( eventTarget, { move: this } );
 
       // Caso jogada atualmente exista no arranjo de jogadas, remove-a de lá
@@ -183,7 +183,7 @@ defineProperties: {
       // Desvincula jogada de estágio ascendente
       move.parent = null;
 
-      // Sinaliza fim do desenvolvimento da jogada
+      // Sinaliza fim da remoção da jogada
       for( let eventTarget of eventTargets ) m.events.moveChangeEnd.remove.emit( eventTarget, { move: this } );
 
       // Retorna jogada

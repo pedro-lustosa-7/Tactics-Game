@@ -33,18 +33,9 @@ Fluxo Completo de Tactics
               Segmentos
                 Paridades
           Período do Combate
-            Bloco 3
-              Segmentos
-                Paridades
-                  Jogadas
-            Bloco 2
-              Segmentos
-                Paridades
-                  Jogadas
-            Bloco 1
-              Segmentos
-                Paridades
-                  Jogadas
+            Segmentos
+              Paridades
+                Jogadas
           Período do Pós-Combate
             Bloco dos Entes
               Segmentos
@@ -58,22 +49,6 @@ Fluxo Completo de Tactics
           Período da Remobilização
             Paridades
               Jogadas
-
----------------------------------------------------------------------------------------------------
-
-Blocos do Período do Combate
-  Bloco 3: (
-    Comandantes,
-    Criaturas Adiantadas
-  )
-  Bloco 2: (
-    Comandantes Adiados,
-    Criaturas
-  )
-  Bloco 1: (
-    Comandantes Adiados,
-    Criaturas Adiadas
-  )
 
 ---------------------------------------------------------------------------------------------------
 

@@ -310,9 +310,8 @@ defineProperties: {
       setAtNewParity: {
         // Identificadores
         let beingInitiative = this.content.stats.attributes.current.initiative,
-            blockName = this.readiness.isForwarded || this.content.stats.command ? 'block-3' : 'block-2',
             parityName = this.getRelationships().owner.parity + '-parity',
-            targetParity = matchFlow.period.getChild( blockName ).getChild( `segment-${ beingInitiative }` )?.getChild( parityName );
+            targetParity = matchFlow.period.getChild( `segment-${ beingInitiative }` )?.getChild( parityName );
 
         // Para caso nova paridade exista
         if( targetParity ) {
@@ -844,8 +843,8 @@ defineProperties: {
     /// Indica estado de preparo do ente
     readiness.status = 'unprepared';
 
-    /// Indica se ente está adiantado
-    readiness.isForwarded = false;
+    /// Indica se ente pode ser adiantado no próximo combate
+    readiness.isForwardable = false;
 
     /// Efeitos que estão afetando a disponbilidade
     readiness.relatedEffects = {};
@@ -929,17 +928,53 @@ defineProperties: {
   // Restaura estatísticas de todos os entes não alheados
   Being.restoreStats = function ( eventData = {} ) {
     // Identificadores
-    var targetBeings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+    var matchBeings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
         { eventCategory, eventType, eventTarget } = eventData;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'begin' && eventTarget.name.startsWith( 'pre-combat' ) );
 
     // Restaura estatísticas de entes alvo
-    for( let being of targetBeings ) being.resetDynamicStats();
+    for( let being of matchBeings ) being.resetDynamicStats();
   }
 
-  // Desprepara entes, e define os a serem considerados adiantados no próximo combate
+  // Adianta entes que devam ser adiantados
+  Being.forwardBeings = function ( eventData = {} ) {
+    // Identificadores
+    var matchBeings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
+        { eventCategory, eventType, eventTarget } = eventData,
+        { frames } = m.GameScreen.current;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget.name.startsWith( 'pre-combat' ) );
+
+    // Itera por entes da partida
+    for( let being of matchBeings ) {
+      // Identificadores
+      let beingAttributes = being.content.stats.attributes,
+          formerForwardable = being.readiness.isForwardable;
+
+      // Caso ente não esteja ativo, indica que ele não pode ser adiantado
+      if( being.activity != 'active' ) being.readiness.isForwardable = false;
+
+      // Caso iniciativa de ente já tenha alcançado o limite, indica que ele não pode ser adiantado
+      if( beingAttributes.current.initiative >= 15 ) being.readiness.isForwardable = false;
+
+      // Caso ente tenha estado adiantável, mas não esteja mais, transmite essa informação para molduras que estejam o exibindo
+      if( formerForwardable != being.readiness.isForwardable )
+        frames.filter( frame => frame.content.container?.source == being ).forEach( frame =>
+          frame.content.updateCard( { targetComponents: [ 'cardHeading' ] } )
+        );
+
+      // Filtra entes que não possam ser adiantados
+      if( !being.readiness.isForwardable ) continue;
+
+      // Aplica a ente condição de adiantado
+      new m.ConditionForwarded().apply( being );
+    }
+  }
+
+  // Desprepara entes, e define os a poderem ser adiantados no próximo combate
   Being.resetReadiness = function ( eventData = {} ) {
     // Identificadores
     var matchBeings = m.GameMatch.current.decks.getAllCards( { skipAssets: true, skipSideDeck: true } ),
@@ -956,9 +991,17 @@ defineProperties: {
       // Desprepara ente
       being.readiness.change( 'unprepared' );
 
-      // Para criaturas, define adiantamento do ente para o próximo combate
-      if( !being.content.stats.command )
-        being.readiness.isForwarded = Boolean( beingMoves.length ) && beingMoves.every( move => !move.development );
+      // Para caso ente tenha jogadas e nenhuma tenha sido desenvolvida
+      if( beingMoves.length && beingMoves.every( move => !move.development ) ) {
+        // Identificadores
+        let framesWithCard = m.GameScreen.current.frames.filter( frame => frame.content.container?.source == being );
+
+        // Define que ente pode ser adiantado no próximo combate
+        being.readiness.isForwardable = true;
+
+        // Atualiza molduras que atualmente exibem a carta
+        framesWithCard.forEach( frame => frame.content.updateCard( { targetComponents: [ 'cardHeading' ] } ) );
+      }
     }
   }
 

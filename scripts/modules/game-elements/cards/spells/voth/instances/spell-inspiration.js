@@ -119,7 +119,7 @@ defineProperties: {
     currentFlowCost.toChannel = 2;
 
     /// Custo de fluxo para sustentação
-    currentFlowCost.toSustain = 2;
+    currentFlowCost.toSustain = 1;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost'
     let currentManaCost = currentStats.manaCost;

@@ -45,7 +45,7 @@ defineProperties: {
     let currentAttributes = salamander.content.stats.attributes.current;
 
     /// Iniciativa
-    currentAttributes.initiative = 5;
+    currentAttributes.initiative = 12;
 
     /// Agilidade
     currentAttributes.agility = 7;

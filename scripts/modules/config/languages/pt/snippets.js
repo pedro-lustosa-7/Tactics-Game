@@ -121,25 +121,22 @@ import * as m from '../../../../modules.js';
         // Identificadores
         var actionPlayer = action.committer.getRelationships().controller,
             matchFlow = m.GameMatch.current.flow,
-            flowSegments = matchFlow.period.children.flatMap( block => block.children ),
-            currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
             currentParityIndex = matchFlow.segment.children.indexOf( matchFlow.parity ),
             parityModifier = 0,
-            isToSustain = [ 'action-sustain', 'action-expel', 'action-leech' ].includes( action.name ),
-            targetSegment, targetBlock;
+            isToSustain = [ 'action-sustain', 'action-expel', 'action-leech' ].includes( action.name );
 
         // Caso paridade do acionante ainda esteja por vir no segmento atual, incrementa modificador de paridade
         if( currentParityIndex < matchFlow.segment.children.findIndex( parityStage => actionPlayer.parity == parityStage.parity ) ) parityModifier++;
 
         // Captura segmento de [conclusão/sustentação] da ação alvo
-        targetSegment = flowSegments[ currentSegmentIndex + ( action.flowCost - action.committer.actions.spentFlowCost ) - parityModifier ] ?? null;
+        let targetSegment = matchFlow.period.getStageFrom( matchFlow.segment, action.flowCost - action.committer.actions.spentFlowCost - parityModifier );
 
-        // Captura bloco de [conclusão/sustentação] da ação alvo
-        targetBlock = targetSegment?.parent;
+        // Captura paridade de [conclusão/sustentação] da ação alvo
+        let targetParity = targetSegment?.getChild( `${ actionPlayer.parity }-parity` ) ?? null;
 
         // Retorna texto sobre previsão de [conclusão/sustentação] da ação
         return targetSegment ?
-          `\n${ isToSustain ? 'Sustentação' : 'Conclusão' } no ${ targetSegment.displayName } do ${ targetBlock.displayName }` :
+          `\n${ isToSustain ? 'Sustentação' : 'Conclusão' } na ${ targetParity.displayName.toLowerCase() } do ${ targetSegment.displayName.toLowerCase() }` :
           `\nSem previsão de ${ isToSustain ? 'sustentação' : 'conclusão' }`;
       }
     }
@@ -337,6 +334,9 @@ import * as m from '../../../../modules.js';
 
     // Custo de fluxo gasto
     snippets.spentFlowCost = 'Custo de fluxo gasto';
+
+    // Indicação de se ente está adiantável
+    snippets.isForwardable = 'Está adiantável';
 
     // Usuário global
     snippets.globalUser = 'Visitante';

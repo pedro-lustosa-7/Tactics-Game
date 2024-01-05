@@ -624,8 +624,11 @@ defineProperties: {
     // Adiciona ao valor em moedas do humanoide valor derivado de seus pontos de vida
     coins.current += Math.floor( attributes.current.health / 3 );
 
+    // Adiciona ao valor em moedas do humanoide valor derivado de sua iniciativa
+    coins.current += Math.max( attributes.current.initiative - 4, 0 ) * 2;
+
     // Adiciona ao valor em moedas do humanoide valor derivado de seus outros atributos
-    for( let key of [ 'initiative', 'stamina', 'agility', 'will' ] ) coins.current += attributes.current[ key ] * 2;
+    for( let key of [ 'stamina', 'agility', 'will' ] ) coins.current += attributes.current[ key ] * 2;
 
     // Adiciona ao valor em moedas do humanoide valor derivado de suas habilidades de luta
     addFightingCoins: {

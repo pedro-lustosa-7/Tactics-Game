@@ -70,7 +70,7 @@ defineProperties: {
     let effects = content.effects;
 
     /// Intervalo de segmentos até adição do próximo marcador de enfermo
-    effects.diseasedInterval = 5;
+    effects.diseasedInterval = 3;
 
     /// Ativa efeito da magia
     effects.enable = function () {

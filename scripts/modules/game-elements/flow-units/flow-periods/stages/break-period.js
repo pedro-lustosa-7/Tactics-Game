@@ -29,8 +29,8 @@ export const BreakPeriod = function ( config = {} ) {
 
   /// Atribuição dos estágios descendentes
   this.children.push(
-    new m.FlowBlock( { name: 'being-block', parent: this, segments: 10 } ),
-    new m.FlowBlock( { name: 'item-block', parent: this, segments: 10 } ),
+    new m.FlowBlock( { name: 'being-block', parent: this, segments: 15 } ),
+    new m.FlowBlock( { name: 'item-block', parent: this, segments: 15 } ),
     new m.FlowBlock( { name: 'spell-block', parent: this, segments: 20 } )
   );
 
@@ -46,6 +46,9 @@ export const BreakPeriod = function ( config = {} ) {
 
     // Adição dos pontos de destino intransitivos pré-definidos
     m.events.flowChangeEnd.begin.add( this, eventData => m.GameMatch.current.players.addDefaultFatePoints( eventData ) );
+
+    // Determinação de entes adiantados
+    m.events.flowChangeStart.finish.add( this, m.Being.forwardBeings, { context: m.Being } );
 
     // Aplicação dos posicionamentos de ajuste
     m.events.flowChangeEnd.finish.add( this, () => m.GameMatch.current.environments.field.applyAdjustmentPlacements() );

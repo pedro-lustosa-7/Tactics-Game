@@ -16,12 +16,11 @@ export const CombatPeriod = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição dos estágios descendentes
-  this.children.push(
-    new m.FlowBlock( { name: 'block-3', parent: this, segments: 10 } ),
-    new m.FlowBlock( { name: 'block-2', parent: this, segments: 10 } ),
-    new m.FlowBlock( { name: 'block-1', parent: this, segments: 10 } )
-  );
+  /// Atribuição de estágios descendentes
+  for( let i = 15; i; i-- )
+    this.children.push( new m.FlowSegment( {
+      name: `segment-${ i }`, displayName: `${ m.languages.keywords.getFlow( 'segment' ) } ${ i }`, parent: this
+    } ) );
 
   // Eventos
 
@@ -72,36 +71,18 @@ defineProperties: {
           card => card.activity == 'active' || card instanceof m.Goblin && card.activity == 'suspended'
         );
 
-      // Itera por blocos do período
-      for( let block of this.children ) {
-        // Encerra iteração ao chegar ao bloco 1
-        if( block.name == 'block-1' ) break;
+      // Itera por segmentos do período
+      for( let segment of this.children ) {
+        // Captura número do segmento alvo
+        let segmentNumber = segment.name.replace( /\D/g, '' );
 
-        // Itera por segmentos do bloco alvo
-        for( let segment of block.children ) {
-          // Captura número do segmento alvo
-          let segmentNumber = segment.name.replace( /\D/g, '' );
+        // Itera por paridades do segmento alvo
+        for( let parityStage of segment.children ) {
+          // Captura entes da paridade alvo cuja iniciativa corresponda ao número do segmento
+          let segmentBeings = beings[ parityStage.parity ].filter( being => being.content.stats.attributes.current.initiative == segmentNumber );
 
-          // Itera por paridades do segmento alvo
-          for( let parityStage of segment.children ) {
-            // Captura entes da paridade alvo cuja iniciativa corresponda ao número do segmento
-            let segmentBeings = beings[ parityStage.parity ].filter( being => being.content.stats.attributes.current.initiative == segmentNumber );
-
-            // Apenas avança caso haja entes para a paridade alvo
-            if( !segmentBeings.length ) continue;
-
-            // Afunila entes alvo segundo bloco atual
-            switch( block.name ) {
-              case 'block-3':
-                segmentBeings = segmentBeings.filter( being => being.content.stats?.command || being.readiness.isForwarded );
-                break;
-              case 'block-2':
-                segmentBeings = segmentBeings.filter( being => !being.content.stats?.command && !being.readiness.isForwarded );
-            }
-
-            // Gera jogada por ente válido, e a adiciona ao palco atual
-            for( let being of segmentBeings ) new m.FlowMove( { parent: parityStage, source: being } ).add();
-          }
+          // Gera jogada por ente válido, e a adiciona ao palco atual
+          for( let being of segmentBeings ) new m.FlowMove( { parent: parityStage, source: being } ).add();
         }
       }
 
@@ -503,11 +484,8 @@ defineProperties: {
       // Identificadores
       var paritiesArray = [];
 
-      // Itera por blocos do período
-      for( let block of this.children ) {
-        // Itera por segmentos do período, e captura suas paridades
-        for( let segment of block.children ) paritiesArray.push( segment.children );
-      }
+      // Itera por segmentos do período, e captura suas paridades
+      for( let segment of this.children ) paritiesArray.push( segment.children );
 
       // Retorna arranjo de paridades
       return paritiesArray;
@@ -517,7 +495,7 @@ defineProperties: {
     period.getStageFrom = function ( referenceStage, deviation ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ m.FlowBlock, m.FlowSegment, m.FlowParity ].some( constructor => referenceStage instanceof constructor ) );
+        m.oAssert( [ m.FlowSegment, m.FlowParity ].some( constructor => referenceStage instanceof constructor ) );
         m.oAssert( referenceStage.getParent( 'period' ) == this );
         m.oAssert( Number.isInteger( deviation ) );
       }
@@ -534,11 +512,8 @@ defineProperties: {
 
       /// Retorna arranjo com todos os estágios do período que tenham a mesma unidade de fluxo que o de referência
       function getTargetStages() {
-        // Para caso estágio de referência seja um bloco
-        if( referenceStage instanceof m.FlowBlock ) return this.children;
-
         // Para caso estágio de referência seja um segmento
-        if( referenceStage instanceof m.FlowSegment ) return this.children.flatMap( block => block.children );
+        if( referenceStage instanceof m.FlowSegment ) return this.children;
 
         // Para caso estágio de referência seja uma paridade
         return this.getParities().flat().filter( parityStage => parityStage.parity == referenceStage.parity );

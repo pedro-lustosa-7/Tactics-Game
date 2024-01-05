@@ -631,6 +631,7 @@ export { GameCondition } from './modules/game-elements/conditions/game-condition
 
 ///// Condições Binárias
 export { BinaryCondition } from './modules/game-elements/conditions/binary-conditions/binary-condition.js';
+export { ConditionForwarded } from './modules/game-elements/conditions/binary-conditions/instances/condition-forwarded.js';
 export { ConditionIncapacitated } from './modules/game-elements/conditions/binary-conditions/instances/condition-incapacitated.js';
 export { ConditionStunned } from './modules/game-elements/conditions/binary-conditions/instances/condition-stunned.js';
 export { ConditionGuarded } from './modules/game-elements/conditions/binary-conditions/instances/condition-guarded.js';

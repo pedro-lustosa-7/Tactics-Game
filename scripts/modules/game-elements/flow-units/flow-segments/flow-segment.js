@@ -11,7 +11,7 @@ export const FlowSegment = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( config.name && config.displayName );
-    m.oAssert( config.parent instanceof m.FlowBlock );
+    m.oAssert( [ m.FlowBlock, m.CombatPeriod ].some( constructor => config.parent instanceof constructor ) );
   }
 
   // Configurações pré-superconstrutor

@@ -1051,7 +1051,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When I drink this potion, I become more attentive, and immediately feel like I know the best way to proceed in every situation I find myself in.',
                 effects:
-                  'At the start of the combat following this implement\'s use: if target is a creature that is not forwarded, they become forwarded; otherwise, their initiative is increased until it is 10, with this adjustment being undone at the end of the following post-combat.'
+                  'Target must not be forwardable.\n\n' +
+                  'Target becomes forwardable.'
               };
             case 'nimbleness-potion':
               return {
@@ -1600,7 +1601,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Some describe it as exuding a faint putrid smell, but most only realize that there is something wrong with the air they breathe when it is too late.',
                 effects:
-                  'In combats, biotic beings gain 1 diseased marker at the end of every 5 consecutive segments during which they are in target.'
+                  'In combats, biotic beings gain 1 diseased marker at the end of every 3 consecutive segments during which they are in target.'
               };
             case 'auspicious-winds':
               return {
@@ -1784,7 +1785,7 @@ import * as m from '../../../../modules.js';
                   'The material plane is only one of many in the universe. The others, collectively known as the astral, contain realities little understood, but accessible by consciousnesses outside a physical body.',
                 effects:
                   'Target is always owner, who must not: be a spirit; be in an engagement zone.\n\n' +
-                  'When sustained, this spell is disused, and owner becomes projected.'
+                  'Owner becomes projected.'
               };
             case 'akashic-borrowing':
               return {

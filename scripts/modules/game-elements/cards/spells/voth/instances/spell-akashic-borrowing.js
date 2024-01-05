@@ -52,7 +52,7 @@ defineProperties: {
     let currentFlowCost = currentStats.flowCost;
 
     /// Custo de fluxo para canalização
-    currentFlowCost.toChannel = 5;
+    currentFlowCost.toChannel = 3;
   }
 
   // Ordem inicial das variações desta carta na grade

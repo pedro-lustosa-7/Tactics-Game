@@ -27,9 +27,6 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-astral-projection';
 
-    /// Indica se magia deve ser vinculada ao alvo
-    spell.isToAttach = true;
-
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 
@@ -46,7 +43,7 @@ defineProperties: {
     typeset.availability = 2;
 
     /// Duração
-    typeset.duration = 'sustained';
+    typeset.duration = 'immediate';
 
     // Atribuição de propriedades de 'content.stats.current'
     let currentStats = content.stats.current;
@@ -57,8 +54,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
 
-    /// Custo de fluxo para sustentação
-    currentFlowCost.toSustain = 10;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 5;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
@@ -70,7 +67,7 @@ defineProperties: {
         m.oAssert( owner instanceof m.Being );
         m.oAssert( owner.content.stats.combativeness?.channeling );
         m.oAssert( !spell.owner || spell.owner == owner );
-        m.oAssert( [ m.ActionChannel, m.ActionSustain ].some( constructor => action instanceof constructor ) );
+        m.oAssert( action instanceof m.ActionChannel );
       }
 
       // Invalida dono caso ele seja um ente astral
@@ -100,20 +97,20 @@ defineProperties: {
       return action.currentExecution.next();
     }
 
-    /// Provoca efeito relativo à sustentação da magia
-    effects.sustainEffect = function ( eventData = {} ) {
+    /// Provoca efeito relativo ao uso da magia
+    effects.useEffect = function ( eventData = {} ) {
       // Identificadores
       var { eventCategory, eventType, eventTarget } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'sustain' && eventTarget == spell );
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' && eventTarget == spell );
+
+      // Caso efeito da magia esteja inativo, não executa função
+      if( !this.isEnabled ) return;
 
       // Identificadores
       var { target } = spell,
           projectedCondition = new m.ConditionProjected();
-
-      // Indica que magia não deve mais ser sustentada
-      spell.isToStopSustain = true;
 
       // Torna o alvo da magia projetado
       projectedCondition.apply( target );

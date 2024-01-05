@@ -41,7 +41,7 @@ defineProperties: {
     action.targetStages = [ m.CombatPeriod ];
 
     /// Custo de fluxo
-    action.flowCost = 5;
+    action.flowCost = 3;
 
     /// Executa operação da ação
     action.execute = function * () {

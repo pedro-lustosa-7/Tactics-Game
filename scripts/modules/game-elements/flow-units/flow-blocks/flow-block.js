@@ -11,7 +11,8 @@ export const FlowBlock = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( config.name );
-    m.oAssert( config.parent instanceof m.FlowPeriod );
+    m.oAssert( config.parent instanceof m.BreakPeriod );
+    m.oAssert( Number.isInteger( config.segments ) && config.segments > 0 );
   }
 
   // Configurações pré-superconstrutor
@@ -20,9 +21,7 @@ export const FlowBlock = function ( config = {} ) {
   this.name = config.name;
 
   /// Atribuição do nome de exibição
-  this.displayName = config.parent instanceof m.CombatPeriod ?
-    `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.name.replace( /\D/g, '' ) }` :
-    m.languages.keywords.getFlow( this.name );
+  this.displayName = m.languages.keywords.getFlow( this.name );
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
@@ -32,7 +31,7 @@ export const FlowBlock = function ( config = {} ) {
   /// Atribuição de estágios descendentes
   for( let i = config.segments; i; i-- )
     this.children.push( new m.FlowSegment( {
-      name: `segment-${i}`, displayName: `${ m.languages.keywords.getFlow( 'segment' ) } ${i}`, parent: this
+      name: `segment-${ i }`, displayName: `${ m.languages.keywords.getFlow( 'segment' ) } ${ i }`, parent: this
     } ) );
 }
 

@@ -55,7 +55,7 @@ defineProperties: {
     currentAttributes.health = 1;
 
     /// Iniciativa
-    currentAttributes.initiative = 9;
+    currentAttributes.initiative = 14;
 
     /// Vigor
     currentAttributes.stamina = 1;

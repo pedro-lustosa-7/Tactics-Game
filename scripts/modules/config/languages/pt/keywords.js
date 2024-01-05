@@ -829,6 +829,8 @@ import * as m from '../../../../modules.js';
     keywords.getCondition = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string?.replace( /^condition-/, '' ) ) {
+        case 'forwarded':
+          return 'Adiantado';
         case 'incapacitated':
           return 'Indefeso';
         case 'stunned':

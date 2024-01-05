@@ -122,9 +122,7 @@ defineProperties: {
     condition.updateStage = function () {
       // Identificadores
       var matchFlow = m.GameMatch.current.flow,
-          flowSegments = matchFlow.period.children.flatMap( block => block.children ),
-          currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
-          newExpireStage = flowSegments[ currentSegmentIndex + ( this.markers - 1 ) ];
+          newExpireStage = matchFlow.period.getStageFrom( matchFlow.segment, this.markers - 1 );
 
       // Caso haja um estágio de término atual, remove evento para remoção da condição nesse estágio
       if( this.expireStage ) m.events.flowChangeEnd.finish.remove( this.expireStage, this.drop, { context: this } );
@@ -228,9 +226,7 @@ defineProperties: {
 
         // Identificadores
         let matchFlow = m.GameMatch.current.flow,
-            flowSegments = matchFlow.period.children.flatMap( block => block.children ),
-            currentSegmentIndex = flowSegments.indexOf( matchFlow.segment ),
-            nextSegment = flowSegments[ currentSegmentIndex + 1 ];
+            nextSegment = matchFlow.period.getStageFrom( matchFlow.segment, 1 );
 
         // Caso haja um próximo segmento, programa próxima remoção de marcador para fim desse segmento
         if( nextSegment ) m.events.flowChangeStart.finish.add( nextSegment, () => this.target ? this.decrease() : null, { context: this, once: true } );

@@ -70,7 +70,7 @@ defineProperties: {
     currentAttributes.energy = Infinity;
 
     /// Iniciativa
-    currentAttributes.initiative = 10;
+    currentAttributes.initiative = 15;
 
     /// Poder
     currentAttributes.power = Infinity;

@@ -60,6 +60,19 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
+    /// Valida vinculante
+    effects.validateAttacher = function ( attacher ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( attacher instanceof typeset.attachability );
+
+      // Invalida vinculante caso ele já esteja adiantável
+      if( attacher.readiness.isForwardable )
+        return m.noticeBar.show( m.languages.notices.getInvalidationText( 'target-must-not-be-forwardable' ) );
+
+      // Indica que vinculante é válido
+      return true;
+    }
+
     /// Provoca efeito relativo ao uso do equipamento
     effects.useEffect = function ( eventData = {} ) {
       // Identificadores pré-validação
@@ -70,49 +83,19 @@ defineProperties: {
 
       // Identificadores pós-validação
       var affectedBeing = implement.owner,
-          preCombat = m.GameMatch.current.flow.round.getChild( 'pre-combat-break-period' ),
           postCombat = m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' );
 
       // Caso ainda não esteja lá, adiciona ente ao arranjo de entes afetados pelo efeito deste equipamento
       if( !ImplementAwarenessPotion.affectedBeings.includes( affectedBeing ) ) ImplementAwarenessPotion.affectedBeings.push( affectedBeing );
 
-      // Adiciona evento para aplicar efeito do equipamento ao fim do próximo pré-combate
-      m.events.flowChangeEnd.finish.add( preCombat, this.apply.bind( this, affectedBeing ), { context: this, once: true } );
+      // Indica que ente pode ser adiantado
+      affectedBeing.readiness.isForwardable = true;
 
-      // Adiciona evento para remover dados do efeito da magia ao fim do próximo pós-combate
+      // Adiciona evento para remover dados do efeito do equipamento ao fim do próximo pós-combate
       m.events.flowChangeEnd.finish.add( postCombat, this.clearData.bind( this, affectedBeing ), { context: this, once: true } );
     }
 
-    /// Aplica efeito do equipamento
-    effects.apply = function ( being, eventData = {} ) {
-      // Identificadores pré-validação
-      var { eventCategory, eventType, eventTarget } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( being instanceof m.Being );
-        m.oAssert( ImplementAwarenessPotion.affectedBeings.includes( being ) );
-        m.oAssert( eventCategory == 'flow-change' && eventType == 'finish' && eventTarget?.name == 'pre-combat-break-period' );
-      }
-
-      // Não executa função caso ente alvo não esteja mais ativo e não seja um goblin suspenso
-      if( being.activity != 'active' && ( being.activity != 'suspended' || !( being instanceof m.Goblin ) ) ) return;
-
-      // Caso ente não seja um comandante e não esteja adiantado, torna-o adiantado e encerra função
-      if( !being.content.stats.command && !being.readiness.isForwarded ) return being.readiness.isForwarded = true;
-
-      // Identificadores para caso iniciativa de ente deva ser ajustada
-      let beingAttributes = being.content.stats.attributes,
-          changeNumber = 10 - beingAttributes.current.initiative;
-
-      // Não continua função caso não haja um ajuste de iniciativa a ser feito
-      if( changeNumber <= 0 ) return;
-
-      // Ajusta iniciativa de ente
-      beingAttributes.controlModifier( 'initiative', changeNumber, implement.name, { triggeringCard: implement } );
-    }
-
-    /// Limpa dados do efeito da magia
+    /// Limpa dados do efeito do equipamento
     effects.clearData = function ( being, eventData = {} ) {
       // Identificadores pré-validação
       var { eventCategory, eventType, eventTarget } = eventData,
@@ -127,9 +110,6 @@ defineProperties: {
 
       // Remove ente do arranjo de entes afetados pelo efeito deste equipamento
       affectedBeings.splice( affectedBeings.indexOf( being ), 1 );
-
-      // Quando aplicável, remove modificador de iniciativa do efeito deste equipamento
-      being.content.stats.attributes.controlModifier( 'initiative', 0, implement.name, { triggeringCard: implement } );
     }
 
     // Atribuição de propriedades de 'coins'

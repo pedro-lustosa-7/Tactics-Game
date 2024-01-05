@@ -592,35 +592,49 @@ defineProperties: {
 
         /// Elabora texto suspenso para ícones de entes
         function buildBeingHoverText() {
-          // Não executa função caso ente alvo não tenha condições
-          if( !sourceCard.conditions.length ) return '';
-
           // Identificadores
-          var hoverText = '',
-              binaryConditions = sourceCard.conditions.filter( condition => condition instanceof m.BinaryCondition ),
-              gradedConditions = sourceCard.conditions.filter( condition => condition instanceof m.GradedCondition );
+          var hoverText = '';
 
-          // Adiciona cabeçalho do texto suspenso
-          hoverText += frameTexts.conditions + ':\n';
+          // Adiciona condições
+          addConditions: {
+            // Não executa bloco caso ente alvo não tenha condições
+            if( !sourceCard.conditions.length ) break addConditions;
 
-          // Itera por grupo de condições
-          for( let conditionsSet of [ binaryConditions, gradedConditions ] ) {
-            // Alfabeta grupo de condições
-            conditionsSet.sort( ( a, b ) =>
-              m.languages.keywords.getCondition( a.name ).localeCompare( m.languages.keywords.getCondition( b.name ), m.languages.current )
-            );
+            // Identificadores
+            let binaryConditions = sourceCard.conditions.filter( condition => condition instanceof m.BinaryCondition ),
+                gradedConditions = sourceCard.conditions.filter( condition => condition instanceof m.GradedCondition );
 
-            // Itera por condições do grupo
-            for( let condition of conditionsSet ) {
-              // Adiciona ao texto suspenso nome da condição
-              hoverText += `  ${ m.languages.keywords.getCondition( condition.name ) }`;
+            // Adiciona cabeçalho do texto suspenso
+            hoverText += frameTexts.conditions + ':\n';
 
-              // Caso exista, adiciona ao texto suspenso quantidade de marcadores da condição
-              if( condition.markers ) hoverText += ` (${ condition.markers })`;
+            // Itera por grupo de condições
+            for( let conditionsSet of [ binaryConditions, gradedConditions ] ) {
+              // Alfabeta grupo de condições
+              conditionsSet.sort( ( a, b ) =>
+                m.languages.keywords.getCondition( a.name ).localeCompare( m.languages.keywords.getCondition( b.name ), m.languages.current )
+              );
 
-              // Adiciona ao texto suspenso quebra de linha
-              hoverText += '\n';
+              // Itera por condições do grupo
+              for( let condition of conditionsSet ) {
+                // Adiciona ao texto suspenso nome da condição
+                hoverText += `  ${ m.languages.keywords.getCondition( condition.name ) }`;
+
+                // Caso exista, adiciona ao texto suspenso quantidade de marcadores da condição
+                if( condition.markers ) hoverText += ` (${ condition.markers })`;
+
+                // Adiciona ao texto suspenso quebra de linha
+                hoverText += '\n';
+              }
             }
+          }
+
+          // Adiciona indicação de se alvo está adiantável
+          addForwardable: {
+            // Não executa bloco caso ente alvo não esteja adiantável
+            if( !sourceCard.readiness.isForwardable ) break addForwardable;
+
+            // Adiciona ao texto suspenso informação de que alvo está adiantável
+            hoverText += '\n' + m.languages.snippets.isForwardable;
           }
 
           // Retorna texto suspenso
@@ -1455,7 +1469,7 @@ defineProperties: {
                     if( sourceCard.usageSegment )
                       hoverText +=
                         `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingOf(
-                          sourceCard.usageSegment.getParent( 'block' ).displayName, sourceCard.usageSegment.displayName
+                          sourceCard.usageSegment.parent.displayName, sourceCard.usageSegment.displayName
                         ) + '\n';
 
                     // Exibição do custo de persistência
