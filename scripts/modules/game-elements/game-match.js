@@ -696,6 +696,9 @@ defineProperties: {
     /// Indica se fluxo está suspenso
     flow.isSuspended = false;
 
+    /// Indica se fluxo pode ser suspenso por usuário
+    flow.isSuspendable = false;
+
     /// Abre jogadas, e prepara seus entes
     flow.openMoves = function ( eventData = {} ) {
       // Identificadores
@@ -832,8 +835,14 @@ defineProperties: {
       // Identifica se existem jogadas abertas na paridade atual
       let currentParityMoves = this.parity.parent.children.flatMap( parityStage => parityStage.children ).filter( checkOpenness );
 
-      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
-      if( !currentParityMoves.length ) return this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 );
+      // Para caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual
+      if( !currentParityMoves.length ) {
+        // Indica que fluxo pode ser suspenso por usuário
+        this.isSuspendable = true;
+
+        // Avança o fluxo após pequeno intervalo
+        return this.advanceTimeout = setTimeout( progressFlow.bind( this ), 500 );
+      }
 
       // Suspende fluxo
       this.suspend();
@@ -859,6 +868,9 @@ defineProperties: {
 
         // Limpa programação para avanço do fluxo
         this.advanceTimeout = null;
+
+        // Indica que fluxo não pode ser suspenso por usuário
+        this.isSuspendable = false;
 
         // Tenta progredir fluxo, e caso progressão não tenha sido bem-sucedida, encerra execução da função
         if( !this.progress() ) return;
@@ -944,6 +956,9 @@ defineProperties: {
       // Indica que fluxo está suspenso
       this.isSuspended = true;
 
+      // Indica que fluxo não pode ser suspenso por usuário
+      this.isSuspendable = false;
+
       // Caso partida não tenha acabado de começar, emite som de fluxo suspenso
       if( this.step.name != 'arrangement-step' || this.turn.counter != 1 || this.parity.parity != 'odd' ) m.assets.audios.soundEffects[ 'ping' ].play();
 
@@ -959,11 +974,8 @@ defineProperties: {
 
     /// Controla avanço do fluxo
     flow.controlProgress = function ( event ) {
-      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
-      if( event.repeat ) return;
-
       // Apenas executa função caso teclas pressionadas sejam válidas
-      if( event.key != 'Enter' ) return;
+      if( ![ 'Enter', 'Space' ].includes( event.code ) ) return;
 
       // Não executa função caso partida lhe relativa não exista mais
       if( GameMatch.current?.flow != flow ) return;
@@ -977,13 +989,17 @@ defineProperties: {
       // Não executa função caso haja uma barra estática sendo exibida
       if( m.GameScreen.current.children.some( child => child.name?.endsWith( '-static-bar' ) && child.visible ) ) return;
 
-      // Não executa suspensão do fluxo caso período atual não seja o do combate
-      if( !( flow.period instanceof m.CombatPeriod ) && !flow.isSuspended ) return;
+      // Identifica se fluxo deve ser liberado ou suspenso
+      let operationMethod = event.code == 'Enter' ? 'progress' : 'suspend';
 
-      // Identificadores
-      var { isSuspended: wasSuspended } = flow,
-          operationMethod = flow.isSuspended ? 'progress' : 'suspend',
-          flowChain = flow.toChain();
+      // Não executa função caso fluxo já esteja no estado desejado
+      if( operationMethod == 'progress' && !flow.isSuspended || operationMethod == 'suspend' && flow.isSuspended ) return;
+
+      // Não executa suspensão do fluxo caso ele não possa ser suspenso por usuário
+      if( operationMethod == 'suspend' && !flow.isSuspendable ) return;
+
+      // Captura cadeia de fluxo atual
+      let flowChain = flow.toChain();
 
       // Tenta liberar ou suspender o fluxo, e captura resultado da tentativa
       let operationResult = flow[ operationMethod ]();
@@ -998,8 +1014,9 @@ defineProperties: {
           } );
 
         // Notifica usuário que fluxo foi liberado ou suspenso
-        m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );
+        m.noticeBar.show( m.languages.notices.getFlowText( operationMethod == 'progress' ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );
       }
+
       // Para caso operação com fluxo não tenha sido realizada com sucesso
       else {
         // Emite som de ação negada
@@ -1007,7 +1024,7 @@ defineProperties: {
 
         // Caso uma mensagem sobre impedimento da operação desejada ainda não tenha sido enviada ao usuário, lança mensagem genérica
         if( operationResult === false )
-          m.noticeBar.show( m.languages.notices.getFlowText( wasSuspended ? 'flow-release-failure' : 'flow-suspension-failure' ) );
+          m.noticeBar.show( m.languages.notices.getFlowText( operationMethod == 'progress' ? 'flow-release-failure' : 'flow-suspension-failure' ) );
       }
     }
 

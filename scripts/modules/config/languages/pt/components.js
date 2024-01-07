@@ -708,8 +708,12 @@ import * as m from '../../../../modules.js';
         // Atalhos da tela de partidas
         'match-screen': [
           {
-            description: '[Liberar/Suspender] fluxo',
+            description: 'Liberar fluxo',
             trigger: 'Tecla "Enter"',
+            combinations: []
+          }, {
+            description: 'Suspender fluxo',
+            trigger: 'Tecla "Espaço"',
             combinations: []
           }, {
             description: 'Mostrar estágio acima do atual',

@@ -706,8 +706,12 @@ import * as m from '../../../../modules.js';
         // Atalhos da tela de partidas
         'match-screen': [
           {
-            description: '[Release/Suspend] the flow',
+            description: 'Release the flow',
             trigger: '"Enter" key',
+            combinations: []
+          }, {
+            description: 'Suspend the flow',
+            trigger: '"Space" key',
             combinations: []
           }, {
             description: 'Show stage above the current one',
