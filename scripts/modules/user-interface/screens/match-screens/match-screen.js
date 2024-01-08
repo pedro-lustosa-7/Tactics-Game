@@ -756,8 +756,13 @@ Object.defineProperties( MatchScreen, {
           /// Itera por estágios da partida
           for( let stage of matchStages ) {
             // Adiciona ao fim do início de paridades evento para atualizar indicador do estágio atual
-            if( stage instanceof m.FlowParity ) m.events.flowChangeEnd.begin.add( stage, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
+            if( stage instanceof m.FlowParity ) m.events.flowChangeEnd.begin.add( stage, infoBar.updateDisplayedStage, { context: infoBar } );
           }
+
+          /// Para ao fim do início de períodos do combate alterar estágio sendo exibido para o segmento atual
+          m.events.flowChangeEnd.begin.add( matchFlow.round.getChild( 'combat-period' ),
+            eventData => infoBar.changeDisplayedStage( matchFlow.segment )
+          );
         }
 
         /// De paridades
