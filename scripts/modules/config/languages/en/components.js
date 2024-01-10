@@ -805,7 +805,8 @@ import * as m from '../../../../modules.js';
             trigger: '"0" key',
             combinations: [
               { description: 'Show shortcuts' },
-              { description: 'Toggle activity and readiness sections\' visibility', ctrlKey: true }
+              { description: 'Toggle activity and readiness sections\' visibility', shiftKey: true },
+              { description: 'Toggle information mode', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Exit screen',
@@ -883,7 +884,8 @@ import * as m from '../../../../modules.js';
             trigger: '"0" key',
             combinations: [
               { description: 'Show shortcuts' },
-              { description: 'Change layout', ctrlKey: true }
+              { description: 'Change layout', ctrlKey: true },
+              { description: 'Toggle information mode', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Exit screen',
@@ -959,7 +961,8 @@ import * as m from '../../../../modules.js';
             description: 'Manipulate screen settings',
             trigger: '"0" key',
             combinations: [
-              { description: 'Show shortcuts' }
+              { description: 'Show shortcuts' },
+              { description: 'Toggle information mode', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Exit screen',

@@ -100,6 +100,9 @@ defineProperties: {
       // Remove modal atualmente inserida, se existente
       m.GameModal.current?.remove();
 
+      // Caso o jogo esteja no modo informativo, sai desse modo
+      if( m.app.isInInfoMode ) m.app.leaveInfoMode();
+
       // Define músicas da tela como não mais iteráveis
       soundTracks.forEach( audio => audio.loop = false );
 
@@ -189,6 +192,21 @@ defineProperties: {
         component: m.GameScreen.getScreenShortcuts( gameScreen.name ),
         isFromUser: true
       } ).insert();
+    }
+
+    // Alterna entrada no modo informativo
+    gameScreen.toggleInfoMode = function ( event ) {
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit0' || !event.ctrlKey || !event.shiftKey || event.altKey ) return;
+
+      // Alterna exibição do modo informativo
+      m.app[ m.app.isInInfoMode ? 'leaveInfoMode' : 'enterInfoMode' ]();
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
     }
   }
 

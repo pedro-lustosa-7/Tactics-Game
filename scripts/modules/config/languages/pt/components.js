@@ -807,7 +807,8 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "0"',
             combinations: [
               { description: 'Exibir atalhos' },
-              { description: 'Alternar visibilidade de seções de atividade e preparo', ctrlKey: true }
+              { description: 'Alternar visibilidade de seções de atividade e preparo', shiftKey: true },
+              { description: 'Alternar modo informativo', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Sair da tela',
@@ -885,7 +886,8 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "0"',
             combinations: [
               { description: 'Exibir atalhos' },
-              { description: 'Alternar layout', ctrlKey: true }
+              { description: 'Alternar layout', ctrlKey: true },
+              { description: 'Alternar modo informativo', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Sair da tela',
@@ -961,7 +963,8 @@ import * as m from '../../../../modules.js';
             description: 'Manipular configurações da tela',
             trigger: 'Tecla "0"',
             combinations: [
-              { description: 'Exibir atalhos' }
+              { description: 'Exibir atalhos' },
+              { description: 'Alternar modo informativo', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Sair da tela',

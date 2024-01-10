@@ -35,12 +35,7 @@ export const ActionsMenu = function ( config = {} ) {
       // Atribui ação atual ao objeto de opções
       let actionObject = config.options[ action.name.slice( action.name.indexOf( '-' ) + 1 ) ] = {};
 
-      // Texto da opção
-      actionObject.text = m.languages.keywords.getAction( action.name );
-
-      // Interação da ação
-
-      /// Para 'atacar'
+      // Para caso ação seja 'atacar'
       if( action instanceof m.ActionAttack ) {
         // Identificadores
         let enabledAttacks = action.getEnabledAttacks();
@@ -57,12 +52,12 @@ export const ActionsMenu = function ( config = {} ) {
         // Monta submenu de ataques habilitados para acionante
         actionObject.subMenu = new ActionsMenu( {
           name: 'attacks',
-          options: ActionsMenu.setAttackOptions( action, enabledAttacks ),
+          options: ActionsMenu.setAttackOptions( this, action, enabledAttacks ),
           isSubMenu: true
         } );
       }
 
-      /// Para 'convocar'
+      // Para caso ação seja 'convocar'
       else if( action instanceof m.ActionSummon ) {
         // Identificadores
         let enabledSummons = action.getEnabledSummons();
@@ -79,20 +74,28 @@ export const ActionsMenu = function ( config = {} ) {
         // Monta submenu de convocações habilitadas para acionante
         actionObject.subMenu = new ActionsMenu( {
           name: 'summons',
-          options: ActionsMenu.setSummonOptions( action, enabledSummons ),
+          options: ActionsMenu.setSummonOptions( this, action, enabledSummons ),
           isSubMenu: true
         } );
       }
 
-      /// Para outras ações, atribui função a ser executada
-      else
-        actionObject.action = () => ( action.currentExecution = action.execute() ).next();
+      // Atribui texto da opção
+      actionObject.text = m.languages.keywords.getAction( action.name );
 
       // Acrescenta adereço da opção
       actionObject.adornment = new PIXI.Graphics();
 
       // Registra forma do adereço
       actionObject.adornment.shapeName = this.getAdornmentShape( action );
+
+      // Atribui função a ser executada ao se clicar na opção
+      actionObject.action = this.executeAction.bind( this, action );
+
+      // Indica que menu não deve ser ocultado automaticamente após executar sua ação
+      actionObject.isToKeepAfterAction = true;
+
+      // Indica que som de clique não deve ser emitido automaticamente após se clicar em uma opção
+      actionObject.isSilent = true;
     }
   }
 
@@ -291,6 +294,33 @@ defineProperties: {
       return shapeName;
     }
 
+    // Executa uma ação do menu
+    menu.executeAction = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( action instanceof m.GameAction );
+        m.oAssert( this.options[ action.name.replace( 'action-', '' ) ] );
+      }
+
+      // Identificadores
+      var menuOption = this.options[ action.name.replace( 'action-', '' ) ];
+
+      // Caso ação tenha um submenu e não se esteja no modo informativo, encerra função
+      if( menuOption.subMenu && !m.app.isInInfoMode ) return;
+
+      // Emite som de clique
+      m.assets.audios.soundEffects[ 'click-next' ].play();
+
+      // Caso modo seja o informativo, abre uma página no manual relativa à ação e encerra função
+      if( m.app.isInInfoMode ) return window.open( `/manual/${ location.search }#${ action.name }`, 'tactics-manual' );
+
+      // Executa ação
+      ( action.currentExecution = action.execute() ).next();
+
+      // Oculta menu
+      return this.hide();
+    }
+
     // Atribuição de propriedades de 'styleData'
     let styleData = menu.styleData;
 
@@ -377,12 +407,15 @@ ActionsMenu.prototype = Object.create( m.GameMenu.prototype, {
 Object.defineProperties( ActionsMenu, {
   // Define opções do submenu da ação 'atacar'
   setAttackOptions: {
-    value: function ( action, enabledAttacks ) {
+    value: function ( menu, action, enabledAttacks ) {
       // Identificadores
       var menuOptions = {};
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionAttack );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( menu instanceof this );
+        m.oAssert( action instanceof m.ActionAttack );
+      }
 
       // Itera por fontes de manobras
       for( let rank in enabledAttacks ) {
@@ -390,7 +423,7 @@ Object.defineProperties( ActionsMenu, {
         for( let maneuver of enabledAttacks[ rank ] ) {
           // Identificadores
           let optionName = `${ maneuver.name }-${ rank }`,
-              maneuverSource = enabledAttacks[ rank ].source;
+              maneuverOrigin = enabledAttacks[ rank ].source;
 
           // Montagem da opção
 
@@ -401,12 +434,18 @@ Object.defineProperties( ActionsMenu, {
           menuOptions[ optionName ].text = m.languages.keywords.getManeuver( maneuver.name );
 
           /// Definição da ação
-          menuOptions[ optionName ].action = makeAttack.bind( action, maneuver, action.committer.content.stats.effectivity.maneuvers[ rank ] );
+          menuOptions[ optionName ].action = makeAttack.bind( this, menu, action, maneuver, action.committer.content.stats.effectivity.maneuvers[ rank ] );
 
-          /// Havendo uma fonte de manobras, definição do texto suspenso
-          if( maneuverSource ) menuOptions[ optionName ].hoverText =
-            maneuverSource.content.designation.title + ' (' + (
-              maneuverSource.isEmbedded ? m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( maneuverSource.slot.name.replace( /^.+-/, '' ) )
+          /// Definição de se menu deve ser ocultado automaticamente após a execução de sua ação
+          menuOptions[ optionName ].isToKeepAfterAction = true;
+
+          /// Definição de se som de clique deve ser emitido automaticamente após se clicar na opção
+          menuOptions[ optionName ].isSilent = true;
+
+          /// Havendo uma origem para a manobra, definição do texto suspenso
+          if( maneuverOrigin ) menuOptions[ optionName ].hoverText =
+            maneuverOrigin.content.designation.title + ' (' + (
+              maneuverOrigin.isEmbedded ? m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( maneuverOrigin.slot.name.replace( /^.+-/, '' ) )
             ) + ')';
         }
       }
@@ -415,25 +454,37 @@ Object.defineProperties( ActionsMenu, {
       return menuOptions;
 
       // Executa ação 'atacar' via uma das opções do menu
-      function makeAttack( maneuver, maneuverSource ) {
+      function makeAttack( menu, action, maneuver, maneuverSource ) {
+        // Emite som de clique
+        m.assets.audios.soundEffects[ 'click-next' ].play();
+
+        // Caso modo seja o informativo, abre uma página no manual relativa à manobra e encerra função
+        if( m.app.isInInfoMode ) return window.open( `/manual/${ location.search }#${ maneuver.name }`, 'tactics-manual' );
+
         // Define ataque da ação 'atacar'
-        this.attack = {
+        action.attack = {
           maneuver: maneuver, maneuverSource: maneuverSource
         };
 
         // Executa ação 'atacar'
-        return ( this.currentExecution = this.execute() ).next();
+        ( action.currentExecution = action.execute() ).next();
+
+        // Oculta menu
+        return menu.hide();
       }
     }
   },
   // Define opções do submenu da ação 'convocar'
   setSummonOptions: {
-    value: function ( action, enabledSummons ) {
+    value: function ( menu, action, enabledSummons ) {
       // Identificadores
       var menuOptions = {};
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionSummon );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( menu instanceof this );
+        m.oAssert( action instanceof m.ActionSummon );
+      }
 
       // Itera por convocações habilitadas
       for( let summonName in enabledSummons ) {
@@ -447,19 +498,59 @@ Object.defineProperties( ActionsMenu, {
         menuOptions[ summonName ].text = m.languages.keywords.getRace( summonName );
 
         // Define ação da opção
-        menuOptions[ summonName ].action = summonTarget.bind( action, summonConstructor );
+        menuOptions[ summonName ].action = summonTarget.bind( this, menu, action, summonConstructor );
+
+        /// Define se menu deve ser ocultado automaticamente após a execução de sua ação
+        menuOptions[ summonName ].isToKeepAfterAction = true;
+
+        /// Define se som de clique deve ser emitido automaticamente após se clicar na opção
+        menuOptions[ summonName ].isSilent = true;
       }
 
       // Retorna opções do menu
       return menuOptions;
 
       // Executa ação de convocação tendo como alvo construtor passado
-      function summonTarget( summonConstructor ) {
+      function summonTarget( menu, action, summonConstructor ) {
+        // Emite som de clique
+        m.assets.audios.soundEffects[ 'click-next' ].play();
+
+        // Caso modo seja o informativo, abre uma página no manual relativa à ficha e encerra função
+        if( m.app.isInInfoMode ) return window.open( `/manual/${ location.search }#${ getManualSectionId() }`, 'tactics-manual' );
+
         // Define ficha da ação 'convocar'
-        this.token = new summonConstructor( { summoner: this.committer } );
+        action.token = new summonConstructor( { summoner: action.committer } );
 
         // Executa ação 'convocar'
-        return ( this.currentExecution = this.execute() ).next();
+        ( action.currentExecution = action.execute() ).next();
+
+        // Oculta menu
+        return menu.hide();
+
+        // Retorna id da seção do manual relativa a uma ficha do construtor alvo
+        function getManualSectionId() {
+          // Retorna id da seção com base no nome do construtor
+          switch( summonConstructor.name ) {
+            case 'Bear':
+            case 'Wolf':
+            case 'Swarm':
+              return 'base-stats-of-beasts';
+            case 'Golem':
+              return 'base-stats-of-golems';
+            case 'GoldenSalamander':
+            case 'IndigoSalamander':
+              return 'base-stats-of-salamanders';
+            case 'Undead':
+              return 'base-stats-of-undeads';
+            case 'Tulpa':
+            case 'Spirit':
+            case 'Demon':
+            case 'Angel':
+              return 'base-stats-of-astral-beings';
+            default:
+              return '';
+          }
+        }
       }
     }
   }

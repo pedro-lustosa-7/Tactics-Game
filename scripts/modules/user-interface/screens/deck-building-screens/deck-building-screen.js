@@ -970,6 +970,9 @@ Object.defineProperties( DeckBuildingScreen, {
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
 
+      /// Adiciona evento para alternar entrada no modo informativo
+      window.addEventListener( 'keydown', this.toggleInfoMode );
+
       /// Adiciona evento para sair da tela
       window.addEventListener( 'keydown', this.exit );
 
@@ -987,7 +990,7 @@ Object.defineProperties( DeckBuildingScreen, {
       for( let eventHandler of [
         DeckBuildingScreen.setFocusedFrame, DeckBuildingScreen.changeFrameContentComponent, DeckBuildingScreen.inactivateSectionFilters,
         DeckBuildingScreen.toggleCardDesignations, DeckBuildingScreen.changeLayoutMode, navigation.toPrevious, navigation.toNext, this.showScreenShortcuts,
-        this.exit
+        this.toggleInfoMode, this.exit
       ] )
         window.removeEventListener( 'keydown', eventHandler );
 
@@ -1514,7 +1517,7 @@ Object.defineProperties( DeckBuildingScreen, {
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
-      if( event.code != 'Digit0' || !event.ctrlKey ) return;
+      if( event.code != 'Digit0' || !event.ctrlKey || event.shiftKey || event.altKey ) return;
 
       // Alternação do modo de layout
       DeckBuildingScreen.setLayout( DeckBuildingScreen.layoutMode == 1 ? 2 : 1 );

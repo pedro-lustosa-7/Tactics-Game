@@ -144,8 +144,9 @@ export const GameMenu = function ( config = {} ) {
             this.drawOption( currentOption );
           }, this );
 
-        // Para emissão de som ao clicar na opção alvo
-        currentOption.addListener( 'click', () => m.assets.audios.soundEffects[ this.visible ? 'click-deny' : 'click-next' ].play(), this );
+        // Se não explicitado o contrário, emite som ao clicar na opção alvo
+        if( !options[ option ].isSilent )
+          currentOption.addListener( 'click', () => m.assets.audios.soundEffects[ this.visible ? 'click-deny' : 'click-next' ].play(), this );
       }
 
       /// Para caso opção esteja vinculada a um submenu

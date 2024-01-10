@@ -22,6 +22,9 @@ defineProperties: {
   // Identifica se jogo está em ambiente de desenvolvimento
   app.isInDevelopment = location.hostname.endsWith( '.local' );
 
+  // Identifica se jogo está no modo informativo
+  app.isInInfoMode = false;
+
   // Identifica se jogo deve omitir exibição na tela de mensagens sobre invalidações e afins
   app.isQuiet = false;
 
@@ -224,6 +227,30 @@ defineProperties: {
     hoverTextContainer.parent.removeChild( hoverTextContainer ).destroy( { children: true } );
   }
 
+  // Entra no modo informativo
+  app.enterInfoMode = function () {
+    // Validação
+    if( this.isInDevelopment ) m.oAssert( !this.isInInfoMode );
+
+    // Indica que jogo está no modo informativo
+    this.isInInfoMode = true;
+
+    // Altera cursor para indicar modo informativo
+    this.view.parentElement.style.cursor = 'help';
+  }
+
+  // Sai do modo informativo
+  app.leaveInfoMode = function () {
+    // Validação
+    if( this.isInDevelopment ) m.oAssert( this.isInInfoMode );
+
+    // Restaura aparência do cursor
+    this.view.parentElement.style.cursor = '';
+
+    // Indica que jogo não está mais no modo informativo
+    this.isInInfoMode = false;
+  }
+
   // Bloqueia interação com o jogo
   app.blockInteraction = function () {
     // Validação
@@ -244,8 +271,14 @@ defineProperties: {
     // Reverte uma instância indicando que interatividade com o jogo está bloqueada
     this.blockInteractionCount.all--;
 
-    // Se já aplicável, restaura aparência do cursor, e interatividade com o canvas
-    if( !this.blockInteractionCount.all ) [ this.view.parentElement.style.cursor, this.view.style.pointerEvents ] = [ '', '' ];
+    // Para caso não haja outros bloqueios para interação com o jogo
+    if( !this.blockInteractionCount.all ) {
+      // Restaura aparência do cursor
+      this.view.parentElement.style.cursor = this.isInInfoMode ? 'help' : '';
+
+      // Restaura interatividade com o canvas
+      this.view.style.pointerEvents = '';
+    };
   }
 
   // Envia requisição de Http

@@ -675,6 +675,9 @@ Object.defineProperties( DeckViewingScreen, {
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
 
+      /// Adiciona evento para alternar entrada no modo informativo
+      window.addEventListener( 'keydown', this.toggleInfoMode );
+
       /// Adiciona evento para sair da tela
       window.addEventListener( 'keydown', this.exit );
 
@@ -688,7 +691,7 @@ Object.defineProperties( DeckViewingScreen, {
       // Remove eventos 'keydown'
       for( let eventHandler of [
         DeckViewingScreen.controlTableBodyRows, DeckViewingScreen.changeFrameContentComponent, DeckViewingScreen.toggleCardDesignations,
-        this.showScreenShortcuts, this.exit
+        this.showScreenShortcuts, this.toggleInfoMode, this.exit
       ] )
         window.removeEventListener( 'keydown', eventHandler );
 

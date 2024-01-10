@@ -1169,6 +1169,9 @@ Object.defineProperties( MatchScreen, {
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
 
+      /// Adiciona evento para alternar entrada no modo informativo
+      window.addEventListener( 'keydown', this.toggleInfoMode );
+
       /// Adiciona evento para sair da tela
       window.addEventListener( 'keydown', this.exit );
 
@@ -1224,7 +1227,7 @@ Object.defineProperties( MatchScreen, {
       for( let handler of [
         MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.showLog, MatchScreen.changeFrameContentComponent,
         MatchScreen.showCardsByActivity, MatchScreen.showCardsByReadiness, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardDesignations,
-        MatchScreen.toggleInfoBarCardComponent, this.showScreenShortcuts, this.exit
+        MatchScreen.toggleInfoBarCardComponent, this.showScreenShortcuts, this.toggleInfoMode, this.exit
       ] )
         window.removeEventListener( 'keydown', handler );
 
@@ -1534,7 +1537,7 @@ Object.defineProperties( MatchScreen, {
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
-      if( event.code != 'Digit0' || !event.ctrlKey ) return;
+      if( event.code != 'Digit0' || event.ctrlKey || !event.shiftKey || event.altKey ) return;
 
       // Identificadores
       var infoBar = m.GameScreen.current.infoBar,
