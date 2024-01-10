@@ -338,6 +338,9 @@ import * as m from '../../../../modules.js';
     // Indicação de se ente está adiantável
     snippets.isForwardable = 'Está adiantável';
 
+    // Magia escolhida
+    snippets.chosenSpell = 'Magia escolhida';
+
     // Usuário global
     snippets.globalUser = 'Visitante';
   }

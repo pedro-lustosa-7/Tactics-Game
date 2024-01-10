@@ -96,6 +96,39 @@ export const ActionsMenu = function ( config = {} ) {
 
       // Indica que som de clique não deve ser emitido automaticamente após se clicar em uma opção
       actionObject.isSilent = true;
+
+      // Monta texto suspenso da opção
+      buildHoverText: {
+        // Não executa bloco caso ação não tenha custo de fluxo e não seja 'canalizar'
+        if( !action.flowCost && !( action instanceof m.ActionChannel ) ) break buildHoverText;
+
+        // Identificadores
+        let flowCostText = m.languages.keywords.getStat( 'flowCost' ),
+            hoverText = flowCostText[ 0 ] + flowCostText.slice( 1 ).toLowerCase() + ': ';
+
+        // Para caso ação seja 'canalizar'
+        if( action instanceof m.ActionChannel ) {
+          // Indica que custo de fluxo varia de acordo com magia escolhida
+          hoverText += m.languages.snippets.chosenSpell.toLowerCase();
+
+          // Captura eventual modificador final de custo de fluxo oriundo das condições do acionante
+          let conditionModifiers = action.committer.conditions.map( condition => condition.getFlowCostModifier?.() ).filter( modifier => modifier ),
+              finalModifier = conditionModifiers.reduce( ( accumulator, current ) => accumulator += current, 0 );
+
+          // Caso haja um modificador de custo de fluxo, acrescenta essa informação
+          if( finalModifier ) hoverText += ` + ${ finalModifier }`;
+        }
+
+        // Caso ação não seja 'canalizar', adiciona ao texto suspenso custo de fluxo da ação
+        else hoverText += action.flowCost;
+
+        // Caso ação seja uma sustentada, adiciona essa informação
+        if( [ m.ActionExpel, m.ActionLeech ].some( constructor => action instanceof constructor ) )
+          hoverText += ` (${ m.languages.keywords.getDuration( 'sustained' ).toLowerCase() })`;
+
+        // Atribui texto suspenso para a opção
+        actionObject.hoverText = hoverText;
+      }
     }
   }
 
