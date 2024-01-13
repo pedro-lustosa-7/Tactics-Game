@@ -225,6 +225,20 @@ defineProperties: {
         isSilent: true
       } ) );
 
+      // Itera por opção do menu
+      for( let stageName in flowMenu.options ) {
+        // Identificadores
+        let menuOption = flowMenu.options[ stageName ];
+
+        // Adiciona evento para forçar aparência do cursor para a do modo informativo caso se esteja nele
+        menuOption.addListener( 'mouseover', () => setTimeout( () => m.app.view.style.cursor = m.app.isInInfoMode ? 'help' : 'pointer' ) );
+
+        // Adiciona evento emissão de som de clique ao se clicar na opção
+        menuOption.addListener( 'click', () =>
+          m.assets.audios.soundEffects[ m.app.isInInfoMode || !flowMenu.visible ? 'click-next' : 'click-deny' ].play()
+        );
+      }
+
       // Posiciona menu de fluxo
       flowMenu.position.set( flowContainer.getBounds().x, this.y + this.height );
 
@@ -239,11 +253,16 @@ defineProperties: {
 
         // Itera por estágios atuais da partida
         do {
+          // Identificadores
+          let flowSection = currentStage.flowType == 'parity' ? 'parities' : currentStage.flowType + 's',
+              changeDisplayedStage = this.changeDisplayedStage.bind( this, currentStage );
+
           // Define opção para o estágio atual
           options[ currentStage.name ] = {
             text: currentStage.displayName,
-            action: this.changeDisplayedStage.bind( this, currentStage ),
-            isToKeepAfterAction: true
+            action: () => m.app.isInInfoMode ? m.app.openManualSection( flowSection ) : changeDisplayedStage(),
+            isToKeepAfterAction: true,
+            isSilent: true
           }
 
           // Atualiza estágio atual
@@ -753,6 +772,18 @@ Object.defineProperties( MatchScreen, {
             m.assets.audios.soundEffects[ this.children.find(child => child.name == 'flow-toggleable-menu')?.visible ? 'click-next' : 'click-previous' ].play(),
           this );
 
+          /// Para alteração do cursor caso ele esteja no menu de fluxo quando se entrar no modo informativo
+          m.events.infoModeEnd.enter.add( this, function () {
+            // Identificadores
+            var flowMenu = this.children.find( child => child.name == 'flow-toggleable-menu' );
+
+            // Encerra função caso cursor não esteja sobre o eventual menu de fluxo atual
+            if( !flowMenu?.oCheckCursorOver() ) return false;
+
+            // Altera cursor do canvar para o do modo informativo
+            m.app.view.style.cursor = 'help';
+          } );
+
           /// Itera por estágios da partida
           for( let stage of matchStages ) {
             // Adiciona ao fim do início de paridades evento para atualizar indicador do estágio atual
@@ -760,9 +791,7 @@ Object.defineProperties( MatchScreen, {
           }
 
           /// Para ao fim do início de períodos do combate alterar estágio sendo exibido para o segmento atual
-          m.events.flowChangeEnd.begin.add( matchFlow.round.getChild( 'combat-period' ),
-            eventData => infoBar.changeDisplayedStage( matchFlow.segment )
-          );
+          m.events.flowChangeEnd.begin.add( matchFlow.round.getChild( 'combat-period' ), () => infoBar.changeDisplayedStage( matchFlow.segment ) );
         }
 
         /// De paridades
@@ -803,6 +832,9 @@ Object.defineProperties( MatchScreen, {
 
               /// Adiciona evento para exibição do texto suspenso
               playerPhoto.addListener( 'mouseover', m.app.showHoverText );
+
+              /// Adiciona evento para exibir seção de jogadores do manual caso foto seja clicada
+              playerPhoto.addListener( 'click', () => m.app.openManualSection( 'players' ) );
             }
 
             // Conteúdo da subseção de jogadas
@@ -840,6 +872,9 @@ Object.defineProperties( MatchScreen, {
 
                 // Adição de evento para exibição de texto suspenso
                 component.addListener( 'mouseover', m.app.showHoverText );
+
+                // Adiciona evento para exibir seção de jogadas do manual caso componente seja clicado
+                component.addListener( 'click', () => m.app.openManualSection( 'moves' ) );
               }
 
               // Adiciona a palcos de fluxo evento para, na barra de informações, atualizar jogadas do jogador alvo
@@ -896,6 +931,9 @@ Object.defineProperties( MatchScreen, {
 
                   // Adição de evento para exibição de texto suspenso
                   component.addListener( 'mouseover', m.app.showHoverText );
+
+                  // Adiciona evento para exibir seção de atividade do manual caso componente seja clicado
+                  component.addListener( 'click', () => m.app.openManualSection( activity == 'inUse' ? 'usage' : 'card-activities' ) );
                 }
               }
             }
@@ -943,6 +981,9 @@ Object.defineProperties( MatchScreen, {
 
                   // Adição de evento para exibição de texto suspenso
                   component.addListener( 'mouseover', m.app.showHoverText );
+
+                  // Adiciona evento para exibir seções sobre disponibilidade do manual caso componente seja clicado
+                  component.addListener( 'click', () => m.app.openManualSection( readiness != 'occupied' ? 'combat-moves' : 'action-flow-cost' ) );
                 }
               }
 
@@ -994,6 +1035,9 @@ Object.defineProperties( MatchScreen, {
 
                 // Adição de evento para exibição de texto suspenso
                 component.addListener( 'mouseover', m.app.showHoverText );
+
+                // Adiciona evento para exibir seção de pontos de destino do manual caso componente seja clicado
+                component.addListener( 'click', () => m.app.openManualSection( 'fate-points' ) );
               }
 
               // Eventos
@@ -1094,6 +1138,9 @@ Object.defineProperties( MatchScreen, {
 
           // Interatividade
           timer.interactive = true;
+
+          // Adiciona evento para exibir seção do manual sobre avanço do fluxo caso componente seja clicado
+          timer.addListener( 'click', () => m.app.openManualSection( 'flow-advancement' ) );
         }
 
         // Posiciona horizontalmente cronômetros

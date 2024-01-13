@@ -345,7 +345,7 @@ defineProperties: {
       m.assets.audios.soundEffects[ 'click-next' ].play();
 
       // Caso modo seja o informativo, abre uma página no manual relativa à ação e encerra função
-      if( m.app.isInInfoMode ) return window.open( `/manual/${ location.search }#${ action.name }`, 'tactics-manual' );
+      if( m.app.isInInfoMode ) return m.app.openManualSection( action.name );
 
       // Executa ação
       ( action.currentExecution = action.execute() ).next();
@@ -492,7 +492,7 @@ Object.defineProperties( ActionsMenu, {
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
         // Caso modo seja o informativo, abre uma página no manual relativa à manobra e encerra função
-        if( m.app.isInInfoMode ) return window.open( `/manual/${ location.search }#${ maneuver.name }`, 'tactics-manual' );
+        if( m.app.isInInfoMode ) return m.app.openManualSection( maneuver.name );
 
         // Define ataque da ação 'atacar'
         action.attack = {
@@ -549,7 +549,7 @@ Object.defineProperties( ActionsMenu, {
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
         // Caso modo seja o informativo, abre uma página no manual relativa à ficha e encerra função
-        if( m.app.isInInfoMode ) return window.open( `/manual/${ location.search }#${ getManualSectionId() }`, 'tactics-manual' );
+        if( m.app.isInInfoMode ) return m.app.openManualSection( getManualSectionId() );
 
         // Define ficha da ação 'convocar'
         action.token = new summonConstructor( { summoner: action.committer } );

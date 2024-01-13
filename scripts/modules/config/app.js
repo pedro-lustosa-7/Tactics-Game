@@ -232,11 +232,29 @@ defineProperties: {
     // Validação
     if( this.isInDevelopment ) m.oAssert( !this.isInInfoMode );
 
+    // Sinaliza início da entrada no modo informativo
+    m.events.infoModeStart.enter.emit( m.GameScreen.current );
+
     // Indica que jogo está no modo informativo
     this.isInInfoMode = true;
 
     // Altera cursor para indicar modo informativo
     this.view.parentElement.style.cursor = 'help';
+
+    // Sinaliza fim da entrada no modo informativo
+    m.events.infoModeEnd.enter.emit( m.GameScreen.current );
+  }
+
+  // Abre seção do manual, caso se esteja no modo informativo
+  app.openManualSection = function ( sectionName ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( sectionName && typeof sectionName == 'string' );
+
+    // Apenas executa função caso se esteja no modo informativo
+    if( !this.isInInfoMode ) return false;
+
+    // Abre aba com seção do manual passada
+    return window.open( `/manual/${ location.search }#${ sectionName }`, 'tactics-manual' );
   }
 
   // Sai do modo informativo
@@ -244,11 +262,20 @@ defineProperties: {
     // Validação
     if( this.isInDevelopment ) m.oAssert( this.isInInfoMode );
 
+    // Sinaliza início da saída do modo informativo
+    m.events.infoModeStart.leave.emit( m.GameScreen.current );
+
     // Restaura aparência do cursor
     this.view.parentElement.style.cursor = '';
 
+    // Caso canvas em si tenha alterado o cursor para o do modo informativo, realtera-o para o de interação
+    if( this.view.style.cursor == 'help' ) this.view.style.cursor = 'pointer';
+
     // Indica que jogo não está mais no modo informativo
     this.isInInfoMode = false;
+
+    // Sinaliza fim da saída do modo informativo
+    m.events.infoModeEnd.leave.emit( m.GameScreen.current );
   }
 
   // Bloqueia interação com o jogo

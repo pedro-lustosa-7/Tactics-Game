@@ -8,6 +8,12 @@ export const events = {};
 
 /// Propriedades iniciais
 defineProperties: {
+  // Para início da alternação do modo informativo
+  events.infoModeStart = {};
+
+  // Para fim da alternação do modo informativo
+  events.infoModeEnd = {};
+
   // Para início de mudanças de telas
   events.screenChangeStart = {};
 
@@ -193,10 +199,86 @@ defineProperties: {
     }
   } );
 
+  // Atribuição de propriedades de 'infoModeStart'
+  infoModeStart: {
+    // Identificadores
+    let { infoModeStart } = events;
+
+    // Qualquer mudança do modo informativo
+    infoModeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'info-mode-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'info-mode-start-any', target, handler, config )
+    };
+
+    // Entrada no modo informativo
+    infoModeStart.enter = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'info-mode-start-enter', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'info-mode-start-enter', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'info-mode-start-enter', 'info-mode-start-any' );
+      }
+    };
+
+    // Saída do modo informativo
+    infoModeStart.leave = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'info-mode-start-leave', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'info-mode-start-leave', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'info-mode-start-leave', 'info-mode-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'infoModeEnd'
+  infoModeEnd: {
+    // Identificadores
+    let { infoModeEnd } = events;
+
+    // Qualquer mudança do modo informativo
+    infoModeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'info-mode-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'info-mode-end-any', target, handler, config )
+    };
+
+    // Entrada no modo informativo
+    infoModeEnd.enter = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'info-mode-end-enter', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'info-mode-end-enter', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'info-mode-end-enter', 'info-mode-end-any' );
+      }
+    };
+
+    // Saída do modo informativo
+    infoModeEnd.leave = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'info-mode-end-leave', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'info-mode-end-leave', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'info-mode-end-leave', 'info-mode-end-any' );
+      }
+    };
+  }
+
   // Atribuição de propriedades de 'screenChangeStart'
   screenChangeStart: {
     // Identificadores
-    let screenChangeStart = events.screenChangeStart;
+    let { screenChangeStart } = events;
 
     // Qualquer mudança de tela
     screenChangeStart.any = {
@@ -234,7 +316,7 @@ defineProperties: {
   // Atribuição de propriedades de 'screenChangeEnd'
   screenChangeEnd: {
     // Identificadores
-    let screenChangeEnd = events.screenChangeEnd;
+    let { screenChangeEnd } = events;
 
     // Qualquer mudança de tela
     screenChangeEnd.any = {
@@ -272,7 +354,7 @@ defineProperties: {
   // Atribuição de propriedades de 'staticBarChangeStart'
   staticBarChangeStart: {
     // Identificadores
-    let staticBarChangeStart = events.staticBarChangeStart;
+    let { staticBarChangeStart } = events;
 
     // Qualquer mudança de barra estática
     staticBarChangeStart.any = {
@@ -310,7 +392,7 @@ defineProperties: {
   // Atribuição de propriedades de 'staticBarChangeEnd'
   staticBarChangeEnd: {
     // Identificadores
-    let staticBarChangeEnd = events.staticBarChangeEnd;
+    let { staticBarChangeEnd } = events;
 
     // Qualquer mudança de barra estática
     staticBarChangeEnd.any = {
@@ -348,7 +430,7 @@ defineProperties: {
   // Atribuição de propriedades de 'modalChangeStart'
   modalChangeStart: {
     // Identificadores
-    let modalChangeStart = events.modalChangeStart;
+    let { modalChangeStart } = events;
 
     // Qualquer mudança de modal
     modalChangeStart.any = {
@@ -386,7 +468,7 @@ defineProperties: {
   // Atribuição de propriedades de 'modalChangeEnd'
   modalChangeEnd: {
     // Identificadores
-    let modalChangeEnd = events.modalChangeEnd;
+    let { modalChangeEnd } = events;
 
     // Qualquer mudança de modal
     modalChangeEnd.any = {
@@ -424,7 +506,7 @@ defineProperties: {
   // Atribuição de propriedades de 'frameChangeStart'
   frameChangeStart: {
     // Identificadores
-    let frameChangeStart = events.frameChangeStart;
+    let { frameChangeStart } = events;
 
     // Qualquer mudança da moldura
     frameChangeStart.any = {
@@ -482,7 +564,7 @@ defineProperties: {
   // Atribuição de propriedades de 'frameChangeEnd'
   frameChangeEnd: {
     // Identificadores
-    let frameChangeEnd = events.frameChangeEnd;
+    let { frameChangeEnd } = events;
 
     // Qualquer mudança da moldura
     frameChangeEnd.any = {
@@ -540,7 +622,7 @@ defineProperties: {
   // Atribuição de propriedades de 'breakStart'
   breakStart: {
     // Identificadores
-    let breakStart = events.breakStart;
+    let { breakStart } = events;
 
     // Qualquer parada
     breakStart.any = {
@@ -590,7 +672,7 @@ defineProperties: {
   // Atribuição de propriedades de 'breakEnd'
   breakEnd: {
     // Identificadores
-    let breakEnd = events.breakEnd;
+    let { breakEnd } = events;
 
     // Qualquer parada
     breakEnd.any = {
@@ -640,7 +722,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardContentStart'
   cardContentStart: {
     // Identificadores
-    let cardContentStart = events.cardContentStart;
+    let { cardContentStart } = events;
 
     // Qualquer mudança de conteúdo
     cardContentStart.any = {
@@ -1010,7 +1092,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardContentEnd'
   cardContentEnd: {
     // Identificadores
-    let cardContentEnd = events.cardContentEnd;
+    let { cardContentEnd } = events;
 
     // Qualquer mudança de conteúdo
     cardContentEnd.any = {
@@ -1380,7 +1462,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardActivityStart'
   cardActivityStart: {
     // Identificadores
-    let cardActivityStart = events.cardActivityStart;
+    let { cardActivityStart } = events;
 
     // Qualquer mudança de atividade
     cardActivityStart.any = {
@@ -1474,7 +1556,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardActivityEnd'
   cardActivityEnd: {
     // Identificadores
-    let cardActivityEnd = events.cardActivityEnd;
+    let { cardActivityEnd } = events;
 
     // Qualquer mudança de atividade
     cardActivityEnd.any = {
@@ -1568,7 +1650,7 @@ defineProperties: {
   // Atribuição de propriedades de 'beingReadinessStart'
   beingReadinessStart: {
     // Identificadores
-    let beingReadinessStart = events.beingReadinessStart;
+    let { beingReadinessStart } = events;
 
     // Qualquer mudança de preparo
     beingReadinessStart.any = {
@@ -1638,7 +1720,7 @@ defineProperties: {
   // Atribuição de propriedades de 'beingReadinessEnd'
   beingReadinessEnd: {
     // Identificadores
-    let beingReadinessEnd = events.beingReadinessEnd;
+    let { beingReadinessEnd } = events;
 
     // Qualquer mudança de preparo
     beingReadinessEnd.any = {
@@ -1708,7 +1790,7 @@ defineProperties: {
   // Atribuição de propriedades de 'attachabilityChangeStart'
   attachabilityChangeStart: {
     // Identificadores
-    let attachabilityChangeStart = events.attachabilityChangeStart;
+    let { attachabilityChangeStart } = events;
 
     // Qualquer mudança de vinculação
     attachabilityChangeStart.any = {
@@ -1794,7 +1876,7 @@ defineProperties: {
   // Atribuição de propriedades de 'attachabilityChangeEnd'
   attachabilityChangeEnd: {
     // Identificadores
-    let attachabilityChangeEnd = events.attachabilityChangeEnd;
+    let { attachabilityChangeEnd } = events;
 
     // Qualquer mudança de vinculação
     attachabilityChangeEnd.any = {
@@ -1880,7 +1962,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardUseStart'
   cardUseStart: {
     // Identificadores
-    let cardUseStart = events.cardUseStart;
+    let { cardUseStart } = events;
 
     // Qualquer mudança de uso
     cardUseStart.any = {
@@ -1938,7 +2020,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardUseEnd'
   cardUseEnd: {
     // Identificadores
-    let cardUseEnd = events.cardUseEnd;
+    let { cardUseEnd } = events;
 
     // Qualquer mudança de uso
     cardUseEnd.any = {
@@ -1996,7 +2078,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardEffectStart'
   cardEffectStart: {
     // Identificadores
-    let cardEffectStart = events.cardEffectStart;
+    let { cardEffectStart } = events;
 
     // Qualquer mudança de efeito
     cardEffectStart.any = {
@@ -2034,7 +2116,7 @@ defineProperties: {
   // Atribuição de propriedades de 'cardEffectEnd'
   cardEffectEnd: {
     // Identificadores
-    let cardEffectEnd = events.cardEffectEnd;
+    let { cardEffectEnd } = events;
 
     // Qualquer mudança de efeito
     cardEffectEnd.any = {
@@ -2072,7 +2154,7 @@ defineProperties: {
   // Atribuição de propriedades de 'summonChangeStart'
   summonChangeStart: {
     // Identificadores
-    let summonChangeStart = events.summonChangeStart;
+    let { summonChangeStart } = events;
 
     // Qualquer mudança de convocação
     summonChangeStart.any = {
@@ -2110,7 +2192,7 @@ defineProperties: {
   // Atribuição de propriedades de 'summonChangeEnd'
   summonChangeEnd: {
     // Identificadores
-    let summonChangeEnd = events.summonChangeEnd;
+    let { summonChangeEnd } = events;
 
     // Qualquer mudança de convocação
     summonChangeEnd.any = {
@@ -2148,7 +2230,7 @@ defineProperties: {
   // Atribuição de propriedades de 'deckChangeStart'
   deckChangeStart: {
     // Identificadores
-    let deckChangeStart = events.deckChangeStart;
+    let { deckChangeStart } = events;
 
     // Qualquer mudança de baralho
     deckChangeStart.any = {
@@ -2186,7 +2268,7 @@ defineProperties: {
   // Atribuição de propriedades de 'deckChangeEnd'
   deckChangeEnd: {
     // Identificadores
-    let deckChangeEnd = events.deckChangeEnd;
+    let { deckChangeEnd } = events;
 
     // Qualquer mudança de baralho
     deckChangeEnd.any = {
@@ -2224,7 +2306,7 @@ defineProperties: {
   // Atribuição de propriedades de 'fieldSlotCardChangeStart'
   fieldSlotCardChangeStart: {
     // Identificadores
-    let fieldSlotCardChangeStart = events.fieldSlotCardChangeStart;
+    let { fieldSlotCardChangeStart } = events;
 
     // Qualquer mudança de ocupante
     fieldSlotCardChangeStart.any = {
@@ -2262,7 +2344,7 @@ defineProperties: {
   // Atribuição de propriedades de 'fieldSlotCardChangeEnd'
   fieldSlotCardChangeEnd: {
     // Identificadores
-    let fieldSlotCardChangeEnd = events.fieldSlotCardChangeEnd;
+    let { fieldSlotCardChangeEnd } = events;
 
     // Qualquer mudança de ocupante
     fieldSlotCardChangeEnd.any = {
@@ -2300,7 +2382,7 @@ defineProperties: {
   // Atribuição de propriedades de 'flowChangeStart'
   flowChangeStart: {
     // Identificadores
-    let flowChangeStart = events.flowChangeStart;
+    let { flowChangeStart } = events;
 
     // Qualquer mudança de fluxo
     flowChangeStart.any = {
@@ -2358,7 +2440,7 @@ defineProperties: {
   // Atribuição de propriedades de 'flowChangeEnd'
   flowChangeEnd: {
     // Identificadores
-    let flowChangeEnd = events.flowChangeEnd;
+    let { flowChangeEnd } = events;
 
     // Qualquer mudança de fluxo
     flowChangeEnd.any = {
@@ -2416,7 +2498,7 @@ defineProperties: {
   // Atribuição de propriedades de 'moveChangeStart'
   moveChangeStart: {
     // Identificadores
-    let moveChangeStart = events.moveChangeStart;
+    let { moveChangeStart } = events;
 
     // Qualquer mudança de jogada
     moveChangeStart.any = {
@@ -2466,7 +2548,7 @@ defineProperties: {
   // Atribuição de propriedades de 'moveChangeEnd'
   moveChangeEnd: {
     // Identificadores
-    let moveChangeEnd = events.moveChangeEnd;
+    let { moveChangeEnd } = events;
 
     // Qualquer mudança de jogada
     moveChangeEnd.any = {
@@ -2516,7 +2598,7 @@ defineProperties: {
   // Atribuição de propriedades de 'actionChangeStart'
   actionChangeStart: {
     // Identificadores
-    let actionChangeStart = events.actionChangeStart;
+    let { actionChangeStart } = events;
 
     // Qualquer mudança de ação
     actionChangeStart.any = {
@@ -2630,7 +2712,7 @@ defineProperties: {
   // Atribuição de propriedades de 'actionChangeEnd'
   actionChangeEnd: {
     // Identificadores
-    let actionChangeEnd = events.actionChangeEnd;
+    let { actionChangeEnd } = events;
 
     // Qualquer mudança de ação
     actionChangeEnd.any = {
@@ -2744,7 +2826,7 @@ defineProperties: {
   // Atribuição de propriedades de 'fatePointsChangeStart'
   fatePointsChangeStart: {
     // Identificadores
-    let fatePointsChangeStart = events.fatePointsChangeStart;
+    let { fatePointsChangeStart } = events;
 
     // Qualquer mudança de pontos de destino
     fatePointsChangeStart.any = {
@@ -2782,7 +2864,7 @@ defineProperties: {
   // Atribuição de propriedades de 'fatePointsChangeEnd'
   fatePointsChangeEnd: {
     // Identificadores
-    let fatePointsChangeEnd = events.fatePointsChangeEnd;
+    let { fatePointsChangeEnd } = events;
 
     // Qualquer mudança de pontos de destino
     fatePointsChangeEnd.any = {
@@ -2820,7 +2902,7 @@ defineProperties: {
   // Atribuição de propriedades de 'damageChangeStart'
   damageChangeStart: {
     // Identificadores
-    let damageChangeStart = events.damageChangeStart;
+    let { damageChangeStart } = events;
 
     // Qualquer mudança de dano
     damageChangeStart.any = {
@@ -2858,7 +2940,7 @@ defineProperties: {
   // Atribuição de propriedades de 'damageChangeEnd'
   damageChangeEnd: {
     // Identificadores
-    let damageChangeEnd = events.damageChangeEnd;
+    let { damageChangeEnd } = events;
 
     // Qualquer mudança de dano
     damageChangeEnd.any = {
@@ -2896,7 +2978,7 @@ defineProperties: {
   // Atribuição de propriedades de 'conditionChangeStart'
   conditionChangeStart: {
     // Identificadores
-    let conditionChangeStart = events.conditionChangeStart;
+    let { conditionChangeStart } = events;
 
     // Qualquer mudança de condição
     conditionChangeStart.any = {
@@ -2974,7 +3056,7 @@ defineProperties: {
   // Atribuição de propriedades de 'conditionChangeEnd'
   conditionChangeEnd: {
     // Identificadores
-    let conditionChangeEnd = events.conditionChangeEnd;
+    let { conditionChangeEnd } = events;
 
     // Qualquer mudança de condição
     conditionChangeEnd.any = {
@@ -3052,7 +3134,7 @@ defineProperties: {
   // Atribuição de propriedades de 'logChangeStart'
   logChangeStart: {
     // Identificadores
-    let logChangeStart = events.logChangeStart;
+    let { logChangeStart } = events;
 
     // Qualquer mudança de registro
     logChangeStart.any = {
@@ -3090,7 +3172,7 @@ defineProperties: {
   // Atribuição de propriedades de 'logChangeEnd'
   logChangeEnd: {
     // Identificadores
-    let logChangeEnd = events.logChangeEnd;
+    let { logChangeEnd } = events;
 
     // Qualquer mudança de registro
     logChangeEnd.any = {
