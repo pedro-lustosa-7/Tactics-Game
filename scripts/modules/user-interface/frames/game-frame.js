@@ -482,6 +482,9 @@ defineProperties: {
         /// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
         cardBody.front.addListener( 'mouseover', toggleFlavorComponent );
 
+        /// Para abrir seção do manual sobre cartas ao se clicar na imagem da carta
+        cardBody.front.addListener( 'click', () => m.app.openManualSection( 'cards' ) );
+
         /// Para aplicar filtro de tons de cinza à carta na moldura quando seu efeito tiver sido inativado, ou quando ela tiver entrada em uso
         for( let eventPath of [ m.events.cardEffectEnd.disable, m.events.cardUseStart.useIn ] )
           eventPath.add( sourceCard, cardBody.applyGrayScale, { context: cardBody } );
@@ -562,6 +565,15 @@ defineProperties: {
         // Posicionamento do texto
         titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
 
+        // Configurações em comum entre componentes
+        for( let component of [ titleText, titleIcon ] ) {
+          // Torna componente interativo
+          component.interactive = true;
+
+          // Abre seção do manual sobre tipos primitivos ao se clicar no componente
+          component.addListener( 'click', () => m.app.openManualSection( 'primitive-types-of-cards' ) );
+        }
+
         // Elaboração do texto suspenso do ícone do título
         iconHoverText: {
           // Identificadores
@@ -571,9 +583,6 @@ defineProperties: {
           if( !hoverText ) break iconHoverText;
 
           // Configurações do ícone
-
-          /// Interatividade
-          titleIcon.interactive = true;
 
           /// Definição do texto suspenso
           titleIcon.hoverText = hoverText;
@@ -662,7 +671,7 @@ defineProperties: {
         for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
         // Primeira fileira
-        cardDataRows[0].addChild(
+        cardDataRows[ 0 ].addChild(
           // Raça
           cardDataSections.race = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'race' ) + ':',
@@ -686,7 +695,8 @@ defineProperties: {
                 return hoverText;
               } )().trimEnd(),
               hoverTextFontSize: -12
-            }
+            },
+            manualSection: 'being-races'
           } ),
           // Ambiente
           cardDataSections.environment = content.buildSingleComponentSection( {
@@ -695,17 +705,19 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: frameTexts.environment
-            }
+            },
+            manualSection: 'being-races'
           } )
         );
 
         // Segunda fileira
-        cardDataRows[1].addChild(
+        cardDataRows[ 1 ].addChild(
           // Tamanho
           cardDataSections.size = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'size' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
+            text: { value: m.languages.keywords.getSize( cardTypeset.size ) },
+            manualSection: 'size'
           } ),
           // Contagem de peso
           cardDataSections.weightCount = content.buildSingleComponentSection( {
@@ -720,7 +732,8 @@ defineProperties: {
                 // Retorna pontuação de peso do equipamento
                 return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
               }, '' ).trimEnd()
-            }
+            },
+            manualSection: 'weight-and-weight-count'
           } )
         );
 
@@ -728,7 +741,7 @@ defineProperties: {
         if( cardDataSections.weightCount.text.text >= sourceCard.weightCount.max ) cardDataSections.weightCount.text.tint = m.data.colors.red;
 
         // Terceira fileira
-        cardDataRows[2].addChild(
+        cardDataRows[ 2 ].addChild(
           // Atuação
           cardDataSections.role = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'role' ) + ':',
@@ -738,7 +751,8 @@ defineProperties: {
               super: 'roleTypes',
               sub: cardTypeset.role.type,
               hoverText: m.languages.keywords.getRoleType( cardTypeset.role.type, { person: true } )
-            }
+            },
+            manualSection: 'humanoid-roles'
           } ),
           // Mãos
           cardDataSections.hands = content.buildSingleComponentSection( {
@@ -766,12 +780,13 @@ defineProperties: {
                 // Retorna texto suspenso
                 return hoverText.trimStart();
               } )()
-            }
+            },
+            manualSection: 'hands-and-wielding'
           } )
         );
 
         // Quarta fileira
-        cardDataRows[3].addChild(
+        cardDataRows[ 3 ].addChild(
           // Experiência
           cardDataSections.experience = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'experience' ) + ':',
@@ -779,9 +794,10 @@ defineProperties: {
             text: { value: m.languages.keywords.getExperienceGrade( cardTypeset.experience.grade ) },
             icon: {
               super: 'experienceLevels',
-              sub: cardTypeset.experience.level,
+              sub: cardTypeset.experience.level.toString(),
               hoverText: m.languages.keywords.getExperienceLevel( cardTypeset.experience.level.toString() )
-            }
+            },
+            manualSection: 'humanoids-experience'
           } ),
           // Varia seção em função da tela
           m.GameScreen.current instanceof m.MatchScreen ?
@@ -804,12 +820,14 @@ defineProperties: {
                   return accumulator += snippet + '\n';
                 }, '' ).trimEnd()
               },
+              manualSection: 'fate-points'
             } ) :
             // Disponibilidade
             cardDataSections.availability = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
               fontSize: componentsFontSize,
-              text: { value: cardTypeset.availability.toString() }
+              text: { value: cardTypeset.availability.toString() },
+              manualSection: 'card-availability'
             } )
         );
 
@@ -843,7 +861,8 @@ defineProperties: {
           cardDataSections.race = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'race' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getRace( cardTypeset.race ) }
+            text: { value: m.languages.keywords.getRace( cardTypeset.race ) },
+            manualSection: 'being-races'
           } ),
           // Ambiente
           cardDataSections.environment = content.buildSingleComponentSection( {
@@ -852,12 +871,13 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: frameTexts.environment
-            }
+            },
+            manualSection: 'being-races'
           } )
         );
 
         // Posicionamento da seção posterior da primeira fileira
-        setLatterSectionsPosition( [ cardDataRows[0] ] );
+        setLatterSectionsPosition( [ cardDataRows[ 0 ] ] );
 
         // Segunda fileira
 
@@ -869,7 +889,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: cardAttributes.current,
             iconsKey: 'attributes',
-            textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
+            textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞',
+            manualSection: 'being-attributes'
           } )
         );
 
@@ -933,7 +954,8 @@ defineProperties: {
               components: cardChanneling.paths,
               componentsFilter: ( name ) => cardChanneling.paths[ name ].skill,
               iconsKey: 'paths',
-              textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString()
+              textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString(),
+              manualSection: 'channeling-stats'
             } );
 
             // Configurações pós-montagem
@@ -990,7 +1012,8 @@ defineProperties: {
               isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: spellAttachments,
               iconsKey: 'primitiveTypes',
-              textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+              textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString(),
+              manualSection: 'attachness'
             } );
 
             // Captura do índice das magias
@@ -1030,12 +1053,13 @@ defineProperties: {
         for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
         // Primeira fileira
-        cardDataRows[0].addChild(
+        cardDataRows[ 0 ].addChild(
           // Equipagem
           cardDataSections.equipage = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'equipage' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getEquipage( cardTypeset.equipage ) }
+            text: { value: m.languages.keywords.getEquipage( cardTypeset.equipage ) },
+            manualSection: 'item-equipages'
           } ),
           // Alvo
           cardDataSections.target = content.buildSingleComponentSection( {
@@ -1044,23 +1068,26 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability.name ),
               hoverText: frameTexts.target
-            }
+            },
+            manualSection: 'agency'
           } )
         );
 
         // Segunda fileira
-        cardDataRows[1].addChild(
+        cardDataRows[ 1 ].addChild(
           // Tamanho
           cardDataSections.size = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'size' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
+            text: { value: m.languages.keywords.getSize( cardTypeset.size ) },
+            manualSection: 'size'
           } ),
           // Peso
           cardDataSections.weight = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'weight' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getWeight( cardTypeset.weight ) }
+            text: { value: m.languages.keywords.getWeight( cardTypeset.weight ) },
+            manualSection: 'weight-and-weight-count'
           } )
         );
 
@@ -1079,19 +1106,22 @@ defineProperties: {
                 super: 'roleTypes',
                 sub: cardTypeset.role.type,
                 hoverText: m.languages.keywords.getRoleType( cardTypeset.role.type )
-              }
+              },
+              manualSection: 'fighting-stats'
             } ) : sourceCard instanceof m.Garment ?
             // Cobertura
             cardDataSections.coverage = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getStat( 'coverage' ) + ':',
               fontSize: componentsFontSize,
-              text: { value: cardStats.effectivity.current.coverage.toString() }
+              text: { value: cardStats.effectivity.current.coverage.toString() },
+              manualSection: 'garment-coverage'
             } ) :
             // Uso
             cardDataSections.usage = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'usage' ) + ':',
               fontSize: componentsFontSize,
-              text: { value: m.languages.keywords.getUsage( cardTypeset.usage ) }
+              text: { value: m.languages.keywords.getUsage( cardTypeset.usage ) },
+              manualSection: 'usage'
             } );
 
           /// Segunda
@@ -1100,32 +1130,36 @@ defineProperties: {
             cardDataSections.conductivity = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getStat( 'conductivity' ) + ':',
               fontSize: componentsFontSize,
-              text: { value: cardStats.effectivity.current.conductivity.toString() }
+              text: { value: cardStats.effectivity.current.conductivity.toString() },
+              manualSection: 'conductivity'
             } ) :
             // Empunhadura
             cardDataSections.wielding = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'wielding' ) + ':',
               fontSize: componentsFontSize,
-              text: { value: m.languages.keywords.getWielding( cardTypeset.wielding ) }
+              text: { value: m.languages.keywords.getWielding( cardTypeset.wielding ) },
+              manualSection: 'hands-and-wielding'
             } );
 
           // Inserção dos componentes da fileira
-          cardDataRows[2].addChild( firstSection, secondSection );
+          cardDataRows[ 2 ].addChild( firstSection, secondSection );
         }
 
         // Quarta fileira
-        cardDataRows[3].addChild(
+        cardDataRows[ 3 ].addChild(
           // Categoria
           cardDataSections.grade = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getItemGrade( cardTypeset.grade ) }
+            text: { value: m.languages.keywords.getItemGrade( cardTypeset.grade ) },
+            manualSection: 'item-grades'
           } ),
           // Disponibilidade
           cardDataSections.availability = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: cardTypeset.availability.toString() }
+            text: { value: cardTypeset.availability.toString() },
+            manualSection: 'card-availability'
           } )
         );
 
@@ -1152,7 +1186,8 @@ defineProperties: {
               components: cardResistances,
               componentsFilter: ( name ) => cardResistances[ name ],
               iconsKey: 'damages',
-              textsCallback: ( name ) => cardResistances[ name ] != Infinity ? cardResistances[ name ].toString() : '∞'
+              textsCallback: ( name ) => cardResistances[ name ] != Infinity ? cardResistances[ name ].toString() : '∞',
+              manualSection: 'resistance-types'
             } ) : new PIXI.Container();
 
           // Para caso seção tenha conteúdo
@@ -1204,12 +1239,13 @@ defineProperties: {
         for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
         // Primeira fileira
-        cardDataRows[0].addChild(
+        cardDataRows[ 0 ].addChild(
           // Senda
           cardDataSections.path = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'path' ) + ':',
             fontSize: componentsFontSize,
-            text: { value: m.languages.keywords.getPath( cardTypeset.path ) }
+            text: { value: m.languages.keywords.getPath( cardTypeset.path ) },
+            manualSection: 'spell-paths'
           } ),
           // Alvo
           cardDataSections.target = content.buildSingleComponentSection( {
@@ -1218,12 +1254,13 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability?.name ),
               hoverText: frameTexts.target
-            }
+            },
+            manualSection: 'agency'
           } )
         );
 
         // Segunda fileira
-        cardDataRows[1].addChild(
+        cardDataRows[ 1 ].addChild(
           // Polaridade
           cardDataSections.polarity = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
@@ -1231,7 +1268,8 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getPolarity( cardTypeset.polarity, { feminine: true } ),
               hoverText: frameTexts.oppositeSpell
-            }
+            },
+            manualSection: 'spell-polarity'
           } ),
           // Alcance
           cardDataSections.range = content.buildSingleComponentSection( {
@@ -1240,7 +1278,8 @@ defineProperties: {
             text: {
               value: cardStats.current.range,
               hoverText: cardStats.current.range != cardStats.base.range ? `${ m.languages.snippets.base }: ${ cardStats.base.range }` : ''
-            }
+            },
+            manualSection: 'attack-and-spell-range'
           } )
         );
 
@@ -1256,7 +1295,7 @@ defineProperties: {
         }
 
         // Terceira fileira
-        cardDataRows[2].addChild(
+        cardDataRows[ 2 ].addChild(
           // Custo de fluxo
           cardDataSections.flowCost = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getStat( 'flowCost' ) + ':',
@@ -1303,7 +1342,8 @@ defineProperties: {
                 // Retorna texto
                 return text;
               } )()
-            }
+            },
+            manualSection: 'action-flow-cost'
           } ),
           // Custo de mana
           cardDataSections.manaCost = content.buildSingleComponentSection( {
@@ -1388,7 +1428,8 @@ defineProperties: {
                 // Retorna texto
                 return text;
               } )()
-            }
+            },
+            manualSection: 'channeling-stats'
           } )
         );
 
@@ -1440,7 +1481,7 @@ defineProperties: {
         }
 
         // Quarta fileira
-        cardDataRows[3].addChild(
+        cardDataRows[ 3 ].addChild(
           // Duração
           cardDataSections.duration = content.buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'duration' ) + ':',
@@ -1448,7 +1489,8 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getDuration( cardTypeset.duration ),
               hoverText: cardTypeset.duration == 'sustained' ? m.languages.keywords.getDuration( 'sustained-' + cardTypeset.durationSubtype ) : ''
-            }
+            },
+            manualSection: 'spell-duration'
           } ),
           // Varia seção em função da tela
           m.GameScreen.current instanceof m.MatchScreen ?
@@ -1488,13 +1530,15 @@ defineProperties: {
                   // Retorna texto suspenso
                   return hoverText;
                 } )().trimEnd()
-              }
+              },
+              manualSection: 'spell-potency'
             } ) :
             // Disponibilidade
             cardDataSections.availability = content.buildSingleComponentSection( {
               caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
               fontSize: componentsFontSize,
-              text: { value: cardTypeset.availability.toString() }
+              text: { value: cardTypeset.availability.toString() },
+              manualSection: 'card-availability'
             } )
         );
 
@@ -1526,7 +1570,8 @@ defineProperties: {
           isToHaveCaptionAlone: isToHaveCaptionAlone,
           components: cardAttributes.current,
           iconsKey: 'attributes',
-          textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
+          textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞',
+          manualSection: 'being-attributes'
         } ) );
 
         /// Configurações pós-montagem
@@ -1568,7 +1613,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: cardFighting.weapons,
             iconsKey: 'weapons',
-            textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
+            textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString(),
+            manualSection: 'fighting-stats'
           } ) );
 
           // Configurações pós-montagem
@@ -1601,7 +1647,8 @@ defineProperties: {
             components: cardChanneling.paths,
             componentsFilter: ( name ) => cardChanneling.paths[ name ].skill,
             iconsKey: 'paths',
-            textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString()
+            textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString(),
+            manualSection: 'channeling-stats'
           } ) );
 
           // Configurações pós-montagem
@@ -1683,6 +1730,37 @@ defineProperties: {
           // Captura seção de ataque atual
           let attackSection = attacksArray[ index ];
 
+          // Define seções do manual vinculadas a cada seção do componente
+          setManualSections: {
+            // Identificadores
+            let sectionObject = {
+                  caption: attack.name,
+                  modifier: 'attacks-and-defenses',
+                  penetration: 'attack-penetration',
+                  recovery: 'maneuver-recovery',
+                  range: 'attack-and-spell-range'
+                },
+                componentObject = {
+                  caption: [ attackSection.caption ]
+                };
+
+            // Itera por nome de componentes já adicionados
+            for( let componentName of [ 'modifier', 'penetration', 'recovery', 'range' ] ) {
+              // Identificadores
+              let nameIndex = attackSection.names.indexOf( componentName );
+
+              // Adiciona ao objeto de componentes componentes vinculados ao nome alvo
+              componentObject[ componentName ] = [ attackSection.texts[ nameIndex ], attackSection.icons[ nameIndex ] ];
+            }
+
+            // Itera por nome de componentes
+            for( let componentName in componentObject ) {
+              // Adiciona evento para abrir seção pertinente do manual quando se clicar em um componente
+              for( let component of componentObject[ componentName ] )
+                component.addListener( 'click', m.app.openManualSection.bind( m.app, sectionObject[ componentName ] ) );
+            }
+          }
+
           // Montagem das estatísticas de dano da seção renderizável
           content.buildMultiComponentSection( {
             insertInto: { section: attackSection, position: 1 },
@@ -1690,7 +1768,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: attack.damage,
             iconsKey: 'damages',
-            textsCallback: ( name ) => attack.damage[ name ].toString()
+            textsCallback: ( name ) => attack.damage[ name ].toString(),
+            manualSection: 'damage-types'
           } );
 
           // Configurações pós-montagem
@@ -1729,8 +1808,37 @@ defineProperties: {
             textsCallback: ( name ) => defense[ name ].toString()
           } ) ) );
 
-          // Captura seção de ataque atual
+          // Captura seção de defesa atual
           let defenseSection = defensesArray[ index ];
+
+          // Define seções do manual vinculadas a cada seção do componente
+          setManualSections: {
+            // Identificadores
+            let sectionObject = {
+                  caption: defense.name,
+                  modifier: 'attacks-and-defenses',
+                  recovery: 'maneuver-recovery'
+                },
+                componentObject = {
+                  caption: [ defenseSection.caption ]
+                };
+
+            // Itera por nome de componentes já adicionados
+            for( let componentName of [ 'modifier', 'recovery' ] ) {
+              // Identificadores
+              let nameIndex = defenseSection.names.indexOf( componentName );
+
+              // Adiciona ao objeto de componentes componentes vinculados ao nome alvo
+              componentObject[ componentName ] = [ defenseSection.texts[ nameIndex ], defenseSection.icons[ nameIndex ] ];
+            }
+
+            // Itera por nome de componentes
+            for( let componentName in componentObject ) {
+              // Adiciona evento para abrir seção pertinente do manual quando se clicar em um componente
+              for( let component of componentObject[ componentName ] )
+                component.addListener( 'click', m.app.openManualSection.bind( m.app, sectionObject[ componentName ] ) );
+            }
+          }
 
           // Configurações pós-montagem
           for( let i = 0; i < defenseSection.names.length; i++ ) {
@@ -1774,7 +1882,8 @@ defineProperties: {
           components: { creature: null, item: null, spell: null },
           componentsFilter: ( name ) => scopes[ name ].total.max > 0,
           iconsKey: 'primitiveTypes',
-          textsCallback: commander.deck ? ( name ) => commander.deck.cards[ name + 's' ].length.toString() : () => '0'
+          textsCallback: commander.deck ? ( name ) => commander.deck.cards[ name + 's' ].length.toString() : () => '0',
+          manualSection: 'commander-command'
         } ) );
 
         /// Configurações pós-montagem
@@ -1807,7 +1916,8 @@ defineProperties: {
           components: scopes.creature.race,
           componentsFilter: ( name ) => scopes.creature.race[ name ].max > 0,
           iconsKey: 'races',
-          textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
+          textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString(),
+          manualSection: 'commander-command'
         } ) );
 
         /// Configurações pós-montagem
@@ -1840,7 +1950,8 @@ defineProperties: {
           components: scopes.creature.roleType,
           componentsFilter: ( name ) => scopes.creature.roleType[ name ].max > 0,
           iconsKey: 'roleTypes',
-          textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
+          textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString(),
+          manualSection: 'commander-command'
         } ) );
 
         /// Configurações pós-montagem
@@ -1873,7 +1984,8 @@ defineProperties: {
           components: scopes.creature.experienceLevel,
           componentsFilter: ( name ) => scopes.creature.experienceLevel[ name ].max > 0,
           iconsKey: 'experienceLevels',
-          textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString()
+          textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString(),
+          manualSection: 'commander-command'
         } ) );
 
         /// Definição dos textos suspensos
@@ -1906,7 +2018,8 @@ defineProperties: {
             components: scopes.item.grade,
             componentsFilter: ( name ) => scopes.item.grade[ name ].max > 0,
             iconsKey: 'itemsGrade',
-            textsCallback: ( name ) => items.filter( item => item.content.typeset.grade == name ).length.toString()
+            textsCallback: ( name ) => items.filter( item => item.content.typeset.grade == name ).length.toString(),
+            manualSection: 'commander-command'
           } ) );
 
           // Definição dos textos suspensos
@@ -1963,7 +2076,8 @@ defineProperties: {
               isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: {},
               iconsKey: '',
-              textsCallback: () => ''
+              textsCallback: () => '',
+              manualSection: 'attacks-and-defenses'
             } ),
             [ cardFighting, cardEffectivity ] = [ sourceCard.content.stats.combativeness.fighting, sourceCard.content.stats.effectivity ],
             configIterator = configEffectivitySection();
@@ -1995,7 +2109,8 @@ defineProperties: {
                 isToHaveCaptionAlone: isToHaveCaptionAlone,
                 components: component,
                 iconsKey: 'maneuvers',
-                textsCallback: ( name ) => component[ name ]
+                textsCallback: ( name ) => component[ name ],
+                manualSection: 'attacks-and-defenses'
               } );
 
               // Configura seção recém-criada
@@ -2017,7 +2132,8 @@ defineProperties: {
                 isToHaveCaptionAlone: isToHaveCaptionAlone,
                 components: component,
                 iconsKey: 'weapons',
-                textsCallback: ( name ) => component[ name ]
+                textsCallback: ( name ) => component[ name ],
+                manualSection: 'attacks-and-defenses'
               } );
 
               // Configura seção recém-criada
@@ -2056,7 +2172,8 @@ defineProperties: {
               isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: component,
               iconsKey: 'equipages',
-              textsCallback: ( name ) => component[ name ]
+              textsCallback: ( name ) => component[ name ],
+              manualSection: 'attacks-and-defenses'
             } );
 
             // Configura seção recém-criada
@@ -2080,7 +2197,8 @@ defineProperties: {
               isToHaveCaptionAlone: isToHaveCaptionAlone,
               components: component,
               iconsKey: 'equipages',
-              textsCallback: ( name ) => component[ name ]
+              textsCallback: ( name ) => component[ name ],
+              manualSection: 'attacks-and-defenses'
             } );
 
             // Configura seção recém-criada
@@ -2103,7 +2221,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: { conductivity: cardConductivity.current },
             iconsKey: 'stats',
-            textsCallback: ( name ) => cardEffectivity[ name ].current.toString()
+            textsCallback: ( name ) => cardEffectivity[ name ].current.toString(),
+            manualSection: 'conductivity'
           } );
 
           // Configura componente
@@ -2147,10 +2266,12 @@ defineProperties: {
             // Eventos
 
             /// Exibição do equipamento apontado pelo ícone, se aplicável
-            if( isItem ) icon.addListener( 'click', frame.content.init.bind( frame.content, target ) );
+            if( isItem ) icon.addListener( 'click', showLinkedItem.bind( this, target ) );
           }
 
-          // Monta texto suspenso com informações sobre manobra alvo
+          // Funções
+
+          /// Monta texto suspenso com informações sobre manobra alvo
           function buildManeuverHoverText( target ) {
             // Identificadores
             var hoverText = '';
@@ -2172,6 +2293,18 @@ defineProperties: {
 
             // Retorna texto suspenso
             return hoverText;
+          }
+
+          /// Mostra equipamento apontado pelo ícone
+          function showLinkedItem( item ) {
+            // Validação
+            if( m.app.isInDevelopment ) m.oAssert( item instanceof m.Item );
+
+            // Caso se esteja no modo informativo, não executa função
+            if( m.app.isInInfoMode ) return false;
+
+            // Exibe conteúdo do equipamento passado na moldura alvo
+            return frame.content.init( item );
           }
         }
       }
@@ -2195,7 +2328,8 @@ defineProperties: {
           components: cardResistances.current,
           componentsFilter: ( name ) => cardResistances.current[ name ] || cardResistances.natural.base[ name ],
           iconsKey: 'damages',
-          textsCallback: ( name ) => cardResistances.current[ name ] != Infinity ? cardResistances.current[ name ].toString() : '∞'
+          textsCallback: ( name ) => cardResistances.current[ name ] != Infinity ? cardResistances.current[ name ].toString() : '∞',
+          manualSection: 'resistance-types'
         } );
 
         // Configurações pós-montagem
@@ -2277,7 +2411,8 @@ defineProperties: {
           components: itemAttachments,
           componentsFilter: ( name ) => sourceCard.maxAttachments[ name ],
           iconsKey: 'equipages',
-          textsCallback: ( name ) => itemAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+          textsCallback: ( name ) => itemAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString(),
+          manualSection: 'attachness'
         } );
 
         // Configurações pós-montagem
@@ -2306,7 +2441,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: spellAttachments,
             iconsKey: 'primitiveTypes',
-            textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString(),
+            manualSection: 'attachness'
           } );
 
           // Captura do índice das magias
@@ -2332,7 +2468,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: manaAttachments,
             iconsKey: 'stats',
-            textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString(),
+            manualSection: 'attachness'
           } );
 
           // Captura do índice do mana
@@ -2946,11 +3083,25 @@ defineProperties: {
         /// Definição das bordas
         slotBody.lineStyle( m.CardSlot.borderSize, m.data.colors.semiwhite1, 1, 0 );
 
+        /// Adição de preenchimento
+        slotBody.beginFill( m.data.colors.black, 1 );
+
         /// Renderização
         slotBody.drawRect( 0, 0, m.Card.sizes[ frame.type ].width, m.Card.sizes[ frame.type ].height );
 
+        /// Término do preenchimento
+        slotBody.endFill();
+
         // Posicionamento do texto da casa
         bodyText.position.set( slotBody.width * .5 - bodyText.width * .5, slotBody.height * .5 - bodyText.height * .5 );
+
+        // Configurações do corpo da casa
+
+        /// Torna corpo interativo
+        slotBody.interactive = true;
+
+        /// Adiciona evento para abrir seção do manual sobre estrutura do campo quando o corpo da casa for clicado
+        slotBody.addListener( 'click', () => m.app.openManualSection( 'the-field' ) );
       }
 
       // Configurações das informações sobre casa
@@ -2970,6 +3121,14 @@ defineProperties: {
                 fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22
               },
               titleText = titleContainer.bitmap = titleContainer.addChild( new PIXI.BitmapText( frameTexts.title, textStyle ) );
+
+          // Configurações do título
+
+          /// Torna título interativo
+          titleText.interactive = true;
+
+          /// Adiciona evento para abrir seção do manual sobre nomeação de casas quando o título for clicado
+          titleText.addListener( 'click', () => m.app.openManualSection( 'card-slot-names' ) );
         }
 
         // Montagem da seção de vinculados
@@ -3018,7 +3177,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: spellAttachments,
             iconsKey: 'primitiveTypes',
-            textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceSlot.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceSlot.maxAttachments[ name ].toString(),
+            manualSection: 'attachness'
           } );
 
           // Captura do índice das magias
@@ -3044,7 +3204,8 @@ defineProperties: {
             isToHaveCaptionAlone: isToHaveCaptionAlone,
             components: manaAttachments,
             iconsKey: 'stats',
-            textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceSlot.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => manaAttachments[ name ].toString() + '/' + sourceSlot.maxAttachments[ name ].toString(),
+            manualSection: 'attachness'
           } );
 
           // Captura do índice do mana
@@ -3497,16 +3658,31 @@ defineProperties: {
     }
 
     /// Monta uma seção da moldura com uma legenda e um componente
-    content.buildSingleComponentSection = function ( config ) {
-      // Identificadores
+    content.buildSingleComponentSection = function ( config = {} ) {
+      // Identificadores pré-validação
+      var { caption, fontSize = 0, text: textData, icon: iconData, manualSection = '' } = config;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( caption && typeof caption == 'string' );
+        m.oAssert( Number.isInteger( fontSize ) );
+        m.oAssert( textData?.constructor == Object );
+        m.oAssert( textData.value && (
+          typeof textData.value == 'string' || Array.isArray( textData.value ) && textData.value.every( data => data.constructor == Object )
+        ) );
+        m.oAssert( !iconData || iconData.constructor == Object && [ 'super', 'sub' ].every( key => iconData[ key ] && typeof iconData[ key ] == 'string' ) );
+        m.oAssert( typeof manualSection == 'string' );
+      }
+
+      // Identificadores pós-validação
       var sectionContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: config.fontSize ?? -16
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: fontSize || -16
           },
-          textsArray = Array.isArray( config.text.value ) ? config.text.value : null,
-          sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
-          sectionText = textsArray ? new PIXI.Container() : new PIXI.BitmapText( config.text.value, textStyle ),
-          sectionIcon = config.icon ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.icon.super ][ config.icon.sub ] ] ) : null,
+          textsArray = Array.isArray( textData.value ) ? textData.value : null,
+          sectionCaption = new PIXI.BitmapText( caption, textStyle ),
+          sectionText = textsArray ? new PIXI.Container() : new PIXI.BitmapText( textData.value, textStyle ),
+          sectionIcon = iconData ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconData.super ][ iconData.sub ] ] ) : null,
           marginX = 5;
 
       // Inserção dos elementos
@@ -3518,24 +3694,25 @@ defineProperties: {
       if( sectionIcon ) sectionContainer.addChild( sectionIcon );
 
       /// Subtextos da seção de texto, caso ela seja um contedor
-      if( textsArray ) textsArray.forEach( function ( text, index )  {
-        // Identificadores
-        var textEntry = Object.entries( text )[0],
-            bitmapText = new PIXI.BitmapText( textEntry[1], textStyle ),
-            lastText = index ? sectionText.getChildAt( index - 1 ) : null;
+      if( textsArray )
+        textsArray.forEach( function ( text, index ) {
+          // Identificadores
+          var textEntry = Object.entries( text )[ 0 ],
+              bitmapText = new PIXI.BitmapText( textEntry[ 1 ], textStyle ),
+              lastText = index ? sectionText.getChildAt( index - 1 ) : null;
 
-        // Criação da seção de textos
-        sectionText.sections ??= {};
+          // Criação da seção de textos
+          sectionText.sections ??= {};
 
-        // Inserção do texto em seu contedor
-        sectionText.addChild( bitmapText );
+          // Captura do trecho de texto
+          sectionText.sections[ textEntry[ 0 ] ] = bitmapText;
 
-        // Posiciona texto em seu contedor
-        bitmapText.x = lastText ? lastText.x + lastText.width : 0;
+          // Inserção do texto em seu contedor
+          sectionText.addChild( bitmapText );
 
-        // Captura do fragmento de texto por sua seção
-        sectionText.sections[ textEntry[0] ] = bitmapText;
-      } );
+          // Posiciona texto em seu contedor
+          bitmapText.x = lastText ? lastText.x + lastText.width : 0;
+        } );
 
       // Redimensionamento do ícone
       sectionIcon?.oScaleByGreaterSize( 18 );
@@ -3551,25 +3728,34 @@ defineProperties: {
       // Captura de elementos pelo contedor
       [ sectionContainer.caption, sectionContainer.text, sectionContainer.icon ] = [ sectionCaption, sectionText, sectionIcon ];
 
-      // Para caso elementos contenham um texto suspenso
-      for( let elementName of [ 'text', 'icon' ] ) {
-        // Filtra elementos sem texto suspenso
-        if( !config[ elementName ] || !( 'hoverText' in config[ elementName ] ) ) continue;
+      // Configurações em comum entre componentes
+      for( let elementName of [ 'caption', 'text', 'icon' ] ) {
+        // Identificadores
+        let component = sectionContainer[ elementName ];
 
-        // Torna elemento interativo
-        sectionContainer[ elementName ].interactive = true;
+        // Filtra componentes não existentes
+        if( !component ) continue;
+
+        // Torna componente interativo
+        component.interactive = true;
+
+        // Caso uma seção do manual tenha sido passada, adiciona evento para abrir essa seção após clique no componente
+        if( manualSection ) component.addListener( 'click', () => m.app.openManualSection( manualSection ) );
+
+        // Filtra títulos, e componentes sem texto suspenso
+        if( elementName == 'caption' || !( 'hoverText' in config[ elementName ] ) ) continue;
 
         // Define texto suspenso
-        sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
+        component.hoverText = config[ elementName ].hoverText;
 
         // Define nome para o texto suspenso
-        sectionContainer[ elementName ].hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
+        component.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
 
         // Define tamanho da fonte do texto suspenso
-        sectionContainer[ elementName ].hoverTextFontSize = config[ elementName ].hoverTextFontSize ?? -11;
+        component.hoverTextFontSize = config[ elementName ].hoverTextFontSize || -11;
 
         // Adiciona evento para exibição do texto suspenso
-        sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
+        component.addListener( 'mouseover', m.app.showHoverText );
       }
 
       // Retorna contedor da seção
@@ -3577,21 +3763,43 @@ defineProperties: {
     }
 
     /// Monta uma seção da moldura com uma legenda e múltiplos componentes
-    content.buildMultiComponentSection = function ( config ) {
-      // Identificadores
+    content.buildMultiComponentSection = function ( config = {} ) {
+      // Identificadores pré-validação
+      var { caption, insertInto, fontSize = 0, components: componentData, componentsFilter = () => true, iconsKey, textsCallback, manualSection = '' } = config;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( caption && typeof caption == 'string' || !caption && insertInto?.constructor == Object );
+        m.oAssert( !insertInto || insertInto.section instanceof PIXI.DisplayObject && insertInto.position >= 0 && Number.isInteger( insertInto.position ) );
+        m.oAssert( Number.isInteger( fontSize ) );
+        m.oAssert( componentData && typeof componentData == 'object' );
+        m.oAssert( [ componentsFilter, textsCallback ].every( value => typeof value == 'function' ) );
+        m.oAssert( [ iconsKey, manualSection ].every( value => typeof value == 'string' ) );
+      }
+
+      // Identificadores pós-validação
       var sectionContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: config.fontSize ?? -16
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: fontSize || -16
           },
-          sectionCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
-          componentNames = !config.componentsFilter ? Object.keys( config.components ) : Object.keys( config.components ).filter( config.componentsFilter ),
+          sectionCaption = !insertInto ? new PIXI.BitmapText( caption, textStyle ) : insertInto.section.caption,
+          componentNames = Object.keys( componentData ).filter( componentsFilter ),
           componentContainers = componentNames.map( () => new PIXI.Container() ),
-          componentIcons = componentNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
-          componentTexts = componentNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) ),
+          componentIcons = componentNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconsKey ][ name ] ] ) ),
+          componentTexts = componentNames.map( name => new PIXI.BitmapText( textsCallback( name ), textStyle ) ),
           marginX = 10;
 
-      // Inserção da legenda, para caso conteúdo esteja sendo gerado pela primeira vez
-      if( !config.insertInto ) sectionContainer.addChild( sectionCaption );
+      // Para caso conteúdo esteja sendo gerado pela primeira vez
+      if( !insertInto ) {
+        // Inseri legenda
+        sectionContainer.addChild( sectionCaption );
+
+        // Torna legenda interativa
+        sectionCaption.interactive = true;
+
+        // Caso uma seção do manual tenha sido passada, adiciona evento para abrir essa seção após clique na legenda
+        if( manualSection ) sectionCaption.addListener( 'click', () => m.app.openManualSection( manualSection ) );
+      }
 
       // Iteração por contedores de componentes
       for( let i = 0; i < componentContainers.length; i++ ) {
@@ -3601,48 +3809,51 @@ defineProperties: {
         // Inserção dos elementos
 
         /// Componente em seu contedor
-        componentContainers[i].addChild( componentTexts[i], componentIcons[i] );
+        componentContainers[ i ].addChild( componentTexts[ i ], componentIcons[ i ] );
 
         /// Contedor do componente no contedor da seção
-        sectionContainer.addChild( componentContainers[i] );
+        sectionContainer.addChild( componentContainers[ i ] );
 
         // Redimensionamento do ícone do componente
-        componentIcons[i].oScaleByGreaterSize( 18 );
+        componentIcons[ i ].oScaleByGreaterSize( 18 );
 
         // Posicionamento do componente
 
         /// Ícone
-        componentIcons[i].position.set( 0, componentContainers[i].height * .5 - componentIcons[i].height * .5 );
+        componentIcons[ i ].position.set( 0, componentContainers[ i ].height * .5 - componentIcons[ i ].height * .5 );
 
         /// Texto
-        componentTexts[i].position.set( componentIcons[i].width + 4, componentContainers[i].height * .5 - componentTexts[i].height * .5 );
+        componentTexts[ i ].position.set( componentIcons[ i ].width + 4, componentContainers[ i ].height * .5 - componentTexts[ i ].height * .5 );
 
         /// Contedor
         config.isToHaveCaptionAlone ?
-          componentContainers[i].position.set(
+          componentContainers[ i ].position.set(
             previousContainer ? previousContainer.position.x + previousContainer.width + marginX : 0,
             sectionCaption.y + sectionCaption.height + 2
           ) :
-          componentContainers[i].position.x =
+          componentContainers[ i ].position.x =
             previousContainer ? previousContainer.position.x + previousContainer.width + marginX :
-            !config.insertInto ? sectionCaption.x + sectionCaption.width + marginX : 0;
+            !insertInto ? sectionCaption.x + sectionCaption.width + marginX : 0;
 
         // Configurações adicionais do ícone e do texto
-        for( let element of [ componentIcons[i], componentTexts[i] ] ) {
+        for( let component of [ componentIcons[ i ], componentTexts[ i ] ] ) {
           // Nomeação
-          element.name = componentNames[i];
+          component.name = componentNames[ i ];
 
           // Interatividade
-          element.interactive = true;
+          component.interactive = true;
 
           // Definição do nome de textos suspensos
-          element.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
+          component.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
 
           // Definição do tamanho da fonte de textos suspensos
-          element.hoverTextFontSize = config.hoverTextFontSize ?? -11;
+          component.hoverTextFontSize = config.hoverTextFontSize || -11;
 
           // Adição de evento para exibição de texto suspenso
-          element.addListener( 'mouseover', m.app.showHoverText );
+          component.addListener( 'mouseover', m.app.showHoverText );
+
+          // Caso uma seção do manual tenha sido passada, adiciona evento para abrir essa seção após clique no componente
+          if( manualSection ) component.addListener( 'click', () => m.app.openManualSection( manualSection ) );
         }
       }
 
@@ -3651,8 +3862,9 @@ defineProperties: {
       [ sectionContainer.containers, sectionContainer.icons, sectionContainer.texts ] = [ componentContainers, componentIcons, componentTexts ];
 
       // Se aplicável, ajusta posicionamento de componente inserido após montagem da seção
-      if( config.insertInto ) {
-        let [ section, position ] = [ config.insertInto.section, config.insertInto.position ],
+      if( insertInto ) {
+        // Identificadores
+        let { section, position } = insertInto,
             previousContainer = section.containers[ position - 1 ],
             nextContainer = section.containers[ position ];
 
@@ -3672,14 +3884,15 @@ defineProperties: {
           previousContainer ? previousContainer.x + previousContainer.width + marginX :
           !config.isToHaveCaptionAlone ? section.caption.x + section.caption.width + marginX : 0;
 
-        /// Posicionamento dos componentes após o novo
+        /// Para caso haja um componente após o novo
         if( nextContainer ) {
+          // Posiciona componentes após o novo
           for( let i = section.containers.indexOf( nextContainer ), previousContainer = sectionContainer; i < section.containers.length; i++ ) {
             // Posiciona componente alvo
-            section.containers[i].x = previousContainer.x + previousContainer.width + marginX;
+            section.containers[ i ].x = previousContainer.x + previousContainer.width + marginX;
 
             // Atualiza componente anterior ao próximo a ser o alvo
-            previousContainer = section.containers[i];
+            previousContainer = section.containers[ i ];
           }
         }
       }
