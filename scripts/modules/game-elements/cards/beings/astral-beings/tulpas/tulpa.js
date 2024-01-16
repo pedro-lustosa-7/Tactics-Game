@@ -60,20 +60,14 @@ defineProperties: {
       return this.content.stats.attributes.restore( 2, 'energy', { triggeringCard: this } );
     }
 
-    // Atribuição de propriedades de 'content'
-    let content = astralBeing.content;
-
-    /// Imagem
-    content.image = 'card-front';
-
     // Atribuição de propriedades de 'content.typeset'
-    let typeset = content.typeset;
+    let typeset = astralBeing.content.typeset;
 
     /// Raça
     typeset.race = 'tulpa';
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
-    let currentAttributes = content.stats.attributes.current;
+    let currentAttributes = astralBeing.content.stats.attributes.current;
 
     /// Energia
     currentAttributes.energy = 2;

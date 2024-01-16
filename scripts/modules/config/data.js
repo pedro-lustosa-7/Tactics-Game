@@ -56,7 +56,8 @@ defineProperties: {
         'dwarf-rookie-axeman', 'dwarf-regular-axeman', 'dwarf-veteran-axeman', 'dwarf-elite-axeman',
         'dwarf-rookie-spearman', 'dwarf-regular-spearman', 'dwarf-veteran-spearman', 'dwarf-elite-spearman',
         'dwarf-rookie-crossbowman', 'dwarf-regular-crossbowman', 'dwarf-veteran-crossbowman', 'dwarf-elite-crossbowman',
-        'commander-the-magnate'
+        'commander-the-magnate',
+        'tulpa-card', 'spirit-card'
       ]
     }, {
       name: 'Israel Botelho',

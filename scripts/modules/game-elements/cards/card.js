@@ -109,7 +109,7 @@ defineProperties: {
     var designationVisibility = {};
 
     // Define se por padrão designações de cartas são visíveis em campos
-    designationVisibility.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
+    designationVisibility.field = false;
 
     // Define se por padrão designações de cartas são visíveis em róis
     designationVisibility.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;

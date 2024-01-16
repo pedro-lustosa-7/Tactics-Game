@@ -4,7 +4,7 @@
         <key>fileFormatVersion</key>
         <int>6</int>
         <key>texturePackerVersion</key>
-        <string>7.0.2</string>
+        <string>7.1.0</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -173,6 +173,8 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
+            <key type="filename">../images/source/cards/astral-beings/spirit-card.png</key>
+            <key type="filename">../images/source/cards/astral-beings/tulpa-card.png</key>
             <key type="filename">../images/source/cards/dwarves/commander-the-magnate.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-axeman.png</key>
             <key type="filename">../images/source/cards/dwarves/dwarf-elite-crossbowman.png</key>
@@ -478,6 +480,8 @@
                     <filename>../images/source/cards/humans/human-disciple-warlock.png</filename>
                     <filename>../images/source/cards/humans/human-master-warlock.png</filename>
                     <filename>../images/source/cards/humans/human-novice-warlock.png</filename>
+                    <filename>../images/source/cards/astral-beings/spirit-card.png</filename>
+                    <filename>../images/source/cards/astral-beings/tulpa-card.png</filename>
                 </array>
             </struct>
         </map>

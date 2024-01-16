@@ -22,6 +22,9 @@ export const Being = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
+  /// Atribuição da imagem, se ainda não atribuída
+  content.image ||= this.name + '-card';
+
   /// Para comandantes
   if( stats.command ) {
     // Atribui disponibilidade

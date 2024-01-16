@@ -101,14 +101,8 @@ defineProperties: {
     /// Indica ente modelo do espírito
     astralBeing.sourceBeing = null;
 
-    // Atribuição de propriedades de 'content'
-    let content = astralBeing.content;
-
-    /// Imagem
-    content.image = 'card-front';
-
     // Atribuição de propriedades de 'content.typeset'
-    let typeset = content.typeset;
+    let typeset = astralBeing.content.typeset;
 
     /// Raça
     typeset.race = 'spirit';
