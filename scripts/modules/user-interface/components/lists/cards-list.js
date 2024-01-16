@@ -303,15 +303,18 @@ export const CardsList = function ( config = {} ) {
       this.entries.setCoinsText( entry );
 
       // Itera por componentes do contedor de moedas
-      for( let component of [ 'bitmap', 'icon' ] ) {
+      for( let component of [ coinsText, coinsIcon ] ) {
         // Torna componente interativo
-        coinsContainer[ component ].interactive = true;
+        component.interactive = true;
 
         // Nomeia texto suspenso do componente
-        coinsContainer[ component ].hoverTextName = `${ this.name }-hover-text`;
+        component.hoverTextName = `${ this.name }-hover-text`;
 
         // Adiciona evento para exibição do texto suspenso
-        coinsContainer[ component ].addListener( 'mouseover', m.app.showHoverText );
+        component.addListener( 'mouseover', m.app.showHoverText );
+
+        // Adiciona evento para abrir seção do manual sobre preço de cartas ao se clicar no componente
+        component.addListener( 'click', () => m.app.openManualSection( 'card-price' ) );
       }
     }
   }

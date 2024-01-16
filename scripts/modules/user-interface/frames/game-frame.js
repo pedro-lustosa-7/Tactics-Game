@@ -2754,26 +2754,42 @@ defineProperties: {
           let sectionCaption = headingContainer.caption = headingContainer.addChild( new PIXI.Container() );
 
           // Geração do título
-          sectionCaption.main = sectionCaption.addChild( new PIXI.BitmapText(
-            m.languages.keywords.getDeck( targetDeck.type ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
-          ) );
+          let mainTitle = sectionCaption.main = sectionCaption.addChild( new PIXI.BitmapText(
+                m.languages.keywords.getDeck( targetDeck.type ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+              ) );
 
           // Para caso se esteja na tela de montagem de baralhos
           if( currentScreen instanceof m.DeckBuildingScreen ) {
             // Geração do subtítulo
-            sectionCaption.sub = sectionCaption.addChild( new PIXI.BitmapText(
-              deckTexts.getSubtitle( deckMinCards, deckMaxCards ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
-            ) );
+            let subTitle = sectionCaption.sub = sectionCaption.addChild( new PIXI.BitmapText(
+                  deckTexts.getSubtitle( deckMinCards, deckMaxCards ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+                ) );
 
             // Posicionamento horizontal dos títulos
             for( let type of [ 'main', 'sub' ] ) sectionCaption[ type ].x = sectionCaption.width * .5 - sectionCaption[ type ].width * .5;
 
             // Posicionamento vertical do subtítulo
-            sectionCaption.sub.y = sectionCaption.main.y + sectionCaption.main.height;
+            subTitle.y = mainTitle.y + mainTitle.height;
+
+            // Configurações do subtítulo
+
+            /// Torna subtítulo interativo
+            subTitle.interactive = true;
+
+            /// Abre seção do manual sobre limite de cartas ao se clicar no subtítulo
+            subTitle.addListener( 'click', () => m.app.openManualSection( 'card-limit' ) );
           }
 
           // Posicionamento do contedor título
           sectionCaption.position.set( frame.width * .5 - sectionCaption.width * .5, marginY );
+
+          // Configurações do título
+
+          /// Torna título interativo
+          mainTitle.interactive = true;
+
+          /// Abre seção do manual sobre baralhos ao se clicar no título
+          mainTitle.addListener( 'click', () => m.app.openManualSection( 'decks' ) );
         }
 
         // Montagem do indicador de moedas
@@ -2840,6 +2856,9 @@ defineProperties: {
 
             // Adiciona evento para exibição do texto suspenso
             component.addListener( 'mouseover', m.app.showHoverText );
+
+            // Adiciona evento para abrir seção do manual sobre preço de cartas ao se clicar no componente
+            component.addListener( 'click', () => m.app.openManualSection( 'card-price' ) );
           }
         }
 
